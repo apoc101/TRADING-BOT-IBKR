@@ -116,3 +116,19 @@ sit inside the hidden final year of daily data.
 
 Count of ideas tried on this 60-day window is now large (over 200 combinations), so
 any single good cell in it should be treated as noise until IBKR history confirms it.
+
+## 7. Market-wide 2.5% VWAP drops split by evening score (23 Nov 2026): a lead, not a result
+
+`research/intraday_vwap/10_market_wide_scored.py`. 833 drops of 2.5% or more below VWAP
+across 518 stocks in the 60 days. By rulebook v1 score at the previous close:
+
+| Score | Trades | Best cell | +5% / -2.5% |
+| --- | --- | --- | --- |
+| 70+ | 56 on 18 days | +0.18% (+1.5% target, 4% stop) | -0.14% |
+| 50 to 69 | 152 | -0.30% | -0.44% |
+| under 50 | 625 | -0.39% | -0.95% |
+
+First test where the score orders results the right way. But 22 of the 56 trades are
+one day (5 Nov), only 4 fall before the sell-off, and it is the best of 250+ cells on
+this window. Candidate settings saved in `config/experiments/intraday_candidate.yaml`
+for the IBKR history test and paper trading.
