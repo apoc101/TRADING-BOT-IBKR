@@ -83,3 +83,18 @@ The one cell that covered its costs (AI names before the sell-off) rests on abou
 
 Not a verdict on the intraday module: 60 days, one regime, long only, no bid/ask
 data. The proper test needs years of IBKR 15-minute history.
+
+## 5. Fixed take-profit exits (23 Nov 2026): no change to the outcome
+
+`research/take_profit_swing.py` and `research/intraday_vwap/5_take_profit.py`.
+
+- Swing, every possible trade 2015-11 to 2025-11: with +5% or +10% targets (stops of
+  2 or 4 ATR or none, 10 or 40 days) the v1 signals did the same as any stock on any
+  day or slightly worse in every variant. Hit rates rise (63% for +5% in 40 days) but
+  losers grow to match (-8.0% against +4.7%).
+- £1,000 account, +10% target, 4 ATR stop, 40 days: +30% in 10 years, worst fall 33%,
+  better than 66 of 100 random runs. +5% target with the v1 stop: -27%.
+- Intraday +2.5% target, -2.5% stop: hit on under 20% of trades even in AI names.
+  Only AI names before the sell-off covered costs (+0.11%); -0.81% during it.
+
+A target decides when to stop holding. It does not make the entries better.

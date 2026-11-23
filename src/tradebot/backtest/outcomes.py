@@ -51,7 +51,10 @@ def compute(panel: Panel, rules: dict) -> Outcomes:
     entry = _ahead(O, 1)
     valid = np.isfinite(entry) & np.isfinite(atr) & np.isfinite(C) & (entry <= C * (1 + gap))
     stop = entry - ex["stop_atr"] * atr
-    target = entry + ex["target_atr"] * atr
+    if ex.get("target_pct"):   # fixed percentage take-profit instead of a multiple of the daily range
+        target = entry * (1 + ex["target_pct"] / 100)
+    else:
+        target = entry + ex["target_atr"] * atr
     trigger = entry + (ex["breakeven_after_atr"] or np.inf) * atr
 
     alive = valid.copy()
