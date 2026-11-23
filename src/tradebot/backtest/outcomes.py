@@ -50,7 +50,10 @@ def compute(panel: Panel, rules: dict) -> Outcomes:
 
     entry = _ahead(O, 1)
     valid = np.isfinite(entry) & np.isfinite(atr) & np.isfinite(C) & (entry <= C * (1 + gap))
-    stop = entry - ex["stop_atr"] * atr
+    if ex.get("stop_pct"):     # fixed percentage stop instead of a multiple of the daily range
+        stop = entry * (1 - ex["stop_pct"] / 100)
+    else:
+        stop = entry - ex["stop_atr"] * atr
     if ex.get("target_pct"):   # fixed percentage take-profit instead of a multiple of the daily range
         target = entry * (1 + ex["target_pct"] / 100)
     else:
