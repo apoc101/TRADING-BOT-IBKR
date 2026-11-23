@@ -224,7 +224,7 @@ def simulate(panel: Panel, out: Outcomes, rules: dict, st: Settings,
             continue
 
         # ---- tonight's shortlist for tomorrow's open
-        is_weak = bool(weak[t]) and st.use_weak_market_gate
+        is_weak = bool(weak[t]) and st.use_weak_market_gate and g["weak_market"] is not None
         mult = (g["weak_market"]["size_multiplier"] if is_weak else 1.0) * (0.5 if t < half_until else 1.0)
         if random_plan is not None:
             counts, rng = random_plan

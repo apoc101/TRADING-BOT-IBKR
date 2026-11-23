@@ -1,0 +1,84 @@
+# Rulebook v2 PROPOSAL for the swing module (not yet agreed by James).
+# Designed on 2015-11 to 2020-12 only, after v1 failed the history test.
+# Changes from v1: the scoring checks, the exits, and no weak-market gate.
+rulebook_version: 2
+
+universe:
+  us_core:
+    min_market_cap_usd: 1_000_000_000
+    require_profitable_ttm: true
+    min_price_usd: 5
+    min_dollar_volume_usd: 10_000_000
+    score_threshold: 70
+  uk_eu:
+    indices: [FTSE100, DAX40, CAC40]
+    score_threshold: 80
+  leveraged:
+    max_account_pct: 25
+    size_multiplier: 0.5
+  inverse:
+    only_when_weak_market_and_min_positions: 3
+    max_positions: 1
+    size_multiplier: 0.5
+  exclude_us_listed_etfs: true
+  # Never traded: James works for a TJX subsidiary (insider-trading rules).
+  excluded_symbols: [TJX]
+
+rules:
+  no_buy_days_before_earnings: 5
+  sell_day_before_earnings: true
+  max_positions_per_industry: 2
+
+scoring:            # points out of 100
+  volatility_fit: 30    # typical daily range between 2.5% and 6% of price
+  pullback: 30          # close is 1 to 3 daily ranges below the highest close of the last 5 days
+  room_to_run: 25       # the 60-day high is at least 6 daily ranges above the close
+  recent_fall: 15       # down more than 10% over the last 20 trading days
+  params:
+    volatility_band_pct: [2.5, 6.0]
+    pullback_atr: [1.0, 3.0]
+    room_to_run_min_atr: 6.0
+    recent_fall_pct: 10.0
+
+gates:
+  weak_market: null # v1 halved size below the 200-day average; the test showed that hurt
+  cost_check_min_multiple: 5
+
+entries:
+  swing:
+    skip_if_gap_up_pct: 2.0
+  intraday:
+    bar_minutes: 15
+    watchlist_size: 100
+    earliest_entry_uk: "15:30"
+    flat_by_uk: "20:45"
+
+exits:              # in multiples of ATR (typical daily range)
+  stop_atr: 4.0
+  target_atr: 8.0
+  breakeven_after_atr: null
+  time_limit_days: 40
+
+risk:
+  risk_per_trade_pct: 1.5
+  tiers:            # account size (GBP) -> max open positions, max new trades per day
+    - {min_account: 0,     max_positions: 2,  max_new_per_day: 1}
+    - {min_account: 1000,  max_positions: 4,  max_new_per_day: 2}
+    - {min_account: 2500,  max_positions: 6,  max_new_per_day: 3}
+    - {min_account: 5000,  max_positions: 8,  max_new_per_day: 4}
+    - {min_account: 10000, max_positions: 10, max_new_per_day: 5}
+  bad_week_loss_pct: 5
+  pause_drawdown_pct: 10
+  pause_days: 5
+  resume_half_size_weeks: 2
+  stop_drawdown_pct: 15
+  allow_borrowing: false
+
+pass_marks:
+  min_avg_profit_per_trade_pct: 0.5
+  min_profit_factor: 1.3
+  random_entry_percentile: 95
+  max_drawdown_pct: 25
+  holdout_months: 12
+  paper_min_months: 2
+  paper_min_trades: 30

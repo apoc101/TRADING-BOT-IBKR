@@ -52,7 +52,7 @@ def compute(panel: Panel, rules: dict) -> Outcomes:
     valid = np.isfinite(entry) & np.isfinite(atr) & np.isfinite(C) & (entry <= C * (1 + gap))
     stop = entry - ex["stop_atr"] * atr
     target = entry + ex["target_atr"] * atr
-    trigger = entry + ex["breakeven_after_atr"] * atr
+    trigger = entry + (ex["breakeven_after_atr"] or np.inf) * atr
 
     alive = valid.copy()
     exit_price = np.full(O.shape, np.nan)

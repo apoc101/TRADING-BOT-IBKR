@@ -103,9 +103,41 @@ def build_panel(data: dict[str, pd.DataFrame], rules: dict, end: str | None = No
     eligible[excluded] = False
     eligible.loc[:, is_inv[is_inv].index] = False  # inverse trackers are bought by the hedge rule only
 
+    weak = spy < spy.rolling(200, min_periods=200).mean()
+    if rules.get("rulebook_version", 1) == 2:
+        checks, kind = _checks_v2(sc, C, H, atr, atr_pct)
+    else:
+        checks, kind = _checks_v1(rules, O, H, L, C, V, atr, atr_pct, sma50, sma200, vol50, eligible, is_lse, weak)
+    gain = (C / C.shift(63) - 1 + C / C.shift(126) - 1) / 2
+    rs_pct = gain.where(eligible).rank(axis=1, pct=True)
+    score = sum(checks.values()).where(eligible)
+
+    sectors = yahoo.sectors()
+    industry = pd.Series({c: sectors["GICS Sub-Industry"].get(c, f"unknown:{c}") for c in cols})
+    industry[is_lse[is_lse].index] = [f"tracker:{c}" for c in is_lse[is_lse].index]
+
+    return Panel(O, H, L, C, V, atr, eligible, is_lse, is_lev, is_inv, industry, weak, checks, score, rs_pct, kind)
+
+
+def _checks_v2(sc: dict, C, H, atr, atr_pct):
+    """Version 2 checks: a pullback in a volatile stock with room back up to its recent high."""
+    p = sc["params"]
+    lo, hi = p["volatility_band_pct"]
+    volfit = ((atr_pct >= lo) & (atr_pct <= hi)) * sc["volatility_fit"]
+    depth = (C.rolling(5).max() - C) / atr
+    is_pullback = (depth >= p["pullback_atr"][0]) & (depth < p["pullback_atr"][1])
+    room = ((H.rolling(60).max() - C) >= p["room_to_run_min_atr"] * atr) * sc["room_to_run"]
+    fall = (C / C.shift(20) - 1 <= -p["recent_fall_pct"] / 100) * sc["recent_fall"]
+    checks = {"volatility_fit": volfit, "pullback": is_pullback * sc["pullback"],
+              "room_to_run": room, "recent_fall": fall}
+    return checks, is_pullback * 1
+
+
+def _checks_v1(rules, O, H, L, C, V, atr, atr_pct, sma50, sma200, vol50, eligible, is_lse, weak):
+    """Version 1 checks, as agreed on 23 November 2026."""
+    sc, cols = rules["scoring"], list(C.columns)
     # --- 1. market health (15): S&P above its 200-day average (10), and more than
     #        half the list above its own 50-day average (5)
-    weak = spy < spy.rolling(200, min_periods=200).mean()
     stocks = eligible.loc[:, ~is_lse.values]
     breadth = ((C > sma50) & eligible)[stocks.columns].sum(axis=1) / stocks.sum(axis=1).replace(0, np.nan)
     mh_pts = (~weak) * 10 + (breadth > 0.5) * 5
@@ -146,10 +178,5 @@ def build_panel(data: dict[str, pd.DataFrame], rules: dict, end: str | None = No
 
     checks = {"market_health": market, "stock_trend": trend, "relative_strength": rel, "setup": setup,
               "volume": volume, "volatility_fit": volfit, "room_to_run": room}
-    score = sum(checks.values()).where(eligible)
+    return checks, kind
 
-    sectors = yahoo.sectors()
-    industry = pd.Series({c: sectors["GICS Sub-Industry"].get(c, f"unknown:{c}") for c in cols})
-    industry[is_lse[is_lse].index] = [f"tracker:{c}" for c in is_lse[is_lse].index]
-
-    return Panel(O, H, L, C, V, atr, eligible, is_lse, is_lev, is_inv, industry, weak, checks, score, rs_pct, kind)
