@@ -98,3 +98,21 @@ data. The proper test needs years of IBKR 15-minute history.
   Only AI names before the sell-off covered costs (+0.11%); -0.81% during it.
 
 A target decides when to stop holding. It does not make the entries better.
+
+## 6. 60-day account logs and target/stop grids (23 Nov 2026)
+
+Scripts 6 to 9 in `research/intraday_vwap/`, `research/swing_last_60_days.py`,
+`research/swing_5pct_target_2_5pct_stop.py`. These runs used the last 60 days, which
+sit inside the hidden final year of daily data.
+
+- Intraday account (AI names, 0.3 ranges below VWAP, market filter, +2.5% / -2.5%):
+  46 trades, -3.4%, most of the loss is fees.
+- Scored swing account, rulebook exits: 30 trades, -2.3%, about equal to random.
+  With +5% / -2.5%: 63 trades, -1.8%.
+- 72 target/stop combinations on the intraday trades: all negative (-0.37% to -0.51%
+  a trade). Ranking of combinations flipped between the two halves of the period.
+- Same grid buying only drops of 2.5% or more below VWAP: all negative, best -0.10%
+  (+1.5% target, no stop). Positive only before the sell-off (30 trades, 9 days).
+
+Count of ideas tried on this 60-day window is now large (over 200 combinations), so
+any single good cell in it should be treated as noise until IBKR history confirms it.
