@@ -20,6 +20,8 @@ universe:
     max_positions: 1
     size_multiplier: 0.5
   exclude_us_listed_etfs: true
+  # Never traded: James works for a TJX subsidiary (insider-trading rules).
+  excluded_symbols: [TJX]
 
 rules:
   no_buy_days_before_earnings: 5
