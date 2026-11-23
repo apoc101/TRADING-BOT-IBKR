@@ -152,3 +152,13 @@ for the IBKR history test and paper trading.
   period, 23,663 signals: no difference (+0.24% either way at +5% / -2.5%).
 
 Roughly 300 combinations now tried on the 60-day window.
+
+## 9. Ratchet on the target (23 Nov 2026)
+
+`research/intraday_vwap/13_ratchet_target.py`. James's rule: at the target do not sell; the
+selling level steps up 0.5 points with the price and never comes down; sell on a fall back
+to the last step. Never sells below the target, so in this model it cannot lose to the plain
+target. Score 70+, +1.5% / -4%: +0.18% plain, +0.24% cautious (steps counted on bar closes),
++0.39% best case (steps counted on bar highs). All scores: -0.48%, -0.41%, -0.32%.
+The gain depends on moves inside 15-minute bars and on stop-order fills; needs IBKR
+1-minute data. Recorded as a variant in the candidate, not adopted.
