@@ -55,3 +55,31 @@ room up to the 60-day high, recent fall; stop 4 ATR, target 8 ATR, 40 days.
 Three rule families on daily prices (trend plus setup, short-term dips, pullbacks in
 volatile stocks) show no stock-picking edge over random buying once costs and risk
 are counted. Returns in the longer-hold tests come from being in the market.
+
+## 4. Intraday VWAP swings, exploratory (23 Nov 2026): no edge after costs
+
+Scripts in `research/intraday_vwap/` (run 1 to 4 in order). Free Yahoo 15-minute
+prices, 31 Aug to 23 Nov 2026 (60 trading days, 50 usable after a 10-day warm-up),
+518 stocks: 52 AI infrastructure names plus the S&P 500 by sector. The AI basket
+fell 40% from 6 Oct to 20 Nov, so about two thirds of the window is a sell-off.
+
+Stretch = distance of price from the session VWAP, in units of the stock's average
+daily range. One trade per stock per day, entries 10:00 to 15:00 New York, flat by
+the close, 0.32% round-trip cost (a £250 trade).
+
+| Trade | AI infrastructure, all days | Before the sell-off | During it |
+| --- | --- | --- | --- |
+| Fade: buy 0.3 below VWAP, sell at VWAP, stop 0.3 lower | -0.51% (1,050 trades) | -0.01% (274) | -0.68% (776) |
+| Fade: buy 0.5 below VWAP | -0.60% (421) | +0.14% (50) | -0.70% (371) |
+| Fade 0.3 after a green bar | -0.65% | -0.06% | -0.77% |
+| Fade 0.3 only when the S&P is near its own VWAP | -0.41% | -0.10% | -0.59% |
+| Fade 0.3 with a stop twice as wide | -0.64% | +0.13% | -0.91% |
+| Follow: buy 0.3 above VWAP, hold to close, stop at VWAP | -0.46% | -0.38% | -0.51% |
+
+Every other sector lost 0.3% to 0.5% a trade on the fade and on the follow, in both
+halves of the window. Before costs the average trade was about zero everywhere.
+The one cell that covered its costs (AI names before the sell-off) rests on about
+16 trading days and is not distinguishable from chance.
+
+Not a verdict on the intraday module: 60 days, one regime, long only, no bid/ask
+data. The proper test needs years of IBKR 15-minute history.
