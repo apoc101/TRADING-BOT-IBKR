@@ -132,3 +132,23 @@ First test where the score orders results the right way. But 22 of the 56 trades
 one day (5 Nov), only 4 fall before the sell-off, and it is the best of 250+ cells on
 this window. Candidate settings saved in `config/experiments/intraday_candidate.yaml`
 for the IBKR history test and paper trading.
+
+## 8. Entry time, fees split and trailing stop (23 Nov 2026)
+
+`research/intraday_vwap/11_entry_time_windows.py`, `12_fees_split_and_trailing_stop.py`,
+`research/trailing_stop_swing.py`.
+
+- **Entry time.** Score 70+, +1.5% target, 4% stop, after fees: any time -0.09% (67 trades),
+  skip first half hour -0.01%, skip last hour -0.12%, skip both -0.02%, skip first hour and
+  last hour (10:30 to 15:00 New York, used so far) +0.18% (56). Buys at 10:00 to 10:15 New
+  York are the worst slot (-1.12%, 121 trades, all scores). Candidate keeps 10:30 to 15:00.
+- **Before and after fees.** Intraday account (46 trades): +$17 before, -$43 after
+  ($33 commission, $27 buy/sell gap). Scored swing account (30 trades): -$1 before, -$30
+  after. Candidate 70+: +0.50% before, +0.18% after at £250 a trade, +0.35% at £1,000.
+  Scores under 70 lose before fees too.
+- **Trailing stop after the target is reached.** Intraday: worse than selling at the target
+  in every row (all scores, +1.5% target: -0.48% sell at target, -0.56% to -0.78% with trails
+  of 0.5 to 2.5 points); 62% of trades that reach +1.5% end the day below it. Swing, design
+  period, 23,663 signals: no difference (+0.24% either way at +5% / -2.5%).
+
+Roughly 300 combinations now tried on the 60-day window.
