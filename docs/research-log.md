@@ -179,3 +179,46 @@ stocks, 2,643 trades of the candidate rule (+1.5% target, 4% stop), after fees o
 
 Size groups use market values at the end of the window (look-ahead in grouping).
 Small-cap bid/ask is probably wider than the 0.05% a side assumed.
+
+## 11. Intraday candidate on 10 years of Alpaca history (24 Nov 2026): failed
+
+`research/alpaca/1_download.py`, `1b_download_signal_days.py`, `2_candidate_test.py`. Alpaca free plan,
+15-minute bars, Oct 2016 to 20 Nov 2026, point-in-time S&P 500 (760 of 769 symbols, delisted included).
+Only days with a high-to-low range of 2.5%+ were fetched (a close 2.5% below VWAP is impossible otherwise).
+Report: https://claude.ai/artifact/JWgRmLLMarAJtxthqW2e3r
+
+| Evening score | Trades | Before fees | After £250 fees | After £1,000 fees |
+| --- | --- | --- | --- | --- |
+| 70+ | 894 | +0.23% | -0.09% | +0.08% |
+| 50 to 69 | 3,710 | +0.14% | -0.18% | -0.01% |
+| under 50 | 13,679 | +0.14% | -0.18% | -0.01% |
+
+- 70+ vs the rest: +0.09 points, t = 1.6 (not significant).
+- Exits for 70+ after £250 fees: ratchet (cautious, 15-min) -0.02%, +5%/-2.5% 0.00%, hold to close -0.01%,
+  +1.5%/-4% -0.09%, +2.5%/-2.5% -0.12%. Ratchet helps in every score band (all: +0.15% -> +0.27% before fees).
+- Market filter (SPY above -0.15 daily ranges from its VWAP) makes it worse: 70+ -0.13% before fees.
+- Last 12 months +0.21% before fees vs +0.24% for 2016 to Nov 2025. Years range -0.69% to +0.64%.
+- £1,000 account, a quarter per trade, max four a day: £718 (£250 fees), £979 (£1,000 fee level),
+  £1,286 with no fees; with the ratchet £819 / £1,116 / £1,466.
+
+Conclusion: a small gross edge on 2.5% VWAP dips (~+0.15%/trade) that fees at this account size take.
+The 60-day +0.50% for score 70+ was mostly the window.
+
+## 12. VWAP reclaim and RSI oversold bounce on the same Alpaca data (24 Nov 2026)
+
+`research/alpaca/3_reclaim_and_bounce.py`. Same universe, window, exits and fees as item 11.
+Reclaim: 2.5%+ below VWAP, buy on first close back at/above VWAP ("half": within 1.25%).
+RSI bounce: RSI(7) on 15-min bars (from the open) below 25, buy on close back above 30 ("deep": 20/25).
+
+| Score 70+ | Trades | Before fees | Ratchet after £250 | Ratchet after £1,000 | £1,000 acct, ratchet, £250 fees |
+| --- | --- | --- | --- | --- | --- |
+| VWAP dip (item 11) | 894 | +0.23% | -0.02% | +0.15% | £819 |
+| Reclaim | 199 | +0.28% | +0.04% | +0.21% | £1,022 |
+| Reclaim half | 482 | +0.16% | -0.10% | +0.07% | £814 |
+| RSI 25/30 | 8,175 | -0.10% | -0.41% | -0.24% | £7 |
+| RSI 20/25 | 6,235 | -0.08% | -0.39% | -0.22% | £22 |
+
+Reclaim under 50: -0.12% before fees (score sorts it). Reclaim 70+ ~20 trades/yr, t = -0.4 after fees,
+2025 -0.43%. RSI bounce wins 46%, ~15k signals/yr, loses before fees in every band. Only 2.5%+ range days
+were downloaded, so calm-day RSI signals are missing. Conclusion: drop RSI bounce; reclaim 70+ is break-even,
+worth only as a paper-trading variant.
