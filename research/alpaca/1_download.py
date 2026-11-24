@@ -22,6 +22,7 @@ import argparse
 import os
 import pickle
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -44,14 +45,16 @@ if os.environ.get("APCA_API_KEY_ID"):
     session.headers["APCA-API-KEY-ID"] = os.environ["APCA_API_KEY_ID"]
     session.headers["APCA-API-SECRET-KEY"] = os.environ.get("APCA_API_SECRET_KEY", "")
 _last = [0.0]
+_rate = threading.Lock()
 
 
 def get(params: dict) -> dict:
     for attempt in range(8):
-        wait = 0.31 - (time.time() - _last[0])     # stay under 200 requests a minute
-        if wait > 0:
-            time.sleep(wait)
-        _last[0] = time.time()
+        with _rate:                                  # stay under 200 requests a minute (thread safe)
+            wait = 0.31 - (time.time() - _last[0])
+            if wait > 0:
+                time.sleep(wait)
+            _last[0] = time.time()
         try:
             r = session.get(URL, params=params, timeout=60)
         except requests.RequestException:

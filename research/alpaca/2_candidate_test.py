@@ -50,6 +50,48 @@ def exit_path(o, h, l, tp, sl):
     return o[-1]
 
 
+def ratchet_path(o, h, l, tp, sl, step=0.005):
+    """James's ratchet, cautious version (research/intraday_vwap/13_ratchet_target.py): at the target do not sell;
+    the selling level steps up 0.5 points with the bar closes and never comes down; sell on a fall back to it."""
+    tp, stop, lvl = tp / 100, -sl / 100, None
+    n = len(o)
+    for k in range(n):
+        if k == n - 1:
+            return o[k]
+        c = o[k + 1]                                   # close of bar k ~ open of bar k+1
+        if lvl is None:
+            if l[k] <= stop:
+                return min(stop, o[k]) if k > 0 else stop
+            if h[k] >= tp:
+                if c < tp:
+                    return max(tp, o[k]) if k > 0 else tp
+                lvl = tp + np.floor((c - tp) / step + 1e-9) * step
+        else:
+            if o[k] <= lvl:
+                return o[k]
+            if l[k] <= lvl:
+                return lvl
+            lvl = max(lvl, tp + np.floor((c - tp) / step + 1e-9) * step)
+    return o[-1]
+
+
+def spy_stretch() -> pd.Series:
+    """SPY (price - session VWAP) / VWAP in units of its 10-day average daily range, by 15-minute bar close."""
+    b = pd.read_parquet(D / TF / "SPY.parquet")
+    b["date"] = b["t"].dt.tz_localize(None).dt.normalize()
+    b["bar"] = ((b["t"].dt.hour * 60 + b["t"].dt.minute - 570) // 15).astype(int)
+    vw = b["vw"].fillna((b["h"] + b["l"] + b["c"]) / 3)
+    pv = (vw * b["v"]).groupby(b["date"]).cumsum()
+    vv = b["v"].groupby(b["date"]).cumsum()
+    vwap = pv / vv
+    adr = ((daily["High"]["SPY"] - daily["Low"]["SPY"]) / daily["Close"]["SPY"]).rolling(10).mean().shift(1)
+    st = (b["c"] - vwap) / vwap / b["date"].map(adr)
+    return pd.Series(st.to_numpy(), index=pd.MultiIndex.from_arrays([b["date"], b["bar"]]))
+
+
+SPY_ST = spy_stretch()
+
+
 def symbol_trades(sym: str) -> list[dict]:
     f = D / TF / f"{sym}.parquet"
     if not f.exists() or sym not in score_prev.columns:
@@ -86,6 +128,8 @@ def symbol_trades(sym: str) -> list[dict]:
                    entry=float(entry), max_up=float(rh.max()), max_down=float(rl.min()))
         for tp, sl in COMBOS:
             rec[f"r_{tp}_{sl}"] = exit_path(ro, rh, rl, tp, sl)
+        rec["r_ratchet"] = ratchet_path(ro, rh, rl, 1.5, 4.0)
+        rec["spy_stretch"] = float(SPY_ST.get((day, int(bar[i])), np.nan))
         out.append(rec)
     return out
 
@@ -98,12 +142,14 @@ def summarise(t: pd.DataFrame, col: str = "r_1.5_4.0") -> dict:
                 t_stat_after_250=(r.mean() - COST250) / se if se else np.nan)
 
 
-def account(t: pd.DataFrame, cost: float, per_trade: float = 0.25, max_open: int = 4) -> pd.Series:
-    """1,000 GBP account, a quarter in each trade, at most four a day taken in time order; equity by year."""
+def account(t: pd.DataFrame, cost: float, col: str = "r_1.5_4.0", per_trade: float = 0.25, max_open: int = 4) -> pd.Series:
+    """1,000 GBP cash account, a quarter of equity in each trade, buys in time order. Settled cash only (US T+1):
+    money used today comes back tomorrow, so each day's buys are capped by cash (= all of it, as every trade is
+    flat by the close and settles next morning) and at most four a day. Equity by trading day."""
     eq, curve = 1.0, {}
     for day, g in t.sort_values(["date", "buy_bar"]).groupby("date"):
         g = g.head(max_open)
-        eq *= 1 + per_trade * (g["r_1.5_4.0"] - cost).sum()
+        eq *= 1 + per_trade * (g[col] - cost).sum()
         curve[day] = eq
     return pd.Series(curve)
 
@@ -137,3 +183,21 @@ if __name__ == "__main__":
         yr = yr / yr.shift(1, fill_value=1.0) - 1
         dd = (eq / eq.cummax() - 1).min()
         print(f"\nAccount, {name}: end {eq.iloc[-1]:.3f}x, worst fall {dd * 100:.1f}%, by year %:", (yr * 100).round(1).to_dict())
+
+    print("\n== Market-not-falling filter (SPY no more than 0.15 of its daily range below its VWAP at the signal) ==")
+    mf = t["spy_stretch"] > -0.15
+    print(pd.DataFrame({f"{k} {'filter on' if f else 'no filter'}": summarise(t[m & (mf if f else True)]) for k, m in bands.items() for f in (False, True)}).T.round(2).to_string())
+    cf = t[bands["70+"] & mf]
+    print("\n== Score 70+ with filter, by year ==")
+    print(pd.DataFrame({y: summarise(g) for y, g in cf.groupby("year")}).T.round(2).to_string())
+    print("\n== Score 70+ with filter, before vs last 12 months ==")
+    print(pd.DataFrame({"2016 to Nov 2025": summarise(cf[~hold[cf.index]]), "last 12 months": summarise(cf[hold[cf.index]])}).T.round(2).to_string())
+    print("\n== Ratchet (cautious, 15-min bars) vs plain +1.5% target ==")
+    for nm, sub in [("70+", c), ("70+ filter", cf), ("all", t)]:
+        print(nm, {k: summarise(sub, k) for k in ["r_1.5_4.0", "r_ratchet"]})
+    for nm, sub in [("70+ filter", cf)]:
+        for col in ["r_1.5_4.0", "r_ratchet"]:
+            for name, cost in [("250 GBP trades", COST250), ("1,000 GBP fees level", COST1000)]:
+                eq = account(sub, cost, col)
+                yr = eq.groupby(eq.index.year).last(); yr = yr / yr.shift(1, fill_value=1.0) - 1
+                print(f"Account {nm} {col} {name}: end {eq.iloc[-1]:.3f}x, worst fall {(eq / eq.cummax() - 1).min() * 100:.1f}%, by year %:", (yr * 100).round(1).to_dict())
