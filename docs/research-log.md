@@ -162,3 +162,20 @@ target. Score 70+, +1.5% / -4%: +0.18% plain, +0.24% cautious (steps counted on 
 +0.39% best case (steps counted on bar highs). All scores: -0.48%, -0.41%, -0.32%.
 The gain depends on moves inside 15-minute bars and on stop-order fills; needs IBKR
 1-minute data. Recorded as a variant in the candidate, not adopted.
+
+## 10. Calm versus volatile names, small and mid caps (23 Nov 2026)
+
+`research/intraday_vwap/14_download_small_mid.py`, `15_calm_vs_volatile_and_small_mid.py`.
+Added 975 US small and mid caps ($1bn to $15bn, rulebook filters) to the 514 stocks: 1,489
+stocks, 2,643 trades of the candidate rule (+1.5% target, 4% stop), after fees of 0.32%.
+
+- Score 70+ across everything: 174 trades, +0.09% before fees, -0.23% after (first list
+  alone was +0.50% / +0.18% on 56 trades). The earlier lead shrinks out of sample.
+- By size, 70+: small -0.49% (73), mid -0.27% (49), large +0.48% (23), mega -0.07% (29).
+  Score does not order results in small and mid caps.
+- By 10-day average daily range, 70+: under 2.5% -0.15% (5), 2.5 to 4% -0.47% (71),
+  4 to 6% -0.28% (72), 6%+ +0.57% (26 trades, 16 stocks, 18 days). All scores, 6%+: -0.41%.
+- Calm names are 103 of 2,643 trades; excluding them changes nothing.
+
+Size groups use market values at the end of the window (look-ahead in grouping).
+Small-cap bid/ask is probably wider than the 0.05% a side assumed.
