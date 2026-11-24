@@ -6,12 +6,14 @@ Built from the agreed system plan: https://claude.ai/artifact/1VnGh37vpmEYs4gq4K
 Target: forward test on Alpaca data over the next few months, then IBKR paper,
 then live with £500 to £1k between late Feb and late May 2027.
 
-**Where we are now:** Stage 1 (Alpaca history test) is running. Nothing on the
-server side is built yet.
+**Where we are now:** Stage 1. The 10-year VWAP dip test failed (+0.23%/trade
+before fees, pass mark +0.5%). VWAP reclaim and oversold bounce are next. Stage 2
+only starts once a strategy passes.
 
 ## Waiting on James
 
 - [ ] Merge PR #1 in this repo
+- [ ] Merge PR #3 (Alpaca history test code, built on PR #1)
 - [ ] Create the private repo `trading-bot-vault` (Obsidian vault)
 - [ ] Pick the oversold bounce levels
 - [ ] Pick the server the bot will run on
@@ -30,8 +32,8 @@ server side is built yet.
 
 ## Stage 1: Test the strategies on Alpaca history
 
-- [ ] Download 15-minute history, 2016 to Nov 2026 (running)
-- [ ] Test VWAP dip against the pass marks
+- [x] Download 15-minute history, 2016 to Nov 2026 (done 24 Nov)
+- [x] Test VWAP dip against the pass marks: **failed** 24 Nov. 894 trades, +0.23%/trade before fees, -0.09% after at £250 trades. [Report](https://claude.ai/artifact/JWgRmLLMarAJtxthqW2e3r)
 - [ ] Test VWAP reclaim on the same data
 - [ ] Test oversold bounce on the same data (needs James's levels)
 - [ ] Write up results and decide which variants go into the forward test
@@ -76,3 +78,4 @@ server side is built yet.
 ## Change log
 
 - 24 Nov 2026: tracker created from the agreed system plan.
+- 24 Nov 2026: history downloaded; VWAP dip failed the 10-year test.
