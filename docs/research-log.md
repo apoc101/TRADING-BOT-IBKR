@@ -203,3 +203,22 @@ Report: https://claude.ai/artifact/JWgRmLLMarAJtxthqW2e3r
 
 Conclusion: a small gross edge on 2.5% VWAP dips (~+0.15%/trade) that fees at this account size take.
 The 60-day +0.50% for score 70+ was mostly the window.
+
+## 12. VWAP reclaim and RSI oversold bounce on the same Alpaca data (24 Nov 2026)
+
+`research/alpaca/3_reclaim_and_bounce.py`. Same universe, window, exits and fees as item 11.
+Reclaim: 2.5%+ below VWAP, buy on first close back at/above VWAP ("half": within 1.25%).
+RSI bounce: RSI(7) on 15-min bars (from the open) below 25, buy on close back above 30 ("deep": 20/25).
+
+| Score 70+ | Trades | Before fees | Ratchet after £250 | Ratchet after £1,000 | £1,000 acct, ratchet, £250 fees |
+| --- | --- | --- | --- | --- | --- |
+| VWAP dip (item 11) | 894 | +0.23% | -0.02% | +0.15% | £819 |
+| Reclaim | 199 | +0.28% | +0.04% | +0.21% | £1,022 |
+| Reclaim half | 482 | +0.16% | -0.10% | +0.07% | £814 |
+| RSI 25/30 | 8,175 | -0.10% | -0.41% | -0.24% | £7 |
+| RSI 20/25 | 6,235 | -0.08% | -0.39% | -0.22% | £22 |
+
+Reclaim under 50: -0.12% before fees (score sorts it). Reclaim 70+ ~20 trades/yr, t = -0.4 after fees,
+2025 -0.43%. RSI bounce wins 46%, ~15k signals/yr, loses before fees in every band. Only 2.5%+ range days
+were downloaded, so calm-day RSI signals are missing. Conclusion: drop RSI bounce; reclaim 70+ is break-even,
+worth only as a paper-trading variant.
