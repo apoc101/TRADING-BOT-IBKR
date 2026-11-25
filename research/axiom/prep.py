@@ -1,0 +1,16 @@
+import json, pandas as pd, numpy as np
+b=pd.DataFrame(json.load(open('qqq_5m_raw.json')))
+b['ts']=pd.to_datetime(b.t,utc=True).dt.tz_convert('America/New_York')
+b=b.rename(columns=dict(o='open',h='high',l='low',c='close',v='volume'))
+b['date']=b.ts.dt.date; b['tod']=b.ts.dt.strftime('%H:%M')
+exp=pd.date_range('09:30','15:55',freq='5min').strftime('%H:%M')
+r=b[b.tod.isin(exp)].copy()
+ok=r.groupby('date').tod.apply(lambda s: s.nunique()==78 and len(s)==78)
+bad=(r.high<r[['open','close']].max(axis=1))|(r.low>r[['open','close']].min(axis=1))|(r.volume<=0)
+print('bad rows',bad.sum())
+r=r[r.date.isin(ok[ok].index)].sort_values('ts')
+print('sessions',r.date.nunique(), 'first',r.date.min(),'last',r.date.max())
+w=r[(r.date>=pd.Timestamp('2024-11-25').date())&(r.date<=pd.Timestamp('2026-11-24').date())]
+print('window sessions',w.date.nunique(),'candles',len(w))
+print('non-full days total',(~ok).sum())
+r[['date','tod','open','high','low','close','volume']].to_pickle('qqq_rth.pkl')
