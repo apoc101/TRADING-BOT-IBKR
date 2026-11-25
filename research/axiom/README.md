@@ -9,3 +9,10 @@ Independent rebuild of the ten QQQ intraday strategies in the friend's AXIOM rep
 - `sim.py`: runs each strategy as a bot (one £1,000 account, £400 trades, max 2 open, IBKR tiered fees, long-only and long+short). `alltrades.py`: per-trade averages before and after costs.
 
 Data is not committed; raw bars are kept in the project's backtesting-data folder.
+
+## Result (25 Nov 2026)
+
+All ten strategies fail. AXIOM's two-year QQQ numbers reproduce to the cent, but on QQQ from 2016 to Nov 2024
+every strategy loses, and across 701 stocks (2016-2026) the best averages +0.003% per trade before costs and
+about -0.20% after IBKR fees at £400 a trade. Run as a bot on £1,000, every version falls below £100 within months.
+Report: https://claude.ai/artifact/HfN5vtnUTbG3PXhPWPiWRN
