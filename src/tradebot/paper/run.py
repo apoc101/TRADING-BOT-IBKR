@@ -219,6 +219,7 @@ class Trader:
             found.append(dict(symbol=sym, bar=r, late=int(self.last_done - r),
                               score=None if row is None or pd.isna(row["score"]) else float(row["score"]),
                               eligible=bool(row is not None and row["eligible"]),
+                              evening_score=None if row is None or "evening_score" not in row or pd.isna(row["evening_score"]) else float(row["evening_score"]),
                               close=float(b.c.iloc[-1]), vwap=round(float(vwap[-1]), 2)))
         return sorted(found, key=lambda x: -(x["score"] or -1))
 
@@ -342,18 +343,24 @@ class Trader:
                 self.buy("random", rsym, quotes, trades, float(rs["score"]) if pd.notna(rs["score"]) else None, matched_to=sym)
 
     # --- the 15-minute scan ---------------------------------------------------------
-    def scan(self, bars: dict[str, pd.DataFrame], sc: pd.DataFrame) -> None:
+    def live_scores(self, bars: dict[str, pd.DataFrame]) -> pd.DataFrame | None:
+        """Scores on the latest completed 15-minute bars, or None if they could not be worked out."""
+        try:
+            return scores.live(scores.daily_history(self.alp, self.today), self.rules, self.today, bars)
+        except Exception as e:  # noqa: BLE001 - scoring trouble must never stop a trading pass
+            self.log("error", note=f"live scores failed, using last night's: {type(e).__name__}: {e}")
+            return None
+
+    def scan(self, bars: dict[str, pd.DataFrame], sc: pd.DataFrame, lv: pd.DataFrame | None) -> None:
         """Every eligible stock, re-scored on the latest prices, with where it stands on the reclaim pattern.
 
-        Written to <day>/scan.csv each pass (overwritten) for the dashboard and the emails. Trading still
-        uses the evening score, which is what the history test used; the live score is shown beside it.
+        Written to <day>/scan.csv each pass (overwritten) for the dashboard and the emails, with the
+        current opportunities first.
         """
         s = self.cfg["strategy"]
-        try:
-            lv = scores.live(scores.daily_history(self.alp, self.today), self.rules, self.today, bars)
-        except Exception as e:  # noqa: BLE001 - the scan must never stop a trading pass
-            self.log("error", note=f"live scan failed: {type(e).__name__}: {e}")
+        if lv is None:
             return
+        min_score = self.cfg["sleeves"]["reclaim70"]["min_score"]
         rows = []
         for sym, b in bars.items():
             if sym not in sc.index:
@@ -386,13 +393,28 @@ class Trader:
         if df.empty:
             return
         df["score_change"] = df["live_score"] - df["evening_score"]
-        df = df.sort_values(["live_score", "evening_score"], ascending=False)
+        ok = df["live_score"] >= min_score
+        late = self.last_done > s["last_signal_bar"] + s["late_bars_allowed"]
+        dropped, reclaimed = df["status"] == "dropped, waiting for reclaim", df["status"] == "reclaimed"
+        df["to_reclaim_pct"] = (-df["vs_vwap_pct"]).where(dropped).round(2)
+        # 1 = closest to a buy. Blank = not an opportunity now.
+        df["opportunity"] = ""
+        df.loc[ok & ~dropped & ~reclaimed, "opportunity"] = "4 high score, no drop yet"
+        df.loc[~ok & (df["live_score"] >= min_score - 10) & dropped, "opportunity"] = "3 dropped, score just short"
+        df.loc[ok & dropped, "opportunity"] = "2 dropped, buys if it climbs back to VWAP"
+        df.loc[ok & reclaimed & (df["traded"] != "yes"), "opportunity"] = "1 reclaimed with a high score"
+        df.loc[df["traded"] == "yes", "opportunity"] = "0 traded today"
+        if late:
+            df.loc[df["opportunity"].str[:1].isin(["1", "2", "3", "4"]), "opportunity"] += " (too late to buy today)"
+        df["_o"] = df["opportunity"].str[:1].replace("", "9")
+        df = df.sort_values(["_o", "to_reclaim_pct", "live_score"], ascending=[True, True, False]).drop(columns="_o")
         df.insert(0, "as_of_ny", self.now.strftime("%H:%M"))
         df.to_csv(self.day_dir / "scan.csv", index=False)
         self.log("scan", stocks=len(df), live_70_plus=int((df["live_score"] >= 70).sum()),
                  evening_70_plus=int((df["evening_score"] >= 70).sum()),
                  dropped_waiting=int((df["status"] == "dropped, waiting for reclaim").sum()),
-                 reclaimed=int((df["status"] == "reclaimed").sum()))
+                 reclaimed=int((df["status"] == "reclaimed").sum()),
+                 opportunities=int(df["opportunity"].str[:1].isin(["1", "2", "3"]).sum()))
 
     # --- summary ------------------------------------------------------------------
     def summary(self) -> None:
@@ -437,10 +459,16 @@ class Trader:
         bars = self.today_bars(syms) if self.last_done >= 0 else {}
         self.manage(bars)
         s = self.cfg["strategy"]
+        lv = self.live_scores(bars) if bars else None
+        trade_sc = sc
+        if lv is not None and self.cfg["strategy"].get("score_source", "live") == "live":
+            # trade on the score as it stands on the latest completed 15-minute bars
+            trade_sc = sc.assign(evening_score=sc["score"], score=lv["live_score"].reindex(sc.index),
+                                 eligible=sc["eligible"] & lv["live_eligible"].reindex(sc.index).fillna(False).astype(bool))
         if s["first_signal_bar"] <= self.last_done <= s["last_signal_bar"] + s["late_bars_allowed"]:
-            self.enter(bars, sc)
+            self.enter(bars, trade_sc)
         if bars:
-            self.scan(bars, sc)
+            self.scan(bars, sc, lv)
         self.log("pass", bar=self.last_done, open=len(self.st["positions"]))
         self.save()
         self.summary()

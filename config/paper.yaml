@@ -13,6 +13,8 @@ sleeves:
     min_score: 0
 
 strategy:
+  score_source: live           # live = score on the latest 15-minute bars (James, 2 Dec); evening = last close.
+                               # The 10-year test used evening scores; live scores are untested in history.
   bar_minutes: 15
   drop_below_vwap_pct: 2.5     # arms on a 15-min close this far below the session VWAP
   first_signal_bar: 3          # bar 0 starts 09:30 New York; bar 3 starts 10:15

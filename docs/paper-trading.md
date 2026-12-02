@@ -81,5 +81,14 @@ Every pass also re-scores every eligible stock as if the day closed at the lates
 volume scaled up to a full day), and records where each stands on the reclaim pattern. It is written
 to `days/<date>/scan.csv` on `paper-log`, overwritten each pass: evening score, live score and the
 change, price, day change, distance from VWAP now and at its lowest, and a status (`watching`,
-`dropped, waiting for reclaim`, `reclaimed`). Trading still uses the evening score, because that is
-what the 10-year test used; the live score is for watching until it has been tested.
+`dropped, waiting for reclaim`, `reclaimed`).
+
+Since 2 Dec 2026 (James's call) the strategy trades on the **live** score: the score as it stands on
+the latest completed 15-minute bars at each pass (`score_source: live` in `config/paper.yaml`). The
+10-year test used evening scores, so the live version has no history test behind it yet; each signal
+logs both scores so the two can be compared. If live scoring fails on a pass, that pass uses the
+evening score and logs an error.
+
+`scan.csv` also carries the current opportunities, sorted first (`opportunity` column, 1 = closest):
+`1 reclaimed with a high score`, `2 dropped, buys if it climbs back to VWAP` (with `to_reclaim_pct`),
+`3 dropped, score just short` (within 10 points), `4 high score, no drop yet`, `0 traded today`.
