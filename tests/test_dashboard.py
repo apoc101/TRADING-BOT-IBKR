@@ -111,3 +111,12 @@ def test_scoring_page_data_and_last_changed(tmp_path, cfg):
     rules["scoring"]["setup"] = 25                                           # a weight changes
     d3 = db.build(state, cfg, rules, now=now, live=False)
     assert d3["scoring"]["changed_at"] is not None
+
+
+def test_go_live_gate_is_carried_and_optional(tmp_path, cfg):
+    state = sample.make(tmp_path, today="2026-12-18")
+    now = pd.Timestamp("2026-12-18 17:30", tz="UTC")
+    g = db.build(state, cfg, load_rulebook(), now=now, live=False)["analysis"]["go_live"]
+    assert (g["target_min_pct"], g["target_max_pct"], g["min_weeks"]) == (2, 5, 8) and len(g["by_week"]) == 3
+    (state / "analysis" / "latest.json").unlink()
+    assert db.build(state, cfg, load_rulebook(), now=now, live=False)["analysis"] is None

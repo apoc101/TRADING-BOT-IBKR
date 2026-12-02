@@ -90,3 +90,10 @@ check lives in `describe.py`; a test fails if its list of checks stops matching 
   15 minutes old.
 - If the bot stops running entirely, the page shows "No pass for N min" in market hours; it does not
   send an alert.
+
+## The go-live target
+
+The Overview page leads with "Target before real money": the average week after fees against the
+target band (2% to 5% a week, set by James on 2 Dec 2026). The numbers come from the post-day analyst
+(`analysis.go_live` in the data file, see `docs/post-day-analysis.md`), so the card updates once a day
+after the close and is hidden until the analyst has written it.

@@ -95,6 +95,14 @@ def make(folder: Path, today: str = "2026-12-18", seed: int = 7) -> Path:
     scan.loc[ok & rc & (scan["traded"] != "yes"), "opportunity"] = "1 reclaimed with a high score"
     scan.loc[scan["traded"] == "yes", "opportunity"] = "0 traded today"
     scan.sort_values(["live_score", "evening_score"], ascending=False).to_csv(folder / "days" / today / "scan.csv", index=False)
+    # the analyst's go-live gate (made-up numbers, same keys as analysis/latest.json)
+    (folder / "analysis").mkdir(exist_ok=True)
+    weeks = [dict(week_of=str(w.date()), trades=t, net_usd=n, net_pct=round(n / 1270 * 100, 2))
+             for w, t, n in zip(pd.date_range(end=today, periods=3, freq="W-MON"), (3, 2, 1), (14.10, -6.35, 9.20))]
+    (folder / "analysis" / "latest.json").write_text(json.dumps(dict(go_live=dict(
+        target_min_pct=2, target_max_pct=5, avg_weekly_net_pct=0.44, this_week_net_pct=0.72, weeks=3, min_weeks=8,
+        status="too early to judge (3 of 8 weeks)", passed=False, needed_usd_a_week=25.4, random_avg_weekly_net_pct=-0.12,
+        history_weekly_pct=0.02, by_week=weeks))))
     return folder
 
 

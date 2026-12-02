@@ -396,6 +396,40 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
   }
 
   // ---------- views ----------
+  // James's bar before real money: an average week on paper inside the target band, after fees
+  function goLive(d) {
+    const g = d.analysis?.go_live;
+    if (!g || g.target_min_pct == null) return "";
+    const lo = g.target_min_pct, hi = g.target_max_pct ?? lo, avg = g.avg_weekly_net_pct, wk = g.by_week || [];
+    const vals = [avg, g.this_week_net_pct, ...wk.map((w) => w.net_pct)].filter((x) => x != null);
+    const min = Math.min(0, ...vals) - 0.5, max = Math.max(hi + 1, ...vals) + 0.5, x = (v) => ((v - min) / (max - min) * 100).toFixed(2);
+    const state = g.passed ? ["up", "Target met"] : (g.weeks ?? 0) < (g.min_weeks ?? 0) ? ["muted", "Too early to judge"] : ["warn", "Not met yet"];
+    const short = (iso) => iso ? day(String(iso).slice(0, 10), { day: "numeric", month: "short" }) : "";
+    return `<section class="card" aria-label="Go-live target"><div class="ch"><h2>Target before real money</h2><span class="${state[0]}" style="font-weight:600">${state[1]}</span></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+        <b class="num ${cls(avg)}" style="font-size:34px;line-height:1.1">${avg == null ? "–" : pct(avg)}</b>
+        <span style="font-size:15px">a week on average after fees. Target: <b class="botc">${lo}% to ${hi}%</b> a week.</span></div>
+      <div role="img" aria-label="Average week ${avg == null ? "not known yet" : pct(avg)} against a target of ${lo}% to ${hi}%" style="position:relative;height:34px;margin-top:2px">
+        <div style="position:absolute;left:0;right:0;top:8px;height:10px;border-radius:5px;background:var(--track)"></div>
+        <div style="position:absolute;left:${x(lo)}%;width:${(x(hi) - x(lo)).toFixed(2)}%;top:8px;height:10px;background:var(--bot);opacity:.35"></div>
+        <div style="position:absolute;left:${x(0)}%;top:4px;height:18px;border-left:1px solid var(--ink-3)"></div>
+        ${avg == null ? "" : `<div style="position:absolute;left:calc(${x(avg)}% - 2px);top:2px;width:4px;height:22px;border-radius:2px;background:var(--ink)"></div>`}
+        <span class="num muted" style="position:absolute;left:${x(0)}%;top:22px;font-size:11px;transform:translateX(-50%)">0%</span>
+        <span class="num botc" style="position:absolute;left:${x(lo)}%;top:22px;font-size:11px;transform:translateX(-50%)">${lo}%</span>
+        <span class="num botc" style="position:absolute;left:${x(hi)}%;top:22px;font-size:11px;transform:translateX(-50%)">${hi}%</span>
+      </div>
+      <div class="tiles">
+        <div class="tile"><span>This week</span><b class="${cls(g.this_week_net_pct)}">${pct(g.this_week_net_pct)}</b></div>
+        <div class="tile"><span>Weeks counted</span><b>${g.weeks ?? 0} of ${g.min_weeks ?? "–"} needed</b></div>
+        <div class="tile"><span>Profit needed a week</span><b>${g.needed_usd_a_week == null ? "–" : money(g.needed_usd_a_week)}</b></div>
+        <div class="tile"><span>Random stocks</span><b class="${cls(g.random_avg_weekly_net_pct)}">${pct(g.random_avg_weekly_net_pct)} a week</b></div>
+      </div>
+      ${wk.length ? `<div class="tw"><table><thead><tr><th>Week of</th><th>Trades</th><th>Net</th><th>Return</th></tr></thead><tbody>${wk.slice(-8).reverse().map((w) =>
+        `<tr><td>${esc(short(w.week_of))}</td><td class="num">${w.trades ?? 0}</td><td class="num ${cls(w.net_usd)}">${money(w.net_usd, true)}</td><td class="num ${cls(w.net_pct)}">${pct(w.net_pct)}${w.net_pct != null && w.net_pct >= lo ? ` <span class="up" aria-label="met the target">✓</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      <span class="note">${g.status ? esc(g.status[0].toUpperCase() + g.status.slice(1)) + ". " : ""}A week with no trades counts as 0%.${g.history_weekly_pct != null ? ` For scale, this rule made about ${pct(g.history_weekly_pct, 2, false)} a week in the 10-year test.` : ""} Updated after each day's close.</span>
+    </section>`;
+  }
+
   function overview(d) {
     const a = d.sleeves.reclaim70, b = d.sleeves.random, pos = (d.positions || []).filter((p) => p.sleeve === "reclaim70"), rpos = (d.positions || []).filter((p) => p.sleeve !== "reclaim70");
     const gap = a.return_pct - (b?.return_pct ?? 0), sc = d.scores, out = outcomes(d);
@@ -408,6 +442,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       <div class="card kpi"><span class="lbl">Open risk</span><b>${money(a.open_risk)}</b><small>to stop on ${a.open} position${a.open === 1 ? "" : "s"}</small></div>
       <div class="card kpi"><span class="lbl">Vs random benchmark</span><b class="botc">${(gap > 0 ? "+" : gap < 0 ? "-" : "") + Math.abs(gap).toFixed(2)} pts</b><small>bot ${pct(a.return_pct)} · random ${pct(b?.return_pct)}</small></div>
     </section>
+    ${goLive(d)}
     ${lv ? oppCard(d, lv, 8) : ""}
     <div class="cols">
       <div class="stack">
