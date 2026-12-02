@@ -319,6 +319,24 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         except Exception as e:  # noqa: BLE001 - a malformed scan file must not take the dashboard down
             scan = dict(error=f"{type(e).__name__}: {e}"[:200])
 
+    # the scoring system in words, rebuilt from the live settings; remembers when it last changed
+    scoring = None
+    try:
+        from tradebot.scoring.describe import describe
+        scoring = describe(rules, cfg)
+        prev = {}
+        pf = state / "dashboard" / "data.json"
+        if pf.exists():
+            try:
+                prev = (json.loads(pf.read_text()).get("scoring") or {})
+            except (json.JSONDecodeError, OSError):
+                prev = {}
+        same = prev.get("fingerprint") == scoring["fingerprint"]
+        scoring["changed_at"] = prev.get("changed_at") if same else (pd.Timestamp.now(tz="UTC").isoformat() if prev.get("fingerprint") else None)
+        scoring["first_seen_at"] = prev.get("first_seen_at") or pd.Timestamp.now(tz="UTC").isoformat()
+    except Exception as e:  # noqa: BLE001 - never lose the dashboard over the description
+        scoring = dict(error=f"{type(e).__name__}: {e}"[:200], checks=[])
+
     runs = workflow_runs() if live else []
     return clean(dict(
         version=1, generated_at=pd.Timestamp.now(tz="UTC").isoformat(), log_day=log_day,
@@ -334,7 +352,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                    score_source=str(cfg["strategy"].get("score_source", "evening")), size_cap_pct=round(cfg["orders"]["displayed_size_cap"] * 100),
                    quote_max_age_s=cfg["orders"]["quote_max_age_s"], excluded=rules["universe"]["excluded_symbols"]),
         sleeves=sleeves, positions=pos_out, trades=tr_out[-200:], equity=equity, pairs=pairs[-100:],
-        scores=scores, scan=scan, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed, passes=passes_today),
+        scores=scores, scan=scan, scoring=scoring, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed, passes=passes_today),
         safety_events=safety_events[-40:], verdict_trades=30, pass_mark_pct=rules.get("pass_marks", {}).get("min_avg_profit_per_trade_pct", 0.5),
         reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
     ))

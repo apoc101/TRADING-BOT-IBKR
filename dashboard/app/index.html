@@ -171,7 +171,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
   .kpi:last-child { grid-column: 1 / -1; }
   .tabs { display: flex; position: fixed; inset: auto 0 0 0; z-index: 5; background: var(--sunk); border-top: 1px solid var(--line-2);
     padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
-  .tabs a { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; min-height: 44px; font-size: 11px; font-weight: 600; color: var(--ink-3); text-decoration: none; }
+  .tabs a { min-width: 0; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; min-height: 44px; font-size: 11px; font-weight: 600; color: var(--ink-3); text-decoration: none; }
   .tabs a[aria-current="page"] { color: var(--bot-ink); }
   .hide-s { display: none; }
 }
@@ -209,9 +209,10 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     overview: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     scanner: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     trades: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>',
+    scoring: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
-  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["safety", "Safety", "Safety"]];
+  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
   let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today" };
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
 
@@ -502,6 +503,45 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
         : `<p class="empty">No closed trades yet. The 10-year test made about 20 trades a year, so expect one or two a month.</p>`}</section>`;
   }
 
+  function scoring(d) {
+    const sg = d.scoring;
+    if (!sg || !sg.checks?.length) return header("How stocks are scored", "The description appears after the bot's next run.", d) + (sg?.error ? `<div class="banner bad">${esc(sg.error)}</div>` : sg?.note ? `<div class="banner sample">${esc(sg.note)}</div>` : "");
+    const live = sg.score_source === "live", lv = liveScan(d), total = sg.total || 100;
+    // today's spread of scores, from the scan when there is one
+    const vals = lv ? lv.rows.map((r) => live ? r.l : r.e).filter((x) => x != null) : (d.scores?.top || []).map((r) => r.score);
+    const bands = [[90, 101, "90+"], [80, 90, "80s"], [70, 80, "70s"], [60, 70, "60s"], [50, 60, "50s"], [0, 50, "under 50"]].map(([lo, hi, l]) => ({ l, lo, n: vals.filter((x) => x >= lo && x < hi).length }));
+    const bmax = Math.max(1, ...bands.map((b) => b.n));
+    return header("How stocks are scored", `Every stock gets a score out of ${total} from ${sg.checks.length} checks. This page is built from the bot's own settings on every run.`, d) + `
+    <section class="kpis" aria-label="The bar">
+      <div class="card kpi"><span class="lbl">Score needed to buy</span><b class="botc">${sg.threshold} <span style="font-size:16px;color:var(--ink-3)">of ${total}</span></b><small>on the ${live ? "live" : "evening"} score</small></div>
+      <div class="card kpi"><span class="lbl">Score in use</span><b>${live ? "Live" : "Evening"}</b><small>${live ? "recalculated every 15 minutes" : "from yesterday's close"}</small></div>
+      <div class="card kpi"><span class="lbl">Clearing the bar now</span><b>${lv ? (live ? lv.live_qualifying : lv.evening_qualifying) : (d.scores?.qualifying ?? "–")}</b><small>of ${lv ? lv.stocks : d.scores?.eligible ?? "–"} stocks${lv ? " · " + hm(lv.as_of) + " UK" : ""}</small></div>
+      <div class="card kpi"><span class="lbl">Last changed</span><b style="font-size:20px">${sg.changed_at ? fmt(sg.changed_at, UK, { day: "numeric", month: "short" }) : "No change"}</b><small>${sg.changed_at ? "at " + hm(sg.changed_at) + " UK" : "since " + fmt(sg.first_seen_at, UK, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small></div>
+    </section>
+    ${sg.caveat ? `<div class="banner sample">${esc(sg.caveat)}</div>` : ""}
+    <div class="cols">
+      <div class="stack">
+        <section class="card"><div class="ch"><h2>The ${sg.checks.length} checks</h2><span>${total} points in all</span></div>
+          <div class="meter" style="height:14px;display:flex;gap:2px;background:transparent" role="img" aria-label="Share of the score each check carries">${sg.checks.map((c, i) => `<i title="${esc(c.name)}: ${c.points}" style="flex:${c.points};border-radius:3px;opacity:${1 - i * 0.1}"></i>`).join("")}</div>
+          ${sg.checks.map((c) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-top:14px;border-top:1px solid var(--line-2)">
+            <h2 style="font-size:15px">${esc(c.name)}</h2><b class="num botc" style="font-size:15px">${c.points} pts</b>
+            <span class="muted" style="grid-column:1/-1;font-size:13px">${esc(c.plain)}</span>
+            ${c.parts.map((p) => `<span style="font-size:14px">${esc(p.text)}</span><span class="num muted" style="font-size:13px;text-align:right">${c.parts.length > 1 ? "+" + p.points : ""}</span>`).join("")}</div>`).join("")}
+          <span class="note">Each line is all or nothing: a stock either earns those points or it doesn't.</span></section>
+      </div>
+      <div class="stack">
+        <section class="card"><div class="ch"><h2>Scores right now</h2><span>${lv ? "as of " + hm(lv.as_of) + " UK" : "last night's close"}</span></div>
+          ${vals.length ? `<div class="why">${bands.map((b) => `<div class="r"><span>${b.l}</span><b class="num">${b.n}</b><div class="meter"><i class="${b.lo >= sg.threshold ? "" : "w"}" style="width:${b.n / bmax * 100}%;${b.lo >= sg.threshold ? "" : "background:var(--track);border:1px solid #3A4452"}"></i></div></div>`).join("")}</div>
+            <span class="note">Blue bands clear the ${sg.threshold}-point bar. <a href="#scanner">See every stock on the Scanner.</a></span>` : `<p class="empty">Scores appear after the first run of the day.</p>`}</section>
+        <section class="card"><div class="ch"><h2>When scores are worked out</h2></div>
+          ${(sg.timing || []).map((t) => `<div class="lim"><div class="row"><span style="font-weight:600">${esc(t.name)}</span>${t.used ? `<span class="up" style="font-weight:600;font-size:13px">Used for buying</span>` : `<span class="muted" style="font-size:13px">Shown for comparison</span>`}</div><span class="note" style="font-size:13px">${esc(t.text)}</span></div>`).join("")}</section>
+        <section class="card"><div class="ch"><h2>Which stocks get a score</h2></div>
+          <div class="log">${(sg.eligibility || []).map((e) => `<div><span class="ic up">✓</span><p>${esc(e)}</p></div>`).join("")}</div></section>
+        ${sg.after_score ? `<section class="card"><div class="ch"><h2>A high score is not a buy</h2></div><p style="margin:0;font-size:14px">${esc(sg.after_score)}</p><a href="#scanner" style="font-size:14px">See which stocks are closest right now</a></section>` : ""}
+      </div>
+    </div>`;
+  }
+
   function safety(d) {
     const a = d.sleeves.reclaim70, b = d.sleeves.random, h = a.halt, runs = d.bot?.runs || [], done = runs.filter((r) => r.status === "completed");
     const ok = done.filter((r) => r.conclusion === "success").length, last = d.bot?.last_pass_at, mins = last ? Math.round((Date.now() - new Date(last)) / 60000) : null;
@@ -545,7 +585,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     $("#nav").innerHTML = VIEWS.map((x) => link(x, false)).join("");
     $("#tabs").innerHTML = VIEWS.map((x) => link(x, true)).join("");
     if (!d) return;
-    const body = { overview, scanner, trades, safety }[v](d);
+    const body = { overview, scanner, trades, scoring, safety }[v](d);
     $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + body;
     document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, val] = b.dataset.set.split(":"); ui[k] = val; store.set("ui", JSON.stringify(ui)); render(); }));
   }

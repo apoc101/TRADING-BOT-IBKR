@@ -73,6 +73,14 @@ exists and falls back to the evening `scores.csv` when it does not.
 - **Scanner**: every scanned stock with filter chips, live score and its change since last night.
 - Which score gates a buy comes from `strategy.score_source` in `config/paper.yaml` (`live` or `evening`).
 
+## The Scoring page
+
+Describes the score in plain English: the seven checks with their points, the bar to buy, which score
+is in use (live or evening), which stocks get scored, and today's spread of scores. It is built on
+every bot pass by `tradebot.scoring.describe` from `config/rulebook.yaml` and `config/paper.yaml`, so
+a changed weight, band or threshold appears by itself, with the time it changed. The wording of each
+check lives in `describe.py`; a test fails if its list of checks stops matching `engine.py`.
+
 ## Known gaps
 
 - Read-only. There is no pause or kill button yet; that belongs with the overseer.
