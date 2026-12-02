@@ -222,3 +222,23 @@ Reclaim under 50: -0.12% before fees (score sorts it). Reclaim 70+ ~20 trades/yr
 2025 -0.43%. RSI bounce wins 46%, ~15k signals/yr, loses before fees in every band. Only 2.5%+ range days
 were downloaded, so calm-day RSI signals are missing. Conclusion: drop RSI bounce; reclaim 70+ is break-even,
 worth only as a paper-trading variant.
+
+## 14. Volatility arbitrage: index ETFs, stocks and stock options (2 Dec 2026)
+
+`research/volarb/` (1 download, 2 index signals, 3 stock signals, 4 stock option straddles). Signals at the
+close, trade next open, 0.1% a side (3% of premium for options). Holdout after 21 Nov 2025 untouched.
+Doc: https://claude.ai/artifact/GLL2L7km6fLLSXMGRNGFaJ
+
+- Index, short-vol ETP held only when VIX < VIX3M and VIX > 10-day realised: -0.5x 16.1%/yr, worst fall -33%,
+  Sharpe 0.69, +1.4%/trade, 184 trades 2011-Nov 2025 (always short -0.5x: 12.7%, -68%; SPY 13.7%, -32%, 0.85).
+  16% in both design (2011-18) and check (2019-25); random timing median 9% / 3%. Alpha vs SPY 5%/yr, t = 0.9;
+  gone at 0.3% a side. -1x: 29%/yr, -57%. 2024 +2%, 2025 -13%.
+- Timing SPY/SSO/UPRO with the same signals: below buy-and-hold in every version.
+- Stocks (694, 2016-Nov 2025): own-volatility spike (5-day vs 60-day, 2x/3x, with or without an 8% drop) adds
+  nothing over a random stock the same day. Market fear (VIX > VIX3M) + 8% drop, 5-day hold: +0.5% (2016-20),
+  +3.0% (2021-25) net, but 182 fear days in ~5 episodes and the 10-day hold lost in 2016-20. Low-vol 30: 9-11%/yr.
+- Stock options (Alpaca bars, 40 stocks, Mar 2024-Nov 2025, 759 one-month ATM straddles): IV 28.9% vs 27.8%
+  realised; buying loses 5% of premium, wins 38%; IV/RV ratio does not sort outcomes; one straddle ~$925.
+
+Conclusion: no credible edge after costs; not plugged into the paper trader. Timed short vol is the near miss
+(real timing value, no proven edge over SPY, and UK retail access to SVXY unconfirmed).
