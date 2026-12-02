@@ -97,9 +97,16 @@ def shares_for(price: float, shown: int | None, cfg: dict, mult: float = 1.0) ->
     return n, None
 
 
-def fee(shares: int, price: float, cfg: dict) -> float:
+def fee(shares: int, price: float, cfg: dict, side: str = "buy") -> float:
+    """Estimated IBKR Tiered cost of one order: commission (per share, with a minimum and a cap),
+    exchange and clearing fees per share, and on sells the regulatory fees."""
     r = cfg["risk"]
-    return min(max(shares * r["fee_per_share_usd"], r["fee_min_usd"]), shares * price * r["fee_max_pct"] / 100)
+    value = shares * price
+    cost = min(max(shares * r["fee_per_share_usd"], r["fee_min_usd"]), value * r["fee_max_pct"] / 100)
+    cost += shares * (r.get("exchange_per_share_usd", 0) + r.get("clearing_per_share_usd", 0))
+    if side == "sell":
+        cost += value * r.get("sec_fee_pct", 0) / 100 + shares * r.get("finra_taf_per_share_usd", 0)
+    return cost
 
 
 def halt_check(day_start: float, realised_today: float, open_risk: float, new_risk: float, cfg: dict) -> str | None:
