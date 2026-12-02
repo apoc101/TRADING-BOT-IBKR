@@ -480,3 +480,16 @@ Costs with 0.10% slippage a side: 0.26% a round trip at £1,000, 0.41% at £300.
 picked on full-period beta, so results are flattered if anything.
 
 Conclusion: bigger moves, same coin flip. The best cell is a tenth to a quarter of the cost. FAIL.
+
+### 14k. Split and corporate-action check on the stat arb data (2 Dec 2026)
+
+Prompted by another thread finding the 5-minute archive is not split-adjusted (128 splits).
+- All multi-day stat arb results (14 to 14g, 14i) use the Alpaca daily panel downloaded with adjustment=all,
+  which is split and dividend adjusted (TSLA Aug 2020 and NVDA Jun 2024 checked: no jump).
+- The intraday tests (14h, 14j) use unadjusted bars only inside one session, so splits cannot enter.
+- The daily panel does hold seven corporate-action artefacts that Alpaca's adjustment misses (spin-offs and
+  reused tickers): UA 8 Apr 2016, WRK 16 May 2016, EVHC 2 Dec 2016, TGNA 1 Jun 2017, EQT 13 Nov 2018,
+  ARNC 1 Apr 2020, RTX 3 Apr 2020. None of the 9,393 trades of the main candidate (quiet peer bounce) touches
+  one; edge unchanged at +0.176 / +0.150. One ARNC trade with a false -89% sits in the 10 and 20 day
+  "crowded day" cells of 14f, which understates those design-period cells by about 0.15 points.
+Nothing reported changes. Any future daily work on this panel should drop those seven stock-days.
