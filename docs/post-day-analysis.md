@@ -1,0 +1,68 @@
+# Post-day analysis
+
+Added 2 Dec 2026. After each US session a job measures the bot, records what it could learn from, and
+re-tests the rules. Code: `src/tradebot/analyst`. Settings: `config/analyst.yaml`. Fees are IBKR Tiered
+everywhere, plus a 0.10% spread.
+
+## Why it is built this way
+
+The strategy buys one or two stocks a month. Any system that "learns" from that many trades learns luck.
+Flexible models (boosted trees and similar) were tried on 2 Dec 2026 and shrank badly on unseen years.
+So the analyst does three things differently:
+
+1. **More examples.** Each day several S&P 500 stocks make the reclaim pattern at some score. All of them
+   are replayed with the bot's exits, traded or not, with a random stock bought at the same time beside
+   each. That is around 40 labelled examples a month instead of two, each with what the bot knew at the
+   time: evening and live score, depth and length of the drop, relative volume, the gap at the open, the
+   stock's and the market's move, time of day, liquidity, and what the live bot did and why.
+2. **Out-of-sample checks only.** A setting is judged on data it was not chosen from: year by year
+   (walk-forward), and on the latest 24 months, which are kept out of the search.
+3. **Proposals, not changes.** The analyst never edits `config/paper.yaml`. A change is proposed only if
+   every guard rail passes, and James approves it before a pull request applies it.
+
+## What runs each night
+
+`python -m tradebot.analyst.run --state paper-log` (workflow `post-day-analysis.yml`, about 20 minutes
+after the close, started by the dashboard Worker's timer; Alpaca's free plan holds the last 15 minutes back).
+
+- **Scorecard:** each sleeve's balance and results, the strategy against its matched random trades pair
+  by pair (30 pairs before a verdict), passes that did not run, skip and rejection reasons, fill quality.
+- **Signal ledger:** `analysis/signals.csv` on `paper-log`, one row per signal (rule `reclaim`, plus the
+  older `dip` rule for data), with features, every exit's result, the cost and the random stock's result.
+  A day missed is filled in on the next run.
+- **Learning loop** on the 4,672 reclaims of the 10-year test (`data/reference/reclaim_history.csv`) plus
+  the ledger:
+  - walk-forward: each year from 2019, the best of 192 settings (score cut-off, exit style, time window)
+    picked from earlier years only, against simply keeping the current rule;
+  - challenger: the best setting found without the latest 24 months, then checked on them;
+  - drift: is the live rule's result in line with its history (needs 20 signals);
+  - features: which logged features line up with results, with a 90% range (needs 100 signals);
+  - a small ridge model on those features, trained on earlier months and tested on the next (needs 300
+    signals), report-only.
+
+## Guard rails (all must pass before a proposal)
+
+150+ trades in the search period, 60+ in the 24 unseen months, profitable there after costs, better than
+the current rule by 0.10 points a trade, a 90% bootstrap chance that it really is better, better in 2 of
+the last 3 years, and re-tuning must have beaten the current rule in the walk-forward. On 2 Dec 2026 the
+last one fails: re-tuning each year made -0.04% a trade against +0.13% for leaving the rule alone.
+
+## Output (branch `paper-log`)
+
+- `analysis/report.md` and `days/<date>/analysis.md`: the night's report (also on the workflow run page)
+- `analysis/latest.json`: the same as data; the dashboard file carries it under `analysis`
+- `analysis/proposals.json`: proposals and their status (`awaiting James`)
+- `analysis/signals.csv`: the ledger
+
+## Adding a strategy later
+
+Add its signal to `RULES` in `shadow.py` and it is recorded from that day. To have the learning loop judge
+it, give it a history file with the same columns and its own `current` and `grid` block.
+
+## Limits
+
+- The history carries only score and time of day; the richer features exist from 2 Dec 2026 onward.
+- The 10-year test scored stocks the evening before; the live bot trades on live scores. The ledger logs
+  both so they can be compared once there are enough signals.
+- Shadow results assume a fill at the next bar's open, less costs. Real fills are compared with that
+  (`fill_vs_model_pct`) whenever the bot trades.

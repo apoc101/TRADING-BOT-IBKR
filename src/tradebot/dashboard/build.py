@@ -355,7 +355,17 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         scores=scores, scan=scan, scoring=scoring, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed, passes=passes_today),
         safety_events=safety_events[-40:], verdict_trades=30, pass_mark_pct=rules.get("pass_marks", {}).get("min_avg_profit_per_trade_pct", 0.5),
         reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
+        analysis=read_analysis(state),
     ))
+
+
+def read_analysis(state: Path) -> dict | None:
+    """The post-day analyst's latest result (docs/post-day-analysis.md), or None before its first run."""
+    f = state / "analysis" / "latest.json"
+    try:
+        return json.loads(f.read_text()) if f.exists() else None
+    except (json.JSONDecodeError, OSError):
+        return None
 
 
 def reason_key(why) -> str:
