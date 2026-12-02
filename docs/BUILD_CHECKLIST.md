@@ -7,8 +7,8 @@ Target: forward test on Alpaca data over the next few months, then IBKR paper,
 then live with £500 to £1k between late Feb and late May 2027.
 
 **Where we are now:** Stage 2. The Alpaca paper trader (VWAP reclaim plus a random
-benchmark, with the AXIOM safeguards) is built in PR #4 and starts as soon as James
-adds the repo secrets and merges it. The after-close email task already reads its log.
+benchmark, with the AXIOM safeguards) is merged and set up,
+waiting for its first scheduled run. The after-close email task already reads its log.
 The dashboard is live. GitHub's 15-minute schedule had not fired yet as of 6:27 PM UK.
 
 ## Waiting on James
