@@ -8,13 +8,13 @@ then live with £500 to £1k between late Feb and late May 2027.
 
 **Where we are now:** Stage 2. The Alpaca paper trader (VWAP reclaim plus a random
 benchmark, with the AXIOM safeguards) is built in PR #4 and starts as soon as James
-adds the repo secrets and merges it. The after-close email task already reads its log,
-and the dashboard is built in PR #5 waiting on Cloudflare setup.
+adds the repo secrets and merges it. The after-close email task already reads its log.
+The dashboard is live. GitHub's 15-minute schedule had not fired yet as of 6:27 PM UK.
 
 ## Waiting on James
 
-- [ ] Add the Alpaca keys as repo secrets and merge PR #4 to start the paper trader
-- [ ] Dashboard: merge PR #5, create a free Cloudflare account, add repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and DASHBOARD_PASSWORD, then run the "Deploy dashboard" workflow
+- [x] Add the Alpaca keys as repo secrets and merge PR #4 to start the paper trader
+- [x] Dashboard: merge PR #5, create a free Cloudflare account, add repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and DASHBOARD_PASSWORD, then run the "Deploy dashboard" workflow
 - [ ] Merge PR #1 in this repo
 - [ ] Merge PR #3 (Alpaca history test code, built on PR #1)
 - [ ] Create the private repo `trading-bot-vault` (Obsidian vault)
@@ -76,8 +76,14 @@ and the dashboard is built in PR #5 waiting on Cloudflare setup.
 - [ ] Enforce the rulebook's 10% drawdown pause and 15% stop in the paper trader, plus the 5% bad-week limit: built in PR #7 (2 Dec), waiting on merge
 - [ ] Alert emails sent from the server
 - [x] Phone-friendly dashboard of trades, positions and opportunities
+  - **Live 2 Dec** as "Bot desk" at https://bot-dashboard.apocf1modding.workers.dev (password; PRs #5 and #6 merged). Tabs: Overview, Scanner, Performance, Safety.
   - Built in PR #5 (2 Dec): "Bot Control Room", PC-first web app that reflows for phone, installable on Windows and iPhone; free Cloudflare Worker behind a password; read-only (kill switch comes with the overseer). Setup in docs/dashboard.md. Preview: https://claude.ai/artifact/JDLwLF7JCgXNc7dzFegoNr
 - [ ] Rejection log shown on the dashboard
+- [ ] Dashboard pause and close-all controls (with the overseer)
+- [ ] Dashboard CSV download
+- [ ] Score breakdown per stock on the dashboard
+- [ ] Push alerts to phone
+- [ ] App Store wrapper for the dashboard
 
 ## Stage 5: IBKR paper trading
 
@@ -108,3 +114,4 @@ The Stage 2 safeguards and these rules came from the AXIOM code review
 - 2 Dec 2026: Alpaca paper trader built (PR #4) with six of the seven safeguards; GitHub Actions chosen as the server for now; after-close email task scheduled; IEX quote freshness tested on the live feed.
 - 2 Dec 2026: dashboard (Bot Control Room) built in PR #5; drawdown pause and 15% stop flagged as not yet enforced.
 - 2 Dec 2026: PR #7 adds the 5% bad-week, 10% pause and 15% stop limits to the paper trader.
+- 2 Dec 2026: dashboard live on Cloudflare (PRs #5 and #6 merged); follow-up dashboard items listed in Stage 4.
