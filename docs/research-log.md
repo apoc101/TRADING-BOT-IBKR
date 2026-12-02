@@ -242,3 +242,29 @@ Doc: https://claude.ai/artifact/GLL2L7km6fLLSXMGRNGFaJ
 
 Conclusion: no credible edge after costs; not plugged into the paper trader. Timed short vol is the near miss
 (real timing value, no proven edge over SPY, and UK retail access to SVXY unconfirmed).
+
+### 14-vol round 2: earnings split, peer groups, sector fear and account simulation (2 Dec 2026)
+
+`research/volarb/5_round2.py` (30 signals) and `6_account_sim.py`. Real earnings dates: SEC 8-K item 2.02 filing
+dates for 515 current S&P 500 / Nasdaq 100 names, 2015 to Aug 2025 (project files
+reference-data/earnings_dates_2015_2025.csv, from github AlbertPerez7/stocks-earnings-dates); delisted names use a
+3-sigma, double-volume day as the stand-in. 694 stocks incl. delisted, 0.1% a side, periods 2016-2020 / 2021-Jul 2025.
+Peers = same sector and same size third (value traded).
+
+Per trade (net, and edge over the average stock bought the same day):
+- Drop 8% in 5 days, no earnings behind or due: 5d +0.69% / +0.99% (edge +0.48 / +0.35); with earnings -0.18% / +0.39%
+  (edge -0.08 / -0.03). The earnings split is worth about half a point.
+- 8% behind sector-and-size peers, no earnings: 5d +1.68% / +0.45%, 10d +2.79% / +0.91% (edge fades from +1.25 to +0.34).
+- Own vol 2x peers (stock-specific shock) + 8% behind peers: edge ~0 / +0.3. Sector vol 2x: no edge beyond market fear.
+- Fear day (VIX > VIX3M) + drop 8%, no earnings: 5d +0.95% / +3.15%.
+- Squeeze breakout, 20-day highs, VIX 20% above average, earnings run-up, post-earnings jumps and falls: no edge.
+
+£1,000 account, 3 slots, IBKR $0.35 minimum, 60 random-pick runs (median yearly return, 2016-20 / 2021-Jul25; SPY 15.6% / 14.1%):
+- No-earnings dip, 10d: -6.2% / +10.8%, worst fall -77% / -50%; beats random stocks on the same days in 13% / 67% of runs.
+- Behind peers, 10d: +6.3% / +11.9%, worst fall -70% / -53%; beats random in 43% / 80%.
+- Fear day dip, 5d: +0.8% / +12.1%, worst fall -50% / -20%, 23 / 12 trades a year; beats random in 92% / 100%.
+- $1 minimum fee turns every frequent rule negative.
+
+Conclusion: the pooled per-trade averages pass the +0.5% mark, but they are carried by days when hundreds of stocks
+signal at once; a three-slot account does not capture them, loses to SPY in both periods and falls 50%+.
+No rule goes to paper trading. Useful as filters for the bot: skip dips with earnings behind or due.
