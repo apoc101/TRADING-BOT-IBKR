@@ -375,3 +375,29 @@ one trade per stock at a time, fixed 5, 10 or 20 day holds. Edge over the averag
 Conclusion: the edge sits in a handful of market-stress days a year. It passes the per-trade mark there
 (+0.75 to +1.2%) but cannot be harvested by a small three-slot account on its own. Possible use: a switch on
 top of an always-invested core, or a regime input for the daily volatility model.
+
+### 14g. Index core plus stress-day bounces (2 Dec 2026, IBKR tiered fees)
+
+`13_core_overlay.py` (`out/core_overlay.csv`), `14_vix_switch.py` (`out/vix_switch.csv`). The account holds SPY,
+and on stress days swaps a slice per free slot into a quiet peer-bounce stock for H days, then back to SPY.
+Cash-account rule applied (sale money usable next day). Stocks drawn at random from the day's signals, 30 runs;
+control = random universe stocks on the same days. Per cent a year, median run, £1,000 account, three slots.
+
+| Stress switch, hold | Design: strategy / control / SPY | Check: strategy / control / SPY | Switches a year |
+| --- | --- | --- | --- |
+| 25+ signals, 5 days | 16.7 / 15.0 / 18.2 | 11.3 / 10.1 / 9.9 | 9 |
+| 25+ signals, 20 days | 15.1 / 13.6 / 18.2 | 12.4 / 9.5 / 9.9 | 6 to 8 |
+| SPY vol top 15%, 10 days | 28.2 / 23.5 / 18.2 | 6.3 / 7.4 / 9.9 | 10 to 18 |
+| VIX 30+, 5 days | 14.1 / 14.4 / 18.2 | 13.0 / 8.7 / 9.8 | 10 |
+| VIX 30+, 10 days | 23.4 / 19.2 / 18.2 | 7.9 / 7.0 / 9.8 | 7 to 9 |
+| Any signal day, 5 days | 9.0 / -0.9 / 18.2 | -21.7 / -15.4 / 9.9 | 105 |
+
+- Single runs range about 6 to 23%/yr around those medians: with three slots and ~10 trades a year, which
+  names are drawn matters more than the rule. Worst falls match or exceed SPY's (-35 to -45% vs -34% in design).
+- The signal stocks beat the random-stock control by about 1.5 to 4 points a year in most rows, so the
+  selection edge is there, but no switch beats SPY in both periods; which hold wins flips between periods.
+- The volatility thread's rebuild (real earnings filter, VIX 30+) found the same shape: SPY core 15.8 / 18.0
+  vs SPY 15.3 / 13.9 with deeper falls.
+
+Conclusion: about level with the index, not clearly better. Not a real-money strategy at this account size.
+Fit for a free paper sleeve only.
