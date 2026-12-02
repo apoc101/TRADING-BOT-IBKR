@@ -1,0 +1,65 @@
+# Live paper trading on Alpaca
+
+Started 2 Dec 2026. The aim is to prove the plumbing before IBKR: orders, fills, safety limits,
+logs and the daily emails. It is not a strategy search; that stays in backtests (a month of paper
+trading is about 20 days of evidence).
+
+## What runs
+
+`python -m tradebot.paper.run --state paper-log`, once every 15 minutes in US market hours, from
+GitHub Actions (`.github/workflows/paper-trader.yml`). Settings: `config/paper.yaml`.
+
+Two sleeves, each with its own bot-tracked USD balance (~1,000 GBP), daily loss halt and limits,
+sharing the one Alpaca paper account:
+
+- **reclaim70**: VWAP reclaim with an evening score of 70+. A 15-minute close 2.5%+ below the
+  session VWAP (10:15 New York or later), then the first close back at or above it (bar starting
+  15:00 at the latest); buy at the next pass. Stop 4% down, resting at Alpaca between passes. At
+  +1.5% the ratchet starts: the stop steps up 0.5 points with each 15-minute close, never down. A
+  bar that touches +1.5% but closes below it sells. Everything is sold from 15:45. In the 10-year
+  test this was about break-even after fees, on ~20 trades a year, so expect 1 or 2 a month.
+- **random**: the matched benchmark. Each time reclaim70 buys, it buys a random eligible stock in
+  the same price band and liquidity fifth, at the same pass, same size and same exits. Seeded by
+  date and symbol, so a pick can be reproduced.
+
+## Safeguards (AXIOM review, approved 2 Dec 2026)
+
+- No invented fills: prices recorded are Alpaca's fills only. With no fresh quote (over 60s old),
+  the order is logged `unresolved`; an unfilled limit order is cancelled after 30s and logged `unfilled`.
+- Buys are limit orders at the ask (+0.1% so a one-cent move doesn't miss), sells at the bid. The free
+  IEX quote is often wider than the market (a third of S&P 500 names showed spreads over 1% on 2 Dec);
+  then the limit is the last IEX trade +0.2%, and with no fresh trade the order is unresolved.
+- Daily loss halt: no new trade if realised losses today plus the planned risk (4% stop) on open trades
+  and the new one would pass 2% of the day's starting balance. At ~1,270 USD and 500 USD trades that
+  means one open trade at a time.
+- Size cap: at most 10% of the shares shown on the IEX quote (IEX shows less than the whole market).
+- Every skipped signal and refused order is logged with its reason.
+- Settled cash only (T+1), and the rulebook's position and new-trade limits for the account size.
+- IBKR fixed-pricing fees (0.005 USD a share, 1 USD minimum) are deducted from each trade's P&L,
+  because Alpaca paper charges none.
+- Never TJX.
+
+## Data, and how it was checked against the live feed (2 Dec 2026)
+
+- Scores: rulebook v1 engine on two years of Alpaca daily bars, worked out on the first pass each day.
+- VWAP: consolidated (SIP) 15-minute bars; the free plan holds back the latest 15 minutes, so the
+  newest bar comes from IEX and is compared with the SIP VWAP so far.
+- IEX quote age across the S&P 500: median 4s, 95% under 40s, so the 60s stale limit drops ~2%.
+
+## The log
+
+Branch `paper-log` (written by the workflow):
+
+- `days/<date>/events.jsonl`: every decision, order, fill and error, with reasons
+- `days/<date>/summary.md`: balances, trades, open positions, signal and rejection counts
+- `days/<date>/scores.csv`: the evening scores used that day
+- `trades.csv`: every closed trade; `state.json`: open trades
+
+## Setup
+
+Repo secrets `APCA_API_KEY_ID` and `APCA_API_SECRET_KEY` (the Alpaca paper keys). Merge to `main`
+for the schedule to start; "Run workflow" on the Actions tab runs one pass by hand.
+
+Known limits: GitHub schedules can start several minutes late, so a pass may act one bar late
+(allowed, and logged as `late`). A missed 15:45 pass is covered by an extra pass at :54; a position
+still open at the next pass is sold and logged as an error. Use `--dry-run` to decide without orders.

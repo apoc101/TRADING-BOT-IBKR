@@ -1,0 +1,404 @@
+"""One pass of the paper trader. Run it every 15 minutes in US market hours (GitHub Actions does).
+
+Each pass: work out the evening scores (first pass of the day), check every open trade (stop filled?
+ratchet? 15:45 sale?), then look for fresh VWAP reclaims and trade them, with a matched random entry
+beside each. Every decision is written to <state>/days/<date>/events.jsonl with its reason; closed
+trades go to <state>/trades.csv; <state>/days/<date>/summary.md is rewritten every pass.
+
+Usage: python -m tradebot.paper.run --state paper-log [--dry-run]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import traceback
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+from tradebot.config import load_rulebook
+from tradebot.paper import logic, scores
+from tradebot.paper.alpaca import Alpaca, AlpacaError
+
+NY = "America/New_York"
+ROOT = Path(__file__).resolve().parents[3]
+TRADE_COLS = ["sleeve", "symbol", "date", "entry_time", "entry_price", "qty", "entry_method", "exit_time",
+              "exit_price", "exit_reason", "gross_usd", "fees_usd", "net_usd", "score", "matched_to"]
+
+
+class Trader:
+    def __init__(self, state: Path, alp: Alpaca, cfg: dict, rules: dict, dry_run: bool = False, now=None):
+        self.state, self.alp, self.cfg, self.rules, self.dry = state, alp, cfg, rules, dry_run
+        self.now = (now or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
+        self.today = self.now.normalize().tz_localize(None)
+        self.day_dir = state / "days" / self.today.date().isoformat()
+        self.day_dir.mkdir(parents=True, exist_ok=True)
+        sp = state / "state.json"
+        self.st = json.loads(sp.read_text()) if sp.exists() else {"positions": [], "date": None, "traded": []}
+        if self.st["date"] != self.today.date().isoformat():
+            self.st.update(date=self.today.date().isoformat(), traded=[], seen=[])
+        self.st.setdefault("seen", [])
+        tp = state / "trades.csv"
+        self.trades = pd.read_csv(tp) if tp.exists() else pd.DataFrame(columns=TRADE_COLS)
+        s = cfg["strategy"]
+        self.minute = (self.now - self.now.normalize()).total_seconds() / 60 - 570    # minutes since 09:30
+        self.last_done = int(self.minute // s["bar_minutes"]) - 1                      # last completed bar
+
+    # --- records ------------------------------------------------------------------
+    def log(self, kind: str, **f) -> None:
+        f = {"time": pd.Timestamp.now(tz=NY).strftime("%H:%M:%S"), "kind": kind, **f}
+        with open(self.day_dir / "events.jsonl", "a") as fh:
+            fh.write(json.dumps(f, default=str) + "\n")
+        print(json.dumps(f, default=str))
+
+    def save(self) -> None:
+        (self.state / "state.json").write_text(json.dumps(self.st, indent=1, default=str))
+        self.trades.to_csv(self.state / "trades.csv", index=False)
+
+    # --- sleeve money -------------------------------------------------------------
+    def sleeve_money(self, sleeve: str) -> dict:
+        start = self.cfg["sleeves"][sleeve]["start_balance_usd"]
+        t = self.trades[self.trades["sleeve"] == sleeve]
+        today = self.today.date().isoformat()
+        before = t.loc[t["date"] != today, "net_usd"].astype(float).sum()
+        realised_today = t.loc[t["date"] == today, "net_usd"].astype(float).sum()
+        opens = [p for p in self.st["positions"] if p["sleeve"] == sleeve]
+        open_risk = sum(max(0.0, (p["entry"] - p["stop_price"]) * p["qty"]) for p in opens)
+        used_today = t.loc[t["date"] == today].eval("entry_price * qty").astype(float).sum() if len(t) else 0.0
+        used_today += sum(p["entry"] * p["qty"] for p in opens if p["date"] == today)
+        day_start = start + before
+        return dict(day_start=day_start, balance=day_start + realised_today, realised_today=realised_today,
+                    open_risk=open_risk, settled_cash=day_start - used_today, open=len(opens),
+                    new_today=int((t["date"] == today).sum()) + sum(p["date"] == today for p in opens))
+
+    # --- data ---------------------------------------------------------------------
+    def today_bars(self, symbols: list[str]) -> dict[str, pd.DataFrame]:
+        """Completed 15-minute bars today per symbol: SIP where the free plan has them, IEX for the latest."""
+        open_utc = (self.today + pd.Timedelta(minutes=570)).tz_localize(NY).tz_convert("UTC")
+        now = self.now.tz_convert("UTC")
+        sip_until = now - pd.Timedelta(minutes=15, seconds=5)
+        sip = self.alp.bars(symbols, "15Min", open_utc, sip_until, feed="sip")
+        iex = self.alp.bars(symbols, "15Min", open_utc, now, feed="iex")
+        step = pd.Timedelta(minutes=15)
+        sip = sip[sip["t"] + step <= sip_until].assign(src="sip")
+        iex = iex[iex["t"] + step <= now].assign(src="iex")
+        out = {}
+        for sym in symbols:
+            a = sip[sip["symbol"] == sym]
+            b = iex[(iex["symbol"] == sym) & (~iex["t"].isin(a["t"]))]
+            df = pd.concat([a, b]).sort_values("t")
+            if df.empty:
+                continue
+            df["bar"] = ((df["t"] - open_utc) / step).astype(int)
+            out[sym] = df.reset_index(drop=True)
+        return out
+
+    def ages(self, d: dict | None) -> float | None:
+        if not d:
+            return None
+        return (pd.Timestamp.now(tz="UTC") - pd.Timestamp(d["t"])).total_seconds()
+
+    # --- orders -------------------------------------------------------------------
+    def coid(self, sleeve: str, sym: str, what: str) -> str:
+        return f"{sleeve}-{sym}-{what}-{pd.Timestamp.now(tz='UTC').strftime('%m%d%H%M%S')}"
+
+    def sell_now(self, p: dict, reason: str) -> None:
+        """Sell a position at the bid (limit); if that does not fill, at market. Records Alpaca's fill only."""
+        if p.get("stop_order_id"):
+            self.alp.cancel(p["stop_order_id"])
+            o = self.alp.order(p["stop_order_id"])
+            if o["status"] == "filled":                     # the stop beat us to it
+                return self.close(p, o, "stop" if p.get("ratchet") is None else "ratchet stop")
+        q = self.alp.latest([p["symbol"]])[0].get(p["symbol"])
+        price = logic.sell_price(q, self.ages(q), self.cfg)
+        o = None
+        if price.ok:
+            o = self.alp.submit(symbol=p["symbol"], qty=str(p["qty"]), side="sell", type="limit",
+                                limit_price=str(price.limit), time_in_force="day",
+                                client_order_id=self.coid(p["sleeve"], p["symbol"], "sell"))
+            o = self.alp.wait_final(o["id"], 15)
+            if o["status"] != "filled":
+                self.alp.cancel(o["id"])
+                o = self.alp.order(o["id"])
+        if o is None or o["status"] != "filled":
+            left = p["qty"] - int(float(o["filled_qty"])) if o else p["qty"]
+            self.log("sell_fallback_market", symbol=p["symbol"], sleeve=p["sleeve"], why=price.method if not price.ok else "bid not filled")
+            m = self.alp.submit(symbol=p["symbol"], qty=str(left), side="sell", type="market", time_in_force="day",
+                                client_order_id=self.coid(p["sleeve"], p["symbol"], "mkt"))
+            m = self.alp.wait_final(m["id"], 30)
+            if m["status"] != "filled":
+                self.log("unresolved", symbol=p["symbol"], sleeve=p["sleeve"], what="sell", status=m["status"],
+                         note="position still open; next pass retries")
+                p["stop_order_id"] = None
+                return
+            if o and float(o["filled_qty"]) > 0:            # blend a part-filled limit with the market sale
+                q1, q2 = float(o["filled_qty"]), float(m["filled_qty"])
+                m = dict(m, filled_avg_price=(float(o["filled_avg_price"]) * q1 + float(m["filled_avg_price"]) * q2) / (q1 + q2))
+            o = m
+        self.close(p, o, reason)
+
+    def close(self, p: dict, o: dict, reason: str) -> None:
+        px = float(o["filled_avg_price"])
+        gross = (px - p["entry"]) * p["qty"]
+        fees = logic.fee(p["qty"], p["entry"], self.cfg) + logic.fee(p["qty"], px, self.cfg)
+        row = dict(sleeve=p["sleeve"], symbol=p["symbol"], date=p["date"], entry_time=p["entry_time"],
+                   entry_price=p["entry"], qty=p["qty"], entry_method=p["entry_method"],
+                   exit_time=pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY).strftime("%H:%M:%S"),
+                   exit_price=px, exit_reason=reason, gross_usd=round(gross, 2), fees_usd=round(fees, 2),
+                   net_usd=round(gross - fees, 2), score=p.get("score"), matched_to=p.get("matched_to"))
+        self.trades = pd.concat([self.trades, pd.DataFrame([row])], ignore_index=True)
+        self.st["positions"] = [x for x in self.st["positions"] if x is not p]
+        self.log("exit", **row)
+
+    # --- step 1: open trades ------------------------------------------------------
+    def manage(self, bars: dict[str, pd.DataFrame]) -> None:
+        s = self.cfg["strategy"]
+        tp, step = s["target_pct"] / 100, s["ratchet_step_pct"] / 100
+        for p in list(self.st["positions"]):
+            if p["date"] != self.today.date().isoformat():
+                self.log("error", symbol=p["symbol"], note="position left from an earlier day; selling now")
+                self.sell_now(p, "left overnight")
+                continue
+            if p.get("stop_order_id"):
+                o = self.alp.order(p["stop_order_id"])
+                if o["status"] == "filled":
+                    self.close(p, o, "stop" if p.get("ratchet") is None else "ratchet stop")
+                    continue
+                if o["status"] in ("canceled", "expired", "rejected"):
+                    self.log("error", symbol=p["symbol"], note=f"stop order {o['status']}; selling now")
+                    self.sell_now(p, "stop order lost")
+                    continue
+            if self.minute >= s["exit_bar"] * s["bar_minutes"]:
+                self.sell_now(p, "15:45 sale")
+                continue
+            b = bars.get(p["symbol"])
+            if b is None:
+                continue
+            new = b[(b["bar"] >= p["entry_bar"]) & (b["bar"] > p.get("checked_bar", -1))]
+            for r in new.itertuples():
+                h, c = r.h / p["entry"] - 1, r.c / p["entry"] - 1
+                if p.get("ratchet") is None and h >= tp and c < tp:
+                    self.log("ratchet", symbol=p["symbol"], sleeve=p["sleeve"], note="touched the target, closed back below: sell")
+                    self.sell_now(p, "target touched, closed below")
+                    break
+                lvl = logic.ratchet_level(c, tp, step, p.get("ratchet"))
+                if lvl is not None and lvl != p.get("ratchet"):
+                    p["ratchet"] = lvl
+                    new_stop = round(p["entry"] * (1 + lvl), 2)
+                    try:
+                        o = self.alp.replace(p["stop_order_id"], stop_price=str(new_stop))
+                        p.update(stop_order_id=o["id"], stop_price=new_stop)
+                        self.log("ratchet", symbol=p["symbol"], sleeve=p["sleeve"], level_pct=round(lvl * 100, 2), stop=new_stop)
+                    except AlpacaError as e:
+                        self.log("ratchet", symbol=p["symbol"], sleeve=p["sleeve"], note=f"stop move refused ({e}); selling")
+                        self.sell_now(p, "ratchet, stop move refused")
+                        break
+                p["checked_bar"] = int(r.bar)
+
+    # --- step 2: new trades -------------------------------------------------------
+    def signals(self, bars: dict[str, pd.DataFrame], sc: pd.DataFrame) -> list[dict]:
+        s = self.cfg["strategy"]
+        found = []
+        for sym, b in bars.items():
+            if b["bar"].iloc[0] != 0:
+                continue                                        # missing the opening bar: VWAP would be wrong
+            sipb = b[b["src"] == "sip"]
+            vwap_sip = logic.session_vwap(sipb.vw.to_numpy(float), sipb.v.to_numpy(float), sipb.h.to_numpy(float),
+                                          sipb.l.to_numpy(float), sipb.c.to_numpy(float))
+            # IEX-only bars (the latest 15 minutes) are compared with the SIP VWAP so far
+            vwap = np.concatenate([vwap_sip, np.full((b["src"] == "iex").sum(), vwap_sip[-1] if len(vwap_sip) else np.nan)])
+            r = logic.reclaim_bar(b.c.to_numpy(float), vwap, b.bar.to_numpy(), s["drop_below_vwap_pct"],
+                                  s["first_signal_bar"], s["last_signal_bar"])
+            if r is None or r < self.last_done - s["late_bars_allowed"]:
+                continue
+            row = sc.loc[sym] if sym in sc.index else None
+            found.append(dict(symbol=sym, bar=r, late=int(self.last_done - r),
+                              score=None if row is None or pd.isna(row["score"]) else float(row["score"]),
+                              eligible=bool(row is not None and row["eligible"]),
+                              close=float(b.c.iloc[-1]), vwap=round(float(vwap[-1]), 2)))
+        return sorted(found, key=lambda x: -(x["score"] or -1))
+
+    def gate(self, sleeve: str, sym: str, min_score: float, score: float | None, eligible: bool) -> str | None:
+        """Why this sleeve may not buy this symbol now, or None."""
+        if sym in self.rules["universe"]["excluded_symbols"]:
+            return "excluded symbol (TJX)"
+        if not eligible:
+            return "not eligible (price, liquidity or history)"
+        if score is None or score < min_score:
+            return f"score {score} below {min_score}"
+        if sym in self.st["traded"]:
+            return "already traded today"
+        if any(p["symbol"] == sym for p in self.st["positions"]):
+            return "symbol already held by a sleeve"
+        m = self.sleeve_money(sleeve)
+        lim = logic.tier_limits(self.rules, m["balance"], self.cfg["gbp_usd"])
+        if m["open"] >= lim["max_positions"]:
+            return f"max open positions ({lim['max_positions']})"
+        if m["new_today"] >= lim["max_new_per_day"]:
+            return f"max new trades today ({lim['max_new_per_day']})"
+        return None
+
+    def buy(self, sleeve: str, sym: str, quotes: dict, trades: dict, score, matched_to=None) -> bool:
+        q, t = quotes.get(sym), trades.get(sym)
+        price = logic.buy_price(q, t, self.ages(q), self.ages(t), self.cfg)
+        if not price.ok:
+            self.log("unresolved", sleeve=sleeve, symbol=sym, what="buy", why=price.method)
+            return False
+        n, why = logic.shares_for(price.limit, price.shown, self.cfg)
+        if n == 0:
+            self.log("reject", sleeve=sleeve, symbol=sym, why=why)
+            return False
+        m = self.sleeve_money(sleeve)
+        if n * price.limit > m["settled_cash"]:
+            self.log("reject", sleeve=sleeve, symbol=sym, why=f"settled cash ${m['settled_cash']:.0f} < ${n * price.limit:.0f}")
+            return False
+        risk = n * price.limit * self.cfg["strategy"]["stop_pct"] / 100
+        why = logic.halt_check(m["day_start"], m["realised_today"], m["open_risk"], risk, self.cfg)
+        if why:
+            self.log("reject", sleeve=sleeve, symbol=sym, why=why)
+            return False
+        if self.dry:
+            self.log("dry_run_buy", sleeve=sleeve, symbol=sym, qty=n, limit=price.limit, method=price.method)
+            return True
+        o = self.alp.submit(symbol=sym, qty=str(n), side="buy", type="limit", limit_price=str(price.limit),
+                            time_in_force="day", client_order_id=self.coid(sleeve, sym, "buy"))
+        o = self.alp.wait_final(o["id"], self.cfg["orders"]["fill_wait_s"])
+        if o["status"] != "filled":
+            self.alp.cancel(o["id"])
+            o = self.alp.order(o["id"])
+        filled = int(float(o["filled_qty"] or 0))
+        self.st["traded"].append(sym)
+        if filled == 0:
+            self.log("unfilled", sleeve=sleeve, symbol=sym, qty=n, limit=price.limit, method=price.method, status=o["status"])
+            return False
+        entry = float(o["filled_avg_price"])
+        stop = round(entry * (1 - self.cfg["strategy"]["stop_pct"] / 100), 2)
+        so = self.alp.submit(symbol=sym, qty=str(filled), side="sell", type="stop", stop_price=str(stop),
+                             time_in_force="day", client_order_id=self.coid(sleeve, sym, "stop"))
+        p = dict(sleeve=sleeve, symbol=sym, qty=filled, entry=entry, stop_price=stop, stop_order_id=so["id"],
+                 entry_time=pd.Timestamp(o["filled_at"]).tz_convert(NY).strftime("%H:%M:%S"),
+                 entry_bar=self.last_done + 1, checked_bar=self.last_done, date=self.today.date().isoformat(),
+                 entry_method=price.method, limit=price.limit, score=score, matched_to=matched_to, ratchet=None)
+        self.st["positions"].append(p)
+        self.log("entry", **{k: p[k] for k in ("sleeve", "symbol", "qty", "entry", "stop_price", "entry_method", "limit", "score", "matched_to")},
+                 slippage_vs_limit_pct=round((entry / price.limit - 1) * 100, 3))
+        return True
+
+    def pick_random(self, sym: str, sc: pd.DataFrame, quotes: dict) -> tuple[str | None, str]:
+        """A random eligible stock in the same price band and liquidity fifth as the strategy's buy."""
+        seed = int(hashlib.sha256(f"{self.today.date()}{sym}".encode()).hexdigest()[:8], 16)
+        rng = np.random.default_rng(seed)
+        el = sc[sc["eligible"]]
+        el = el[~el.index.isin(self.st["traded"] + [p["symbol"] for p in self.st["positions"]] + [sym]
+                               + self.rules["universe"]["excluded_symbols"])]
+        price = quotes.get(sym, {}).get("ap") or sc.loc[sym, "close"]
+        band = logic.price_band(price)
+        same = el[[logic.price_band(c) == band for c in el["close"]]]
+        for name, pool in [("same price band and liquidity", same[same["liq_q"] == sc.loc[sym, "liq_q"]]),
+                           ("same price band", same), ("any eligible", el)]:
+            if len(pool):
+                return str(rng.choice(pool.index.to_numpy())), f"{name} (seed {seed})"
+        return None, "no eligible stock left"
+
+    def enter(self, bars: dict[str, pd.DataFrame], sc: pd.DataFrame) -> None:
+        sigs = self.signals(bars, sc)
+        if not sigs:
+            return
+        quotes, trades = self.alp.latest(sorted(sc.index.tolist()))
+        cfg_s = self.cfg["sleeves"]
+        for g in sigs:
+            sym = g["symbol"]
+            if f"{sym}@{g['bar']}" in self.st["seen"]:
+                continue
+            self.st["seen"].append(f"{sym}@{g['bar']}")
+            why = self.gate("reclaim70", sym, cfg_s["reclaim70"]["min_score"], g["score"], g["eligible"])
+            if why:
+                self.log("signal", decision="skip", why=why, **g)
+                continue
+            self.log("signal", decision="buy", **g)
+            self.buy("reclaim70", sym, quotes, trades, g["score"])
+            # benchmark: same minute, same size and exits, random stock
+            rsym, how = self.pick_random(sym, sc, quotes)
+            if rsym is None:
+                self.log("reject", sleeve="random", symbol=None, why=how, matched_to=sym)
+                continue
+            rs = sc.loc[rsym]
+            rwhy = self.gate("random", rsym, 0, float(rs["score"]) if pd.notna(rs["score"]) else 0.0, True)
+            self.log("benchmark_pick", symbol=rsym, matched_to=sym, how=how, decision="skip" if rwhy else "buy", why=rwhy)
+            if not rwhy:
+                self.buy("random", rsym, quotes, trades, float(rs["score"]) if pd.notna(rs["score"]) else None, matched_to=sym)
+
+    # --- summary ------------------------------------------------------------------
+    def summary(self) -> None:
+        ev = []
+        f = self.day_dir / "events.jsonl"
+        if f.exists():
+            ev = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+        today = self.today.date().isoformat()
+        t = self.trades[self.trades["date"] == today]
+        lines = [f"# Paper trading, {today}", "", f"Updated {pd.Timestamp.now(tz=NY):%H:%M} New York.", "",
+                 "| Sleeve | Balance | Today net | Trades today | Open |", "|---|---|---|---|---|"]
+        for sl in self.cfg["sleeves"]:
+            m = self.sleeve_money(sl)
+            lines.append(f"| {sl} | ${m['balance']:.2f} | ${m['realised_today']:+.2f} | {int((t['sleeve'] == sl).sum())} | {m['open']} |")
+        lines += ["", "## Closed trades today", ""]
+        lines += [f"- {r.sleeve} {r.symbol}: {r.qty} @ {r.entry_price} -> {r.exit_price} ({r.exit_reason}), net ${r.net_usd:+.2f}"
+                  for r in t.itertuples()] or ["None."]
+        lines += ["", "## Open", ""]
+        lines += [f"- {p['sleeve']} {p['symbol']}: {p['qty']} @ {p['entry']}, stop {p['stop_price']}" for p in self.st["positions"]] or ["None."]
+        sig = [e for e in ev if e["kind"] == "signal"]
+        lines += ["", f"## Signals: {len(sig)}", ""]
+        reasons = pd.Series([e.get("why") or "bought" for e in sig]).value_counts()
+        lines += [f"- {k}: {v}" for k, v in reasons.items()] or ["None."]
+        other = [e for e in ev if e["kind"] in ("reject", "unresolved", "unfilled", "error", "sell_fallback_market")]
+        lines += ["", f"## Rejections, unresolved orders and errors: {len(other)}", ""]
+        lines += [f"- {e['time']} {e['kind']} {e.get('sleeve', '')} {e.get('symbol', '')}: {e.get('why') or e.get('note') or e.get('status', '')}"
+                  for e in other] or ["None."]
+        (self.day_dir / "summary.md").write_text("\n".join(lines) + "\n")
+
+    # --- one pass -----------------------------------------------------------------
+    def run(self) -> None:
+        clock = self.alp.clock()
+        if not clock["is_open"]:
+            print("Market closed; nothing to do.")
+            if self.st["positions"]:
+                self.log("error", note="market closed with positions still recorded", positions=[p["symbol"] for p in self.st["positions"]])
+                self.save()
+            return
+        sc = scores.load_or_compute(self.alp, self.rules, self.today, self.day_dir / "scores.csv")
+        sc["eligible"] = sc["eligible"].astype(str) == "True"
+        syms = sorted(set(sc.index[sc["eligible"]]) | {p["symbol"] for p in self.st["positions"]})
+        bars = self.today_bars(syms) if self.last_done >= 0 else {}
+        self.manage(bars)
+        s = self.cfg["strategy"]
+        if s["first_signal_bar"] <= self.last_done <= s["last_signal_bar"] + s["late_bars_allowed"]:
+            self.enter(bars, sc)
+        self.log("pass", bar=self.last_done, open=len(self.st["positions"]))
+        self.save()
+        self.summary()
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--state", default=str(ROOT / "data" / "paper"))
+    ap.add_argument("--config", default=str(ROOT / "config" / "paper.yaml"))
+    ap.add_argument("--dry-run", action="store_true", help="decide and log, but send no orders")
+    a = ap.parse_args()
+    cfg = yaml.safe_load(open(a.config))
+    tr = Trader(Path(a.state), Alpaca(), cfg, load_rulebook(), dry_run=a.dry_run)
+    try:
+        tr.run()
+    except Exception as e:  # noqa: BLE001 - always keep the log, then fail the job so it shows red
+        tr.log("error", note=f"{type(e).__name__}: {e}", trace=traceback.format_exc()[-1500:])
+        tr.save()
+        tr.summary()
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

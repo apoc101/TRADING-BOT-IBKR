@@ -1,0 +1,31 @@
+# Intraday candidate to test on IBKR 15-minute history and in paper trading.
+# NOT validated. It is the best of more than 250 combinations tried on 60 days of
+# free Yahoo data (31 Aug to 23 Nov 2026): 56 trades on 18 days, +0.18% a trade.
+# See docs/research-log.md item 7 and research/intraday_vwap/10_market_wide_scored.py.
+candidate:
+  universe: us_core                  # whole rulebook list
+  min_evening_score: 70              # rulebook v1 score at the previous close
+  entry:
+    min_pct_below_session_vwap: 2.5
+    first_signal_only: true          # one trade per stock per day
+    window_new_york: ["10:30", "15:00"]
+  exits:
+    target_pct: 1.5
+    stop_pct: 4.0
+    flat_before_close_minutes: 15
+  market_filter: none
+
+# Recorded for every signal, traded or not, so each piece can be judged later.
+record:
+  - score and its seven parts
+  - depth below VWAP, time of day
+  - S&P 500 position against its own VWAP
+  - sector and AI-infrastructure flag
+  - outcomes for targets [1, 1.5, 2, 2.5] and stops [2.5, 4, none]
+  - result if held overnight
+  - result at trade sizes of 250, 500 and 1000 GBP
+  - signals outside the buying window (first hour and last hour), not traded
+  - highest price after the target is reached, to compare trailing stops of 0.5 to 2.5 points
+  - result before fees and after fees (commission and bid/ask separately)
+  - result with a ratchet on the target (selling level steps up 0.5 points with the price, sell on a fall back to the last step), needs 1-minute data
+  - market value and 10-day average daily range (to test 70+ in large caps only, and 70+ with daily range of 6% or more)

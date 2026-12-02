@@ -26,6 +26,16 @@ src/tradebot/
 tests/
 ```
 
+## Running the daily history test
+
+```
+pip install -e ".[dev,data]"
+python -m tradebot.backtest.run            # 10 years of daily prices, last 12 months kept hidden
+python -m tradebot.backtest.run --holdout  # the one-off unseen-data test, only once the rules are final
+```
+
+Prices come free from Yahoo Finance and are cached in `data/cache/`. Results are written to `results/`. The stock list is the S&P 500 as it stood on each day (`data/reference/sp500_membership.csv`), as a stand-in for the rulebook's size and profitability filters. Limits of the free data: companies that have since been delisted are mostly missing, earnings dates are not available so the earnings rule is not tested, and the London tracker prices are patchy.
+
 ## Running the tests
 
 ```

@@ -1,0 +1,58 @@
+# Live paper trading on Alpaca: one pass every 15 minutes in US market hours (see docs/paper-trading.md).
+# Times are UTC and cover both summer and winter US hours; passes outside market hours exit at once.
+# Needs repo secrets APCA_API_KEY_ID and APCA_API_SECRET_KEY (Alpaca paper account keys).
+name: Paper trader
+
+on:
+  schedule:
+    - cron: "1,16,31,46 13-20 * * 1-5"   # just after each 15-minute bar closes
+    - cron: "54 19,20 * * 1-5"           # extra pass before the close in case the 15:46 one runs late
+  workflow_dispatch:
+
+concurrency:
+  group: paper-trader
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the trading log (branch paper-log)
+        run: |
+          if git fetch --depth 50 origin paper-log; then
+            git worktree add -B paper-log paper-log FETCH_HEAD
+          else
+            git worktree add --orphan -b paper-log paper-log
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - run: pip install -e .
+
+      - name: One pass of the paper trader
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python -m tradebot.paper.run --state paper-log
+
+      - name: Save the log
+        if: always()
+        run: |
+          cd paper-log
+          git config user.name "paper-trader"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Paper log $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git push -q origin paper-log
+          fi
