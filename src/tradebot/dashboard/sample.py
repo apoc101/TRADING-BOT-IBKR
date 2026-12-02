@@ -76,6 +76,25 @@ def make(folder: Path, today: str = "2026-12-18", seed: int = 7) -> Path:
                            close=rng.uniform(20, 400, len(syms)).round(2), dollar_vol=rng.uniform(5e7, 2e9, len(syms)).round(0),
                            score_date=days[-2], liq_q=rng.integers(0, 5, len(syms)).astype(float)))
     sc.to_csv(folder / "days" / today / "scores.csv", index=False)
+    live = (sc["score"] + rng.integers(-12, 13, len(sc))).clip(0, 100)
+    low = -rng.uniform(0, 4, len(sc)).round(2)
+    vs = (low + rng.uniform(0, 4.5, len(sc))).round(2)
+    status = ["reclaimed" if (lo <= -2.5 and v >= 0) else "dropped, waiting for reclaim" if lo <= -2.5 else "watching" for lo, v in zip(low, vs)]
+    scan = pd.DataFrame(dict(as_of_ny="12:31", symbol=sc["symbol"], evening_score=sc["score"], live_score=live, price=sc["close"],
+                             day_change_pct=rng.normal(0, 1.5, len(sc)).round(2), vs_vwap_pct=vs, lowest_vs_vwap_pct=low, status=status,
+                             reclaim_bar=None, traded=[x in ("ACN", "AIG") for x in sc["symbol"]]))
+    scan = scan[scan["symbol"] != "TJX"]
+    scan["score_change"] = scan["live_score"] - scan["evening_score"]
+    ok, dr, rc = scan["live_score"] >= 70, scan["status"] == "dropped, waiting for reclaim", scan["status"] == "reclaimed"
+    scan["traded"] = scan["traded"].map({True: "yes", False: ""})
+    scan["to_reclaim_pct"] = (-scan["vs_vwap_pct"]).where(dr).round(2)
+    scan["opportunity"] = ""
+    scan.loc[ok & ~dr & ~rc, "opportunity"] = "4 high score, no drop yet"
+    scan.loc[~ok & (scan["live_score"] >= 60) & dr, "opportunity"] = "3 dropped, score just short"
+    scan.loc[ok & dr, "opportunity"] = "2 dropped, buys if it climbs back to VWAP"
+    scan.loc[ok & rc & (scan["traded"] != "yes"), "opportunity"] = "1 reclaimed with a high score"
+    scan.loc[scan["traded"] == "yes", "opportunity"] = "0 traded today"
+    scan.sort_values(["live_score", "evening_score"], ascending=False).to_csv(folder / "days" / today / "scan.csv", index=False)
     return folder
 
 

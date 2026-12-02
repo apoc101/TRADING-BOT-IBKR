@@ -212,7 +212,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
   const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["safety", "Safety", "Safety"]];
-  let data = null, ui = { scan: "all", hist: "reclaim70", why: "today" };
+  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today" };
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
 
   // ---------- loading ----------
@@ -270,6 +270,55 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     return o;
   }
   const outHtml = (x) => !x ? `<span class="muted">Watching · no reclaim yet</span>` : x.k === "bought" ? `<span class="up" style="font-weight:600">${esc(x.t)}</span>` : `<span class="warn">${esc(x.t)}</span>`;
+
+  // ---------- live scan ----------
+  const liveScan = (d) => d.scan && Array.isArray(d.scan.rows) && d.scan.rows.length ? d.scan : null;
+  const delta = (c) => c == null || c === 0 ? "" : ` <small class="${c > 0 ? "up" : "down"}" style="font:12px var(--f-num)">${c > 0 ? "+" : "-"}${Math.abs(c)}</small>`;
+  function scanStatus(r, o, min) {
+    if (o) return outHtml(o);
+    if (r.st === "r") return (r.gs ?? r.e) >= min ? `<span class="up" style="font-weight:600">Reclaimed VWAP</span>` : `<span class="muted">Reclaimed · score under ${min}</span>`;
+    if (r.st === "d") return `<span class="botc">Dropped ${Math.abs(r.lv ?? 0).toFixed(1)}% · waiting for reclaim</span>`;
+    return `<span class="muted">Watching</span>`;
+  }
+  const scanGroup = (r, o) => o?.k === "bought" ? "bought" : o?.k === "skipped" ? "skipped" : r.st === "r" ? "reclaimed" : r.st === "d" ? "dropped" : "watching";
+
+  // ---------- current opportunities: stocks closest to a buy right now ----------
+  const basis = (d) => d.rules?.score_source === "live" ? "live" : "evening";
+  const gateScore = (r, d) => basis(d) === "live" ? r.l : r.e;
+  function opportunities(d, lv) {
+    const out = outcomes(d), min = lv.min_score, drop = d.rules.drop_pct, near = drop - 1, list = [];
+    const late = (r) => /too late/.test(r.op || "") ? " Too late to buy today." : "";
+    const fromBot = lv.rows.some((r) => "op" in r);          // newer logs carry the bot's own label per stock
+    for (const r of lv.rows) {
+      const o = out[r.s], sc = gateScore(r, d), k = fromBot ? (r.op ? r.op[0] : "") : null;
+      const dropped = `Dropped ${Math.abs(r.lv ?? 0).toFixed(1)}%.`, back = `now ${pct(r.tr != null ? -r.tr : r.v, 1)} from it.`;
+      if (o?.k === "bought" || k === "0") { list.push({ r, stage: 5, label: "Traded", cls: "up", text: o ? o.t : "Traded today" }); continue; }
+      if (fromBot) {
+        if (k === "1") list.push({ r, stage: 1, label: "Buy signal", cls: "up", text: (o ? o.t + "." : `Reclaimed VWAP after a ${Math.abs(r.lv ?? 0).toFixed(1)}% drop.`) + late(r) });
+        else if (k === "2") list.push({ r, stage: 2, label: "Armed", cls: "botc", text: `${dropped} Buys on a 15-min close back above VWAP, ${back}` + late(r) });
+        else if (k === "3") list.push({ r, stage: 3, label: "Just short", cls: "warn", text: `${dropped} Score ${sc} is under ${min}, so no buy unless it rises.` + late(r) });
+        else if (k === "4" && r.v != null && r.v <= -near) list.push({ r, stage: 4, label: "Nearing", cls: "muted", text: `${pct(r.v, 1)} vs VWAP. Arms at -${drop}%.` + late(r) });
+        continue;
+      }
+      if (sc == null || sc < min) continue;
+      if (r.st === "r") list.push({ r, stage: 1, label: "Buy signal", cls: "up", text: o ? o.t : `Reclaimed VWAP after a ${Math.abs(r.lv ?? 0).toFixed(1)}% drop.` });
+      else if (r.st === "d") list.push({ r, stage: 2, label: "Armed", cls: "botc", text: `${dropped} Buys on a 15-min close back above VWAP, ${back}` });
+      else if (r.v != null && r.v <= -near) list.push({ r, stage: 4, label: "Nearing", cls: "muted", text: `${pct(r.v, 1)} vs VWAP. Arms at -${drop}%.` });
+    }
+    return list.sort((x, y) => x.stage - y.stage || ([2, 3].includes(x.stage) ? y.r.v - x.r.v : x.r.v - y.r.v) || y.r.l - x.r.l);
+  }
+  function oppCard(d, lv, max) {
+    const ops = opportunities(d, lv), a = d.sleeves.reclaim70, min = lv.min_score, live = basis(d) === "live";
+    const blocked = a.drawdown?.reason ? cap(a.drawdown.reason) : a.halt.halted ? "Daily loss halt is tripped, so new signals are skipped today." : a.open > 0 ? "A trade is already open. With one allowed at this balance, a new signal would be skipped." : "";
+    const n = (k) => ops.filter((x) => x.stage === k).length;
+    return `<section class="card" aria-label="Current opportunities"><div class="ch"><h2>Current opportunities</h2><span>as of ${hm(lv.as_of)} UK · ${n(1)} signal · ${n(2)} armed · ${n(3)} just short · ${n(4)} nearing</span></div>
+      ${ops.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>${live ? "Live score" : "Score"}</th><th>Price</th><th>Vs VWAP</th><th>Stage</th><th>What it needs</th></tr></thead><tbody>${ops.slice(0, max).map(({ r, label, cls: c, text }) =>
+        `<tr><td class="s">${esc(r.s)}</td><td><span class="sc ${gateScore(r, d) >= min ? "" : "lo"}">${gateScore(r, d)}</span>${live ? delta(r.c) : ""}</td><td class="num">$${(r.p ?? 0).toFixed(2)}</td><td class="num ${cls(r.v)}">${pct(r.v, 1)}</td><td><span class="${c}" style="font-weight:600">${label}</span></td><td style="white-space:normal;min-width:220px">${esc(text)}</td></tr>`).join("")}</tbody></table></div>
+        ${ops.length > max ? `<a href="#scanner" style="font-size:14px">See all ${ops.length} on the Scanner</a>` : ""}`
+        : `<p class="empty">Nothing is close to a buy right now. A stock scoring ${min}+ has to fall ${d.rules.drop_pct}% below its VWAP first.</p>`}
+      ${blocked ? `<span class="note warn">${esc(blocked)}</span>` : ""}
+      <span class="note">Stages, closest to a buy first: Buy signal, Armed (dropped ${d.rules.drop_pct}%, waiting to close back above VWAP), Just short (dropped, score within 10 of ${min}), Nearing (within 1 point of the drop). Uses the ${live ? "live" : "evening"} score.</span></section>`;
+  }
 
   // ---------- pieces ----------
   function header(title, sub, d, extra = "") {
@@ -336,11 +385,20 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     return `<div class="why">${ent.map(([k, v]) => `<div class="r"><span>${esc(cap(k))}</span><b class="num">${v}</b><div class="meter"><i class="w" style="width:${v / max * 100}%"></i></div></div>`).join("")}</div>`;
   }
 
+  function eveningCard(d, sc, out) {
+    const top = (sc?.top || []).filter((r) => r.score >= sc.min_score).slice(0, 6);
+    return `<section class="card" aria-label="Today's top scored stocks"><div class="ch"><h2>Today's scored stocks, ${sc?.min_score ?? 70}+</h2>${sc ? `<a href="#scanner" style="font-size:14px">See all ${sc.qualifying} and why skipped</a>` : ""}</div>
+          ${top.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Score</th><th>Last close</th><th>Outcome</th></tr></thead><tbody>${top.map((r) =>
+            `<tr><td class="s">${esc(r.symbol)}</td><td><span class="sc">${r.score}</span></td><td class="num">$${r.close.toFixed(2)}</td><td>${outHtml(out[r.symbol])}</td></tr>`).join("")}</tbody></table></div>`
+            : `<p class="empty">Scores are worked out on the first run of each trading day.</p>`}
+        </section>`;
+  }
+
   // ---------- views ----------
   function overview(d) {
     const a = d.sleeves.reclaim70, b = d.sleeves.random, pos = (d.positions || []).filter((p) => p.sleeve === "reclaim70"), rpos = (d.positions || []).filter((p) => p.sleeve !== "reclaim70");
     const gap = a.return_pct - (b?.return_pct ?? 0), sc = d.scores, out = outcomes(d);
-    const top = (sc?.top || []).filter((r) => r.score >= sc.min_score).slice(0, 6);
+    const lv = liveScan(d);
     const run = d.bot?.actions_url ? `<a class="btn" href="${esc(d.bot.actions_url)}" target="_blank" rel="noopener">Run now on GitHub</a>` : "";
     return header("Overview", `${day(d.today?.date)} · VWAP reclaim ${sc?.min_score ?? 70}+ · trades in USD`, d, run) + `
     <section class="kpis" aria-label="Key numbers">
@@ -349,6 +407,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       <div class="card kpi"><span class="lbl">Open risk</span><b>${money(a.open_risk)}</b><small>to stop on ${a.open} position${a.open === 1 ? "" : "s"}</small></div>
       <div class="card kpi"><span class="lbl">Vs random benchmark</span><b class="botc">${(gap > 0 ? "+" : gap < 0 ? "-" : "") + Math.abs(gap).toFixed(2)} pts</b><small>bot ${pct(a.return_pct)} · random ${pct(b?.return_pct)}</small></div>
     </section>
+    ${lv ? oppCard(d, lv, 8) : ""}
     <div class="cols">
       <div class="stack">
         <section class="card" aria-label="Open positions"><div class="ch"><h2>Open positions</h2><span>${a.open} open · prices up to 15 min old</span></div>
@@ -358,11 +417,11 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
             : `<p class="empty">No open trade. The bot holds one at a time at this balance and sells everything by 8:45 PM UK.</p>`}
           ${rpos.length ? `<span class="note">Random benchmark is holding ${rpos.map((p) => `${esc(p.symbol)} (${p.unrealised_usd == null ? "no price" : money(p.unrealised_usd, true)})`).join(", ")}.</span>` : ""}
         </section>
-        <section class="card" aria-label="Today's top scored stocks"><div class="ch"><h2>Today's scored stocks, ${sc?.min_score ?? 70}+</h2>${sc ? `<a href="#scanner" style="font-size:14px">See all ${sc.qualifying} and why skipped</a>` : ""}</div>
-          ${top.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Score</th><th>Last close</th><th>Outcome</th></tr></thead><tbody>${top.map((r) =>
-            `<tr><td class="s">${esc(r.symbol)}</td><td><span class="sc">${r.score}</span></td><td class="num">$${r.close.toFixed(2)}</td><td>${outHtml(out[r.symbol])}</td></tr>`).join("")}</tbody></table></div>`
-            : `<p class="empty">Scores are worked out on the first run of each trading day.</p>`}
-        </section>
+        ${lv ? `<section class="card" aria-label="Live scan"><div class="ch"><h2>Live scan, top scores</h2><a href="#scanner" style="font-size:14px">See all ${lv.stocks} stocks</a></div>
+          <div class="tw"><table><thead><tr><th>Stock</th><th>Live score</th><th>Price</th><th>Vs VWAP</th><th>Status</th></tr></thead><tbody>${lv.rows.slice(0, 6).map((r) =>
+            `<tr><td class="s">${esc(r.s)}</td><td><span class="sc ${r.l >= lv.min_score ? "" : "lo"}">${r.l}</span>${delta(r.c)}</td><td class="num">$${(r.p ?? 0).toFixed(2)}</td><td class="num ${cls(r.v)}">${pct(r.v, 1)}</td><td>${scanStatus(r, out[r.s], lv.min_score)}</td></tr>`).join("")}</tbody></table></div>
+          <span class="note">Scanned at ${hm(lv.as_of)} UK, refreshed every run. ${lv.live_qualifying} score ${lv.min_score}+ right now, ${lv.dropped_waiting} dropped and waiting, ${lv.reclaimed} reclaimed. The small number is the change since last night.</span>
+        </section>` : eveningCard(d, sc, out)}
       </div>
       <div class="stack">
         <section class="card" aria-label="Safety"><div class="ch"><h2>Safety</h2>${a.halt.halted ? `<span class="warn" style="font-weight:600">Halted today</span>` : `<span class="up" style="font-weight:600">All clear</span>`}</div>
@@ -376,7 +435,33 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     </div>`;
   }
 
+  function scannerLive(d, lv) {
+    const out = outcomes(d), min = lv.min_score, rows = lv.rows.map((r) => ({ ...r, gs: gateScore(r, d), o: out[r.s], g: scanGroup(r, out[r.s]) }));
+    const sets = { live: (r) => r.l >= min, buyable: (r) => r.e >= min, dropped: (r) => r.g === "dropped", reclaimed: (r) => r.g === "reclaimed",
+                   bought: (r) => r.g === "bought", skipped: (r) => r.g === "skipped", all: () => true };
+    const key = sets[ui.live] ? ui.live : "live", show = rows.filter(sets[key]), cap = ui.more === key ? show.length : 40;
+    const rej = (d.today?.feed || []).filter((e) => (e.kind === "signal" && e.decision === "skip") || ["reject", "unresolved", "unfilled"].includes(e.kind)).reverse();
+    const chips = [["live", `Live ${min}+`], ["buyable", `Evening ${min}+`], ["dropped", "Dropped, waiting"], ["reclaimed", "Reclaimed"], ["bought", "Bought"], ["skipped", "Skipped"], ["all", "All"]];
+    return header("Live scan", `${lv.stocks} stocks scanned at ${hm(lv.as_of)} UK · ${lv.live_qualifying} score ${min}+ now · refreshed every 15-minute run`, d) + `
+    ${oppCard(d, lv, 30)}
+    <div class="chips" role="group" aria-label="Filter">${chips.map(([k, l]) => `<button class="chip" type="button" data-set="live:${k}" aria-pressed="${key === k}">${l} ${rows.filter(sets[k]).length}</button>`).join("")}</div>
+    <section class="card"><div class="tw"><table><thead><tr><th>Stock</th><th>Live score</th><th>Evening</th><th>Price</th><th>Today</th><th>Vs VWAP</th><th>Lowest vs VWAP</th><th>Status</th></tr></thead><tbody>${show.slice(0, cap).map((r) =>
+      `<tr><td class="s">${esc(r.s)}</td><td><span class="sc ${r.l >= min ? "" : "lo"}">${r.l}</span>${delta(r.c)}</td><td><span class="sc ${r.e >= min ? "" : "lo"}">${r.e ?? "–"}</span></td><td class="num">$${(r.p ?? 0).toFixed(2)}</td><td class="num ${cls(r.d)}">${pct(r.d, 1)}</td><td class="num ${cls(r.v)}">${pct(r.v, 1)}</td><td class="num">${pct(r.lv, 1)}</td><td>${scanStatus(r, r.o, min)}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">None in this group right now.</td></tr>`}</tbody></table></div>
+      ${show.length > cap ? `<button class="chip" type="button" data-set="more:${key}" style="align-self:flex-start">Show all ${show.length}</button>` : ""}
+      <span class="note">The live score is recalculated every run and the small number is its change since last night. ${basis(d) === "live" ? `Buying uses the live score: a stock needs ${min}+ at the time, a drop of ${d.rules.drop_pct}% below VWAP, then a close back above it.` : `Buying uses the evening score: a stock needs ${min}+ last night, a drop of ${d.rules.drop_pct}% below VWAP, then a close back above it.`}</span></section>
+    <div class="cols">
+      <section class="card"><div class="ch"><h2>Why trades were skipped</h2><div class="chips">${[["today", "Today"], ["all", "All time"]].map(([k, l]) => `<button class="chip" type="button" data-set="why:${k}" aria-pressed="${ui.why === k}">${l}</button>`).join("")}</div></div>
+        ${whyBars(ui.why === "today" ? d.today?.reasons : d.reasons_all)}</section>
+      <section class="card"><div class="ch"><h2>Rejection log</h2><span>today · times UK</span></div>
+        ${rej.length ? `<div class="tw"><table><thead><tr><th>Time</th><th>Stock</th><th>Score</th><th>Reason</th></tr></thead><tbody>${rej.slice(0, 40).map((e) =>
+          `<tr><td class="num muted">${hm(e.at)}</td><td class="s">${esc(e.symbol || "–")}${e.sleeve === "random" ? ` <small>random</small>` : ""}</td><td>${e.score != null ? `<span class="sc ${e.score >= min ? "" : "lo"}">${e.score}</span>` : "–"}</td><td style="white-space:normal">${esc(e.why || e.status || e.kind)}</td></tr>`).join("")}</tbody></table></div>`
+          : `<p class="empty">Nothing rejected yet today. Signals can start from about 3:30 PM UK.</p>`}</section>
+    </div>`;
+  }
+
   function scanner(d) {
+    const lv = liveScan(d);
+    if (lv) return scannerLive(d, lv);
     const sc = d.scores, out = outcomes(d);
     if (!sc) return header("Today's scored stocks", "Scores are worked out on the first run of each trading day.", d);
     const rows = sc.top.filter((r) => r.score >= sc.min_score).map((r) => ({ ...r, o: out[r.symbol] }));
