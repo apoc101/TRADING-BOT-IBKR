@@ -222,6 +222,12 @@ class Trader:
                               close=float(b.c.iloc[-1]), vwap=round(float(vwap[-1]), 2)))
         return sorted(found, key=lambda x: -(x["score"] or -1))
 
+    def limits(self, sleeve: str) -> tuple[str | None, float]:
+        t = self.trades[self.trades["sleeve"] == sleeve]
+        net = t.groupby("date")["net_usd"].sum().astype(float).to_dict() if len(t) else {}
+        return logic.account_limits(net, self.cfg["sleeves"][sleeve]["start_balance_usd"],
+                                    self.today.date().isoformat(), self.rules["risk"])
+
     def gate(self, sleeve: str, sym: str, min_score: float, score: float | None, eligible: bool) -> str | None:
         """Why this sleeve may not buy this symbol now, or None."""
         if sym in self.rules["universe"]["excluded_symbols"]:
@@ -234,6 +240,9 @@ class Trader:
             return "already traded today"
         if any(p["symbol"] == sym for p in self.st["positions"]):
             return "symbol already held by a sleeve"
+        why, _ = self.limits(sleeve)
+        if why:
+            return why
         m = self.sleeve_money(sleeve)
         lim = logic.tier_limits(self.rules, m["balance"], self.cfg["gbp_usd"])
         if m["open"] >= lim["max_positions"]:
@@ -248,7 +257,7 @@ class Trader:
         if not price.ok:
             self.log("unresolved", sleeve=sleeve, symbol=sym, what="buy", why=price.method)
             return False
-        n, why = logic.shares_for(price.limit, price.shown, self.cfg)
+        n, why = logic.shares_for(price.limit, price.shown, self.cfg, self.limits(sleeve)[1])
         if n == 0:
             self.log("reject", sleeve=sleeve, symbol=sym, why=why)
             return False

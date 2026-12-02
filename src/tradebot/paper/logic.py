@@ -80,10 +80,10 @@ def sell_price(q: dict | None, age_q: float | None, cfg: dict) -> Price:
 
 
 # --- sizing and limits ------------------------------------------------------------
-def shares_for(price: float, shown: int | None, cfg: dict) -> tuple[int, str | None]:
-    """Whole shares for one trade, or 0 and the reason."""
+def shares_for(price: float, shown: int | None, cfg: dict, mult: float = 1.0) -> tuple[int, str | None]:
+    """Whole shares for one trade, or 0 and the reason. mult halves the size after a drawdown pause."""
     o = cfg["orders"]
-    n = int(o["trade_size_usd"] // price)
+    n = int(o["trade_size_usd"] * mult // price)
     if n == 0:
         if price > o["max_trade_usd"]:
             return 0, f"one share (${price:.0f}) costs more than ${o['max_trade_usd']}"
@@ -123,3 +123,44 @@ PRICE_BANDS = [0, 20, 50, 100, 250, 1e12]
 
 def price_band(p: float) -> int:
     return int(np.searchsorted(PRICE_BANDS, p, side="right") - 1)
+
+
+def account_limits(net_by_date: dict[str, float], start: float, today: str, risk: dict) -> tuple[str | None, float]:
+    """Rulebook account limits from a sleeve's closed trades (date -> net USD that day).
+
+    Returns (reason no new trades are allowed, or None; size multiplier).
+    - stop: balance 15%+ below its peak -> no new trades until James restarts it
+    - pause: on falling 10%+ below the peak, no new trades for 5 trading days, then half size for 2 weeks
+    - bad week: losses this week of 5%+ of the week's starting balance -> no new trades until Monday
+    """
+    import pandas as pd
+
+    t = pd.Timestamp(today)
+    days = sorted(d for d in net_by_date if d < today)
+    bal, peak, trigger, was_below = start, start, None, False
+    for d in days:
+        bal += net_by_date[d]
+        peak = max(peak, bal)
+        below = (peak - bal) / peak * 100 >= risk["pause_drawdown_pct"]
+        if below and not was_below:
+            trigger = pd.Timestamp(d)
+        was_below = below
+    bal_today = bal + net_by_date.get(today, 0.0)
+    peak = max(peak, bal_today)
+    dd = (peak - bal_today) / peak * 100
+    if dd >= risk["stop_drawdown_pct"]:
+        return f"stopped: balance {dd:.1f}% below its peak (limit {risk['stop_drawdown_pct']}%)", 0.0
+    if dd >= risk["pause_drawdown_pct"] and not was_below:
+        trigger = t
+    week_start = (t - pd.Timedelta(days=t.weekday())).strftime("%Y-%m-%d")
+    week_bal = start + sum(v for d, v in net_by_date.items() if d < week_start)
+    week_net = sum(v for d, v in net_by_date.items() if week_start <= d <= today)
+    if week_net <= -week_bal * risk["bad_week_loss_pct"] / 100:
+        return f"bad week: down ${-week_net:.2f} this week (limit {risk['bad_week_loss_pct']}%)", 0.0
+    if trigger is not None:
+        pause_end = trigger + pd.offsets.BDay(risk["pause_days"])
+        if t < pause_end:
+            return f"paused after a {risk['pause_drawdown_pct']}% fall from the peak, until {pause_end.date()}", 0.0
+        if t < pause_end + pd.offsets.BDay(5 * risk["resume_half_size_weeks"]):
+            return None, 0.5
+    return None, 1.0

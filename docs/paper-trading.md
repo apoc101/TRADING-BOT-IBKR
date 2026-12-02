@@ -37,6 +37,8 @@ sharing the one Alpaca paper account:
 - Settled cash only (T+1), and the rulebook's position and new-trade limits for the account size.
 - IBKR fixed-pricing fees (0.005 USD a share, 1 USD minimum) are deducted from each trade's P&L,
   because Alpaca paper charges none.
+- Rulebook account limits per sleeve: a 5% losing week stops new trades until Monday; a 10% fall from
+  the peak pauses new trades for 5 trading days, then half size for 2 weeks; a 15% fall stops the sleeve.
 - Never TJX.
 
 ## Data, and how it was checked against the live feed (2 Dec 2026)
