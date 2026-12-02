@@ -64,8 +64,8 @@ cd dashboard/worker && npx wrangler dev                       # needs .dev.vars 
 ## Known gaps
 
 - Read-only. There is no pause or kill button yet; that belongs with the overseer.
-- The 10% pause and 15% stop from the rulebook are shown as a meter but the paper trader does not
-  enforce them yet; only the 2% daily halt is enforced.
+- The bad-week, 10% pause and 15% stop limits are enforced by the paper trader (since PR #7). The desk
+  calls the trader's own `account_limits`, so the state shown always matches the bot.
 - Open-position prices come from the free IEX feed at the time of the last pass, so they can be up to
   15 minutes old.
 - If the bot stops running entirely, the page shows "No pass for N min" in market hours; it does not

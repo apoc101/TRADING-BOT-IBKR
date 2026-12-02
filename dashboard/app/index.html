@@ -289,9 +289,9 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     return `<div class="lim"><div class="row"><span>Daily loss halt${h.halted ? " · tripped" : ""}</span><span class="num">${money(h.used)} of ${money(h.limit)}</span></div>
         <div class="meter"><i class="${c(hp)}" style="width:${hp}%"></i></div>
         <span class="note">${h.limit_pct}% of today's opening balance. Counts realised losses (${money(Math.max(0, -x.realised_today))}) plus risk on open trades (${money(x.open_risk)}).</span></div>
-      <div class="lim"><div class="row"><span>Lifetime pause</span><span class="num">-${dd.pct.toFixed(1)}% of -${dd.pause_pct}%</span></div>
+      <div class="lim"><div class="row"><span>Lifetime pause</span><span class="num">${dd.pct > 0.04 ? "-" : ""}${dd.pct.toFixed(1)}% of -${dd.pause_pct}%</span></div>
         <div class="meter"><i class="${c(dp)}" style="width:${dp}%"></i></div>
-        <span class="note">Drop from the high point. ${dd.enforced ? (dd.reason ? `<b class="warn">${esc(cap(dd.reason))}</b>` : `At ${dd.pause_pct}% the bot pauses, then trades half size. At ${dd.stop_pct}% it stops.`) : `The rulebook pauses at ${dd.pause_pct}%. The paper bot does not enforce this yet, so watch it here.`}</span></div>`;
+        <span class="note">Drop from the high point. ${dd.enforced ? (dd.reason ? `<b class="warn">${esc(cap(dd.reason))}</b>` : dd.size_multiplier < 1 ? `<b class="warn">Trading at half size after a pause.</b>` : `At ${dd.pause_pct}% the bot pauses, then trades half size. At ${dd.stop_pct}% it stops.`) : `The rulebook pauses at ${dd.pause_pct}%. This copy of the bot does not enforce it, so watch it here.`}</span></div>`;
   }
   function chart(eq, h = 180, W = 640) {
     const ser = Object.entries(eq || {}).filter(([, v]) => v && v.length), n = Math.max(0, ...ser.map(([, v]) => v.length)) - 1;
@@ -403,7 +403,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
 
   function trades(d) {
     const a = d.sleeves.reclaim70, b = d.sleeves.random, need = d.verdict_trades || 30;
-    const row = (l, x, c) => `<tr><td class="s"><span style="color:${c}">■</span> ${l}</td><td class="num">${x.trades}</td><td class="num">${x.win_rate == null ? "–" : x.win_rate.toFixed(0) + "%"}</td><td class="num ${cls(x.avg_net_pct)}">${pct(x.avg_net_pct)}</td><td class="num ${cls(x.net_total)}">${money(x.net_total, true)}</td><td class="num">-${(x.worst_drop_pct ?? 0).toFixed(1)}%</td></tr>`;
+    const row = (l, x, c) => `<tr><td class="s"><span style="color:${c}">■</span> ${l}</td><td class="num">${x.trades}</td><td class="num">${x.win_rate == null ? "–" : x.win_rate.toFixed(0) + "%"}</td><td class="num ${cls(x.avg_net_pct)}">${pct(x.avg_net_pct)}</td><td class="num ${cls(x.net_total)}">${money(x.net_total, true)}</td><td class="num">${(x.worst_drop_pct ?? 0) > 0.04 ? "-" : ""}${(x.worst_drop_pct ?? 0).toFixed(1)}%</td></tr>`;
     const list = (d.trades || []).filter((t) => ui.hist === "both" || t.sleeve === ui.hist).slice().reverse().slice(0, 100);
     return header("Bot vs random stocks", `Both start at ${money(a.start)}. Random buys a matched stock at the same time and size, so luck and market moves cancel out.`, d) + `
     <section class="card chart"><div class="ch"><h2>Balance after each closed trade</h2>${legend}</div>${chart(d.equity, 240, 1040)}</section>
@@ -440,6 +440,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
         <section class="card"><div class="ch"><h2>Health checks</h2></div><div class="checks">
           <div><span>Last run</span>${last == null ? no("none yet") : !open || mins <= 25 ? yes(dhm(last)) : no(mins + " min ago")}</div>
           <div><span>Recent runs succeeded</span>${done.length ? (ok === done.length ? yes(`${ok} of ${done.length}`) : no(`${ok} of ${done.length}`)) : `<span class="muted num">no history yet</span>`}</div>
+          <div><span>Last run started by</span>${runs[0] ? `<span class="num muted">${runs[0].event === "schedule" ? "GitHub schedule" : "Cloudflare timer or by hand"}</span>` : `<span class="muted num">no history yet</span>`}</div>
           <div><span>Desk data fresh</span>${!open || age <= 25 ? yes(hm(d.generated_at) + " UK") : no(age + " min old")}</div>
           <div><span>Broker</span>${yes("Alpaca paper")}</div>
           <div><span>Errors today</span>${(d.history || []).slice(-1)[0]?.errors ? no((d.history.slice(-1)[0].errors) + " logged") : yes("none")}</div></div>
