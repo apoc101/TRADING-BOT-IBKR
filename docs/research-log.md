@@ -274,3 +274,25 @@ usual volume; otherwise "quiet". Edge = return minus the average universe stock 
 Quiet drops bounce better than loud ones in most variants (as the literature says), by 0.1 to 0.5 points, but
 no quiet group is significant (best t 1.85) or reaches the +0.5% pass mark in both periods. A news filter is
 the right direction and too small on its own at £300 trades.
+
+### 14c. Peer groups and the short side (2 Dec 2026)
+
+`research/statarb/6_peers.py`, `out/peers.csv`. James's idea: measure a stock against similar stocks (same
+sector; same sector and similar size; same sector and most similar daily moves) rather than the sector ETF,
+keep only quiet drops, and trade it both ways. Size proxy = 60-day median dollar volume (no point-in-time
+share counts in free data). Signal: 5-day return minus peers' in sd; buy below -2/-3, short above +2/+3,
+close inside 0.5 or after 10 days (about 5 days held). Edge = side-adjusted return minus the average stock.
+
+| Peers, 2 sd, quiet only | Buy edge, design / check (t) | Short edge, design / check (t) | Buy after $1 fees at £300 |
+| --- | --- | --- | --- |
+| Whole sector | +0.26 (3.0) / +0.12 (0.6) | +0.11 (0.0) / +0.08 (-0.3) | -0.30% / -0.38% |
+| Sector, similar size | +0.18 (2.3) / +0.15 (1.8) | +0.13 (0.5) / +0.04 (-0.9) | -0.35% / -0.34% |
+| Sector, most similar | +0.20 (2.2) / +0.10 (-0.2) | +0.10 (-0.2) / +0.15 (0.4) | -0.35% / -0.33% |
+
+- 3 sd: buy edge +0.03 to +0.24, short edge +0.16 to +0.39 (quiet), none significant in the check years.
+- Raw short returns in the check years are negative (-0.07% to -0.26% a trade): the rising market eats the edge.
+- Peer definition makes little difference. Similar-size peers are the steadiest across the two periods.
+
+Conclusion: the reversal effect is real in direction and worth about +0.1 to +0.2% per five-day trade,
+whichever peers are used and in either direction. Round-trip cost at £300 is 0.6% on IBKR fixed pricing
+(about 0.3% on tiered pricing, $0.35 minimum). Still FAIL.
