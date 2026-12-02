@@ -1,0 +1,385 @@
+"""Build the dashboard's data file from the paper trader's log, and optionally publish it.
+
+The paper trader writes its log to the `paper-log` branch (see docs/paper-trading.md). This module reads
+that folder and writes one JSON file with everything the phone dashboard shows: run health, sleeve
+balances, safety limits, open positions, closed trades against the random benchmark, today's scores,
+signals and rejection reasons. No secrets go into it.
+
+Publishing writes the JSON straight into a Cloudflare Workers KV namespace through Cloudflare's API.
+The dashboard Worker (dashboard/worker) only reads it, behind a password, so the browser never sees
+any Alpaca or GitHub key.
+
+Usage:
+  python -m tradebot.dashboard.build --state paper-log --out paper-log/dashboard/data.json [--publish]
+
+Optional environment:
+  GITHUB_TOKEN, GITHUB_REPOSITORY      recent workflow runs (status, links)
+  APCA_API_KEY_ID, APCA_API_SECRET_KEY latest prices for open positions, market clock
+  CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   needed for --publish
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from collections import Counter
+from pathlib import Path
+
+import pandas as pd
+import requests
+import yaml
+
+from tradebot.config import load_rulebook
+
+NY = "America/New_York"
+ROOT = Path(__file__).resolve().parents[3]
+KV_NAMESPACE = "bot-dashboard"           # must match dashboard/worker/wrangler.toml
+KV_KEY = "latest"
+PROBLEM_KINDS = ("reject", "unresolved", "unfilled", "error", "sell_fallback_market")
+
+
+# --- reading the log ----------------------------------------------------------------
+def read_events(day_dir: Path) -> list[dict]:
+    f = day_dir / "events.jsonl"
+    if not f.exists():
+        return []
+    out = []
+    for line in f.read_text().splitlines():
+        if line.strip():
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            e["at"] = ny_iso(day_dir.name, e.get("time"))
+            out.append(e)
+    return out
+
+
+def ny_iso(day: str, hms: str | None) -> str | None:
+    if not hms:
+        return None
+    try:
+        return pd.Timestamp(f"{day} {hms}").tz_localize(NY).isoformat()
+    except (ValueError, TypeError):
+        return None
+
+
+def num(x, nd=2):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return None if pd.isna(v) else round(v, nd)
+
+
+def clean(x):
+    """JSON-safe: NaN to None, numpy scalars to Python."""
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [clean(v) for v in x]
+    if hasattr(x, "item"):
+        x = x.item()
+    if isinstance(x, float) and pd.isna(x):
+        return None
+    return x
+
+
+# --- sleeves and safety -------------------------------------------------------------
+def sleeve_block(name: str, scfg: dict, trades: pd.DataFrame, positions: list[dict], today: str,
+                 cfg: dict, rules: dict) -> dict:
+    """Balance and safety limits for one sleeve, worked out the same way as tradebot.paper.run."""
+    start = float(scfg["start_balance_usd"])
+    t = trades[trades["sleeve"] == name].copy()
+    t["net_usd"] = t["net_usd"].astype(float)
+    before = t.loc[t["date"] != today, "net_usd"].sum()
+    realised_today = t.loc[t["date"] == today, "net_usd"].sum()
+    opens = [p for p in positions if p["sleeve"] == name]
+    open_risk = sum(max(0.0, (p["entry"] - p["stop_price"]) * p["qty"]) for p in opens)
+    day_start = start + before
+    balance = day_start + realised_today
+    halt_limit = day_start * cfg["risk"]["daily_loss_halt_pct"] / 100
+    halt_used = max(0.0, -realised_today) + open_risk
+
+    # drawdown from the highest balance after any closed trade (rulebook: pause at 10%, stop at 15%)
+    curve = start + t["net_usd"].cumsum()
+    peak = max([start] + curve.tolist())
+    dd = (peak - balance) / peak * 100 if peak else 0.0
+    r = rules["risk"]
+    wins = int((t["net_usd"] > 0).sum())
+    n = len(t)
+    pct = (t["net_usd"] / (t["entry_price"].astype(float) * t["qty"].astype(float)) * 100) if n else pd.Series(dtype=float)
+    return dict(
+        name=name, min_score=scfg.get("min_score"), start=start, balance=round(balance, 2), day_start=round(day_start, 2),
+        realised_today=round(realised_today, 2), net_total=round(balance - start, 2),
+        return_pct=round((balance / start - 1) * 100, 2), trades=n, trades_today=int((t["date"] == today).sum()),
+        wins=wins, win_rate=round(wins / n * 100, 1) if n else None,
+        avg_net_usd=round(t["net_usd"].mean(), 2) if n else None,
+        avg_net_pct=round(pct.mean(), 3) if n else None,
+        fees_total=round(t["fees_usd"].astype(float).sum(), 2),
+        open=len(opens), open_risk=round(open_risk, 2),
+        halt=dict(limit=round(halt_limit, 2), used=round(halt_used, 2), pct_of_limit=round(halt_used / halt_limit * 100, 1) if halt_limit else 0,
+                  halted=halt_used >= halt_limit, limit_pct=cfg["risk"]["daily_loss_halt_pct"]),
+        drawdown=dict(peak=round(peak, 2), pct=round(dd, 2), pause_pct=r["pause_drawdown_pct"], stop_pct=r["stop_drawdown_pct"],
+                      enforced=False),
+    )
+
+
+# --- optional live data -------------------------------------------------------------
+def alpaca_get(path: str, params=None, base="https://data.alpaca.markets"):
+    k, s = os.environ.get("APCA_API_KEY_ID"), os.environ.get("APCA_API_SECRET_KEY")
+    if not (k and s):
+        return None
+    try:
+        r = requests.get(base + path, params=params, timeout=15,
+                         headers={"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s})
+        r.raise_for_status()
+        return r.json()
+    except requests.RequestException:
+        return None
+
+
+def latest_prices(symbols: list[str]) -> dict[str, float]:
+    if not symbols:
+        return {}
+    j = alpaca_get("/v2/stocks/trades/latest", {"symbols": ",".join(symbols), "feed": "iex"}) or {}
+    return {s: float(v["p"]) for s, v in (j.get("trades") or {}).items()}
+
+
+def market_clock() -> dict | None:
+    j = alpaca_get("/v2/clock", base="https://paper-api.alpaca.markets")
+    if not j:
+        return None
+    return dict(is_open=j.get("is_open"), next_open=j.get("next_open"), next_close=j.get("next_close"))
+
+
+def workflow_runs(limit=20) -> list[dict]:
+    tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (tok and repo):
+        return []
+    try:
+        r = requests.get(f"https://api.github.com/repos/{repo}/actions/workflows/paper-trader.yml/runs",
+                         params={"per_page": limit}, timeout=15,
+                         headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+        r.raise_for_status()
+    except requests.RequestException:
+        return []
+    return [dict(id=w["id"], status=w["status"], conclusion=w["conclusion"], event=w["event"],
+                 started_at=w.get("run_started_at") or w["created_at"], updated_at=w["updated_at"], url=w["html_url"])
+            for w in r.json().get("workflow_runs", [])]
+
+
+# --- the data file ------------------------------------------------------------------
+def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, live: bool = True) -> dict:
+    now = (now or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
+    st = json.loads((state / "state.json").read_text()) if (state / "state.json").exists() else {"positions": []}
+    positions = st.get("positions", [])
+    tp = state / "trades.csv"
+    trades = pd.read_csv(tp) if tp.exists() and tp.stat().st_size else pd.DataFrame()
+    if trades.empty:
+        trades = pd.DataFrame(columns=["sleeve", "symbol", "date", "entry_time", "entry_price", "qty", "entry_method",
+                                       "exit_time", "exit_price", "exit_reason", "gross_usd", "fees_usd", "net_usd",
+                                       "score", "matched_to"])
+    days = sorted(p.name for p in (state / "days").glob("*") if p.is_dir()) if (state / "days").exists() else []
+    log_day = days[-1] if days else now.date().isoformat()
+    today = now.date().isoformat()
+
+    sleeves = {name: sleeve_block(name, s, trades, positions, today, cfg, rules) for name, s in cfg["sleeves"].items()}
+
+    # open positions, valued at the latest IEX trade where we can get one
+    px = latest_prices(sorted({p["symbol"] for p in positions})) if live else {}
+    tp_pct = cfg["strategy"]["target_pct"]
+    pos_out = []
+    for p in positions:
+        last = px.get(p["symbol"])
+        pos_out.append(dict(
+            sleeve=p["sleeve"], symbol=p["symbol"], qty=p["qty"], entry=p["entry"], stop=p["stop_price"],
+            target=round(p["entry"] * (1 + tp_pct / 100), 2), ratchet_pct=None if p.get("ratchet") is None else round(p["ratchet"] * 100, 2),
+            entry_time=ny_iso(p["date"], p.get("entry_time")), score=p.get("score"), matched_to=p.get("matched_to"),
+            entry_method=p.get("entry_method"), last=last,
+            unrealised_usd=None if last is None else round((last - p["entry"]) * p["qty"], 2),
+            unrealised_pct=None if last is None else round((last / p["entry"] - 1) * 100, 2),
+            risk_usd=round(max(0.0, (p["entry"] - p["stop_price"]) * p["qty"]), 2)))
+
+    # closed trades and the running total per sleeve
+    tr = trades.copy()
+    tr_out = []
+    for r in tr.itertuples():
+        tr_out.append(dict(sleeve=r.sleeve, symbol=r.symbol, date=r.date, entry_at=ny_iso(r.date, r.entry_time),
+                           exit_at=ny_iso(r.date, r.exit_time), entry=num(r.entry_price, 4), exit=num(r.exit_price, 4),
+                           qty=int(r.qty), reason=r.exit_reason, gross=num(r.gross_usd), fees=num(r.fees_usd), net=num(r.net_usd),
+                           net_pct=num(float(r.net_usd) / (float(r.entry_price) * float(r.qty)) * 100, 3),
+                           score=num(r.score, 1), matched_to=None if pd.isna(r.matched_to) else r.matched_to,
+                           entry_method=r.entry_method))
+    tr_out.sort(key=lambda x: (x["date"], x["exit_at"] or ""))
+    equity = {name: [dict(date=None, at=None, balance=s["start"])] for name, s in sleeves.items()}
+    for t in tr_out:
+        if t["sleeve"] in equity:
+            equity[t["sleeve"]].append(dict(date=t["date"], at=t["exit_at"], balance=round(equity[t["sleeve"]][-1]["balance"] + (t["net"] or 0), 2)))
+
+    # pairs: each strategy trade beside its random match
+    pairs = []
+    for t in tr_out:
+        if t["sleeve"] == "reclaim70":
+            m = next((x for x in tr_out if x["sleeve"] == "random" and x["matched_to"] == t["symbol"] and x["date"] == t["date"]), None)
+            pairs.append(dict(date=t["date"], strategy=t["symbol"], strategy_net=t["net"], strategy_pct=t["net_pct"],
+                              random=m and m["symbol"], random_net=m and m["net"], random_pct=m and m["net_pct"]))
+
+    # day by day: signals, decisions and reasons
+    history, reasons_all, last_pass, last_error = [], Counter(), None, None
+    events_today: list[dict] = []
+    for d in days:
+        ev = read_events(state / "days" / d)
+        sig = [e for e in ev if e["kind"] == "signal"]
+        probs = [e for e in ev if e["kind"] in PROBLEM_KINDS]
+        for e in sig:
+            if e.get("decision") == "skip":
+                reasons_all[reason_key(e.get("why"))] += 1
+        for e in probs:
+            reasons_all[f"{e['kind']}: {reason_key(e.get('why') or e.get('note') or e.get('status'))}"] += 1
+        passes = [e for e in ev if e["kind"] == "pass"]
+        if passes:
+            last_pass = passes[-1]
+        errs = [e for e in ev if e["kind"] == "error"]
+        if errs:
+            last_error = {k: errs[-1].get(k) for k in ("at", "note", "symbol")}
+        dt = trades[trades["date"] == d]
+        history.append(dict(date=d, passes=len(passes), signals=len(sig), buys=sum(e.get("decision") == "buy" for e in sig),
+                            entries=sum(e["kind"] == "entry" for e in ev), problems=len(probs), errors=len(errs),
+                            net={s: round(float(dt.loc[dt["sleeve"] == s, "net_usd"].astype(float).sum()), 2) for s in cfg["sleeves"]}))
+        if d == log_day:
+            events_today = ev
+
+    sig_today = [e for e in events_today if e["kind"] == "signal"]
+    reasons_today = Counter(reason_key(e.get("why")) if e.get("decision") == "skip" else "bought" for e in sig_today)
+    for e in events_today:
+        if e["kind"] in PROBLEM_KINDS:
+            reasons_today[f"{e['kind']}: {reason_key(e.get('why') or e.get('note') or e.get('status'))}"] += 1
+    feed = [slim(e) for e in events_today if e["kind"] != "pass"][-150:]
+
+    # today's scores
+    scores = None
+    sp = state / "days" / log_day / "scores.csv"
+    if sp.exists():
+        sc = pd.read_csv(sp)
+        sc["eligible"] = sc["eligible"].astype(str) == "True"
+        el = sc[sc["eligible"]].sort_values("score", ascending=False)
+        min_score = cfg["sleeves"].get("reclaim70", {}).get("min_score", 70)
+        scores = dict(date=log_day, score_date=str(sc["score_date"].iloc[0]) if "score_date" in sc and len(sc) else None,
+                      total=len(sc), eligible=int(sc["eligible"].sum()), qualifying=int((el["score"] >= min_score).sum()),
+                      min_score=min_score,
+                      buckets={b: int(((el["score"] >= lo) & (el["score"] < hi)).sum())
+                               for b, lo, hi in [("90+", 90, 999), ("80-89", 80, 90), ("70-79", 70, 80), ("60-69", 60, 70), ("<60", -999, 60)]},
+                      top=[dict(symbol=r.symbol, score=num(r.score, 1), close=num(r.close), dollar_vol_m=num(r.dollar_vol / 1e6, 1))
+                           for r in el.head(30).itertuples()])
+
+    runs = workflow_runs() if live else []
+    return clean(dict(
+        version=1, generated_at=pd.Timestamp.now(tz="UTC").isoformat(), log_day=log_day,
+        market=market_clock() if live else None,
+        bot=dict(last_pass_at=last_pass and last_pass["at"], last_bar=last_pass and last_pass.get("bar"),
+                 last_error=last_error, runs=runs, schedule="every 15 minutes, 14:31 to 21:01 UK (US market hours)"),
+        rules=dict(strategy="VWAP reclaim, evening score 70+", drop_pct=cfg["strategy"]["drop_below_vwap_pct"],
+                   target_pct=tp_pct, ratchet_step_pct=cfg["strategy"]["ratchet_step_pct"], stop_pct=cfg["strategy"]["stop_pct"],
+                   trade_size_usd=cfg["orders"]["trade_size_usd"], excluded=rules["universe"]["excluded_symbols"]),
+        sleeves=sleeves, positions=pos_out, trades=tr_out[-200:], equity=equity, pairs=pairs[-100:],
+        scores=scores, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed),
+        reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
+    ))
+
+
+def reason_key(why) -> str:
+    """Group reasons that differ only by numbers (e.g. 'score 63.0 below 70' -> 'score below 70')."""
+    if not why:
+        return "no reason given"
+    w = str(why)
+    if w.startswith("score ") and " below " in w:
+        return "score below " + w.split(" below ")[-1]
+    if w.startswith("daily loss halt"):
+        return "daily loss halt"
+    if w.startswith("settled cash"):
+        return "not enough settled cash"
+    if w.startswith("size cap"):
+        return "size cap (10% of shown shares)"
+    if w.startswith("max open positions"):
+        return "max open positions"
+    if w.startswith("max new trades"):
+        return "max new trades today"
+    return w[:80]
+
+
+def slim(e: dict) -> dict:
+    keep = ("at", "kind", "sleeve", "symbol", "decision", "why", "note", "score", "late", "qty", "entry", "exit_price",
+            "exit_reason", "net_usd", "stop", "stop_price", "level_pct", "matched_to", "how", "limit", "method", "status", "vwap", "close")
+    return {k: e[k] for k in keep if k in e and e[k] is not None}
+
+
+# --- publishing ---------------------------------------------------------------------
+def _cf():
+    tok, acc = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    if not (tok and acc):
+        return None, None
+    return {"Authorization": f"Bearer {tok}"}, f"https://api.cloudflare.com/client/v4/accounts/{acc}/storage/kv/namespaces"
+
+
+def kv_namespace_id(create: bool = False) -> str | None:
+    """The id of the dashboard's KV namespace, optionally creating it (the deploy workflow does)."""
+    h, base = _cf()
+    if h is None:
+        return None
+    r = requests.get(base, params={"per_page": 100}, headers=h, timeout=20)
+    r.raise_for_status()
+    ns = next((n["id"] for n in r.json()["result"] if n["title"] == KV_NAMESPACE), None)
+    if ns is None and create:
+        r = requests.post(base, json={"title": KV_NAMESPACE}, headers=h, timeout=20)
+        r.raise_for_status()
+        ns = r.json()["result"]["id"]
+    return ns
+
+
+def publish(data: dict) -> str:
+    h, base = _cf()
+    if h is None:
+        return "skipped: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set"
+    ns = kv_namespace_id()
+    if ns is None:
+        return f"skipped: KV namespace {KV_NAMESPACE} not found (run the 'Deploy dashboard' workflow first)"
+    r = requests.put(f"{base}/{ns}/values/{KV_KEY}", data=json.dumps(data, separators=(",", ":")),
+                     headers={**h, "Content-Type": "application/json"}, timeout=20)
+    r.raise_for_status()
+    return "published"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--state", default="paper-log")
+    ap.add_argument("--out", default=None, help="write the JSON here (default <state>/dashboard/data.json)")
+    ap.add_argument("--config", default=str(ROOT / "config" / "paper.yaml"))
+    ap.add_argument("--publish", action="store_true", help="also write it to the dashboard's Cloudflare KV store")
+    ap.add_argument("--offline", action="store_true", help="no Alpaca or GitHub calls")
+    ap.add_argument("--kv-id", action="store_true", help="print the KV namespace id (creating it if missing) and exit")
+    a = ap.parse_args()
+    if a.kv_id:
+        ns = kv_namespace_id(create=True)
+        if not ns:
+            print("CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set", file=sys.stderr)
+            return 1
+        print(ns)
+        return 0
+    state = Path(a.state)
+    data = build(state, yaml.safe_load(open(a.config)), load_rulebook(), live=not a.offline)
+    out = Path(a.out) if a.out else state / "dashboard" / "data.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, indent=1))
+    print(f"wrote {out}")
+    if a.publish:
+        try:
+            print("dashboard:", publish(data))
+        except requests.RequestException as e:   # never fail the trading job over the dashboard
+            print(f"dashboard: publish failed ({e})", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

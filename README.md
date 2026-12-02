@@ -22,7 +22,7 @@ src/tradebot/
   risk/       position sizing and the pause/stop limits
   broker/     IBKR connection (paper first)
   scanner/    daily top 10 opportunities
-  dashboard/  phone-friendly web view
+  dashboard/  builds the data for the dashboard (page and Worker in /dashboard, see docs/dashboard.md)
 tests/
 ```
 
