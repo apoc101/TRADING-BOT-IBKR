@@ -108,6 +108,15 @@ def sleeve_block(name: str, scfg: dict, trades: pd.DataFrame, positions: list[di
     dd = (peak - balance) / peak * 100 if peak else 0.0
     worst = float(((curve.cummax().clip(lower=start) - curve) / curve.cummax().clip(lower=start)).max() * 100) if len(curve) else 0.0
     r = rules["risk"]
+    # The trader's own account limits (bad week, pause, stop), once tradebot.paper.logic has them.
+    enforced, limit_reason, size_mult = False, None, 1.0
+    try:
+        from tradebot.paper import logic
+        if hasattr(logic, "account_limits"):
+            limit_reason, size_mult = logic.account_limits(t.groupby("date")["net_usd"].sum().to_dict(), start, today, r)
+            enforced = True
+    except Exception:  # noqa: BLE001 - the dashboard must never break on a trader change
+        enforced, limit_reason, size_mult = False, None, 1.0
     wins = int((t["net_usd"] > 0).sum())
     n = len(t)
     pct = (t["net_usd"] / (t["entry_price"].astype(float) * t["qty"].astype(float)) * 100) if n else pd.Series(dtype=float)
@@ -124,7 +133,7 @@ def sleeve_block(name: str, scfg: dict, trades: pd.DataFrame, positions: list[di
                   halted=halt_used >= halt_limit, limit_pct=cfg["risk"]["daily_loss_halt_pct"]),
         worst_drop_pct=round(max(worst, dd), 2),
         drawdown=dict(peak=round(peak, 2), pct=round(dd, 2), pause_pct=r["pause_drawdown_pct"], stop_pct=r["stop_drawdown_pct"],
-                      enforced=False),
+                      enforced=enforced, reason=limit_reason, size_multiplier=size_mult),
     )
 
 

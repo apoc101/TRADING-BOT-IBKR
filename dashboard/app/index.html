@@ -253,6 +253,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     const last = d.bot?.last_pass_at, done = (d.bot?.runs || []).find((r) => r.status === "completed");
     const mins = last ? (Date.now() - new Date(last)) / 60000 : Infinity, a = d.sleeves?.reclaim70;
     if (done && done.conclusion === "failure") return ["bad", "Last run failed", `at ${hm(done.started_at)} UK`];
+    if (a?.drawdown?.reason && a.drawdown.size_multiplier === 0) return ["warn", /^stopped/.test(a.drawdown.reason) ? "Stopped" : "Paused", `last run ${hm(last)} UK`];
     if (a?.halt?.halted) return ["warn", "Halted today", `last run ${hm(last)} UK`];
     if (marketOpen(d)) return mins <= 25 ? ["ok", "Running", `last run ${hm(last)} · next ${hm(nextRun())} UK`] : ["warn", "Run overdue", `last run ${hm(last)} UK`];
     return ["idle", "Market closed", d.market?.next_open ? `opens ${fmt(d.market.next_open, UK, { weekday: "short", hour: "2-digit", minute: "2-digit" })} UK` : `last run ${last ? dhm(last) : "never"}`];
@@ -290,7 +291,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
         <span class="note">${h.limit_pct}% of today's opening balance. Counts realised losses (${money(Math.max(0, -x.realised_today))}) plus risk on open trades (${money(x.open_risk)}).</span></div>
       <div class="lim"><div class="row"><span>Lifetime pause</span><span class="num">-${dd.pct.toFixed(1)}% of -${dd.pause_pct}%</span></div>
         <div class="meter"><i class="${c(dp)}" style="width:${dp}%"></i></div>
-        <span class="note">Drop from the high point. ${dd.enforced ? `At ${dd.pause_pct}% the bot pauses until you restart it.` : `The rulebook pauses at ${dd.pause_pct}%. The paper bot does not enforce this yet, so watch it here.`}</span></div>`;
+        <span class="note">Drop from the high point. ${dd.enforced ? (dd.reason ? `<b class="warn">${esc(cap(dd.reason))}</b>` : `At ${dd.pause_pct}% the bot pauses, then trades half size. At ${dd.stop_pct}% it stops.`) : `The rulebook pauses at ${dd.pause_pct}%. The paper bot does not enforce this yet, so watch it here.`}</span></div>`;
   }
   function chart(eq, h = 180, W = 640) {
     const ser = Object.entries(eq || {}).filter(([, v]) => v && v.length), n = Math.max(0, ...ser.map(([, v]) => v.length)) - 1;
