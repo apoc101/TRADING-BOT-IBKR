@@ -348,3 +348,30 @@ universes) but about 140 round trips a year cost more than that at £1,000 and l
 £10,000 on the cheapest fee plan. Shorter holds are worse. Small and mid caps are not clearly better once
 the wider spread is charged. FAIL at this account size; revisit only with fewer, stronger trades or far
 more capital.
+
+### 14f. When the bounce is strongest, longer holds, crowded days (2 Dec 2026, IBKR tiered fees)
+
+`11_conditions.py` (`out/conditions.csv`), `12_crowded_days.py` (`out/crowded_*.csv`). Same signal as 14c/14e,
+one trade per stock at a time, fixed 5, 10 or 20 day holds. Edge over the average stock, design / check.
+
+| Condition at entry (5-day hold) | Edge | Trades a year |
+| --- | --- | --- |
+| All signals | +0.23 / +0.18 | ~1,000 |
+| Market volatility in top 15% of the last year | +0.72 / +0.30 | ~260 |
+| SPY fell 2%+ in the last 5 days | +0.02 / +0.13 | ~200 |
+| Stretch beyond 3 sd | +0.71 / +0.18 | ~45 |
+| Under 10 stocks signalling that day | +0.04 / +0.06 | ~450 |
+| 25+ stocks signalling that day ("crowded") | +0.87 / +0.75 | ~130, on 8 to 9 days a year |
+
+- Longer holds do not help: all signals +0.24 / +0.04 at 10 days and +0.28 / +0.05 at 20 days.
+- Crowded days at 10 and 20 days: +0.59 / +1.25 and +1.23 / +1.07. Positive in 8 of 9 years at 5 days
+  (2017-2025). The by-year print also showed 2026, which is mostly holdout; treat the holdout as seen for
+  this one cut.
+- Account level, crowded days only, three slots, tiered fees: -1.8 to +1.0%/yr in design and -3.7 to +0.3%/yr
+  in check at every account size and hold, against SPY 18.1 / 10.1. The days cluster inside sell-offs, three
+  slots take 3 of 25+ signals, and the account sits in cash the rest of the year. Results swing with which
+  three names are drawn (it beats 20 to 90% of random-stock runs depending on the setting).
+
+Conclusion: the edge sits in a handful of market-stress days a year. It passes the per-trade mark there
+(+0.75 to +1.2%) but cannot be harvested by a small three-slot account on its own. Possible use: a switch on
+top of an always-invested core, or a regime input for the daily volatility model.
