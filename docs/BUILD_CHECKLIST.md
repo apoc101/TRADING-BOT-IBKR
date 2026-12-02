@@ -17,6 +17,7 @@ fees, RSI bounce loses. Next step is James's call before Stage 2 starts.
 - [ ] Create the private repo `trading-bot-vault` (Obsidian vault)
 - [ ] Decide the next step now no strategy has passed (forward test anyway on paper, or look for a new strategy)
 - [ ] Pick the server the bot will run on
+- [ ] Set the daily loss limit for the loss halt (AXIOM uses 1.5% of start-of-day equity)
 - [ ] Once IBKR approves the account: add the Complex/Leveraged ETPs permission
 
 ## Stage 0: Groundwork (done)
@@ -46,6 +47,13 @@ fees, RSI bounce loses. Next step is James's call before Stage 2 starts.
 - [ ] Simulated executor: fills, £300–£500 sizing, USD balance, settled cash only, target/ratchet/stop, fee model
 - [ ] Daily trade log written to the repo
 - [ ] Tests for suggester and executor
+- [ ] No invented fills: a missing or stale quote records the order as "unresolved", never an assumed price
+- [ ] Quote-side fills: simulated buys at the ask, sells at the bid, on top of fees (delayed Alpaca quotes in the forward test, real quotes from IBKR paper)
+- [ ] Daily loss halt counting open risk: no new entries once realised losses plus planned risk on open positions reach the daily limit (James to set; AXIOM uses 1.5% of start-of-day equity)
+- [ ] Displayed-size cap: order size at most 10% of shares shown at the quote (from IBKR paper; Alpaca free has no live sizes)
+- [ ] Time-of-day relative volume in the scanner: session volume so far vs the same point averaged over the last 20 full sessions
+- [ ] Rejection log: every skipped candidate records why
+- [ ] Matched random-entry benchmark beside the forward test (same minute, side, price and liquidity band)
 - [ ] Server set up; bot running unattended in US market hours
 - [ ] Forward test started
 
@@ -56,12 +64,14 @@ fees, RSI bounce loses. Next step is James's call before Stage 2 starts.
 - [ ] Morning research task (~2:00 PM UK): earnings and news checks, vetoes and tags
 - [ ] Pre-open opportunities email via Gmail
 - [ ] Daily reviews written into the Obsidian vault
+- [ ] Rejection log reasons shown in both daily emails
 
 ## Stage 4: Overseer and dashboard
 
 - [ ] Overseer: health checks, loss limits, kill switch
 - [ ] Alert emails sent from the server
 - [ ] Phone-friendly dashboard of trades, positions and opportunities
+- [ ] Rejection log shown on the dashboard
 
 ## Stage 5: IBKR paper trading
 
@@ -75,8 +85,17 @@ fees, RSI bounce loses. Next step is James's call before Stage 2 starts.
 - [ ] Go/no-go review against the pass marks
 - [ ] Deposit and switch on live trading with £500 to £1k
 
+## Process rules
+
+- Test any data-freshness rule against the live feed before relying on it.
+- Backtest a rule before building infrastructure for it.
+
+The Stage 2 safeguards and these rules came from the AXIOM code review
+(https://claude.ai/artifact/VxXPDP7ossvE1EakdamSpi), approved by James on 2 Dec 2026.
+
 ## Change log
 
 - 24 Nov 2026: tracker created from the agreed system plan.
 - 24 Nov 2026: history downloaded; VWAP dip failed the 10-year test.
 - 24 Nov 2026: VWAP reclaim break-even, RSI bounce failed. Stage 1 tests complete; no strategy passed.
+- 2 Dec 2026: added seven safeguards from the AXIOM review (Stage 2, rejection log also in Stages 3 and 4) and two process rules.
