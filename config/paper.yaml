@@ -1,0 +1,40 @@
+# Live paper trading on Alpaca (started 2 Dec 2026). Proves the plumbing before IBKR:
+# orders, fills, safety limits, logs and the daily emails. Not a strategy search.
+# Every amount is in USD: the bot holds a USD balance and never converts per trade.
+
+gbp_usd: 1.27                  # only used to read the rulebook's GBP account tiers
+
+sleeves:
+  reclaim70:                   # the strategy: VWAP reclaim, evening score 70+
+    start_balance_usd: 1270    # about 1,000 GBP, tracked by the bot (the Alpaca paper account holds 100k)
+    min_score: 70
+  random:                      # matched random-entry benchmark: same minute, size and exits
+    start_balance_usd: 1270
+    min_score: 0
+
+strategy:
+  bar_minutes: 15
+  drop_below_vwap_pct: 2.5     # arms on a 15-min close this far below the session VWAP
+  first_signal_bar: 3          # bar 0 starts 09:30 New York; bar 3 starts 10:15
+  last_signal_bar: 21          # bar 21 starts 15:00
+  late_bars_allowed: 1         # a run that starts one bar late still acts (GitHub schedules drift)
+  target_pct: 1.5              # at the target, the ratchet starts instead of selling
+  ratchet_step_pct: 0.5
+  stop_pct: 4.0
+  exit_bar: 25                 # sell everything from the 15:45 bar
+
+orders:
+  trade_size_usd: 500          # ~390 GBP, inside the agreed 300-500 GBP
+  max_trade_usd: 635           # a single share may cost up to ~500 GBP
+  quote_max_age_s: 60          # older quote = stale: order recorded unresolved, never a guessed price
+  quote_max_spread_pct: 1.0    # wider IEX quote: fall back to the last trade, or unresolved
+  limit_buffer_pct: 0.1        # limit a hair through the quote so a 1-cent move doesn't miss the fill
+  trade_fallback_premium_pct: 0.2
+  displayed_size_cap: 0.10     # order at most 10% of the shares shown at the quote
+  fill_wait_s: 30              # unfilled limit buys are cancelled after this
+
+risk:
+  daily_loss_halt_pct: 2.0     # realised losses today + planned risk on open trades + the new trade
+  fee_per_share_usd: 0.005     # IBKR fixed pricing estimate, recorded beside Alpaca's fee-free fills
+  fee_min_usd: 1.0
+  fee_max_pct: 1.0
