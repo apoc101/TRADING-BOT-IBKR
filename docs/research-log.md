@@ -287,3 +287,22 @@ No rule goes to paper trading. Useful as filters for the bot: skip dips with ear
   sold same day" went from +0.9% to -0.4%.
 
 Conclusion: no day-trading rule passes. Earnings drift is the most consistent effect (0.1-0.4% a trade) but below the mark.
+
+### 14-vol round 4: daily volatility state as the switch for the stat arb bounce (2 Dec 2026)
+
+`11_daily_vol_statarb.py` (768 cells), `6_account_sim.py` (now takes rule/hold arguments), `12_vol_switch.py`.
+Universe: S&P 500 members on the day (point-in-time), 2016-2020 / 2021-Jul 2025, IBKR Tiered, 0.2% round trip.
+Stat arb signal (from 14c): 5-day move 2+ sd behind same-sector, similar-size peers, no earnings behind (5 days) or due (3 days).
+
+- Day-averaged net per trade, 5-day hold, by VIX at the signal: under 15 +0.01% / +0.12%; 15-20 +0.40% / -0.10%;
+  20-25 +0.59% / +0.19%; 25-30 +0.71% / -0.08%; over 30 +1.63% / +2.21% (edge over random stock +1.52 / +0.72, t 2.8 / 2.0).
+  3-day hold over 30: +0.47% / +1.15%. Any day: 3d +0.02% / +0.03%, 5d +0.31% / +0.15%.
+- 1-day drops of 2.5 or 4 sd behind peers, range position and wide-range days: no bounce within 3 days.
+- Account, 3 slots, next-open entry, VIX over 30, 5-day hold: cash between trades +3.4% / +9.0% a year, worst fall -45% / -17%,
+  12 trades a year, average trade +1.5% / +2.3%, beats random same-day picks in 73% / 100% of runs.
+  SPY between trades: +15.8% / +18.0% (SPY +15.3% / +13.9%), worst fall -48% / -26% (SPY -34% / -24%); random stocks instead: +13.6% / +10.8%.
+- VIX >= 30 on 152 days since mid-2016: 2018 5, 2020 80, 2021 6, 2022 48, 2024 1, 2025 12.
+- Daily regime series: project files reference-data/volatility_regime_daily.csv (calm / elevated / stress / panic).
+
+Conclusion: the first rule to clear +0.5% a trade after fees in both periods and beat random picks, but rare, episodic and
+needing a 5-day hold. Candidate for a paper sleeve; James to decide.

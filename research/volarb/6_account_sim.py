@@ -1,7 +1,7 @@
 """£1,000 account simulation for the round-2 lead candidates. Three slots of a third of the account each;
 signals known at the close, bought at the next open, sold at the close after `hold` days.
 Signals are picked at random when there are more than free slots, so each rule is run 200 times.
-Usage: python 6_account_sim.py <signals.pkl> <yahoo_json_dir>"""
+Usage: python 6_account_sim.py <signals.pkl> <yahoo_json_dir> [out.csv] [holds e.g. 3,5] [fees e.g. 0.35] [rule name filter]"""
 import sys, pickle, numpy as np, pandas as pd
 from common import yahoo
 d = pickle.load(open(sys.argv[1], "rb")); o, c, elig = d["o"], d["c"], d["elig"]
@@ -44,16 +44,21 @@ def sim(mask, hold, min_fee, seed, a, b, random_pick=None):
     return eq.iloc[-1], (eq.iloc[-1] / START) ** (1 / yrs) - 1, (eq / eq.cummax() - 1).min(), ntr, np.mean(pnl) if pnl else np.nan
 PER = {"2016-2020": ("2016-06-01", "2020-12-31"), "2021-Jul25": ("2021-01-01", "2025-07-31")}
 rows = []
+OUTF = sys.argv[3] if len(sys.argv) > 3 else "out_account_sim.csv"
+HOLDS = [int(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else [5, 10]
+FEES = [float(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 else [0.35, 1.0]
+WANT = sys.argv[6].split("|") if len(sys.argv) > 6 else None
 for name, mask in d["sig"].items():
-    for hold in (5, 10):
-        for fee in (0.35, 1.0):
+    if WANT and not any(w == (name if isinstance(name, str) else " @ ".join(name)) for w in WANT): continue
+    for hold in HOLDS:
+        for fee in FEES:
             for pn, (a, b) in PER.items():
                 R = np.array([sim(mask, hold, fee, s, a, b) for s in range(60)])
                 Rr = np.array([sim(mask, hold, fee, s, a, b, random_pick=True) for s in range(60)])
                 s0, s1 = spy.loc[a:b].iloc[0], spy.loc[a:b].iloc[-1]; yrs = len(spy.loc[a:b]) / 252
-                rows.append(dict(rule=name, hold=hold, min_fee=fee, period=pn, cagr_med=round(np.median(R[:, 1]) * 100, 1), cagr_p10=round(np.percentile(R[:, 1], 10) * 100, 1),
+                rows.append(dict(rule=name if isinstance(name, str) else " @ ".join(name), hold=hold, min_fee=fee, period=pn, cagr_med=round(np.median(R[:, 1]) * 100, 1), cagr_p10=round(np.percentile(R[:, 1], 10) * 100, 1),
                                  cagr_p90=round(np.percentile(R[:, 1], 90) * 100, 1), worst_fall_med=round(np.median(R[:, 2]) * 100), trades_yr=round(np.median(R[:, 3]) / yrs),
                                  avg_trade=round(np.nanmedian(R[:, 4]) * 100, 2), random_same_days_cagr=round(np.median(Rr[:, 1]) * 100, 1),
                                  beats_random_runs=round((R[:, 1] > np.median(Rr[:, 1])).mean() * 100), spy_cagr=round(((s1 / s0) ** (1 / yrs) - 1) * 100, 1)))
-        print(pd.DataFrame(rows[-4:]).to_string(index=False, header=len(rows) == 4), flush=True)
-pd.DataFrame(rows).to_csv("out_account_sim.csv", index=False)
+        print(pd.DataFrame(rows[-2 * len(FEES):]).to_string(index=False, header=False), flush=True)
+pd.DataFrame(rows).to_csv(OUTF, index=False)
