@@ -103,6 +103,52 @@ def scorecard(day: str, trades: pd.DataFrame, events: list[dict], cfg_paper: dic
     return out
 
 
+def go_live_gate(first_day: str, day: str, trades: pd.DataFrame, cfg: dict, cfg_paper: dict, history_weekly_pct: float | None = None) -> dict:
+    """James's gate for real money: the sleeve's average weekly return after fees, against the 2-5% band.
+
+    A week's return is its net profit over the sleeve's balance when the week began. Every week since
+    paper trading started counts, including weeks with no trades (0%) and the week in progress.
+    """
+    g = cfg["go_live"]
+    lo, hi = g["weekly_net_pct_min"], g["weekly_net_pct_max"]
+
+    def weekly(sleeve: str) -> list[dict]:
+        t = trades[trades["sleeve"] == sleeve]
+        bal = float(cfg_paper["sleeves"][sleeve]["start_balance_usd"])
+        wk = pd.to_datetime(t["date"]).dt.to_period("W-SUN") if len(t) else pd.Series(dtype=object)
+        out = []
+        for w in pd.period_range(pd.Timestamp(first_day), pd.Timestamp(day), freq="W-SUN"):
+            net = float(t.loc[wk == w, "net_usd"].sum()) if len(t) else 0.0
+            out.append(dict(week_of=str(w.start_time.date()), trades=int((wk == w).sum()) if len(t) else 0,
+                            net_usd=round(net, 2), net_pct=round(net / bal * 100, 3)))
+            bal += net
+        return out
+
+    weeks = weekly(g["sleeve"])
+    avg = float(np.mean([w["net_pct"] for w in weeks]))
+    rnd = weekly("random") if "random" in cfg_paper["sleeves"] else []
+    bal = float(cfg_paper["sleeves"][g["sleeve"]]["start_balance_usd"]) + sum(w["net_usd"] for w in weeks)
+    enough = len(weeks) >= g["min_weeks"]
+    status = (f"too early to judge ({len(weeks)} of {g['min_weeks']} weeks)" if not enough else
+              "below the target" if avg < lo else "inside the target band" if avg <= hi else "above the target band")
+    return dict(sleeve=g["sleeve"], target_min_pct=lo, target_max_pct=hi, min_weeks=g["min_weeks"], weeks=len(weeks),
+                avg_weekly_net_pct=round(avg, 3), this_week_net_pct=weeks[-1]["net_pct"], status=status,
+                passed=bool(enough and avg >= lo), needed_usd_a_week=round(bal * lo / 100, 2),
+                random_avg_weekly_net_pct=round(float(np.mean([w["net_pct"] for w in rnd])), 3) if rnd else None,
+                history_weekly_pct=history_weekly_pct, by_week=weeks[-26:])
+
+
+def history_weekly_pct(history: pd.DataFrame, cfg: dict, cfg_paper: dict, typical_cost: float) -> float | None:
+    """What the current rule made a week in the 10-year test, on the sleeve's balance and trade size."""
+    d = learn.combine(history, pd.DataFrame(), typical_cost)
+    r = learn.select(d, cfg["current"])
+    weeks = (d["date"].max() - d["date"].min()).days / 7
+    if not len(r) or weeks <= 0:
+        return None
+    bal = cfg_paper["sleeves"][cfg["go_live"]["sleeve"]]["start_balance_usd"]
+    return round(float(r.sum()) * cfg["trade_size_usd"] / bal / weeks * 100, 3)
+
+
 def _reason(why: str | None) -> str:
     """Group reasons that differ only by their numbers (e.g. 'score 45.0 below 70')."""
     import re
@@ -167,7 +213,16 @@ def fmt(x, nd=2, plus=True) -> str:
 def report(a: dict) -> str:
     s, L, led = a["scorecard"], a["learning"], a["ledger"]
     ch, wf, dr = L["challenger"], L["walk_forward"], L["drift"]
-    out = [f"# Post-day analysis, {a['date']}", "", f"Written {a['written_uk']} UK.", "", "## Verdict", ""]
+    out = [f"# Post-day analysis, {a['date']}", "", f"Written {a['written_uk']} UK.", ""]
+    g = a["go_live"]
+    out += [f"## Go-live gate: {g['target_min_pct']:g}-{g['target_max_pct']:g}% a week after fees", "",
+            f"**{g['avg_weekly_net_pct']:+.2f}% a week on average over {g['weeks']} week(s). {g['status'].capitalize()}.** "
+            f"This week so far {g['this_week_net_pct']:+.2f}%. The low end of the band needs about ${g['needed_usd_a_week']:.2f} a week on this balance. "
+            f"Random benchmark: {fmt(g['random_avg_weekly_net_pct'])}% a week."
+            + (f" For scale, the current rule made about {g['history_weekly_pct']:+.2f}% a week in the 10-year test." if g.get("history_weekly_pct") is not None else ""), "",
+            "| Week starting | Trades | Net | Return |", "|---|---|---|---|"]
+    out += [f"| {w['week_of']} | {w['trades']} | ${w['net_usd']:+.2f} | {w['net_pct']:+.2f}% |" for w in g["by_week"]]
+    out += ["", "## Verdict", ""]
     out += [f"- {v}" for v in a["headlines"]]
     out += ["", "## Scorecard (real paper trades, IBKR Tiered fees taken off)", "",
             "| Sleeve | Balance | Today | Trades | All-time net | Avg per trade | Wins |", "|---|---|---|---|---|---|---|"]
@@ -228,7 +283,8 @@ def report(a: dict) -> str:
 
 def headlines(a: dict) -> list[str]:
     s, L, led = a["scorecard"], a["learning"], a["ledger"]
-    h = []
+    g = a["go_live"]
+    h = [f"GO-LIVE GATE ({g['target_min_pct']:g}-{g['target_max_pct']:g}% a week after fees): {g['avg_weekly_net_pct']:+.2f}% a week on average over {g['weeks']} week(s). {g['status'].capitalize()}."]
     if s["plumbing"]["errors"]:
         h.append(f"PLUMBING: {len(s['plumbing']['errors'])} error(s) today: {s['plumbing']['errors'][0]}")
     if s["plumbing"]["missed_bars"]:
@@ -304,6 +360,7 @@ def main() -> int:
     typical = shadow.cost_pct(cfg["typical_price_usd"], cfg, cfg_paper)
     out = dict(date=day, written_uk=pd.Timestamp.now(tz="Europe/London").strftime("%d %b %Y %H:%M"),
                scorecard=scorecard(day, trades, read_events(state / "days" / day), cfg_paper),
+               go_live=go_live_gate(days[0], day, trades, cfg, cfg_paper, history_weekly_pct(history, cfg, cfg_paper, typical)),
                ledger=ledger_summary(led, day, cfg["current"]["min_score"]),
                learning=learn.run(history, led, cfg, typical), notes=notes, min_features_n=cfg["monitor"]["min_features_n"])
     out["headlines"] = headlines(out) + notes

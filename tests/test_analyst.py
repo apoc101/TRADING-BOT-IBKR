@@ -117,7 +117,10 @@ def test_scorecard_and_report(tmp_path, cfg, paper):
     assert s["sleeves"]["reclaim70"]["all_time"]["balance"] == 1274.0
     assert s["vs_random"]["pairs"] == 1 and s["vs_random"]["avg_edge_pct"] == pytest.approx(1.2)
     assert s["plumbing"]["missed_bars"] == [] and s["plumbing"]["skip_reasons"] == {"score N below N": 2}
-    a = dict(date="2026-12-02", written_uk="x", scorecard=s, ledger=arun.ledger_summary(pd.DataFrame(), "2026-12-02", 70),
+    g = arun.go_live_gate("2026-12-02", "2026-12-02", trades, cfg, paper, 0.02)
+    assert g["weeks"] == 1 and g["avg_weekly_net_pct"] == pytest.approx(0.315, abs=0.001) and not g["passed"]
+    assert g["status"].startswith("too early") and g["needed_usd_a_week"] == pytest.approx(25.48)
+    a = dict(date="2026-12-02", written_uk="x", scorecard=s, go_live=g, ledger=arun.ledger_summary(pd.DataFrame(), "2026-12-02", 70),
              learning=learn.run(synthetic(0.02), pd.DataFrame(), cfg, 0.0025), notes=[], min_features_n=100)
     a["headlines"] = arun.headlines(a)
     (tmp_path / "analysis").mkdir()
@@ -126,3 +129,15 @@ def test_scorecard_and_report(tmp_path, cfg, paper):
     text = arun.report(a)
     assert "PROPOSAL awaiting James" in text and "Nothing has been changed" in " ".join(a["headlines"])
     json.dumps(a, default=str)
+
+
+def test_go_live_gate_counts_empty_weeks_and_needs_enough_weeks(cfg, paper):
+    row = dict(sleeve="reclaim70", symbol="AAA", entry_price=100.0, qty=5, fees_usd=0.75, gross_usd=0, matched_to=None)
+    trades = pd.DataFrame([row | dict(date="2026-12-02", net_usd=127.0), row | dict(date="2026-12-16", net_usd=-13.97)])
+    g = arun.go_live_gate("2026-12-02", "2027-01-22", trades, cfg, paper)
+    assert g["weeks"] == 8 and [w["net_pct"] for w in g["by_week"][:3]] == [10.0, 0.0, -1.0]      # second week has no trades
+    assert g["avg_weekly_net_pct"] == pytest.approx(9.0 / 8) and g["status"] == "below the target" and not g["passed"]
+    big = pd.DataFrame([row | dict(date=str(d.date()), net_usd=40.0) for d in pd.date_range("2026-12-02", "2027-01-22", freq="7D")])
+    g = arun.go_live_gate("2026-12-02", "2027-01-22", big, cfg, paper)
+    assert g["passed"] and g["status"] == "inside the target band"
+    assert arun.history_weekly_pct(synthetic(0.0), cfg, paper, 0.0025) is not None

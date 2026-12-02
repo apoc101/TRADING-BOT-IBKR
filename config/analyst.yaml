@@ -8,6 +8,14 @@ trade_size_usd: 500
 spread_pct: 0.10          # round trip, on top of IBKR Tiered fees (same as every earlier intraday test)
 typical_price_usd: 100    # fees on history rows, which carry no price
 
+# Go-live gate (James, 2 Dec 2026): before real money, the strategy sleeve must average this much a WEEK
+# on paper, after fees. Weeks with no trades count as 0%. Judged once min_weeks have passed.
+go_live:
+  sleeve: reclaim70
+  weekly_net_pct_min: 2.0
+  weekly_net_pct_max: 5.0
+  min_weeks: 8            # Claude's choice, not James's: fewer weeks than this is mostly luck
+
 # The live rule, as the analyst sees it (must match config/paper.yaml)
 current:
   min_score: 70
