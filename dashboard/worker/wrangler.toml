@@ -17,4 +17,6 @@ id = "KV_NAMESPACE_ID"
 # Starts the paper trader every 15 minutes in US market hours (UTC; covers summer and winter time).
 # Same times as .github/workflows/paper-trader.yml, whose own schedule GitHub runs late or not at all.
 [triggers]
-crons = ["1,16,31,46 13-20 * * MON-FRI", "54 19,20 * * MON-FRI"]
+# The third starts the post-day analyst 20 minutes after the close (20:20 UTC in summer, 21:20 in winter;
+# the early winter run finds the market still open and does nothing). worker.js tells it apart by its time.
+crons = ["1,16,31,46 13-20 * * MON-FRI", "54 19,20 * * MON-FRI", "20 20,21 * * MON-FRI"]

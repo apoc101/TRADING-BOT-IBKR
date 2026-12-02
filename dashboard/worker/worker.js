@@ -25,16 +25,18 @@ export default {
   // Cron (wrangler.toml [triggers]): start one pass of the paper trader every 15 minutes in US hours.
   // GitHub's own schedule is unreliable, so this asks GitHub to run the workflow by hand instead.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(runPaperTrader(env, event.cron));
+    // The after-close cron starts the post-day analyst instead (docs/post-day-analysis.md).
+    const t = new Date(event.scheduledTime);
+    const analyst = t.getUTCMinutes() === 20 && [20, 21].includes(t.getUTCHours());   // the "20 20,21" cron in wrangler.toml
+    ctx.waitUntil(runWorkflow(env, event.cron, analyst ? "post-day-analysis.yml" : "paper-trader.yml"));
   },
 };
 
 const REPO = "apoc101/TRADING-BOT-IBKR";
-const WORKFLOW = "paper-trader.yml";
 
-async function runPaperTrader(env, cron) {
-  if (!env.GH_ACTIONS_TOKEN) { console.log("GH_ACTIONS_TOKEN not set; paper trader not started"); return; }
-  const gh = (path, init = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}${path}`, {
+async function runWorkflow(env, cron, workflow) {
+  if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${workflow} not started`); return; }
+  const gh = (path, init = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}${path}`, {
     ...init,
     headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json",
                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-cron", ...(init.headers || {}) },
@@ -45,12 +47,12 @@ async function runPaperTrader(env, cron) {
     const last = (await r.json()).workflow_runs?.[0];
     if (last && (["queued", "in_progress", "waiting", "pending"].includes(last.status) ||
                  Date.now() - Date.parse(last.created_at) < 8 * 60 * 1000)) {
-      console.log(`skip (${cron}): run ${last.id} ${last.status}, started ${last.created_at}`);
+      console.log(`skip ${workflow} (${cron}): run ${last.id} ${last.status}, started ${last.created_at}`);
       return;
     }
   }
   const d = await gh("/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" } });
-  console.log(`dispatch (${cron}): HTTP ${d.status}${d.ok ? "" : " " + (await d.text()).slice(0, 200)}`);
+  console.log(`dispatch ${workflow} (${cron}): HTTP ${d.status}${d.ok ? "" : " " + (await d.text()).slice(0, 200)}`);
 }
 
 const SECURITY = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };

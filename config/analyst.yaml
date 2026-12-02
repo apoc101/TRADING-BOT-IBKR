@@ -1,0 +1,43 @@
+# Post-day analyst (see docs/post-day-analysis.md). Runs after each US session on GitHub Actions.
+# It measures the bot, records every signal (traded or not) with its outcome, and re-tests the rules
+# on history plus the new days. It never changes config/paper.yaml: it only PROPOSES a change, and
+# only when every guard rail below passes. James approves, then the change is made by a pull request.
+
+history_file: data/reference/reclaim_history.csv   # 4,672 VWAP reclaim events, Alpaca 15-min, Oct 2016 - Nov 2026
+trade_size_usd: 500
+spread_pct: 0.10          # round trip, on top of IBKR Tiered fees (same as every earlier intraday test)
+typical_price_usd: 100    # fees on history rows, which carry no price
+
+# The live rule, as the analyst sees it (must match config/paper.yaml)
+current:
+  min_score: 70
+  exit: ratchet           # ratchet = +1.5% then 0.5-point steps, 4% stop, out at 15:45
+  first_buy_bar: 4        # signal from bar 3 (10:15), bought at the next bar
+  last_buy_bar: 22        # signal by bar 21 (15:00)
+
+# What the learning loop may try. Kept small on purpose: a big grid finds lucky settings.
+grid:
+  min_score: [0, 50, 60, 65, 70, 75, 80, 85]
+  exit: [ratchet, target, close, t5_s25]   # target = +1.5% / -4%; close = hold to 15:45; t5_s25 = +5% / -2.5%
+  first_buy_bar: [4, 8]
+  last_buy_bar: [14, 18, 22]
+
+walk_forward:
+  first_test_year: 2019   # each year is tested using only the years before it
+  min_train_trades: 100
+
+guard_rails:              # ALL must pass before a change is proposed
+  holdout_months: 24      # the most recent 24 months are kept out of the search
+  min_train_trades: 150
+  min_holdout_trades: 60
+  min_gain_pct: 0.10      # better than the current rule by at least this, per trade, after costs
+  min_beat_probability: 0.90   # bootstrap chance the challenger really is better in the holdout
+  min_years_won_of_last_3: 2
+  require_selector_beats_current: true   # re-tuning must have helped in the walk-forward, or tuning is noise
+
+monitor:
+  min_live_for_drift: 20  # shadow signals of the current rule before the live-vs-history check counts
+  drift_z_alert: -2.0
+  min_features_n: 100     # shadow signals before a feature's link to results is reported as evidence
+  min_model_n: 300        # shadow signals before the small ridge model is trained and walk-forward tested
+  bootstrap_draws: 2000
