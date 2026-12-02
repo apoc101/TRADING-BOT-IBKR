@@ -1,8 +1,10 @@
-# The dashboard ("Bot Control Room")
+# The dashboard ("Bot desk")
 
 One page that shows everything the bot is doing: whether it is running, the strategy against the
 random benchmark, open positions, closed trades, safety limits, why signals were skipped, today's
-scores and the run history. Built PC first; the same page reflows for a phone.
+scores and the run history. Built PC first, with four views (Overview, Scanner, Performance, Safety)
+in a left rail; on a phone the same views sit behind a bottom tab bar. The look follows the concept
+James approved on 2 Dec 2026 (dark navy, blue = bot, dashed orange = random benchmark).
 
 ## How it works
 
@@ -41,8 +43,7 @@ signed out. A login lasts 60 days per device.
 
 ## Using it as an app
 
-- **PC (Chrome or Edge):** open the address, then the install icon in the address bar ("Install Bot
-  Control Room"). It gets its own window and taskbar icon.
+- **PC (Chrome or Edge):** open the address, then the install icon in the address bar ("Install Bot Desk"). It gets its own window and taskbar icon.
 - **iPhone / iPad:** open it in Safari, Share > **Add to Home Screen**.
 
 Both are the same web app, so one change updates everywhere. A real App Store / TestFlight app later
