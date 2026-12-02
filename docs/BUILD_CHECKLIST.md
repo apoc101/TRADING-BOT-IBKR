@@ -79,6 +79,7 @@ The dashboard is live. GitHub's 15-minute schedule had not fired yet as of 6:27 
   - **Live 2 Dec** as "Bot desk" at https://bot-dashboard.apocf1modding.workers.dev (password; PRs #5 and #6 merged). Tabs: Overview, Scanner, Performance, Safety.
   - Built in PR #5 (2 Dec): "Bot Control Room", PC-first web app that reflows for phone, installable on Windows and iPhone; free Cloudflare Worker behind a password; read-only (kill switch comes with the overseer). Setup in docs/dashboard.md. Preview: https://claude.ai/artifact/JDLwLF7JCgXNc7dzFegoNr
 - [x] Scoring page on the dashboard explaining the scoring system in plain English, rebuilt from config on every pass (PR #14, live 2 Dec)
+- [ ] "Target before real money" card on the Overview: weekly net return vs the go-live target and the random benchmark (built in PR #17, waiting on merge)
 - [ ] Rejection log shown on the dashboard
 - [ ] Dashboard pause and close-all controls (with the overseer)
 - [ ] Dashboard CSV download
@@ -117,3 +118,4 @@ The Stage 2 safeguards and these rules came from the AXIOM code review
 - 2 Dec 2026: PR #7 adds the 5% bad-week, 10% pause and 15% stop limits to the paper trader.
 - 2 Dec 2026: dashboard live on Cloudflare (PRs #5 and #6 merged); follow-up dashboard items listed in Stage 4.
 - 2 Dec 2026: dashboard Scoring page live (PR #14).
+- 2 Dec 2026: go-live target card built in PR #17.
