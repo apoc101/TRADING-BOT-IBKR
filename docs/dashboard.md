@@ -61,6 +61,18 @@ cd dashboard/worker && npx wrangler dev                       # needs .dev.vars 
 
 `tests/test_dashboard.py` checks the numbers against the paper trader's own rules.
 
+## Live scan and current opportunities
+
+Each pass the trader rewrites `days/<date>/scan.csv` on `paper-log` (every stock: live score, evening
+score, price, distance from VWAP, status, and its own `opportunity` label). The desk reads it when it
+exists and falls back to the evening `scores.csv` when it does not.
+
+- **Current opportunities** (top of Overview and Scanner): the stocks closest to a buy, in the bot's own
+  order. Buy signal, Armed (dropped, waiting to close back above VWAP), Just short (dropped, score
+  within 10 of the bar), Nearing (within 1 point of the drop).
+- **Scanner**: every scanned stock with filter chips, live score and its change since last night.
+- Which score gates a buy comes from `strategy.score_source` in `config/paper.yaml` (`live` or `evening`).
+
 ## Known gaps
 
 - Read-only. There is no pause or kill button yet; that belongs with the overseer.

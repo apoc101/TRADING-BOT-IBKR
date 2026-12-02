@@ -73,3 +73,26 @@ def test_no_secrets_in_the_data(data, monkeypatch):
     text = json.dumps(data)
     for word in ("APCA", "secret", "token", "stop_order_id"):
         assert word.lower() not in text.lower()
+
+
+def test_live_scan_is_read_when_present(data):
+    sc = data["scan"]
+    assert sc["stocks"] == len(sc["rows"]) > 0
+    assert sc["as_of"].startswith("2026-12-18T12:31")
+    assert all(r["st"] in ("w", "d", "r") for r in sc["rows"])
+    assert all(r["s"] != "TJX" for r in sc["rows"])
+    assert sc["rows"] == sorted(sc["rows"], key=lambda r: -r["l"])           # highest live score first
+
+
+def test_no_scan_file_falls_back_to_evening_scores(tmp_path, cfg):
+    state = sample.make(tmp_path, today="2026-12-18")
+    (state / "days" / "2026-12-18" / "scan.csv").unlink()
+    d = db.build(state, cfg, load_rulebook(), now=pd.Timestamp("2026-12-18 17:30", tz="UTC"), live=False)
+    assert d["scan"] is None and d["scores"]["top"]
+
+
+def test_broken_scan_file_does_not_break_the_build(tmp_path, cfg):
+    state = sample.make(tmp_path, today="2026-12-18")
+    (state / "days" / "2026-12-18" / "scan.csv").write_text("nonsense\n1\n")
+    d = db.build(state, cfg, load_rulebook(), now=pd.Timestamp("2026-12-18 17:30", tz="UTC"), live=False)
+    assert "error" in d["scan"] and d["scores"]["top"]

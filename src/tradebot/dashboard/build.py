@@ -275,7 +275,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
     for e in events_today:
         if e["kind"] in PROBLEM_KINDS:
             reasons_today[f"{e['kind']}: {reason_key(e.get('why') or e.get('note') or e.get('status'))}"] += 1
-    feed = [slim(e) for e in events_today if e["kind"] != "pass"][-150:]
+    feed = [slim(e) for e in events_today if e["kind"] not in ("pass", "scan")][-150:]
     passes_today = [dict(at=e["at"], bar=e.get("bar"), open=e.get("open")) for e in events_today if e["kind"] == "pass"][-40:]
 
     # today's scores
@@ -294,6 +294,31 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                       top=[dict(symbol=r.symbol, score=num(r.score, 1), close=num(r.close), dollar_vol_m=num(r.dollar_vol / 1e6, 1))
                            for r in el.head(max(30, min(80, int((el["score"] >= min_score).sum())))).itertuples()])
 
+    # the live 15-minute scan (every stock, rewritten each pass); absent before the trader writes it
+    scan = None
+    cp = state / "days" / log_day / "scan.csv"
+    if cp.exists():
+        try:
+            sv = pd.read_csv(cp).sort_values("live_score", ascending=False, kind="stable")
+            has_op = "opportunity" in sv.columns
+            min_score = cfg["sleeves"].get("reclaim70", {}).get("min_score", 70)
+            st_col = sv["status"].astype(str)
+            scan = dict(
+                as_of=ny_iso(log_day, f"{sv['as_of_ny'].iloc[0]}:00") if len(sv) else None, min_score=min_score, stocks=len(sv),
+                live_qualifying=int((sv["live_score"] >= min_score).sum()), evening_qualifying=int((sv["evening_score"] >= min_score).sum()),
+                dropped_waiting=int((st_col == "dropped, waiting for reclaim").sum()), reclaimed=int((st_col == "reclaimed").sum()),
+                # short keys keep ~500 rows small: symbol, live, evening, change, price, day %, vs VWAP %, lowest vs VWAP %, status, traded
+                rows=[dict(s=r.symbol, l=num(r.live_score, 1), e=num(r.evening_score, 1), c=num(r.score_change, 1), p=num(r.price),
+                           d=num(r.day_change_pct), v=num(r.vs_vwap_pct), lv=num(r.lowest_vs_vwap_pct),
+                           st={"watching": "w", "dropped, waiting for reclaim": "d", "reclaimed": "r"}.get(str(r.status), "w"),
+                           t=str(r.traded).strip().lower() in ("true", "yes"),
+                           # the trader's own opportunity label ("1 reclaimed with a high score", ...) and distance back to VWAP
+                           **(dict(op=None if pd.isna(r.opportunity) or not str(r.opportunity).strip() else str(r.opportunity),
+                                   tr=num(r.to_reclaim_pct)) if has_op else {}))
+                      for r in sv.itertuples()])
+        except Exception as e:  # noqa: BLE001 - a malformed scan file must not take the dashboard down
+            scan = dict(error=f"{type(e).__name__}: {e}"[:200])
+
     runs = workflow_runs() if live else []
     return clean(dict(
         version=1, generated_at=pd.Timestamp.now(tz="UTC").isoformat(), log_day=log_day,
@@ -304,10 +329,12 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                               if live and os.environ.get("GITHUB_REPOSITORY") else None), schedule="every 15 minutes, 14:31 to 21:01 UK (US market hours)"),
         rules=dict(strategy="VWAP reclaim, evening score 70+", drop_pct=cfg["strategy"]["drop_below_vwap_pct"],
                    target_pct=tp_pct, ratchet_step_pct=cfg["strategy"]["ratchet_step_pct"], stop_pct=cfg["strategy"]["stop_pct"],
-                   trade_size_usd=cfg["orders"]["trade_size_usd"], size_cap_pct=round(cfg["orders"]["displayed_size_cap"] * 100),
+                   trade_size_usd=cfg["orders"]["trade_size_usd"],
+                   # which score gates a buy: "evening" (last night's) or "live" (recalculated each pass)
+                   score_source=str(cfg["strategy"].get("score_source", "evening")), size_cap_pct=round(cfg["orders"]["displayed_size_cap"] * 100),
                    quote_max_age_s=cfg["orders"]["quote_max_age_s"], excluded=rules["universe"]["excluded_symbols"]),
         sleeves=sleeves, positions=pos_out, trades=tr_out[-200:], equity=equity, pairs=pairs[-100:],
-        scores=scores, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed, passes=passes_today),
+        scores=scores, scan=scan, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed, passes=passes_today),
         safety_events=safety_events[-40:], verdict_trades=30, pass_mark_pct=rules.get("pass_marks", {}).get("min_avg_profit_per_trade_pct", 0.5),
         reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
     ))
