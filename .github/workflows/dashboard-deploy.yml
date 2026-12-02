@@ -1,0 +1,82 @@
+# Puts the dashboard (dashboard/) on Cloudflare Workers, free plan. See docs/dashboard.md.
+# Needs repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and DASHBOARD_PASSWORD.
+# Runs when the dashboard changes on main, or by hand from the Actions tab ("Run workflow").
+name: Deploy dashboard
+
+on:
+  push:
+    branches: [main]
+    paths: ["dashboard/**", ".github/workflows/dashboard-deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: dashboard-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+    steps:
+      - name: Check the three secrets are set
+        id: check
+        run: |
+          missing=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          [ -n "$DASHBOARD_PASSWORD" ] || missing="$missing DASHBOARD_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "Not deployed. Missing repo secrets:$missing (see docs/dashboard.md)" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ ${#DASHBOARD_PASSWORD} -lt 12 ]; then
+            echo "Not deployed. DASHBOARD_PASSWORD must be at least 12 characters." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.ready == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: "22"
+
+      - name: Find or create the data store, then deploy
+        if: steps.check.outputs.ready == 'true'
+        working-directory: dashboard/worker
+        run: |
+          pip install -q -e ../..
+          KV_ID=$(python -m tradebot.dashboard.build --kv-id)
+          sed -i "s/KV_NAMESPACE_ID/$KV_ID/" wrangler.toml
+          npx --yes wrangler@4 deploy | tee deploy.log
+          printf '%s' "$DASHBOARD_PASSWORD" | npx --yes wrangler@4 secret put DASHBOARD_PASSWORD
+          URL=$(grep -o 'https://[a-zA-Z0-9.-]*workers.dev' deploy.log | head -1)
+          echo "Dashboard deployed: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Load the latest bot log into it
+        if: steps.check.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          git fetch --depth 1 origin paper-log && git worktree add paper-log FETCH_HEAD
+          python -m tradebot.dashboard.build --state paper-log --publish

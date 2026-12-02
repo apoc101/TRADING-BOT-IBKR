@@ -1,0 +1,71 @@
+# The dashboard ("Bot Control Room")
+
+One page that shows everything the bot is doing: whether it is running, the strategy against the
+random benchmark, open positions, closed trades, safety limits, why signals were skipped, today's
+scores and the run history. Built PC first; the same page reflows for a phone.
+
+## How it works
+
+```
+bot pass (GitHub Actions, every 15 min)
+  -> python -m tradebot.dashboard.build     reads the paper-log folder, writes one JSON file
+  -> Cloudflare KV (free)                   the workflow stores that JSON
+  -> Cloudflare Worker (free)               serves the page, and the JSON only after a password login
+  -> your browser / installed app
+```
+
+- The page itself (`dashboard/app/`) holds no data and no keys.
+- The Alpaca keys stay in GitHub's secrets. The browser never talks to Alpaca or GitHub; it only reads
+  the prepared JSON. The JSON has balances, trades and log lines, nothing that can place an order.
+- The repo stays private. Nothing reads it from outside.
+- A copy of the JSON is also saved on the `paper-log` branch as `dashboard/data.json`.
+- Cost: nothing. The Cloudflare free plan allows 100,000 page loads and 1,000 data writes a day; the
+  bot makes about 32 writes a day. No card is needed.
+
+## Setting it up (once, about 10 minutes)
+
+1. Create a free Cloudflare account at dash.cloudflare.com. Open **Workers & Pages** once so Cloudflare
+   gives the account its `workers.dev` address.
+2. Copy the **Account ID** (Workers & Pages overview, right-hand side).
+3. Create an API token: My Profile > API Tokens > Create Token > template **Edit Cloudflare Workers**.
+4. In the GitHub repo: Settings > Secrets and variables > Actions, add three secrets:
+   - `CLOUDFLARE_API_TOKEN`: the token from step 3
+   - `CLOUDFLARE_ACCOUNT_ID`: the id from step 2
+   - `DASHBOARD_PASSWORD`: the password you want for the dashboard, 12 characters or more
+5. Actions tab > **Deploy dashboard** > Run workflow. The run's summary shows the address
+   (`https://bot-dashboard.<your-name>.workers.dev`).
+
+After that the dashboard updates itself after every bot pass, and redeploys when `dashboard/` changes
+on `main`. To change the password, change the secret and run **Deploy dashboard** again; everyone is
+signed out. A login lasts 60 days per device.
+
+## Using it as an app
+
+- **PC (Chrome or Edge):** open the address, then the install icon in the address bar ("Install Bot
+  Control Room"). It gets its own window and taskbar icon.
+- **iPhone / iPad:** open it in Safari, Share > **Add to Home Screen**.
+
+Both are the same web app, so one change updates everywhere. A real App Store / TestFlight app later
+is a thin wrapper around this same page (Capacitor), plus push notifications; the page and the JSON
+feed do not need to change. That step needs an Apple Developer account (99 USD a year) and a Mac or
+a cloud build service.
+
+## Working on it
+
+```
+python -m tradebot.dashboard.sample /tmp/sample-log          # a made-up log
+python -m tradebot.dashboard.build --state /tmp/sample-log --offline
+cd dashboard/worker && npx wrangler dev                       # needs .dev.vars with DASHBOARD_PASSWORD
+```
+
+`tests/test_dashboard.py` checks the numbers against the paper trader's own rules.
+
+## Known gaps
+
+- Read-only. There is no pause or kill button yet; that belongs with the overseer.
+- The 10% pause and 15% stop from the rulebook are shown as a meter but the paper trader does not
+  enforce them yet; only the 2% daily halt is enforced.
+- Open-position prices come from the free IEX feed at the time of the last pass, so they can be up to
+  15 minutes old.
+- If the bot stops running entirely, the page shows "No pass for N min" in market hours; it does not
+  send an alert.

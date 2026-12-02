@@ -1,0 +1,15 @@
+# Bot dashboard on Cloudflare Workers (free plan). Deployed by .github/workflows/dashboard-deploy.yml,
+# which fills in the KV namespace id below. See docs/dashboard.md.
+name = "bot-dashboard"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[assets]
+directory = "../app"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "KV_NAMESPACE_ID"

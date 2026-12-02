@@ -15,6 +15,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read          # the dashboard lists recent runs
 
 jobs:
   pass:
@@ -44,6 +45,17 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python -m tradebot.paper.run --state paper-log
+
+      - name: Update the dashboard (docs/dashboard.md)
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python -m tradebot.dashboard.build --state paper-log --publish
 
       - name: Save the log
         if: always()
