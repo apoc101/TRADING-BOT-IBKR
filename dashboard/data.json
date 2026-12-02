@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-02T18:32:51.136287+00:00",
+ "generated_at": "2026-12-02T19:02:28.831028+00:00",
  "log_day": "2026-12-02",
  "market": {
   "is_open": true,
@@ -8,26 +8,35 @@
   "next_close": "2026-12-02T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-02T13:32:49-05:00",
-  "last_bar": 15,
+  "last_pass_at": "2026-12-02T14:02:28-05:00",
+  "last_bar": 17,
   "last_error": null,
   "runs": [
    {
-    "id": 46941462041,
-    "status": "pending",
+    "id": 46946494816,
+    "status": "in_progress",
     "conclusion": null,
     "event": "workflow_dispatch",
+    "started_at": "2026-12-02T19:01:57Z",
+    "updated_at": "2026-12-02T19:02:03Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46946494816"
+   },
+   {
+    "id": 46941462041,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "workflow_dispatch",
     "started_at": "2026-12-02T18:32:45Z",
-    "updated_at": "2026-12-02T18:32:50Z",
+    "updated_at": "2026-12-02T18:32:54Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46941462041"
    },
    {
     "id": 46941385467,
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-02T18:32:22Z",
-    "updated_at": "2026-12-02T18:32:31Z",
+    "updated_at": "2026-12-02T18:34:06Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46941385467"
    },
    {
@@ -88,7 +97,7 @@
     "pct": 0.0,
     "pause_pct": 10,
     "stop_pct": 15,
-    "enforced": false,
+    "enforced": true,
     "reason": null,
     "size_multiplier": 1.0
    }
@@ -124,7 +133,7 @@
     "pct": 0.0,
     "pause_pct": 10,
     "stop_pct": 15,
-    "enforced": false,
+    "enforced": true,
     "reason": null,
     "size_multiplier": 1.0
    }
@@ -375,6 +384,11 @@
     "at": "2026-12-02T13:32:49-05:00",
     "bar": 15,
     "open": 0
+   },
+   {
+    "at": "2026-12-02T14:02:28-05:00",
+    "bar": 17,
+    "open": 0
    }
   ]
  },
@@ -387,7 +401,7 @@
  "history": [
   {
    "date": "2026-12-02",
-   "passes": 2,
+   "passes": 3,
    "signals": 1,
    "buys": 0,
    "entries": 0,
