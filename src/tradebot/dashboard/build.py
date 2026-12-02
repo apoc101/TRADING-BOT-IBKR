@@ -106,6 +106,7 @@ def sleeve_block(name: str, scfg: dict, trades: pd.DataFrame, positions: list[di
     curve = start + t["net_usd"].cumsum()
     peak = max([start] + curve.tolist())
     dd = (peak - balance) / peak * 100 if peak else 0.0
+    worst = float(((curve.cummax().clip(lower=start) - curve) / curve.cummax().clip(lower=start)).max() * 100) if len(curve) else 0.0
     r = rules["risk"]
     wins = int((t["net_usd"] > 0).sum())
     n = len(t)
@@ -121,6 +122,7 @@ def sleeve_block(name: str, scfg: dict, trades: pd.DataFrame, positions: list[di
         open=len(opens), open_risk=round(open_risk, 2),
         halt=dict(limit=round(halt_limit, 2), used=round(halt_used, 2), pct_of_limit=round(halt_used / halt_limit * 100, 1) if halt_limit else 0,
                   halted=halt_used >= halt_limit, limit_pct=cfg["risk"]["daily_loss_halt_pct"]),
+        worst_drop_pct=round(max(worst, dd), 2),
         drawdown=dict(peak=round(peak, 2), pct=round(dd, 2), pause_pct=r["pause_drawdown_pct"], stop_pct=r["stop_drawdown_pct"],
                       enforced=False),
     )
@@ -227,7 +229,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                               random=m and m["symbol"], random_net=m and m["net"], random_pct=m and m["net_pct"]))
 
     # day by day: signals, decisions and reasons
-    history, reasons_all, last_pass, last_error = [], Counter(), None, None
+    history, reasons_all, last_pass, last_error, safety_events = [], Counter(), None, None, []
     events_today: list[dict] = []
     for d in days:
         ev = read_events(state / "days" / d)
@@ -238,6 +240,14 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                 reasons_all[reason_key(e.get("why"))] += 1
         for e in probs:
             reasons_all[f"{e['kind']}: {reason_key(e.get('why') or e.get('note') or e.get('status'))}"] += 1
+        for e in ev:
+            why = str(e.get("why") or e.get("note") or "")
+            if e["kind"] == "error":
+                safety_events.append(dict(at=e["at"], kind="Error", symbol=e.get("symbol"), text=why[:200]))
+            elif why.startswith("daily loss halt"):
+                safety_events.append(dict(at=e["at"], kind="Blocked buy", symbol=e.get("symbol"), text=why))
+            elif e["kind"] in ("unresolved", "sell_fallback_market"):
+                safety_events.append(dict(at=e["at"], kind="Order problem", symbol=e.get("symbol"), text=f"{e.get('what', 'sell')}: {why or e.get('status', '')}"))
         passes = [e for e in ev if e["kind"] == "pass"]
         if passes:
             last_pass = passes[-1]
@@ -257,6 +267,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         if e["kind"] in PROBLEM_KINDS:
             reasons_today[f"{e['kind']}: {reason_key(e.get('why') or e.get('note') or e.get('status'))}"] += 1
     feed = [slim(e) for e in events_today if e["kind"] != "pass"][-150:]
+    passes_today = [dict(at=e["at"], bar=e.get("bar"), open=e.get("open")) for e in events_today if e["kind"] == "pass"][-40:]
 
     # today's scores
     scores = None
@@ -272,19 +283,23 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                       buckets={b: int(((el["score"] >= lo) & (el["score"] < hi)).sum())
                                for b, lo, hi in [("90+", 90, 999), ("80-89", 80, 90), ("70-79", 70, 80), ("60-69", 60, 70), ("<60", -999, 60)]},
                       top=[dict(symbol=r.symbol, score=num(r.score, 1), close=num(r.close), dollar_vol_m=num(r.dollar_vol / 1e6, 1))
-                           for r in el.head(30).itertuples()])
+                           for r in el.head(max(30, min(80, int((el["score"] >= min_score).sum())))).itertuples()])
 
     runs = workflow_runs() if live else []
     return clean(dict(
         version=1, generated_at=pd.Timestamp.now(tz="UTC").isoformat(), log_day=log_day,
         market=market_clock() if live else None,
         bot=dict(last_pass_at=last_pass and last_pass["at"], last_bar=last_pass and last_pass.get("bar"),
-                 last_error=last_error, runs=runs, schedule="every 15 minutes, 14:31 to 21:01 UK (US market hours)"),
+                 last_error=last_error, runs=runs,
+                 actions_url=(f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/paper-trader.yml"
+                              if live and os.environ.get("GITHUB_REPOSITORY") else None), schedule="every 15 minutes, 14:31 to 21:01 UK (US market hours)"),
         rules=dict(strategy="VWAP reclaim, evening score 70+", drop_pct=cfg["strategy"]["drop_below_vwap_pct"],
                    target_pct=tp_pct, ratchet_step_pct=cfg["strategy"]["ratchet_step_pct"], stop_pct=cfg["strategy"]["stop_pct"],
-                   trade_size_usd=cfg["orders"]["trade_size_usd"], excluded=rules["universe"]["excluded_symbols"]),
+                   trade_size_usd=cfg["orders"]["trade_size_usd"], size_cap_pct=round(cfg["orders"]["displayed_size_cap"] * 100),
+                   quote_max_age_s=cfg["orders"]["quote_max_age_s"], excluded=rules["universe"]["excluded_symbols"]),
         sleeves=sleeves, positions=pos_out, trades=tr_out[-200:], equity=equity, pairs=pairs[-100:],
-        scores=scores, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed),
+        scores=scores, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed, passes=passes_today),
+        safety_events=safety_events[-40:], verdict_trades=30, pass_mark_pct=rules.get("pass_marks", {}).get("min_avg_profit_per_trade_pct", 0.5),
         reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
     ))
 
