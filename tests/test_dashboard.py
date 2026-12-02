@@ -96,3 +96,18 @@ def test_broken_scan_file_does_not_break_the_build(tmp_path, cfg):
     (state / "days" / "2026-12-18" / "scan.csv").write_text("nonsense\n1\n")
     d = db.build(state, cfg, load_rulebook(), now=pd.Timestamp("2026-12-18 17:30", tz="UTC"), live=False)
     assert "error" in d["scan"] and d["scores"]["top"]
+
+
+def test_scoring_page_data_and_last_changed(tmp_path, cfg):
+    state = sample.make(tmp_path, today="2026-12-18")
+    now = pd.Timestamp("2026-12-18 17:30", tz="UTC")
+    d1 = db.build(state, cfg, load_rulebook(), now=now, live=False)
+    assert len(d1["scoring"]["checks"]) == 7 and d1["scoring"]["changed_at"] is None
+    (state / "dashboard").mkdir(exist_ok=True)
+    (state / "dashboard" / "data.json").write_text(json.dumps(d1))
+    d2 = db.build(state, cfg, load_rulebook(), now=now, live=False)          # nothing changed
+    assert d2["scoring"]["changed_at"] is None and d2["scoring"]["first_seen_at"] == d1["scoring"]["first_seen_at"]
+    rules = load_rulebook()
+    rules["scoring"]["setup"] = 25                                           # a weight changes
+    d3 = db.build(state, cfg, rules, now=now, live=False)
+    assert d3["scoring"]["changed_at"] is not None
