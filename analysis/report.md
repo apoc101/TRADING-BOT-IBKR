@@ -1,9 +1,18 @@
 # Post-day analysis, 2026-12-02
 
-Written 02 Dec 2026 22:11 UK.
+Written 02 Dec 2026 22:43 UK.
+
+## Go-live gate: 2-5% a week after fees
+
+**+0.00% a week on average over 1 week(s). Too early to judge (1 of 8 weeks).** This week so far +0.00%. The low end of the band needs about $25.40 a week on this balance. Random benchmark: +0.00% a week. For scale, the current rule made about +0.02% a week in the 10-year test.
+
+| Week starting | Trades | Net | Return |
+|---|---|---|---|
+| 2026-11-30 | 0 | $+0.00 | +0.00% |
 
 ## Verdict
 
+- GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 1 week(s). Too early to judge (1 of 8 weeks).
 - PLUMBING: 15 of 25 passes did not run
 - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
 - Signal ledger: 2 reclaim signal(s) recorded today, 2 in all.
