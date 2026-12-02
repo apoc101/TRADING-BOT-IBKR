@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-02T21:47:52.497630+00:00",
+ "generated_at": "2026-12-02T22:11:41.341640+00:00",
  "log_day": "2026-12-02",
  "market": {
   "is_open": false,
@@ -14,11 +14,11 @@
   "runs": [
    {
     "id": 46978155018,
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "started_at": "2026-12-02T21:47:33Z",
-    "updated_at": "2026-12-02T21:47:38Z",
+    "updated_at": "2026-12-02T21:47:57Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46978155018"
    },
    {
@@ -7556,5 +7556,392 @@
     "random": 0.0
    }
   }
- ]
+ ],
+ "analysis": {
+  "date": "2026-12-02",
+  "written_uk": "02 Dec 2026 22:11",
+  "scorecard": {
+   "sleeves": {
+    "reclaim70": {
+     "all_time": {
+      "trades": 0,
+      "net_usd": 0.0,
+      "fees_usd": 0.0,
+      "avg_net_pct": null,
+      "win_pct": null,
+      "balance": 1270
+     },
+     "today": {
+      "trades": 0,
+      "net_usd": 0.0,
+      "fees_usd": 0.0,
+      "avg_net_pct": null,
+      "win_pct": null,
+      "balance": 1270
+     }
+    },
+    "random": {
+     "all_time": {
+      "trades": 0,
+      "net_usd": 0.0,
+      "fees_usd": 0.0,
+      "avg_net_pct": null,
+      "win_pct": null,
+      "balance": 1270
+     },
+     "today": {
+      "trades": 0,
+      "net_usd": 0.0,
+      "fees_usd": 0.0,
+      "avg_net_pct": null,
+      "win_pct": null,
+      "balance": 1270
+     }
+    }
+   },
+   "vs_random": {
+    "pairs": 0,
+    "avg_edge_pct": null,
+    "strategy_won": 0,
+    "verdict": "no matched pairs yet (30 needed to judge)"
+   },
+   "plumbing": {
+    "passes": 10,
+    "missed_bars": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "signals": 1,
+    "bought": 0,
+    "skip_reasons": {
+     "score N below N": 1
+    },
+    "problems": {},
+    "problem_reasons": {},
+    "entries": 0,
+    "avg_slippage_vs_limit_pct": null,
+    "errors": []
+   }
+  },
+  "ledger": {
+   "total": 2,
+   "days": 1,
+   "today": [
+    {
+     "symbol": "NUE",
+     "score": 45.0,
+     "live_score": 45.0,
+     "buy_bar": 15,
+     "drop_depth_pct": -2.64,
+     "rvol": 0.693,
+     "net": -0.98,
+     "rnd_net": -1.646,
+     "live_decision": "skip",
+     "live_reason": "score 45.0 below 70"
+    },
+    {
+     "symbol": "SNDK",
+     "score": 25.0,
+     "live_score": null,
+     "buy_bar": 12,
+     "drop_depth_pct": -2.857,
+     "rvol": 1.07,
+     "net": 1.234,
+     "rnd_net": 0.467,
+     "live_decision": "",
+     "live_reason": ""
+    }
+   ],
+   "bands": [
+    {
+     "band": "under 50",
+     "signals": 2,
+     "avg_net_pct": 0.127,
+     "win_pct": 50.0,
+     "random_avg_net_pct": -0.589,
+     "edge_vs_random_pct": 0.716
+    }
+   ],
+   "dip_signals": 4
+  },
+  "learning": {
+   "data": {
+    "history_signals": 4672,
+    "live_shadow_signals": 2,
+    "first": "2016-10-24",
+    "last": "2026-12-02",
+    "grid_size": 192,
+    "current": "score 70+, ratchet exit, buy bars 4-22"
+   },
+   "walk_forward": {
+    "years": [
+     {
+      "year": 2019,
+      "picked": "score 0+, ratchet exit, buy bars 4-22",
+      "picked_trades": 67,
+      "picked_net_pct": -0.166,
+      "current_trades": 3,
+      "current_net_pct": -1.884
+     },
+     {
+      "year": 2020,
+      "picked": "score 0+, ratchet exit, buy bars 4-22",
+      "picked_trades": 2371,
+      "picked_net_pct": -0.075,
+      "current_trades": 30,
+      "current_net_pct": -0.1
+     },
+     {
+      "year": 2021,
+      "picked": "score 0+, ratchet exit, buy bars 4-14",
+      "picked_trades": 120,
+      "picked_net_pct": 0.58,
+      "current_trades": 27,
+      "current_net_pct": 0.722
+     },
+     {
+      "year": 2022,
+      "picked": "score 60+, close exit, buy bars 4-14",
+      "picked_trades": 8,
+      "picked_net_pct": -0.409,
+      "current_trades": 9,
+      "current_net_pct": 0.585
+     },
+     {
+      "year": 2023,
+      "picked": "score 60+, close exit, buy bars 4-14",
+      "picked_trades": 5,
+      "picked_net_pct": -0.023,
+      "current_trades": 5,
+      "current_net_pct": -0.453
+     },
+     {
+      "year": 2024,
+      "picked": "score 60+, close exit, buy bars 4-14",
+      "picked_trades": 18,
+      "picked_net_pct": 0.752,
+      "current_trades": 8,
+      "current_net_pct": 0.468
+     },
+     {
+      "year": 2025,
+      "picked": "score 60+, close exit, buy bars 4-14",
+      "picked_trades": 37,
+      "picked_net_pct": -0.111,
+      "current_trades": 19,
+      "current_net_pct": 0.1
+     },
+     {
+      "year": 2026,
+      "picked": "score 60+, close exit, buy bars 8-14",
+      "picked_trades": 48,
+      "picked_net_pct": -0.041,
+      "current_trades": 62,
+      "current_net_pct": 0.02
+     }
+    ],
+    "selector_trades": 2674,
+    "selector_net_pct": -0.043,
+    "current_trades": 163,
+    "current_net_pct": 0.127,
+    "selector_beats_current": false
+   },
+   "challenger": {
+    "proposal": false,
+    "challenger": {
+     "min_score": 60,
+     "exit": "close",
+     "first_buy_bar": 4,
+     "last_buy_bar": 14
+    },
+    "challenger_name": "score 60+, close exit, buy bars 4-14",
+    "holdout_from": "2024-12-02",
+    "holdout_years": [
+     2024,
+     2025,
+     2026
+    ],
+    "challenger_holdout": {
+     "trades": 103,
+     "net_pct": 0.046,
+     "win_pct": 58.252
+    },
+    "current_holdout": {
+     "trades": 81,
+     "net_pct": 0.039,
+     "win_pct": 56.79
+    },
+    "checks": [
+     {
+      "check": "enough history trades",
+      "passed": true,
+      "detail": "209 (need 150)"
+     },
+     {
+      "check": "enough holdout trades",
+      "passed": true,
+      "detail": "103 (need 60)"
+     },
+     {
+      "check": "profitable after costs in holdout",
+      "passed": true,
+      "detail": "0.046% a trade"
+     },
+     {
+      "check": "beats current rule by enough",
+      "passed": false,
+      "detail": "0.046% vs 0.039% (need +0.1 pts)"
+     },
+     {
+      "check": "probably not luck",
+      "passed": false,
+      "detail": "51% (need 90%)"
+     },
+     {
+      "check": "wins most recent years",
+      "passed": true,
+      "detail": "2 of last 3 (need 2)"
+     },
+     {
+      "check": "re-tuning has helped before",
+      "passed": false,
+      "detail": "walk-forward pick -0.043% vs current 0.127%"
+     }
+    ]
+   },
+   "drift": {
+    "history_trades": 199,
+    "history_net_pct": 0.108,
+    "live_trades": 0,
+    "live_net_pct": null,
+    "status": "too few",
+    "note": "0 live shadow signals of the current rule; judging needs 20"
+   },
+   "features": [
+    {
+     "feature": "score",
+     "source": "10-year history",
+     "n": 4672,
+     "rho": -0.03,
+     "lo": -0.055,
+     "hi": -0.008,
+     "status": "linked (lower is better)"
+    },
+    {
+     "feature": "buy_bar",
+     "source": "10-year history",
+     "n": 4672,
+     "rho": -0.116,
+     "lo": -0.138,
+     "hi": -0.093,
+     "status": "linked (lower is better)"
+    },
+    {
+     "feature": "score",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "live_score",
+     "source": "live shadow",
+     "n": 1,
+     "status": "too few",
+     "note": "1 of 100 needed"
+    },
+    {
+     "feature": "drop_depth_pct",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "bars_below",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "day_change_pct",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "gap_open_pct",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "rvol",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "spy_day_pct",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "spy_vs_vwap_pct",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "buy_bar",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    },
+    {
+     "feature": "liq_q",
+     "source": "live shadow",
+     "n": 2,
+     "status": "too few",
+     "note": "2 of 100 needed"
+    }
+   ],
+   "model": {
+    "status": "too few",
+    "n": 2,
+    "note": "2 shadow signals with full features; the model starts at 300"
+   }
+  },
+  "notes": [],
+  "min_features_n": 100,
+  "headlines": [
+   "PLUMBING: 15 of 25 passes did not run",
+   "Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).",
+   "Signal ledger: 2 reclaim signal(s) recorded today, 2 in all.",
+   "Live vs history: too few (0 live shadow signals of the current rule; judging needs 20).",
+   "No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before)."
+  ],
+  "proposals": []
+ }
 }
