@@ -21,7 +21,37 @@ export default {
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(req);
   },
+
+  // Cron (wrangler.toml [triggers]): start one pass of the paper trader every 15 minutes in US hours.
+  // GitHub's own schedule is unreliable, so this asks GitHub to run the workflow by hand instead.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runPaperTrader(env, event.cron));
+  },
 };
+
+const REPO = "apoc101/TRADING-BOT-IBKR";
+const WORKFLOW = "paper-trader.yml";
+
+async function runPaperTrader(env, cron) {
+  if (!env.GH_ACTIONS_TOKEN) { console.log("GH_ACTIONS_TOKEN not set; paper trader not started"); return; }
+  const gh = (path, init = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-cron", ...(init.headers || {}) },
+  });
+  // Skip if a pass is already queued or running, or one started in the last 8 minutes (e.g. GitHub's own cron).
+  const r = await gh("/runs?per_page=1");
+  if (r.ok) {
+    const last = (await r.json()).workflow_runs?.[0];
+    if (last && (["queued", "in_progress", "waiting", "pending"].includes(last.status) ||
+                 Date.now() - Date.parse(last.created_at) < 8 * 60 * 1000)) {
+      console.log(`skip (${cron}): run ${last.id} ${last.status}, started ${last.created_at}`);
+      return;
+    }
+  }
+  const d = await gh("/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" } });
+  console.log(`dispatch (${cron}): HTTP ${d.status}${d.ok ? "" : " " + (await d.text()).slice(0, 200)}`);
+}
 
 const SECURITY = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };
 

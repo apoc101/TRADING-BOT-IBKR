@@ -65,3 +65,12 @@ for the schedule to start; "Run workflow" on the Actions tab runs one pass by ha
 Known limits: GitHub schedules can start several minutes late, so a pass may act one bar late
 (allowed, and logged as `late`). A missed 15:45 pass is covered by an extra pass at :54; a position
 still open at the next pass is sold and logged as an error. Use `--dry-run` to decide without orders.
+
+## The 15-minute timer
+
+GitHub's own schedule in `paper-trader.yml` did not fire for the first hour and a half after it was
+added (2 Dec 2026), and GitHub schedules often run late anyway. So the dashboard's Cloudflare Worker
+(`dashboard/worker`) has a cron at the same times that asks GitHub to run the workflow. It skips a
+slot if a pass is already queued or running, or one started in the last 8 minutes, so the two
+schedules don't double up. It needs repo secret `GH_ACTIONS_TOKEN`: a fine-grained GitHub token for
+this repo only, with Actions read and write. The dashboard deploy copies it into the Worker.
