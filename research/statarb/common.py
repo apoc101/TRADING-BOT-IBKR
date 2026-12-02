@@ -1,6 +1,7 @@
 """Shared data, universe, costs and trade scoring for the stat arb tests."""
 from __future__ import annotations
 
+import os
 import pickle
 from pathlib import Path
 
@@ -14,14 +15,16 @@ SECTOR_ETFS = ["XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLB", "XLU", "X
 ETFS = SECTOR_ETFS + ["SPY", "QQQ", "IWM", "DIA", "SH", "PSQ", "SDS", "SPXU", "SQQQ", "RWM", "DOG"]
 DESIGN = ("2017-01-01", "2021-12-31")
 CHECK = ("2022-01-01", "2025-11-21")     # 22 Nov 2025 onward stays untouched (holdout)
-SLIP = 0.0005                            # per side, fraction of order value
+PANEL = os.environ.get("STATARB_PANEL", "sp500")     # "smid" = small and mid caps (today's list)
+SLIP = 0.0010 if PANEL == "smid" else 0.0005   # per side; wider spreads away from the S&P 500
+TAG = "_smid" if PANEL == "smid" else ""
 MIN_FEE = 1.0                            # IBKR minimum per order, USD
 SIZES = {"£300": 381.0, "£500": 635.0, "£2,000": 2540.0}   # trade sizes in USD at $1.27/£
 
 
 class Data:
     def __init__(self):
-        d = pickle.load(open(CACHE / "daily.pkl", "rb"))
+        d = pickle.load(open(CACHE / ("daily_smid.pkl" if PANEL == "smid" else "daily.pkl"), "rb"))
         self.c, self.o, self.v = d["c"], d["o"], d["v"]
         self.dates = self.c.index
         self.stocks = [s for s in self.c.columns if s not in ETFS]
@@ -34,6 +37,8 @@ class Data:
                 member.loc[s:(e if pd.notna(e) else None), t] = True
         dv = (self.c[self.stocks] * self.v[self.stocks]).rolling(20).median()
         # rulebook screen: S&P member on the day, above $5, over $10m traded a day
+        if PANEL == "smid":                    # no membership history: price and turnover screen only
+            member = member | True
         self.univ = member & (self.c[self.stocks] > 5) & (dv > 10e6)
         self.C = self.c.to_numpy()
         self.O = self.o.to_numpy()

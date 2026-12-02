@@ -15,7 +15,7 @@ import pickle
 import numpy as np
 import pandas as pd
 
-from common import CACHE, CHECK, DESIGN, OUT, SIZES, Data, cost, score, tstat
+from common import CACHE, CHECK, DESIGN, OUT, SIZES, TAG, Data, cost, score, tstat
 
 D = Data()
 T = len(D.dates)
@@ -25,7 +25,6 @@ ok = ~np.isnan(R)
 R0 = np.nan_to_num(R)
 DV = (D.c[st] * D.v[st]).rolling(60).median().to_numpy()
 U = D.univ.to_numpy()
-SEC = pickle.load(open(CACHE / "signals.pkl", "rb"))[2]
 
 
 def peer_returns(kind: str, k: int = 10) -> np.ndarray:
@@ -77,37 +76,49 @@ def trades(sig: np.ndarray, enter: float, maxhold: int = 10) -> list:
 Cf = pd.DataFrame(D.C).ffill().to_numpy()
 sc = np.array([D.col[x] for x in st])
 VR = (D.v[st] / D.v[st].rolling(60).median().shift(1)).to_numpy()
-rows, keep = [], {}
-for kind in ["sector", "size", "similar"]:
+
+
+def signals(kind: str):
+    """5-day gap to peers in sd, and the loud-day flag, for one peer definition."""
     rel = pd.DataFrame(R - peer_returns(kind))
     sd = rel.rolling(60, min_periods=40).std().shift(5)
     z5 = (rel.rolling(5).sum() / (sd * np.sqrt(5))).to_numpy()
     loud = (((rel / rel.rolling(60, min_periods=40).std().shift(1)).abs() > 3).to_numpy() & (VR > 2))
-    LOUD = pd.DataFrame(loud).rolling(5).max().fillna(0).astype(bool).to_numpy()
-    for enter in (2.0, 3.0):
-        for side, sgn in (("buy", 1), ("short", -1)):
-            tr = pd.DataFrame(trades(sgn * z5, enter), columns=["sym", "t_in", "t_out"])
-            s = score(D, tr)
-            j = s.sym.map({x: i for i, x in enumerate(st)}).to_numpy()
-            s["loud"] = LOUD[s.t_in.to_numpy(), j]
-            s["mk"] = [np.nanmean(Cf[b, sc[U[a]]] / D.C[a, sc[U[a]]] - 1) for a, b in zip(s.t_in, s.t_out)]
-            s["ret"] = sgn * s.r_long
-            s["edge"] = sgn * (s.r_long - s.mk)
-            keep[(kind, enter, side)] = s
-            for lab, (lo, hi) in {"design": DESIGN, "check": CHECK}.items():
-                p = s[(s.date >= lo) & (s.date <= hi)]
-                yrs = (pd.Timestamp(hi) - pd.Timestamp(lo)).days / 365.25
-                for tag, g in [("all", p), ("quiet", p[~p.loud]), ("loud", p[p.loud])]:
-                    if len(g) < 20:
-                        continue
-                    rows.append(dict(peers=kind, sd=enter, side=side, period=lab, group=tag, trades=len(g),
-                                     per_year=round(len(g) / yrs), days=round(g.days.mean(), 1),
-                                     win=round((g.ret > 0).mean() * 100, 1), raw=round(g.ret.mean() * 100, 3),
-                                     edge=round(g.edge.mean() * 100, 3), t=round(tstat(g.edge, g.date), 2),
-                                     **{f"net {k_}": round((g.ret.mean() - cost(2, v)) * 100, 3) for k_, v in SIZES.items()}))
-    print(kind, "done", flush=True)
-df = pd.DataFrame(rows)
-df.to_csv(OUT / "peers.csv", index=False)
-pickle.dump(keep, open(CACHE / "peer_trades.pkl", "wb"))
-pd.set_option("display.width", 250, "display.max_rows", 500)
-print(df[df.group != "loud"].to_string(index=False))
+    return z5, pd.DataFrame(loud).rolling(5).max().fillna(0).astype(bool).to_numpy()
+
+
+if __name__ == "__main__":
+    rows, keep = [], {}
+    for kind in ["sector", "size", "similar"]:
+        rel = pd.DataFrame(R - peer_returns(kind))
+        sd = rel.rolling(60, min_periods=40).std().shift(5)
+        z5 = (rel.rolling(5).sum() / (sd * np.sqrt(5))).to_numpy()
+        loud = (((rel / rel.rolling(60, min_periods=40).std().shift(1)).abs() > 3).to_numpy() & (VR > 2))
+        LOUD = pd.DataFrame(loud).rolling(5).max().fillna(0).astype(bool).to_numpy()
+        for enter in (2.0, 3.0):
+            for side, sgn in (("buy", 1), ("short", -1)):
+                tr = pd.DataFrame(trades(sgn * z5, enter), columns=["sym", "t_in", "t_out"])
+                s = score(D, tr)
+                j = s.sym.map({x: i for i, x in enumerate(st)}).to_numpy()
+                s["loud"] = LOUD[s.t_in.to_numpy(), j]
+                s["mk"] = [np.nanmean(Cf[b, sc[U[a]]] / D.C[a, sc[U[a]]] - 1) for a, b in zip(s.t_in, s.t_out)]
+                s["ret"] = sgn * s.r_long
+                s["edge"] = sgn * (s.r_long - s.mk)
+                keep[(kind, enter, side)] = s
+                for lab, (lo, hi) in {"design": DESIGN, "check": CHECK}.items():
+                    p = s[(s.date >= lo) & (s.date <= hi)]
+                    yrs = (pd.Timestamp(hi) - pd.Timestamp(lo)).days / 365.25
+                    for tag, g in [("all", p), ("quiet", p[~p.loud]), ("loud", p[p.loud])]:
+                        if len(g) < 20:
+                            continue
+                        rows.append(dict(peers=kind, sd=enter, side=side, period=lab, group=tag, trades=len(g),
+                                         per_year=round(len(g) / yrs), days=round(g.days.mean(), 1),
+                                         win=round((g.ret > 0).mean() * 100, 1), raw=round(g.ret.mean() * 100, 3),
+                                         edge=round(g.edge.mean() * 100, 3), t=round(tstat(g.edge, g.date), 2),
+                                         **{f"net {k_}": round((g.ret.mean() - cost(2, v)) * 100, 3) for k_, v in SIZES.items()}))
+        print(kind, "done", flush=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / f"peers{TAG}.csv", index=False)
+    pickle.dump(keep, open(CACHE / f"peer_trades{TAG}.pkl", "wb"))
+    pd.set_option("display.width", 250, "display.max_rows", 500)
+    print(df[df.group != "loud"].to_string(index=False))

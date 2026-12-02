@@ -313,3 +313,38 @@ Loud drops: edge between -0.24% and +0.22% at every hold, never significant in b
 very-loud versions give the same picture. Conclusion: no consistent drift after news-like days in S&P 500
 stocks; the sign flips between the two periods. A price/volume proxy cannot tell good news from a squeeze,
 so real earnings dates and surprises (SEC filings) remain the proper test.
+
+### 14e. Fee plans and account size, 1 to 3 day holds, small and mid caps (2 Dec 2026)
+
+Candidate throughout: quiet 5-day drop of 2+ sd against same-sector, similar-size peers (14c), about 5 days held.
+
+**Account level** (`8_fees_sizes.py`, `out/fees_sizes.csv`, `fees_sizes_smid.csv`): three equal slots, about
+140 trades a year, signals taken in random order. Per cent a year, design 2017-2021 / check 2022-Nov 2025.
+SPY 18.1 / 10.1.
+
+| Account, fee plan | S&P 500 stocks | Small and mid caps | Random stocks, same days (S&P) |
+| --- | --- | --- | --- |
+| Any size, no fees | +21.7 / +16.3 | +25.8 / +22.2 | +11 / +5 |
+| £1,000, fixed $1 minimum | -30.4 / -14.5 | -35.0 / -15.5 | -35 / -43 |
+| £1,000, tiered $0.35 minimum | +6.8 / +3.3 | +4.3 / +3.7 | -4 / -11 |
+| £2,000, tiered | +11.5 / +7.0 | | +1 / -5 |
+| £5,000, tiered | +14.0 / +9.0 | | +4 / -2 |
+| £10,000, tiered | +14.8 / +9.6 | +12.9 / +10.2 | +4 / -1 |
+
+Slippage 0.05% a side (0.10% for small and mid caps) costs about 5 to 10% of the account a year on its own.
+
+**1 to 3 day holds** (`9_short_holds.py`, `out/short_holds.csv`), S&P 500, edge over the average stock,
+design / check: overnight +0.01 / +0.04; next day open to close +0.01 / +0.04; 1 day +0.01 / +0.07; up to
+2 days +0.05 / +0.13; up to 3 days +0.10 / +0.17 (buy side, 2 sd). Short side +0.02 to +0.08. The bounce
+builds at about 0.03 to 0.05% a day, so shorter holds earn less against the same fee.
+
+**Small and mid caps** (`10_download_small_mid.py`, `6_peers.py` with STATARB_PANEL=smid, `out/peers_smid.csv`):
+1,117 profitable stocks above $1bn from today's list (no delisted names, so flattered), same price and
+turnover screen. Quiet buy edge +0.42 to +0.58 design (t 3.5 to 4.0), +0.17 to +0.25 check (t 1.1 to 1.9);
+quiet short edge +0.22 to +0.26 design, +0.14 to +0.23 check.
+
+Conclusion: the signal is real (10 to 15 points a year above random entries before costs, both periods, both
+universes) but about 140 round trips a year cost more than that at £1,000 and leave it at or below SPY at
+£10,000 on the cheapest fee plan. Shorter holds are worse. Small and mid caps are not clearly better once
+the wider spread is charged. FAIL at this account size; revisit only with fewer, stronger trades or far
+more capital.
