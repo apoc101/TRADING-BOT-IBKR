@@ -6,17 +6,18 @@ Built from the agreed system plan: https://claude.ai/artifact/1VnGh37vpmEYs4gq4K
 Target: forward test on Alpaca data over the next few months, then IBKR paper,
 then live with £500 to £1k between late Feb and late May 2027.
 
-**Where we are now:** Stage 1 tests are done and none of the three strategies
-passed the +0.5% mark: VWAP dip +0.23% before fees, VWAP reclaim break-even after
-fees, RSI bounce loses. Next step is James's call before Stage 2 starts.
+**Where we are now:** Stage 2. The Alpaca paper trader (VWAP reclaim plus a random
+benchmark, with the AXIOM safeguards) is built in PR #4 and starts as soon as James
+adds the repo secrets and merges it. The after-close email task already reads its log.
 
 ## Waiting on James
 
+- [ ] Add the Alpaca keys as repo secrets and merge PR #4 to start the paper trader
 - [ ] Merge PR #1 in this repo
 - [ ] Merge PR #3 (Alpaca history test code, built on PR #1)
 - [ ] Create the private repo `trading-bot-vault` (Obsidian vault)
 - [ ] Decide the next step now no strategy has passed (forward test anyway on paper, or look for a new strategy)
-- [ ] Pick the server the bot will run on
+- [x] Pick the server: GitHub Actions for now, a paid server later (2 Dec)
 - [x] Set the daily loss limit for the loss halt: 2% of the day's starting balance (2 Dec)
 - [ ] Once IBKR approves the account: add the Complex/Leveraged ETPs permission
 
@@ -41,26 +42,27 @@ fees, RSI bounce loses. Next step is James's call before Stage 2 starts.
 
 ## Stage 2: Suggester, simulated executor and forward test
 
-- [ ] Data feed: Alpaca free 15-minute-delayed data, treating 15 minutes ago as the present
+- [x] Data feed: Alpaca free 15-minute-delayed data, treating 15 minutes ago as the present
 - [ ] Universe filter: US, >$1bn, profitable, >$5, >$10m/day traded, never TJX
-- [ ] Suggester: VWAP dip rules, with reclaim and bounce logged alongside
-- [ ] Simulated executor: fills, £300–£500 sizing, USD balance, settled cash only, target/ratchet/stop, fee model
-- [ ] Daily trade log written to the repo
-- [ ] Tests for suggester and executor
-- [ ] No invented fills: a missing or stale quote records the order as "unresolved", never an assumed price
-- [ ] Quote-side fills: simulated buys at the ask, sells at the bid, on top of fees (delayed Alpaca quotes in the forward test, real quotes from IBKR paper)
-- [ ] Daily loss halt counting open risk: no new entries once realised losses plus planned risk on open positions reach the daily limit (limit: 2% of the day's starting balance, set by James 2 Dec; goes in config/rulebook.yaml when built)
-- [ ] Displayed-size cap: order size at most 10% of shares shown at the quote (from IBKR paper; Alpaca free has no live sizes)
+- [x] Suggester: VWAP dip rules, with reclaim and bounce logged alongside
+- [x] Simulated executor: fills, £300–£500 sizing, USD balance, settled cash only, target/ratchet/stop, fee model
+- [x] Daily trade log written to the repo
+- [x] Tests for suggester and executor
+- [x] No invented fills: a missing or stale quote records the order as "unresolved", never an assumed price
+- [x] Quote-side fills: simulated buys at the ask, sells at the bid, on top of fees (delayed Alpaca quotes in the forward test, real quotes from IBKR paper)
+- [x] Daily loss halt counting open risk: no new entries once realised losses plus planned risk on open positions reach the daily limit (limit: 2% of the day's starting balance, set by James 2 Dec; goes in config/rulebook.yaml when built)
+- [x] Displayed-size cap: order size at most 10% of shares shown at the quote (from IBKR paper; Alpaca free has no live sizes)
 - [ ] Time-of-day relative volume in the scanner: session volume so far vs the same point averaged over the last 20 full sessions
-- [ ] Rejection log: every skipped candidate records why
-- [ ] Matched random-entry benchmark beside the forward test (same minute, side, price and liquidity band)
+- [x] Rejection log: every skipped candidate records why
+- [x] Matched random-entry benchmark beside the forward test (same minute, side, price and liquidity band)
 - [ ] Server set up; bot running unattended in US market hours
+  - Built in PR #4 (2 Dec): Alpaca paper trader every 15 min in US hours from GitHub Actions, logging to branch `paper-log`. Sleeves: VWAP reclaim 70+ and the matched random benchmark. Uses Alpaca free live IEX quotes; fills from Alpaca paper. Starts once James adds repo secrets and merges. Time-of-day relative volume and the full universe filter not built yet.
 - [ ] Forward test started
 
 ## Stage 3: Analyst, research and the daily emails
 
 - [ ] Evening analyst task (~9:15 PM UK): reads the log, writes a review, proposes changes for sign-off
-- [ ] After-close roundup email via Gmail
+- [x] After-close roundup email via Gmail
 - [ ] Morning research task (~2:00 PM UK): earnings and news checks, vetoes and tags
 - [ ] Pre-open opportunities email via Gmail
 - [ ] Daily reviews written into the Obsidian vault
@@ -99,3 +101,4 @@ The Stage 2 safeguards and these rules came from the AXIOM code review
 - 24 Nov 2026: history downloaded; VWAP dip failed the 10-year test.
 - 24 Nov 2026: VWAP reclaim break-even, RSI bounce failed. Stage 1 tests complete; no strategy passed.
 - 2 Dec 2026: added seven safeguards from the AXIOM review (Stage 2, rejection log also in Stages 3 and 4) and two process rules.
+- 2 Dec 2026: Alpaca paper trader built (PR #4) with six of the seven safeguards; GitHub Actions chosen as the server for now; after-close email task scheduled; IEX quote freshness tested on the live feed.
