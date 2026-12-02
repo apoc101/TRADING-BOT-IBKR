@@ -92,7 +92,7 @@ for bn, b in BASE.items():
                             f"dayavg edge {pn}": round(bd.mean() * 100, 2), f"t {pn}": round(bd.mean() / bd.std() * len(bd) ** .5, 1)})
             rows.append(row)
 res = pd.DataFrame(rows); res.to_csv("out_daily_vol_statarb.csv", index=False)
-if len(sys.argv) > 6: pickle.dump(dict(sig=keep, o=o, c=c, elig=elig), open(sys.argv[6], "wb"))
+if len(sys.argv) > 6: pickle.dump(dict(sig=keep, o=o, c=c, h=h, l=l, z5=z5, vix=vix, elig=elig), open(sys.argv[6], "wb"))
 pd.set_option("display.width", 300); pd.set_option("display.max_rows", 400); pd.set_option("display.max_colwidth", 60)
 g = res[(res.entry == "close") & (res.hold == 3)]
 print(g.drop(columns=["entry", "hold", "days 2016-20", "days 2021-25"]).to_string(index=False))

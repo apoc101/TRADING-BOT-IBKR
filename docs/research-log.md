@@ -306,3 +306,15 @@ Stat arb signal (from 14c): 5-day move 2+ sd behind same-sector, similar-size pe
 
 Conclusion: the first rule to clear +0.5% a trade after fees in both periods and beat random picks, but rare, episodic and
 needing a 5-day hold. Candidate for a paper sleeve; James to decide.
+
+### 14-vol round 5: exits for the VIX-over-30 bounce rule (2 Dec 2026)
+
+`13_exits.py`, `out_exits.csv`. 22 exits; next-open entry; targets/stops on daily high/low, stop first if both touched.
+Day-averaged net per trade and cash-core account %/yr, 2016-20 / 2021-Jul25:
+hold 3d +0.42 / +0.92 (1.1 / 5.0); hold 5d +1.59 / +1.98 (4.5 / 9.0); hold 10d +2.48 / +3.21 (5.9 / 14.5);
+3-5 days by score +0.69 / +1.50; sell within 1 sd of peers -0.37 / +0.45; sell level with peers (max 10d) +0.57 / +1.44;
+target +5% +0.31 / +1.33; stop -8% +1.27 / +1.73; +5%/-5% +0.31 / +0.72; +3%/-3% in 3 days -0.54 / -0.06;
+trailing 8% (max 10d) +2.08 / +2.07 (4.8 / 9.3).
+Conclusion: time exits win; targets and score-recovery exits sell the rebound early; only a wide trailing stop matches a fixed hold.
+Pooled (per-trade) averages for 2016-20 are negative for every exit (-0.2% to -2.5%): March 2020 signals dominate the count.
+Stat arb thread cross-check (its 14g): VIX 30+ switch about level with SPY, a few points over random picks.
