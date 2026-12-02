@@ -25,6 +25,10 @@ So the analyst does three things differently:
 `python -m tradebot.analyst.run --state paper-log` (workflow `post-day-analysis.yml`, about 20 minutes
 after the close, started by the dashboard Worker's timer; Alpaca's free plan holds the last 15 minutes back).
 
+- **Go-live gate** (James, 2 Dec 2026): before real money, the strategy sleeve must average 2-5% a week on
+  paper after fees. A week's return is its net profit over the balance when the week began; weeks with no
+  trades count as 0%. It leads the report and the email, and is judged after 8 weeks (`go_live` in
+  `config/analyst.yaml`). For scale, the current rule made about 0.02% a week in the 10-year test.
 - **Scorecard:** each sleeve's balance and results, the strategy against its matched random trades pair
   by pair (30 pairs before a verdict), passes that did not run, skip and rejection reasons, fill quality.
 - **Signal ledger:** `analysis/signals.csv` on `paper-log`, one row per signal (rule `reclaim`, plus the
