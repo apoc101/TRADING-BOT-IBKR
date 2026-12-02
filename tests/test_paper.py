@@ -83,3 +83,21 @@ def test_fee_minimum(cfg):
 def test_tjx_is_never_bought():
     from tradebot.config import load_rulebook
     assert "TJX" in load_rulebook()["universe"]["excluded_symbols"]
+
+
+def test_account_limits():
+    from tradebot.config import load_rulebook
+    risk = load_rulebook()["risk"]
+    assert logic.account_limits({}, 1000, "2026-12-02", risk) == (None, 1.0)
+    why, m = logic.account_limits({"2026-11-20": -160}, 1000, "2026-12-02", risk)
+    assert why.startswith("stopped")
+    why, _ = logic.account_limits({"2026-12-01": -110}, 1000, "2026-12-02", risk)      # 11% fall yesterday
+    assert why.startswith("paused") or why.startswith("bad week")
+    why, _ = logic.account_limits({"2026-11-10": -110}, 1000, "2026-11-13", risk)      # Monday fall, Thursday
+    assert why.startswith("bad week")
+    why, _ = logic.account_limits({"2026-11-10": -110}, 1000, "2026-11-16", risk)      # next Monday: still paused
+    assert why.startswith("paused")
+    assert logic.account_limits({"2026-11-10": -110}, 1000, "2026-11-18", risk) == (None, 0.5)   # half size
+    assert logic.account_limits({"2026-11-10": -110}, 1000, "2026-12-14", risk) == (None, 1.0)
+    assert logic.account_limits({"2026-12-01": -60}, 1000, "2026-12-02", risk)[0].startswith("bad week")
+    assert logic.shares_for(50.0, 1000, {"orders": {"trade_size_usd": 500, "max_trade_usd": 635, "displayed_size_cap": 0.1}}, 0.5)[0] == 5

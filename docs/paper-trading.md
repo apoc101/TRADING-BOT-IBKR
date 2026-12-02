@@ -37,6 +37,8 @@ sharing the one Alpaca paper account:
 - Settled cash only (T+1), and the rulebook's position and new-trade limits for the account size.
 - IBKR fixed-pricing fees (0.005 USD a share, 1 USD minimum) are deducted from each trade's P&L,
   because Alpaca paper charges none.
+- Rulebook account limits per sleeve: a 5% losing week stops new trades until Monday; a 10% fall from
+  the peak pauses new trades for 5 trading days, then half size for 2 weeks; a 15% fall stops the sleeve.
 - Never TJX.
 
 ## Data, and how it was checked against the live feed (2 Dec 2026)
@@ -63,3 +65,12 @@ for the schedule to start; "Run workflow" on the Actions tab runs one pass by ha
 Known limits: GitHub schedules can start several minutes late, so a pass may act one bar late
 (allowed, and logged as `late`). A missed 15:45 pass is covered by an extra pass at :54; a position
 still open at the next pass is sold and logged as an error. Use `--dry-run` to decide without orders.
+
+## The 15-minute timer
+
+GitHub's own schedule in `paper-trader.yml` did not fire for the first hour and a half after it was
+added (2 Dec 2026), and GitHub schedules often run late anyway. So the dashboard's Cloudflare Worker
+(`dashboard/worker`) has a cron at the same times that asks GitHub to run the workflow. It skips a
+slot if a pass is already queued or running, or one started in the last 8 minutes, so the two
+schedules don't double up. It needs repo secret `GH_ACTIONS_TOKEN`: a fine-grained GitHub token for
+this repo only, with Actions read and write. The dashboard deploy copies it into the Worker.
