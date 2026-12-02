@@ -252,19 +252,38 @@ reference-data/earnings_dates_2015_2025.csv, from github AlbertPerez7/stocks-ear
 Peers = same sector and same size third (value traded).
 
 Per trade (net, and edge over the average stock bought the same day):
-- Drop 8% in 5 days, no earnings behind or due: 5d +0.69% / +0.99% (edge +0.48 / +0.35); with earnings -0.18% / +0.39%
+- Drop 8% in 5 days, no earnings behind or due: 5d +0.44% / +1.00% (edge +0.35 / +0.36); with earnings -0.18% / +0.39%
   (edge -0.08 / -0.03). The earnings split is worth about half a point.
-- 8% behind sector-and-size peers, no earnings: 5d +1.68% / +0.45%, 10d +2.79% / +0.91% (edge fades from +1.25 to +0.34).
+- 8% behind sector-and-size peers, no earnings: 5d +1.69% / +0.47% (edge fades from +1.30 to +0.37).
 - Own vol 2x peers (stock-specific shock) + 8% behind peers: edge ~0 / +0.3. Sector vol 2x: no edge beyond market fear.
-- Fear day (VIX > VIX3M) + drop 8%, no earnings: 5d +0.95% / +3.15%.
+- Fear day (VIX > VIX3M) + drop 8%, no earnings: 5d +0.54% / +3.13%.
 - Squeeze breakout, 20-day highs, VIX 20% above average, earnings run-up, post-earnings jumps and falls: no edge.
 
 £1,000 account, 3 slots, IBKR $0.35 minimum, 60 random-pick runs (median yearly return, 2016-20 / 2021-Jul25; SPY 15.6% / 14.1%):
-- No-earnings dip, 10d: -6.2% / +10.8%, worst fall -77% / -50%; beats random stocks on the same days in 13% / 67% of runs.
-- Behind peers, 10d: +6.3% / +11.9%, worst fall -70% / -53%; beats random in 43% / 80%.
-- Fear day dip, 5d: +0.8% / +12.1%, worst fall -50% / -20%, 23 / 12 trades a year; beats random in 92% / 100%.
+- No-earnings dip, 10d: -4.9% / +8.4%, worst fall -75% / -50%; beats random stocks on the same days in 17% / 58% of runs.
+- Behind peers, 10d: +12.8% / +8.6%, worst fall -62% / -58%; beats random in 72% / 63%.
+- Fear day dip, 5d: +1.3% / +10.7%, worst fall -53% / -20%, 23 / 12 trades a year; beats random in 93% / 93%.
 - $1 minimum fee turns every frequent rule negative.
 
 Conclusion: the pooled per-trade averages pass the +0.5% mark, but they are carried by days when hundreds of stocks
 signal at once; a three-slot account does not capture them, loses to SPY in both periods and falls 50%+.
 No rule goes to paper trading. Useful as filters for the bot: skip dips with earnings behind or due.
+
+(Round 2 figures above are after a fix: the earnings stand-in for delisted names is no longer used for days ahead.)
+
+### 14-vol round 3: day trading, same day to 3-day holds (2 Dec 2026)
+
+`7_intraday_features.py` (prices at 9:35, 9:45, 10:00, 10:30, 11:30, 13:00, 15:00 from the 5-min archive),
+`8_daytrade.py` (17 signals x 8 entry times x 4 exits = 680 cells), `9_daytrade_sim.py`, `10_earnings_winner_checks.py`.
+694 stocks, 0.2% round trip (IBKR Tiered), 2016-2020 / 2021-Jul 2025, day-averaged net per trade.
+
+- Same-day exits: every dip, peer-gap, VWAP and range-spike rule is about zero before costs, -0.1% to -0.7% after.
+- Intraday peer gaps (3-5% behind peers at 10:00): -0.2% to -0.7% at every hold; no bounce inside 3 days.
+- Earnings winners (gapped up 3%+ on earnings, above the open at 10:00, sold 3 days later): +0.51% / +0.49% day-averaged,
+  +0.33% / +0.38% pooled (1,911 trades); account sim 18.5% / 18.5% a year, worst fall -22% / -18%.
+  Broken by point-in-time membership: S&P members at the time -0.06% / +0.26%, not-yet-members +1.27% (the earnings
+  file lists today's members only). +0.2% worse fills: +0.13% / +0.18%. 2019, 2020, 2021, 2024 flat.
+- First pass had a look-ahead (stand-in earnings flag used the same day's close); fixed. "5% behind peers at the open,
+  sold same day" went from +0.9% to -0.4%.
+
+Conclusion: no day-trading rule passes. Earnings drift is the most consistent effect (0.1-0.4% a trade) but below the mark.

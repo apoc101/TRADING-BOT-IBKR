@@ -32,7 +32,9 @@ if ALL:   # stocks without filed dates: treat a 3-sigma day on double volume as 
     nod = [s_ for s_ in have if s_ not in dated]
     E[nod] = loud[nod]
 news = within(E, 6, 0)            # earnings filed in the last 6 days or today (reaction may be the next day)
-ahead = within(E, 0, 6)           # earnings due inside the holding window (known from the calendar)
+Ereal = E.copy()
+if ALL: Ereal[[s_ for s_ in have if s_ not in dated]] = False
+ahead = within(Ereal, 0, 6)       # earnings due inside the holding window (calendar dates only: no peeking at the stand-in)
 lr = np.log(c).diff()
 rv5 = lr.rolling(5).std(); rv60 = lr.rolling(60).std().shift(5); spike = rv5 / rv60
 r5 = c / c.shift(5) - 1
