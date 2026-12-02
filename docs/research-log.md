@@ -429,3 +429,28 @@ compared the price with that day's close); fixed before reporting.
 Conclusion: about 115 opportunities a session, each worth about 0.01% before costs of 0.16 to 0.31%. No
 intraday stat arb edge in S&P 500 stocks at 30-minute to same-day horizons; agrees with the volatility
 thread's 680-cell intraday test.
+
+### 14i. Six stat arb scoring systems (2 Dec 2026, IBKR tiered fees)
+
+`21_scores.py`; `out/scores_bands.csv`, `scores_account.csv`, `scores_regression_weights.csv`. Pool: S&P 500
+member-days 1+ sd below same-sector, similar-size peers over 5 days; buy at the close, hold 5 days.
+13 features known at the close (stretch, 20-day gap, today's share, quiet, volume, stocks out of line,
+market volatility, SPY 5-day return, own volatility, beta, size, distance from one-year high, earnings window).
+Fitted 2017-2021, scored 0-100 by design rank, tested 2022 to 21 Nov 2025. Edge over the average stock.
+
+| System | Top band edge, design / check | £1,000 account, score 95+, %/yr design / check | Random stocks same days | SPY |
+| --- | --- | --- | --- | --- |
+| A hand points | 95-99: +1.33 / +0.62 | -5.0 / -2.1 | -3.5 / -4.4 | 18.1 / 10.1 |
+| B band points | 99+: +3.79 / +2.30 | -1.5 / -6.6 | -3.9 / +6.3 | |
+| C ridge regression | 95-99: +1.67 / +0.34 | +9.3 / +2.5 (£10k: 13.1 / 8.5) | -1.8 / -5.1 | |
+| D boosted trees | 99+: +11.7 / +1.8 | +11.5 / -1.1 | -1.6 / -1.0 | |
+| E stress only | 90-95: +1.36 / +0.47 | -3.3 / -3.7 | -5.7 / -2.0 | |
+| F stretch only | 99+: +1.67 / +0.06 | -12.8 / -10.3 | -4.0 / -1.5 | |
+
+- Every fitted system shrinks sharply out of sample (trees: +11.7% to +1.8% in the top band).
+- Ridge weights: distance below the one-year high (-0.30 per sd: stocks near highs bounce better),
+  own volatility (-0.19), stocks out of line (+0.13), SPY 5-day return (+0.11). Stretch itself adds 0.02.
+- Best account result is the ridge score: 2.5%/yr at £1,000 and 8.5% at £10,000 in the check years, against SPY 10.1%.
+- The volatility thread's four intraday scores (points, ridge, LightGBM; 8M stock moments) also fail.
+
+Conclusion: no scoring system turns the daily bounce into a strategy that beats the index after fees.
