@@ -1,0 +1,402 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-02T18:32:51.136287+00:00",
+ "log_day": "2026-12-02",
+ "market": {
+  "is_open": true,
+  "next_open": "2026-12-03T09:30:00-05:00",
+  "next_close": "2026-12-02T16:00:00-05:00"
+ },
+ "bot": {
+  "last_pass_at": "2026-12-02T13:32:49-05:00",
+  "last_bar": 15,
+  "last_error": null,
+  "runs": [
+   {
+    "id": 46941462041,
+    "status": "pending",
+    "conclusion": null,
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-02T18:32:45Z",
+    "updated_at": "2026-12-02T18:32:50Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46941462041"
+   },
+   {
+    "id": 46941385467,
+    "status": "in_progress",
+    "conclusion": null,
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-02T18:32:22Z",
+    "updated_at": "2026-12-02T18:32:31Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46941385467"
+   },
+   {
+    "id": 46932552929,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-02T17:14:58Z",
+    "updated_at": "2026-12-02T17:15:32Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46932552929"
+   }
+  ],
+  "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
+  "schedule": "every 15 minutes, 14:31 to 21:01 UK (US market hours)"
+ },
+ "rules": {
+  "strategy": "VWAP reclaim, evening score 70+",
+  "drop_pct": 2.5,
+  "target_pct": 1.5,
+  "ratchet_step_pct": 0.5,
+  "stop_pct": 4.0,
+  "trade_size_usd": 500,
+  "size_cap_pct": 10,
+  "quote_max_age_s": 60,
+  "excluded": [
+   "TJX"
+  ]
+ },
+ "sleeves": {
+  "reclaim70": {
+   "name": "reclaim70",
+   "min_score": 70,
+   "start": 1270.0,
+   "balance": 1270.0,
+   "day_start": 1270.0,
+   "realised_today": 0.0,
+   "net_total": 0.0,
+   "return_pct": 0.0,
+   "trades": 0,
+   "trades_today": 0,
+   "wins": 0,
+   "win_rate": null,
+   "avg_net_usd": null,
+   "avg_net_pct": null,
+   "fees_total": 0.0,
+   "open": 0,
+   "open_risk": 0,
+   "halt": {
+    "limit": 25.4,
+    "used": 0.0,
+    "pct_of_limit": 0.0,
+    "halted": false,
+    "limit_pct": 2.0
+   },
+   "worst_drop_pct": 0.0,
+   "drawdown": {
+    "peak": 1270.0,
+    "pct": 0.0,
+    "pause_pct": 10,
+    "stop_pct": 15,
+    "enforced": false,
+    "reason": null,
+    "size_multiplier": 1.0
+   }
+  },
+  "random": {
+   "name": "random",
+   "min_score": 0,
+   "start": 1270.0,
+   "balance": 1270.0,
+   "day_start": 1270.0,
+   "realised_today": 0.0,
+   "net_total": 0.0,
+   "return_pct": 0.0,
+   "trades": 0,
+   "trades_today": 0,
+   "wins": 0,
+   "win_rate": null,
+   "avg_net_usd": null,
+   "avg_net_pct": null,
+   "fees_total": 0.0,
+   "open": 0,
+   "open_risk": 0,
+   "halt": {
+    "limit": 25.4,
+    "used": 0.0,
+    "pct_of_limit": 0.0,
+    "halted": false,
+    "limit_pct": 2.0
+   },
+   "worst_drop_pct": 0.0,
+   "drawdown": {
+    "peak": 1270.0,
+    "pct": 0.0,
+    "pause_pct": 10,
+    "stop_pct": 15,
+    "enforced": false,
+    "reason": null,
+    "size_multiplier": 1.0
+   }
+  }
+ },
+ "positions": [],
+ "trades": [],
+ "equity": {
+  "reclaim70": [
+   {
+    "date": null,
+    "at": null,
+    "balance": 1270.0
+   }
+  ],
+  "random": [
+   {
+    "date": null,
+    "at": null,
+    "balance": 1270.0
+   }
+  ]
+ },
+ "pairs": [],
+ "scores": {
+  "date": "2026-12-02",
+  "score_date": "2026-12-01",
+  "total": 503,
+  "eligible": 493,
+  "qualifying": 16,
+  "min_score": 70,
+  "buckets": {
+   "90+": 6,
+   "80-89": 6,
+   "70-79": 4,
+   "60-69": 136,
+   "<60": 341
+  },
+  "top": [
+   {
+    "symbol": "UHS",
+    "score": 93.0,
+    "close": 176.57,
+    "dollar_vol_m": 123.9
+   },
+   {
+    "symbol": "MDT",
+    "score": 93.0,
+    "close": 93.11,
+    "dollar_vol_m": 696.2
+   },
+   {
+    "symbol": "VRSN",
+    "score": 90.0,
+    "close": 327.87,
+    "dollar_vol_m": 310.6
+   },
+   {
+    "symbol": "EL",
+    "score": 90.0,
+    "close": 116.46,
+    "dollar_vol_m": 415.8
+   },
+   {
+    "symbol": "KR",
+    "score": 90.0,
+    "close": 66.31,
+    "dollar_vol_m": 386.2
+   },
+   {
+    "symbol": "ACGL",
+    "score": 90.0,
+    "close": 105.62,
+    "dollar_vol_m": 188.0
+   },
+   {
+    "symbol": "WST",
+    "score": 83.0,
+    "close": 369.7,
+    "dollar_vol_m": 246.9
+   },
+   {
+    "symbol": "CAH",
+    "score": 80.0,
+    "close": 265.27,
+    "dollar_vol_m": 480.3
+   },
+   {
+    "symbol": "TECH",
+    "score": 80.0,
+    "close": 72.99,
+    "dollar_vol_m": 238.6
+   },
+   {
+    "symbol": "MCK",
+    "score": 80.0,
+    "close": 1044.68,
+    "dollar_vol_m": 745.7
+   },
+   {
+    "symbol": "UPS",
+    "score": 80.0,
+    "close": 115.3,
+    "dollar_vol_m": 646.9
+   },
+   {
+    "symbol": "KO",
+    "score": 80.0,
+    "close": 93.98,
+    "dollar_vol_m": 1894.9
+   },
+   {
+    "symbol": "LYV",
+    "score": 75.0,
+    "close": 189.09,
+    "dollar_vol_m": 620.6
+   },
+   {
+    "symbol": "HCA",
+    "score": 73.0,
+    "close": 466.23,
+    "dollar_vol_m": 579.1
+   },
+   {
+    "symbol": "ACN",
+    "score": 70.0,
+    "close": 227.66,
+    "dollar_vol_m": 1083.2
+   },
+   {
+    "symbol": "HAS",
+    "score": 70.0,
+    "close": 110.7,
+    "dollar_vol_m": 231.9
+   },
+   {
+    "symbol": "AZO",
+    "score": 69.0,
+    "close": 3220.99,
+    "dollar_vol_m": 485.7
+   },
+   {
+    "symbol": "EBAY",
+    "score": 68.0,
+    "close": 109.0,
+    "dollar_vol_m": 485.4
+   },
+   {
+    "symbol": "MSFT",
+    "score": 68.0,
+    "close": 475.46,
+    "dollar_vol_m": 14353.0
+   },
+   {
+    "symbol": "IVZ",
+    "score": 65.0,
+    "close": 29.63,
+    "dollar_vol_m": 144.9
+   },
+   {
+    "symbol": "PGR",
+    "score": 65.0,
+    "close": 226.57,
+    "dollar_vol_m": 525.9
+   },
+   {
+    "symbol": "META",
+    "score": 63.0,
+    "close": 647.97,
+    "dollar_vol_m": 9594.0
+   },
+   {
+    "symbol": "ZBRA",
+    "score": 63.0,
+    "close": 330.95,
+    "dollar_vol_m": 199.5
+   },
+   {
+    "symbol": "MPC",
+    "score": 63.0,
+    "close": 379.86,
+    "dollar_vol_m": 910.6
+   },
+   {
+    "symbol": "VLO",
+    "score": 63.0,
+    "close": 351.43,
+    "dollar_vol_m": 1012.4
+   },
+   {
+    "symbol": "PSX",
+    "score": 63.0,
+    "close": 250.83,
+    "dollar_vol_m": 804.0
+   },
+   {
+    "symbol": "VEEV",
+    "score": 63.0,
+    "close": 265.71,
+    "dollar_vol_m": 378.5
+   },
+   {
+    "symbol": "NRG",
+    "score": 62.0,
+    "close": 101.53,
+    "dollar_vol_m": 333.3
+   },
+   {
+    "symbol": "JBHT",
+    "score": 62.0,
+    "close": 239.96,
+    "dollar_vol_m": 173.0
+   },
+   {
+    "symbol": "PCAR",
+    "score": 62.0,
+    "close": 110.66,
+    "dollar_vol_m": 410.4
+   }
+  ]
+ },
+ "today": {
+  "date": "2026-12-02",
+  "signals": 1,
+  "reasons": {
+   "score below 70": 1
+  },
+  "feed": [
+   {
+    "at": "2026-12-02T13:32:49-05:00",
+    "kind": "signal",
+    "symbol": "NUE",
+    "decision": "skip",
+    "why": "score 45.0 below 70",
+    "score": 45.0,
+    "late": 1,
+    "vwap": 260.32,
+    "close": 261.345
+   }
+  ],
+  "passes": [
+   {
+    "at": "2026-12-02T12:15:27-05:00",
+    "bar": 10,
+    "open": 0
+   },
+   {
+    "at": "2026-12-02T13:32:49-05:00",
+    "bar": 15,
+    "open": 0
+   }
+  ]
+ },
+ "safety_events": [],
+ "verdict_trades": 30,
+ "pass_mark_pct": 0.5,
+ "reasons_all": {
+  "score below 70": 1
+ },
+ "history": [
+  {
+   "date": "2026-12-02",
+   "passes": 2,
+   "signals": 1,
+   "buys": 0,
+   "entries": 0,
+   "problems": 0,
+   "errors": 0,
+   "net": {
+    "reclaim70": 0.0,
+    "random": 0.0
+   }
+  }
+ ]
+}
