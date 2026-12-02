@@ -74,3 +74,12 @@ added (2 Dec 2026), and GitHub schedules often run late anyway. So the dashboard
 slot if a pass is already queued or running, or one started in the last 8 minutes, so the two
 schedules don't double up. It needs repo secret `GH_ACTIONS_TOKEN`: a fine-grained GitHub token for
 this repo only, with Actions read and write. The dashboard deploy copies it into the Worker.
+
+## The 15-minute scan
+
+Every pass also re-scores every eligible stock as if the day closed at the latest price (today's
+volume scaled up to a full day), and records where each stands on the reclaim pattern. It is written
+to `days/<date>/scan.csv` on `paper-log`, overwritten each pass: evening score, live score and the
+change, price, day change, distance from VWAP now and at its lowest, and a status (`watching`,
+`dropped, waiting for reclaim`, `reclaimed`). Trading still uses the evening score, because that is
+what the 10-year test used; the live score is for watching until it has been tested.

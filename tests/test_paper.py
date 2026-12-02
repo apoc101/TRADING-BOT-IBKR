@@ -101,3 +101,20 @@ def test_account_limits():
     assert logic.account_limits({"2026-11-10": -110}, 1000, "2026-12-14", risk) == (None, 1.0)
     assert logic.account_limits({"2026-12-01": -60}, 1000, "2026-12-02", risk)[0].startswith("bad week")
     assert logic.shares_for(50.0, 1000, {"orders": {"trade_size_usd": 500, "max_trade_usd": 635, "displayed_size_cap": 0.1}}, 0.5)[0] == 5
+
+
+def test_live_scan_adds_today_from_intraday_bars():
+    import pandas as pd
+    from tradebot.paper import scores
+    days = pd.bdate_range("2026-11-02", periods=5)
+    hist = {f: pd.DataFrame({"AAA": [10.0] * 5, "BBB": [20.0] * 5}, index=days) for f in ["Open", "High", "Low", "Close"]}
+    hist["Volume"] = pd.DataFrame({"AAA": [2600.0] * 5, "BBB": [100.0] * 5}, index=days)
+    bars = {"AAA": pd.DataFrame({"o": [10, 11, 12.0], "h": [11, 12.5, 12.2], "l": [9.5, 11, 11.8], "c": [11, 12, 12.1],
+                                 "v": [100, 100, 5], "src": ["sip", "sip", "iex"]})}
+    today = pd.Timestamp("2026-11-09")
+    out = scores.with_today(hist, today, bars)
+    assert out["Open"].loc[today, "AAA"] == 10 and out["High"].loc[today, "AAA"] == 12.5
+    assert out["Low"].loc[today, "AAA"] == 9.5 and out["Close"].loc[today, "AAA"] == 12.1
+    assert out["Volume"].loc[today, "AAA"] == pytest.approx(200 / (2 / 26))     # 2 of 26 bars so far, scaled to a day
+    assert out["Close"].loc[today, "BBB"] == 20.0                                # no bars today: yesterday's close
+    assert len(hist["Close"]) == 5                                               # history left untouched
