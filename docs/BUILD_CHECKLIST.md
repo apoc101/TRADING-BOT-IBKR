@@ -17,7 +17,7 @@ fees, RSI bounce loses. Next step is James's call before Stage 2 starts.
 - [ ] Create the private repo `trading-bot-vault` (Obsidian vault)
 - [ ] Decide the next step now no strategy has passed (forward test anyway on paper, or look for a new strategy)
 - [ ] Pick the server the bot will run on
-- [ ] Set the daily loss limit for the loss halt (AXIOM uses 1.5% of start-of-day equity)
+- [x] Set the daily loss limit for the loss halt: 2% of the day's starting balance (2 Dec)
 - [ ] Once IBKR approves the account: add the Complex/Leveraged ETPs permission
 
 ## Stage 0: Groundwork (done)
@@ -49,7 +49,7 @@ fees, RSI bounce loses. Next step is James's call before Stage 2 starts.
 - [ ] Tests for suggester and executor
 - [ ] No invented fills: a missing or stale quote records the order as "unresolved", never an assumed price
 - [ ] Quote-side fills: simulated buys at the ask, sells at the bid, on top of fees (delayed Alpaca quotes in the forward test, real quotes from IBKR paper)
-- [ ] Daily loss halt counting open risk: no new entries once realised losses plus planned risk on open positions reach the daily limit (James to set; AXIOM uses 1.5% of start-of-day equity)
+- [ ] Daily loss halt counting open risk: no new entries once realised losses plus planned risk on open positions reach the daily limit (limit: 2% of the day's starting balance, set by James 2 Dec; goes in config/rulebook.yaml when built)
 - [ ] Displayed-size cap: order size at most 10% of shares shown at the quote (from IBKR paper; Alpaca free has no live sizes)
 - [ ] Time-of-day relative volume in the scanner: session volume so far vs the same point averaged over the last 20 full sessions
 - [ ] Rejection log: every skipped candidate records why
