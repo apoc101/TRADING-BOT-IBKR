@@ -454,3 +454,29 @@ Fitted 2017-2021, scored 0-100 by design rank, tested 2022 to 21 Nov 2025. Edge 
 - The volatility thread's four intraday scores (points, ridge, LightGBM; 8M stock moments) also fail.
 
 Conclusion: no scoring system turns the daily bounce into a strategy that beats the index after fees.
+
+### 14j. Intraday stat arb on higher-beta and smaller stocks (2 Dec 2026, IBKR tiered fees)
+
+**S&P 500 split** (`18_intraday_by_stock_type.py`, `out/intraday_by_stock_type.csv`), 5-minute events from
+14h, edge to the close, design / check: highest-beta fifth +0.02 / 0.00; beta above 1.5 +0.03 / -0.01;
+most volatile fifth +0.03 / 0.00; smallest fifth +0.02 / +0.01; smallest and wildest +0.01 / +0.03.
+
+**250 highest-beta, most volatile small and mid caps** (`19_download_smid_30min.py`, `20_intraday_smid.py`,
+`out/intraday_smid.csv`): 30-minute bars Jan 2019 to Nov 2026 (Alpaca's free plan returns about a month of
+intraday bars per request, so the full list would take nine hours). Names like UPST, IONQ, RUN, PTON.
+Half-hour marks 10:00 to 15:00, gap to the group's sector beyond 2.5 sd, about 46 events a day.
+Design Jun 2019-2022, check 2023 to 21 Nov 2025. "Now" = filled at the signal price itself (not achievable);
+"late" = 30 minutes later.
+
+| Group, side | Edge to close, entry now | Edge to close, entry late | Winners |
+| --- | --- | --- | --- |
+| All 250, buy | +0.03 / +0.03 | +0.01 / +0.02 | 50% / 51% |
+| All 250, short | +0.08 / +0.06 | +0.03 / +0.02 | 51% / 51% |
+| Highest-beta fifth, buy | +0.09 / +0.06 | +0.07 / +0.06 | 50% / 51% |
+| Beta above 2, buy | +0.08 / +0.19 | 0.00 / +0.16 | 49% / 52% |
+| Gap beyond 4 sd, buy | +0.02 / 0.00 | +0.03 / +0.04 | 49% / 51% |
+
+Costs with 0.10% slippage a side: 0.26% a round trip at £1,000, 0.41% at £300. Universe is today's list
+picked on full-period beta, so results are flattered if anything.
+
+Conclusion: bigger moves, same coin flip. The best cell is a tenth to a quarter of the cost. FAIL.

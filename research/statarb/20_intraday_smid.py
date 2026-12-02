@@ -5,7 +5,8 @@ minus its sector's, in units of its usual 30-minute move; event beyond 2.5 sd; f
 Two entries: at the mark's own close (optimistic: the signal uses that price) and one bar (30 minutes) later.
 Edge = side-adjusted return minus the sector's. Splits by one-year beta, 60-day volatility and size rank.
 Costs on tiered fees with 0.10% slippage a side: 0.41% a round trip at £300, 0.26% at £1,000.
-Universe is today's list of profitable $1bn+ stocks, so failed companies are missing.
+Universe: the 250 highest-beta, most volatile names from today's list of profitable $1bn+ stocks
+(19_download_smid_30min.py), 2019 to Nov 2025; failed companies are missing. Design Jun 2019-2022, check 2023-21 Nov 2025.
 """
 import glob
 import pickle
@@ -13,7 +14,7 @@ import pickle
 import numpy as np
 import pandas as pd
 
-from common import CACHE, CHECK, DESIGN, OUT, PANEL, SECTOR_ETFS, Data
+from common import CACHE, OUT, PANEL, SECTOR_ETFS, Data
 
 assert PANEL == "smid"
 D = Data()
@@ -21,13 +22,16 @@ st = D.stocks
 T, N = len(D.dates), len(st)
 C = np.full((T, 13, N), np.nan, dtype=np.float32)
 O = np.full((T, N), np.nan, dtype=np.float32)
-for f in sorted(glob.glob(str(CACHE / "smid30" / "chunk_*.npz"))):
+IN = np.zeros(N, dtype=bool)                                 # the 250 downloaded high-beta names
+for f in sorted(glob.glob(str(CACHE / "smid30" / "*.npz"))):
+    j = st.index(f.split("/")[-1][:-4])
     z = np.load(f)
-    idx = [st.index(s) for s in z["syms"]]
-    C[:, :, idx] = z["C"]
-    O[:, idx] = z["O"]
+    C[:, :, j] = z["C"]
+    O[:, j] = z["O"]
+    IN[j] = True
+DESIGN, CHECK = ("2019-06-01", "2022-12-31"), ("2023-01-01", "2025-11-21")   # intraday bars start Jan 2019
 print("coverage", float(np.isfinite(C).mean()), flush=True)
-U = D.univ.to_numpy()
+U = D.univ.to_numpy() & IN
 R = D.ret[st]
 mkt = R.where(D.univ).mean(axis=1)
 SIG = R.sub(mkt, axis=0).rolling(60, min_periods=40).std().shift(1).to_numpy()
@@ -46,18 +50,22 @@ K = 2.5
 
 
 def smean(x, M):
+    """Sector average among the 250; sectors with under 8 live names use the whole group's average."""
     ok = np.isfinite(x)
+    den = ok.astype(np.float32) @ M
     with np.errstate(invalid="ignore", divide="ignore"):
-        return (np.where(ok, x, 0.0) @ M) / (ok.astype(np.float32) @ M)
+        m = (np.where(ok, x, 0.0) @ M) / den
+    return np.where(den >= 8, m, np.nanmean(x))
 
 
 rows = []
-for t in range(300, T):
+T0 = int(np.searchsorted(D.dates, pd.Timestamp('2019-03-01')))
+for t in range(T0, T):
     u = U[t - 1] & (sec_idx[t] >= 0) & np.isfinite(SIG[t]) & np.isfinite(O[t])
-    if u.sum() < 100:
+    if u.sum() < 60:
         continue
     P = pd.DataFrame(np.asarray(C[t], dtype=np.float64)).ffill().to_numpy()
-    if np.isfinite(P[12]).sum() < 100:
+    if np.isfinite(P[12]).sum() < 60:
         continue
     M = np.zeros((N, S), dtype=np.float32)
     M[np.flatnonzero(u), sec_idx[t][u]] = 1.0
@@ -88,12 +96,13 @@ ev["date"] = D.dates[ev.t]
 ev.to_pickle(CACHE / "intraday_events_smid.pkl")
 ev = ev[(ev.date >= DESIGN[0]) & (ev.date <= CHECK[1])]
 ev["period"] = np.where(ev.date <= DESIGN[1], "design", "check")
-CUTS = {"all small and mid caps": ev.z == ev.z, "highest-beta fifth": ev.betarank >= 0.8, "highest-beta 5%": ev.betarank >= 0.95,
+CUTS = {"all 250 high-beta small and mid caps": ev.z == ev.z, "highest-beta fifth": ev.betarank >= 0.8, "highest-beta 5%": ev.betarank >= 0.95,
         "beta above 1.5": ev.beta > 1.5, "beta above 2": ev.beta > 2, "wildest fifth": ev.volrank >= 0.8,
         "wildest 5%": ev.volrank >= 0.95, "smallest fifth": ev.sizerank < 0.2,
         "smallest fifth and wildest fifth": (ev.sizerank < 0.2) & (ev.volrank >= 0.8),
         "highest-beta fifth, gap beyond 4 sd": (ev.betarank >= 0.8) & (ev.z.abs() > 4),
-        "highest-beta fifth, 25+ out of line": (ev.betarank >= 0.8) & (ev.crowd >= 25)}
+        "10+ stocks out of line at that mark": ev.crowd >= 10, "gap beyond 4 sd": ev.z.abs() > 4,
+        "daily move over 4%": ev.dailysd > 0.04}
 out = []
 for name, m in CUTS.items():
     for side, sn in ((1, "buy"), (-1, "short")):
