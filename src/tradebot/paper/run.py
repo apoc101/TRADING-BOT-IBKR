@@ -341,6 +341,59 @@ class Trader:
             if not rwhy:
                 self.buy("random", rsym, quotes, trades, float(rs["score"]) if pd.notna(rs["score"]) else None, matched_to=sym)
 
+    # --- the 15-minute scan ---------------------------------------------------------
+    def scan(self, bars: dict[str, pd.DataFrame], sc: pd.DataFrame) -> None:
+        """Every eligible stock, re-scored on the latest prices, with where it stands on the reclaim pattern.
+
+        Written to <day>/scan.csv each pass (overwritten) for the dashboard and the emails. Trading still
+        uses the evening score, which is what the history test used; the live score is shown beside it.
+        """
+        s = self.cfg["strategy"]
+        try:
+            lv = scores.live(scores.daily_history(self.alp, self.today), self.rules, self.today, bars)
+        except Exception as e:  # noqa: BLE001 - the scan must never stop a trading pass
+            self.log("error", note=f"live scan failed: {type(e).__name__}: {e}")
+            return
+        rows = []
+        for sym, b in bars.items():
+            if sym not in sc.index:
+                continue
+            sipb = b[b["src"] == "sip"]
+            vwap = logic.session_vwap(sipb.vw.to_numpy(float), sipb.v.to_numpy(float), sipb.h.to_numpy(float),
+                                      sipb.l.to_numpy(float), sipb.c.to_numpy(float))
+            full = b["bar"].iloc[0] == 0 and len(vwap) > 0
+            vw_all = np.concatenate([vwap, np.full((b["src"] == "iex").sum(), vwap[-1])]) if full else None
+            gap = (b.c.to_numpy(float) / vw_all - 1) * 100 if full else None
+            in_window = (b.bar.to_numpy() >= s["first_signal_bar"]) if full else None
+            low = float(np.nanmin(gap[in_window])) if full and in_window.any() else None
+            rb = logic.reclaim_bar(b.c.to_numpy(float), vw_all, b.bar.to_numpy(), s["drop_below_vwap_pct"],
+                                   s["first_signal_bar"], s["last_signal_bar"]) if full else None
+            if rb is not None:
+                status = "reclaimed"
+            elif low is not None and low <= -s["drop_below_vwap_pct"]:
+                status = "dropped, waiting for reclaim"
+            else:
+                status = "watching"
+            prev = sc.loc[sym, "close"]
+            rows.append(dict(symbol=sym, evening_score=sc.loc[sym, "score"],
+                             live_score=lv["live_score"].get(sym), price=float(b.c.iloc[-1]),
+                             day_change_pct=round((b.c.iloc[-1] / prev - 1) * 100, 2) if prev else None,
+                             vs_vwap_pct=round(float(gap[-1]), 2) if full else None,
+                             lowest_vs_vwap_pct=round(low, 2) if low is not None else None,
+                             status=status, reclaim_bar=rb,
+                             traded="yes" if sym in self.st["traded"] else ""))
+        df = pd.DataFrame(rows)
+        if df.empty:
+            return
+        df["score_change"] = df["live_score"] - df["evening_score"]
+        df = df.sort_values(["live_score", "evening_score"], ascending=False)
+        df.insert(0, "as_of_ny", self.now.strftime("%H:%M"))
+        df.to_csv(self.day_dir / "scan.csv", index=False)
+        self.log("scan", stocks=len(df), live_70_plus=int((df["live_score"] >= 70).sum()),
+                 evening_70_plus=int((df["evening_score"] >= 70).sum()),
+                 dropped_waiting=int((df["status"] == "dropped, waiting for reclaim").sum()),
+                 reclaimed=int((df["status"] == "reclaimed").sum()))
+
     # --- summary ------------------------------------------------------------------
     def summary(self) -> None:
         ev = []
@@ -386,6 +439,8 @@ class Trader:
         s = self.cfg["strategy"]
         if s["first_signal_bar"] <= self.last_done <= s["last_signal_bar"] + s["late_bars_allowed"]:
             self.enter(bars, sc)
+        if bars:
+            self.scan(bars, sc)
         self.log("pass", bar=self.last_done, open=len(self.st["positions"]))
         self.save()
         self.summary()
