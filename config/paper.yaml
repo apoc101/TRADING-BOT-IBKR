@@ -37,6 +37,12 @@ orders:
 
 risk:
   daily_loss_halt_pct: 2.0     # realised losses today + planned risk on open trades + the new trade
-  fee_per_share_usd: 0.005     # IBKR fixed pricing estimate, recorded beside Alpaca's fee-free fills
-  fee_min_usd: 1.0
-  fee_max_pct: 1.0
+  # IBKR Tiered pricing estimate (James, 2 Dec 2026), deducted from each trade because Alpaca paper is
+  # fee-free. Rates as published for US stocks, lowest volume tier; check against the real account.
+  fee_per_share_usd: 0.0035
+  fee_min_usd: 0.35            # per order
+  fee_max_pct: 1.0             # of trade value
+  exchange_per_share_usd: 0.003    # typical fee for taking liquidity (marketable orders)
+  clearing_per_share_usd: 0.0002
+  sec_fee_pct: 0.00206         # sells only
+  finra_taf_per_share_usd: 0.000166  # sells only

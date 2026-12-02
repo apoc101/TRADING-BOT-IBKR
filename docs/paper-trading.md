@@ -35,7 +35,8 @@ sharing the one Alpaca paper account:
 - Size cap: at most 10% of the shares shown on the IEX quote (IEX shows less than the whole market).
 - Every skipped signal and refused order is logged with its reason.
 - Settled cash only (T+1), and the rulebook's position and new-trade limits for the account size.
-- IBKR fixed-pricing fees (0.005 USD a share, 1 USD minimum) are deducted from each trade's P&L,
+- IBKR Tiered fees (0.0035 USD a share, 0.35 USD minimum an order, plus small exchange, clearing and
+  regulatory fees; about 0.75 USD a round trip on a 500 USD trade) are deducted from each trade's P&L,
   because Alpaca paper charges none.
 - Rulebook account limits per sleeve: a 5% losing week stops new trades until Monday; a 10% fall from
   the peak pauses new trades for 5 trading days, then half size for 2 weeks; a 15% fall stops the sleeve.

@@ -76,8 +76,11 @@ def test_daily_loss_halt_counts_open_risk(cfg):
 
 
 def test_fee_minimum(cfg):
-    assert logic.fee(5, 95, cfg) == pytest.approx(1.0)
-    assert logic.fee(1000, 50, cfg) == pytest.approx(5.0)
+    # IBKR Tiered: 0.35 minimum commission plus small per-share exchange and clearing fees
+    assert logic.fee(5, 95, cfg) == pytest.approx(0.35 + 5 * 0.0032)
+    assert logic.fee(1000, 50, cfg) == pytest.approx(3.5 + 1000 * 0.0032)
+    assert logic.fee(5, 95, cfg, "sell") > logic.fee(5, 95, cfg)          # sells add regulatory fees
+    assert logic.fee(5, 95, cfg, "sell") < 0.40
 
 
 def test_tjx_is_never_bought():

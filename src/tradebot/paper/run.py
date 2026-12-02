@@ -144,7 +144,7 @@ class Trader:
     def close(self, p: dict, o: dict, reason: str) -> None:
         px = float(o["filled_avg_price"])
         gross = (px - p["entry"]) * p["qty"]
-        fees = logic.fee(p["qty"], p["entry"], self.cfg) + logic.fee(p["qty"], px, self.cfg)
+        fees = logic.fee(p["qty"], p["entry"], self.cfg) + logic.fee(p["qty"], px, self.cfg, "sell")
         row = dict(sleeve=p["sleeve"], symbol=p["symbol"], date=p["date"], entry_time=p["entry_time"],
                    entry_price=p["entry"], qty=p["qty"], entry_method=p["entry_method"],
                    exit_time=pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY).strftime("%H:%M:%S"),
