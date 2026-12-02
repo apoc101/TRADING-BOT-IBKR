@@ -296,3 +296,20 @@ close inside 0.5 or after 10 days (about 5 days held). Edge = side-adjusted retu
 Conclusion: the reversal effect is real in direction and worth about +0.1 to +0.2% per five-day trade,
 whichever peers are used and in either direction. Round-trip cost at £300 is 0.6% on IBKR fixed pricing
 (about 0.3% on tiered pricing, $0.35 minimum). Still FAIL.
+
+### 14d. Drift after news-like days (2 Dec 2026)
+
+`research/statarb/7_drift.py`, `out/drift.csv`. Event = a 3+ sd move against the sector ETF on 2x+ volume
+(also 4 sd / 3x, and loud days that opened with a 2+ sd gap). Buy at that close, hold 5 to 60 days.
+Edge = return minus the average universe stock, t clustered by month. About 550 jumps and 650 drops a year.
+
+| Loud jumps, hold | Edge, design | Edge, check |
+| --- | --- | --- |
+| 5 days | -0.21% | -0.01% |
+| 20 days | -0.31% (t -1.9) | +0.40% (t 2.2) |
+| 60 days | -0.55% (t -2.1) | +0.67% (t 1.6) |
+
+Loud drops: edge between -0.24% and +0.22% at every hold, never significant in both periods. Gap and
+very-loud versions give the same picture. Conclusion: no consistent drift after news-like days in S&P 500
+stocks; the sign flips between the two periods. A price/volume proxy cannot tell good news from a squeeze,
+so real earnings dates and surprises (SEC filings) remain the proper test.
