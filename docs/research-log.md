@@ -222,3 +222,32 @@ Reclaim under 50: -0.12% before fees (score sorts it). Reclaim 70+ ~20 trades/yr
 2025 -0.43%. RSI bounce wins 46%, ~15k signals/yr, loses before fees in every band. Only 2.5%+ range days
 were downloaded, so calm-day RSI signals are missing. Conclusion: drop RSI bounce; reclaim 70+ is break-even,
 worth only as a paper-trading variant.
+
+## 13. Volatility-adjusted time-series momentum (TSMOM), daily data (2 Dec 2026)
+
+`research/tsmom/` (1_download, engine, 2_etf_tests, 3_stock_tests, 4_yearly; outputs in research/tsmom/out/).
+Yahoo daily, signals at the month-end close, traded at the next open. Costs: IBKR fixed (0.005 USD/share,
+1 USD min, 1% max) plus 0.03% (ETFs) / 0.05% (stocks) slippage a side, fractional shares, 25% drift band.
+Design 2006-2017, check 2018 to 21 Nov 2025; the 22 Nov 2025 holdout untouched. 3x ETFs before launch are
+built from their index (3x daily, minus 2x SHY, minus 2.65%/yr, matched to the real funds 2010-2025).
+Key benchmark: the same sizing always invested ("always"), which isolates what the trend timing adds.
+
+| At 1,270 USD | Design CAGR / Sharpe / max fall | Check CAGR / Sharpe / max fall | Always, check |
+| --- | --- | --- | --- |
+| SPY buy and hold | 8.5% / 0.52 / -55% | 13.2% / 0.73 / -34% | |
+| A 12m TSMOM, 12 core ETFs, 10% vol | 3.8% / 0.82 / -7% | 1.1% / 0.22 / -15% | 2.8% / 0.42 / -19% |
+| H same, 40% vol (classic sizing) | 5.3% / 0.72 / -13% | 1.2% / 0.18 / -22% | 4.8% / 0.55 / -21% |
+| M 12m long/short via -1x inverse funds | 1.9% / 0.37 / -11% | -1.7% / -0.27 / -21% | |
+| I TQQQ on QQQ's 12m trend, 35% vol | 19.8% / 0.71 / -42% | 10.7% / 0.46 / -55% | 13.1% / 0.51 / -55% |
+| K UPRO/TQQQ/TMF/GLD 12m, 40% vol | 16.5% / 0.94 / -24% | 11.2% / 0.62 / -31% | 12.0% / 0.63 / -44% |
+| S1 stocks: top 10 S&P by 12-1m return/vol | -6.5% / -0.21 / -67% | not run (failed design) | |
+
+- Blended 1/3/6/12-month signals and weekly rebalancing were worse than plain 12-month (more trading).
+- Trend timing never raised Sharpe over the always-invested version, in either period. What it does is cut
+  the worst fall (K: -31% vs -44% in the check period; 2008 +7% vs -16%) for slightly less return.
+- K over 2006-2025: 15.2%/yr, Sharpe 0.83, worst fall -31%; K always: 15.4%/yr, 0.85, -44%; SPY 10.6%, 0.62, -55%.
+  The return comes from vol-weighted 3x funds (leveraged risk parity), not from momentum.
+- Stocks: 1 USD minimums on ~127 USD positions cost ~9-11%/yr; even at 12,700 USD every stock variant
+  trailed equal-weight members (survivorship-biased data flatters all of them).
+
+Conclusion: no momentum edge after costs; not plugged into paper trading. Possible use: a drawdown brake.
