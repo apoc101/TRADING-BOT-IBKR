@@ -401,3 +401,31 @@ control = random universe stocks on the same days. Per cent a year, median run, 
 
 Conclusion: about level with the index, not clearly better. Not a real-money strategy at this account size.
 Fit for a free paper sleeve only.
+
+### 14h. Intraday stat arb and a stat arb score (2 Dec 2026, IBKR tiered fees)
+
+`15_intraday_panel.py`, `16_intraday_events.py`, `17_intraday_score.py`; `out/intraday_base.csv`,
+`intraday_features.csv`, `intraday_score.csv`. 5-minute Alpaca bars, 697 point-in-time S&P 500 stocks,
+2017 to 21 Nov 2025. At each 15-minute mark from 10:00 to 15:00 New York: the stock's 30-minute return minus
+its sector's, in units of the stock's usual 30-minute move; event beyond 2.5 sd either way, first per stock
+per side per day, entry one 5-minute bar later. Edge = side-adjusted return minus the sector's.
+
+| Side, hold | Events a day | Edge, design / check | Win rate | After fees at £1,000 |
+| --- | --- | --- | --- | --- |
+| Buy, 30 minutes | 61 / 56 | 0.00% / 0.00% | 50% / 51% | -0.15% / -0.16% |
+| Buy, 60 minutes | | 0.00% / 0.00% | 50% / 51% | -0.16% / -0.15% |
+| Buy, to the close | | +0.01% / +0.01% | 51% / 52% | -0.13% / -0.14% |
+| Short, to the close | 64 / 57 | +0.02% / +0.02% | 50% / 51% | -0.15% / -0.15% |
+
+Score: nine features known at the mark (gap size, gap since the open, volume against usual for the time of
+day, market's 30-minute move, number of stocks out of line, time of day, yesterday's daily peer gap,
+yesterday's volatility rank, share price), each in five bands, points = band's 60-minute edge in the design
+years. Top 1% of scores: +0.33% to the close in design, +0.04% in check. Top 5%: +0.12% / +0.02%. No single
+feature band is worth more than 0.02% in both periods. The score does not survive the check years.
+
+Note: the first run showed +0.9% a trade with 73% winners. That was a look-ahead error (the 10:00 mark
+compared the price with that day's close); fixed before reporting.
+
+Conclusion: about 115 opportunities a session, each worth about 0.01% before costs of 0.16 to 0.31%. No
+intraday stat arb edge in S&P 500 stocks at 30-minute to same-day horizons; agrees with the volatility
+thread's 680-cell intraday test.
