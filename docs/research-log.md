@@ -255,3 +255,22 @@ Three ways to trade each: long/short (needs margin), cheap leg only, cheap leg p
 Conclusion: FAIL. The long-only "profit" is the market's own drift over the holding period; the stat arb
 part is 0.1 to 0.2% a trade in design and about zero in the check years, below the +0.5% pass mark and below
 fees at every size tested. Not handed to the paper trader.
+
+### 14b. News proxy on the stat arb signals (2 Dec 2026)
+
+`research/statarb/5_news_proxy.py`, `out/news_proxy.csv`. James asked whether a news crawler would help.
+Proxy: a signal is "loud" if, in the five days up to it, the stock moved 3+ sd against its sector ETF on 2x+
+usual volume; otherwise "quiet". Edge = return minus the average universe stock over the same days.
+
+| Variant | Quiet share | Quiet edge, design / check | Loud edge, design / check |
+| --- | --- | --- | --- |
+| s-score -1.25 | 88% | +0.17 / +0.08 | +0.31 / +0.19 |
+| s-score -2.0 | 83% | +0.16 / +0.10 | -0.18 / -0.27 |
+| s-score -2.5 | 74% | +0.59 / +0.29 | -0.28 / -0.04 |
+| 5-day loser -2 sd | 66% | +0.18 / +0.16 | -0.11 / -0.03 |
+| 5-day loser -3 sd | 34% | +0.38 / +0.48 | +0.19 / +0.07 |
+| Distance pairs top 20 | 87% | +1.02 / +0.14 | -0.98 / -0.31 |
+
+Quiet drops bounce better than loud ones in most variants (as the literature says), by 0.1 to 0.5 points, but
+no quiet group is significant (best t 1.85) or reaches the +0.5% pass mark in both periods. A news filter is
+the right direction and too small on its own at £300 trades.
