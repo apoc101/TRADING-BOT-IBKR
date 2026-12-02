@@ -222,3 +222,36 @@ Reclaim under 50: -0.12% before fees (score sorts it). Reclaim 70+ ~20 trades/yr
 2025 -0.43%. RSI bounce wins 46%, ~15k signals/yr, loses before fees in every band. Only 2.5%+ range days
 were downloaded, so calm-day RSI signals are missing. Conclusion: drop RSI bounce; reclaim 70+ is break-even,
 worth only as a paper-trading variant.
+
+## 14. Statistical arbitrage on S&P 500 stocks, daily (2 Dec 2026)
+
+`research/statarb/` (`1_download.py`, `2_signals.py`, `3_evaluate.py`, `4_account_sim.py`, results in `out/`).
+Alpaca daily bars, split and dividend adjusted, 2016 to Nov 2026, point-in-time S&P 500 (742 stocks,
+delisted included, TJX excluded) plus sector SPDRs and inverse ETFs. Sector = the sector ETF a stock tracked
+best over the last year. Design 2017-2021, check 2022 to 21 Nov 2025, later data untouched.
+Fees: IBKR $1 minimum per order plus 0.05% slippage per side. Fills at the signal day's close
+(next-day open gives the same picture).
+
+Four families: distance pairs (closest 20 or 50 same-sector pairs over 12 months, traded 6 months, open at
+2 sd, close at the mean, stop at 4 sd), cointegrated pairs (Engle-Granger), Avellaneda-Lee sector-residual
+s-score (60 days, buy below -1.25/-2/-2.5, sell above -0.5), and a 5-day sector-relative loser.
+Three ways to trade each: long/short (needs margin), cheap leg only, cheap leg plus SH as the hedge.
+
+| Variant, cheap leg only | Trades/yr | Hold days | Before fees, design / check | Same-day random stocks | Edge over random | After fees at £300 |
+| --- | --- | --- | --- | --- | --- | --- |
+| s-score -1.25 | 2,100 | 12 | +0.80% / +0.61% | +0.61% / +0.53% | +0.19 / +0.09 | +0.18% / -0.01% |
+| s-score -2.0 | 670 | 13 | +0.39% / +0.54% | +0.28% / +0.52% | +0.11 / +0.02 | -0.24% / -0.08% |
+| 5-day loser -3 sd | 250 | 5 | -0.56% / +0.64% | -0.79% / +0.40% | +0.23 / +0.24 | -1.19% / +0.01% |
+| Distance pairs, top 20 | 65 | 24 | +1.79% / +0.92% | +1.02% / +0.80% | +0.76 / +0.12 | +1.16% / +0.29% |
+| Cointegrated pairs, top 20 | 70 | 21 | +1.35% / +0.59% | +0.87% / +0.65% | +0.47 / -0.06 | +0.72% / -0.03% |
+
+- Long/short, before fees: s-score -1.25 +0.18% design (t 2.2), -0.06% check; distance top 20 +0.55% (t 1.9),
+  +0.09% check; cointegrated +0.12%, +0.27%. Four orders cost 1.25% of a £300 leg, 0.36% of a £2,000 leg.
+- With SH as the hedge: +0.14% / +0.19% (s-score), four orders, so -1.1% after fees at £300.
+- The edge over the average universe stock is not significant in the check period for any variant (t under 1.1).
+- £1,000 account, three slots, s-score -1.25, most stretched first: design $1,270 -> $3,136 (19.8%/yr,
+  SPY 18.1%/yr); check $1,270 -> $935 (-7.6%/yr, SPY +10.1%/yr), fees $515.
+
+Conclusion: FAIL. The long-only "profit" is the market's own drift over the holding period; the stat arb
+part is 0.1 to 0.2% a trade in design and about zero in the check years, below the +0.5% pass mark and below
+fees at every size tested. Not handed to the paper trader.
