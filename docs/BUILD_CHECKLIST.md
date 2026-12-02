@@ -73,7 +73,7 @@ and the dashboard is built in PR #5 waiting on Cloudflare setup.
 ## Stage 4: Overseer and dashboard
 
 - [ ] Overseer: health checks, loss limits, kill switch
-- [ ] Enforce the rulebook's 10% drawdown pause and 15% stop in the paper trader (only the 2% daily halt is enforced today)
+- [ ] Enforce the rulebook's 10% drawdown pause and 15% stop in the paper trader, plus the 5% bad-week limit: built in PR #7 (2 Dec), waiting on merge
 - [ ] Alert emails sent from the server
 - [x] Phone-friendly dashboard of trades, positions and opportunities
   - Built in PR #5 (2 Dec): "Bot Control Room", PC-first web app that reflows for phone, installable on Windows and iPhone; free Cloudflare Worker behind a password; read-only (kill switch comes with the overseer). Setup in docs/dashboard.md. Preview: https://claude.ai/artifact/JDLwLF7JCgXNc7dzFegoNr
@@ -107,3 +107,4 @@ The Stage 2 safeguards and these rules came from the AXIOM code review
 - 2 Dec 2026: added seven safeguards from the AXIOM review (Stage 2, rejection log also in Stages 3 and 4) and two process rules.
 - 2 Dec 2026: Alpaca paper trader built (PR #4) with six of the seven safeguards; GitHub Actions chosen as the server for now; after-close email task scheduled; IEX quote freshness tested on the live feed.
 - 2 Dec 2026: dashboard (Bot Control Room) built in PR #5; drawdown pause and 15% stop flagged as not yet enforced.
+- 2 Dec 2026: PR #7 adds the 5% bad-week, 10% pause and 15% stop limits to the paper trader.
