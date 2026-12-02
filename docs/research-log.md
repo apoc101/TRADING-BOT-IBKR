@@ -318,3 +318,17 @@ trailing 8% (max 10d) +2.08 / +2.07 (4.8 / 9.3).
 Conclusion: time exits win; targets and score-recovery exits sell the rebound early; only a wide trailing stop matches a fixed hold.
 Pooled (per-trade) averages for 2016-20 are negative for every exit (-0.2% to -2.5%): March 2020 signals dominate the count.
 Stat arb thread cross-check (its 14g): VIX 30+ switch about level with SPY, a few points over random picks.
+
+### 14-vol round 6: volatility scoring systems for intraday trades (2 Dec 2026)
+
+`14_score_table.py` (8M rows: S&P members x 7 times a day, 22 volatility measures, 3 horizons), `15_scores.py`, `out_scores.csv`.
+Four scores: points-bounce, points-momentum, weighted (ridge), pattern-learning (LightGBM). Fitted 2016-2020, tested untouched 2021-Jul 2025.
+Picks: top 1%, top 0.1%, best 3 at each time (21/day), best 3 of the day. Cost 0.2% round trip.
+
+- Untouched, after costs per trade: every system and horizon between -0.10% and -0.56% for best-3 picks; before costs -0.36% to +0.09%.
+- Best: weighted, best 3 of the day held to the close: +0.09% before, -0.11% after, edge over random +0.21 (t 3.9). Real but fee-sized.
+- Momentum points score is significantly worse than random (t -3 to -7).
+- LightGBM stopped after 2-5 trees and used almost only VIX level, 5-day VIX change and term structure: market state, no stock-level signal.
+- Fitted-period results (weighted to close top 1% +1.1%) vanish out of sample (-0.2%).
+
+Conclusion: FAIL. No volatility score produces an intraday edge after fees; consistent with rounds 3-5 (edge is rare, market-wide, multi-day).
