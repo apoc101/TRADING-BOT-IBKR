@@ -1,50 +1,50 @@
 {
- "fetched_at": "2026-12-03T20:32:13.600180+00:00",
+ "fetched_at": "2026-12-03T20:47:15.830705+00:00",
  "configured": true,
  "health": {
   "ok": true,
   "reasons": [],
-  "generated_at": "2026-12-03T20:32:13.918Z",
-  "last_tick_at": "2026-12-03T20:30:25.075Z",
+  "generated_at": "2026-12-03T20:47:16.004Z",
+  "last_tick_at": "2026-12-03T20:46:25.021Z",
   "session_open": true,
   "paused": false,
   "collectors": [
    {
     "name": "sec-feed",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:30:25.075Z",
-    "age_minutes": 2,
+    "last_ok_at": "2026-12-03T20:44:25.020Z",
+    "age_minutes": 3,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-prnewswire",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:26:25.019Z",
-    "age_minutes": 6,
+    "last_ok_at": "2026-12-03T20:40:24.989Z",
+    "age_minutes": 7,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-businesswire",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:28:25.013Z",
-    "age_minutes": 4,
+    "last_ok_at": "2026-12-03T20:42:25.023Z",
+    "age_minutes": 5,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "movers",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:06:25.011Z",
-    "age_minutes": 26,
+    "last_ok_at": "2026-12-03T20:38:25.022Z",
+    "age_minutes": 9,
     "max_age_minutes": 30,
-    "last_error": "Alpaca movers returned HTTP 429: {\"message\": \"too many requests.\"}\n"
+    "last_error": null
    }
   ]
  },
  "market": {
-  "generated_at": "2026-12-03T20:32:14.844Z",
+  "generated_at": "2026-12-03T20:47:16.266Z",
   "date": "2026-12-03",
   "regime": "unknown",
   "indexes": [
@@ -77,17 +77,17 @@
    }
   ],
   "movers_today": {
-   "up_10": 33,
-   "up_25": 33,
+   "up_10": 36,
+   "up_25": 36,
    "up_50": 12,
    "up_100": 5,
-   "low_float": 3
+   "low_float": 4
   }
  },
  "themes": {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T20:32:15.088Z",
-  "movers": 33,
+  "generated_at": "2026-12-03T20:47:16.320Z",
+  "movers": 36,
   "hot": [
    "quantum",
    "biotech"
@@ -152,11 +152,25 @@
     ]
    },
    {
-    "theme": "other",
-    "movers": 25,
+    "theme": "nuclear-uranium",
+    "movers": 1,
     "hot": false,
-    "avg_percent_change": 60.3,
-    "low_float": 3,
+    "avg_percent_change": 33,
+    "low_float": 0,
+    "tickers": [
+     {
+      "ticker": "FNUC",
+      "percent_change": 33,
+      "low_float": false
+     }
+    ]
+   },
+   {
+    "theme": "other",
+    "movers": 27,
+    "hot": false,
+    "avg_percent_change": 58.2,
+    "low_float": 4,
     "tickers": [
      {
       "ticker": "INV",
@@ -279,8 +293,18 @@
       "low_float": false
      },
      {
+      "ticker": "EDBL",
+      "percent_change": 32,
+      "low_float": true
+     },
+     {
       "ticker": "GOVX",
       "percent_change": 32,
+      "low_float": false
+     },
+     {
+      "ticker": "AGXI",
+      "percent_change": 31,
       "low_float": false
      }
     ]
@@ -289,8 +313,8 @@
  },
  "watchlist": {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T20:32:15.446Z",
-  "count": 11,
+  "generated_at": "2026-12-03T20:47:16.463Z",
+  "count": 13,
   "items": [
    {
     "rank": 1,
@@ -333,6 +357,16 @@
    },
    {
     "rank": 3,
+    "ticker": "EDBL",
+    "score": 5,
+    "shares": 504135,
+    "bucket": "under 10M",
+    "catalysts": [],
+    "move": 32.2,
+    "flags": []
+   },
+   {
+    "rank": 4,
     "ticker": "GOVX",
     "score": 5,
     "shares": 544453,
@@ -342,7 +376,7 @@
     "flags": []
    },
    {
-    "rank": 4,
+    "rank": 5,
     "ticker": "BIAF",
     "score": 5,
     "shares": 1820006,
@@ -352,7 +386,7 @@
     "flags": []
    },
    {
-    "rank": 5,
+    "rank": 6,
     "ticker": "BKYI",
     "score": 5,
     "shares": 2035149,
@@ -362,7 +396,7 @@
     "flags": []
    },
    {
-    "rank": 6,
+    "rank": 7,
     "ticker": "SGLY",
     "score": 5,
     "shares": 5599867,
@@ -372,7 +406,7 @@
     "flags": []
    },
    {
-    "rank": 7,
+    "rank": 8,
     "ticker": "BNAI",
     "score": 5,
     "shares": 7654882,
@@ -389,7 +423,24 @@
     "flags": []
    },
    {
-    "rank": 8,
+    "rank": 9,
+    "ticker": "AYTU",
+    "score": 5,
+    "shares": 10866708,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "tender offer",
+      "strength": 3,
+      "title": "AYTU filed SC 14D9/A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926038802/0001437749-26-038802-index.htm"
+     }
+    ],
+    "move": null,
+    "flags": []
+   },
+   {
+    "rank": 10,
     "ticker": "LINK",
     "score": 5,
     "shares": 15753409,
@@ -399,7 +450,7 @@
     "flags": []
    },
    {
-    "rank": 9,
+    "rank": 11,
     "ticker": "AUID",
     "score": 5,
     "shares": 16720339,
@@ -409,7 +460,7 @@
     "flags": []
    },
    {
-    "rank": 10,
+    "rank": 12,
     "ticker": "QXL",
     "score": 4,
     "shares": 22125921,
@@ -419,7 +470,7 @@
     "flags": []
    },
    {
-    "rank": 11,
+    "rank": 13,
     "ticker": "CYAB",
     "score": 4,
     "shares": 38399374,
@@ -430,9 +481,37 @@
    }
   ]
  },
- "outcomes": null,
- "outcomes_at": null,
- "new_signals": 23,
+ "outcomes": {
+  "days": 30,
+  "generated_at": "2026-12-03T20:47:16.581Z",
+  "note": "Returns are fractions (0.05 = 5%) over the hour after each signal on stocks with 50M shares or fewer.",
+  "by_label": [
+   {
+    "label": "other news",
+    "signals": 1,
+    "traded": 1,
+    "avg_ret_15": -0.0067,
+    "avg_ret_60": -0.0006,
+    "avg_max_up": 0,
+    "avg_max_down": -0.0067,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "buyback",
+    "signals": 1,
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
+   }
+  ]
+ },
+ "outcomes_at": "2026-12-03T20:47:15.830705+00:00",
+ "new_signals": 7,
  "errors": [],
  "shape_problems": [],
  "more": false
