@@ -371,6 +371,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         safety_events=safety_events[-40:], verdict_trades=30, pass_mark_pct=rules.get("pass_marks", {}).get("min_avg_profit_per_trade_pct", 0.5),
         reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
         analysis=read_analysis(state),
+        overseer=read_overseer(state),
         squeeze=squeeze_block(state, now, live),
         news=news_block(state, now, set(sc["symbol"]) if scores else set(), rules["universe"]["excluded_symbols"]),
     ))
@@ -502,6 +503,18 @@ def read_analysis(state: Path) -> dict | None:
         return json.loads(f.read_text()) if f.exists() else None
     except (json.JSONDecodeError, OSError):
         return None
+
+
+def read_overseer(state: Path) -> dict:
+    """The overseer's latest check and the kill switch as it stands now (docs/overseer.md)."""
+    from tradebot import control
+    f = state / "overseer" / "latest.json"
+    try:
+        d = json.loads(f.read_text()) if f.exists() else {}
+    except (json.JSONDecodeError, OSError):
+        d = {}
+    return dict(checked_at=d.get("checked_at"), mode=d.get("mode"), status=d.get("status"), findings=d.get("findings") or [],
+                passes_today=d.get("passes_today"), open_trades=d.get("open_trades"), halt=control.status(state))
 
 
 def reason_key(why) -> str:

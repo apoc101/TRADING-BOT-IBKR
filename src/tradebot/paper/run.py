@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from tradebot import control
 from tradebot.config import load_rulebook
 from tradebot.crawler import news as crawler_news
 from tradebot.paper import logic, scores
@@ -259,6 +260,9 @@ class Trader:
         """Why this sleeve may not buy this symbol now, or None."""
         if sym in self.rules["universe"]["excluded_symbols"]:
             return "excluded symbol (TJX)"
+        stop = control.halted(self.state)                              # the kill switch (docs/overseer.md)
+        if stop:
+            return stop
         if not eligible:
             return "not eligible (price, liquidity or history)"
         if score is None or score < min_score:

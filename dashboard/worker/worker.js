@@ -18,6 +18,11 @@ export default {
       if (!body) return json({ error: "no data yet" }, 404);
       return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
     }
+    // The kill switch (docs/overseer.md): starts the "Bot control" workflow, which writes the halt file every bot reads.
+    if (url.pathname === "/api/control" && req.method === "POST") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      return control(req, env);
+    }
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(req);
   },
@@ -54,6 +59,22 @@ async function runWorkflow(env, cron, workflow) {
   }
   const d = await gh("/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" } });
   console.log(`dispatch ${workflow} (${cron}): HTTP ${d.status}${d.ok ? "" : " " + (await d.text()).slice(0, 200)}`);
+}
+
+async function control(req, env) {
+  if (!env.GH_ACTIONS_TOKEN) return json({ error: "GH_ACTIONS_TOKEN not set" }, 500);
+  let b = {};
+  try { b = await req.json(); } catch { /* empty */ }
+  if (!["halt", "resume"].includes(b.action)) return json({ error: "action must be halt or resume" }, 400);
+  const reason = String(b.reason || "from the dashboard").slice(0, 200);
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/bot-control.yml/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json", "Content-Type": "application/json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-control" },
+    body: JSON.stringify({ ref: "main", inputs: { action: b.action, reason } }),
+  });
+  if (!r.ok) return json({ error: `GitHub said ${r.status}: ${(await r.text()).slice(0, 200)}` }, 502);
+  return json({ ok: true, action: b.action });
 }
 
 const SECURITY = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };
