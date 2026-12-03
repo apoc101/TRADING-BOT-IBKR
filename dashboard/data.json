@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-03T21:43:24.358566+00:00",
+ "generated_at": "2026-12-03T22:09:29.294628+00:00",
  "log_day": "2026-12-03",
  "market": {
   "is_open": false,
@@ -18,7 +18,7 @@
     "conclusion": "success",
     "event": "schedule",
     "started_at": "2026-12-03T21:43:00Z",
-    "updated_at": "2026-12-03T21:43:04Z",
+    "updated_at": "2026-12-03T21:43:29Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47209593394"
    },
    {
@@ -7724,7 +7724,7 @@
  ],
  "analysis": {
   "date": "2026-12-03",
-  "written_uk": "03 Dec 2026 21:21",
+  "written_uk": "03 Dec 2026 22:09",
   "scorecard": {
    "sleeves": {
     "reclaim70": {
@@ -8088,6 +8088,61 @@
   },
   "notes": [],
   "min_features_n": 100,
+  "pipeline": {
+   "crawler": {
+    "configured": true,
+    "healthy": true,
+    "reasons": [],
+    "last_read": "2026-12-03T21:43:20.171176+00:00",
+    "errors": [],
+    "shape_problems": []
+   },
+   "squeeze": {
+    "sleeves": {
+     "squeeze": {
+      "trades": 0,
+      "net_usd": 0.0,
+      "avg_net_pct": null,
+      "closed_today": 0,
+      "balance": 2500.0
+     },
+     "squeeze_random": {
+      "trades": 0,
+      "net_usd": 0.0,
+      "avg_net_pct": null,
+      "closed_today": 0,
+      "balance": 2500.0
+     }
+    },
+    "open": 0,
+    "open_symbols": [],
+    "signals_today": 0,
+    "entries_today": 0,
+    "skip_reasons": {},
+    "errors": []
+   },
+   "fills": null,
+   "overseer": {
+    "checks": 1,
+    "clear": 0,
+    "alerts": [],
+    "warnings": [
+     "warn: 1 new error(s) in the bots' logs: trader: TypeError: bad operand type for unary -: 'NoneType'"
+    ],
+    "halted": false,
+    "halt_reason": null,
+    "halt_by": null
+   },
+   "funnel": {
+    "setups": 0,
+    "decided_buy": 0,
+    "filled": 0,
+    "unfilled": 0,
+    "no_usable_price": 0,
+    "rejected_by_limits": 0
+   },
+   "suggestions": []
+  },
   "headlines": [
    "GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 1 week(s). Too early to judge (1 of 8 weeks).",
    "PLUMBING: 1 error(s) today: TypeError: bad operand type for unary -: 'NoneType'",
@@ -8100,12 +8155,19 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": null,
-  "mode": null,
-  "status": null,
-  "findings": [],
-  "passes_today": null,
-  "open_trades": null,
+  "checked_at": "2026-12-03T22:09:23+00:00",
+  "mode": "end of day",
+  "status": "warn",
+  "findings": [
+   {
+    "key": "errors",
+    "level": "warn",
+    "message": "1 new error(s) in the bots' logs: trader: TypeError: bad operand type for unary -: 'NoneType'",
+    "halt": false
+   }
+  ],
+  "passes_today": 29,
+  "open_trades": 0,
   "halt": {
    "halted": false
   }
@@ -8370,7 +8432,7 @@
   "feed": {
    "ok": true,
    "why": null,
-   "age_minutes": 0
+   "age_minutes": 26
   },
   "health": {
    "ok": true,

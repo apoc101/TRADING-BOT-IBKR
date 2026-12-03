@@ -1,6 +1,6 @@
 # Post-day analysis, 2026-12-03
 
-Written 03 Dec 2026 21:21 UK.
+Written 03 Dec 2026 22:09 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -35,6 +35,21 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 - Live signals seen by the bot: 0, bought 0
 - Problems: {'error': 1}
   - TypeError: bad operand type for unary -: 'NoneType': 1
+
+## The whole pipeline
+
+Nothing needs your attention from the other bots.
+
+| Bot | Today |
+|---|---|
+| Crawler | healthy |
+| Setup and decision (reclaim) | 0 setups, 0 buy decisions, 0 filled |
+| Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
+| Executor (fill quality) | no fills recorded yet |
+| Overseer | 0 of 1 checks clear; 1 warning(s) |
+
+- Overseer warn: 1 new error(s) in the bots' logs: trader: TypeError: bad operand type for unary -: 'NoneType'
+
 
 ## Signal ledger: 2 reclaim signals recorded over 1 days
 
