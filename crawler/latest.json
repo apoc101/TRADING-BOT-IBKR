@@ -1,19 +1,19 @@
 {
- "fetched_at": "2026-12-03T21:31:31.166885+00:00",
+ "fetched_at": "2026-12-03T21:43:20.171176+00:00",
  "configured": true,
  "health": {
   "ok": true,
   "reasons": [],
-  "generated_at": "2026-12-03T21:31:31.416Z",
-  "last_tick_at": "2026-12-03T21:30:25.039Z",
+  "generated_at": "2026-12-03T21:43:20.388Z",
+  "last_tick_at": "2026-12-03T21:42:24.995Z",
   "session_open": true,
   "paused": false,
   "collectors": [
    {
     "name": "sec-feed",
     "status": "ok",
-    "last_ok_at": "2026-12-03T21:20:25.094Z",
-    "age_minutes": 11,
+    "last_ok_at": "2026-12-03T21:34:25.044Z",
+    "age_minutes": 9,
     "max_age_minutes": 20,
     "last_error": null
    },
@@ -21,7 +21,7 @@
     "name": "news-prnewswire",
     "status": "ok",
     "last_ok_at": "2026-12-03T21:28:25.109Z",
-    "age_minutes": 3,
+    "age_minutes": 15,
     "max_age_minutes": 20,
     "last_error": null
    },
@@ -29,7 +29,7 @@
     "name": "news-businesswire",
     "status": "ok",
     "last_ok_at": "2026-12-03T21:30:25.039Z",
-    "age_minutes": 1,
+    "age_minutes": 13,
     "max_age_minutes": 20,
     "last_error": null
    },
@@ -37,7 +37,7 @@
     "name": "movers",
     "status": "ok",
     "last_ok_at": "2026-12-03T21:26:24.981Z",
-    "age_minutes": 5,
+    "age_minutes": 17,
     "max_age_minutes": 30,
     "last_error": null
    }
@@ -55,7 +55,7 @@
     "name": "prices",
     "status": "ok",
     "last_ok_at": "2026-12-03T00:24:25.012Z",
-    "age_minutes": 1267,
+    "age_minutes": 1279,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -71,7 +71,7 @@
     "name": "daily-outcomes",
     "status": "ok",
     "last_ok_at": "2026-12-03T20:54:24.999Z",
-    "age_minutes": 37,
+    "age_minutes": 49,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -79,7 +79,7 @@
     "name": "sec-float",
     "status": "ok",
     "last_ok_at": "2026-12-03T20:24:25.033Z",
-    "age_minutes": 67,
+    "age_minutes": 79,
     "max_age_minutes": 5760,
     "last_error": null
    }
@@ -87,7 +87,7 @@
   "earnings_dates_ok": false
  },
  "market": {
-  "generated_at": "2026-12-03T21:31:32.171Z",
+  "generated_at": "2026-12-03T21:43:20.721Z",
   "date": "2026-12-03",
   "regime": "risk-on",
   "indexes": [
@@ -131,7 +131,7 @@
  },
  "themes": {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T21:31:32.247Z",
+  "generated_at": "2026-12-03T21:43:20.818Z",
   "movers": 37,
   "hot": [
    "quantum",
@@ -363,11 +363,28 @@
  },
  "watchlist": {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T21:31:32.369Z",
+  "generated_at": "2026-12-03T21:43:20.948Z",
   "count": 19,
   "items": [
    {
     "rank": 1,
+    "ticker": "LINK",
+    "score": 7,
+    "shares": 15753409,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "8-K 1.01",
+      "strength": 2,
+      "title": "LINK 8-K Item 1.01: Entry into a Material Definitive Agreement",
+      "url": "https://www.sec.gov/Archives/edgar/data/828146/000110465926134303/0001104659-26-134303-index.htm"
+     }
+    ],
+    "move": 50.87,
+    "flags": []
+   },
+   {
+    "rank": 2,
     "ticker": "HHS",
     "score": 6,
     "shares": 7454240,
@@ -396,7 +413,7 @@
     "flags": []
    },
    {
-    "rank": 2,
+    "rank": 3,
     "ticker": "QCLS",
     "score": 6,
     "shares": 8619201,
@@ -406,7 +423,7 @@
     "flags": []
    },
    {
-    "rank": 3,
+    "rank": 4,
     "ticker": "EDBL",
     "score": 5,
     "shares": 504135,
@@ -416,23 +433,13 @@
     "flags": []
    },
    {
-    "rank": 4,
+    "rank": 5,
     "ticker": "GOVX",
     "score": 5,
     "shares": 544453,
     "bucket": "under 10M",
     "catalysts": [],
     "move": 31.78,
-    "flags": []
-   },
-   {
-    "rank": 5,
-    "ticker": "BIAF",
-    "score": 5,
-    "shares": 1820006,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 31.61,
     "flags": []
    },
    {
@@ -508,16 +515,6 @@
    },
    {
     "rank": 11,
-    "ticker": "LINK",
-    "score": 5,
-    "shares": 15753409,
-    "bucket": "10-20M",
-    "catalysts": [],
-    "move": 50.87,
-    "flags": []
-   },
-   {
-    "rank": 12,
     "ticker": "AUID",
     "score": 5,
     "shares": 16720339,
@@ -527,7 +524,7 @@
     "flags": []
    },
    {
-    "rank": 13,
+    "rank": 12,
     "ticker": "DSS",
     "score": 4,
     "shares": 10042518,
@@ -544,7 +541,7 @@
     "flags": []
    },
    {
-    "rank": 14,
+    "rank": 13,
     "ticker": "QXL",
     "score": 4,
     "shares": 22125921,
@@ -554,7 +551,7 @@
     "flags": []
    },
    {
-    "rank": 15,
+    "rank": 14,
     "ticker": "CYAB",
     "score": 4,
     "shares": 38399374,
@@ -564,7 +561,7 @@
     "flags": []
    },
    {
-    "rank": 16,
+    "rank": 15,
     "ticker": "ALG",
     "score": 3,
     "shares": 12164936,
@@ -581,7 +578,7 @@
     "flags": []
    },
    {
-    "rank": 17,
+    "rank": 16,
     "ticker": "FMBH",
     "score": 3,
     "shares": 26607197,
@@ -598,7 +595,7 @@
     "flags": []
    },
    {
-    "rank": 18,
+    "rank": 17,
     "ticker": "RNAC",
     "score": 3,
     "shares": 30503005,
@@ -613,6 +610,18 @@
     ],
     "move": null,
     "flags": []
+   },
+   {
+    "rank": 18,
+    "ticker": "BIAF",
+    "score": 3,
+    "shares": 1820006,
+    "bucket": "under 10M",
+    "catalysts": [],
+    "move": 31.61,
+    "flags": [
+     "offering"
+    ]
    },
    {
     "rank": 19,
@@ -670,8 +679,8 @@
   "calendar_last_ok_at": null
  },
  "earnings_at": "2026-12-03T21:31:31.166885+00:00",
- "new_signals": 75,
- "backfilled": 135,
+ "new_signals": 32,
+ "backfilled": 0,
  "errors": [],
  "shape_problems": [],
  "more": false,
