@@ -208,3 +208,54 @@ def test_alerts_open_one_issue_per_key_and_close_when_clear():
     assert alerts.sync(open_, f, {"halted": True}, "later", log=lambda *_: None, repo="o/r", session=gh) == {"reconcile": 7} and len(gh.calls) == 1
     assert alerts.sync(open_, [], {"halted": True}, "later", log=lambda *_: None, repo="o/r", session=gh) == {}
     assert gh.calls[-1] == ("PATCH", "https://api.github.com/repos/o/r/issues/7", {"state": "closed"})
+
+
+def test_fill_quality_costs_are_signed_and_stop_fills_use_the_stop(tmp_path):
+    from tradebot import execution as X
+    q = {"bp": 99.9, "ap": 100.1}
+    b = X.measure("buy", 100.2, q)                                         # paid 0.2 over the mid, 0.1 past the ask
+    assert b["cost_vs_ref_pct"] == pytest.approx(0.2) and b["cost_vs_touch_pct"] == pytest.approx(0.0999, abs=1e-3)
+    s = X.measure("sell", 99.8, q)                                         # received 0.2 under the mid: also a cost
+    assert s["cost_vs_ref_pct"] == pytest.approx(0.2) and s["spread_pct"] == pytest.approx(0.2)
+    assert X.measure("short", 100.0, q)["cost_vs_ref_pct"] == 0 and X.measure("cover", 99.9, q)["cost_vs_ref_pct"] < 0
+    st = X.measure("sell", 95.0, stop_price=96.0)
+    assert st["reference"] == "stop" and st["cost_vs_ref_pct"] == pytest.approx(1.0417, abs=1e-3)
+    assert X.measure("buy", 100.0)["reference"] is None
+    X.record(tmp_path, date="2026-12-07", time="10:16:00", strategy="reclaim", sleeve="reclaim70", symbol="AAA", side="buy", why="entry (ask)",
+             qty=5, order_type="limit", fill_price=100.2, q=q)
+    X.record(tmp_path, date="2026-12-07", time="15:45:00", strategy="reclaim", sleeve="reclaim70", symbol="AAA", side="sell", why="stop",
+             qty=5, order_type="stop", fill_price=95.0, stop_price=96.0)
+    sm = X.summary(tmp_path)
+    assert sm["all"]["fills"] == 2 and sm["all"]["with_quote"] == 1 and sm["all"]["stop_fills"] == 1
+    assert sm["by_side"]["buy"]["avg_cost_vs_mid_pct"] == pytest.approx(0.2) and sm["all"]["total_cost_usd"] == pytest.approx(1.0 + 4.95, abs=0.02)
+    assert "/" in X.rules_version() and pd.read_csv(tmp_path / "fills.csv")["rules_version"].iloc[0] == X.rules_version()
+
+
+def test_squeeze_fills_are_logged_with_their_quote(tmp_path):
+    cfg, pcfg, rules = cfgs()[2], cfgs()[1], cfgs()[3]
+    alp = FakeAlpaca({"SQZ": 30.0, "RND": 20.0})
+    now = pd.Timestamp("2026-12-07 09:46", tz="America/New_York")
+    alp.now = now
+    sq = Squeeze(tmp_path, alp, cfg, pcfg, rules, now=now)
+    pd.DataFrame([scan_row("SQZ")]).to_csv(sq.day_dir / "scan.csv", index=False)
+    sq.run()
+    f = pd.read_csv(tmp_path / "fills.csv").set_index("symbol")
+    assert f.loc["SQZ", "side"] == "short" and f.loc["SQZ", "reference"] == "mid" and f.loc["SQZ", "cost_vs_ref_pct"] > 0
+    ev = [json.loads(x) for x in (sq.day_dir / "events.jsonl").read_text().splitlines()]
+    assert all("rules_version" in e for e in ev if e["kind"] in ("pass", "entry"))
+
+
+def test_paper_trader_buy_and_sale_are_logged_with_their_quotes(tmp_path):
+    from tradebot.paper.run import Trader
+    _, pcfg, _, rules = cfgs()
+    alp = FakeAlpaca({"AAA": 50.0})
+    alp.now = NOW
+    tr = Trader(tmp_path, alp, pcfg, rules, now=NOW.tz_convert("UTC"))
+    quotes, trades = alp.latest(["AAA"])
+    quotes["AAA"]["as"] = 1000
+    assert tr.buy("reclaim70", "AAA", quotes, trades, 80.0)
+    tr.sell_now(tr.st["positions"][0], "15:45 exit")
+    f = pd.read_csv(tmp_path / "fills.csv")
+    assert list(f["side"]) == ["buy", "sell"] and list(f["reference"]) == ["mid", "mid"]
+    assert f["cost_vs_ref_pct"].iloc[0] == pytest.approx(0.12, abs=0.01)      # ask is 0.02% over the mid, plus the 0.1% limit buffer
+    assert (f["rules_version"] == f["rules_version"].iloc[0]).all() and len(tr.trades) == 1

@@ -372,6 +372,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
         analysis=read_analysis(state),
         overseer=read_overseer(state),
+        execution=read_execution(state),
         squeeze=squeeze_block(state, now, live),
         news=news_block(state, now, set(sc["symbol"]) if scores else set(), rules["universe"]["excluded_symbols"]),
     ))
@@ -502,6 +503,15 @@ def read_analysis(state: Path) -> dict | None:
     try:
         return json.loads(f.read_text()) if f.exists() else None
     except (json.JSONDecodeError, OSError):
+        return None
+
+
+def read_execution(state: Path) -> dict | None:
+    """Fill quality so far (docs/execution-quality.md): average cost against the quote, by side and strategy."""
+    try:
+        from tradebot import execution
+        return execution.summary(state)
+    except Exception:  # noqa: BLE001 - the dashboard must never break on this
         return None
 
 

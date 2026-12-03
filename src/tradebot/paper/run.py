@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from tradebot import control
+from tradebot import control, execution
 from tradebot.config import load_rulebook
 from tradebot.crawler import news as crawler_news
 from tradebot.paper import logic, scores
@@ -53,6 +53,8 @@ class Trader:
     # --- records ------------------------------------------------------------------
     def log(self, kind: str, **f) -> None:
         f = {"time": pd.Timestamp.now(tz=NY).strftime("%H:%M:%S"), "kind": kind, **f}
+        if kind in ("pass", "signal", "entry", "exit"):
+            f["rules_version"] = execution.rules_version()         # which code and settings decided this
         with open(self.day_dir / "events.jsonl", "a") as fh:
             fh.write(json.dumps(f, default=str) + "\n")
         print(json.dumps(f, default=str))
@@ -141,10 +143,14 @@ class Trader:
                 q1, q2 = float(o["filled_qty"]), float(m["filled_qty"])
                 m = dict(m, filled_avg_price=(float(o["filled_avg_price"]) * q1 + float(m["filled_avg_price"]) * q2) / (q1 + q2))
             o = m
-        self.close(p, o, reason)
+        self.close(p, o, reason, q=q)
 
-    def close(self, p: dict, o: dict, reason: str) -> None:
+    def close(self, p: dict, o: dict, reason: str, q: dict | None = None) -> None:
         px = float(o["filled_avg_price"])
+        at = pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
+        execution.record(self.state, date=at.date().isoformat(), time=at.strftime("%H:%M:%S"), strategy="reclaim", sleeve=p["sleeve"],
+                         symbol=p["symbol"], side="sell", why=reason, qty=p["qty"], order_type=execution.order_type(o), fill_price=px,
+                         q=q, stop_price=None if q else p.get("stop_price"))
         gross = (px - p["entry"]) * p["qty"]
         fees = logic.fee(p["qty"], p["entry"], self.cfg) + logic.fee(p["qty"], px, self.cfg, "sell")
         row = dict(sleeve=p["sleeve"], symbol=p["symbol"], date=p["date"], entry_time=p["entry_time"],
@@ -319,6 +325,9 @@ class Trader:
             self.log("unfilled", sleeve=sleeve, symbol=sym, qty=n, limit=price.limit, method=price.method, status=o["status"])
             return False
         entry = float(o["filled_avg_price"])
+        at = pd.Timestamp(o["filled_at"]).tz_convert(NY)
+        execution.record(self.state, date=at.date().isoformat(), time=at.strftime("%H:%M:%S"), strategy="reclaim", sleeve=sleeve, symbol=sym,
+                         side="buy", why=f"entry ({price.method})", qty=filled, order_type=execution.order_type(o), fill_price=entry, q=q)
         stop = round(entry * (1 - self.cfg["strategy"]["stop_pct"] / 100), 2)
         so = self.alp.submit(symbol=sym, qty=str(filled), side="sell", type="stop", stop_price=str(stop),
                              time_in_force="day", client_order_id=self.coid(sleeve, sym, "stop"))

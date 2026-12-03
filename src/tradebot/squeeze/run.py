@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from tradebot import control
+from tradebot import control, execution
 from tradebot.config import load_rulebook
 from tradebot.paper import logic
 from tradebot.paper.alpaca import Alpaca, AlpacaError
@@ -103,6 +103,8 @@ class Squeeze:
     # --- records ------------------------------------------------------------------
     def log(self, kind: str, **f) -> None:
         f = {"time": pd.Timestamp.now(tz=NY).strftime("%H:%M:%S"), "kind": kind, **f}
+        if kind in ("pass", "signal", "entry", "exit"):
+            f["rules_version"] = execution.rules_version()
         with open(self.day_dir / "events.jsonl", "a") as fh:
             fh.write(json.dumps(f, default=str) + "\n")
         print(json.dumps(f, default=str))
@@ -171,10 +173,20 @@ class Squeeze:
                 q1, q2 = float(o["filled_qty"]), float(m["filled_qty"])
                 m = dict(m, filled_qty=str(q1 + q2), filled_avg_price=(float(o["filled_avg_price"]) * q1 + float(m["filled_avg_price"]) * q2) / (q1 + q2))
             o = m
+        if o and float(o.get("filled_qty") or 0) > 0:
+            at = pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
+            execution.record(self.root_state, date=at.date().isoformat(), time=at.strftime("%H:%M:%S"), strategy="squeeze", sleeve=sleeve,
+                             symbol=sym, side="short" if side == "sell" else "cover", why="entry" if side == "sell" else "exit",
+                             qty=int(float(o["filled_qty"])), order_type=execution.order_type(o), fill_price=float(o["filled_avg_price"]),
+                             q=q if usable else None)
         return o
 
     def close(self, p: dict, o: dict, reason: str) -> None:
         px = float(o["filled_avg_price"])
+        if reason == "stop":                                              # stop fills have no decision quote: measure against the stop price
+            at = pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
+            execution.record(self.root_state, date=at.date().isoformat(), time=at.strftime("%H:%M:%S"), strategy="squeeze", sleeve=p["sleeve"],
+                             symbol=p["symbol"], side="cover", why="stop", qty=p["qty"], order_type="stop", fill_price=px, stop_price=p["stop_price"])
         exit_at = pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
         days = (exit_at.normalize().tz_localize(None) - pd.Timestamp(p["entry_date"])).days + 1
         gross = (p["entry"] - px) * p["qty"]
