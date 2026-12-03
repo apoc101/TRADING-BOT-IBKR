@@ -395,6 +395,9 @@ class Trader:
         df = pd.DataFrame(rows)
         if df.empty:
             return
+        # first pass of the day: bar 0 is IEX-only, so the VWAP columns are all blank (None)
+        for c in ("vs_vwap_pct", "lowest_vs_vwap_pct", "live_score", "evening_score"):
+            df[c] = pd.to_numeric(df[c], errors="coerce")
         df["score_change"] = df["live_score"] - df["evening_score"]
         ok = df["live_score"] >= min_score
         late = self.last_done > s["last_signal_bar"] + s["late_bars_allowed"]
@@ -471,7 +474,10 @@ class Trader:
         if s["first_signal_bar"] <= self.last_done <= s["last_signal_bar"] + s["late_bars_allowed"]:
             self.enter(bars, trade_sc)
         if bars:
-            self.scan(bars, sc, lv)
+            try:
+                self.scan(bars, sc, lv)
+            except Exception as e:  # noqa: BLE001 - the scan is for display; it must never stop the state being saved
+                self.log("error", note=f"scan failed: {type(e).__name__}: {e}")
         self.log("pass", bar=self.last_done, open=len(self.st["positions"]))
         self.save()
         self.summary()
