@@ -1,0 +1,124 @@
+import json
+
+import pandas as pd
+
+from tradebot.crawler import news
+from tradebot.crawler.client import Crawler, CrawlerError, missing
+from tradebot.crawler.run import one_pass
+
+NOW = pd.Timestamp("2026-12-03 16:00", tz="UTC")
+
+
+def sig(i, ticker, mins_ago, label="fda", warnings=()):
+    at = (NOW - pd.Timedelta(minutes=mins_ago)).isoformat()
+    return dict(id=i, ticker=ticker, type="press-release", label=label, title=f"{ticker} headline {i}", url="https://example.com/x",
+                source="wire", trust="high", first_seen_at=at, age_minutes=mins_ago, context_7d=dict(signals=1, first_in_7d=True),
+                shares_outstanding=5e6, float_bucket="under 10M", warnings=list(warnings), data={})
+
+
+class Resp:
+    def __init__(self, body, status=200):
+        self.body, self.status_code = body, status
+
+    def json(self):
+        return self.body
+
+
+class FakeHttp:
+    """Answers like the crawler: signals in pages of two, keyed by `after`."""
+    def __init__(self, signals, ok=True, fail=()):
+        self.signals, self.ok, self.fail, self.calls = signals, ok, set(fail), []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        path = url.split(".dev")[-1]
+        self.calls.append((path, dict(params or {})))
+        assert headers["Authorization"] == "Bearer tok"
+        if path in self.fail:
+            return Resp({}, 500)
+        if path == "/api/bot/health":
+            return Resp(dict(ok=self.ok, reasons=[] if self.ok else ["sec-feed is stale"], collectors=[dict(name="sec-feed", status="ok", age_minutes=2)]))
+        if path == "/api/bot/signals":
+            after = int(params.get("after", 0))
+            rest = [s for s in self.signals if s["id"] > after]
+            page = rest[:2]
+            return Resp(dict(signals=page, next_after=page[-1]["id"] if page else after, more=len(rest) > 2))
+        if path == "/api/bot/watchlist":
+            return Resp(dict(date="2026-12-03", count=2, items=[
+                dict(ticker="TJX", score=9, shares=1e6, bucket="under 10M", catalysts=[], move=30, flags=[]),
+                dict(ticker="ABCD", score=7, shares=4e6, bucket="under 10M", catalysts=[dict(label="fda", title="t", url=None, strength=3)], move=None, flags=["offering (30d)"])]))
+        if path == "/api/bot/market":
+            return Resp(dict(regime="mixed", indexes=[dict(symbol="IWM", change_1d=0.01)], movers_today=dict(up_10=4, up_25=1, up_50=0, up_100=0, low_float=2)))
+        if path == "/api/bot/themes":
+            return Resp(dict(hot=["ai"], themes=[dict(theme="ai", movers=3, avg_percent_change=22, low_float=1, tickers=[dict(ticker="ABCD")])]))
+        if path == "/api/bot/outcomes":
+            return Resp(dict(days=30, by_label=[]))
+        return Resp({}, 404)
+
+
+def crawler(http):
+    return Crawler(token="tok", session=http)
+
+
+def test_pass_stores_signals_once_and_keeps_the_bookmark(tmp_path):
+    http = FakeHttp([sig(1, "AAPL", 300), sig(2, "ABCD", 200, warnings=["offering"]), sig(3, "AAPL", 20, label="8-K 1.01")])
+    snap = one_pass(tmp_path, crawler(http), NOW, excluded=["TJX"])
+    assert snap["new_signals"] == 3 and snap["health"]["ok"] and not snap["errors"] and not snap["shape_problems"]
+    assert json.loads((tmp_path / "crawler" / "state.json").read_text())["next_after"] == 3
+    # a second pass asks from the bookmark and stores nothing twice
+    http.signals.append(sig(4, "MSFT", 1))
+    snap = one_pass(tmp_path, crawler(http), NOW + pd.Timedelta(minutes=15), excluded=["TJX"])
+    assert snap["new_signals"] == 1
+    assert ("/api/bot/signals", {"after": 3, "limit": 200}) in http.calls
+    assert len(news.read_signals(tmp_path / "crawler", NOW + pd.Timedelta(minutes=15))) == 4
+    # TJX never appears as a candidate
+    assert [i["ticker"] for i in snap["watchlist"]["items"]] == ["ABCD"]
+
+
+def test_tags_count_recent_news_and_warnings(tmp_path):
+    http = FakeHttp([sig(1, "AAPL", 60 * 30), sig(2, "AAPL", 20, label="8-K 1.01"), sig(3, "ABCD", 10, warnings=["offering"])])
+    one_pass(tmp_path, crawler(http), NOW)
+    t = news.tags(tmp_path / "crawler", NOW, {"AAPL", "ABCD"})
+    assert t["AAPL"]["n_24h"] == 1 and t["AAPL"]["n_7d"] == 2 and t["AAPL"]["labels"] == ["8-K 1.01"]
+    assert t["ABCD"]["warnings"] == ["offering"]
+    assert news.tags(tmp_path / "crawler", NOW, {"MSFT"}) == {}
+    assert news.feed_state(tmp_path / "crawler", NOW)["ok"]
+    assert not news.feed_state(tmp_path / "crawler", NOW + pd.Timedelta(hours=2))["ok"]      # stale snapshot
+
+
+def test_bad_health_failed_calls_and_missing_token_never_raise(tmp_path):
+    snap = one_pass(tmp_path, crawler(FakeHttp([], ok=False, fail={"/api/bot/market"})), NOW)
+    assert not snap["health"]["ok"] and any("market" in e for e in snap["errors"])
+    assert not news.feed_state(tmp_path / "crawler", NOW)["ok"]
+    assert crawler(FakeHttp([], fail={"/api/bot/health"})).health()["ok"] is False
+    snap = one_pass(tmp_path / "none", Crawler(token=""), NOW)
+    assert snap["configured"] is False and not snap["health"]["ok"]
+    assert news.feed_state(tmp_path / "missing", NOW) == dict(ok=False, why="no crawler data yet", age_minutes=None)
+
+
+def test_shape_check_reports_missing_promised_fields(tmp_path):
+    bad = sig(1, "AAPL", 5)
+    del bad["context_7d"]
+    snap = one_pass(tmp_path, crawler(FakeHttp([bad])), NOW)
+    assert snap["shape_problems"] == ["signal.context_7d"]
+    assert missing("health", {"ok": True}) == ["health.reasons", "health.collectors"]
+
+
+def test_errors_never_carry_the_token():
+    class Boom:
+        def get(self, *a, **k):
+            import requests
+            raise requests.ConnectionError("https://x/?t=tok Bearer tok")
+    try:
+        Crawler(token="tok", session=Boom()).get("/api/bot/market")
+    except CrawlerError as e:
+        assert "tok" not in str(e)
+
+
+def test_dashboard_news_block(tmp_path):
+    from tradebot.dashboard.build import news_block
+    one_pass(tmp_path, crawler(FakeHttp([sig(1, "AAPL", 20), sig(2, "TJX", 10), sig(3, "ABCD", 5, warnings=["offering"])])), NOW, excluded=["TJX"])
+    b = news_block(tmp_path, NOW, {"AAPL", "TJX"}, ["TJX"])
+    assert b["feed"]["ok"] and b["market"]["regime"] == "mixed" and b["themes"]["hot"] == ["ai"]
+    assert [x["s"] for x in b["signals"]] == ["ABCD", "AAPL"] and b["signals"][1]["ours"]
+    assert [x["s"] for x in b["ours"]] == ["AAPL"]
+    assert news_block(tmp_path / "none", NOW, set()) is None

@@ -1,0 +1,32 @@
+# Smoke test of the news crawler's bot feed: calls every endpoint once and compares the answers
+# with the fields worker/BOT_API.md (apoc101/Stock-Crawler) promises. Run it by hand after the
+# crawler changes. Needs the repo secret CRAWLER_BOT_TOKEN.
+name: Crawler smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: Stock to look up on the ticker endpoint
+        default: AAPL
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      - name: Call every endpoint
+        env:
+          CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}
+          SYMBOL: ${{ inputs.symbol }}
+        run: python -m tradebot.crawler.run --smoke --symbol "$SYMBOL" | tee -a "$GITHUB_STEP_SUMMARY"

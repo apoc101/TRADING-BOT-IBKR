@@ -1,6 +1,7 @@
 # Live paper trading on Alpaca: one pass every 15 minutes in US market hours (see docs/paper-trading.md).
 # Times are UTC and cover both summer and winter US hours; passes outside market hours exit at once.
 # Needs repo secrets APCA_API_KEY_ID and APCA_API_SECRET_KEY (Alpaca paper account keys).
+# Optional secret CRAWLER_BOT_TOKEN: the news crawler's read-only token (docs/news-crawler.md).
 name: Paper trader
 
 on:
@@ -39,6 +40,13 @@ jobs:
           cache-dependency-path: pyproject.toml
 
       - run: pip install -e .
+
+      - name: Read the news crawler (stored in the log; never blocks a trade)
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}
+        run: python -m tradebot.crawler.run --state paper-log
 
       - name: One pass of the paper trader
         id: trader
