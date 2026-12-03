@@ -41,12 +41,13 @@ async function runWorkflow(env, cron, workflow) {
     headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json",
                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-cron", ...(init.headers || {}) },
   });
-  // Skip if a pass is already queued or running, or one started in the last 8 minutes (e.g. GitHub's own cron).
+  // Skip if a pass is already queued or running, or one started in the last 6 minutes (e.g. GitHub's own cron).
+  // 6, not 8: the backup ":54" pass comes 8 minutes after the ":46" one and must not be skipped.
   const r = await gh("/runs?per_page=1");
   if (r.ok) {
     const last = (await r.json()).workflow_runs?.[0];
     if (last && (["queued", "in_progress", "waiting", "pending"].includes(last.status) ||
-                 Date.now() - Date.parse(last.created_at) < 8 * 60 * 1000)) {
+                 Date.now() - Date.parse(last.created_at) < 6 * 60 * 1000)) {
       console.log(`skip ${workflow} (${cron}): run ${last.id} ${last.status}, started ${last.created_at}`);
       return;
     }
