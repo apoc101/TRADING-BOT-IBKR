@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-03T20:47:26.365491+00:00",
+ "generated_at": "2026-12-03T20:54:49.782850+00:00",
  "log_day": "2026-12-03",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-03T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-03T15:47:24-05:00",
+  "last_pass_at": "2026-12-03T15:54:47-05:00",
   "last_bar": 24,
   "last_error": null,
   "runs": [
+   {
+    "id": 47200881536,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-03T20:54:12Z",
+    "updated_at": "2026-12-03T20:54:19Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47200881536"
+   },
    {
     "id": 47199597917,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-03T20:46:56Z",
-    "updated_at": "2026-12-03T20:47:01Z",
+    "updated_at": "2026-12-03T20:47:31Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47199597917"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-03T16:46:56Z",
     "updated_at": "2026-12-03T16:47:26Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47154668924"
-   },
-   {
-    "id": 47151680872,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-03T16:31:56Z",
-    "updated_at": "2026-12-03T16:32:40Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47151680872"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-03T15:47:00-05:00",
+  "as_of": "2026-12-03T15:54:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 28,
@@ -7672,6 +7672,11 @@
     "at": "2026-12-03T15:47:24-05:00",
     "bar": 24,
     "open": 0
+   },
+   {
+    "at": "2026-12-03T15:54:47-05:00",
+    "bar": 24,
+    "open": 0
    }
   ]
  },
@@ -7705,7 +7710,7 @@
   },
   {
    "date": "2026-12-03",
-   "passes": 28,
+   "passes": 29,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -8381,7 +8386,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-03T20:47:15.830705+00:00",
+  "fetched_at": "2026-12-03T20:54:36.386289+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -8395,59 +8400,61 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 3
+     "age": 10
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 7
+     "age": 14
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 5
+     "age": 12
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 9
+     "age": 4
     }
    ]
   },
   "errors": [],
   "shape_problems": [],
   "market": {
-   "regime": "unknown",
+   "regime": "risk-on",
    "indexes": [
     {
      "symbol": "SPY",
-     "bars": 0,
-     "as_of": null,
-     "close": null,
-     "change_1d": null,
-     "change_5d": null,
-     "vs_average": null
+     "bars": 20,
+     "as_of": "2026-12-03",
+     "close": 738.33,
+     "change_1d": -0.0007,
+     "change_5d": 0.0302,
+     "vs_average": 0.0055
     },
     {
      "symbol": "QQQ",
-     "bars": 0,
-     "as_of": null,
-     "close": null,
-     "change_1d": null,
-     "change_5d": null,
-     "vs_average": null
+     "bars": 20,
+     "as_of": "2026-12-03",
+     "close": 670.9,
+     "change_1d": 0.007,
+     "change_5d": 0.0583,
+     "vs_average": 0.0175
     },
     {
      "symbol": "IWM",
-     "bars": 0,
-     "as_of": null,
-     "close": null,
-     "change_1d": null,
-     "change_5d": null,
-     "vs_average": null
+     "bars": 20,
+     "as_of": "2026-12-03",
+     "close": 276.43,
+     "change_1d": -0.0019,
+     "change_5d": 0.0281,
+     "vs_average": 0.013
     }
    ],
    "movers": {
+    "source": "top-50 gainers list",
+    "listed": 36,
     "up_10": 36,
     "up_25": 36,
     "up_50": 12,
@@ -8602,7 +8609,7 @@
   },
   "watchlist": {
    "date": "2026-12-03",
-   "count": 13,
+   "count": 14,
    "items": [
     {
      "s": "HHS",
@@ -8748,6 +8755,21 @@
      "move": 50.68,
      "flags": [],
      "catalysts": []
+    },
+    {
+     "s": "FMBH",
+     "score": 3,
+     "shares": 26607197,
+     "bucket": "20-50M",
+     "move": null,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "insider buy",
+       "title": "FMBH director Zimmer James Edwin bought 500 shares at about $46.84",
+       "url": "https://www.sec.gov/Archives/edgar/data/700565/000070056526000053/0000700565-26-000053-index.htm"
+      }
+     ]
     }
    ]
   },
@@ -8780,6 +8802,19 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-03T20:48:24.993Z",
+    "s": "FMBH",
+    "label": "insider buy",
+    "title": "FMBH director Zimmer James Edwin bought 500 shares at about $46.84",
+    "url": "https://www.sec.gov/Archives/edgar/data/700565/000070056526000053/0000700565-26-000053-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "first": true,
+    "ours": false
+   },
    {
     "at": "2026-12-03T20:44:25.020Z",
     "s": "AYTU",
@@ -9173,7 +9208,7 @@
     "ours": false
    }
   ],
-  "signals_3d": 30,
+  "signals_3d": 31,
   "ours": [
    {
     "s": "ROK",

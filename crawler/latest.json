@@ -1,11 +1,11 @@
 {
- "fetched_at": "2026-12-03T20:47:15.830705+00:00",
+ "fetched_at": "2026-12-03T20:54:36.386289+00:00",
  "configured": true,
  "health": {
   "ok": true,
   "reasons": [],
-  "generated_at": "2026-12-03T20:47:16.004Z",
-  "last_tick_at": "2026-12-03T20:46:25.021Z",
+  "generated_at": "2026-12-03T20:54:36.560Z",
+  "last_tick_at": "2026-12-03T20:54:24.999Z",
   "session_open": true,
   "paused": false,
   "collectors": [
@@ -13,7 +13,7 @@
     "name": "sec-feed",
     "status": "ok",
     "last_ok_at": "2026-12-03T20:44:25.020Z",
-    "age_minutes": 3,
+    "age_minutes": 10,
     "max_age_minutes": 20,
     "last_error": null
    },
@@ -21,7 +21,7 @@
     "name": "news-prnewswire",
     "status": "ok",
     "last_ok_at": "2026-12-03T20:40:24.989Z",
-    "age_minutes": 7,
+    "age_minutes": 14,
     "max_age_minutes": 20,
     "last_error": null
    },
@@ -29,54 +29,99 @@
     "name": "news-businesswire",
     "status": "ok",
     "last_ok_at": "2026-12-03T20:42:25.023Z",
-    "age_minutes": 5,
+    "age_minutes": 12,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "movers",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:38:25.022Z",
-    "age_minutes": 9,
+    "last_ok_at": "2026-12-03T20:50:25.081Z",
+    "age_minutes": 4,
     "max_age_minutes": 30,
     "last_error": null
    }
-  ]
+  ],
+  "supporting": [
+   {
+    "name": "calendar-earnings",
+    "status": "never-succeeded",
+    "last_ok_at": null,
+    "age_minutes": null,
+    "max_age_minutes": 2880,
+    "last_error": "Alpha Vantage earnings: no rows"
+   },
+   {
+    "name": "prices",
+    "status": "ok",
+    "last_ok_at": "2026-12-03T00:24:25.012Z",
+    "age_minutes": 1230,
+    "max_age_minutes": 5760,
+    "last_error": null
+   },
+   {
+    "name": "signal-outcomes",
+    "status": "never-succeeded",
+    "last_ok_at": null,
+    "age_minutes": null,
+    "max_age_minutes": 5760,
+    "last_error": null
+   },
+   {
+    "name": "daily-outcomes",
+    "status": "ok",
+    "last_ok_at": "2026-12-03T20:54:24.999Z",
+    "age_minutes": 0,
+    "max_age_minutes": 5760,
+    "last_error": null
+   },
+   {
+    "name": "sec-float",
+    "status": "ok",
+    "last_ok_at": "2026-12-03T20:24:25.033Z",
+    "age_minutes": 30,
+    "max_age_minutes": 5760,
+    "last_error": null
+   }
+  ],
+  "earnings_dates_ok": false
  },
  "market": {
-  "generated_at": "2026-12-03T20:47:16.266Z",
+  "generated_at": "2026-12-03T20:54:37.095Z",
   "date": "2026-12-03",
-  "regime": "unknown",
+  "regime": "risk-on",
   "indexes": [
    {
     "symbol": "SPY",
-    "bars": 0,
-    "as_of": null,
-    "close": null,
-    "change_1d": null,
-    "change_5d": null,
-    "vs_average": null
+    "bars": 20,
+    "as_of": "2026-12-03",
+    "close": 738.33,
+    "change_1d": -0.0007,
+    "change_5d": 0.0302,
+    "vs_average": 0.0055
    },
    {
     "symbol": "QQQ",
-    "bars": 0,
-    "as_of": null,
-    "close": null,
-    "change_1d": null,
-    "change_5d": null,
-    "vs_average": null
+    "bars": 20,
+    "as_of": "2026-12-03",
+    "close": 670.9,
+    "change_1d": 0.007,
+    "change_5d": 0.0583,
+    "vs_average": 0.0175
    },
    {
     "symbol": "IWM",
-    "bars": 0,
-    "as_of": null,
-    "close": null,
-    "change_1d": null,
-    "change_5d": null,
-    "vs_average": null
+    "bars": 20,
+    "as_of": "2026-12-03",
+    "close": 276.43,
+    "change_1d": -0.0019,
+    "change_5d": 0.0281,
+    "vs_average": 0.013
    }
   ],
   "movers_today": {
+   "source": "top-50 gainers list",
+   "listed": 36,
    "up_10": 36,
    "up_25": 36,
    "up_50": 12,
@@ -86,7 +131,7 @@
  },
  "themes": {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T20:47:16.320Z",
+  "generated_at": "2026-12-03T20:54:37.217Z",
   "movers": 36,
   "hot": [
    "quantum",
@@ -313,8 +358,8 @@
  },
  "watchlist": {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T20:47:16.463Z",
-  "count": 13,
+  "generated_at": "2026-12-03T20:54:37.385Z",
+  "count": 14,
   "items": [
    {
     "rank": 1,
@@ -478,6 +523,23 @@
     "catalysts": [],
     "move": 50.68,
     "flags": []
+   },
+   {
+    "rank": 14,
+    "ticker": "FMBH",
+    "score": 3,
+    "shares": 26607197,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "insider buy",
+      "strength": 2,
+      "title": "FMBH director Zimmer James Edwin bought 500 shares at about $46.84",
+      "url": "https://www.sec.gov/Archives/edgar/data/700565/000070056526000053/0000700565-26-000053-index.htm"
+     }
+    ],
+    "move": null,
+    "flags": []
    }
   ]
  },
@@ -511,7 +573,7 @@
   ]
  },
  "outcomes_at": "2026-12-03T20:47:15.830705+00:00",
- "new_signals": 7,
+ "new_signals": 1,
  "errors": [],
  "shape_problems": [],
  "more": false
