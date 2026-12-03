@@ -176,9 +176,17 @@ def workflow_runs(limit=20) -> list[dict]:
         r.raise_for_status()
     except requests.RequestException:
         return []
-    return [dict(id=w["id"], status=w["status"], conclusion=w["conclusion"], event=w["event"],
+    runs = [dict(id=w["id"], status=w["status"], conclusion=w["conclusion"], event=w["event"],
                  started_at=w.get("run_started_at") or w["created_at"], updated_at=w["updated_at"], url=w["html_url"])
             for w in r.json().get("workflow_runs", [])]
+    # This file is built inside a run, so GitHub still lists that run as in progress and the dashboard
+    # would show the previous run's result for 15 minutes. Use the trading step's own outcome instead.
+    me, outcome = os.environ.get("GITHUB_RUN_ID"), os.environ.get("TRADER_OUTCOME")
+    if me and outcome in ("success", "failure"):
+        for w in runs:
+            if str(w["id"]) == me:
+                w.update(status="completed", conclusion=outcome)
+    return runs
 
 
 # --- the data file ------------------------------------------------------------------
@@ -263,6 +271,8 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         errs = [e for e in ev if e["kind"] == "error"]
         if errs:
             last_error = {k: errs[-1].get(k) for k in ("at", "note", "symbol")}
+        if last_error and last_pass and str(last_pass.get("at", "")) > str(last_error.get("at", "")):
+            last_error = None          # a clean pass since then: the error stays in the safety log, not the banner
         dt = trades[trades["date"] == d]
         history.append(dict(date=d, passes=len(passes), signals=len(sig), buys=sum(e.get("decision") == "buy" for e in sig),
                             entries=sum(e["kind"] == "entry" for e in ev), problems=len(probs), errors=len(errs),
