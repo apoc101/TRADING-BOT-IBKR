@@ -1,6 +1,6 @@
 # Paper trading, 2026-12-03
 
-Updated 09:32 New York.
+Updated 09:47 New York.
 
 | Sleeve | Balance | Today net | Trades today | Open |
 |---|---|---|---|---|
@@ -19,6 +19,6 @@ None.
 
 None.
 
-## Rejections, unresolved orders and errors: 0
+## Rejections, unresolved orders and errors: 1
 
-None.
+- 09:47:29 error  : TypeError: bad operand type for unary -: 'NoneType'

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-03T14:32:44.280800+00:00",
+ "generated_at": "2026-12-03T14:47:31.477893+00:00",
  "log_day": "2026-12-03",
  "market": {
   "is_open": true,
@@ -10,15 +10,28 @@
  "bot": {
   "last_pass_at": "2026-12-03T09:32:22-05:00",
   "last_bar": -1,
-  "last_error": null,
+  "last_error": {
+   "at": "2026-12-03T09:47:29-05:00",
+   "note": "TypeError: bad operand type for unary -: 'NoneType'",
+   "symbol": null
+  },
   "runs": [
    {
-    "id": 47127734872,
+    "id": 47130644030,
     "status": "in_progress",
     "conclusion": null,
     "event": "workflow_dispatch",
+    "started_at": "2026-12-03T14:46:57Z",
+    "updated_at": "2026-12-03T14:47:04Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47130644030"
+   },
+   {
+    "id": 47127734872,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
     "started_at": "2026-12-03T14:31:57Z",
-    "updated_at": "2026-12-03T14:32:03Z",
+    "updated_at": "2026-12-03T14:32:50Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47127734872"
    },
    {
@@ -182,15 +195,6 @@
     "started_at": "2026-12-02T18:32:45Z",
     "updated_at": "2026-12-02T18:32:54Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46941462041"
-   },
-   {
-    "id": 46941385467,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-02T18:32:22Z",
-    "updated_at": "2026-12-02T18:34:06Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46941385467"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -632,8 +636,16 @@
  "today": {
   "date": "2026-12-03",
   "signals": 0,
-  "reasons": {},
-  "feed": [],
+  "reasons": {
+   "error: TypeError: bad operand type for unary -: 'NoneType'": 1
+  },
+  "feed": [
+   {
+    "at": "2026-12-03T09:47:29-05:00",
+    "kind": "error",
+    "note": "TypeError: bad operand type for unary -: 'NoneType'"
+   }
+  ],
   "passes": [
    {
     "at": "2026-12-03T09:32:22-05:00",
@@ -642,11 +654,19 @@
    }
   ]
  },
- "safety_events": [],
+ "safety_events": [
+  {
+   "at": "2026-12-03T09:47:29-05:00",
+   "kind": "Error",
+   "symbol": null,
+   "text": "TypeError: bad operand type for unary -: 'NoneType'"
+  }
+ ],
  "verdict_trades": 30,
  "pass_mark_pct": 0.5,
  "reasons_all": {
-  "score below 70": 1
+  "score below 70": 1,
+  "error: TypeError: bad operand type for unary -: 'NoneType'": 1
  },
  "history": [
   {
@@ -668,8 +688,8 @@
    "signals": 0,
    "buys": 0,
    "entries": 0,
-   "problems": 0,
-   "errors": 0,
+   "problems": 1,
+   "errors": 1,
    "net": {
     "reclaim70": 0.0,
     "random": 0.0
