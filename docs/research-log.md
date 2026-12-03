@@ -241,3 +241,8 @@ exits walked on 5-minute bars. Chosen on 2022-24, checked on 2025-26 and 2018-21
 - ETFs: 30 of 2,432 versions pass in 2022-24, 9 again in 2025-26, 2 in all three periods, none significant.
   Steadiest: limit at a rising 20/21-day EMA, 5-day hold (+1.0% / +0.4% / +0.2%).
 - No earnings filter; spreads estimated, not quoted.
+- Earnings filter (James asked, 3 Dec; research/ema_retest/4_earnings_filter.py, SEC 8-K dates, 515 current
+  tickers, 2018 to Jul 2025): skipping daily signals with a report due in the next 10 trading days does not
+  help. 200 EMA bounce: all +0.34 / +0.31 / +0.26% (2018-21 / 2022-24 / 2025), filtered +0.37 / +0.23 / +0.44%.
+  0 of 210 daily long versions pass with any of three filters. Trades that happened to be held through a
+  report look strong (+1% to +2%), but that is a survivor effect (long-lived trades are winners), not tradable.

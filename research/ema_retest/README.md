@@ -18,4 +18,4 @@ Question: does buying a pullback to a moving average in an uptrend (or shorting 
 - Periods: 2022 to 2024 (design), 2025 to Nov 2026 (held back), 2018 to 2021 (extra check).
 
 ## Files
-1_download.py (split factors, ETF bars), engine.py (rules), 2_run.py (runs every variant), 3_tables.py (per-variant table). Results are in docs/research-log.md and https://claude.ai/artifact/L2aKXECAyRP3o2HkswuNZQ.
+1_download.py (split factors, ETF bars), engine.py (rules), 2_run.py (runs every variant), 3_tables.py (per-variant table), 4_earnings_filter.py (earnings filter on daily trades: no help). Results are in docs/research-log.md and https://claude.ai/artifact/L2aKXECAyRP3o2HkswuNZQ.
