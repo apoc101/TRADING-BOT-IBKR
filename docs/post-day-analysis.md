@@ -70,3 +70,18 @@ it, give it a history file with the same columns and its own `current` and `grid
   both so they can be compared once there are enough signals.
 - Shadow results assume a fill at the next bar's open, less costs. Real fills are compared with that
   (`fill_vs_model_pct`) whenever the bot trades.
+
+## The whole pipeline (added 3 Dec 2026)
+
+The report now reviews every bot, not only the reclaim strategy (`tradebot.analyst.pipeline`):
+
+- **Crawler**: whether the news feed was read and is healthy.
+- **Setup and decision**: today's setups, buy decisions and fills, and where the rest dropped out.
+- **Squeeze shorts**: signals, new and open shorts, results so far, why signals were not traded.
+- **Executor**: fill quality from `fills.csv` (docs/execution-quality.md).
+- **Overseer**: how many checks were clear, any alerts, and whether trading is switched off.
+
+Anything that needs attention is listed first in plain words and repeated in the headlines as `PIPELINE: ...`.
+These are suggestions only. The thresholds are under `pipeline:` in `config/analyst.yaml`. The overseer's
+end-of-day check now runs just before the analysis so the report includes it. The data is in
+`analysis/latest.json` under `pipeline`.

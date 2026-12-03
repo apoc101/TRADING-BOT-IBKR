@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from tradebot.analyst import learn, shadow
+from tradebot.analyst import learn, pipeline, shadow
 from tradebot.config import load_rulebook
 
 NY = "America/New_York"
@@ -239,6 +239,8 @@ def report(a: dict) -> str:
     out += [f"- Problems: {p['problems'] or 'none'}"] + [f"  - {k}: {v}" for k, v in p["problem_reasons"].items()]
     if p["avg_slippage_vs_limit_pct"] is not None:
         out.append(f"- Average fill against the limit price: {p['avg_slippage_vs_limit_pct']:+.3f}%")
+    if a.get("pipeline"):
+        out += [""] + pipeline.report_lines(a["pipeline"])
     out += ["", f"## Signal ledger: {led['total']} reclaim signals recorded over {led.get('days', 0)} days", "",
             "Every reclaim at any score, replayed with the bot's exits and costs, next to a random stock bought at the same time.", ""]
     if led["today"]:
@@ -363,7 +365,8 @@ def main() -> int:
                go_live=go_live_gate(days[0], day, trades, cfg, cfg_paper, history_weekly_pct(history, cfg, cfg_paper, typical)),
                ledger=ledger_summary(led, day, cfg["current"]["min_score"]),
                learning=learn.run(history, led, cfg, typical), notes=notes, min_features_n=cfg["monitor"]["min_features_n"])
-    out["headlines"] = headlines(out) + notes
+    out["pipeline"] = pipeline.review(state, day, read_events(state / "days" / day), yaml.safe_load(open(ROOT / "config" / "squeeze.yaml")), cfg)
+    out["headlines"] = headlines(out) + [f"PIPELINE: {x}" for x in out["pipeline"]["suggestions"]] + notes
     out["proposals"] = update_proposals(state, out)
     text = report(out)
     (state / "analysis" / "latest.json").write_text(json.dumps(out, indent=1, default=str))
