@@ -222,3 +222,113 @@ Reclaim under 50: -0.12% before fees (score sorts it). Reclaim 70+ ~20 trades/yr
 2025 -0.43%. RSI bounce wins 46%, ~15k signals/yr, loses before fees in every band. Only 2.5%+ range days
 were downloaded, so calm-day RSI signals are missing. Conclusion: drop RSI bounce; reclaim 70+ is break-even,
 worth only as a paper-trading variant.
+
+## 14. Volatility arbitrage: index ETFs, stocks and stock options (2 Dec 2026)
+
+`research/volarb/` (1 download, 2 index signals, 3 stock signals, 4 stock option straddles). Signals at the
+close, trade next open, 0.1% a side (3% of premium for options). Holdout after 21 Nov 2025 untouched.
+Doc: https://claude.ai/artifact/GLL2L7km6fLLSXMGRNGFaJ
+
+- Index, short-vol ETP held only when VIX < VIX3M and VIX > 10-day realised: -0.5x 16.1%/yr, worst fall -33%,
+  Sharpe 0.69, +1.4%/trade, 184 trades 2011-Nov 2025 (always short -0.5x: 12.7%, -68%; SPY 13.7%, -32%, 0.85).
+  16% in both design (2011-18) and check (2019-25); random timing median 9% / 3%. Alpha vs SPY 5%/yr, t = 0.9;
+  gone at 0.3% a side. -1x: 29%/yr, -57%. 2024 +2%, 2025 -13%.
+- Timing SPY/SSO/UPRO with the same signals: below buy-and-hold in every version.
+- Stocks (694, 2016-Nov 2025): own-volatility spike (5-day vs 60-day, 2x/3x, with or without an 8% drop) adds
+  nothing over a random stock the same day. Market fear (VIX > VIX3M) + 8% drop, 5-day hold: +0.5% (2016-20),
+  +3.0% (2021-25) net, but 182 fear days in ~5 episodes and the 10-day hold lost in 2016-20. Low-vol 30: 9-11%/yr.
+- Stock options (Alpaca bars, 40 stocks, Mar 2024-Nov 2025, 759 one-month ATM straddles): IV 28.9% vs 27.8%
+  realised; buying loses 5% of premium, wins 38%; IV/RV ratio does not sort outcomes; one straddle ~$925.
+
+Conclusion: no credible edge after costs; not plugged into the paper trader. Timed short vol is the near miss
+(real timing value, no proven edge over SPY, and UK retail access to SVXY unconfirmed).
+
+### 14-vol round 2: earnings split, peer groups, sector fear and account simulation (2 Dec 2026)
+
+`research/volarb/5_round2.py` (30 signals) and `6_account_sim.py`. Real earnings dates: SEC 8-K item 2.02 filing
+dates for 515 current S&P 500 / Nasdaq 100 names, 2015 to Aug 2025 (project files
+reference-data/earnings_dates_2015_2025.csv, from github AlbertPerez7/stocks-earnings-dates); delisted names use a
+3-sigma, double-volume day as the stand-in. 694 stocks incl. delisted, 0.1% a side, periods 2016-2020 / 2021-Jul 2025.
+Peers = same sector and same size third (value traded).
+
+Per trade (net, and edge over the average stock bought the same day):
+- Drop 8% in 5 days, no earnings behind or due: 5d +0.44% / +1.00% (edge +0.35 / +0.36); with earnings -0.18% / +0.39%
+  (edge -0.08 / -0.03). The earnings split is worth about half a point.
+- 8% behind sector-and-size peers, no earnings: 5d +1.69% / +0.47% (edge fades from +1.30 to +0.37).
+- Own vol 2x peers (stock-specific shock) + 8% behind peers: edge ~0 / +0.3. Sector vol 2x: no edge beyond market fear.
+- Fear day (VIX > VIX3M) + drop 8%, no earnings: 5d +0.54% / +3.13%.
+- Squeeze breakout, 20-day highs, VIX 20% above average, earnings run-up, post-earnings jumps and falls: no edge.
+
+£1,000 account, 3 slots, IBKR $0.35 minimum, 60 random-pick runs (median yearly return, 2016-20 / 2021-Jul25; SPY 15.6% / 14.1%):
+- No-earnings dip, 10d: -4.9% / +8.4%, worst fall -75% / -50%; beats random stocks on the same days in 17% / 58% of runs.
+- Behind peers, 10d: +12.8% / +8.6%, worst fall -62% / -58%; beats random in 72% / 63%.
+- Fear day dip, 5d: +1.3% / +10.7%, worst fall -53% / -20%, 23 / 12 trades a year; beats random in 93% / 93%.
+- $1 minimum fee turns every frequent rule negative.
+
+Conclusion: the pooled per-trade averages pass the +0.5% mark, but they are carried by days when hundreds of stocks
+signal at once; a three-slot account does not capture them, loses to SPY in both periods and falls 50%+.
+No rule goes to paper trading. Useful as filters for the bot: skip dips with earnings behind or due.
+
+(Round 2 figures above are after a fix: the earnings stand-in for delisted names is no longer used for days ahead.)
+
+### 14-vol round 3: day trading, same day to 3-day holds (2 Dec 2026)
+
+`7_intraday_features.py` (prices at 9:35, 9:45, 10:00, 10:30, 11:30, 13:00, 15:00 from the 5-min archive),
+`8_daytrade.py` (17 signals x 8 entry times x 4 exits = 680 cells), `9_daytrade_sim.py`, `10_earnings_winner_checks.py`.
+694 stocks, 0.2% round trip (IBKR Tiered), 2016-2020 / 2021-Jul 2025, day-averaged net per trade.
+
+- Same-day exits: every dip, peer-gap, VWAP and range-spike rule is about zero before costs, -0.1% to -0.7% after.
+- Intraday peer gaps (3-5% behind peers at 10:00): -0.2% to -0.7% at every hold; no bounce inside 3 days.
+- Earnings winners (gapped up 3%+ on earnings, above the open at 10:00, sold 3 days later): +0.51% / +0.49% day-averaged,
+  +0.33% / +0.38% pooled (1,911 trades); account sim 18.5% / 18.5% a year, worst fall -22% / -18%.
+  Broken by point-in-time membership: S&P members at the time -0.06% / +0.26%, not-yet-members +1.27% (the earnings
+  file lists today's members only). +0.2% worse fills: +0.13% / +0.18%. 2019, 2020, 2021, 2024 flat.
+- First pass had a look-ahead (stand-in earnings flag used the same day's close); fixed. "5% behind peers at the open,
+  sold same day" went from +0.9% to -0.4%.
+
+Conclusion: no day-trading rule passes. Earnings drift is the most consistent effect (0.1-0.4% a trade) but below the mark.
+
+### 14-vol round 4: daily volatility state as the switch for the stat arb bounce (2 Dec 2026)
+
+`11_daily_vol_statarb.py` (768 cells), `6_account_sim.py` (now takes rule/hold arguments), `12_vol_switch.py`.
+Universe: S&P 500 members on the day (point-in-time), 2016-2020 / 2021-Jul 2025, IBKR Tiered, 0.2% round trip.
+Stat arb signal (from 14c): 5-day move 2+ sd behind same-sector, similar-size peers, no earnings behind (5 days) or due (3 days).
+
+- Day-averaged net per trade, 5-day hold, by VIX at the signal: under 15 +0.01% / +0.12%; 15-20 +0.40% / -0.10%;
+  20-25 +0.59% / +0.19%; 25-30 +0.71% / -0.08%; over 30 +1.63% / +2.21% (edge over random stock +1.52 / +0.72, t 2.8 / 2.0).
+  3-day hold over 30: +0.47% / +1.15%. Any day: 3d +0.02% / +0.03%, 5d +0.31% / +0.15%.
+- 1-day drops of 2.5 or 4 sd behind peers, range position and wide-range days: no bounce within 3 days.
+- Account, 3 slots, next-open entry, VIX over 30, 5-day hold: cash between trades +3.4% / +9.0% a year, worst fall -45% / -17%,
+  12 trades a year, average trade +1.5% / +2.3%, beats random same-day picks in 73% / 100% of runs.
+  SPY between trades: +15.8% / +18.0% (SPY +15.3% / +13.9%), worst fall -48% / -26% (SPY -34% / -24%); random stocks instead: +13.6% / +10.8%.
+- VIX >= 30 on 152 days since mid-2016: 2018 5, 2020 80, 2021 6, 2022 48, 2024 1, 2025 12.
+- Daily regime series: project files reference-data/volatility_regime_daily.csv (calm / elevated / stress / panic).
+
+Conclusion: the first rule to clear +0.5% a trade after fees in both periods and beat random picks, but rare, episodic and
+needing a 5-day hold. Candidate for a paper sleeve; James to decide.
+
+### 14-vol round 5: exits for the VIX-over-30 bounce rule (2 Dec 2026)
+
+`13_exits.py`, `out_exits.csv`. 22 exits; next-open entry; targets/stops on daily high/low, stop first if both touched.
+Day-averaged net per trade and cash-core account %/yr, 2016-20 / 2021-Jul25:
+hold 3d +0.42 / +0.92 (1.1 / 5.0); hold 5d +1.59 / +1.98 (4.5 / 9.0); hold 10d +2.48 / +3.21 (5.9 / 14.5);
+3-5 days by score +0.69 / +1.50; sell within 1 sd of peers -0.37 / +0.45; sell level with peers (max 10d) +0.57 / +1.44;
+target +5% +0.31 / +1.33; stop -8% +1.27 / +1.73; +5%/-5% +0.31 / +0.72; +3%/-3% in 3 days -0.54 / -0.06;
+trailing 8% (max 10d) +2.08 / +2.07 (4.8 / 9.3).
+Conclusion: time exits win; targets and score-recovery exits sell the rebound early; only a wide trailing stop matches a fixed hold.
+Pooled (per-trade) averages for 2016-20 are negative for every exit (-0.2% to -2.5%): March 2020 signals dominate the count.
+Stat arb thread cross-check (its 14g): VIX 30+ switch about level with SPY, a few points over random picks.
+
+### 14-vol round 6: volatility scoring systems for intraday trades (2 Dec 2026)
+
+`14_score_table.py` (8M rows: S&P members x 7 times a day, 22 volatility measures, 3 horizons), `15_scores.py`, `out_scores.csv`.
+Four scores: points-bounce, points-momentum, weighted (ridge), pattern-learning (LightGBM). Fitted 2016-2020, tested untouched 2021-Jul 2025.
+Picks: top 1%, top 0.1%, best 3 at each time (21/day), best 3 of the day. Cost 0.2% round trip.
+
+- Untouched, after costs per trade: every system and horizon between -0.10% and -0.56% for best-3 picks; before costs -0.36% to +0.09%.
+- Best: weighted, best 3 of the day held to the close: +0.09% before, -0.11% after, edge over random +0.21 (t 3.9). Real but fee-sized.
+- Momentum points score is significantly worse than random (t -3 to -7).
+- LightGBM stopped after 2-5 trees and used almost only VIX level, 5-day VIX change and term structure: market state, no stock-level signal.
+- Fitted-period results (weighted to close top 1% +1.1%) vanish out of sample (-0.2%).
+
+Conclusion: FAIL. No volatility score produces an intraday edge after fees; consistent with rounds 3-5 (edge is rare, market-wide, multi-day).
