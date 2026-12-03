@@ -25,6 +25,12 @@ no news history to test against yet, so the first step is to collect.
    low-float watchlist, latest signals, how past signals did), and a small "news" tag beside any
    scanned stock with news in the last day.
 
+4. **Earnings dates.** Every three hours it reads the crawler's upcoming earnings dates for the
+   bot's stocks. The next date is saved with every buy or skip (with whether the crawler's
+   calendar was complete at the time), shown on the News page, and tagged on the Scanner when it
+   is within a week.
+5. **History.** Once, it fills in up to 30 days of signals from before its first read.
+
 The feed counts as usable only when the crawler's `/api/bot/health` says `ok` and the stored
 snapshot is under 40 minutes old. If the call fails, that counts as not ok.
 
@@ -42,10 +48,13 @@ on the News page.
 
 ## Not done yet, and why
 
-- **Earnings filter.** Earlier research found dip rules do better away from earnings, but the
-  crawler's earnings calendar is not reliable yet (its source is failing, per `BOT_API.md`).
+- **Earnings filter.** Earlier research found dip rules do better away from earnings. The dates
+  are now collected, but the crawler's calendar source is still failing (`earnings_dates_ok` is
+  false), so a missing date proves nothing. Once it reads true, test the filter on the saved
+  decisions, then switch it on.
 - **News in the score, or a news veto.** Needs a few weeks of stored signals, then a test.
 - **Trading the crawler's low-float catalysts.** These are outside the rulebook's universe
   ($1bn+, profitable, $10m a day traded) and would be a new strategy. The crawler's own
-  `outcomes` table is the first evidence to watch; it started on 3 December 2026.
+  `outcomes` table is the first evidence to watch; it started on 3 December 2026. Its
+  `daily_by_label` rows for `large` companies are the ones that apply to the bot's universe.
 - **Evening review.** Reading the `news` notes and the crawler's `outcomes` in the post-day analysis.

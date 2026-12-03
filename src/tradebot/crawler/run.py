@@ -7,7 +7,8 @@ or change a trade.
 Writes under <state>/crawler/:
   state.json                  next_after (the crawler's bookmark, so no signal is read twice)
   days/<date>/signals.jsonl   every signal, as the crawler sent it, by New York date first seen
-  latest.json                 health, market backdrop, themes, watchlist, outcomes, shape problems
+  latest.json                 health, market backdrop, themes, watchlist, outcomes, earnings dates,
+                              shape problems
 
 Usage:
   python -m tradebot.crawler.run --state paper-log            one pass
@@ -27,6 +28,9 @@ from tradebot.crawler.client import Crawler, CrawlerError, missing
 
 NY = "America/New_York"
 OUTCOMES_EVERY_H = 6
+EARNINGS_EVERY_H = 3
+BACKFILL_DAYS = 30          # one-off: history from before the bot's first read (the crawler allows 30 days)
+BACKFILL_PAGES = 15         # per pass, so a long history spreads over a few passes
 
 
 def _load(f: Path, default):
@@ -36,7 +40,47 @@ def _load(f: Path, default):
         return default
 
 
-def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded=()) -> dict:
+def _store(root: Path, sigs: list[dict], now: pd.Timestamp) -> None:
+    for s in sigs:
+        try:
+            day = pd.Timestamp(s["first_seen_at"]).tz_convert(NY).date().isoformat()
+        except (KeyError, ValueError, TypeError):
+            day = now.tz_convert(NY).date().isoformat()
+        d = root / "days" / day
+        d.mkdir(parents=True, exist_ok=True)
+        with open(d / "signals.jsonl", "a") as fh:
+            fh.write(json.dumps(s, separators=(",", ":")) + "\n")
+
+
+def _first_stored_id(root: Path) -> int | None:
+    ids = []
+    for f in (root / "days").glob("*/signals.jsonl") if (root / "days").exists() else []:
+        for line in f.read_text().splitlines():
+            try:
+                ids.append(int(json.loads(line)["id"]))
+            except (ValueError, KeyError, TypeError):
+                continue
+    return min(ids) if ids else None
+
+
+def backfill(root: Path, cr: Crawler, st: dict, now: pd.Timestamp) -> int:
+    """Fill in up to 30 days of signals from before the first read. Resumes over passes; runs to done once."""
+    if st.get("backfill") == "done":
+        return 0
+    stop = st.get("backfill_stop") or _first_stored_id(root)
+    if stop is None:                       # nothing stored yet: the normal read will start the history
+        return 0
+    st["backfill_stop"] = stop
+    since = (now - pd.Timedelta(days=BACKFILL_DAYS)).isoformat()
+    sigs, nxt, more = cr.signals(st.get("backfill_after"), max_pages=BACKFILL_PAGES, since=since, stop_at=stop)
+    _store(root, sigs, now)
+    st["backfill_after"] = nxt
+    if not more:
+        st["backfill"] = "done"
+    return len(sigs)
+
+
+def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded=(), universe=()) -> dict:
     """Fetch, store, and return the snapshot written to latest.json."""
     now = now or pd.Timestamp.now(tz="UTC")
     root = state / "crawler"
@@ -45,7 +89,8 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
     prev = _load(root / "latest.json", {})
     snap = dict(fetched_at=now.isoformat(), configured=cr.configured, health=None, market=prev.get("market"),
                 themes=prev.get("themes"), watchlist=prev.get("watchlist"), outcomes=prev.get("outcomes"),
-                outcomes_at=prev.get("outcomes_at"), new_signals=0, errors=[], shape_problems=[])
+                outcomes_at=prev.get("outcomes_at"), earnings=prev.get("earnings"), earnings_at=prev.get("earnings_at"),
+                new_signals=0, backfilled=0, errors=[], shape_problems=[])
     if not cr.configured:
         snap["health"] = {"ok": False, "reasons": ["CRAWLER_BOT_TOKEN is not set"], "collectors": []}
         (root / "latest.json").write_text(json.dumps(snap, indent=1))
@@ -58,19 +103,18 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
         sigs, nxt, more = cr.signals(st.get("next_after"))
         for s in sigs:
             probs.update(missing("signal", s))
-            try:
-                day = pd.Timestamp(s["first_seen_at"]).tz_convert(NY).date().isoformat()
-            except (KeyError, ValueError, TypeError):
-                day = now.tz_convert(NY).date().isoformat()
-            d = root / "days" / day
-            d.mkdir(parents=True, exist_ok=True)
-            with open(d / "signals.jsonl", "a") as fh:
-                fh.write(json.dumps(s, separators=(",", ":")) + "\n")
+        _store(root, sigs, now)
         st.update(next_after=nxt, last_ok_at=now.isoformat())
         snap.update(new_signals=len(sigs), more=more)
         (root / "state.json").write_text(json.dumps(st, indent=1))      # the bookmark, straight after the signals
     except CrawlerError as e:
         snap["errors"].append(str(e))
+    try:
+        snap["backfilled"] = backfill(root, cr, st, now)
+    except CrawlerError as e:
+        snap["errors"].append(f"backfill: {e}")
+    snap["backfill"] = st.get("backfill") or "in progress"
+    (root / "state.json").write_text(json.dumps(st, indent=1))
 
     def grab(name, call, kind):
         try:
@@ -90,15 +134,22 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
         # stocks the bot must never trade never appear as candidates anywhere
         wl["items"] = [it for it in wl["items"] if isinstance(it, dict) and it.get("ticker") not in set(excluded)]
         wl["count"] = len(wl["items"])
-    try:
-        last = pd.Timestamp(snap["outcomes_at"])
-        stale = pd.isna(last) or last < now - pd.Timedelta(hours=OUTCOMES_EVERY_H)     # never fetched = stale
-    except (ValueError, TypeError):
-        stale = True
-    if stale:
+    def due(key: str, hours: float) -> bool:
+        try:
+            last = pd.Timestamp(snap[key])
+            return bool(pd.isna(last) or last < now - pd.Timedelta(hours=hours))     # never fetched = due
+        except (ValueError, TypeError):
+            return True
+
+    if due("outcomes_at", OUTCOMES_EVERY_H):
         grab("outcomes", cr.outcomes, "outcomes")
         if not any("outcomes" in e for e in snap["errors"]):
             snap["outcomes_at"] = now.isoformat()
+    syms = sorted(set(universe) - set(excluded))
+    if syms and due("earnings_at", EARNINGS_EVERY_H):
+        grab("earnings", lambda: cr.earnings(syms), "earnings")
+        if not any("earnings" in e for e in snap["errors"]):
+            snap["earnings_at"] = now.isoformat()
     snap["shape_problems"] = sorted(probs)
     (root / "latest.json").write_text(json.dumps(snap, indent=1))
     return snap
@@ -115,7 +166,8 @@ def smoke(cr: Crawler, symbol: str = "AAPL") -> int:
     for c in h.get("collectors") or []:
         print(f"  collector {c.get('name')}: {c.get('status')} (age {c.get('age_minutes')} min)")
     calls = [("signals", lambda: cr.get("/api/bot/signals", limit=5)), ("watchlist", cr.watchlist), ("market", cr.market),
-             ("themes", cr.themes), ("outcomes", cr.outcomes), ("ticker", lambda: cr.ticker(symbol))]
+             ("themes", cr.themes), ("outcomes", cr.outcomes), ("earnings", lambda: cr.earnings([symbol])),
+             ("ticker", lambda: cr.ticker(symbol))]
     for kind, call in calls:
         try:
             body = call()
@@ -132,7 +184,8 @@ def smoke(cr: Crawler, symbol: str = "AAPL") -> int:
                 miss += [m for m in missing("watch_item", it) if m not in miss]
         size = {"signals": lambda b: len(b.get("signals") or []), "watchlist": lambda b: b.get("count"),
                 "market": lambda b: b.get("regime"), "themes": lambda b: b.get("hot"),
-                "outcomes": lambda b: len(b.get("by_label") or []), "ticker": lambda b: b.get("ticker")}[kind](body)
+                "outcomes": lambda b: len(b.get("by_label") or []), "ticker": lambda b: b.get("ticker"),
+                "earnings": lambda b: f"complete={b.get('complete')}, {len(b.get('items') or [])} dates"}[kind](body)
         print(f"{kind}: {'OK' if not miss else 'MISSING ' + ', '.join(miss)} ({size})")
         bad += bool(miss)
     print("Smoke test passed: the feed matches BOT_API.md." if not bad else
@@ -149,9 +202,14 @@ def main() -> int:
     cr = Crawler()
     if a.smoke:
         return smoke(cr, a.symbol)
-    snap = one_pass(Path(a.state), cr, excluded=load_rulebook()["universe"]["excluded_symbols"])
+    try:
+        from tradebot.paper.scores import universe
+        uni = universe()
+    except Exception:  # noqa: BLE001 - no stock list just means no earnings dates this pass
+        uni = []
+    snap = one_pass(Path(a.state), cr, excluded=load_rulebook()["universe"]["excluded_symbols"], universe=uni)
     h = snap["health"] or {}
-    print(f"crawler: ok={h.get('ok')} new signals={snap['new_signals']} errors={snap['errors']} "
+    print(f"crawler: ok={h.get('ok')} new signals={snap['new_signals']} backfilled={snap['backfilled']} errors={snap['errors']} "
           f"shape problems={snap['shape_problems']} reasons={h.get('reasons')}")
     return 0        # collecting news must never fail the trading job
 

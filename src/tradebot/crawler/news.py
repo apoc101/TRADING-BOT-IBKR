@@ -33,7 +33,12 @@ def read_signals(root: Path, now: pd.Timestamp, days: int = 7) -> list[dict]:
                     out.append(s)
             except (ValueError, KeyError, TypeError):
                 continue
-    return out
+    seen, uniq = set(), []                 # history filled in later lands out of order, and may repeat an id
+    for s in sorted(out, key=lambda x: (x.get("id") or 0)):
+        if s.get("id") not in seen:
+            seen.add(s.get("id"))
+            uniq.append(s)
+    return uniq
 
 
 def feed_state(root: Path, now: pd.Timestamp) -> dict:
@@ -52,6 +57,29 @@ def feed_state(root: Path, now: pd.Timestamp) -> dict:
     if not h.get("ok"):
         return dict(ok=False, why="; ".join(map(str, h.get("reasons") or ["crawler reports not ok"]))[:200], age_minutes=round(age))
     return dict(ok=True, why=None, age_minutes=round(age))
+
+
+def earnings(root: Path, now: pd.Timestamp) -> dict:
+    """Upcoming earnings dates the crawler holds: {dates_ok, by_symbol: {SYM: {date, time_of_day, days_away}}}.
+
+    dates_ok is true only when the crawler says its earnings calendar is loading (health.earnings_dates_ok
+    and the list's own `complete`). When false, a stock with no date here may still have earnings coming.
+    """
+    try:
+        j = json.loads((root / "latest.json").read_text())
+    except (ValueError, OSError):
+        return dict(dates_ok=False, by_symbol={})
+    e, today = j.get("earnings") or {}, now.tz_convert(NY).date()
+    by = {}
+    for it in e.get("items") or []:
+        try:
+            away = (pd.Timestamp(it["date"]).date() - today).days
+        except (KeyError, ValueError, TypeError):
+            continue
+        if away >= 0 and (it["ticker"] not in by or away < by[it["ticker"]]["days_away"]):
+            by[it["ticker"]] = dict(date=it["date"], time_of_day=it.get("time_of_day") or "unknown", days_away=away)
+    ok = bool(e.get("complete")) and bool((j.get("health") or {}).get("earnings_dates_ok"))
+    return dict(dates_ok=ok, by_symbol=by)
 
 
 def tags(root: Path, now: pd.Timestamp, symbols=None) -> dict[str, dict]:
