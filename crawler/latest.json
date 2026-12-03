@@ -1,0 +1,439 @@
+{
+ "fetched_at": "2026-12-03T20:32:13.600180+00:00",
+ "configured": true,
+ "health": {
+  "ok": true,
+  "reasons": [],
+  "generated_at": "2026-12-03T20:32:13.918Z",
+  "last_tick_at": "2026-12-03T20:30:25.075Z",
+  "session_open": true,
+  "paused": false,
+  "collectors": [
+   {
+    "name": "sec-feed",
+    "status": "ok",
+    "last_ok_at": "2026-12-03T20:30:25.075Z",
+    "age_minutes": 2,
+    "max_age_minutes": 20,
+    "last_error": null
+   },
+   {
+    "name": "news-prnewswire",
+    "status": "ok",
+    "last_ok_at": "2026-12-03T20:26:25.019Z",
+    "age_minutes": 6,
+    "max_age_minutes": 20,
+    "last_error": null
+   },
+   {
+    "name": "news-businesswire",
+    "status": "ok",
+    "last_ok_at": "2026-12-03T20:28:25.013Z",
+    "age_minutes": 4,
+    "max_age_minutes": 20,
+    "last_error": null
+   },
+   {
+    "name": "movers",
+    "status": "ok",
+    "last_ok_at": "2026-12-03T20:06:25.011Z",
+    "age_minutes": 26,
+    "max_age_minutes": 30,
+    "last_error": "Alpaca movers returned HTTP 429: {\"message\": \"too many requests.\"}\n"
+   }
+  ]
+ },
+ "market": {
+  "generated_at": "2026-12-03T20:32:14.844Z",
+  "date": "2026-12-03",
+  "regime": "unknown",
+  "indexes": [
+   {
+    "symbol": "SPY",
+    "bars": 0,
+    "as_of": null,
+    "close": null,
+    "change_1d": null,
+    "change_5d": null,
+    "vs_average": null
+   },
+   {
+    "symbol": "QQQ",
+    "bars": 0,
+    "as_of": null,
+    "close": null,
+    "change_1d": null,
+    "change_5d": null,
+    "vs_average": null
+   },
+   {
+    "symbol": "IWM",
+    "bars": 0,
+    "as_of": null,
+    "close": null,
+    "change_1d": null,
+    "change_5d": null,
+    "vs_average": null
+   }
+  ],
+  "movers_today": {
+   "up_10": 33,
+   "up_25": 33,
+   "up_50": 12,
+   "up_100": 5,
+   "low_float": 3
+  }
+ },
+ "themes": {
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T20:32:15.088Z",
+  "movers": 33,
+  "hot": [
+   "quantum",
+   "biotech"
+  ],
+  "themes": [
+   {
+    "theme": "quantum",
+    "movers": 5,
+    "hot": true,
+    "avg_percent_change": 53.8,
+    "low_float": 0,
+    "tickers": [
+     {
+      "ticker": "QXL",
+      "percent_change": 112,
+      "low_float": false
+     },
+     {
+      "ticker": "ARQQ",
+      "percent_change": 53,
+      "low_float": false
+     },
+     {
+      "ticker": "QNC",
+      "percent_change": 37,
+      "low_float": false
+     },
+     {
+      "ticker": "QPUX",
+      "percent_change": 34,
+      "low_float": false
+     },
+     {
+      "ticker": "XQTM",
+      "percent_change": 33,
+      "low_float": false
+     }
+    ]
+   },
+   {
+    "theme": "biotech",
+    "movers": 3,
+    "hot": true,
+    "avg_percent_change": 32.7,
+    "low_float": 0,
+    "tickers": [
+     {
+      "ticker": "BKYI",
+      "percent_change": 34,
+      "low_float": false
+     },
+     {
+      "ticker": "BIAF",
+      "percent_change": 32,
+      "low_float": false
+     },
+     {
+      "ticker": "PDSB",
+      "percent_change": 32,
+      "low_float": false
+     }
+    ]
+   },
+   {
+    "theme": "other",
+    "movers": 25,
+    "hot": false,
+    "avg_percent_change": 60.3,
+    "low_float": 3,
+    "tickers": [
+     {
+      "ticker": "INV",
+      "percent_change": 306,
+      "low_float": false
+     },
+     {
+      "ticker": "CCTG",
+      "percent_change": 113,
+      "low_float": false
+     },
+     {
+      "ticker": "FGL",
+      "percent_change": 109,
+      "low_float": false
+     },
+     {
+      "ticker": "AUID",
+      "percent_change": 107,
+      "low_float": false
+     },
+     {
+      "ticker": "LICN",
+      "percent_change": 64,
+      "low_float": false
+     },
+     {
+      "ticker": "QCLS",
+      "percent_change": 60,
+      "low_float": true
+     },
+     {
+      "ticker": "QNTU",
+      "percent_change": 57,
+      "low_float": false
+     },
+     {
+      "ticker": "WQEY",
+      "percent_change": 53,
+      "low_float": false
+     },
+     {
+      "ticker": "CYAB",
+      "percent_change": 51,
+      "low_float": false
+     },
+     {
+      "ticker": "LINK",
+      "percent_change": 51,
+      "low_float": true
+     },
+     {
+      "ticker": "IONL",
+      "percent_change": 43,
+      "low_float": false
+     },
+     {
+      "ticker": "IONX",
+      "percent_change": 43,
+      "low_float": false
+     },
+     {
+      "ticker": "IONC",
+      "percent_change": 42,
+      "low_float": false
+     },
+     {
+      "ticker": "SGLY",
+      "percent_change": 38,
+      "low_float": true
+     },
+     {
+      "ticker": "GP",
+      "percent_change": 35,
+      "low_float": false
+     },
+     {
+      "ticker": "MSTZ",
+      "percent_change": 35,
+      "low_float": false
+     },
+     {
+      "ticker": "ZECX",
+      "percent_change": 35,
+      "low_float": false
+     },
+     {
+      "ticker": "RGTX",
+      "percent_change": 34,
+      "low_float": false
+     },
+     {
+      "ticker": "SMST",
+      "percent_change": 34,
+      "low_float": false
+     },
+     {
+      "ticker": "SMX",
+      "percent_change": 34,
+      "low_float": false
+     },
+     {
+      "ticker": "GIXI",
+      "percent_change": 33,
+      "low_float": false
+     },
+     {
+      "ticker": "PALU",
+      "percent_change": 33,
+      "low_float": false
+     },
+     {
+      "ticker": "RGTU",
+      "percent_change": 33,
+      "low_float": false
+     },
+     {
+      "ticker": "SLGB",
+      "percent_change": 33,
+      "low_float": false
+     },
+     {
+      "ticker": "GOVX",
+      "percent_change": 32,
+      "low_float": false
+     }
+    ]
+   }
+  ]
+ },
+ "watchlist": {
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T20:32:15.446Z",
+  "count": 11,
+  "items": [
+   {
+    "rank": 1,
+    "ticker": "HHS",
+    "score": 6,
+    "shares": 7454240,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "8-K 1.01",
+      "strength": 2,
+      "title": "HHS 8-K Item 1.01: Entry into a Material Definitive Agreement",
+      "url": "https://www.sec.gov/Archives/edgar/data/45919/000162828026077017/0001628280-26-077017-index.htm"
+     },
+     {
+      "label": "8-K 1.02",
+      "strength": 1,
+      "title": "HHS 8-K Item 1.02: Termination of a Material Definitive Agreement",
+      "url": "https://www.sec.gov/Archives/edgar/data/45919/000162828026077017/0001628280-26-077017-index.htm"
+     },
+     {
+      "label": "8-K 5.02",
+      "strength": 1,
+      "title": "HHS 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+      "url": "https://www.sec.gov/Archives/edgar/data/45919/000162828026077017/0001628280-26-077017-index.htm"
+     }
+    ],
+    "move": null,
+    "flags": []
+   },
+   {
+    "rank": 2,
+    "ticker": "QCLS",
+    "score": 6,
+    "shares": 8619201,
+    "bucket": "under 10M",
+    "catalysts": [],
+    "move": 60.03,
+    "flags": []
+   },
+   {
+    "rank": 3,
+    "ticker": "GOVX",
+    "score": 5,
+    "shares": 544453,
+    "bucket": "under 10M",
+    "catalysts": [],
+    "move": 31.78,
+    "flags": []
+   },
+   {
+    "rank": 4,
+    "ticker": "BIAF",
+    "score": 5,
+    "shares": 1820006,
+    "bucket": "under 10M",
+    "catalysts": [],
+    "move": 31.61,
+    "flags": []
+   },
+   {
+    "rank": 5,
+    "ticker": "BKYI",
+    "score": 5,
+    "shares": 2035149,
+    "bucket": "under 10M",
+    "catalysts": [],
+    "move": 33.68,
+    "flags": []
+   },
+   {
+    "rank": 6,
+    "ticker": "SGLY",
+    "score": 5,
+    "shares": 5599867,
+    "bucket": "under 10M",
+    "catalysts": [],
+    "move": 38.15,
+    "flags": []
+   },
+   {
+    "rank": 7,
+    "ticker": "BNAI",
+    "score": 5,
+    "shares": 7654882,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "earnings",
+      "strength": 2,
+      "title": "Brand Engagement Network to Host Earnings Conference Call on December 7, 2026",
+      "url": "https://www.prnewswire.com/news-releases/brand-engagement-network-to-host-earnings-conference-call-on-december-7-2026-302957196.html"
+     }
+    ],
+    "move": null,
+    "flags": []
+   },
+   {
+    "rank": 8,
+    "ticker": "LINK",
+    "score": 5,
+    "shares": 15753409,
+    "bucket": "10-20M",
+    "catalysts": [],
+    "move": 50.87,
+    "flags": []
+   },
+   {
+    "rank": 9,
+    "ticker": "AUID",
+    "score": 5,
+    "shares": 16720339,
+    "bucket": "10-20M",
+    "catalysts": [],
+    "move": 107.01,
+    "flags": []
+   },
+   {
+    "rank": 10,
+    "ticker": "QXL",
+    "score": 4,
+    "shares": 22125921,
+    "bucket": "20-50M",
+    "catalysts": [],
+    "move": 112.24,
+    "flags": []
+   },
+   {
+    "rank": 11,
+    "ticker": "CYAB",
+    "score": 4,
+    "shares": 38399374,
+    "bucket": "20-50M",
+    "catalysts": [],
+    "move": 50.68,
+    "flags": []
+   }
+  ]
+ },
+ "outcomes": null,
+ "outcomes_at": null,
+ "new_signals": 23,
+ "errors": [],
+ "shape_problems": [],
+ "more": false
+}
