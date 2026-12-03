@@ -356,7 +356,74 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         safety_events=safety_events[-40:], verdict_trades=30, pass_mark_pct=rules.get("pass_marks", {}).get("min_avg_profit_per_trade_pct", 0.5),
         reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
         analysis=read_analysis(state),
+        squeeze=squeeze_block(state, now, live),
     ))
+
+
+def squeeze_block(state: Path, now: pd.Timestamp, live: bool = True) -> dict | None:
+    """The short-after-squeeze paper test (tradebot.squeeze.run): morning scan, two sleeves, borrow log."""
+    root = state / "squeeze"
+    if not root.exists():
+        return None
+    try:
+        cfg = yaml.safe_load(open(ROOT / "config" / "squeeze.yaml"))
+    except OSError:
+        return None
+    st = json.loads((root / "state.json").read_text()) if (root / "state.json").exists() else {"positions": []}
+    tp = root / "trades.csv"
+    tr = pd.read_csv(tp) if tp.exists() and tp.stat().st_size else pd.DataFrame()
+    days = sorted(p.name for p in (root / "days").glob("*") if p.is_dir()) if (root / "days").exists() else []
+    scan, scan_day = None, None
+    for d in reversed(days):
+        f = root / "days" / d / "scan.csv"
+        if f.exists():
+            scan_day = d
+            sv = pd.read_csv(f, keep_default_na=False) if f.stat().st_size > 1 else pd.DataFrame()
+            scan = dict(day=d, as_of=str(sv["as_of_ny"].iloc[0]) if len(sv) and "as_of_ny" in sv else None, rows=[
+                dict(s=r.symbol, name=str(r.name)[:40], st=r.status, st2=r.status_2day, run=num(r.run_pct, 0), peak=num(r.peak, 4),
+                     peak_date=r.peak_date, dsp=int(r.days_since_peak), last=num(r.last_close, 4), fp=num(r.from_peak_pct, 1),
+                     kept=num(r.kept_of_gain_pct, 0) if str(r.kept_of_gain_pct) != "" else None, dv=num(r.dollar_vol_m, 1),
+                     event=r.event_date, entry=r.entry_date or None, ok=str(r.price_ok) == "True",
+                     sh=str(r.shortable) == "True", etb=str(r.easy_to_borrow) == "True")
+                for r in sv.itertuples()] if len(sv) else [])
+            break
+    # decisions, all days: how often the borrow was there
+    signals, borrow = [], Counter()
+    for d in days:
+        f = root / "days" / d / "events.jsonl"
+        if not f.exists():
+            continue
+        for e in read_events(root / "days" / d):
+            if e["kind"] in ("signal", "benchmark_pick", "entry", "exit", "reject", "unresolved", "error", "market_order"):
+                signals.append({k: e[k] for k in ("at", "kind", "sleeve", "symbol", "decision", "why", "note", "qty", "entry", "stop_price",
+                                                  "exit_date", "exit_price", "exit_reason", "net_usd", "run_pct", "matched_to", "how",
+                                                  "shortable", "easy_to_borrow", "side", "status", "stop_pct") if e.get(k) is not None})
+            if e["kind"] == "signal":
+                borrow["shorted" if e.get("decision") == "short" else reason_key(e.get("why"))] += 1
+    sleeves = {}
+    for name, sc in cfg["sleeves"].items():
+        t = tr[tr["sleeve"] == name] if len(tr) else tr
+        net = t["net_usd"].astype(float) if len(t) else pd.Series(dtype=float)
+        val = (t["entry_price"].astype(float) * t["qty"].astype(float)) if len(t) else pd.Series(dtype=float)
+        sleeves[name] = dict(start=sc["start_balance_usd"], balance=round(sc["start_balance_usd"] + float(net.sum()), 2),
+                             trades=int(len(t)), wins=int((net > 0).sum()),
+                             avg_pct=num(float((net / val).mean() * 100), 2) if len(t) else None,
+                             borrow=num(float(t["borrow_usd"].astype(float).sum()), 2) if len(t) else 0,
+                             open=sum(p["sleeve"] == name for p in st.get("positions", [])))
+    pos = st.get("positions", [])
+    px = latest_prices(sorted({p["symbol"] for p in pos})) if live and pos else {}
+    pos_out = [dict(sleeve=p["sleeve"], symbol=p["symbol"], qty=p["qty"], entry=p["entry"], stop=p["stop_price"],
+                    entry_date=p["entry_date"], exit_date=p["exit_date"], run=p.get("run_pct"), matched_to=p.get("matched_to"),
+                    last=px.get(p["symbol"]), unrealised_usd=None if px.get(p["symbol"]) is None else round((p["entry"] - px[p["symbol"]]) * p["qty"], 2),
+                    unrealised_pct=None if px.get(p["symbol"]) is None else round((1 - px[p["symbol"]] / p["entry"]) * 100, 2))
+               for p in pos]
+    trades = [clean(dict(r._asdict())) for r in tr.drop(columns=[c for c in tr.columns if c.startswith("_")]).itertuples(index=False)] if len(tr) else []
+    t, tc = cfg["trade"], cfg["stall"]
+    return clean(dict(scan=scan, scan_day=scan_day, sleeves=sleeves, positions=pos_out, trades=trades[-100:],
+                      feed=signals[-80:], borrow=dict(borrow.most_common()),
+                      rules=dict(days=tc["days_without_new_high"], compare_days=tc["compare_days"], min_run_pct=round(cfg["find"]["min_run"] * 100),
+                                 min_price=cfg["find"]["min_price"], hold_days=t["hold_days"], stop_cap_pct=t["stop_cap_pct"],
+                                 size_pct=t["size_pct_of_balance"], max_open=t["max_open"], borrow_rate=t["borrow_rate_pct_year"])))
 
 
 def read_analysis(state: Path) -> dict | None:

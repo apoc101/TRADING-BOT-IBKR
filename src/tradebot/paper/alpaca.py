@@ -56,6 +56,15 @@ class Alpaca:
     def positions(self) -> list[dict]:
         return self._req("GET", f"{TRADE}/positions")
 
+    def assets(self, status: str = "active") -> list[dict]:
+        return self._req("GET", f"{TRADE}/assets", params={"status": status, "asset_class": "us_equity"})
+
+    def asset(self, symbol: str) -> dict:
+        return self._req("GET", f"{TRADE}/assets/{symbol}")
+
+    def calendar(self, start: str, end: str) -> list[dict]:
+        return self._req("GET", f"{TRADE}/calendar", params={"start": start, "end": end})
+
     def order(self, order_id: str) -> dict:
         return self._req("GET", f"{TRADE}/orders/{order_id}")
 

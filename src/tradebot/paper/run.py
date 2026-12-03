@@ -241,6 +241,9 @@ class Trader:
             return "already traded today"
         if any(p["symbol"] == sym for p in self.st["positions"]):
             return "symbol already held by a sleeve"
+        sq = self.state / "squeeze" / "state.json"                    # the short-after-squeeze paper test
+        if sq.exists() and any(p["symbol"] == sym for p in json.loads(sq.read_text()).get("positions", [])):
+            return "symbol held short by the squeeze test"
         why, _ = self.limits(sleeve)
         if why:
             return why

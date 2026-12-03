@@ -1,0 +1,41 @@
+# Short-after-squeeze rule (research thread "Test shorting after short squeezes", 2 Dec 2026).
+# Backtest 2016-Nov 2026, daily bars, IBKR Tiered fees, 100%/yr borrow: +6.3%/trade 2016-21, +4.4% 2022-26;
+# random shorts on the same days about -0.6% before costs. Report: https://claude.ai/artifact/XyAwN1XMSMGFezUZsqJzvL
+# Paper only: James's IBKR account is a Cash account and cannot short. Alpaca paper charges no borrow,
+# so the modelled borrow fee below is deducted from every closed trade, like the IBKR fees.
+
+sleeves:
+  squeeze:                     # the rule
+    start_balance_usd: 2500    # IBKR needs about $2,000 for a margin account, so the test starts at $2,500
+  squeeze_random:              # matched benchmark: random liquid stock shorted the same morning, same size, stop % and exit day
+    start_balance_usd: 2500
+
+find:
+  lookback_days: 10            # run measured against the lowest close of the previous 10 trading days
+  event_run: 1.0               # an event starts the first day the close is 2x that low (+100%)...
+  min_run: 2.0                 # ...and only counts if that day's close is 3x the low (+200%)
+  min_dollar_volume: 5000000   # traded on the event day
+  min_price: 3.0               # last close, real (unadjusted) price
+  event_gap_days: 30           # one event per stock per 30 trading days
+  history_days: 120            # calendar days of daily bars fetched each morning
+
+stall:
+  days_without_new_high: 3     # James's idea: short once the pop has stalled. 3 tested best; 2 shown on the scan for comparison
+  compare_days: 2
+  keep_half_of_gain: 0.5       # cancel if the close falls below base + 50% of the run before the stall completes
+  max_wait_days: 60
+
+trade:
+  size_pct_of_balance: 10
+  max_open: 4
+  stop_above_peak_pct: 2       # stop just above the run's highest high...
+  stop_cap_pct: 50             # ...but never more than 50% above entry
+  min_stop_pct: 5
+  hold_days: 10                # trading days including the entry day; cover at the 15:45 pass of day 10
+  entry_until_minute: 60       # only short in the first hour after the open (the backtest used the open)
+  borrow_rate_pct_year: 100    # modelled borrow fee, charged per calendar day held
+  limit_buffer_pct: 0.1
+  quote_max_age_s: 60
+  quote_max_spread_pct: 2.0
+  fill_wait_s: 30
+  use_rulebook_drawdown_limits: true   # 5% bad week, 10% pause, 15% stop (the daily 2% open-risk halt can't fit 50% stops)

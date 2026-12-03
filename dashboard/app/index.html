@@ -210,10 +210,11 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     scanner: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     trades: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>',
     scoring: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+    shorts: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>',
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
-  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
-  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today" };
+  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["shorts", "Squeeze shorts", "Shorts"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
+  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch" };
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
 
   // ---------- loading ----------
@@ -613,6 +614,55 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     </div>`;
   }
 
+  // ---------- squeeze shorts: the short-after-squeeze paper test ----------
+  function shorts(d) {
+    const q = d.squeeze;
+    const sub = "Stocks that tripled in 10 days, shorted once the pop stalls · paper only on Alpaca";
+    if (!q) return header("Squeeze shorts", sub, d) + `<div class="banner sample">No data yet. The first morning scan runs on the first bot run after the US open (about 2:31 PM UK).</div>`;
+    const r = q.rules, rows = q.scan?.rows || [], a = q.sleeves.squeeze, b = q.sleeves.squeeze_random;
+    const ST = { signal: ["up", "Short signal today"], stalling: ["botc", "Stalling"], running: ["warn", "Still running"], entered: ["muted", "Signal came earlier"], "gave back": ["muted", "Gave back half: no trade"] };
+    const stTxt = (x) => {
+      const [c, t] = ST[x.st] || ["muted", x.st];
+      const extra = x.st === "stalling" ? ` · day ${x.dsp} of ${r.days} with no new high` : x.st === "running" ? " · new high on the last day" : x.st === "entered" && x.entry ? ` · ${day(x.entry, { day: "numeric", month: "short" })}` : "";
+      return `<span class="${c}" style="${x.st === "signal" ? "font-weight:600" : ""}">${t}${extra}</span>`;
+    };
+    const s2 = (x) => x.st2 === "signal" ? `<span class="up">signal today</span>` : x.st2 === "entered" && x.st !== "entered" ? `<span class="muted">already signalled</span>` : `<span class="muted">${esc(x.st2)}</span>`;
+    const bor = (x) => x.etb ? `<span class="up">Easy</span>` : x.sh ? `<span class="warn">Hard</span>` : `<span class="down">None</span>`;
+    const sets = { watch: (x) => ["signal", "stalling", "running"].includes(x.st), entered: (x) => x.st === "entered", gave: (x) => x.st === "gave back", all: () => true };
+    const key = sets[ui.sq] ? ui.sq : "watch", show = rows.filter(sets[key]);
+    const chips = [["watch", "Signal, stalling, running"], ["entered", "Signalled earlier"], ["gave", "Gave back"], ["all", "All"]];
+    const kpi = (lbl, s) => `<div class="card kpi"><span class="lbl">${lbl}</span><b class="${cls(s.balance - s.start)}">${money(s.balance)}</b><small>${s.trades} closed · ${s.open} open${s.avg_pct != null ? " · avg " + pct(s.avg_pct) : ""}</small></div>`;
+    const pos = q.positions || [];
+    const borrowTotal = Object.values(q.borrow || {}).reduce((x, y) => x + y, 0);
+    const sigs = rows.filter((x) => x.st === "signal");
+    return header("Squeeze shorts", sub, d) + `
+    <section class="kpis" aria-label="Squeeze test">
+      ${kpi("Rule, paper", a)}${kpi("Random shorts, paper", b)}
+      <div class="card kpi"><span class="lbl">Signals today</span><b>${sigs.length}</b><small>${sigs.filter((x) => x.ok).length} at $${r.min_price}+ · scan ${q.scan?.as_of ? esc(q.scan.as_of.slice(5)) + " NY" : "not run yet"}</small></div>
+      <div class="card kpi"><span class="lbl">Borrow available</span><b>${borrowTotal ? Math.round((q.borrow.shorted || 0) / borrowTotal * 100) + "%" : "–"}</b><small>of ${borrowTotal} signal${borrowTotal === 1 ? "" : "s"} could be shorted</small></div>
+    </section>
+    <section class="card"><div class="ch"><h2>Run-ups being watched</h2><span>daily bars to the last close · ${rows.length} stocks</span></div>
+      <div class="chips" role="group" aria-label="Filter">${chips.map(([k, l]) => `<button class="chip" type="button" data-set="sq:${k}" aria-pressed="${key === k}">${l} ${rows.filter(sets[k]).length}</button>`).join("")}</div>
+      <div class="tw"><table><thead><tr><th>Stock</th><th>Run</th><th>Peak</th><th>Last close</th><th>From peak</th><th>Status (${r.days}-day rule)</th><th>${r.compare_days}-day rule</th><th>Borrow</th></tr></thead><tbody>${show.map((x) =>
+        `<tr><td class="s">${esc(x.s)}${x.ok ? "" : ` <small class="muted">under $${r.min_price}</small>`}</td><td class="num">+${x.run}%</td><td class="num">$${x.peak} <small class="muted">${day(x.peak_date, { day: "numeric", month: "short" })}</small></td><td class="num">$${x.last}</td><td class="num ${cls(x.fp)}">${pct(x.fp, 1)}</td><td style="white-space:normal">${stTxt(x)}</td><td>${s2(x)}</td><td>${bor(x)}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">None in this group today.</td></tr>`}</tbody></table></div>
+      <span class="note">A stock joins the list when it closes at 3× its lowest close of the previous 10 days with $5m+ traded. The rule shorts at the open after ${r.days} days with no new high, if the stock still holds half its gain and costs $${r.min_price}+. Stop just above the peak, never more than ${r.stop_cap_pct}% above entry. Cover on trading day ${r.hold_days}. ${r.size_pct}% of the balance per trade, ${r.max_open} open at most. The ${r.compare_days}-day column is for comparison only (it tested weaker). Borrow is Alpaca's flag today: paper can only short "Easy" stocks. IBKR's list may differ.</span></section>
+    <div class="cols">
+      <section class="card"><div class="ch"><h2>Open shorts</h2><span>prices up to 15 min old</span></div>
+        ${pos.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Short at</th><th>Now</th><th>P&amp;L</th><th>Stop</th><th>Covers</th></tr></thead><tbody>${pos.map((p) =>
+          `<tr><td class="s">${esc(p.symbol)}${p.sleeve === "squeeze_random" ? ` <small>random</small>` : ""}</td><td class="num">$${p.entry}</td><td class="num">${p.last != null ? "$" + p.last : "–"}</td><td class="num ${cls(p.unrealised_usd)}">${money(p.unrealised_usd, true)}</td><td class="num">$${p.stop}</td><td class="num">${day(p.exit_date, { day: "numeric", month: "short" })}</td></tr>`).join("")}</tbody></table></div>`
+          : `<p class="empty">No open shorts.</p>`}</section>
+      <section class="card"><div class="ch"><h2>Why signals weren't shorted</h2><span>all days</span></div>${whyBars(q.borrow)}</section>
+    </div>
+    <section class="card"><div class="ch"><h2>Closed shorts</h2><span>after IBKR fees and ${r.borrow_rate}%/yr modelled borrow</span></div>
+      ${(q.trades || []).length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Sleeve</th><th>Short</th><th>Cover</th><th>Days</th><th>Reason</th><th>Borrow</th><th>Net</th></tr></thead><tbody>${q.trades.slice().reverse().map((t) =>
+        `<tr><td class="s">${esc(t.symbol)}</td><td>${t.sleeve === "squeeze" ? "Rule" : "Random"}</td><td class="num">$${t.entry_price} <small class="muted">${day(t.entry_date, { day: "numeric", month: "short" })}</small></td><td class="num">$${t.exit_price}</td><td class="num">${t.days_held}</td><td>${esc(t.exit_reason)}</td><td class="num">${money(t.borrow_usd)}</td><td class="num ${cls(t.net_usd)}">${money(t.net_usd, true)}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">No closed shorts yet. Each one is held up to ${r.hold_days} trading days.</p>`}</section>
+    <section class="card"><div class="ch"><h2>Decision log</h2><span>times UK</span></div>
+      ${(q.feed || []).length ? `<div class="tw"><table><thead><tr><th>Time</th><th>What</th><th>Stock</th><th>Detail</th></tr></thead><tbody>${q.feed.slice().reverse().slice(0, 40).map((e) =>
+        `<tr><td class="num muted">${dhm(e.at)}</td><td>${esc(e.kind === "signal" ? (e.decision === "short" ? "Signal, shorted" : "Signal, skipped") : e.kind === "benchmark_pick" ? "Random pick" : cap(e.kind.replace("_", " ")))}</td><td class="s">${esc(e.symbol || "–")}${e.sleeve === "squeeze_random" ? ` <small>random</small>` : ""}</td><td style="white-space:normal">${esc(e.why || e.note || (e.kind === "signal" ? `Run +${e.run_pct}%, Alpaca has shares to borrow` : e.kind === "entry" ? `${e.qty} shares at $${e.entry}, stop $${e.stop_price}, covers ${e.exit_date}` : e.kind === "exit" ? `${e.exit_reason} at $${e.exit_price}, net ${money(e.net_usd, true)}` : e.how || e.status || ""))}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">Nothing yet. Signals are acted on in the first hour after the US open.</p>`}</section>`;
+  }
+
   // ---------- render ----------
   function render(warning) {
     const v = view(), d = data;
@@ -620,7 +670,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     $("#nav").innerHTML = VIEWS.map((x) => link(x, false)).join("");
     $("#tabs").innerHTML = VIEWS.map((x) => link(x, true)).join("");
     if (!d) return;
-    const body = { overview, scanner, trades, scoring, safety }[v](d);
+    const body = { overview, scanner, trades, shorts, scoring, safety }[v](d);
     $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + body;
     document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, val] = b.dataset.set.split(":"); ui[k] = val; store.set("ui", JSON.stringify(ui)); render(); }));
   }
