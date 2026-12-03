@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-03T21:21:23.053285+00:00",
+ "generated_at": "2026-12-03T21:31:35.429135+00:00",
  "log_day": "2026-12-03",
  "market": {
   "is_open": false,
@@ -12,6 +12,15 @@
   "last_bar": 24,
   "last_error": null,
   "runs": [
+   {
+    "id": 47207469541,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2026-12-03T21:31:07Z",
+    "updated_at": "2026-12-03T21:31:11Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47207469541"
+   },
    {
     "id": 47200881536,
     "status": "completed",
@@ -182,15 +191,6 @@
     "started_at": "2026-12-03T17:01:57Z",
     "updated_at": "2026-12-03T17:02:34Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47157651093"
-   },
-   {
-    "id": 47154668924,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-03T16:46:56Z",
-    "updated_at": "2026-12-03T16:47:26Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47154668924"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -8099,6 +8099,17 @@
   ],
   "proposals": []
  },
+ "overseer": {
+  "checked_at": null,
+  "mode": null,
+  "status": null,
+  "findings": [],
+  "passes_today": null,
+  "open_trades": null,
+  "halt": {
+   "halted": false
+  }
+ },
  "squeeze": {
   "scan": {
    "day": "2026-12-03",
@@ -8353,12 +8364,12 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-03T20:54:36.386289+00:00",
+  "fetched_at": "2026-12-03T21:31:31.166885+00:00",
   "configured": true,
   "feed": {
    "ok": true,
    "why": null,
-   "age_minutes": 27
+   "age_minutes": 0
   },
   "health": {
    "ok": true,
@@ -8367,29 +8378,29 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 10
+     "age": 11
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 14
+     "age": 3
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 12
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 4
+     "age": 5
     }
    ],
    "supporting": [
     {
      "name": "calendar-earnings",
      "status": "never-succeeded",
-     "error": "Alpha Vantage earnings: no rows"
+     "error": "Alpha Vantage earnings: {}"
     },
     {
      "name": "prices",
@@ -8415,10 +8426,10 @@
   },
   "earnings": {
    "dates_ok": false,
-   "at": null,
+   "at": "2026-12-03T21:31:31.166885+00:00",
    "items": []
   },
-  "backfill": null,
+  "backfill": "done",
   "errors": [],
   "shape_problems": [],
   "market": {
@@ -8454,9 +8465,9 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 36,
-    "up_10": 36,
-    "up_25": 36,
+    "listed": 37,
+    "up_10": 37,
+    "up_25": 37,
     "up_50": 12,
     "up_100": 5,
     "low_float": 4
@@ -8539,8 +8550,8 @@
     },
     {
      "theme": "other",
-     "movers": 27,
-     "avg": 58.2,
+     "movers": 28,
+     "avg": 57.3,
      "low_float": 4,
      "tickers": [
       {
@@ -8609,7 +8620,7 @@
   },
   "watchlist": {
    "date": "2026-12-03",
-   "count": 14,
+   "count": 19,
    "items": [
     {
      "s": "HHS",
@@ -8682,6 +8693,21 @@
      "catalysts": []
     },
     {
+     "s": "COSM",
+     "score": 5,
+     "shares": 5430385,
+     "bucket": "under 10M",
+     "move": null,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "insider buy",
+       "title": "COSM Chief Executive Officer Siokas Grigorios bought 60,219 shares at about $2.74",
+       "url": "https://www.sec.gov/Archives/edgar/data/1474167/000147793226007386/0001477932-26-007386-index.htm"
+      }
+     ]
+    },
+    {
      "s": "SGLY",
      "score": 5,
      "shares": 5599867,
@@ -8739,6 +8765,21 @@
      "catalysts": []
     },
     {
+     "s": "DSS",
+     "score": 4,
+     "shares": 10042518,
+     "bucket": "10-20M",
+     "move": null,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "13D stake",
+       "title": "DSS filed SCHEDULE 13D/A (Chan Heng Fai Ambrose)",
+       "url": "https://www.sec.gov/Archives/edgar/data/771999/000149315226055257/0001493152-26-055257-index.htm"
+      }
+     ]
+    },
+    {
      "s": "QXL",
      "score": 4,
      "shares": 22125921,
@@ -8757,6 +8798,21 @@
      "catalysts": []
     },
     {
+     "s": "ALG",
+     "score": 3,
+     "shares": 12164936,
+     "bucket": "10-20M",
+     "move": null,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "buyback",
+       "title": "ALAMO GROUP INC. ANNOUNCES NEW $100 MILLION SHARE REPURCHASE PROGRAM",
+       "url": "https://www.prnewswire.com/news-releases/alamo-group-inc-announces-new-100-million-share-repurchase-program-302957338.html"
+      }
+     ]
+    },
+    {
      "s": "FMBH",
      "score": 3,
      "shares": 26607197,
@@ -8768,6 +8824,36 @@
        "label": "insider buy",
        "title": "FMBH director Zimmer James Edwin bought 500 shares at about $46.84",
        "url": "https://www.sec.gov/Archives/edgar/data/700565/000070056526000053/0000700565-26-000053-index.htm"
+      }
+     ]
+    },
+    {
+     "s": "RNAC",
+     "score": 3,
+     "shares": 30503005,
+     "bucket": "20-50M",
+     "move": null,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "13D stake",
+       "title": "RNAC filed SCHEDULE 13D/A (Kalayoglu Murat)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1453687/000119312526486940/0001193125-26-486940-index.htm"
+      }
+     ]
+    },
+    {
+     "s": "SHBI",
+     "score": 2,
+     "shares": 33248325,
+     "bucket": "20-50M",
+     "move": null,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "8-K 5.02",
+       "title": "SHBI 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+       "url": "https://www.sec.gov/Archives/edgar/data/1035092/000103509226000066/0001035092-26-000066-index.htm"
       }
      ]
     }
@@ -8803,6 +8889,1226 @@
    "daily_large": []
   },
   "signals": [
+   {
+    "at": "2026-12-03T21:30:25.039Z",
+    "s": "IOT",
+    "label": "earnings",
+    "title": "Samsara Reports Third Quarter Fiscal Year 2027 Financial Results",
+    "url": "http://www.businesswire.com/news/home/20261203344458/en/Samsara-Reports-Third-Quarter-Fiscal-Year-2027-Financial-Results/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0",
+    "source": "news-businesswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:30:25.039Z",
+    "s": "IOT",
+    "label": "earnings",
+    "title": "Demand From Large Customers Across Industries Fuels Samsara Growth",
+    "url": "http://www.businesswire.com/news/home/20261203465233/en/Demand-From-Large-Customers-Across-Industries-Fuels-Samsara-Growth/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0",
+    "source": "news-businesswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:28:25.109Z",
+    "s": "OUT",
+    "label": "investor-event",
+    "title": "OUTFRONT Media to Participate in the UBS Global Media and Communications Conference",
+    "url": "https://www.prnewswire.com/news-releases/outfront-media-to-participate-in-the-ubs-global-media-and-communications-conference-302957341.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:28:25.109Z",
+    "s": "GLTR",
+    "label": "other news",
+    "title": "ABERDEEN INVESTMENTS ANNOUNCES 10-FOR-1 FORWARD SHARE SPLIT OF ABRDN PHYSICAL PRECIOUS METALS BASKET SHARES ETF (GLTR)",
+    "url": "https://www.prnewswire.com/news-releases/aberdeen-investments-announces-10-for-1-forward-share-split-of-abrdn-physical-precious-metals-basket-shares-etf-gltr-302955926.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:28:25.109Z",
+    "s": "WEC",
+    "label": "dividend",
+    "title": "WEC Energy Group announces plan to increase dividend by 7.1 percent",
+    "url": "https://www.prnewswire.com/news-releases/wec-energy-group-announces-plan-to-increase-dividend-by-7-1-percent-302957334.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T21:28:25.109Z",
+    "s": "AMZN",
+    "label": "partnership",
+    "title": "3M expands its collaboration with AWS to scale enterprise AI",
+    "url": "https://www.prnewswire.com/news-releases/3m-expands-its-collaboration-with-aws-to-scale-enterprise-ai-302957339.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 2838124411176,
+    "ins": null,
+    "first": true,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T21:28:25.109Z",
+    "s": "MMM",
+    "label": "partnership",
+    "title": "3M expands its collaboration with AWS to scale enterprise AI",
+    "url": "https://www.prnewswire.com/news-releases/3m-expands-its-collaboration-with-aws-to-scale-enterprise-ai-302957339.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T21:28:25.109Z",
+    "s": "ALG",
+    "label": "buyback",
+    "title": "ALAMO GROUP INC. ANNOUNCES NEW $100 MILLION SHARE REPURCHASE PROGRAM",
+    "url": "https://www.prnewswire.com/news-releases/alamo-group-inc-announces-new-100-million-share-repurchase-program-302957338.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:28:25.109Z",
+    "s": "MDLN",
+    "label": "legal",
+    "title": "Shareholders who lost money in shares of Medline, Inc. (NASDAQ: MDLN) should contact Wolf Haldenstein",
+    "url": "https://www.prnewswire.com/news-releases/shareholders-who-lost-money-in-shares-of-medline-inc-nasdaq-mdln-should-contact-wolf-haldenstein-302957251.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:28:25.109Z",
+    "s": "KD",
+    "label": "other news",
+    "title": "KYNDRYL GRANTS INDUCEMENT EQUITY AWARDS PURSUANT TO NYSE RULE 303A.08",
+    "url": "https://www.prnewswire.com/news-releases/kyndryl-grants-inducement-equity-awards-pursuant-to-nyse-rule-303a08-302957325.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:24:25.030Z",
+    "s": "TRAW",
+    "label": "8-K 5.07",
+    "title": "TRAW 8-K Item 5.07: Submission of Matters to a Vote of Security Holders",
+    "url": "https://www.sec.gov/Archives/edgar/data/1130598/000110465926134301/0001104659-26-134301-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:24:25.030Z",
+    "s": "SKYQ",
+    "label": "small insider buy",
+    "title": "SKYQ Interim CEO, Pres LAUN MARCUS G bought 5,000 shares at about $0.87",
+    "url": "https://www.sec.gov/Archives/edgar/data/1812447/000109690626001925/0001096906-26-001925-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": {
+     "planned_10b5_1": false,
+     "value": 4350,
+     "pct_of_holding": 0.0226
+    },
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:24:25.030Z",
+    "s": "SHBI",
+    "label": "8-K 5.02",
+    "title": "SHBI 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+    "url": "https://www.sec.gov/Archives/edgar/data/1035092/000103509226000066/0001035092-26-000066-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "GLTR",
+    "label": "sec-8k",
+    "title": "GLTR filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1483386/000199937126026924/0001999371-26-026924-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "SGHC",
+    "label": "13D stake",
+    "title": "SGHC filed SCHEDULE 13D/A (Knutsson Ltd)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1878057/000195364326000004/0001953643-26-000004-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "INNV",
+    "label": "sec-8k",
+    "title": "INNV filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1834376/000183437626000059/0001834376-26-000059-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1308569166,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "DIS",
+    "label": "sec-8k",
+    "title": "DIS filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/0001744489-26-000073-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "PATH",
+    "label": "sec-8k",
+    "title": "PATH filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1734722/000173472226000053/0001734722-26-000053-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "IOT",
+    "label": "sec-8k",
+    "title": "IOT filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1642896/000162828026077098/0001628280-26-077098-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "S",
+    "label": "sec-8k",
+    "title": "S filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/0001583708-26-000062-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "GWRE",
+    "label": "sec-8k",
+    "title": "GWRE filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1528396/000152839626000080/0001528396-26-000080-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "AEI",
+    "label": "sec-8k",
+    "title": "AEI filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1750106/000149315226055263/0001493152-26-055263-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 105407699,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "DSS",
+    "label": "13D stake",
+    "title": "DSS filed SCHEDULE 13D/A (Chan Heng Fai Ambrose)",
+    "url": "https://www.sec.gov/Archives/edgar/data/771999/000149315226055257/0001493152-26-055257-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "BSBR",
+    "label": "sec-6k",
+    "title": "BSBR filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1471055/000129281426005456/0001292814-26-005456-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "FACT",
+    "label": "sec-8k",
+    "title": "FACT filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2028935/000121390026126467/0001213900-26-126467-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "RPGL",
+    "label": "sec-6k",
+    "title": "RPGL filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1912884/000121390026126466/0001213900-26-126466-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "VCIG",
+    "label": "shelf/registration",
+    "title": "VCIG filed F-1/A",
+    "url": "https://www.sec.gov/Archives/edgar/data/1930510/000121390026126463/0001213900-26-126463-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [
+     "shelf/registration"
+    ],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "FOFO",
+    "label": "offering",
+    "title": "FOFO filed 424B5",
+    "url": "https://www.sec.gov/Archives/edgar/data/2060083/000121390026126459/0001213900-26-126459-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [
+     "offering"
+    ],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "GCL",
+    "label": "sec-6k",
+    "title": "GCL filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2002045/000121390026126458/0001213900-26-126458-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "FULC",
+    "label": "sec-8k",
+    "title": "FULC filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1680581/000119312526486988/0001193125-26-486988-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 294834319,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "CP",
+    "label": "sec-8k",
+    "title": "CP filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/16875/000119312526486985/0001193125-26-486985-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "ENTA",
+    "label": "sec-8k",
+    "title": "ENTA filed 8-K/A",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177648/000119312526486975/0001193125-26-486975-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 304126440,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "RNTX",
+    "label": "sec-8k",
+    "title": "RNTX filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1420565/000119312526486965/0001193125-26-486965-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "NX",
+    "label": "sec-8k",
+    "title": "NX filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1423221/000117184326007892/0001171843-26-007892-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "ZUMZ",
+    "label": "sec-8k",
+    "title": "ZUMZ filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318008/000117184326007891/0001171843-26-007891-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "BRN",
+    "label": "sec-8k",
+    "title": "BRN filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/10048/000114036126046825/0001140361-26-046825-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "RWT",
+    "label": "sec-8k",
+    "title": "RWT filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/930236/000110465926134335/0001104659-26-134335-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "TPCS",
+    "label": "sec-8k",
+    "title": "TPCS filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1328792/000110465926134332/0001104659-26-134332-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "ATR",
+    "label": "sec-8k",
+    "title": "ATR filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/896622/000110465926134328/0001104659-26-134328-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:20:25.094Z",
+    "s": "PRFX",
+    "label": "13D stake",
+    "title": "PRFX filed SCHEDULE 13D/A (S.H.N. Financial Investments Ltd.)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1801834/000107997326001584/0001079973-26-001584-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:18:25.019Z",
+    "s": "S",
+    "label": "earnings",
+    "title": "SentinelOne Announces Third Quarter Fiscal Year 2027 Financial Results",
+    "url": "http://www.businesswire.com/news/home/20261203542710/en/SentinelOne-Announces-Third-Quarter-Fiscal-Year-2027-Financial-Results/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0",
+    "source": "news-businesswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "BMM",
+    "label": "other news",
+    "title": "Blue Moon Reports Multiple Assays from Bulk Samples at Apex, Initial Positive Ore Sorting Results and Provides Project Update",
+    "url": "https://www.prnewswire.com/news-releases/blue-moon-reports-multiple-assays-from-bulk-samples-at-apex-initial-positive-ore-sorting-results-and-provides-project-update-302957322.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "ISOU",
+    "label": "other news",
+    "title": "IsoEnergy's Strategic Investee DISA Uranium to Repurpose Lisbon Valley Mill Site for First New U.S. Conventional Uranium Processing Facility in 40+ Years; Signs",
+    "url": "https://www.prnewswire.com/news-releases/isoenergys-strategic-investee-disa-uranium-to-repurpose-lisbon-valley-mill-site-for-first-new-us-conventional-uranium-processing-facility-in-40-years-signs-utah-mou-to-advance-facility-and-mine-waste-cleanup-302957319.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "OPRA",
+    "label": "investor-event",
+    "title": "Opera to Participate in Upcoming Investor Conference",
+    "url": "https://www.prnewswire.com/news-releases/opera-to-participate-in-upcoming-investor-conference-302957261.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "SCHL",
+    "label": "earnings",
+    "title": "Scholastic Corporation Announces Date for Second Quarter Fiscal 2027 Earnings Release and Conference Call",
+    "url": "https://www.prnewswire.com/news-releases/scholastic-corporation-announces-date-for-second-quarter-fiscal-2027-earnings-release-and-conference-call-302957330.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "FLO",
+    "label": "leadership-change",
+    "title": "FLOWERS FOODS ANNOUNCES RETIREMENT OF CHIEF BRAND OFFICER",
+    "url": "https://www.prnewswire.com/news-releases/flowers-foods-announces-retirement-of-chief-brand-officer-302957132.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "VEEV",
+    "label": "earnings",
+    "title": "Veeva Announces Fiscal 2027 Third Quarter Results",
+    "url": "https://www.prnewswire.com/news-releases/veeva-announces-fiscal-2027-third-quarter-results-302957283.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "DOCU",
+    "label": "earnings",
+    "title": "Docusign Announces Third Quarter Fiscal 2027 Financial Results; Company Increases Fiscal Year 2027 Guidance for Revenue, ARR and IAM's Percentage of Total ARR",
+    "url": "https://www.prnewswire.com/news-releases/docusign-announces-third-quarter-fiscal-2027-financial-results-company-increases-fiscal-year-2027-guidance-for-revenue-arr-and-iams-percentage-of-total-arr-302957313.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 15157788857,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "MDT",
+    "label": "dividend",
+    "title": "Medtronic announces cash dividend for third quarter of fiscal year 2027",
+    "url": "https://www.prnewswire.com/news-releases/medtronic-announces-cash-dividend-for-third-quarter-of-fiscal-year-2027-302957269.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T21:14:25.088Z",
+    "s": "GWRE",
+    "label": "earnings",
+    "title": "Guidewire Announces First Quarter Fiscal Year 2027 Financial Results",
+    "url": "https://www.prnewswire.com/news-releases/guidewire-announces-first-quarter-fiscal-year-2027-financial-results-302957253.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:12:25.036Z",
+    "s": "MVST",
+    "label": "mover 25%",
+    "title": "MVST up 34% at $0.4372, 385.1M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:10:25.018Z",
+    "s": "COSM",
+    "label": "insider buy",
+    "title": "COSM Chief Executive Officer Siokas Grigorios bought 60,219 shares at about $2.74",
+    "url": "https://www.sec.gov/Archives/edgar/data/1474167/000147793226007386/0001477932-26-007386-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 14879255,
+    "ins": {
+     "planned_10b5_1": false,
+     "value": 165000,
+     "pct_of_holding": 0.0762
+    },
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:10:25.018Z",
+    "s": "BVFL",
+    "label": "insider sell",
+    "title": "BVFL director Crompton William B. III sold 1,000 shares at about $20.80",
+    "url": "https://www.sec.gov/Archives/edgar/data/1302387/000143774926038805/0001437749-26-038805-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 169616434,
+    "ins": {
+     "planned_10b5_1": false,
+     "value": 20800,
+     "pct_of_holding": 0.2599
+    },
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "FIP",
+    "label": "sec-8k",
+    "title": "FIP filed 8-K/A",
+    "url": "https://www.sec.gov/Archives/edgar/data/1899883/000189988326000048/0001899883-26-000048-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 417181532,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "INTR",
+    "label": "sec-6k",
+    "title": "INTR filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000095/0001864163-26-000095-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "BNS",
+    "label": "offering",
+    "title": "BNS filed 424B3",
+    "url": "https://www.sec.gov/Archives/edgar/data/9631/000183988226059398/0001839882-26-059398-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [
+     "offering"
+    ],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "AFJK",
+    "label": "sec-8k",
+    "title": "AFJK filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979005/000149315226055253/0001493152-26-055253-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 37837667,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "MIRA",
+    "label": "sec-8k",
+    "title": "MIRA filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1904286/000149315226055248/0001493152-26-055248-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 7698446,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "GIXI",
+    "label": "sec-6k",
+    "title": "GIXI filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1782265/000149315226055247/0001493152-26-055247-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "IRDM",
+    "label": "sec-8k",
+    "title": "IRDM filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1418819/000141881926000055/0001418819-26-000055-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 4867366262,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "BNGO",
+    "label": "sec-8k",
+    "title": "BNGO filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000062/0001411690-26-000062-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 15387900,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "VEEV",
+    "label": "sec-8k",
+    "title": "VEEV filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/0001393052-26-000046-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "GLXG",
+    "label": "sec-6k",
+    "title": "GLXG filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1905920/000121390026126438/0001213900-26-126438-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "CPAC",
+    "label": "sec-6k",
+    "title": "CPAC filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1221029/000121390026126432/0001213900-26-126432-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "SPRC",
+    "label": "sec-6k",
+    "title": "SPRC filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1611746/000121390026126429/0001213900-26-126429-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "BWLP",
+    "label": "sec-6k",
+    "title": "BWLP filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1649313/000121390026126426/0001213900-26-126426-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "SWBI",
+    "label": "sec-8k",
+    "title": "SWBI filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1092796/000119312526486945/0001193125-26-486945-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "APVO",
+    "label": "offering",
+    "title": "APVO filed 424B4",
+    "url": "https://www.sec.gov/Archives/edgar/data/1671584/000119312526486942/0001193125-26-486942-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [
+     "offering"
+    ],
+    "lc": false,
+    "cap": 1351320,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "RNAC",
+    "label": "13D stake",
+    "title": "RNAC filed SCHEDULE 13D/A (Kalayoglu Murat)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1453687/000119312526486940/0001193125-26-486940-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "ATEN",
+    "label": "sec-8k",
+    "title": "ATEN filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1580808/000119312526486925/0001193125-26-486925-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "BIPH",
+    "label": "sec-6k",
+    "title": "BIPH filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1406234/000110465926134319/0001104659-26-134319-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "LINK",
+    "label": "sec-8k",
+    "title": "LINK filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/828146/000110465926134303/0001104659-26-134303-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 45369818,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "TRAW",
+    "label": "sec-8k",
+    "title": "TRAW filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1130598/000110465926134301/0001104659-26-134301-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "SHBI",
+    "label": "sec-8k",
+    "title": "SHBI filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1035092/000103509226000066/0001035092-26-000066-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T21:06:25.070Z",
+    "s": "TD",
+    "label": "sec-6k",
+    "title": "TD filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000102/0000947263-26-000102-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
    {
     "at": "2026-12-03T20:48:24.993Z",
     "s": "FMBH",
@@ -9304,10 +10610,419 @@
     "ins": null,
     "first": true,
     "ours": false
+   },
+   {
+    "at": "2026-12-03T19:22:25.040Z",
+    "s": "SGLY",
+    "label": "mover 25%",
+    "title": "SGLY up 38% at $4.49, 5.6M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:22:25.040Z",
+    "s": "CYAB",
+    "label": "mover 50%",
+    "title": "CYAB up 51% at $2.23, 38.4M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 56831074,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:22:25.040Z",
+    "s": "LINK",
+    "label": "mover 50%",
+    "title": "LINK up 51% at $4.345, 15.8M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 45369818,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:22:25.040Z",
+    "s": "QCLS",
+    "label": "mover 50%",
+    "title": "QCLS up 60% at $0.4585, 8.6M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:20:25.024Z",
+    "s": "RGCO",
+    "label": "small insider buy",
+    "title": "RGCO Senior VP and Secretary Oliver Lawrence T. bought 14 shares at about $22.13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1069533/000143774926038788/0001437749-26-038788-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": {
+     "planned_10b5_1": false,
+     "value": 300,
+     "pct_of_holding": 0.0004
+    },
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:20:25.024Z",
+    "s": "RGCO",
+    "label": "small insider buy",
+    "title": "RGCO VP, Human Resources Miles Christen Brooke bought 7 shares at about $22.13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1069533/000143774926038786/0001437749-26-038786-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": {
+     "planned_10b5_1": false,
+     "value": 150,
+     "pct_of_holding": 0.0007
+    },
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:20:25.024Z",
+    "s": "BMEA",
+    "label": "listing notice",
+    "title": "BMEA 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "url": "https://www.sec.gov/Archives/edgar/data/1840439/000119312526486680/0001193125-26-486680-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [
+     "listing notice"
+    ],
+    "lc": false,
+    "cap": 47931194,
+    "ins": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:20:25.024Z",
+    "s": "NTB",
+    "label": "insider buy",
+    "title": "NTB director Lynch Mark T bought 5,000 shares at about $53.70",
+    "url": "https://www.sec.gov/Archives/edgar/data/1653242/000165324226000171/0001653242-26-000171-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": {
+     "planned_10b5_1": false,
+     "value": 268500,
+     "pct_of_holding": 0.0199
+    },
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:18:25.076Z",
+    "s": "BMEA",
+    "label": "sec-8k",
+    "title": "BMEA filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1840439/000119312526486680/0001193125-26-486680-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 47931194,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:14:25.005Z",
+    "s": "IBM",
+    "label": "other news",
+    "title": "IBM CEO Urges Immediate Action on Post-Quantum Security, Points to Technology and Expertise Available Today",
+    "url": "https://www.prnewswire.com/news-releases/ibm-ceo-urges-immediate-action-on-post-quantum-security-points-to-technology-and-expertise-available-today-302957248.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T19:14:25.005Z",
+    "s": "CARR",
+    "label": "other news",
+    "title": "Newsweek Names Carrier One of America's Most Responsible Companies for Seventh Consecutive Year",
+    "url": "https://www.prnewswire.com/news-releases/newsweek-names-carrier-one-of-americas-most-responsible-companies-for-seventh-consecutive-year-302957249.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": true
+   },
+   {
+    "at": "2026-12-03T19:14:25.005Z",
+    "s": "INOD",
+    "label": "legal",
+    "title": "INOD Investors Have Opportunity to Lead Innodata Inc. Securities Fraud Lawsuit",
+    "url": "https://www.prnewswire.com/news-releases/inod-investors-have-opportunity-to-lead-innodata-inc-securities-fraud-lawsuit-302957171.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1139404232,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:10:25.018Z",
+    "s": "PALU",
+    "label": "mover 25%",
+    "title": "PALU up 33% at $78.4385 (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-03T19:10:25.018Z",
+    "s": "BKYI",
+    "label": "mover 25%",
+    "title": "BKYI up 34% at $2.58 (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3927838,
+    "ins": null,
+    "first": true,
+    "ours": false
    }
   ],
-  "signals_3d": 31,
+  "signals_3d": 241,
   "ours": [
+   {
+    "s": "HPE",
+    "n_24h": 3,
+    "n_7d": 3,
+    "labels": [
+     "other news",
+     "partnership"
+    ],
+    "warnings": [],
+    "latest": "HPE Accelerates Secure, Self-Driving Networking With New Agentic AI and Security Innovations",
+    "latest_at": "2026-12-03T09:40:25.193Z",
+    "latest_url": "http://www.businesswire.com/news/home/20261203651341/en/HPE-Accelerates-Secure-Self-Driving-Networking-With-New-Agentic-AI-and-Security-Innovations/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0"
+   },
+   {
+    "s": "CRWD",
+    "n_24h": 2,
+    "n_7d": 2,
+    "labels": [
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "CrowdStrike Named the Frost Radar\u2122 Visionary Leader for Endpoint Security",
+    "latest_at": "2026-12-03T13:12:24.999Z",
+    "latest_url": "http://www.businesswire.com/news/home/20261202850911/en/CrowdStrike-Named-the-Frost-Radar%E2%84%A2-Visionary-Leader-for-Endpoint-Security/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0"
+   },
+   {
+    "s": "BR",
+    "n_24h": 2,
+    "n_7d": 2,
+    "labels": [
+     "partnership",
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "Broadridge's Distributed Ledger Repo Reaches Record $397 Billion in Average Daily Volume in November",
+    "latest_at": "2026-12-03T12:36:25.194Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/broadridges-distributed-ledger-repo-reaches-record-397-billion-in-average-daily-volume-in-november-302956413.html"
+   },
+   {
+    "s": "VEEV",
+    "n_24h": 2,
+    "n_7d": 2,
+    "labels": [
+     "sec-8k",
+     "earnings"
+    ],
+    "warnings": [],
+    "latest": "Veeva Announces Fiscal 2027 Third Quarter Results",
+    "latest_at": "2026-12-03T21:14:25.088Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/veeva-announces-fiscal-2027-third-quarter-results-302957283.html"
+   },
+   {
+    "s": "MSI",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "Jason Winkler, Executive Vice President and CFO, Motorola Solutions, to Participate in the 2026 Barclays Global Technology Conference",
+    "latest_at": "2026-12-03T02:14:25.016Z",
+    "latest_url": "http://www.businesswire.com/news/home/20261202236700/en/Jason-Winkler-Executive-Vice-President-and-CFO-Motorola-Solutions-to-Participate-in-the-2026-Barclays-Global-Technology-Conference/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0"
+   },
+   {
+    "s": "MCO",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "Moody\u2019s Corporation to Present at the Goldman Sachs Financial Services Conference on December 9, 2026",
+    "latest_at": "2026-12-03T02:14:25.016Z",
+    "latest_url": "http://www.businesswire.com/news/home/20261202540239/en/Moody%E2%80%99s-Corporation-to-Present-at-the-Goldman-Sachs-Financial-Services-Conference-on-December-9-2026/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0"
+   },
+   {
+    "s": "NVDA",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "NVDA INVESTOR ALERT: Hagens Berman Alerts NVIDIA Corporation (NASDAQ: NVDA) Investors to Securities Class Action Following CEO Jensen Huang'",
+    "latest_at": "2026-12-03T02:34:24.978Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/nvda-investor-alert-hagens-berman-alerts-nvidia-corporation-nasdaq-nvda-investors-to-securities-class-action-following-ceo-jensen-huangs-congressional-testimony-on-china-chip-diversion-302956047.html"
+   },
+   {
+    "s": "LMT",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "Lockheed Martin Introduces JASSM ACE GL - A More Affordable, Adaptable, High-Performance Cruise Missile",
+    "latest_at": "2026-12-03T06:08:24.992Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/lockheed-martin-introduces-jassm-ace-gl--a-more-affordable-adaptable-high-performance-cruise-missile-302955982.html"
+   },
+   {
+    "s": "HRL",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "earnings"
+    ],
+    "warnings": [],
+    "latest": "HORMEL FOODS REPORTS FOURTH QUARTER AND FULL-YEAR FISCAL 2026 RESULTS",
+    "latest_at": "2026-12-03T11:34:25.064Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/hormel-foods-reports-fourth-quarter-and-full-year-fiscal-2026-results-302956506.html"
+   },
+   {
+    "s": "IP",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "Confirmation of Distribution Ratio for Spin-Off of EMEA Packaging Business",
+    "latest_at": "2026-12-03T12:06:25.020Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/confirmation-of-distribution-ratio-for-spin-off-of-emea-packaging-business-302956255.html"
+   },
+   {
+    "s": "CNC",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "partnership"
+    ],
+    "warnings": [],
+    "latest": "Ambetter Health Adds Amazon Prime Membership Opportunity to Rewards for Healthy Activities",
+    "latest_at": "2026-12-03T12:36:25.194Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/ambetter-health-adds-amazon-prime-membership-opportunity-to-rewards-for-healthy-activities-302955963.html"
+   },
+   {
+    "s": "LULU",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "Pomerantz Law Firm Announces the Filing of a Class Action Against lululemon athletica inc. and Certain Officers - LULU",
+    "latest_at": "2026-12-03T15:08:24.977Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-lululemon-athletica-inc-and-certain-officers--lulu-302956542.html"
+   },
+   {
+    "s": "CARR",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "Newsweek Names Carrier One of America's Most Responsible Companies for Seventh Consecutive Year",
+    "latest_at": "2026-12-03T19:14:25.005Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/newsweek-names-carrier-one-of-americas-most-responsible-companies-for-seventh-consecutive-year-302957249.html"
+   },
+   {
+    "s": "IBM",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "IBM CEO Urges Immediate Action on Post-Quantum Security, Points to Technology and Expertise Available Today",
+    "latest_at": "2026-12-03T19:14:25.005Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/ibm-ceo-urges-immediate-action-on-post-quantum-security-points-to-technology-and-expertise-available-today-302957248.html"
+   },
    {
     "s": "ROK",
     "n_24h": 1,
@@ -9343,6 +11058,66 @@
     "latest": "FIRSTENERGY STRENGTHENS LEADERSHIP TEAM DRIVING ENTERPRISE RESOURCE PLANNING TRANSFORMATION",
     "latest_at": "2026-12-03T20:12:25.057Z",
     "latest_url": "https://www.prnewswire.com/news-releases/firstenergy-strengthens-leadership-team-driving-enterprise-resource-planning-transformation-302957290.html"
+   },
+   {
+    "s": "MDT",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "dividend"
+    ],
+    "warnings": [],
+    "latest": "Medtronic announces cash dividend for third quarter of fiscal year 2027",
+    "latest_at": "2026-12-03T21:14:25.088Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/medtronic-announces-cash-dividend-for-third-quarter-of-fiscal-year-2027-302957269.html"
+   },
+   {
+    "s": "DIS",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "sec-8k"
+    ],
+    "warnings": [],
+    "latest": "DIS filed 8-K",
+    "latest_at": "2026-12-03T21:20:25.094Z",
+    "latest_url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/0001744489-26-000073-index.htm"
+   },
+   {
+    "s": "MMM",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "partnership"
+    ],
+    "warnings": [],
+    "latest": "3M expands its collaboration with AWS to scale enterprise AI",
+    "latest_at": "2026-12-03T21:28:25.109Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/3m-expands-its-collaboration-with-aws-to-scale-enterprise-ai-302957339.html"
+   },
+   {
+    "s": "AMZN",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "partnership"
+    ],
+    "warnings": [],
+    "latest": "3M expands its collaboration with AWS to scale enterprise AI",
+    "latest_at": "2026-12-03T21:28:25.109Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/3m-expands-its-collaboration-with-aws-to-scale-enterprise-ai-302957339.html"
+   },
+   {
+    "s": "WEC",
+    "n_24h": 1,
+    "n_7d": 1,
+    "labels": [
+     "dividend"
+    ],
+    "warnings": [],
+    "latest": "WEC Energy Group announces plan to increase dividend by 7.1 percent",
+    "latest_at": "2026-12-03T21:28:25.109Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/wec-energy-group-announces-plan-to-increase-dividend-by-7-1-percent-302957334.html"
    }
   ]
  }

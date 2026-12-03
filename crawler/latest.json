@@ -1,43 +1,43 @@
 {
- "fetched_at": "2026-12-03T20:54:36.386289+00:00",
+ "fetched_at": "2026-12-03T21:31:31.166885+00:00",
  "configured": true,
  "health": {
   "ok": true,
   "reasons": [],
-  "generated_at": "2026-12-03T20:54:36.560Z",
-  "last_tick_at": "2026-12-03T20:54:24.999Z",
+  "generated_at": "2026-12-03T21:31:31.416Z",
+  "last_tick_at": "2026-12-03T21:30:25.039Z",
   "session_open": true,
   "paused": false,
   "collectors": [
    {
     "name": "sec-feed",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:44:25.020Z",
-    "age_minutes": 10,
+    "last_ok_at": "2026-12-03T21:20:25.094Z",
+    "age_minutes": 11,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-prnewswire",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:40:24.989Z",
-    "age_minutes": 14,
+    "last_ok_at": "2026-12-03T21:28:25.109Z",
+    "age_minutes": 3,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-businesswire",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:42:25.023Z",
-    "age_minutes": 12,
+    "last_ok_at": "2026-12-03T21:30:25.039Z",
+    "age_minutes": 1,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "movers",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:50:25.081Z",
-    "age_minutes": 4,
+    "last_ok_at": "2026-12-03T21:26:24.981Z",
+    "age_minutes": 5,
     "max_age_minutes": 30,
     "last_error": null
    }
@@ -49,13 +49,13 @@
     "last_ok_at": null,
     "age_minutes": null,
     "max_age_minutes": 2880,
-    "last_error": "Alpha Vantage earnings: no rows"
+    "last_error": "Alpha Vantage earnings: {}"
    },
    {
     "name": "prices",
     "status": "ok",
     "last_ok_at": "2026-12-03T00:24:25.012Z",
-    "age_minutes": 1230,
+    "age_minutes": 1267,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -71,7 +71,7 @@
     "name": "daily-outcomes",
     "status": "ok",
     "last_ok_at": "2026-12-03T20:54:24.999Z",
-    "age_minutes": 0,
+    "age_minutes": 37,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -79,7 +79,7 @@
     "name": "sec-float",
     "status": "ok",
     "last_ok_at": "2026-12-03T20:24:25.033Z",
-    "age_minutes": 30,
+    "age_minutes": 67,
     "max_age_minutes": 5760,
     "last_error": null
    }
@@ -87,7 +87,7 @@
   "earnings_dates_ok": false
  },
  "market": {
-  "generated_at": "2026-12-03T20:54:37.095Z",
+  "generated_at": "2026-12-03T21:31:32.171Z",
   "date": "2026-12-03",
   "regime": "risk-on",
   "indexes": [
@@ -121,9 +121,9 @@
   ],
   "movers_today": {
    "source": "top-50 gainers list",
-   "listed": 36,
-   "up_10": 36,
-   "up_25": 36,
+   "listed": 37,
+   "up_10": 37,
+   "up_25": 37,
    "up_50": 12,
    "up_100": 5,
    "low_float": 4
@@ -131,8 +131,8 @@
  },
  "themes": {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T20:54:37.217Z",
-  "movers": 36,
+  "generated_at": "2026-12-03T21:31:32.247Z",
+  "movers": 37,
   "hot": [
    "quantum",
    "biotech"
@@ -212,9 +212,9 @@
    },
    {
     "theme": "other",
-    "movers": 27,
+    "movers": 28,
     "hot": false,
-    "avg_percent_change": 58.2,
+    "avg_percent_change": 57.3,
     "low_float": 4,
     "tickers": [
      {
@@ -303,6 +303,11 @@
       "low_float": false
      },
      {
+      "ticker": "MVST",
+      "percent_change": 34,
+      "low_float": false
+     },
+     {
       "ticker": "RGTX",
       "percent_change": 34,
       "low_float": false
@@ -358,8 +363,8 @@
  },
  "watchlist": {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T20:54:37.385Z",
-  "count": 14,
+  "generated_at": "2026-12-03T21:31:32.369Z",
+  "count": 19,
   "items": [
    {
     "rank": 1,
@@ -442,6 +447,23 @@
    },
    {
     "rank": 7,
+    "ticker": "COSM",
+    "score": 5,
+    "shares": 5430385,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "insider buy",
+      "strength": 2,
+      "title": "COSM Chief Executive Officer Siokas Grigorios bought 60,219 shares at about $2.74",
+      "url": "https://www.sec.gov/Archives/edgar/data/1474167/000147793226007386/0001477932-26-007386-index.htm"
+     }
+    ],
+    "move": null,
+    "flags": []
+   },
+   {
+    "rank": 8,
     "ticker": "SGLY",
     "score": 5,
     "shares": 5599867,
@@ -451,7 +473,7 @@
     "flags": []
    },
    {
-    "rank": 8,
+    "rank": 9,
     "ticker": "BNAI",
     "score": 5,
     "shares": 7654882,
@@ -468,7 +490,7 @@
     "flags": []
    },
    {
-    "rank": 9,
+    "rank": 10,
     "ticker": "AYTU",
     "score": 5,
     "shares": 10866708,
@@ -485,7 +507,7 @@
     "flags": []
    },
    {
-    "rank": 10,
+    "rank": 11,
     "ticker": "LINK",
     "score": 5,
     "shares": 15753409,
@@ -495,7 +517,7 @@
     "flags": []
    },
    {
-    "rank": 11,
+    "rank": 12,
     "ticker": "AUID",
     "score": 5,
     "shares": 16720339,
@@ -505,7 +527,24 @@
     "flags": []
    },
    {
-    "rank": 12,
+    "rank": 13,
+    "ticker": "DSS",
+    "score": 4,
+    "shares": 10042518,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "13D stake",
+      "strength": 2,
+      "title": "DSS filed SCHEDULE 13D/A (Chan Heng Fai Ambrose)",
+      "url": "https://www.sec.gov/Archives/edgar/data/771999/000149315226055257/0001493152-26-055257-index.htm"
+     }
+    ],
+    "move": null,
+    "flags": []
+   },
+   {
+    "rank": 14,
     "ticker": "QXL",
     "score": 4,
     "shares": 22125921,
@@ -515,7 +554,7 @@
     "flags": []
    },
    {
-    "rank": 13,
+    "rank": 15,
     "ticker": "CYAB",
     "score": 4,
     "shares": 38399374,
@@ -525,7 +564,24 @@
     "flags": []
    },
    {
-    "rank": 14,
+    "rank": 16,
+    "ticker": "ALG",
+    "score": 3,
+    "shares": 12164936,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "buyback",
+      "strength": 1,
+      "title": "ALAMO GROUP INC. ANNOUNCES NEW $100 MILLION SHARE REPURCHASE PROGRAM",
+      "url": "https://www.prnewswire.com/news-releases/alamo-group-inc-announces-new-100-million-share-repurchase-program-302957338.html"
+     }
+    ],
+    "move": null,
+    "flags": []
+   },
+   {
+    "rank": 17,
     "ticker": "FMBH",
     "score": 3,
     "shares": 26607197,
@@ -536,6 +592,40 @@
       "strength": 2,
       "title": "FMBH director Zimmer James Edwin bought 500 shares at about $46.84",
       "url": "https://www.sec.gov/Archives/edgar/data/700565/000070056526000053/0000700565-26-000053-index.htm"
+     }
+    ],
+    "move": null,
+    "flags": []
+   },
+   {
+    "rank": 18,
+    "ticker": "RNAC",
+    "score": 3,
+    "shares": 30503005,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "13D stake",
+      "strength": 2,
+      "title": "RNAC filed SCHEDULE 13D/A (Kalayoglu Murat)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1453687/000119312526486940/0001193125-26-486940-index.htm"
+     }
+    ],
+    "move": null,
+    "flags": []
+   },
+   {
+    "rank": 19,
+    "ticker": "SHBI",
+    "score": 2,
+    "shares": 33248325,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "8-K 5.02",
+      "strength": 1,
+      "title": "SHBI 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035092/000103509226000066/0001035092-26-000066-index.htm"
      }
     ],
     "move": null,
@@ -573,8 +663,17 @@
   ]
  },
  "outcomes_at": "2026-12-03T20:47:15.830705+00:00",
- "new_signals": 1,
+ "earnings": {
+  "complete": false,
+  "items": [],
+  "days": 14,
+  "calendar_last_ok_at": null
+ },
+ "earnings_at": "2026-12-03T21:31:31.166885+00:00",
+ "new_signals": 75,
+ "backfilled": 135,
  "errors": [],
  "shape_problems": [],
- "more": false
+ "more": false,
+ "backfill": "done"
 }
