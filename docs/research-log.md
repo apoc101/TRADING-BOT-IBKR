@@ -222,3 +222,22 @@ Reclaim under 50: -0.12% before fees (score sorts it). Reclaim 70+ ~20 trades/yr
 2025 -0.43%. RSI bounce wins 46%, ~15k signals/yr, loses before fees in every band. Only 2.5%+ range days
 were downloaded, so calm-day RSI signals are missing. Conclusion: drop RSI bounce; reclaim 70+ is break-even,
 worth only as a paper-trading variant.
+
+## EMA retest strategies (3 Dec 2026): failed
+
+Report: https://claude.ai/artifact/L2aKXECAyRP3o2HkswuNZQ. Code: research/ema_retest/. Tables: project files
+backtesting-data/2026-12-03 ema retest/.
+
+Pullback to an EMA (9/20/21/50/100/200) in a trend, long and short, five trend filters, two entries (bounce
+close, resting limit at the EMA), five exits, on 5-min, 15-min, 1-hour (flat and swing) and daily bars.
+689 S&P 500 members plus 22 3x/inverse ETFs, 2017 to Nov 2026, Tiered fees on $500 trades plus half-spread,
+exits walked on 5-minute bars. Chosen on 2022-24, checked on 2025-26 and 2018-21.
+
+- Stocks: 0 of 2,900 versions reach +0.5% a trade. Intraday gross edge is 0.00% to +/-0.03%, so every
+  version loses the cost of the trade (best -0.18% to -0.19%). Trend filters and EMA length make no difference intraday.
+- Daily is the only timeframe with a gross edge. Best: 200 EMA bounce, long, 1.5 ATR stop / 3 ATR target:
+  +0.42% (2022-24), +0.22% (2025-26), +0.24% (2018-21), t about 1.3, mostly from 2024; about 7 signals a
+  week, 9-day hold. £1,000 account, two slots: about 1 trade a week, +0.19% a week.
+- ETFs: 30 of 2,432 versions pass in 2022-24, 9 again in 2025-26, 2 in all three periods, none significant.
+  Steadiest: limit at a rising 20/21-day EMA, 5-day hold (+1.0% / +0.4% / +0.2%).
+- No earnings filter; spreads estimated, not quoted.
