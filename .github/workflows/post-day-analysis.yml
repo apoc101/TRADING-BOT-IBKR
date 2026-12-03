@@ -42,15 +42,6 @@ jobs:
 
       - run: pip install -e .
 
-      - name: Analyse the day
-        env:
-          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
-          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-          DAY: ${{ inputs.date }}
-        run: |
-          python -m tradebot.analyst.run --state paper-log ${DAY:+--date "$DAY"} | tee report.md
-          cat report.md >> "$GITHUB_STEP_SUMMARY"
-
       - name: Overseer, end-of-day check (did every pass run, do the broker and the records agree)
         if: ${{ always() && !inputs.date }}
         continue-on-error: true
@@ -60,6 +51,15 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m tradebot.overseer.run --state paper-log --end-of-day
+
+      - name: Analyse the day
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          DAY: ${{ inputs.date }}
+        run: |
+          python -m tradebot.analyst.run --state paper-log ${DAY:+--date "$DAY"} | tee report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Update the dashboard
         continue-on-error: true

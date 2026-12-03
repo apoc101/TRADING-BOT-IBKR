@@ -49,3 +49,8 @@ monitor:
   min_features_n: 100     # shadow signals before a feature's link to results is reported as evidence
   min_model_n: 300        # shadow signals before the small ridge model is trained and walk-forward tested
   bootstrap_draws: 2000
+
+# The whole-pipeline review (tradebot.analyst.pipeline): when the nightly report speaks up. Report-only.
+pipeline:
+  min_fills_to_judge: 10        # fills with a quote before average cost is commented on
+  high_cost_vs_mid_pct: 0.15    # average cost against the mid above this is flagged (backtests assume 0.05% a side)
