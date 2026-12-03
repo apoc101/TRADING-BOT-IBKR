@@ -91,7 +91,8 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
         wl["items"] = [it for it in wl["items"] if isinstance(it, dict) and it.get("ticker") not in set(excluded)]
         wl["count"] = len(wl["items"])
     try:
-        stale = pd.Timestamp(snap["outcomes_at"]) < now - pd.Timedelta(hours=OUTCOMES_EVERY_H)
+        last = pd.Timestamp(snap["outcomes_at"])
+        stale = pd.isna(last) or last < now - pd.Timedelta(hours=OUTCOMES_EVERY_H)     # never fetched = stale
     except (ValueError, TypeError):
         stale = True
     if stale:

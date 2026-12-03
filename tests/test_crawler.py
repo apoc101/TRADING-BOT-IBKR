@@ -64,6 +64,7 @@ def test_pass_stores_signals_once_and_keeps_the_bookmark(tmp_path):
     snap = one_pass(tmp_path, crawler(http), NOW, excluded=["TJX"])
     assert snap["new_signals"] == 3 and snap["health"]["ok"] and not snap["errors"] and not snap["shape_problems"]
     assert json.loads((tmp_path / "crawler" / "state.json").read_text())["next_after"] == 3
+    assert snap["outcomes"] == dict(days=30, by_label=[]) and snap["outcomes_at"]      # fetched on the very first pass
     # a second pass asks from the bookmark and stores nothing twice
     http.signals.append(sig(4, "MSFT", 1))
     snap = one_pass(tmp_path, crawler(http), NOW + pd.Timedelta(minutes=15), excluded=["TJX"])
