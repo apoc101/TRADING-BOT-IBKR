@@ -1,6 +1,6 @@
-# Post-day analysis, 2026-12-02
+# Post-day analysis, 2026-12-03
 
-Written 02 Dec 2026 22:43 UK.
+Written 03 Dec 2026 21:21 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -13,9 +13,10 @@ Written 02 Dec 2026 22:43 UK.
 ## Verdict
 
 - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 1 week(s). Too early to judge (1 of 8 weeks).
-- PLUMBING: 15 of 25 passes did not run
+- PLUMBING: 1 error(s) today: TypeError: bad operand type for unary -: 'NoneType'
+- PLUMBING: 2 of 25 passes did not run
 - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
-- Signal ledger: 2 reclaim signal(s) recorded today, 2 in all.
+- Signal ledger: 0 reclaim signal(s) recorded today, 2 in all.
 - Live vs history: too few (0 live shadow signals of the current rule; judging needs 20).
 - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
 
@@ -30,19 +31,16 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 
 ## Plumbing
 
-- Passes run: 10 of 25; missed bars [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16]
-- Live signals seen by the bot: 1, bought 0
-  - skipped, score N below N: 1
-- Problems: none
+- Passes run: 24 of 25; missed bars [0, 19]
+- Live signals seen by the bot: 0, bought 0
+- Problems: {'error': 1}
+  - TypeError: bad operand type for unary -: 'NoneType': 1
 
 ## Signal ledger: 2 reclaim signals recorded over 1 days
 
 Every reclaim at any score, replayed with the bot's exits and costs, next to a random stock bought at the same time.
 
-| Today | Evening score | Live score | Buy bar | Deepest drop | Result after costs | Random stock | Bot did |
-|---|---|---|---|---|---|---|---|
-| NUE | 45 | 45 | 15 | -2.64% | -0.98% | -1.65% | skip (score 45.0 below 70) |
-| SNDK | 25 | n/a | 12 | -2.86% | +1.23% | +0.47% | not seen  |
+No reclaim signals today.
 
 | Score band (all days so far) | Signals | Avg after costs | Wins | Random | Edge over random |
 |---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 {
- "date": "2026-12-02",
- "written_uk": "02 Dec 2026 22:43",
+ "date": "2026-12-03",
+ "written_uk": "03 Dec 2026 21:21",
  "scorecard": {
   "sleeves": {
    "reclaim70": {
@@ -47,34 +47,25 @@
    "verdict": "no matched pairs yet (30 needed to judge)"
   },
   "plumbing": {
-   "passes": 10,
+   "passes": 24,
    "missed_bars": [
     0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    11,
-    12,
-    13,
-    14,
-    16
+    19
    ],
-   "signals": 1,
+   "signals": 0,
    "bought": 0,
-   "skip_reasons": {
-    "score N below N": 1
+   "skip_reasons": {},
+   "problems": {
+    "error": 1
    },
-   "problems": {},
-   "problem_reasons": {},
+   "problem_reasons": {
+    "TypeError: bad operand type for unary -: 'NoneType'": 1
+   },
    "entries": 0,
    "avg_slippage_vs_limit_pct": null,
-   "errors": []
+   "errors": [
+    "TypeError: bad operand type for unary -: 'NoneType'"
+   ]
   }
  },
  "go_live": {
@@ -102,32 +93,7 @@
  "ledger": {
   "total": 2,
   "days": 1,
-  "today": [
-   {
-    "symbol": "NUE",
-    "score": 45.0,
-    "live_score": 45.0,
-    "buy_bar": 15,
-    "drop_depth_pct": -2.64,
-    "rvol": 0.693,
-    "net": -0.98,
-    "rnd_net": -1.646,
-    "live_decision": "skip",
-    "live_reason": "score 45.0 below 70"
-   },
-   {
-    "symbol": "SNDK",
-    "score": 25.0,
-    "live_score": null,
-    "buy_bar": 12,
-    "drop_depth_pct": -2.857,
-    "rvol": 1.07,
-    "net": 1.234,
-    "rnd_net": 0.467,
-    "live_decision": "",
-    "live_reason": ""
-   }
-  ],
+  "today": [],
   "bands": [
    {
     "band": "under 50",
@@ -138,7 +104,7 @@
     "edge_vs_random_pct": 0.716
    }
   ],
-  "dip_signals": 4
+  "dip_signals": 5
  },
  "learning": {
   "data": {
@@ -400,9 +366,10 @@
  "min_features_n": 100,
  "headlines": [
   "GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 1 week(s). Too early to judge (1 of 8 weeks).",
-  "PLUMBING: 15 of 25 passes did not run",
+  "PLUMBING: 1 error(s) today: TypeError: bad operand type for unary -: 'NoneType'",
+  "PLUMBING: 2 of 25 passes did not run",
   "Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).",
-  "Signal ledger: 2 reclaim signal(s) recorded today, 2 in all.",
+  "Signal ledger: 0 reclaim signal(s) recorded today, 2 in all.",
   "Live vs history: too few (0 live shadow signals of the current rule; judging needs 20).",
   "No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before)."
  ],
