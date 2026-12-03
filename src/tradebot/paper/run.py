@@ -21,6 +21,7 @@ import pandas as pd
 import yaml
 
 from tradebot.config import load_rulebook
+from tradebot.crawler import news as crawler_news
 from tradebot.paper import logic, scores
 from tradebot.paper.alpaca import Alpaca, AlpacaError
 
@@ -199,6 +200,26 @@ class Trader:
                         break
                 p["checked_bar"] = int(r.bar)
 
+    # --- news from the crawler (notes only: it never decides a trade) --------------
+    def news(self) -> dict:
+        """Per-symbol crawler signals stored in the log, worked out once per pass. Empty on any trouble."""
+        if not hasattr(self, "_news"):
+            try:
+                now = self.now.tz_convert("UTC")
+                root = self.state / "crawler"
+                self._news = dict(feed=crawler_news.feed_state(root, now), tags=crawler_news.tags(root, now))
+            except Exception as e:  # noqa: BLE001 - news is a note on a decision; it must never stop a pass
+                self._news = dict(feed=dict(ok=False, why=f"{type(e).__name__}: {e}"[:120]), tags={})
+        return self._news
+
+    def news_note(self, sym: str) -> dict:
+        """What the crawler knew about this stock when the bot decided, kept with the decision."""
+        n, t = self.news(), self.news()["tags"].get(sym)
+        note = dict(feed_ok=bool(n["feed"].get("ok")), n_24h=t["n_24h"] if t else 0, n_7d=t["n_7d"] if t else 0)
+        if t:
+            note.update(labels=t["labels"], warnings=t["warnings"], latest=t["latest"])
+        return note
+
     # --- step 2: new trades -------------------------------------------------------
     def signals(self, bars: dict[str, pd.DataFrame], sc: pd.DataFrame) -> list[dict]:
         s = self.cfg["strategy"]
@@ -330,9 +351,9 @@ class Trader:
             self.st["seen"].append(f"{sym}@{g['bar']}")
             why = self.gate("reclaim70", sym, cfg_s["reclaim70"]["min_score"], g["score"], g["eligible"])
             if why:
-                self.log("signal", decision="skip", why=why, **g)
+                self.log("signal", decision="skip", why=why, news=self.news_note(sym), **g)
                 continue
-            self.log("signal", decision="buy", **g)
+            self.log("signal", decision="buy", news=self.news_note(sym), **g)
             self.buy("reclaim70", sym, quotes, trades, g["score"])
             # benchmark: same minute, same size and exits, random stock
             rsym, how = self.pick_random(sym, sc, quotes)
@@ -364,7 +385,7 @@ class Trader:
         if lv is None:
             return
         min_score = self.cfg["sleeves"]["reclaim70"]["min_score"]
-        rows = []
+        rows, tags = [], self.news()["tags"]
         for sym, b in bars.items():
             if sym not in sc.index:
                 continue
@@ -391,7 +412,11 @@ class Trader:
                              vs_vwap_pct=round(float(gap[-1]), 2) if full else None,
                              lowest_vs_vwap_pct=round(low, 2) if low is not None else None,
                              status=status, reclaim_bar=rb,
-                             traded="yes" if sym in self.st["traded"] else ""))
+                             traded="yes" if sym in self.st["traded"] else "",
+                             # crawler signals in the last 24 hours and what kind (a note, not a rule)
+                             news_24h=tags[sym]["n_24h"] if sym in tags else 0,
+                             news_labels="; ".join(tags[sym]["labels"]) if sym in tags else "",
+                             news_warnings="; ".join(tags[sym]["warnings"]) if sym in tags else ""))
         df = pd.DataFrame(rows)
         if df.empty:
             return

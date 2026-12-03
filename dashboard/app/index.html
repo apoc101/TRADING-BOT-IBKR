@@ -211,10 +211,11 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     trades: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>',
     scoring: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
     shorts: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>',
+    news: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>',
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
-  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["shorts", "Squeeze shorts", "Shorts"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
-  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch" };
+  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
+  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all" };
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
 
   // ---------- loading ----------
@@ -284,6 +285,9 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
   }
   const scanGroup = (r, o) => o?.k === "bought" ? "bought" : o?.k === "skipped" ? "skipped" : r.st === "r" ? "reclaimed" : r.st === "d" ? "dropped" : "watching";
 
+  // crawler news on a scanned stock in the last 24 hours (a note, not a rule)
+  const newsChip = (r) => !r.n ? "" : ` <a href="#news" title="${esc((r.nl || "news") + (r.nw ? " · warning: " + r.nw : ""))}" style="text-decoration:none"><small class="${r.nw ? "warn" : "botc"}">${r.nw ? "⚠ " : ""}${r.n} news</small></a>`;
+
   // ---------- current opportunities: stocks closest to a buy right now ----------
   const basis = (d) => d.rules?.score_source === "live" ? "live" : "evening";
   const gateScore = (r, d) => basis(d) === "live" ? r.l : r.e;
@@ -315,7 +319,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     const n = (k) => ops.filter((x) => x.stage === k).length;
     return `<section class="card" aria-label="Current opportunities"><div class="ch"><h2>Current opportunities</h2><span>as of ${hm(lv.as_of)} UK · ${n(1)} signal · ${n(2)} armed · ${n(3)} just short · ${n(4)} nearing</span></div>
       ${ops.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>${live ? "Live score" : "Score"}</th><th>Price</th><th>Vs VWAP</th><th>Stage</th><th>What it needs</th></tr></thead><tbody>${ops.slice(0, max).map(({ r, label, cls: c, text }) =>
-        `<tr><td class="s">${esc(r.s)}</td><td><span class="sc ${gateScore(r, d) >= min ? "" : "lo"}">${gateScore(r, d)}</span>${live ? delta(r.c) : ""}</td><td class="num">$${(r.p ?? 0).toFixed(2)}</td><td class="num ${cls(r.v)}">${pct(r.v, 1)}</td><td><span class="${c}" style="font-weight:600">${label}</span></td><td style="white-space:normal;min-width:220px">${esc(text)}</td></tr>`).join("")}</tbody></table></div>
+        `<tr><td class="s">${esc(r.s)}${newsChip(r)}</td><td><span class="sc ${gateScore(r, d) >= min ? "" : "lo"}">${gateScore(r, d)}</span>${live ? delta(r.c) : ""}</td><td class="num">$${(r.p ?? 0).toFixed(2)}</td><td class="num ${cls(r.v)}">${pct(r.v, 1)}</td><td><span class="${c}" style="font-weight:600">${label}</span></td><td style="white-space:normal;min-width:220px">${esc(text)}</td></tr>`).join("")}</tbody></table></div>
         ${ops.length > max ? `<a href="#scanner" style="font-size:14px">See all ${ops.length} on the Scanner</a>` : ""}`
         : `<p class="empty">Nothing is close to a buy right now. A stock scoring ${min}+ has to fall ${d.rules.drop_pct}% below its VWAP first.</p>`}
       ${blocked ? `<span class="note warn">${esc(blocked)}</span>` : ""}
@@ -483,7 +487,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     ${oppCard(d, lv, 30)}
     <div class="chips" role="group" aria-label="Filter">${chips.map(([k, l]) => `<button class="chip" type="button" data-set="live:${k}" aria-pressed="${key === k}">${l} ${rows.filter(sets[k]).length}</button>`).join("")}</div>
     <section class="card"><div class="tw"><table><thead><tr><th>Stock</th><th>Live score</th><th>Evening</th><th>Price</th><th>Today</th><th>Vs VWAP</th><th>Lowest vs VWAP</th><th>Status</th></tr></thead><tbody>${show.slice(0, cap).map((r) =>
-      `<tr><td class="s">${esc(r.s)}</td><td><span class="sc ${r.l >= min ? "" : "lo"}">${r.l}</span>${delta(r.c)}</td><td><span class="sc ${r.e >= min ? "" : "lo"}">${r.e ?? "–"}</span></td><td class="num">$${(r.p ?? 0).toFixed(2)}</td><td class="num ${cls(r.d)}">${pct(r.d, 1)}</td><td class="num ${cls(r.v)}">${pct(r.v, 1)}</td><td class="num">${pct(r.lv, 1)}</td><td>${scanStatus(r, r.o, min)}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">None in this group right now.</td></tr>`}</tbody></table></div>
+      `<tr><td class="s">${esc(r.s)}${newsChip(r)}</td><td><span class="sc ${r.l >= min ? "" : "lo"}">${r.l}</span>${delta(r.c)}</td><td><span class="sc ${r.e >= min ? "" : "lo"}">${r.e ?? "–"}</span></td><td class="num">$${(r.p ?? 0).toFixed(2)}</td><td class="num ${cls(r.d)}">${pct(r.d, 1)}</td><td class="num ${cls(r.v)}">${pct(r.v, 1)}</td><td class="num">${pct(r.lv, 1)}</td><td>${scanStatus(r, r.o, min)}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">None in this group right now.</td></tr>`}</tbody></table></div>
       ${show.length > cap ? `<button class="chip" type="button" data-set="more:${key}" style="align-self:flex-start">Show all ${show.length}</button>` : ""}
       <span class="note">The live score is recalculated every run and the small number is its change since last night. ${basis(d) === "live" ? `Buying uses the live score: a stock needs ${min}+ at the time, a drop of ${d.rules.drop_pct}% below VWAP, then a close back above it.` : `Buying uses the evening score: a stock needs ${min}+ last night, a drop of ${d.rules.drop_pct}% below VWAP, then a close back above it.`}</span></section>
     <div class="cols">
@@ -663,6 +667,51 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
         : `<p class="empty">Nothing yet. Signals are acted on in the first hour after the US open.</p>`}</section>`;
   }
 
+  // ---------- news: what the crawler (a separate project) has seen ----------
+  function news(d) {
+    const q = d.news, sub = "From the news crawler · facts only, the bot does not trade on these yet";
+    if (!q) return header("News", sub, d) + `<div class="banner sample">No crawler data yet. It arrives with the bot's next run once the CRAWLER_BOT_TOKEN secret is set on the bot's repository.</div>`;
+    if (q.error) return header("News", sub, d) + `<div class="banner bad">Could not read the crawler data: ${esc(q.error)}</div>`;
+    const f = q.feed || {}, m = q.market, th = q.themes, wl = q.watchlist, oc = q.outcomes, ours = q.ours || [], sig = q.signals || [];
+    const key = ui.nw === "ours" ? "ours" : "all", show = key === "ours" ? sig.filter((x) => x.ours) : sig;
+    const pc = (v) => v == null ? "–" : pct(v * 100, 1);
+    const link = (t, u) => u && /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>` : esc(t);
+    const rg = { "risk-on": "up", "risk-off": "down", mixed: "warn" }[m?.regime] || "muted";
+    return header("News", sub, d) + `
+    ${!q.configured ? `<div class="banner sample">The crawler token is not set, so nothing is being read. Add the secret CRAWLER_BOT_TOKEN to the bot's repository.</div>` : ""}
+    ${q.configured && !f.ok ? `<div class="banner bad">Crawler feed not trusted right now: ${esc(f.why || "unknown reason")}.</div>` : ""}
+    ${(q.shape_problems || []).length ? `<div class="banner bad">The feed is missing fields its contract promises: ${esc(q.shape_problems.join(", "))}. Report this to the crawler project.</div>` : ""}
+    <section class="kpis" aria-label="Crawler">
+      <div class="card kpi"><span class="lbl">Feed</span><b class="${f.ok ? "up" : "down"}">${f.ok ? "Fresh" : "Not trusted"}</b><small>read ${dhm(q.fetched_at)} UK${(q.errors || []).length ? ` · ${q.errors.length} call${q.errors.length === 1 ? "" : "s"} failed` : ""}</small></div>
+      <div class="card kpi"><span class="lbl">Small-cap mood</span><b class="${rg}">${esc(cap(m?.regime || "–"))}</b><small>${(m?.indexes || []).map((i) => `${esc(i.symbol)} ${pc(i.change_1d)}`).join(" · ") || "no index data"}</small></div>
+      <div class="card kpi"><span class="lbl">Stocks running today</span><b>${m?.movers?.up_10 ?? "–"}</b><small>up 10%+ · ${m?.movers?.up_25 ?? 0} up 25%+ · ${m?.movers?.up_50 ?? 0} up 50%+</small></div>
+      <div class="card kpi"><span class="lbl">Signals, 3 days</span><b>${q.signals_3d ?? 0}</b><small>${ours.length} of the bot's stocks have news this week</small></div>
+    </section>
+    <section class="card"><div class="ch"><h2>News on the bot's stocks</h2><span>scored stocks with crawler signals in the last 7 days</span></div>
+      ${ours.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>24h</th><th>7 days</th><th>Kind</th><th>Latest</th><th>When</th></tr></thead><tbody>${ours.slice(0, 40).map((x) =>
+        `<tr><td class="s">${esc(x.s)}</td><td class="num">${x.n_24h}</td><td class="num">${x.n_7d}</td><td style="white-space:normal">${esc((x.labels || []).join(", ") || "–")}${(x.warnings || []).length ? ` <small class="warn">⚠ ${esc(x.warnings.join(", "))}</small>` : ""}</td><td style="white-space:normal;min-width:240px">${link(x.latest || "–", x.latest_url)}</td><td class="num muted">${dhm(x.latest_at)}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">The crawler has nothing on the bot's scored stocks yet.</p>`}
+      <span class="note">These also show as a small "news" tag beside a stock on the Scanner, and are saved with every buy or skip so the evening review can test whether news days trade differently. No trading rule uses them yet.</span></section>
+    <div class="cols">
+      <section class="card"><div class="ch"><h2>Themes running today</h2><span>${th?.hot?.length ? "hot: " + esc(th.hot.join(", ")) : "three or more movers makes a theme hot"}</span></div>
+        ${(th?.list || []).length ? `<div class="tw"><table><thead><tr><th>Theme</th><th>Movers</th><th>Avg move</th><th>Stocks</th></tr></thead><tbody>${th.list.map((t) =>
+          `<tr><td>${esc(t.theme)}</td><td class="num">${t.movers}</td><td class="num up">${t.avg != null ? "+" + Math.round(t.avg) + "%" : "–"}</td><td style="white-space:normal">${esc((t.tickers || []).map((x) => x?.ticker || x).join(", "))}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No movers grouped yet today.</p>`}</section>
+      <section class="card"><div class="ch"><h2>How past signals did</h2><span>${oc?.days ? `last ${oc.days} days · the hour after each signal` : "builds up over the first weeks"}</span></div>
+        ${(oc?.by_label || []).length ? `<div class="tw"><table><thead><tr><th>Kind</th><th>Signals</th><th>15 min</th><th>60 min</th><th>Up after 1h</th><th>Hit +10%</th></tr></thead><tbody>${oc.by_label.map((o) =>
+          `<tr><td>${esc(o.label)}</td><td class="num">${o.signals}</td><td class="num ${cls(o.avg_ret_15)}">${pc(o.avg_ret_15)}</td><td class="num ${cls(o.avg_ret_60)}">${pc(o.avg_ret_60)}</td><td class="num">${o.win_rate_60 != null ? Math.round(o.win_rate_60 * 100) + "%" : "–"}</td><td class="num">${o.hit_10pct_rate != null ? Math.round(o.hit_10pct_rate * 100) + "%" : "–"}</td></tr>`).join("")}</tbody></table></div>
+          <span class="note">Low-float stocks only (50M shares or fewer), before fees and spread. The crawler's own measurement.</span>` : `<p class="empty">No outcome data yet. The crawler started tracking price reactions on 3 December.</p>`}</section>
+    </div>
+    <section class="card"><div class="ch"><h2>Crawler's low-float watchlist</h2><span>${wl?.date ? day(wl.date, { day: "numeric", month: "short" }) + " · " + (wl.count ?? 0) + " stocks" : "today"}</span></div>
+      ${(wl?.items || []).length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Score</th><th>Shares</th><th>Move</th><th>Catalyst</th><th>Warnings</th></tr></thead><tbody>${wl.items.map((x) =>
+        `<tr><td class="s">${esc(x.s)}</td><td class="num">${x.score ?? "–"}</td><td class="num">${esc(x.bucket || "–")}</td><td class="num ${cls(x.move)}">${x.move != null ? "+" + Math.round(x.move) + "%" : "–"}</td><td style="white-space:normal;min-width:240px">${(x.catalysts || []).map((c) => `<small class="botc">${esc(c.label)}</small> ${link(c.title, c.url)}`).join("<br>") || "–"}</td><td style="white-space:normal" class="warn">${esc((x.flags || []).join(", "))}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">Nothing on the watchlist for this date.</p>`}
+      <span class="note">These are small, low-float stocks outside the bot's own universe ($1bn+, profitable). Shown for reference: the bot does not buy them. The crawler's score is a ranking aid, not a probability.</span></section>
+    <section class="card"><div class="ch"><h2>Latest signals</h2><span>times UK · newest first</span></div>
+      <div class="chips" role="group" aria-label="Filter"><button class="chip" type="button" data-set="nw:all" aria-pressed="${key === "all"}">All ${sig.length}</button><button class="chip" type="button" data-set="nw:ours" aria-pressed="${key === "ours"}">Bot's stocks ${sig.filter((x) => x.ours).length}</button></div>
+      ${show.length ? `<div class="tw"><table><thead><tr><th>Time</th><th>Stock</th><th>Kind</th><th>Headline</th><th>Float</th></tr></thead><tbody>${show.slice(0, 60).map((x) =>
+        `<tr><td class="num muted">${dhm(x.at)}</td><td class="s">${esc(x.s)}${x.ours ? ` <small class="botc">bot</small>` : ""}</td><td>${esc(x.label || "–")}${x.first === false ? ` <small class="muted">follow-up</small>` : ""}</td><td style="white-space:normal;min-width:240px">${link(x.title || "–", x.url)}${(x.warn || []).length ? ` <small class="warn">⚠ ${esc(x.warn.join(", "))}</small>` : ""}</td><td class="num">${esc(x.fb || "–")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No signals stored yet.</p>`}
+      <details style="margin-top:8px"><summary class="muted" style="font-size:13px;cursor:pointer">Crawler collectors</summary><div class="log">${(q.health?.collectors || []).map((c) => `<div><span style="flex:none;width:140px">${esc(c.name)}</span><span class="${c.status === "ok" ? "up" : c.status === "idle" ? "muted" : "down"}" style="flex:none;width:110px;font-weight:600">${esc(c.status)}</span><p>${c.age != null ? c.age + " min ago" : ""}</p></div>`).join("") || `<p class="empty">None reported.</p>`}</div></details></section>`;
+  }
+
   // ---------- render ----------
   function render(warning) {
     const v = view(), d = data;
@@ -670,7 +719,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     $("#nav").innerHTML = VIEWS.map((x) => link(x, false)).join("");
     $("#tabs").innerHTML = VIEWS.map((x) => link(x, true)).join("");
     if (!d) return;
-    const body = { overview, scanner, trades, shorts, scoring, safety }[v](d);
+    const body = { overview, scanner, trades, shorts, news, scoring, safety }[v](d);
     $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + body;
     document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, val] = b.dataset.set.split(":"); ui[k] = val; store.set("ui", JSON.stringify(ui)); render(); }));
   }
