@@ -1,24 +1,33 @@
 {
  "version": 1,
- "generated_at": "2026-12-03T14:17:18.117238+00:00",
+ "generated_at": "2026-12-03T14:32:44.280800+00:00",
  "log_day": "2026-12-03",
  "market": {
-  "is_open": false,
-  "next_open": "2026-12-03T09:30:00-05:00",
+  "is_open": true,
+  "next_open": "2026-12-04T09:30:00-05:00",
   "next_close": "2026-12-03T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-02T15:47:25-05:00",
-  "last_bar": 24,
+  "last_pass_at": "2026-12-03T09:32:22-05:00",
+  "last_bar": -1,
   "last_error": null,
   "runs": [
    {
-    "id": 47124880126,
+    "id": 47127734872,
     "status": "in_progress",
     "conclusion": null,
     "event": "workflow_dispatch",
+    "started_at": "2026-12-03T14:31:57Z",
+    "updated_at": "2026-12-03T14:32:03Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47127734872"
+   },
+   {
+    "id": 47124880126,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
     "started_at": "2026-12-03T14:16:56Z",
-    "updated_at": "2026-12-03T14:17:02Z",
+    "updated_at": "2026-12-03T14:17:23Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47124880126"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-02T18:32:22Z",
     "updated_at": "2026-12-02T18:34:06Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46941385467"
-   },
-   {
-    "id": 46932552929,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-02T17:14:58Z",
-    "updated_at": "2026-12-02T17:15:32Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/46932552929"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -303,7 +303,203 @@
   ]
  },
  "pairs": [],
- "scores": null,
+ "scores": {
+  "date": "2026-12-03",
+  "score_date": "2026-12-02",
+  "total": 503,
+  "eligible": 492,
+  "qualifying": 18,
+  "min_score": 70,
+  "buckets": {
+   "90+": 2,
+   "80-89": 13,
+   "70-79": 3,
+   "60-69": 132,
+   "<60": 342
+  },
+  "top": [
+   {
+    "symbol": "MDT",
+    "score": 93.0,
+    "close": 94.56,
+    "dollar_vol_m": 729.4
+   },
+   {
+    "symbol": "ACGL",
+    "score": 90.0,
+    "close": 106.23,
+    "dollar_vol_m": 182.4
+   },
+   {
+    "symbol": "UHS",
+    "score": 83.0,
+    "close": 174.65,
+    "dollar_vol_m": 128.3
+   },
+   {
+    "symbol": "OMC",
+    "score": 80.0,
+    "close": 93.04,
+    "dollar_vol_m": 212.7
+   },
+   {
+    "symbol": "PLTR",
+    "score": 80.0,
+    "close": 183.84,
+    "dollar_vol_m": 3354.6
+   },
+   {
+    "symbol": "UPS",
+    "score": 80.0,
+    "close": 117.76,
+    "dollar_vol_m": 660.0
+   },
+   {
+    "symbol": "CME",
+    "score": 80.0,
+    "close": 323.63,
+    "dollar_vol_m": 636.3
+   },
+   {
+    "symbol": "CSX",
+    "score": 80.0,
+    "close": 52.58,
+    "dollar_vol_m": 517.4
+   },
+   {
+    "symbol": "NDAQ",
+    "score": 80.0,
+    "close": 112.85,
+    "dollar_vol_m": 348.7
+   },
+   {
+    "symbol": "EL",
+    "score": 80.0,
+    "close": 117.72,
+    "dollar_vol_m": 415.8
+   },
+   {
+    "symbol": "VRSN",
+    "score": 80.0,
+    "close": 334.07,
+    "dollar_vol_m": 301.9
+   },
+   {
+    "symbol": "AMGN",
+    "score": 80.0,
+    "close": 482.4,
+    "dollar_vol_m": 1247.8
+   },
+   {
+    "symbol": "GEN",
+    "score": 80.0,
+    "close": 31.45,
+    "dollar_vol_m": 210.9
+   },
+   {
+    "symbol": "DRI",
+    "score": 80.0,
+    "close": 244.79,
+    "dollar_vol_m": 226.2
+   },
+   {
+    "symbol": "CRL",
+    "score": 80.0,
+    "close": 362.55,
+    "dollar_vol_m": 286.4
+   },
+   {
+    "symbol": "IR",
+    "score": 74.0,
+    "close": 88.08,
+    "dollar_vol_m": 304.6
+   },
+   {
+    "symbol": "NCLH",
+    "score": 74.0,
+    "close": 19.15,
+    "dollar_vol_m": 296.1
+   },
+   {
+    "symbol": "HCA",
+    "score": 73.0,
+    "close": 456.92,
+    "dollar_vol_m": 616.1
+   },
+   {
+    "symbol": "FTNT",
+    "score": 68.0,
+    "close": 147.84,
+    "dollar_vol_m": 664.5
+   },
+   {
+    "symbol": "WST",
+    "score": 68.0,
+    "close": 364.53,
+    "dollar_vol_m": 246.9
+   },
+   {
+    "symbol": "EBAY",
+    "score": 68.0,
+    "close": 109.05,
+    "dollar_vol_m": 493.1
+   },
+   {
+    "symbol": "ZBRA",
+    "score": 63.0,
+    "close": 329.44,
+    "dollar_vol_m": 183.1
+   },
+   {
+    "symbol": "VLO",
+    "score": 63.0,
+    "close": 356.72,
+    "dollar_vol_m": 1012.4
+   },
+   {
+    "symbol": "MPC",
+    "score": 63.0,
+    "close": 378.74,
+    "dollar_vol_m": 889.5
+   },
+   {
+    "symbol": "GDDY",
+    "score": 63.0,
+    "close": 103.3,
+    "dollar_vol_m": 156.4
+   },
+   {
+    "symbol": "PSX",
+    "score": 63.0,
+    "close": 252.79,
+    "dollar_vol_m": 804.0
+   },
+   {
+    "symbol": "VEEV",
+    "score": 63.0,
+    "close": 272.2,
+    "dollar_vol_m": 374.8
+   },
+   {
+    "symbol": "AWK",
+    "score": 60.0,
+    "close": 153.38,
+    "dollar_vol_m": 290.0
+   },
+   {
+    "symbol": "BF.B",
+    "score": 60.0,
+    "close": 29.11,
+    "dollar_vol_m": 69.7
+   },
+   {
+    "symbol": "BIIB",
+    "score": 60.0,
+    "close": 259.67,
+    "dollar_vol_m": 282.8
+   }
+  ]
+ },
  "scan": null,
  "scoring": {
   "version": 1,
@@ -438,7 +634,13 @@
   "signals": 0,
   "reasons": {},
   "feed": [],
-  "passes": []
+  "passes": [
+   {
+    "at": "2026-12-03T09:32:22-05:00",
+    "bar": -1,
+    "open": 0
+   }
+  ]
  },
  "safety_events": [],
  "verdict_trades": 30,
@@ -462,7 +664,7 @@
   },
   {
    "date": "2026-12-03",
-   "passes": 0,
+   "passes": 1,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -885,8 +1087,222 @@
   "proposals": []
  },
  "squeeze": {
-  "scan": null,
-  "scan_day": null,
+  "scan": {
+   "day": "2026-12-03",
+   "as_of": "2026-12-03 09:32",
+   "rows": [
+    {
+     "s": "JEM",
+     "name": "707 Cayman Holdings Limited Ordinary Sha",
+     "st": "stalling",
+     "st2": "stalling",
+     "run": 658.0,
+     "peak": 31.94,
+     "peak_date": "2026-12-02",
+     "dsp": 1,
+     "last": 23.1125,
+     "fp": -27.6,
+     "kept": 175.0,
+     "dv": 13.5,
+     "event": "2026-12-01",
+     "entry": null,
+     "ok": true,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "EZGO",
+     "name": "EZGO Technologies Ltd. Ordinary Shares",
+     "st": "stalling",
+     "st2": "stalling",
+     "run": 329.0,
+     "peak": 5.89,
+     "peak_date": "2026-12-02",
+     "dsp": 1,
+     "last": 4.15,
+     "fp": -29.5,
+     "kept": 71.0,
+     "dv": 3.1,
+     "event": "2026-12-02",
+     "entry": null,
+     "ok": true,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "SLGL",
+     "name": "Sol-Gel Technologies Ltd. Ordinary Share",
+     "st": "stalling",
+     "st2": "signal",
+     "run": 267.0,
+     "peak": 286.5499,
+     "peak_date": "2026-12-01",
+     "dsp": 2,
+     "last": 233.27,
+     "fp": -18.6,
+     "kept": 128.0,
+     "dv": 4.4,
+     "event": "2026-11-30",
+     "entry": null,
+     "ok": true,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "TWG",
+     "name": "Top Wealth Group Holding Limited Class A",
+     "st": "stalling",
+     "st2": "stalling",
+     "run": 212.0,
+     "peak": 4.67,
+     "peak_date": "2026-12-02",
+     "dsp": 1,
+     "last": 3.04,
+     "fp": -34.9,
+     "kept": 68.0,
+     "dv": 1.8,
+     "event": "2026-12-02",
+     "entry": null,
+     "ok": true,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "ELOG",
+     "name": "Eastern International Ltd. Ordinary Shar",
+     "st": "stalling",
+     "st2": "signal",
+     "run": 263.0,
+     "peak": 2.61,
+     "peak_date": "2026-12-01",
+     "dsp": 2,
+     "last": 2.4,
+     "fp": -8.0,
+     "kept": 116.0,
+     "dv": 0.1,
+     "event": "2026-11-24",
+     "entry": null,
+     "ok": false,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "VGAS",
+     "name": "Verde Clean Fuels, Inc. Class A Common S",
+     "st": "stalling",
+     "st2": "stalling",
+     "run": 230.0,
+     "peak": 3.6099,
+     "peak_date": "2026-12-02",
+     "dsp": 1,
+     "last": 2.64,
+     "fp": -26.9,
+     "kept": 79.0,
+     "dv": 2.4,
+     "event": "2026-12-02",
+     "entry": null,
+     "ok": false,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "STEM",
+     "name": "Stem, Inc.",
+     "st": "stalling",
+     "st2": "stalling",
+     "run": 218.0,
+     "peak": 2.06,
+     "peak_date": "2026-12-02",
+     "dsp": 1,
+     "last": 1.95,
+     "fp": -5.3,
+     "kept": 114.0,
+     "dv": 0.2,
+     "event": "2026-12-02",
+     "entry": null,
+     "ok": false,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "QXL",
+     "name": "Quantum X Labs Inc. Common Stock",
+     "st": "running",
+     "st2": "running",
+     "run": 219.0,
+     "peak": 6.4199,
+     "peak_date": "2026-12-03",
+     "dsp": 0,
+     "last": 6.25,
+     "fp": -2.6,
+     "kept": 100.0,
+     "dv": 380.7,
+     "event": "2026-12-03",
+     "entry": null,
+     "ok": true,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "BGIN",
+     "name": "Bgin Blockchain Limited Class A Ordinary",
+     "st": "entered",
+     "st2": "entered",
+     "run": 238.0,
+     "peak": 5.85,
+     "peak_date": "2026-11-19",
+     "dsp": 3,
+     "last": 5.91,
+     "fp": 1.0,
+     "kept": 118.0,
+     "dv": 0.0,
+     "event": "2026-11-16",
+     "entry": "2026-11-25",
+     "ok": true,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "WETO",
+     "name": "Wetour Robotics Limited Ordinary Shares",
+     "st": "entered",
+     "st2": "entered",
+     "run": 240.0,
+     "peak": 0.9841,
+     "peak_date": "2026-11-09",
+     "dsp": 10,
+     "last": 0.564,
+     "fp": -42.7,
+     "kept": 107.0,
+     "dv": 0.2,
+     "event": "2026-11-23",
+     "entry": "2026-11-24",
+     "ok": false,
+     "sh": false,
+     "etb": false
+    },
+    {
+     "s": "SLSN",
+     "name": "Solesence, Inc. Common Stock",
+     "st": "entered",
+     "st2": "entered",
+     "run": 205.0,
+     "peak": 2.84,
+     "peak_date": "2026-11-27",
+     "dsp": 3,
+     "last": 2.06,
+     "fp": -27.5,
+     "kept": 62.0,
+     "dv": 0.3,
+     "event": "2026-11-27",
+     "entry": "2026-12-03",
+     "ok": false,
+     "sh": false,
+     "etb": false
+    }
+   ]
+  },
+  "scan_day": "2026-12-03",
   "sleeves": {
    "squeeze": {
     "start": 2500,
