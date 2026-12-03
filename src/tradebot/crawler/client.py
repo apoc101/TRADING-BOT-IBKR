@@ -16,15 +16,17 @@ BASE = "https://stock-crawler.apocf1modding.workers.dev"
 # The fields BOT_API.md promises, per endpoint. Used by the shape check, so a difference between the
 # document and the live feed is reported instead of quietly breaking something later.
 EXPECTED = {
-    "health": ["ok", "reasons", "collectors"],
+    "health": ["ok", "reasons", "collectors", "supporting", "earnings_dates_ok"],
     "signals": ["signals", "next_after", "more"],
     "signal": ["id", "ticker", "type", "label", "title", "url", "source", "trust", "first_seen_at", "age_minutes",
-               "context_7d", "shares_outstanding", "float_bucket", "warnings", "data"],
+               "context_7d", "shares_outstanding", "float_bucket", "warnings", "data", "market_cap", "large_cap",
+               "last_close", "avg_volume", "next_earnings"],
     "watchlist": ["date", "count", "items"],
     "watch_item": ["ticker", "score", "shares", "bucket", "catalysts", "move", "flags"],
     "market": ["regime", "indexes", "movers_today"],
     "themes": ["hot", "themes"],
-    "outcomes": ["by_label"],
+    "outcomes": ["by_label", "daily_by_label"],
+    "earnings": ["complete", "items"],
     "ticker": ["tradability", "spike_history", "warnings_30d"],
 }
 
@@ -74,25 +76,34 @@ class Crawler:
             return {"ok": False, "reasons": ["health answer had no ok field"], "collectors": []}
         return h
 
-    def signals(self, after: int | None, max_pages: int = 10, limit: int = 200) -> tuple[list[dict], int | None, bool]:
+    def signals(self, after: int | None, max_pages: int = 10, limit: int = 200, since: str | None = None,
+                stop_at: int | None = None) -> tuple[list[dict], int | None, bool]:
         """New signals since `after`, oldest first. Returns (signals, next_after, more_left).
 
-        With after=None the crawler starts one hour back. A failure part-way keeps the pages already
-        read and their next_after, so nothing is lost or sent twice.
+        With after=None the crawler starts one hour back, or at `since` (an ISO time, up to 30 days back).
+        `stop_at` ends the walk at that id (signals from it on are left out): used to fill in history
+        behind signals already stored. A failure part-way keeps the pages already read and their
+        next_after, so nothing is lost or sent twice.
         """
         out: list[dict] = []
         more = True
         for _ in range(max_pages):
             try:
-                page = self.get("/api/bot/signals", after=after, limit=limit)
+                page = self.get("/api/bot/signals", after=after, limit=limit, since=since if after is None else None)
             except CrawlerError:
                 if out:
                     return out, after, True
                 raise
             if missing("signals", page):
                 raise CrawlerError("/api/bot/signals: " + ", ".join(missing("signals", page)))
-            out += [s for s in page["signals"] if isinstance(s, dict)]
+            got = [s for s in page["signals"] if isinstance(s, dict)]
             after, more = page["next_after"], bool(page["more"])
+            if stop_at is not None:
+                out += [s for s in got if s.get("id", 0) < stop_at]
+                if (after or 0) >= stop_at - 1:
+                    return out, after, False
+            else:
+                out += got
             if not more:
                 break
         return out, after, more
@@ -108,6 +119,18 @@ class Crawler:
 
     def outcomes(self, days: int = 30) -> dict:
         return self.get("/api/bot/outcomes", days=days)
+
+    def earnings(self, symbols: list[str], days: int = 14, chunk: int = 300) -> dict:
+        """Upcoming earnings dates for these stocks. `complete` is false if any part says so."""
+        out = dict(complete=True, items=[], days=days)
+        for i in range(0, len(symbols), chunk):
+            page = self.get("/api/bot/earnings", days=days, symbols=",".join(symbols[i:i + chunk]))
+            if missing("earnings", page):
+                raise CrawlerError("/api/bot/earnings: " + ", ".join(missing("earnings", page)))
+            out["complete"] = out["complete"] and bool(page["complete"])
+            out["items"] += [x for x in page["items"] if isinstance(x, dict)]
+            out["calendar_last_ok_at"] = page.get("calendar_last_ok_at")
+        return out
 
     def ticker(self, symbol: str) -> dict:
         return self.get(f"/api/bot/ticker/{symbol.upper()}")

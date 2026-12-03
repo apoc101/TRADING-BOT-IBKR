@@ -325,6 +325,8 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                            # crawler news in the last 24 hours: count, labels, dilution warnings (newer logs only)
                            **({k: v for k, v in dict(n=int(r.news_24h or 0), nl=_txt(r.news_labels), nw=_txt(r.news_warnings)).items() if v}
                               if "news_24h" in sv.columns else {}),
+                           # trading days are not counted: calendar days to the next earnings date the crawler holds
+                           **(dict(ed=int(r.earnings_in_days)) if "earnings_in_days" in sv.columns and pd.notna(r.earnings_in_days) else {}),
                            # the trader's own opportunity label ("1 reclaimed with a high score", ...) and distance back to VWAP
                            **(dict(op=None if pd.isna(r.opportunity) or not str(r.opportunity).strip() else str(r.opportunity),
                                    tr=num(r.to_reclaim_pct)) if has_op else {}))
@@ -391,14 +393,21 @@ def news_block(state: Path, now: pd.Timestamp, universe: set, excluded=()) -> di
         sigs = [s for s in cn.read_signals(root, utc, 3) if s.get("ticker") not in set(excluded)]
         slim_sig = lambda s: dict(at=s.get("first_seen_at"), s=s.get("ticker"), label=s.get("label") or s.get("type"),  # noqa: E731
                                   title=_txt(s.get("title"))[:160], url=s.get("url"), source=s.get("source"), trust=s.get("trust"),
-                                  fb=s.get("float_bucket"), warn=s.get("warnings") or [],
+                                  fb=s.get("float_bucket"), warn=s.get("warnings") or [], lc=s.get("large_cap"),
+                                  cap=s.get("market_cap"), ins=s.get("insider"),
                                   first=(s.get("context_7d") or {}).get("first_in_7d"), ours=s.get("ticker") in universe)
         tags = cn.tags(root, utc, universe)
         h, m, th, wl, oc = (j.get(k) or {} for k in ("health", "market", "themes", "watchlist", "outcomes"))
+        en = cn.earnings(root, utc)
         return dict(
             fetched_at=j.get("fetched_at"), configured=j.get("configured", True), feed=cn.feed_state(root, utc),
             health=dict(ok=bool(h.get("ok")), reasons=h.get("reasons") or [],
-                        collectors=[dict(name=c.get("name"), status=c.get("status"), age=c.get("age_minutes")) for c in h.get("collectors") or []]),
+                        collectors=[dict(name=c.get("name"), status=c.get("status"), age=c.get("age_minutes")) for c in h.get("collectors") or []],
+                        supporting=[dict(name=c.get("name"), status=c.get("status"), error=_txt(c.get("last_error"))[:120]) for c in h.get("supporting") or []]),
+            earnings=dict(dates_ok=en["dates_ok"], at=j.get("earnings_at"),
+                          items=[dict(s=k, **v) for k, v in sorted(en["by_symbol"].items(), key=lambda kv: (kv[1]["days_away"], kv[0]))
+                                 if k not in set(excluded)][:80]),
+            backfill=j.get("backfill"),
             errors=j.get("errors") or [], shape_problems=j.get("shape_problems") or [],
             market=dict(regime=m.get("regime"), indexes=m.get("indexes") or [], movers=m.get("movers_today") or {}) if m else None,
             themes=dict(hot=th.get("hot") or [], list=[dict(theme=t.get("theme"), movers=t.get("movers"), avg=t.get("avg_percent_change"),
@@ -409,7 +418,9 @@ def news_block(state: Path, now: pd.Timestamp, universe: set, excluded=()) -> di
                      flags=i.get("flags") or [], catalysts=[dict(label=c.get("label"), title=_txt(c.get("title"))[:140], url=c.get("url"))
                                                             for c in (i.get("catalysts") or [])[:3]])
                 for i in (wl.get("items") or [])[:25]]) if wl else None,
-            outcomes=dict(days=oc.get("days"), at=j.get("outcomes_at"), by_label=(oc.get("by_label") or [])[:25]) if oc else None,
+            outcomes=dict(days=oc.get("days"), at=j.get("outcomes_at"), by_label=(oc.get("by_label") or [])[:25],
+                          # close-to-close results for $1bn+ companies: the bot's own kind of stock
+                          daily_large=[o for o in (oc.get("daily_by_label") or []) if o.get("size") == "large"][:25]) if oc else None,
             signals=[slim_sig(s) for s in sigs[-120:]][::-1], signals_3d=len(sigs),
             # the bot's own stocks (the scored universe) that the crawler has news on
             ours=[dict(s=k, **{x: v[x] for x in ("n_24h", "n_7d", "labels", "warnings", "latest", "latest_at", "latest_url")})

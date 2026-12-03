@@ -13,7 +13,8 @@ def sig(i, ticker, mins_ago, label="fda", warnings=()):
     at = (NOW - pd.Timedelta(minutes=mins_ago)).isoformat()
     return dict(id=i, ticker=ticker, type="press-release", label=label, title=f"{ticker} headline {i}", url="https://example.com/x",
                 source="wire", trust="high", first_seen_at=at, age_minutes=mins_ago, context_7d=dict(signals=1, first_in_7d=True),
-                shares_outstanding=5e6, float_bucket="under 10M", warnings=list(warnings), data={})
+                shares_outstanding=5e6, float_bucket="under 10M", warnings=list(warnings), data={}, market_cap=None,
+                large_cap=None, last_close=None, avg_volume=None, next_earnings=None, insider=None)
 
 
 class Resp:
@@ -26,8 +27,8 @@ class Resp:
 
 class FakeHttp:
     """Answers like the crawler: signals in pages of two, keyed by `after`."""
-    def __init__(self, signals, ok=True, fail=()):
-        self.signals, self.ok, self.fail, self.calls = signals, ok, set(fail), []
+    def __init__(self, signals, ok=True, fail=(), earnings_ok=True):
+        self.signals, self.ok, self.fail, self.calls, self.earnings_ok = signals, ok, set(fail), [], earnings_ok
 
     def get(self, url, params=None, headers=None, timeout=None):
         path = url.split(".dev")[-1]
@@ -36,7 +37,9 @@ class FakeHttp:
         if path in self.fail:
             return Resp({}, 500)
         if path == "/api/bot/health":
-            return Resp(dict(ok=self.ok, reasons=[] if self.ok else ["sec-feed is stale"], collectors=[dict(name="sec-feed", status="ok", age_minutes=2)]))
+            return Resp(dict(ok=self.ok, reasons=[] if self.ok else ["sec-feed is stale"], collectors=[dict(name="sec-feed", status="ok", age_minutes=2)],
+                             supporting=[dict(name="earnings-calendar", status="ok" if self.earnings_ok else "stale", last_error=None)],
+                             earnings_dates_ok=self.earnings_ok))
         if path == "/api/bot/signals":
             after = int(params.get("after", 0))
             rest = [s for s in self.signals if s["id"] > after]
@@ -51,7 +54,12 @@ class FakeHttp:
         if path == "/api/bot/themes":
             return Resp(dict(hot=["ai"], themes=[dict(theme="ai", movers=3, avg_percent_change=22, low_float=1, tickers=[dict(ticker="ABCD")])]))
         if path == "/api/bot/outcomes":
-            return Resp(dict(days=30, by_label=[]))
+            return Resp(dict(days=30, by_label=[], daily_by_label=[dict(label="earnings", size="large", signals=4, avg_ret_day=0.01),
+                                                                      dict(label="fda", size="small", signals=2, avg_ret_day=0.2)]))
+        if path == "/api/bot/earnings":
+            want = params["symbols"].split(",")
+            items = [dict(ticker=t, date=d, time_of_day="amc", source="x") for t, d in (("AAPL", "2026-12-08"), ("TJX", "2026-12-04")) if t in want]
+            return Resp(dict(complete=self.earnings_ok, items=items, count=len(items)))
         return Resp({}, 404)
 
 
@@ -64,7 +72,7 @@ def test_pass_stores_signals_once_and_keeps_the_bookmark(tmp_path):
     snap = one_pass(tmp_path, crawler(http), NOW, excluded=["TJX"])
     assert snap["new_signals"] == 3 and snap["health"]["ok"] and not snap["errors"] and not snap["shape_problems"]
     assert json.loads((tmp_path / "crawler" / "state.json").read_text())["next_after"] == 3
-    assert snap["outcomes"] == dict(days=30, by_label=[]) and snap["outcomes_at"]      # fetched on the very first pass
+    assert snap["outcomes"]["by_label"] == [] and snap["outcomes_at"]      # fetched on the very first pass
     # a second pass asks from the bookmark and stores nothing twice
     http.signals.append(sig(4, "MSFT", 1))
     snap = one_pass(tmp_path, crawler(http), NOW + pd.Timedelta(minutes=15), excluded=["TJX"])
@@ -101,7 +109,7 @@ def test_shape_check_reports_missing_promised_fields(tmp_path):
     del bad["context_7d"]
     snap = one_pass(tmp_path, crawler(FakeHttp([bad])), NOW)
     assert snap["shape_problems"] == ["signal.context_7d"]
-    assert missing("health", {"ok": True}) == ["health.reasons", "health.collectors"]
+    assert missing("health", {"ok": True}) == ["health.reasons", "health.collectors", "health.supporting", "health.earnings_dates_ok"]
 
 
 def test_errors_never_carry_the_token():
@@ -119,7 +127,30 @@ def test_dashboard_news_block(tmp_path):
     from tradebot.dashboard.build import news_block
     one_pass(tmp_path, crawler(FakeHttp([sig(1, "AAPL", 20), sig(2, "TJX", 10), sig(3, "ABCD", 5, warnings=["offering"])])), NOW, excluded=["TJX"])
     b = news_block(tmp_path, NOW, {"AAPL", "TJX"}, ["TJX"])
+    assert [o["label"] for o in b["outcomes"]["daily_large"]] == ["earnings"] and b["health"]["supporting"][0]["status"] == "ok"
     assert b["feed"]["ok"] and b["market"]["regime"] == "mixed" and b["themes"]["hot"] == ["ai"]
     assert [x["s"] for x in b["signals"]] == ["ABCD", "AAPL"] and b["signals"][1]["ours"]
     assert [x["s"] for x in b["ours"]] == ["AAPL"]
     assert news_block(tmp_path / "none", NOW, set()) is None
+
+
+def test_history_from_before_the_first_read_is_filled_in_once(tmp_path):
+    http = FakeHttp([sig(i, "AAPL", 3000 - i * 100) for i in range(1, 8)])
+    (tmp_path / "crawler").mkdir()
+    (tmp_path / "crawler" / "state.json").write_text(json.dumps(dict(next_after=5)))     # the bot's first read began after id 5
+    snap = one_pass(tmp_path, crawler(http), NOW)
+    assert snap["new_signals"] == 2 and snap["backfilled"] == 5 and snap["backfill"] == "done"
+    got = news.read_signals(tmp_path / "crawler", NOW, 7)
+    assert [s["id"] for s in got] == [1, 2, 3, 4, 5, 6, 7]                                # in order, nothing twice
+    http.calls.clear()
+    assert one_pass(tmp_path, crawler(http), NOW + pd.Timedelta(minutes=15))["backfilled"] == 0
+    assert not any("since" in p for _, p in http.calls)                                    # never asked for again
+
+
+def test_earnings_dates_and_whether_they_can_be_trusted(tmp_path):
+    one_pass(tmp_path, crawler(FakeHttp([sig(1, "AAPL", 5)])), NOW, excluded=["TJX"], universe=["AAPL", "MSFT", "TJX"])
+    e = news.earnings(tmp_path / "crawler", NOW)
+    assert e["dates_ok"] and e["by_symbol"] == {"AAPL": dict(date="2026-12-08", time_of_day="amc", days_away=5)}     # TJX never asked for
+    one_pass(tmp_path / "b", crawler(FakeHttp([sig(1, "AAPL", 5)], earnings_ok=False)), NOW, universe=["AAPL"])
+    assert news.earnings(tmp_path / "b" / "crawler", NOW)["dates_ok"] is False              # a missing date proves nothing
+    assert news.earnings(tmp_path / "none", NOW) == dict(dates_ok=False, by_symbol={})

@@ -207,9 +207,11 @@ class Trader:
             try:
                 now = self.now.tz_convert("UTC")
                 root = self.state / "crawler"
-                self._news = dict(feed=crawler_news.feed_state(root, now), tags=crawler_news.tags(root, now))
+                self._news = dict(feed=crawler_news.feed_state(root, now), tags=crawler_news.tags(root, now),
+                                  earnings=crawler_news.earnings(root, now))
             except Exception as e:  # noqa: BLE001 - news is a note on a decision; it must never stop a pass
-                self._news = dict(feed=dict(ok=False, why=f"{type(e).__name__}: {e}"[:120]), tags={})
+                self._news = dict(feed=dict(ok=False, why=f"{type(e).__name__}: {e}"[:120]), tags={},
+                                  earnings=dict(dates_ok=False, by_symbol={}))
         return self._news
 
     def news_note(self, sym: str) -> dict:
@@ -218,6 +220,9 @@ class Trader:
         note = dict(feed_ok=bool(n["feed"].get("ok")), n_24h=t["n_24h"] if t else 0, n_7d=t["n_7d"] if t else 0)
         if t:
             note.update(labels=t["labels"], warnings=t["warnings"], latest=t["latest"])
+        # the next earnings date on record; with earnings_dates_ok false, "none" is not proof there is none
+        e = n["earnings"]
+        note.update(earnings_dates_ok=e["dates_ok"], next_earnings=e["by_symbol"].get(sym))
         return note
 
     # --- step 2: new trades -------------------------------------------------------
@@ -385,7 +390,7 @@ class Trader:
         if lv is None:
             return
         min_score = self.cfg["sleeves"]["reclaim70"]["min_score"]
-        rows, tags = [], self.news()["tags"]
+        rows, tags, earn = [], self.news()["tags"], self.news()["earnings"]["by_symbol"]
         for sym, b in bars.items():
             if sym not in sc.index:
                 continue
@@ -416,7 +421,8 @@ class Trader:
                              # crawler signals in the last 24 hours and what kind (a note, not a rule)
                              news_24h=tags[sym]["n_24h"] if sym in tags else 0,
                              news_labels="; ".join(tags[sym]["labels"]) if sym in tags else "",
-                             news_warnings="; ".join(tags[sym]["warnings"]) if sym in tags else ""))
+                             news_warnings="; ".join(tags[sym]["warnings"]) if sym in tags else "",
+                             earnings_in_days=earn[sym]["days_away"] if sym in earn else None))
         df = pd.DataFrame(rows)
         if df.empty:
             return
