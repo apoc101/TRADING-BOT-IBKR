@@ -582,6 +582,17 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     </div>`;
   }
 
+  function overseerCard(d) {
+    const o = d.overseer;
+    if (!o) return "";
+    const hs = o.halt || {}, f = o.findings || [];
+    const state = hs.halted ? `<span class="down" style="font-weight:600">Trading off</span>` : o.status === "alert" ? `<span class="down" style="font-weight:600">Alert</span>` : o.status === "warn" ? `<span class="warn" style="font-weight:600">Watch</span>` : o.status === "ok" ? `<span class="up" style="font-weight:600">All clear</span>` : `<span class="muted">No check yet</span>`;
+    return `<section class="card"><div class="ch"><h2>Overseer</h2>${state}</div>
+      <span class="note">${o.checked_at ? `Last check ${dhm(o.checked_at)} (${esc(o.mode || "pass")}): broker against the bots' records, stop orders, the daily loss limit, missed runs, errors and stale inputs. It can switch new trades off; it never changes a rule.` : "The overseer's first check arrives with the bots' next run in market hours."}</span>
+      ${f.length ? `<div class="log">${f.map((x) => `<div><span class="ic ${x.level === "alert" ? "down" : "warn"}">!</span><p>${esc(x.message)}</p></div>`).join("")}</div>` : ""}
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" id="killbtn" data-act="${hs.halted ? "resume" : "halt"}">${hs.halted ? "Switch trading back on" : "Stop new trades"}</button><span class="note" id="killmsg">${hs.halted ? "" : "Stops every bot opening new trades. Open trades keep their stops and timed exits."}</span></div></section>`;
+  }
+
   function safety(d) {
     const a = d.sleeves.reclaim70, b = d.sleeves.random, h = a.halt, runs = d.bot?.runs || [], done = runs.filter((r) => r.status === "completed");
     const ok = done.filter((r) => r.conclusion === "success").length, last = d.bot?.last_pass_at, mins = last ? Math.round((Date.now() - new Date(last)) / 60000) : null;
@@ -591,6 +602,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     return header("Safety", "The limits the bot trades inside, and whether it is healthy.", d) + `
     ${h.halted ? `<div class="banner halt"><h2>Daily loss halt hit</h2><span>Losses plus open risk reached <b class="num">${money(h.used)}</b> of <b class="num">${money(h.limit)}</b> (${h.limit_pct}% of this morning's ${money(a.day_start)}). No new buys until tomorrow's open at 2:30 PM UK. Any open trade keeps its stop.</span></div>` : ""}
     ${d.bot?.last_error ? `<div class="banner bad"><h2>Last error, ${dhm(d.bot.last_error.at)}</h2><span>${esc(d.bot.last_error.note)}</span></div>` : ""}
+    ${overseerCard(d)}
     <div class="cols">
       <div class="stack">
         <section class="card"><div class="ch"><h2>Limits · bot</h2>${h.halted ? `<span class="warn" style="font-weight:600">Halted</span>` : `<span class="up" style="font-weight:600">All clear</span>`}</div>${limits(a)}</section>
@@ -610,7 +622,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
           <div><span>Broker</span>${yes("Alpaca paper")}</div>
           <div><span>Errors today</span>${(d.history || []).slice(-1)[0]?.errors ? no((d.history.slice(-1)[0].errors) + " logged") : yes("none")}</div></div>
           ${d.bot?.actions_url ? `<a href="${esc(d.bot.actions_url)}" target="_blank" rel="noopener" style="font-size:14px">Open the run history on GitHub</a>` : ""}
-          <span class="note">Pause and close-all buttons are not built yet. To stop the bot today, disable the "Paper trader" workflow on GitHub.</span></section>
+          <span class="note">The Stop new trades button is in the Overseer card above. A close-all button is not built yet.</span></section>
         <section class="card"><div class="ch"><h2>Safety events</h2><span>times UK</span></div>
           ${ev.length ? `<div class="log">${ev.slice(0, 20).map((e) => `<div><time style="width:92px">${dhm(e.at)}</time><span class="${e.kind === "Error" ? "down" : "warn"}" style="flex:none;width:92px;font-weight:600">${esc(e.kind)}</span><p>${e.symbol ? `<b>${esc(e.symbol)}</b> ` : ""}${esc(e.text)}</p></div>`).join("")}</div>` : `<p class="empty">No halts, blocked buys or errors so far.</p>`}</section>
         <section class="card"><div class="ch"><h2>All runs today</h2><span>times UK</span></div>${runLog(d, 40)}</section>
@@ -732,7 +744,19 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     $("#tabs").innerHTML = VIEWS.map((x) => link(x, true)).join("");
     if (!d) return;
     const body = { overview, scanner, trades, shorts, news, scoring, safety }[v](d);
-    $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + body;
+    const hs = d.overseer?.halt;
+    const halt = hs?.halted ? `<div class="banner bad"><h2>New trades are switched off</h2><span>${esc(hs.reason || "No reason given")}. Switched off by ${esc(hs.by || "unknown")}${hs.at ? ", " + dhm(hs.at) : ""}. Open trades keep their stops and timed exits. <a href="#safety">Switch trading back on under Safety.</a></span></div>` : "";
+    $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + halt + body;
+    const kb = $("#killbtn");
+    if (kb) kb.addEventListener("click", async () => {
+      const act = kb.dataset.act;
+      if (!confirm(act === "halt" ? "Stop every bot from opening new trades? Open trades keep their stops and timed exits." : "Switch trading back on for every bot?")) return;
+      kb.disabled = true; $("#killmsg").textContent = "Sending…";
+      const r = await fetch("api/control", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ action: act, reason: "from the dashboard" }) }).catch(() => null);
+      const j = r ? await r.json().catch(() => ({})) : {};
+      $("#killmsg").textContent = r && r.ok ? "Sent. It takes effect within about a minute, before the bots' next run, and this page updates then." : "Could not send: " + (j.error || "no connection") + ". You can also run the Bot control workflow on GitHub.";
+      if (!(r && r.ok)) kb.disabled = false;
+    });
     document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, val] = b.dataset.set.split(":"); ui[k] = val; store.set("ui", JSON.stringify(ui)); render(); }));
   }
   try { ui = { ...ui, ...JSON.parse(store.get("ui") || "{}") }; } catch {}

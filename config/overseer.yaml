@@ -1,0 +1,20 @@
+# The overseer watches the whole model after every pass (docs/overseer.md). It changes no trading rule.
+# The one thing it may do alone is switch new trades off (the kill switch); only James switches them on again.
+
+heartbeat:
+  max_gap_minutes: 40          # passes come every 15 minutes; a longer gap in market hours is reported
+  min_day_coverage_pct: 80     # end of day: share of the session's 15-minute slots that had a pass
+
+reconcile:
+  confirm_checks: 2            # a broker-vs-records mismatch must show on this many checks in a row
+                               # (a stop can fill between the bot's pass and the check)
+
+loss:
+  warn_pct: 2.0                # a sleeve's realised loss today, % of its balance at the day's start
+  halt_pct: 4.0                # twice the daily limit: the limit itself has failed
+
+errors:
+  alert_after_checks: 3        # new errors on this many checks in a row raise an alert
+
+crawler:
+  max_age_minutes: 45          # the news feed read is older than this in market hours (never halts)

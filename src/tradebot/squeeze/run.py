@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from tradebot import control
 from tradebot.config import load_rulebook
 from tradebot.paper import logic
 from tradebot.paper.alpaca import Alpaca, AlpacaError
@@ -238,6 +239,9 @@ class Squeeze:
         tr = self.cfg["trade"]
         if sym in self.rules["universe"]["excluded_symbols"]:
             return "excluded symbol (TJX)"
+        stop = control.halted(self.root_state)                         # the kill switch (docs/overseer.md)
+        if stop:
+            return stop
         if f"{self.today.date()}:{sym}" in self.st["done"]:
             return "already tried today"
         if sym in self.held():
