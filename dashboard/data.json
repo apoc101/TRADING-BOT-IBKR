@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-04T15:32:34.212585+00:00",
+ "generated_at": "2026-12-04T15:38:10.027320+00:00",
  "log_day": "2026-12-04",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-04T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-04T10:32:32-05:00",
+  "last_pass_at": "2026-12-04T10:38:07-05:00",
   "last_bar": 3,
   "last_error": null,
   "runs": [
+   {
+    "id": 47366869391,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2026-12-04T15:37:27Z",
+    "updated_at": "2026-12-04T15:37:31Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47366869391"
+   },
    {
     "id": 47365849560,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-04T15:31:56Z",
-    "updated_at": "2026-12-04T15:32:02Z",
+    "updated_at": "2026-12-04T15:32:41Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47365849560"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-03T20:01:56Z",
     "updated_at": "2026-12-03T20:02:52Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47191492356"
-   },
-   {
-    "id": 47190084966,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-03T19:54:12Z",
-    "updated_at": "2026-12-03T19:54:55Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47190084966"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-04T10:32:00-05:00",
+  "as_of": "2026-12-04T10:37:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 30,
@@ -7834,6 +7834,11 @@
     "at": "2026-12-04T10:32:32-05:00",
     "bar": 3,
     "open": 0
+   },
+   {
+    "at": "2026-12-04T10:38:07-05:00",
+    "bar": 3,
+    "open": 0
    }
   ]
  },
@@ -7880,7 +7885,7 @@
   },
   {
    "date": "2026-12-04",
-   "passes": 5,
+   "passes": 6,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -8325,11 +8330,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-04T15:32:32+00:00",
+  "checked_at": "2026-12-04T15:38:08+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 5,
+  "passes_today": 6,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -8679,7 +8684,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-04T15:32:22.646668+00:00",
+  "fetched_at": "2026-12-04T15:37:47.827512+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -8693,22 +8698,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 6
+     "age": 11
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 11
+     "age": 3
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 7
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 9
+     "age": 1
     }
    ],
    "supporting": [
@@ -8896,11 +8901,11 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 57,
-    "up_10": 57,
-    "up_25": 38,
+    "listed": 58,
+    "up_10": 58,
+    "up_25": 39,
     "up_50": 14,
-    "up_100": 7,
+    "up_100": 8,
     "low_float": 16
    }
   },
@@ -9035,8 +9040,8 @@
     },
     {
      "theme": "other",
-     "movers": 42,
-     "avg": 56.2,
+     "movers": 43,
+     "avg": 57.8,
      "low_float": 12,
      "tickers": [
       {
@@ -9048,6 +9053,11 @@
        "ticker": "EVRL",
        "percent_change": 246,
        "low_float": false
+      },
+      {
+       "ticker": "GOVX",
+       "percent_change": 171,
+       "low_float": true
       },
       {
        "ticker": "AUID",
@@ -9072,11 +9082,6 @@
       {
        "ticker": "PLAG",
        "percent_change": 80,
-       "low_float": true
-      },
-      {
-       "ticker": "GOVX",
-       "percent_change": 76,
        "low_float": true
       },
       {
@@ -9145,7 +9150,7 @@
      "score": 6,
      "shares": 544453,
      "bucket": "under 10M",
-     "move": 75.86,
+     "move": 170.98,
      "flags": [
       "volatility pause"
      ],
@@ -9691,6 +9696,143 @@
    "daily_trust": []
   },
   "signals": [
+   {
+    "at": "2026-12-04T15:36:26.354Z",
+    "s": "CHPT",
+    "label": "mover 10%",
+    "title": "CHPT up 24% at $10.445, 29.7M shares: CHPT filed 10-Q",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 250971950,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T15:36:26.354Z",
+    "s": "TMS",
+    "label": "mover 25%",
+    "title": "TMS up 31% at $4.81, 72.5M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 265344375,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T15:36:26.354Z",
+    "s": "GOVX",
+    "label": "mover 100%",
+    "title": "GOVX up 171% at $14.66, 0.5M shares: GOVX resumes trading 10:28:20 ET after volatility trading pause halt",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 2226813,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T15:35:26.303Z",
+    "s": "PLAG",
+    "label": "other halt",
+    "title": "PLAG halted 10:29:29.753 ET: volatility trading pause (M)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T15:35:26.303Z",
+    "s": "GOVX",
+    "label": "volatility pause",
+    "title": "GOVX halted 10:29:53.186 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 2226813,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T15:34:26.272Z",
+    "s": "BULL",
+    "label": "legal",
+    "title": "MONDAY BULL DEADLINE: Webull Corporation Investors with Substantial Losses May Seek to Lead Securities Class Action Lawsuit - December 7, 2026 Deadline",
+    "url": "https://www.prnewswire.com/news-releases/monday-bull-deadline-webull-corporation-investors-with-substantial-losses-may-seek-to-lead-securities-class-action-lawsuit---december-7-2026-deadline-302957569.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T15:32:26.264Z",
+    "s": "CRCL",
+    "label": "insider sell",
+    "title": "CRCL Chief Financial Officer Fox-Geen Jeremy sold 108,120 shares at about $49.85",
+    "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000324/0001876042-26-000324-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": {
+     "planned_10b5_1": true,
+     "value": 5389328,
+     "pct_of_holding": 0.2791
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-04T15:31:26.349Z",
     "s": "GME",
@@ -11873,142 +12015,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-04T14:37:26.235Z",
-    "s": "GMED",
-    "label": "news",
-    "title": "Globus Medical Price Target Raised by Freedom Capital Markets",
-    "url": "https://www.moomoo.com/hans/news/post/1006701881",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T14:37:26.235Z",
-    "s": "RY",
-    "label": "news",
-    "title": "Royal Bank of Canada Upgraded to Outperformer at CIBC",
-    "url": "https://www.marketscreener.com/news/royal-bank-of-canada-upgraded-to-outperformer-at-cibc-ce7851d2da8cff23",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T14:37:26.235Z",
-    "s": "RY",
-    "label": "news",
-    "title": "RBC Named Bank of the Year for Canada by The Banker",
-    "url": "https://www.newswire.ca/news-releases/rbc-named-bank-of-the-year-for-canada-in-the-banker-s-2026-awards-859445906.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T14:37:26.235Z",
-    "s": "WT",
-    "label": "news",
-    "title": "Oppenheimer Adjusts Price Target on WisdomTree to $27 From $26, Maintains Outperform Rating",
-    "url": "https://www.marketscreener.com/news/oppenheimer-adjusts-price-target-on-wisdomtree-to-27-from-26-maintains-outperform-rating-ce7851d2dd88f220",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T14:37:26.235Z",
-    "s": "GNRC",
-    "label": "news",
-    "title": "Jefferies & Co. Adjusts Generac Price Target to $282 From $279",
-    "url": "https://www.marketscreener.com/news/jefferies-co-adjusts-generac-price-target-to-282-from-279-ce7851d2da8ff120",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": true
-   },
-   {
-    "at": "2026-12-04T14:37:26.235Z",
-    "s": "KOD",
-    "label": "news",
-    "title": "HC Wainwright & Co. Maintains Buy Rating and Raises Price Target for Kodiak Sciences",
-    "url": "https://www.moomoo.com/hant/news/post/1006704177",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 7872316670,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T14:37:26.235Z",
-    "s": "DOCU",
-    "label": "news",
-    "title": "Morgan Stanley Raises Price Target on DocuSign to $84",
-    "url": "https://www.marketscreener.com/news/morgan-stanley-raises-adjusts-price-target-on-docusign-to-84-from-75-keeps-equalweight-rating-ce7851d2da81f023",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 15157788857,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 1665,
+  "signals_3d": 1672,
   "ours": [
    {
     "s": "DIS",
