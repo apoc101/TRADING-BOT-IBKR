@@ -16,7 +16,12 @@ Each night:
       evidence. Only take rules that are specific enough to code. Log every candidate in
       `ledger/idea_backlog.jsonl` with its link and a status: queued, tested (family name), duplicate of
       <failed idea>, untestable (why), or handed to pipeline thread (needs news data).
-   d. Pick 2 to 3 (at most 3 a night, at most ~24 settings each). Prefer: a reason behind it, a large move
+   d. Side mix (James, 4 Dec): cover long-only, short-only AND combined long+short ideas (paired or market-neutral
+      books), but at least one idea a night must be LONG-ONLY: James trades a cash account, a margin account is
+      only under consideration, so long-only edges are what he can use first. Shorts and long+short are tested
+      and reported as "needs a margin account". A long+short book is one idea judged on the combined book
+      (add a portfolio-level simulator the first time one is tested; the stat arb long/short book already failed).
+   e. Pick 2 to 3 (at most 3 a night, at most ~24 settings each). Prefer: a reason behind it, a large move
       per trade, signals the market is producing now, and anything James asked for. Never a renamed copy of
       a failed idea, never a tweak of a near miss to push it over the line. An idea limited to one market
       regime is allowed but is a new idea with its own name and its own count in the ledger.
