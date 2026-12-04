@@ -31,7 +31,9 @@ Each night:
    and the backtest agrees in sign, add an idea line to the research loop's backlog by messaging the thread
    "Run autonomous strategy research" (it owns `research/autolab/ledger/`, the trial ledger and the gates).
    Never promote anything yourself. Every new rule tested here counts toward the project-wide trial count:
-   tell that thread how many settings were tried.
+   append one line per tested idea to project files `movers-research/trials.jsonl`
+   (`{"date", "idea", "settings", "verdict", "source"}`). The research loop reads it live (its ledger/external.json).
+   The 4 Dec study is logged there as "Movers lab" with 61 ideas and 436 settings.
 5. Weekly (Fridays): re-run `events.py` → `news.py` → `study.py` on the refreshed panel, and send the
    thread "Build out the multi-bot pipeline" the path of the ledger (its news learning dataset can use the
    driver flags and features as columns: `movers-research/movers_ledger.jsonl`, schema in README.md).
