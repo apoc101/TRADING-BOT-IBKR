@@ -1,0 +1,46 @@
+# The nightly movers round (instructions for the scheduled Claude session)
+
+Run by a scheduled Claude session in the project thread "Explain moves with no news catalyst",
+Monday to Friday after the US close (22:20 UK). James's brief: work out why stocks move when the crawler finds
+no catalyst; where no catalyst can be found, explain the move with technicals; keep learning from every
+day's movers and feed the results back into the loop. Research only: never trade, never edit live configs.
+
+Each night:
+
+1. Update the repo: fetch `main`; restart branch `claude/project-thread-dv0xiw` from it if the last PR merged.
+   Restore `research/movers/ledger/movers.jsonl` from project files `movers-research/movers_ledger.jsonl` if
+   the clone's copy is shorter. Copy SEC history from branch `research-data` (`sec/*.csv.gz`) into
+   `~/.cache/movers/sec/` if missing. The daily panel comes from project files `autolab/cache/` (the research
+   loop refreshes it); `nightly.py` appends any missing days itself.
+2. Run `python -I research/movers/nightly.py`. It labels the session's big movers (+15% on 2x volume),
+   attaches catalysts (crawler feed on branch `paper-log`, Alpaca news, SEC 8-Ks where the file reaches,
+   two-session look-back), fills in forward results for older rows, and writes `reports/latest.{json,md}`
+   plus the ledger, mirrored to project files `movers-research/`.
+3. Judgement step, at most ~10 names a night, biggest first, from "Top unexplained" in `latest.md`:
+   - Look for what the script can't see: EDGAR filings for that day and the day before (8-K, 8-K12B,
+     S-1/424B resale, 13D/G, Form 4; WebFetch can read sec.gov, bash can't), the company's IR page and
+     wires (GlobeNewswire, ACCESS Newswire), sector news, social hype (Reddit, X, StockTwits pages via web
+     search), halts, offerings.
+   - Record each answer in `ledger/manual_labels.jsonl`: date, sym, driver (one of: filing_missed, pr_missed,
+     sympathy, sector_news, social_hype, despac_microfloat, reverse_split, short_squeeze, technical_breakout,
+     rebound, unknown), source link, and whether the crawler should have had it.
+   - If the crawler should have had it, add it to `reports/crawler_gaps.md` (date, sym, what, link, likely
+     cause). James raises these in his crawler project. Don't edit the crawler repo from here.
+4. Learning: the forward scoreboard in `latest.md` compares each driver's live results with the backtest
+   (`backtest_drivers_test.csv`). When a driver/tier/trade reaches 30+ forward trades with mean net > +0.5%
+   and the backtest agrees in sign, add an idea line to the research loop's backlog by messaging the thread
+   "Run autonomous strategy research" (it owns `research/autolab/ledger/`, the trial ledger and the gates).
+   Never promote anything yourself. Every new rule tested here counts toward the project-wide trial count:
+   append one line per tested idea to project files `movers-research/trials.jsonl`
+   (`{"date", "idea", "settings", "verdict", "source"}`). The research loop reads it live (its ledger/external.json).
+   The 4 Dec study is logged there as "Movers lab" with 61 ideas and 436 settings.
+5. Weekly (Fridays): re-run `events.py` → `news.py` → `study.py` on the refreshed panel, and send the
+   thread "Build out the multi-bot pipeline" the path of the ledger (its news learning dataset can use the
+   driver flags and features as columns: `movers-research/movers_ledger.jsonl`, schema in README.md).
+6. Commit ledger + reports, push the branch, keep one PR per week open with the week's rounds.
+7. Reply to James only with something he needs to know: a crawler-gap batch worth raising, a driver
+   reaching the idea threshold, or the Friday summary. Otherwise update the checklist only.
+
+Rules: TJX is never studied or traded. Penny and micro-float trading is on hold: micro-tier results are
+research only. Assume IBKR Tiered fees everywhere. Shorts need an IBKR margin account and borrow, which
+is often unavailable on micro-floats; always note it.
