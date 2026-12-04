@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-04T20:32:27.506724+00:00",
+ "generated_at": "2026-12-04T20:39:52.710498+00:00",
  "log_day": "2026-12-04",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-04T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-04T15:32:25-05:00",
+  "last_pass_at": "2026-12-04T15:39:50-05:00",
   "last_bar": 23,
   "last_error": null,
   "runs": [
+   {
+    "id": 47420795490,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2026-12-04T20:39:26Z",
+    "updated_at": "2026-12-04T20:39:29Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47420795490"
+   },
    {
     "id": 47419525364,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-04T20:31:56Z",
-    "updated_at": "2026-12-04T20:32:01Z",
+    "updated_at": "2026-12-04T20:32:31Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47419525364"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-04T16:46:56Z",
     "updated_at": "2026-12-04T16:47:29Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47379798137"
-   },
-   {
-    "id": 47378664176,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "started_at": "2026-12-04T16:40:50Z",
-    "updated_at": "2026-12-04T16:41:26Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47378664176"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-04T15:32:00-05:00",
+  "as_of": "2026-12-04T15:39:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 16,
@@ -8031,6 +8031,11 @@
     "at": "2026-12-04T15:32:25-05:00",
     "bar": 23,
     "open": 0
+   },
+   {
+    "at": "2026-12-04T15:39:50-05:00",
+    "bar": 23,
+    "open": 0
    }
   ]
  },
@@ -8077,7 +8082,7 @@
   },
   {
    "date": "2026-12-04",
-   "passes": 30,
+   "passes": 31,
    "signals": 1,
    "buys": 0,
    "entries": 0,
@@ -8522,11 +8527,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-04T20:32:26+00:00",
+  "checked_at": "2026-12-04T20:39:51+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 30,
+  "passes_today": 31,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -9063,7 +9068,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-04T20:32:17.816807+00:00",
+  "fetched_at": "2026-12-04T20:39:41.550949+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -9077,22 +9082,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 8
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 7
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 3
+     "age": 10
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 4
+     "age": 11
     }
    ],
    "supporting": [
@@ -9415,6 +9420,19 @@
      ]
     },
     {
+     "theme": "solar-clean-energy",
+     "movers": 1,
+     "avg": 123,
+     "low_float": 0,
+     "tickers": [
+      {
+       "ticker": "FGL",
+       "percent_change": 123,
+       "low_float": false
+      }
+     ]
+    },
+    {
      "theme": "space-defense",
      "movers": 1,
      "avg": 102,
@@ -9455,8 +9473,8 @@
     },
     {
      "theme": "other",
-     "movers": 59,
-     "avg": 53,
+     "movers": 58,
+     "avg": 51.8,
      "low_float": 16,
      "tickers": [
       {
@@ -9482,11 +9500,6 @@
       {
        "ticker": "CCTG",
        "percent_change": 146,
-       "low_float": false
-      },
-      {
-       "ticker": "FGL",
-       "percent_change": 123,
        "low_float": false
       },
       {
@@ -9516,6 +9529,11 @@
       },
       {
        "ticker": "LICN",
+       "percent_change": 59,
+       "low_float": false
+      },
+      {
+       "ticker": "NCI",
        "percent_change": 59,
        "low_float": false
       }
@@ -10105,6 +10123,219 @@
    "daily_trust": []
   },
   "signals": [
+   {
+    "at": "2026-12-04T20:38:26.568Z",
+    "s": "NTHI",
+    "label": "volatility pause",
+    "title": "NTHI halted 15:28:41.670 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 97226482,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:38:26.568Z",
+    "s": "FGL",
+    "label": "volatility pause",
+    "title": "FGL halted 15:31:39.640 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:38:26.568Z",
+    "s": "GOVX",
+    "label": "volatility pause",
+    "title": "GOVX halted 15:33:12.846 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 2226813,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:38:26.568Z",
+    "s": "NCI",
+    "label": "volatility pause",
+    "title": "NCI halted 15:35:39.276 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:38:26.568Z",
+    "s": "AIOK",
+    "label": "volatility pause",
+    "title": "AIOK halted 15:37:33.086 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:36:26.304Z",
+    "s": "PRCH",
+    "label": "insider sell",
+    "title": "PRCH Chief Operating Officer Neagle Matthew sold 56,250 shares at about $21.88",
+    "url": "https://www.sec.gov/Archives/edgar/data/1784535/000183733626000056/0001837336-26-000056-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 2891641075,
+    "ins": {
+     "planned_10b5_1": true,
+     "value": 1230664,
+     "pct_of_holding": 0.0335
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:35:26.287Z",
+    "s": "FGL",
+    "label": "other news",
+    "title": "Founder Group Accelerates Solar Asset Ownership Strategy with Proposed US$100 Million Investment Program",
+    "url": "https://www.stocktitan.net/news/FGL/founder-group-accelerates-solar-asset-ownership-strategy-with-rs786n3nntti.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:34:26.287Z",
+    "s": "INTR",
+    "label": "news",
+    "title": "Inter & Co Issues 350 Million Reais in Subordinated Financial Bills",
+    "url": "https://www.moomoo.com/hans/news/flash/1006604053/inter-co-has-issued-subordinated-financial-bills-in-the-amount",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:34:26.287Z",
+    "s": "IRS",
+    "label": "news",
+    "title": "IRSA Inversiones y Representaciones S.A. Announces Share Repurchase Program",
+    "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000090/form6k.htm",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 9818329159,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:34:26.287Z",
+    "s": "SGML",
+    "label": "news",
+    "title": "A10 Global Fund, L.P. Increases Position in Sigma Lithium Corporation",
+    "url": "https://www.newsfilecorp.com/release/327302/A10-Global-Fund-L.P.-Continues-to-Increase-Its-Position-in-Sigma-Lithium-Corporation",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T20:34:26.287Z",
+    "s": "CINT",
+    "label": "news",
+    "title": "Citigroup Lowers Price Target for CI&T to $4.00",
+    "url": "https://www.moomoo.com/hans/news/post/1006600480/ci-t-price-target-cut-to-4-00-share-from?futusource=news_newspage_recommend",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
    {
     "at": "2026-12-04T20:31:26.312Z",
     "s": "TKC",
@@ -12207,218 +12438,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-04T19:05:26.301Z",
-    "s": "MDLN",
-    "label": "news",
-    "title": "Medline's Refiling of Medical Device Reports with FDA Nearing Completion",
-    "url": "https://www.marketscreener.com/news/medline-s-refiling-of-medical-device-reports-with-fda-winds-down-rbc-says-ce7851d2dc88f226",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T19:05:26.301Z",
-    "s": "CHWY",
-    "label": "news",
-    "title": "Chewy's Fiscal Third-Quarter Gross Margin Likely to Decline Slightly, RBC Says",
-    "url": "https://www.marketscreener.com/news/chewy-s-fiscal-third-quarter-gross-margin-likely-to-decline-slightly-rbc-says-ce7851d2dd8cf122",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T19:05:26.301Z",
-    "s": "VIK",
-    "label": "news",
-    "title": "Viking Holdings Ltd Executives Report Share Sales in SEC Filings",
-    "url": "https://www.moomoo.com/stock/VIK-US?chain_id=Name1K9-3FXPhg.1lh5hr0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FAS-US%22%7D",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T19:05:26.301Z",
-    "s": "CHH",
-    "label": "news",
-    "title": "UBS Adjusts Price Target on Choice Hotels International to $130",
-    "url": "https://www.marketscreener.com/news/ubs-adjusts-pt-on-choice-hotels-international-to-130-from-120-maintains-neutral-rating-ce7851d2dd8fff25",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": true,
-    "cap": 5562232994,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T19:05:26.301Z",
-    "s": "DOC",
-    "label": "news",
-    "title": "JPMorgan Adjusts Price Target on Healthpeak Properties to $21 From $22",
-    "url": "https://www.marketscreener.com/news/jpmorgan-adjusts-price-target-on-healthpeak-properties-to-21-from-22-ce7851d2dc8df32d",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 14170124104,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": true
-   },
-   {
-    "at": "2026-12-04T19:04:26.294Z",
-    "s": "MDLN",
-    "label": "legal",
-    "title": "Medline ALERT: Securities Fraud Lawsuit Could Allow Investors to Recover Losses; Block & Leviton Encourages Investors to Contact The Firm to Learn More",
-    "url": "https://www.newsfilecorp.com/release/327359/Medline-ALERT-Securities-Fraud-Lawsuit-Could-Allow-Investors-to-Recover-Losses-Block-Leviton-Encourages-Investors-to-Contact-The-Firm-to-Learn-More",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T19:01:26.241Z",
-    "s": "EHGO",
-    "label": "mover 25%",
-    "title": "EHGO up 44% at $2.815 (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T18:59:26.337Z",
-    "s": "GSIW",
-    "label": "volatility pause",
-    "title": "GSIW halted 13:52:52.650 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T18:59:26.337Z",
-    "s": "GOVX",
-    "label": "volatility pause",
-    "title": "GOVX halted 13:58:12.216 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 2226813,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T18:59:26.337Z",
-    "s": "GSIW",
-    "label": "volatility pause",
-    "title": "GSIW halted 13:59:00.786 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T18:58:26.367Z",
-    "s": "QBTS",
-    "label": "legal",
-    "title": "QBTS UPCOMING DEADLINE: Faruqi & Faruqi, LLP Reminds D-Wave Quantum Investors of Securities Class Action Lawsuit Deadline on December 15, 2026",
-    "url": "https://www.prnewswire.com/news-releases/qbts-upcoming-deadline-faruqi--faruqi-llp-reminds-d-wave-quantum-investors-of-securities-class-action-lawsuit-deadline-on-december-15-2026-302958099.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 4010076584,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 2064,
+  "signals_3d": 2075,
   "ours": [
    {
     "s": "DIS",
