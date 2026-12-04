@@ -66,6 +66,10 @@ def main():
             pc2 = RC[r.ti - 2, r.ni]
             if not (np.isfinite(pc) and pc > 0):
                 continue
+            # skip split days: raw prices before and after a reverse split fake +1000% moves
+            jump = (RC[r.ti, r.ni] / C[r.ti, r.ni]) / (pc / C[r.ti - 1, r.ni])
+            if not (np.isfinite(jump) and 0.67 < jump < 1.5):
+                continue
             ext = x[(x.t >= t_ah) & (x.t < t_open)].reset_index(drop=True)
             reg = x[(x.t >= t_open) & (x.t < t_close)]
             if ext.empty or reg.empty:
