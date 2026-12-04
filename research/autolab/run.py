@@ -24,6 +24,7 @@ from engine import Market
 from families import FAMILIES, tier_mask
 from report import write_reports
 from shadow import run_shadow
+from publish import publish
 
 
 def main():
@@ -31,6 +32,7 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--tiers", default="main,small")
     ap.add_argument("--max-age-days", type=float, default=7.0)
+    ap.add_argument("--no-publish", action="store_true", help="do not push results to paper-log/autolab/")
     a = ap.parse_args()
     restore_ledger()
     today = dt.date.today().isoformat()
@@ -52,6 +54,8 @@ def main():
     print("market:", ctx["market"].get("regime"), "| paper trades:", ctx["paper"]["reclaim"]["trades"] + ctx["paper"]["squeeze"]["trades"])
     write_reports(today, done)
     mirror_ledger()
+    if not a.no_publish:
+        publish(today)
     print(counts())
 
 

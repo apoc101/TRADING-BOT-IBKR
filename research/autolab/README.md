@@ -12,7 +12,9 @@ a trade or changes a rule. Promotion to paper or live is James's decision.
    beats 95% of random-stock portfolios on the same days -> deflated Sharpe 0.95+ (deflated by every idea
    tried project-wide) -> a ~£1k, 3-slot account makes money -> the locked final year (Dec 2025 on),
    opened once per idea.
-3. `report.py` writes `reports/round-<date>.md`, `reports/scoreboard.md`, `reports/proposals.md` and
+3. `publish.py` pushes the results to branch `paper-log`, folder `autolab/`, where the nightly reviewer,
+   dashboard and emails read (only that folder is written).
+4. `report.py` writes `reports/round-<date>.md`, `reports/scoreboard.md`, `reports/proposals.md` and
    `reports/latest.json` (also copied to project files `autolab/reports/`).
 
 Costs in every test: IBKR Tiered ($0.0035/share, $0.35 minimum, plus exchange/clearing), $500 trades,

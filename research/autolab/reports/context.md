@@ -37,7 +37,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
   - Signal ledger: 0 reclaim signal(s) recorded today, 2 in all.
   - Live vs history: too few (0 live shadow signals of the current rule; judging needs 20).
-- Crawler news, 2026-12-02, 2026-12-03, 2026-12-04: news 321, other news 224, volatility pause 161, insider sell 154, sec-8k 116, legal 95, sec-6k 84, mover 25% 59, mover 10% 32, dividend 27, other halt 27, earnings 22
+- Crawler news, 2026-12-02, 2026-12-03, 2026-12-04: news 327, other news 225, volatility pause 163, insider sell 156, sec-8k 116, legal 95, sec-6k 85, mover 25% 59, mover 10% 35, dividend 28, other halt 27, earnings 22
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (23 notes)
