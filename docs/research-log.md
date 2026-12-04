@@ -246,3 +246,23 @@ exits walked on 5-minute bars. Chosen on 2022-24, checked on 2025-26 and 2018-21
   help. 200 EMA bounce: all +0.34 / +0.31 / +0.26% (2018-21 / 2022-24 / 2025), filtered +0.37 / +0.23 / +0.44%.
   0 of 210 daily long versions pass with any of three filters. Trades that happened to be held through a
   report look strong (+1% to +2%), but that is a survivor effect (long-lived trades are winners), not tradable.
+
+## Smart-money (ICT) intraday patterns (4 Dec 2026): failed
+
+Report: https://claude.ai/artifact/NxjgJDYvtV3tTeNSrA11Xg. Code: research/smc/. Tables: project files
+backtesting-data/2026-12-04 smart money patterns/.
+
+Liquidity sweeps, break of structure, change of character, displacement, fair value gaps and order blocks on
+5-minute bars, labelled as events first (an "outcome book"), then chained into entries with stops and 1.5R/2R/3R
+or hold-to-close exits. 683 S&P 500 members plus SPY/QQQ/IWM/DIA, 2018 to Nov 2026, flat by the close, Tiered
+fees on $500 trades plus half-spread. Chosen on 2022-24, checked on 2025-26 and 2018-21, with a matched random
+twin for every trade.
+
+- 0 of 21,312 versions reach +0.5% a trade; none is positive after fees in two periods. Average -0.23% a
+  trade after fees, +0.002% before (random twins +0.003% before fees).
+- No single event moves price more than 0.04% in its direction. 2R targets hit 13-34% of the time (chance is
+  about a third); the 44% at 1:2 claimed in the source video never appears.
+- Small real edges before fees in every period: displacement BOS + FVG retest, and tight-stop order block
+  after a sweep, both about +0.017% a trade. On index ETFs the first is about +0.07R, cancelled by a
+  futures-sized cost.
+- Not done: real futures data and overnight sessions, 1-minute bars, quoted spreads.
