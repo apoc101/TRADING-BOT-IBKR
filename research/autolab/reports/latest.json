@@ -1,0 +1,165 @@
+{
+ "updated": "2026-12-04",
+ "counts": {
+  "historic_ideas": 68,
+  "historic_variants": 26694,
+  "loop_ideas": 18,
+  "loop_variants": 356
+ },
+ "pass_mark": {
+  "min_trades": 300,
+  "net_per_trade": 0.005,
+  "good_years": 4,
+  "random_p": 0.05,
+  "dsr": 0.95,
+  "holdout_net": 0.0025,
+  "holdout_min_trades": 30
+ },
+ "round": [
+  {
+   "family": "gap_fail_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 491,
+   "oos_net": -0.007889852159025584,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "gap_fail_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 204,
+   "oos_net": -0.013230967596689914,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "gap_hold_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 141,
+   "oos_net": 0.03127782914504095,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "gap_hold_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 892,
+   "oos_net": -0.0030464448021957284,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "gap_down_reclaim_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 259,
+   "oos_net": -0.006847669036924227,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "gap_down_reclaim_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 383,
+   "oos_net": -0.016789921383559888,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "crash_drift_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 1508,
+   "oos_net": -0.0136100713489243,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "crash_drift_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 728,
+   "oos_net": 0.005196371323796057,
+   "failed_at": "could be luck (deflated Sharpe)"
+  },
+  {
+   "family": "deadcat_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 395,
+   "oos_net": -0.006139265823215314,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "deadcat_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 199,
+   "oos_net": 0.04131462392797308,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "washout_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 9506,
+   "oos_net": 0.002415367478993382,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "washout_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 7283,
+   "oos_net": -0.014515547270043191,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "reverse_split_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 11,
+   "oos_net": 0.05977748493296568,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "reverse_split_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 140,
+   "oos_net": 0.08307418913064706,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "forward_split_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 83,
+   "oos_net": 0.008664931778518166,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "forward_split_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 5,
+   "oos_net": -0.15875024931634213,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "lockup_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 148,
+   "oos_net": 0.02057587850718977,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "lockup_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 249,
+   "oos_net": -0.009887252261287878,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  }
+ ],
+ "proposals": []
+}

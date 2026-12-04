@@ -1,0 +1,215 @@
+"""Idea library for the research loop.
+
+Each Family is ONE idea (a hypothesis about why a price move should follow an
+event) plus a small grid of settings. Rules for adding one:
+  - check FAILED_ALREADY.md first: do not re-test an idea that has failed
+  - a signal for day t may only use data up to the close of t
+  - keep grids small (<= ~24 settings); every setting is logged as a trial
+  - aim for large moves per trade (James's goal: 2-5%/week via bigger % per trade)
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from functools import lru_cache
+from itertools import product
+from typing import Callable
+
+import numpy as np
+
+np.seterr(divide="ignore", invalid="ignore")
+import pandas as pd
+
+from engine import Market, Rule
+
+SLIP = {"main": 0.0005, "small": 0.0015}
+
+
+@dataclass
+class Family:
+    name: str
+    idea: str
+    side: int
+    grid: dict                      # param -> list of values
+    signal: Callable                # (mkt, tier, **signal_params) -> bool array [T, N]
+    signal_keys: tuple = ()
+    borrow: dict = field(default_factory=lambda: {"main": 0.03, "small": 0.10})
+    added: str = ""
+
+    def variants(self):
+        keys = list(self.grid)
+        return [dict(zip(keys, vals)) for vals in product(*(self.grid[k] for k in keys))]
+
+    def rule(self, tier: str, p: dict) -> Rule:
+        return Rule(side=self.side, hold=p["hold"], stop=p.get("stop"), target=p.get("target"),
+                    slip=SLIP[tier], borrow=self.borrow[tier])
+
+    def sig(self, mkt: Market, tier: str, p: dict) -> np.ndarray:
+        return self.signal(mkt, tier, **{k: p[k] for k in self.signal_keys})
+
+
+# ---------- shared building blocks (cached per Market) ----------
+_cache: dict = {}
+
+
+def _memo(mkt, key, fn):
+    k = (id(mkt), key)
+    if k not in _cache:
+        _cache[k] = fn()
+    return _cache[k]
+
+
+def tier_mask(mkt, tier):
+    return mkt.main if tier == "main" else mkt.small
+
+
+def prev_close(mkt):
+    return _memo(mkt, "pc", lambda: mkt.df["close"].shift(1).to_numpy("float64"))
+
+
+def gap(mkt):
+    return _memo(mkt, "gap", lambda: mkt.o / prev_close(mkt) - 1)
+
+
+def day_ret(mkt):
+    return _memo(mkt, "ret", lambda: mkt.c / prev_close(mkt) - 1)
+
+
+def range_pos(mkt):
+    """Where the close sits in the day's range: 0 = low, 1 = high."""
+    return _memo(mkt, "rp", lambda: (mkt.c - mkt.l) / np.where(mkt.h > mkt.l, mkt.h - mkt.l, np.nan))
+
+
+def vol_ratio(mkt):
+    """Today's volume vs the average of the 20 days BEFORE today."""
+    return _memo(mkt, "vr", lambda: mkt.v / mkt.df["volume"].rolling(20, min_periods=15).mean().shift(1).to_numpy("float64"))
+
+
+def roll(mkt, name, n, how, shift=0):
+    def f():
+        r = mkt.df[name].rolling(n, min_periods=max(2, n // 2))
+        return getattr(r, how)().shift(shift).to_numpy("float64")
+    return _memo(mkt, (name, n, how, shift), f)
+
+
+def split_factor(mkt):
+    """>1 = reverse split (raw price jumps, adjusted does not); <1 = forward split."""
+    def f():
+        raw = mkt.df["rclose"]; adj = mkt.df["close"]
+        return ((raw / raw.shift(1)) / (adj / adj.shift(1))).to_numpy("float64")
+    return _memo(mkt, "split", f)
+
+
+def first_bar(mkt):
+    """Index of each stock's first bar; -1 if it was already trading when data starts."""
+    def f():
+        has = np.isfinite(mkt.c)
+        fb = has.argmax(axis=0)
+        fb[fb < 60] = -1          # listed before the panel starts: listing date unknown
+        fb[~has.any(axis=0)] = -1
+        return fb
+    return _memo(mkt, "fb", f)
+
+
+def _with(a):
+    return np.nan_to_num(a, nan=0.0)
+
+
+# ---------- signals ----------
+def s_gap_fail(mkt, tier, g):
+    """Big gap up that sellers reject: closes below the open, near the day's low, on heavy volume."""
+    return (tier_mask(mkt, tier) & (_with(gap(mkt)) >= g) & (mkt.c < mkt.o)
+            & (_with(range_pos(mkt)) <= 0.3) & (_with(vol_ratio(mkt)) >= 2))
+
+
+def s_gap_hold(mkt, tier, g):
+    """Big gap up that buyers defend: closes above the open, near the high, on very heavy volume."""
+    return (tier_mask(mkt, tier) & (_with(gap(mkt)) >= g) & (mkt.c > mkt.o)
+            & (np.nan_to_num(range_pos(mkt), nan=0) >= 0.7) & (_with(vol_ratio(mkt)) >= 3))
+
+
+def s_gap_down_reclaim(mkt, tier, g):
+    """Big gap down that buyers absorb the same day: closes above the open and near the high."""
+    return (tier_mask(mkt, tier) & (_with(gap(mkt)) <= -g) & (mkt.c > mkt.o)
+            & (np.nan_to_num(range_pos(mkt), nan=0) >= 0.7) & (_with(vol_ratio(mkt)) >= 2))
+
+
+def s_crash_drift(mkt, tier, d):
+    """One-day crash on heavy volume: does the selling carry on?"""
+    return tier_mask(mkt, tier) & (_with(day_ret(mkt)) <= -d) & (_with(vol_ratio(mkt)) >= 3)
+
+
+def s_deadcat(mkt, tier, d, bounce):
+    """A crash day in the last 5 sessions, and price has since bounced `bounce` off the post-crash low."""
+    crash = (_with(day_ret(mkt)) <= -d) & (_with(vol_ratio(mkt)) >= 3)
+    recent = pd.DataFrame(crash).rolling(5, min_periods=1).max().shift(1).fillna(0).to_numpy(bool)
+    low5 = roll(mkt, "low", 5, "min")
+    up = mkt.c / low5 - 1 >= bounce
+    first = up & ~np.roll(up, 1, axis=0)
+    return tier_mask(mkt, tier) & recent & first
+
+
+def s_washout(mkt, tier, fall, quiet):
+    """Mirror of the squeeze short: a fall of `fall` from the 40-day high, then `quiet` days with no new low."""
+    low_before = roll(mkt, "low", 20, "min", shift=quiet)     # low of the 20 days before the quiet spell
+    high_before = roll(mkt, "high", 40, "max", shift=quiet)
+    low_now = roll(mkt, "low", quiet, "min")                  # low of the last `quiet` days
+    sig = (low_before / high_before - 1 <= -fall) & (low_now > low_before)
+    first = sig & ~np.roll(sig, 1, axis=0)
+    return tier_mask(mkt, tier) & first
+
+
+def s_reverse_split(mkt, tier, f):
+    """Day a reverse split takes effect (companies doing them are usually in trouble and often sell stock next)."""
+    liquid = (mkt.df["rclose"] >= 3).to_numpy() & (mkt.dollar_vol.to_numpy() >= 1e6) & mkt.stock
+    if tier == "main":
+        liquid = liquid & (mkt.dollar_vol.to_numpy() >= 10e6)
+    sf = _with(split_factor(mkt))
+    return liquid & (sf >= f) & (sf < 200)
+
+
+def s_forward_split(mkt, tier, f):
+    """Day a forward split takes effect (cheaper share price is said to draw retail buyers)."""
+    sf = split_factor(mkt)
+    return tier_mask(mkt, tier) & (np.nan_to_num(sf, nan=1.0) <= 1 / f) & (np.nan_to_num(sf, nan=1.0) > 0.005)
+
+
+def s_lockup(mkt, tier, lead, lock):
+    """`lead` trading days before a new listing's insider lock-up ends (`lock` trading days after day one)."""
+    fb = first_bar(mkt)
+    sig = np.zeros((mkt.T, mkt.N), dtype=bool)
+    rows = fb + lock - lead
+    ok = (fb >= 0) & (rows < mkt.T)
+    sig[rows[ok], np.nonzero(ok)[0]] = True
+    return tier_mask(mkt, tier) & sig
+
+
+FAMILIES = [
+    Family("gap_fail_short", "Short a big gap up that closes weak on heavy volume (failed breakout, trapped buyers).",
+           -1, {"g": [0.05, 0.10, 0.20], "hold": [3, 5, 10], "stop": [None, 0.15]},
+           s_gap_fail, ("g",), added="2026-12-04"),
+    Family("gap_hold_long", "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap).",
+           1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
+           s_gap_hold, ("g",), added="2026-12-04"),
+    Family("gap_down_reclaim_long", "Buy a big gap down that is bought back the same day (overreaction absorbed).",
+           1, {"g": [0.05, 0.10, 0.15], "hold": [3, 5, 10], "stop": [None, 0.10]},
+           s_gap_down_reclaim, ("g",), added="2026-12-04"),
+    Family("crash_drift_short", "Short the day after a one-day crash on 3x volume (bad news keeps being digested).",
+           -1, {"d": [0.15, 0.25, 0.35], "hold": [5, 10, 20], "stop": [None, 0.20]},
+           s_crash_drift, ("d",), added="2026-12-04"),
+    Family("deadcat_short", "Short the first bounce after a crash day (relief rally fades).",
+           -1, {"d": [0.20, 0.30], "bounce": [0.10, 0.20], "hold": [5, 10], "stop": [None, 0.20]},
+           s_deadcat, ("d", "bounce"), added="2026-12-04"),
+    Family("washout_long", "Mirror of the squeeze short: buy after a deep fall once it stops making new lows.",
+           1, {"fall": [0.30, 0.45, 0.60], "quiet": [3, 5], "hold": [5, 10, 20], "stop": [None, 0.15]},
+           s_washout, ("fall", "quiet"), added="2026-12-04"),
+    Family("reverse_split_short", "Short on the day a reverse split takes effect (distressed issuers, dilution follows).",
+           -1, {"f": [2, 5], "hold": [5, 10, 20], "stop": [None, 0.30]},
+           s_reverse_split, ("f",), borrow={"main": 0.25, "small": 0.60}, added="2026-12-04"),
+    Family("forward_split_long", "Buy on the day a forward split takes effect (retail demand at the lower price).",
+           1, {"f": [1.5, 3], "hold": [5, 10, 20], "stop": [None]},
+           s_forward_split, ("f",), added="2026-12-04"),
+    Family("lockup_short", "Short a new listing just before its insider lock-up ends (known supply shock).",
+           -1, {"lead": [2, 5, 10], "lock": [124, 126], "hold": [5, 10, 15], "stop": [None, 0.20]},
+           s_lockup, ("lead", "lock"), borrow={"main": 0.10, "small": 0.25}, added="2026-12-04"),
+]
+BY_NAME = {f.name: f for f in FAMILIES}

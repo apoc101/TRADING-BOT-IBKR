@@ -1,0 +1,34 @@
+# The nightly round (instructions for the scheduled Claude session)
+
+The loop is run by a scheduled Claude session in the project thread "Run autonomous strategy research".
+Each night:
+
+1. Update the repo: fetch `main`; restart branch `claude/project-thread-7pm02p` from it if the last PR merged.
+   `python research/autolab/run.py` restores the ledger from project files if the clone is behind.
+2. Decide what to test from evidence, in this order:
+   a. Run `python research/autolab/run.py` once first (no new ideas yet): it refreshes `reports/context.md`
+      (market regime, which signals the market is producing now, paper-trading results, crawler news labels)
+      and `reports/forward.md` (how every past idea has done on new data since it was tested).
+   b. Read `FAILED_ALREADY.md`, `reports/scoreboard.md`, the vault notes listed in context.md (02 Backtests,
+      03 Decisions, 06 Research) and anything new in project files `backtesting-data/`.
+   c. Look for ideas on the web: published anomalies (SSRN, Quantpedia, Alpha Architect), practitioner blogs
+      and day-trading forums (Reddit, Elite Trader, Trade2Win). A forum post is a source of ideas, never
+      evidence. Only take rules that are specific enough to code. Log every candidate in
+      `ledger/idea_backlog.jsonl` with its link and a status: queued, tested (family name), duplicate of
+      <failed idea>, untestable (why), or handed to pipeline thread (needs news data).
+   d. Pick 2 to 3 (at most 3 a night, at most ~24 settings each). Prefer: a reason behind it, a large move
+      per trade, signals the market is producing now, and anything James asked for. Never a renamed copy of
+      a failed idea, never a tweak of a near miss to push it over the line. An idea limited to one market
+      regime is allowed but is a new idea with its own name and its own count in the ledger.
+3. Add each as a `Family` in `families.py` (signal uses data up to that day's close only) with a test for
+   anything tricky. Run `python -m pytest tests/test_autolab.py -q`, then `python research/autolab/run.py`.
+4. Do not edit `controls.py` gates, `PASS`, `HOLDOUT_START` or ledger lines to change a verdict. Harness
+   bugs are fixed in their own commit, with affected ledger lines moved to `ledger/void/` and explained.
+5. Commit ledger + reports + code, push the branch, open or update one PR per round.
+6. Report in the thread only when there is something James needs: a PROPOSE or WATCH verdict, a near miss in
+   the forward log reaching 30 closed trades, or the weekly summary (Fridays). Otherwise update the checklist only.
+   Send PROPOSE/WATCH results and the path `autolab/reports/latest.json` to the thread
+   "Build out the multi-bot pipeline" (it owns the nightly reviewer and the news lab; do not edit
+   `src/tradebot/newslab` or `src/tradebot/analyst` from here).
+7. Never place orders, never change live configs under `config/`, never use GitHub Actions for compute.
+   Promotion to paper or live is James's decision.
