@@ -1,0 +1,24 @@
+# Research loop scoreboard
+
+Project-wide count: 106 ideas and about 27,202 settings tested (18 ideas / 356 settings by this loop, 20 / 152 by the news and filing study).
+
+| Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
+|---|---|---|---|---|---|---|---|---|
+| gap_fail_short | main | FAIL | 491 | -0.79% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
+| gap_fail_short | small | FAIL | 204 | -1.32% | - | nan | -0.46% | pass mark (+0.5%/trade net) |
+| gap_hold_long | main | FAIL | 141 | +3.13% | +0.44% | 0.07 | +0.50% | too few out-of-sample trades |
+| gap_hold_long | small | FAIL | 892 | -0.30% | - | nan | -0.09% | pass mark (+0.5%/trade net) |
+| gap_down_reclaim_long | main | FAIL | 259 | -0.68% | - | nan | -0.34% | pass mark (+0.5%/trade net) |
+| gap_down_reclaim_long | small | FAIL | 383 | -1.68% | - | nan | -0.48% | pass mark (+0.5%/trade net) |
+| crash_drift_short | main | FAIL | 1508 | -1.36% | - | nan | -0.83% | pass mark (+0.5%/trade net) |
+| crash_drift_short | small | FAIL | 728 | +0.52% | -0.84% | 0.02 | +0.24% | could be luck (deflated Sharpe) |
+| deadcat_short | main | FAIL | 395 | -0.61% | - | nan | -0.17% | pass mark (+0.5%/trade net) |
+| deadcat_short | small | FAIL | 199 | +4.13% | -0.57% | 0.43 | +0.57% | too few out-of-sample trades |
+| washout_long | main | FAIL | 9506 | +0.24% | - | nan | -0.28% | pass mark (+0.5%/trade net) |
+| washout_long | small | FAIL | 7283 | -1.45% | - | nan | -0.63% | pass mark (+0.5%/trade net) |
+| reverse_split_short | main | FAIL | 11 | +5.98% | -2.91% | 0.00 | +0.47% | too few out-of-sample trades |
+| reverse_split_short | small | FAIL | 140 | +8.31% | -1.64% | 0.95 | +1.23% | too few out-of-sample trades |
+| forward_split_long | main | FAIL | 83 | +0.87% | +0.40% | 0.01 | +0.09% | too few out-of-sample trades |
+| forward_split_long | small | FAIL | 5 | -15.88% | - | nan | -0.82% | pass mark (+0.5%/trade net) |
+| lockup_short | main | FAIL | 148 | +2.06% | -0.83% | 0.03 | +0.22% | too few out-of-sample trades |
+| lockup_short | small | FAIL | 249 | -0.99% | - | nan | -0.51% | pass mark (+0.5%/trade net) |

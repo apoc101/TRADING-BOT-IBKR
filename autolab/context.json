@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-04",
+ "market": {
+  "as_of": "2026-12-03",
+  "spy_vs_200d_pct": 1.0,
+  "spy_20d_pct": -3.6,
+  "spy_vol_20d_annual_pct": 31.5,
+  "spy_vol_percentile_5y": 97,
+  "regime": "uptrend, stressed volatility",
+  "breadth_pct_above_50d": 57,
+  "signals_on_offer": {
+   "gap_fail_short@main": {
+    "last_5_days": 6,
+    "usual_5_days": 11.2
+   },
+   "gap_fail_short@small": {
+    "last_5_days": 2,
+    "usual_5_days": 5.7
+   },
+   "gap_hold_long@main": {
+    "last_5_days": 8,
+    "usual_5_days": 7.3
+   },
+   "gap_hold_long@small": {
+    "last_5_days": 2,
+    "usual_5_days": 4.2
+   },
+   "gap_down_reclaim_long@main": {
+    "last_5_days": 5,
+    "usual_5_days": 10.1
+   },
+   "gap_down_reclaim_long@small": {
+    "last_5_days": 3,
+    "usual_5_days": 4.0
+   },
+   "crash_drift_short@main": {
+    "last_5_days": 9,
+    "usual_5_days": 9.6
+   },
+   "crash_drift_short@small": {
+    "last_5_days": 1,
+    "usual_5_days": 6.1
+   },
+   "deadcat_short@main": {
+    "last_5_days": 1,
+    "usual_5_days": 3.2
+   },
+   "deadcat_short@small": {
+    "last_5_days": 0,
+    "usual_5_days": 2.2
+   },
+   "washout_long@main": {
+    "last_5_days": 249,
+    "usual_5_days": 104.5
+   },
+   "washout_long@small": {
+    "last_5_days": 100,
+    "usual_5_days": 58.4
+   },
+   "reverse_split_short@main": {
+    "last_5_days": 0,
+    "usual_5_days": 0.2
+   },
+   "reverse_split_short@small": {
+    "last_5_days": 1,
+    "usual_5_days": 1.3
+   },
+   "forward_split_long@main": {
+    "last_5_days": 0,
+    "usual_5_days": 0.4
+   },
+   "forward_split_long@small": {
+    "last_5_days": 0,
+    "usual_5_days": 0.1
+   },
+   "lockup_short@main": {
+    "last_5_days": 5,
+    "usual_5_days": 1.1
+   },
+   "lockup_short@small": {
+    "last_5_days": 3,
+    "usual_5_days": 1.2
+   }
+  }
+ },
+ "paper": {
+  "reclaim": {
+   "trades": 0,
+   "closed": 0,
+   "net_usd": 0
+  },
+  "squeeze": {
+   "trades": 0,
+   "closed": 0,
+   "net_usd": 0
+  },
+  "reviewer": {
+   "date": "2026-12-03",
+   "go_live": "too early to judge (1 of 8 weeks)",
+   "avg_weekly_net_pct": 0.0,
+   "headlines": [
+    "GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 1 week(s). Too early to judge (1 of 8 weeks).",
+    "PLUMBING: 1 error(s) today: TypeError: bad operand type for unary -: 'NoneType'",
+    "PLUMBING: 2 of 25 passes did not run",
+    "Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).",
+    "Signal ledger: 0 reclaim signal(s) recorded today, 2 in all.",
+    "Live vs history: too few (0 live shadow signals of the current rule; judging needs 20)."
+   ],
+   "proposals": 0
+  },
+  "news_last_3_days": {
+   "days": [
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+   ],
+   "by_label": {
+    "news": 327,
+    "other news": 225,
+    "volatility pause": 163,
+    "insider sell": 156,
+    "sec-8k": 116,
+    "legal": 95,
+    "sec-6k": 85,
+    "mover 25%": 59,
+    "mover 10%": 35,
+    "dividend": 28,
+    "other halt": 27,
+    "earnings": 22
+   },
+   "large_cap_by_label": {
+    "news": 93,
+    "other news": 47,
+    "insider sell": 47,
+    "legal": 25,
+    "sec-8k": 20,
+    "dividend": 12,
+    "8-K 8.01": 10,
+    "8-K 5.02": 8
+   }
+  }
+ },
+ "knowledge": {
+  "vault": "/mnt/project-files/obsidian-vault-seed",
+  "vault_notes": [
+   "00 Home/Home.md",
+   "00 Home/Links.md",
+   "00 Home/Vault rules.md",
+   "01 Rulebook/Rulebook changelog.md",
+   "01 Rulebook/Rulebook v1.md",
+   "02 Backtests/2026-11-23 60-day intraday trade log.md",
+   "02 Backtests/2026-11-23 Daily backtest - rulebook v1.md",
+   "02 Backtests/2026-11-23 Take-profit test.md",
+   "02 Backtests/2026-11-23 VWAP swing check - 60 days.md",
+   "02 Backtests/Backtest index.md",
+   "02 Backtests/Intraday candidate.md",
+   "02 Backtests/Research log (from repo).md",
+   "03 Decisions/Decision log.md",
+   "04 Broker - IBKR/IBKR account.md",
+   "05 Data sources/Data sources.md",
+   "06 Research/AXIOM handoff summary.md",
+   "06 Research/Research loop scoreboard.md",
+   "07 Trade log/Trade log.md",
+   "Backtesting data/2026-11-24 Alpaca intraday candidate.md",
+   "README.md",
+   "Templates/Backtest template.md",
+   "Templates/Daily log template.md",
+   "Templates/Decision template.md"
+  ],
+  "past_backtests": [
+   "2026-11-24 alpaca intraday candidate",
+   "2026-11-25 axiom retest",
+   "2026-12-01 axiom momentum retest",
+   "2026-12-02 rsi fear greed",
+   "2026-12-02 stat arb",
+   "2026-12-02 tsmom",
+   "2026-12-02 vol arb",
+   "2026-12-02 weekly target",
+   "2026-12-03 ema retest",
+   "2026-12-04 news history",
+   "2026-12-04 smart money patterns",
+   "raw-alpaca-bars"
+  ]
+ }
+}
