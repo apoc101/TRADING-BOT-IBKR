@@ -34,6 +34,8 @@ Where ideas come from and what happened to each: web research, forums, James, th
 
 ## The ledger (`ledger/`)
 - `historic.json`: ideas and settings tested before the loop existed.
+- `external.json`: other threads' ledgers that use the same gates (the news and filing study); their ideas
+  count toward the luck bar too.
 - `trials.jsonl`: one line per setting ever tested by the loop.
 - `ideas.jsonl`: one line per idea with every gate result and the verdict.
 - `holdout_opens.jsonl`: every time the locked final year was opened (once per idea).

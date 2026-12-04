@@ -72,11 +72,40 @@ def mirror_ledger():
         print("ledger mirror skipped:", e)
 
 
+def external_counts(update: bool = True):
+    """Ideas and settings in other threads' ledgers that share these gates (see ledger/external.json)."""
+    path = LEDGER / "external.json"
+    if not path.exists():
+        return 0, 0
+    cfg = json.loads(path.read_text())
+    ideas = variants = 0
+    changed = False
+    for led in cfg["ledgers"]:
+        seen = dict(led.get("last_seen") or {"ideas": 0, "variants": 0})
+        try:
+            d = Path(led["path"])
+            rows = [json.loads(x) for x in (d / "ideas.jsonl").read_text().splitlines() if x.strip()]
+            n_i = len({(r["family"], r["tier"]) for r in rows})
+            n_v = sum(1 for x in (d / "trials.jsonl").read_text().splitlines() if x.strip())
+            if n_i >= seen["ideas"] and (n_i, n_v) != (seen["ideas"], seen["variants"]):   # counts never go down
+                seen = {"ideas": n_i, "variants": max(n_v, seen["variants"]), "date": str(pd.Timestamp.now().date())}
+                led["last_seen"] = seen
+                changed = True
+        except (OSError, ValueError, KeyError):
+            pass
+        ideas += seen["ideas"]; variants += seen["variants"]
+    if changed and update:
+        path.write_text(json.dumps(cfg, indent=2) + "\n")
+    return ideas, variants
+
+
 def counts():
     hist = json.loads((LEDGER / "historic.json").read_text())
     ideas, trials = _rows("ideas.jsonl"), _rows("trials.jsonl")
+    ext_i, ext_v = external_counts()
     return {"historic_ideas": sum(h["ideas"] for h in hist["studies"]),
             "historic_variants": sum(h["variants"] for h in hist["studies"]),
+            "external_ideas": ext_i, "external_variants": ext_v,
             "loop_ideas": len({(r["family"], r["tier"]) for r in ideas}),
             "loop_variants": len(trials)}
 
@@ -206,7 +235,7 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
     res["random_p"] = float((rand >= res["oos_net"]).mean())
     g["random"] = res["random_p"] <= PASS["random_p"]
     c = counts()
-    n_ideas = c["historic_ideas"] + c["loop_ideas"] + 1
+    n_ideas = c["historic_ideas"] + c["external_ideas"] + c["loop_ideas"] + 1
     res["dsr"] = deflated_sharpe(blocks, n_ideas); res["ideas_counted"] = n_ideas
     g["luck"] = res["dsr"] >= PASS["dsr"]
     g["account"] = acct["per_year"] > 0

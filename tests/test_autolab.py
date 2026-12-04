@@ -77,3 +77,16 @@ def test_noise_does_not_pass(tmp_path, monkeypatch):
     r = controls.run_family(m, fam, "main", np.ones((m.T, m.N), bool), "2026-12-04")
     assert r["verdict"] == "FAIL"
     assert len((tmp_path / "trials.jsonl").read_text().splitlines()) == 6
+
+
+def test_other_threads_ideas_raise_the_luck_bar(tmp_path, monkeypatch):
+    monkeypatch.setattr(controls, "LEDGER", tmp_path)
+    (tmp_path / "historic.json").write_text('{"studies": [{"ideas": 60, "variants": 26000}]}')
+    ext = tmp_path / "ext"; ext.mkdir()
+    (ext / "ideas.jsonl").write_text('{"family": "a", "tier": "main"}\n{"family": "a", "tier": "small"}\n')
+    (ext / "trials.jsonl").write_text("{}\n{}\n{}\n")
+    (tmp_path / "external.json").write_text(
+        '{"ledgers": [{"name": "x", "path": "%s", "last_seen": {"ideas": 1, "variants": 1}}, '
+        '{"name": "gone", "path": "/nonexistent/", "last_seen": {"ideas": 5, "variants": 9}}]}' % ext)
+    c = controls.counts()
+    assert (c["external_ideas"], c["external_variants"]) == (7, 12)

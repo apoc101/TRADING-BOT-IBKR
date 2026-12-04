@@ -30,9 +30,10 @@ def write_reports(today, done):
     OUT.mkdir(exist_ok=True)
     ideas = _rows("ideas.jsonl")
     c = counts()
-    tally = (f"Project-wide count: {c['historic_ideas'] + c['loop_ideas']} ideas and about "
-             f"{c['historic_variants'] + c['loop_variants']:,} settings tested "
-             f"({c['loop_ideas']} ideas / {c['loop_variants']} settings by this loop).")
+    tally = (f"Project-wide count: {c['historic_ideas'] + c['external_ideas'] + c['loop_ideas']} ideas and about "
+             f"{c['historic_variants'] + c['external_variants'] + c['loop_variants']:,} settings tested "
+             f"({c['loop_ideas']} ideas / {c['loop_variants']} settings by this loop, "
+             f"{c['external_ideas']} / {c['external_variants']} by the news and filing study).")
     if not done:
         prev = OUT / "latest.json"
         if prev.exists():
