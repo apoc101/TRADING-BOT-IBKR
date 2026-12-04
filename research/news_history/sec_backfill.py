@@ -99,7 +99,8 @@ def eight_ks(out: Path, work: Path, cik_ticker: dict[int, str], from_year: int) 
             fd = f["filingDate"][i]
             if int(fd[:4]) < from_year:
                 continue
-            # EDGAR's acceptanceDateTime ends in Z but is US Eastern time; strip the Z and keep it as New York time
+            # EDGAR's acceptanceDateTime is UTC (Apple's 16:30 New York results 8-Ks show 20:30 in summer, 21:30 in winter);
+            # the Z is stripped, so readers must treat the column as UTC
             acc = (f.get("acceptanceDateTime") or [""] * len(forms))[i].replace("Z", "").replace(".000", "")
             w.writerow([cik, t, acc, fd, (f.get("items") or [""] * len(forms))[i], form, f["accessionNumber"][i]])
             n += 1
@@ -107,9 +108,10 @@ def eight_ks(out: Path, work: Path, cik_ticker: dict[int, str], from_year: int) 
     print(f"8-K: {n} filings", flush=True)
 
 
-def insider(out: Path, work: Path, cik_ticker: dict[int, str], from_year: int, to_year: int) -> None:
+def insider(out: Path, work: Path, cik_ticker: dict[int, str], from_year: int, to_year: int) -> dict[int, str]:
     """Open-market buys and sells (codes P and S, non-derivative) grouped per issuer, filing day and side."""
     groups: dict[tuple, dict] = {}
+    old: dict[int, tuple[str, str]] = {}                      # delisted issuers: CIK -> (latest filing date, symbol then)
     for y in range(from_year, to_year + 1):
         for q in range(1, 5):
             url = f"{SEC}/files/structureddata/data/insider-transactions-data-sets/{y}q{q}_form345.zip"
@@ -132,7 +134,12 @@ def insider(out: Path, work: Path, cik_ticker: dict[int, str], from_year: int, t
                     cik = int(r["ISSUERCIK"])
                 except (ValueError, TypeError):
                     continue
-                t = cik_ticker.get(cik) or (r.get("ISSUERTRADINGSYMBOL") or "").upper().strip()
+                sym = (r.get("ISSUERTRADINGSYMBOL") or "").upper().strip()
+                t = cik_ticker.get(cik) or sym
+                if sym and cik not in cik_ticker:
+                    fd0 = _date(r.get("FILING_DATE")) or ""
+                    if fd0 >= old.get(cik, ("", ""))[0]:
+                        old[cik] = (fd0, sym)
                 if t:
                     sub[r["ACCESSION_NUMBER"]] = (cik, t, r["FILING_DATE"], (r.get("AFF10B5ONE") or "").strip())
             roles = {}
@@ -181,6 +188,12 @@ def insider(out: Path, work: Path, cik_ticker: dict[int, str], from_year: int, t
                     "|".join(sorted(g["roles"])), "|".join(sorted(g["plan"]))])
     fh.close()
     print(f"insider: {len(groups)} grouped events", flush=True)
+    fh, w = writer(out / "tickers_old.csv.gz", ["cik", "ticker", "last_seen"])
+    for cik, (fd, sym) in sorted(old.items()):
+        w.writerow([cik, sym, fd])
+    fh.close()
+    print(f"delisted or renamed issuers found in Form 4s: {len(old)}", flush=True)
+    return {cik: sym for cik, (fd, sym) in old.items()}
 
 
 def _date(s: str) -> str | None:
@@ -232,14 +245,15 @@ def main() -> int:
     work.mkdir(parents=True, exist_ok=True)
     m = tickers(out)
     only = set(a.only.split(","))
+    if "insider" in only:
+        # first, so its symbols for since-delisted issuers can be used below (cuts survivorship bias)
+        m = {**insider(out, work, m, a.from_year, a.to_year), **m}
     if "8k" in only:
         eight_ks(out, work, m, a.from_year)
         (work / "submissions.zip").unlink(missing_ok=True)
     if "shares" in only:
         shares(out, work, m, a.from_year)
         (work / "companyfacts.zip").unlink(missing_ok=True)
-    if "insider" in only:
-        insider(out, work, m, a.from_year, a.to_year)
     (out / "manifest.json").write_text(json.dumps(dict(made=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), from_year=a.from_year,
                                                        files={p.name: p.stat().st_size for p in out.iterdir()}), indent=1))
     return 0
