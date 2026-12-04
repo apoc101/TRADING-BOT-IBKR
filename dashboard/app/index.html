@@ -251,7 +251,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: NY, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
     const m = +p.hour * 60 + +p.minute; return !["Sat", "Sun"].includes(p.weekday) && m >= 570 && m < 960;
   }
-  function nextRun() { const n = new Date(); n.setSeconds(0, 0); n.setMinutes(Math.floor(n.getMinutes() / 15) * 15 + 16); return n.toISOString(); }
+  function nextRun() { const n = new Date(); n.setSeconds(0, 0); n.setMinutes(Math.floor((n.getMinutes() - 2) / 15) * 15 + 17); return n.toISOString(); }   // passes land at :02, :17, :32, :47
   function health(d) {
     const last = d.bot?.last_pass_at, done = (d.bot?.runs || []).find((r) => r.status === "completed");
     const mins = last ? (Date.now() - new Date(last)) / 60000 : Infinity, a = d.sleeves?.reclaim70;
