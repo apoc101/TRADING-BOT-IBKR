@@ -1,6 +1,6 @@
 # Post-day analysis, 2026-12-04
 
-Written 04 Dec 2026 21:21 UK.
+Written 04 Dec 2026 22:14 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -45,14 +45,14 @@ Nothing needs your attention from the other bots.
 | Setup and decision (reclaim) | 1 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 1 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | no fills recorded yet |
-| Overseer | 35 of 35 checks clear |
+| Overseer | 36 of 36 checks clear |
 
 Squeeze signals not traded: not shortable at Alpaca (1).
 
 
 ## News lab: what prices did after each kind of news
 
-1970 of 2079 stored signals measured over 2 day(s) from 2026-12-03; 376 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+1970 of 2274 stored signals measured over 2 day(s) from 2026-12-03; 376 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
