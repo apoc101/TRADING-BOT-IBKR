@@ -55,8 +55,11 @@ def build(p: dict, funds: set, first_ti: int = 260) -> pd.DataFrame:
     sig &= ~revsplit_day & ~fwdsplit_day
     sig[:, np.isin(cols, list(funds) + ["TJX"])] = False
     sig[:max(first_ti, 260)] = False      # one year warm-up
-    # drop artefacts: event day low above the midpoint of the move (Alpaca missed splits)
-    sig &= ~(L > prev + 0.5 * (C - prev))
+    # drop artefacts from reverse splits Alpaca missed: the low sits above the midpoint of the move AND
+    # dollar volume did not jump (a missed split multiplies the price but divides the share volume).
+    # A real gap-and-hold frenzy (EVRL, 4 Dec 2026) has the high low but a huge dollar-volume jump, so it stays.
+    dv_today = C * V
+    sig &= ~((L > prev + 0.5 * (C - prev)) & (dv_today < 3 * dv))
     ti, ni = np.nonzero(sig)
     print("events", len(ti))
 
