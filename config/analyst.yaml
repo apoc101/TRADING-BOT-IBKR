@@ -54,3 +54,7 @@ monitor:
 pipeline:
   min_fills_to_judge: 10        # fills with a quote before average cost is commented on
   high_cost_vs_mid_pct: 0.15    # average cost against the mid above this is flagged (backtests assume 0.05% a side)
+
+# News lab (tradebot.newslab): the learning dataset of crawler signals and what prices did next. Report-only.
+news_lab:
+  min_events_to_judge: 30       # events of one news type before its average is treated as evidence

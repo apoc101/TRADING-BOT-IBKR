@@ -241,6 +241,9 @@ def report(a: dict) -> str:
         out.append(f"- Average fill against the limit price: {p['avg_slippage_vs_limit_pct']:+.3f}%")
     if a.get("pipeline"):
         out += [""] + pipeline.report_lines(a["pipeline"])
+    if a.get("news_lab"):
+        from tradebot.newslab.run import report_lines as news_lines
+        out += [""] + news_lines(a["news_lab"])
     out += ["", f"## Signal ledger: {led['total']} reclaim signals recorded over {led.get('days', 0)} days", "",
             "Every reclaim at any score, replayed with the bot's exits and costs, next to a random stock bought at the same time.", ""]
     if led["today"]:
@@ -366,6 +369,11 @@ def main() -> int:
                ledger=ledger_summary(led, day, cfg["current"]["min_score"]),
                learning=learn.run(history, led, cfg, typical), notes=notes, min_features_n=cfg["monitor"]["min_features_n"])
     out["pipeline"] = pipeline.review(state, day, read_events(state / "days" / day), yaml.safe_load(open(ROOT / "config" / "squeeze.yaml")), cfg)
+    nl = state / "analysis" / "news_lab.json"                            # written just before this by tradebot.newslab.run
+    try:
+        out["news_lab"] = json.loads(nl.read_text()) if nl.exists() else None
+    except ValueError:
+        out["news_lab"] = None
     out["headlines"] = headlines(out) + [f"PIPELINE: {x}" for x in out["pipeline"]["suggestions"]] + notes
     out["proposals"] = update_proposals(state, out)
     text = report(out)

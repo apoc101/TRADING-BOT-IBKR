@@ -33,26 +33,27 @@ export default {
     // The after-close cron starts the post-day analyst instead (docs/post-day-analysis.md).
     const t = new Date(event.scheduledTime);
     const analyst = t.getUTCMinutes() === 20 && [20, 21].includes(t.getUTCHours());   // the "20 20,21" cron in wrangler.toml
-    ctx.waitUntil(runWorkflow(env, event.cron, analyst ? "post-day-analysis.yml" : "paper-trader.yml"));
+    ctx.waitUntil(runWorkflow(env, event.cron, analyst ? "post-day-analysis.yml" : "paper-trader.yml", event.scheduledTime));
   },
 };
 
 const REPO = "apoc101/TRADING-BOT-IBKR";
 
-async function runWorkflow(env, cron, workflow) {
+async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${workflow} not started`); return; }
   const gh = (path, init = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}${path}`, {
     ...init,
     headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json",
                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-cron", ...(init.headers || {}) },
   });
-  // Skip if a pass is already queued or running, or one started in the last 6 minutes (e.g. GitHub's own cron).
-  // 6, not 8: the backup ":54" pass comes 8 minutes after the ":46" one and must not be skipped.
+  // Skip only if a run already started after the bar this pass is for had closed: that run has seen it.
+  // A run that started earlier (e.g. GitHub's own late cron at :29) has not, so this pass still goes
+  // (a running pass makes it queue behind, not clash). On 3 Dec a late GitHub run at 14:29 New York
+  // made the old "anything in the last 6 minutes" rule skip the 14:31 pass and the 14:15 bar was never checked.
   const r = await gh("/runs?per_page=1");
   if (r.ok) {
     const last = (await r.json()).workflow_runs?.[0];
-    if (last && (["queued", "in_progress", "waiting", "pending"].includes(last.status) ||
-                 Date.now() - Date.parse(last.created_at) < 6 * 60 * 1000)) {
+    if (last && Date.parse(last.created_at) >= coveredFrom(workflow, scheduledTime)) {
       console.log(`skip ${workflow} (${cron}): run ${last.id} ${last.status}, started ${last.created_at}`);
       return;
     }
@@ -75,6 +76,18 @@ async function control(req, env) {
   });
   if (!r.ok) return json({ error: `GitHub said ${r.status}: ${(await r.text()).slice(0, 200)}` }, 502);
   return json({ ok: true, action: b.action });
+}
+
+// The time after which a run counts as having done this pass's job.
+// Trading passes at :01/:16/:31/:46 are for the 15-minute bar that closed at :00/:15/:30/:45.
+// The backup :54 pass only needs no run in the 6 minutes before it (it repeats the :46 one if that ran late).
+// The analyst: no run in the 6 minutes before (as before).
+function coveredFrom(workflow, scheduledTime) {
+  const t = new Date(scheduledTime);
+  if (workflow !== "paper-trader.yml") return t.getTime() - 6 * 60 * 1000;
+  if (t.getUTCMinutes() === 54) return t.getTime() - 6 * 60 * 1000;
+  const q = 15 * 60 * 1000;
+  return Math.floor(t.getTime() / q) * q;
 }
 
 const SECURITY = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };
