@@ -185,7 +185,8 @@ def build_panel(max_age_days: float = 1.0) -> dict:
         if s in panel["close"].columns and pd.Timestamp(d) in panel["close"].index:
             for k in panel:
                 panel[k].loc[pd.Timestamp(d), s] = np.nan
-    # Drop tickers that never trade >= $1m/day (no use to any rule, saves memory).
+    # Drop tickers whose 20-day median dollar volume never reaches $1m (no use to any rule here, saves
+    # memory). This removes ~600 listed micro-caps/new listings (e.g. EVRL): micro-float research needs its own data.
     dv = (panel["close"] * panel["volume"]).rolling(20, min_periods=5).median()
     keep = dv.max() >= 1e6
     panel = {k: v.loc[:, keep].astype("float32") for k, v in panel.items()}
