@@ -1,0 +1,3779 @@
+{
+ "made": "2026-12-04",
+ "results": [
+  {
+   "date": "2026-12-04",
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "idea": "Buy after insiders buy their own stock on the open market (they know the business; buys are rare and costly to fake).",
+   "side": 1,
+   "variants": 16,
+   "picks": {
+    "2021": {
+     "min_value": 1000000.0,
+     "min_filings": 1,
+     "officer": 0,
+     "hold": 20
+    },
+    "2022": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 0,
+     "hold": 20
+    },
+    "2023": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 0,
+     "hold": 20
+    },
+    "2024": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 0,
+     "hold": 20
+    },
+    "2025": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 0,
+     "hold": 20
+    }
+   },
+   "gates": {
+    "trades": true,
+    "pass_mark": true,
+    "steady": true,
+    "random": true,
+    "luck": false,
+    "account": true
+   },
+   "verdict": "FAIL",
+   "failed_at": "could be luck (deflated Sharpe)",
+   "oos_trades": 2151,
+   "oos_net": 0.010571612398894687,
+   "oos_gross": 0.013297821131053482,
+   "oos_win_rate": 0.5337052533705253,
+   "oos_t": 2.1654979036334363,
+   "trades_per_year": 430.2,
+   "by_year": {
+    "2021": [
+     143,
+     0.018693024348853386
+    ],
+    "2022": [
+     541,
+     -0.00013735511447338048
+    ],
+    "2023": [
+     464,
+     0.02133814758963777
+    ],
+    "2024": [
+     411,
+     0.016743290268540933
+    ],
+    "2025": [
+     592,
+     0.005672892099838326
+    ]
+   },
+   "account": {
+    "per_year": 0.009634646208227515,
+    "per_week": 0.00018441178990369345,
+    "worst_fall": -0.3311665501130764,
+    "taken": 174
+   },
+   "random_net": 0.005786665391881016,
+   "random_p": 0.01,
+   "dsr": 0.38464900082739184,
+   "ideas_counted": 87
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "idea": "Buy after insiders buy their own stock on the open market (they know the business; buys are rare and costly to fake).",
+   "side": 1,
+   "variants": 16,
+   "picks": {
+    "2021": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 1,
+     "hold": 20
+    },
+    "2022": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 1,
+     "hold": 20
+    },
+    "2023": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 1,
+     "hold": 20
+    },
+    "2024": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 1,
+     "hold": 20
+    },
+    "2025": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 1,
+     "hold": 20
+    }
+   },
+   "gates": {
+    "trades": true,
+    "pass_mark": true,
+    "steady": false,
+    "random": true,
+    "luck": false,
+    "account": true
+   },
+   "verdict": "FAIL",
+   "failed_at": "not steady across years",
+   "oos_trades": 319,
+   "oos_net": 0.009302210300662722,
+   "oos_gross": 0.014305759655139185,
+   "oos_win_rate": 0.5203761755485894,
+   "oos_t": 0.5607510266287904,
+   "trades_per_year": 63.8,
+   "by_year": {
+    "2021": [
+     45,
+     0.0015462158038327023
+    ],
+    "2022": [
+     63,
+     -0.018839087418956582
+    ],
+    "2023": [
+     60,
+     0.044837312894910886
+    ],
+    "2024": [
+     61,
+     -0.017591255228485047
+    ],
+    "2025": [
+     90,
+     0.02741684085973485
+    ]
+   },
+   "account": {
+    "per_year": 0.0656567699735009,
+    "per_week": 0.0012236575685511397,
+    "worst_fall": -0.4364107640599884,
+    "taken": 126
+   },
+   "random_net": -0.005468306850594033,
+   "random_p": 0.04,
+   "dsr": 0.027277531405272892,
+   "ideas_counted": 88
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "idea": "Buy when insiders buy after a 20-day fall (insiders call the bottom; the market overreacted).",
+   "side": 1,
+   "variants": 8,
+   "picks": {
+    "2021": {
+     "drop": 0.15,
+     "hold": 20,
+     "stop": null
+    },
+    "2022": {
+     "drop": 0.15,
+     "hold": 20,
+     "stop": null
+    },
+    "2023": {
+     "drop": 0.3,
+     "hold": 10,
+     "stop": 0.15
+    },
+    "2024": {
+     "drop": 0.3,
+     "hold": 10,
+     "stop": 0.15
+    },
+    "2025": {
+     "drop": 0.3,
+     "hold": 10,
+     "stop": 0.15
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": true,
+    "steady": true,
+    "random": true,
+    "luck": false,
+    "account": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "too few out-of-sample trades",
+   "oos_trades": 280,
+   "oos_net": 0.015903086759966673,
+   "oos_gross": 0.018680760346126615,
+   "oos_win_rate": 0.5571428571428572,
+   "oos_t": 2.134213958703913,
+   "trades_per_year": 56.0,
+   "by_year": {
+    "2021": [
+     57,
+     0.047865012981944
+    ],
+    "2022": [
+     141,
+     -0.005179252520184544
+    ],
+    "2023": [
+     21,
+     0.03417054823086448
+    ],
+    "2024": [
+     18,
+     0.029594973921601653
+    ],
+    "2025": [
+     43,
+     0.028012607319276676
+    ]
+   },
+   "account": {
+    "per_year": -0.006627955494771909,
+    "per_week": -0.0001278767832926242,
+    "worst_fall": -0.4609428090828587,
+    "taken": 107
+   },
+   "random_net": 0.005683813028095586,
+   "random_p": 0.04,
+   "dsr": 0.3584750840240882,
+   "ideas_counted": 89
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "idea": "Buy when insiders buy after a 20-day fall (insiders call the bottom; the market overreacted).",
+   "side": 1,
+   "variants": 8,
+   "picks": {
+    "2021": {
+     "drop": 0.3,
+     "hold": 20,
+     "stop": 0.15
+    },
+    "2022": {
+     "drop": 0.3,
+     "hold": 20,
+     "stop": null
+    },
+    "2023": {
+     "drop": 0.3,
+     "hold": 20,
+     "stop": null
+    },
+    "2024": {
+     "drop": 0.3,
+     "hold": 20,
+     "stop": null
+    },
+    "2025": {
+     "drop": 0.3,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 102,
+   "oos_net": 0.00028981329201341116,
+   "oos_gross": 0.005351819505477551,
+   "oos_win_rate": 0.47058823529411764,
+   "oos_t": -0.33946905744711,
+   "trades_per_year": 20.4,
+   "by_year": {
+    "2021": [
+     18,
+     -0.027519817292136872
+    ],
+    "2022": [
+     20,
+     0.012311791544256614
+    ],
+    "2023": [
+     15,
+     0.049345001856382485
+    ],
+    "2024": [
+     25,
+     -0.06106533761783479
+    ],
+    "2025": [
+     24,
+     0.044380843698284655
+    ]
+   },
+   "account": {
+    "per_year": 0.05432274977168028,
+    "per_week": 0.0010177987107289344,
+    "worst_fall": -0.3691086045882642,
+    "taken": 70
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "idea": "Short after the CEO or CFO sells a lot outside a pre-set 10b5-1 plan (discretionary selling).",
+   "side": -1,
+   "variants": 8,
+   "picks": {
+    "2021": {
+     "min_value": 5000000.0,
+     "min_filings": 3,
+     "hold": 20
+    },
+    "2022": {
+     "min_value": 5000000.0,
+     "min_filings": 3,
+     "hold": 20
+    },
+    "2023": {
+     "min_value": 5000000.0,
+     "min_filings": 3,
+     "hold": 20
+    },
+    "2024": {
+     "min_value": 5000000.0,
+     "min_filings": 1,
+     "hold": 20
+    },
+    "2025": {
+     "min_value": 5000000.0,
+     "min_filings": 1,
+     "hold": 20
+    }
+   },
+   "gates": {
+    "trades": true,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 1401,
+   "oos_net": -0.00729093395101437,
+   "oos_gross": -0.0022123135738494736,
+   "oos_win_rate": 0.45753033547466093,
+   "oos_t": -1.3544933039880185,
+   "trades_per_year": 280.2,
+   "by_year": {
+    "2021": [
+     487,
+     -0.0010519484239971226
+    ],
+    "2022": [
+     215,
+     0.0009524279751661051
+    ],
+    "2023": [
+     157,
+     -0.018255274894044278
+    ],
+    "2024": [
+     320,
+     -0.01483511242371251
+    ],
+    "2025": [
+     222,
+     -0.010332240826992299
+    ]
+   },
+   "account": {
+    "per_year": -0.2606514099356597,
+    "per_week": -0.005790588082708936,
+    "worst_fall": -0.7782011401974999,
+    "taken": 169
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "idea": "Short after the CEO or CFO sells a lot outside a pre-set 10b5-1 plan (discretionary selling).",
+   "side": -1,
+   "variants": 8,
+   "picks": {
+    "2021": {
+     "min_value": 5000000.0,
+     "min_filings": 1,
+     "hold": 20
+    },
+    "2022": {
+     "min_value": 5000000.0,
+     "min_filings": 1,
+     "hold": 5
+    },
+    "2023": {
+     "min_value": 5000000.0,
+     "min_filings": 1,
+     "hold": 5
+    },
+    "2024": {
+     "min_value": 5000000.0,
+     "min_filings": 1,
+     "hold": 5
+    },
+    "2025": {
+     "min_value": 5000000.0,
+     "min_filings": 1,
+     "hold": 5
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": true,
+    "steady": true,
+    "random": false,
+    "luck": false,
+    "account": true
+   },
+   "verdict": "FAIL",
+   "failed_at": "too few out-of-sample trades",
+   "oos_trades": 55,
+   "oos_net": 0.019455011534835878,
+   "oos_gross": 0.029127110229831492,
+   "oos_win_rate": 0.6,
+   "oos_t": 0.2351333609690952,
+   "trades_per_year": 11.0,
+   "by_year": {
+    "2021": [
+     26,
+     0.023860593862644518
+    ],
+    "2022": [
+     7,
+     0.03768517105126283
+    ],
+    "2023": [
+     2,
+     0.09397349794414664
+    ],
+    "2024": [
+     11,
+     0.008523462334174631
+    ],
+    "2025": [
+     9,
+     -0.010650120548426482
+    ]
+   },
+   "account": {
+    "per_year": 0.009343809893154642,
+    "per_week": 0.00017887035185570888,
+    "worst_fall": -0.2095512582729123,
+    "taken": 48
+   },
+   "random_net": 0.00018687056116288347,
+   "random_p": 0.105,
+   "dsr": 0.01687269464110286,
+   "ideas_counted": 92
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_material_gap_long",
+   "tier": "main",
+   "idea": "Buy a non-earnings 8-K (deal, contract, Reg FD update) that gaps up and closes strong on 3x volume (real news drifts).",
+   "side": 1,
+   "variants": 6,
+   "picks": {
+    "2021": {
+     "g": 0.05,
+     "hold": 3
+    },
+    "2022": {
+     "g": 0.05,
+     "hold": 10
+    },
+    "2023": {
+     "g": 0.05,
+     "hold": 10
+    },
+    "2024": {
+     "g": 0.05,
+     "hold": 10
+    },
+    "2025": {
+     "g": 0.1,
+     "hold": 10
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 64,
+   "oos_net": -0.008621444557505444,
+   "oos_gross": -0.005784453059390633,
+   "oos_win_rate": 0.484375,
+   "oos_t": -0.7073156235898881,
+   "trades_per_year": 12.8,
+   "by_year": {
+    "2021": [
+     15,
+     -0.008781895503878858
+    ],
+    "2022": [
+     11,
+     0.03496959277574328
+    ],
+    "2023": [
+     11,
+     -0.00649306890307706
+    ],
+    "2024": [
+     16,
+     -0.01800709207259034
+    ],
+    "2025": [
+     11,
+     -0.040470209869095324
+    ]
+   },
+   "account": {
+    "per_year": -0.050352206254122955,
+    "per_week": -0.0009930471127224116,
+    "worst_fall": -0.2678504543278236,
+    "taken": 64
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_material_gap_long",
+   "tier": "small",
+   "idea": "Buy a non-earnings 8-K (deal, contract, Reg FD update) that gaps up and closes strong on 3x volume (real news drifts).",
+   "side": 1,
+   "variants": 6,
+   "picks": {
+    "2024": {
+     "g": 0.05,
+     "hold": 3
+    },
+    "2025": {
+     "g": 0.05,
+     "hold": 3
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": true,
+    "steady": false,
+    "random": false,
+    "luck": false,
+    "account": true
+   },
+   "verdict": "FAIL",
+   "failed_at": "too few out-of-sample trades",
+   "oos_trades": 9,
+   "oos_net": 0.007369171869135697,
+   "oos_gross": 0.012533900674185952,
+   "oos_win_rate": 0.4444444444444444,
+   "oos_t": 0.10204227640146643,
+   "trades_per_year": 1.8,
+   "by_year": {
+    "2024": [
+     2,
+     0.15967261820954268
+    ],
+    "2025": [
+     7,
+     -0.03614609851383772
+    ]
+   },
+   "account": {
+    "per_year": 0.0011237657328806439,
+    "per_week": 2.1598979039527677e-05,
+    "worst_fall": -0.1897906671093658,
+    "taken": 9
+   },
+   "random_net": 0.002227986250628988,
+   "random_p": 0.365,
+   "dsr": 0.0,
+   "ideas_counted": 94
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "idea": "Short a non-earnings 8-K gap up that sells off all day (promotional news; trapped buyers).",
+   "side": -1,
+   "variants": 8,
+   "picks": {
+    "2021": {
+     "g": 0.1,
+     "hold": 10,
+     "stop": null
+    },
+    "2022": {
+     "g": 0.1,
+     "hold": 10,
+     "stop": null
+    },
+    "2023": {
+     "g": 0.1,
+     "hold": 10,
+     "stop": null
+    },
+    "2024": {
+     "g": 0.1,
+     "hold": 10,
+     "stop": null
+    },
+    "2025": {
+     "g": 0.1,
+     "hold": 10,
+     "stop": null
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": true,
+    "steady": true,
+    "random": true,
+    "luck": false,
+    "account": true
+   },
+   "verdict": "FAIL",
+   "failed_at": "too few out-of-sample trades",
+   "oos_trades": 73,
+   "oos_net": 0.022889400950979133,
+   "oos_gross": 0.02691127794068455,
+   "oos_win_rate": 0.547945205479452,
+   "oos_t": 1.522680683476845,
+   "trades_per_year": 14.6,
+   "by_year": {
+    "2021": [
+     21,
+     0.040807063560391085
+    ],
+    "2022": [
+     7,
+     0.04526238470394483
+    ],
+    "2023": [
+     11,
+     0.020935888177278296
+    ],
+    "2024": [
+     11,
+     0.01964485830981437
+    ],
+    "2025": [
+     23,
+     0.002206653494244817
+    ]
+   },
+   "account": {
+    "per_year": 0.06701324019202093,
+    "per_week": 0.0012481510053170553,
+    "worst_fall": -0.2833525374547462,
+    "taken": 70
+   },
+   "random_net": -0.010831587987298351,
+   "random_p": 0.0,
+   "dsr": 0.17783650858347366,
+   "ideas_counted": 95
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "idea": "Short a non-earnings 8-K gap up that sells off all day (promotional news; trapped buyers).",
+   "side": -1,
+   "variants": 8,
+   "picks": {
+    "2023": {
+     "g": 0.1,
+     "hold": 10,
+     "stop": null
+    },
+    "2024": {
+     "g": 0.1,
+     "hold": 10,
+     "stop": null
+    },
+    "2025": {
+     "g": 0.1,
+     "hold": 3,
+     "stop": null
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 24,
+   "oos_net": -0.03563961096687988,
+   "oos_gross": -0.028010198361722596,
+   "oos_win_rate": 0.7083333333333334,
+   "oos_t": -0.9051014558468176,
+   "trades_per_year": 4.8,
+   "by_year": {
+    "2023": [
+     6,
+     -0.18387556096003974
+    ],
+    "2024": [
+     5,
+     -0.08617291948567234
+    ],
+    "2025": [
+     13,
+     0.05221286922949871
+    ]
+   },
+   "account": {
+    "per_year": -0.12133879275191894,
+    "per_week": -0.0024845216341192744,
+    "worst_fall": -0.37424961772673626,
+    "taken": 24
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "idea": "Short after an 8-K reporting unregistered share sales (item 3.02: dilution, often more to come).",
+   "side": -1,
+   "variants": 12,
+   "picks": {
+    "2021": {
+     "max_ret": 0.0,
+     "hold": 10,
+     "stop": null
+    },
+    "2022": {
+     "max_ret": 0.0,
+     "hold": 10,
+     "stop": null
+    },
+    "2023": {
+     "max_ret": 0.0,
+     "hold": 10,
+     "stop": null
+    },
+    "2024": {
+     "max_ret": 0.0,
+     "hold": 10,
+     "stop": null
+    },
+    "2025": {
+     "max_ret": 0.0,
+     "hold": 10,
+     "stop": null
+    }
+   },
+   "gates": {
+    "trades": true,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 368,
+   "oos_net": 0.0021406209049377504,
+   "oos_gross": 0.006130998320443325,
+   "oos_win_rate": 0.5163043478260869,
+   "oos_t": 1.1637100283849233,
+   "trades_per_year": 73.6,
+   "by_year": {
+    "2021": [
+     90,
+     0.026965719244627945
+    ],
+    "2022": [
+     41,
+     0.0008532655838215527
+    ],
+    "2023": [
+     50,
+     -0.005693957517676593
+    ],
+    "2024": [
+     85,
+     -0.007915032070472245
+    ],
+    "2025": [
+     102,
+     -0.007026220843746437
+    ]
+   },
+   "account": {
+    "per_year": 0.028207040217322232,
+    "per_week": 0.0005350767129634892,
+    "worst_fall": -0.5115235467704726,
+    "taken": 222
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "idea": "Short after an 8-K reporting unregistered share sales (item 3.02: dilution, often more to come).",
+   "side": -1,
+   "variants": 12,
+   "picks": {
+    "2021": {
+     "max_ret": 0.0,
+     "hold": 20,
+     "stop": null
+    },
+    "2022": {
+     "max_ret": 0.0,
+     "hold": 20,
+     "stop": null
+    },
+    "2023": {
+     "max_ret": 0.0,
+     "hold": 20,
+     "stop": null
+    },
+    "2024": {
+     "max_ret": 0.0,
+     "hold": 20,
+     "stop": null
+    },
+    "2025": {
+     "max_ret": 0.0,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": true,
+    "steady": false,
+    "random": true,
+    "luck": false,
+    "account": true
+   },
+   "verdict": "FAIL",
+   "failed_at": "too few out-of-sample trades",
+   "oos_trades": 113,
+   "oos_net": 0.061164628722937764,
+   "oos_gross": 0.07421843325743406,
+   "oos_win_rate": 0.6548672566371682,
+   "oos_t": 2.7947569224681765,
+   "trades_per_year": 22.6,
+   "by_year": {
+    "2021": [
+     38,
+     0.1034578847337587
+    ],
+    "2022": [
+     14,
+     0.17138247491983025
+    ],
+    "2023": [
+     9,
+     -0.017250932694576726
+    ],
+    "2024": [
+     29,
+     0.031719068727855515
+    ],
+    "2025": [
+     23,
+     -0.00798894877935246
+    ]
+   },
+   "account": {
+    "per_year": 0.14392331085806176,
+    "per_week": 0.0025891895370766527,
+    "worst_fall": -0.355273777227852,
+    "taken": 86
+   },
+   "random_net": -0.011479246147388053,
+   "random_p": 0.0,
+   "dsr": 0.6115564110063184,
+   "ideas_counted": 98
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_distress_short",
+   "tier": "main",
+   "idea": "Short after a distress 8-K: bankruptcy, debt acceleration, impairment, delisting notice, or restatement.",
+   "side": -1,
+   "variants": 6,
+   "picks": {
+    "2021": {
+     "hold": 5,
+     "stop": null
+    },
+    "2022": {
+     "hold": 5,
+     "stop": null
+    },
+    "2023": {
+     "hold": 5,
+     "stop": null
+    },
+    "2024": {
+     "hold": 5,
+     "stop": null
+    },
+    "2025": {
+     "hold": 5,
+     "stop": null
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 256,
+   "oos_net": -0.00793660392820942,
+   "oos_gross": -0.004600404339598404,
+   "oos_win_rate": 0.421875,
+   "oos_t": -1.528260675648219,
+   "trades_per_year": 51.2,
+   "by_year": {
+    "2021": [
+     69,
+     -0.03545893471070536
+    ],
+    "2022": [
+     46,
+     0.0016683882399682348
+    ],
+    "2023": [
+     43,
+     -0.004113609221758951
+    ],
+    "2024": [
+     51,
+     0.006674946906179527
+    ],
+    "2025": [
+     47,
+     0.003715168823382933
+    ]
+   },
+   "account": {
+    "per_year": -0.10525722743178001,
+    "per_week": -0.0021365413963160274,
+    "worst_fall": -0.5329706477729031,
+    "taken": 233
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_distress_short",
+   "tier": "small",
+   "idea": "Short after a distress 8-K: bankruptcy, debt acceleration, impairment, delisting notice, or restatement.",
+   "side": -1,
+   "variants": 6,
+   "picks": {
+    "2021": {
+     "hold": 5,
+     "stop": null
+    },
+    "2022": {
+     "hold": 5,
+     "stop": null
+    },
+    "2023": {
+     "hold": 5,
+     "stop": 0.2
+    },
+    "2024": {
+     "hold": 5,
+     "stop": 0.2
+    },
+    "2025": {
+     "hold": 5,
+     "stop": 0.2
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 106,
+   "oos_net": -0.00036005423379501975,
+   "oos_gross": 0.006585496446914445,
+   "oos_win_rate": 0.5,
+   "oos_t": -0.31447844208203624,
+   "trades_per_year": 21.2,
+   "by_year": {
+    "2021": [
+     32,
+     0.030932348249386368
+    ],
+    "2022": [
+     18,
+     -0.02821785280744758
+    ],
+    "2023": [
+     24,
+     0.01664715617012004
+    ],
+    "2024": [
+     18,
+     -0.03686381039215327
+    ],
+    "2025": [
+     14,
+     -0.018290193089478674
+    ]
+   },
+   "account": {
+    "per_year": -0.01866434723542143,
+    "per_week": -0.00036225598970640593,
+    "worst_fall": -0.33184591915793576,
+    "taken": 104
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_exec_exit_short",
+   "tier": "main",
+   "idea": "Short when an executive-change 8-K (item 5.02, not results or AGM) is met with a selloff.",
+   "side": -1,
+   "variants": 4,
+   "picks": {
+    "2021": {
+     "max_ret": -0.07,
+     "hold": 5
+    },
+    "2022": {
+     "max_ret": -0.07,
+     "hold": 20
+    },
+    "2023": {
+     "max_ret": -0.07,
+     "hold": 20
+    },
+    "2024": {
+     "max_ret": -0.07,
+     "hold": 20
+    },
+    "2025": {
+     "max_ret": -0.07,
+     "hold": 20
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 185,
+   "oos_net": -0.0077272520638871234,
+   "oos_gross": -0.0028595736815439947,
+   "oos_win_rate": 0.5081081081081081,
+   "oos_t": -0.5736374295935541,
+   "trades_per_year": 37.0,
+   "by_year": {
+    "2021": [
+     36,
+     -0.048143506590616766
+    ],
+    "2022": [
+     55,
+     0.011864683047515364
+    ],
+    "2023": [
+     24,
+     0.01712226173522909
+    ],
+    "2024": [
+     26,
+     0.007630672619939507
+    ],
+    "2025": [
+     44,
+     -0.02177874390759511
+    ]
+   },
+   "account": {
+    "per_year": -0.07194562722913445,
+    "per_week": -0.001434834189025569,
+    "worst_fall": -0.5315446860988919,
+    "taken": 110
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_exec_exit_short",
+   "tier": "small",
+   "idea": "Short when an executive-change 8-K (item 5.02, not results or AGM) is met with a selloff.",
+   "side": -1,
+   "variants": 4,
+   "picks": {
+    "2021": {
+     "max_ret": -0.07,
+     "hold": 20
+    },
+    "2022": {
+     "max_ret": -0.07,
+     "hold": 20
+    },
+    "2023": {
+     "max_ret": -0.07,
+     "hold": 20
+    },
+    "2024": {
+     "max_ret": -0.07,
+     "hold": 20
+    },
+    "2025": {
+     "max_ret": -0.07,
+     "hold": 5
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 132,
+   "oos_net": -0.023822007001981164,
+   "oos_gross": -0.012196944860928075,
+   "oos_win_rate": 0.49242424242424243,
+   "oos_t": -1.358251392125736,
+   "trades_per_year": 26.4,
+   "by_year": {
+    "2021": [
+     34,
+     -0.022126329766972295
+    ],
+    "2022": [
+     31,
+     0.07229397106296946
+    ],
+    "2023": [
+     13,
+     -0.10318845374866661
+    ],
+    "2024": [
+     23,
+     -0.09535190746390197
+    ],
+    "2025": [
+     31,
+     -0.03544448531400316
+    ]
+   },
+   "account": {
+    "per_year": -0.30602378033244937,
+    "per_week": -0.007000718166919828,
+    "worst_fall": -0.8700974885243513,
+    "taken": 102
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "main",
+   "idea": "Buy a 10%+ earnings gap that holds (stricter than the failed 3% S&P version; aims at big movers).",
+   "side": 1,
+   "variants": 4,
+   "picks": {
+    "2021": {
+     "g": 0.1,
+     "hold": 20
+    },
+    "2022": {
+     "g": 0.1,
+     "hold": 20
+    },
+    "2023": {
+     "g": 0.2,
+     "hold": 20
+    },
+    "2024": {
+     "g": 0.2,
+     "hold": 20
+    },
+    "2025": {
+     "g": 0.2,
+     "hold": 20
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": true,
+    "steady": true,
+    "random": true,
+    "luck": false,
+    "account": true
+   },
+   "verdict": "FAIL",
+   "failed_at": "too few out-of-sample trades",
+   "oos_trades": 151,
+   "oos_net": 0.009376514005545683,
+   "oos_gross": 0.012118473963484384,
+   "oos_win_rate": 0.423841059602649,
+   "oos_t": 0.30006251857796956,
+   "trades_per_year": 30.2,
+   "by_year": {
+    "2021": [
+     47,
+     0.0034771709150038244
+    ],
+    "2022": [
+     61,
+     -0.032404281949321635
+    ],
+    "2023": [
+     4,
+     0.10056319304909188
+    ],
+    "2024": [
+     18,
+     0.00045197386158701044
+    ],
+    "2025": [
+     21,
+     0.13422378471599541
+    ]
+   },
+   "account": {
+    "per_year": 0.06345751999441895,
+    "per_week": 0.0011838812207758398,
+    "worst_fall": -0.3573180053023313,
+    "taken": 76
+   },
+   "random_net": -0.006645493852619772,
+   "random_p": 0.035,
+   "dsr": 0.00974141151017549,
+   "ideas_counted": 103
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "small",
+   "idea": "Buy a 10%+ earnings gap that holds (stricter than the failed 3% S&P version; aims at big movers).",
+   "side": 1,
+   "variants": 4,
+   "picks": {
+    "2021": {
+     "g": 0.1,
+     "hold": 20
+    },
+    "2022": {
+     "g": 0.1,
+     "hold": 20
+    },
+    "2023": {
+     "g": 0.1,
+     "hold": 20
+    },
+    "2024": {
+     "g": 0.1,
+     "hold": 20
+    },
+    "2025": {
+     "g": 0.2,
+     "hold": 20
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": true,
+    "steady": true,
+    "random": true,
+    "luck": false,
+    "account": true
+   },
+   "verdict": "FAIL",
+   "failed_at": "too few out-of-sample trades",
+   "oos_trades": 116,
+   "oos_net": 0.025034048082796582,
+   "oos_gross": 0.029944228924662725,
+   "oos_win_rate": 0.5603448275862069,
+   "oos_t": 0.4968507576352017,
+   "trades_per_year": 23.2,
+   "by_year": {
+    "2021": [
+     13,
+     0.10893364345633394
+    ],
+    "2022": [
+     14,
+     -0.06258062387024081
+    ],
+    "2023": [
+     28,
+     0.0001159260220751228
+    ],
+    "2024": [
+     42,
+     0.0063273296229347745
+    ],
+    "2025": [
+     19,
+     0.11026037758284575
+    ]
+   },
+   "account": {
+    "per_year": 0.2351934929519075,
+    "per_week": 0.004070331239269365,
+    "worst_fall": -0.3393576131770391,
+    "taken": 71
+   },
+   "random_net": -0.008848541892407942,
+   "random_p": 0.02,
+   "dsr": 0.020341586817725743,
+   "ideas_counted": 104
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_earnings_crash_short",
+   "tier": "main",
+   "idea": "Short a 10%+ earnings gap down that keeps falling on the day (bad results get digested slowly).",
+   "side": -1,
+   "variants": 4,
+   "picks": {
+    "2021": {
+     "g": 0.1,
+     "hold": 5
+    },
+    "2022": {
+     "g": 0.1,
+     "hold": 5
+    },
+    "2023": {
+     "g": 0.1,
+     "hold": 20
+    },
+    "2024": {
+     "g": 0.1,
+     "hold": 20
+    },
+    "2025": {
+     "g": 0.1,
+     "hold": 20
+    }
+   },
+   "gates": {
+    "trades": true,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 529,
+   "oos_net": -0.014789536264886903,
+   "oos_gross": -0.010170865121574396,
+   "oos_win_rate": 0.4669187145557656,
+   "oos_t": -2.859677460751264,
+   "trades_per_year": 105.8,
+   "by_year": {
+    "2021": [
+     67,
+     -0.01683619053126093
+    ],
+    "2022": [
+     90,
+     -0.01860424070691902
+    ],
+    "2023": [
+     86,
+     -0.013710463143041241
+    ],
+    "2024": [
+     129,
+     -0.01375639520581723
+    ],
+    "2025": [
+     157,
+     -0.013169321293350376
+    ]
+   },
+   "account": {
+    "per_year": -0.24186784468293943,
+    "per_week": -0.0053108006678205255,
+    "worst_fall": -0.7623151929731689,
+    "taken": 170
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "family": "news_8k_earnings_crash_short",
+   "tier": "small",
+   "idea": "Short a 10%+ earnings gap down that keeps falling on the day (bad results get digested slowly).",
+   "side": -1,
+   "variants": 4,
+   "picks": {
+    "2021": {
+     "g": 0.2,
+     "hold": 20
+    },
+    "2022": {
+     "g": 0.2,
+     "hold": 20
+    },
+    "2023": {
+     "g": 0.2,
+     "hold": 20
+    },
+    "2024": {
+     "g": 0.2,
+     "hold": 20
+    },
+    "2025": {
+     "g": 0.2,
+     "hold": 20
+    }
+   },
+   "gates": {
+    "trades": false,
+    "pass_mark": false,
+    "steady": false
+   },
+   "verdict": "FAIL",
+   "failed_at": "pass mark (+0.5%/trade net)",
+   "oos_trades": 57,
+   "oos_net": -0.013396949560774177,
+   "oos_gross": -0.00037582069363437744,
+   "oos_win_rate": 0.45614035087719296,
+   "oos_t": -0.6874984798650071,
+   "trades_per_year": 11.4,
+   "by_year": {
+    "2021": [
+     5,
+     0.07904344348803913
+    ],
+    "2022": [
+     9,
+     -0.038770818530695195
+    ],
+    "2023": [
+     11,
+     0.012307541314273208
+    ],
+    "2024": [
+     13,
+     -0.11785252246125602
+    ],
+    "2025": [
+     19,
+     0.03088388746901347
+    ]
+   },
+   "account": {
+    "per_year": -0.09348639254905311,
+    "per_week": -0.0018857051643991207,
+    "worst_fall": -0.5133971084323619,
+    "taken": 50
+   }
+  }
+ ],
+ "all_settings": [
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 5
+   },
+   "trades": 5445,
+   "per_year": 610.8065878378379,
+   "net": -0.0017328495706583078,
+   "gross": 0.0009799832835712618,
+   "median_net": 0.0007627676149243802,
+   "win": 0.5087235996326905
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 20
+   },
+   "trades": 4425,
+   "per_year": 496.38551904176904,
+   "net": 0.009079306656758676,
+   "gross": 0.01180671187282266,
+   "median_net": 0.00915820936720553,
+   "win": 0.5453107344632768
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 1,
+    "hold": 5
+   },
+   "trades": 1423,
+   "per_year": 159.62860872235873,
+   "net": -0.003658514204787167,
+   "gross": -0.000889529423032772,
+   "median_net": 0.0011386624215871666,
+   "win": 0.5087842586085735
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 1,
+    "hold": 20
+   },
+   "trades": 1292,
+   "per_year": 144.93335380835381,
+   "net": 0.008274739857270235,
+   "gross": 0.011031302256023067,
+   "median_net": 0.009898923901023371,
+   "win": 0.5526315789473685
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 3,
+    "officer": 0,
+    "hold": 5
+   },
+   "trades": 1423,
+   "per_year": 159.62860872235873,
+   "net": -0.0045245276224231395,
+   "gross": -0.0018646777843642959,
+   "median_net": 0.00011567920540852747,
+   "win": 0.5017568517217147
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 3,
+    "officer": 0,
+    "hold": 20
+   },
+   "trades": 1018,
+   "per_year": 114.19671375921376,
+   "net": 0.012686541294428401,
+   "gross": 0.01541108188486591,
+   "median_net": 0.010289832988951201,
+   "win": 0.5432220039292731
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 3,
+    "officer": 1,
+    "hold": 5
+   },
+   "trades": 315,
+   "per_year": 35.335918304668304,
+   "net": -0.0032652901536035896,
+   "gross": -0.00042322794278088204,
+   "median_net": 0.0006184119693944442,
+   "win": 0.5079365079365079
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 3,
+    "officer": 1,
+    "hold": 20
+   },
+   "trades": 263,
+   "per_year": 29.502687346437348,
+   "net": 0.017582269733740937,
+   "gross": 0.020393436480251062,
+   "median_net": 0.01626874211531615,
+   "win": 0.5703422053231939
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 5
+   },
+   "trades": 1883,
+   "per_year": 211.23026719901722,
+   "net": 0.002148315294620909,
+   "gross": 0.004906999056578164,
+   "median_net": 0.002044665536942006,
+   "win": 0.5193839617631439
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 20
+   },
+   "trades": 1522,
+   "per_year": 170.73418304668306,
+   "net": 0.015307025664543871,
+   "gross": 0.018066661612724442,
+   "median_net": 0.010068026784761722,
+   "win": 0.5558475689881734
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "officer": 1,
+    "hold": 5
+   },
+   "trades": 467,
+   "per_year": 52.386901105651106,
+   "net": 0.0024823639835875855,
+   "gross": 0.005263629609395217,
+   "median_net": 0.004450947595915145,
+   "win": 0.5246252676659529
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "officer": 1,
+    "hold": 20
+   },
+   "trades": 442,
+   "per_year": 49.58246314496315,
+   "net": 0.01144091489860417,
+   "gross": 0.014211871834416431,
+   "median_net": 0.01084146758936539,
+   "win": 0.5701357466063348
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "officer": 0,
+    "hold": 5
+   },
+   "trades": 720,
+   "per_year": 80.76781326781327,
+   "net": 0.001163886516349012,
+   "gross": 0.00393432648601599,
+   "median_net": 0.003762876385249765,
+   "win": 0.5291666666666667
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "officer": 0,
+    "hold": 20
+   },
+   "trades": 538,
+   "per_year": 60.35150491400492,
+   "net": 0.019134190047531866,
+   "gross": 0.021907875526404007,
+   "median_net": 0.01337780662803216,
+   "win": 0.570631970260223
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "officer": 1,
+    "hold": 5
+   },
+   "trades": 154,
+   "per_year": 17.27533783783784,
+   "net": 0.014116906203547105,
+   "gross": 0.01696364652823235,
+   "median_net": 0.0073078803542441,
+   "win": 0.551948051948052
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "officer": 1,
+    "hold": 20
+   },
+   "trades": 138,
+   "per_year": 15.480497542997544,
+   "net": 0.029962704132506752,
+   "gross": 0.03277814416885685,
+   "median_net": 0.016916696909218078,
+   "win": 0.5942028985507246
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 5
+   },
+   "trades": 2060,
+   "per_year": 231.08568796068798,
+   "net": -0.0003998900508890679,
+   "gross": 0.004566220333382441,
+   "median_net": -0.0044301109095937815,
+   "win": 0.4771844660194175
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 20
+   },
+   "trades": 1678,
+   "per_year": 188.23387592137593,
+   "net": 0.009658430518800548,
+   "gross": 0.014619430716317548,
+   "median_net": 0.006722523752140135,
+   "win": 0.5172824791418356
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 1,
+    "hold": 5
+   },
+   "trades": 611,
+   "per_year": 68.54046375921376,
+   "net": 0.0003800594527313982,
+   "gross": 0.005365381969055359,
+   "median_net": -0.003665020691809534,
+   "win": 0.4795417348608838
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 1,
+    "hold": 20
+   },
+   "trades": 568,
+   "per_year": 63.71683046683047,
+   "net": 0.011416347910008494,
+   "gross": 0.016397177428357685,
+   "median_net": 0.014291455042945583,
+   "win": 0.5316901408450704
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 3,
+    "officer": 0,
+    "hold": 5
+   },
+   "trades": 777,
+   "per_year": 87.16193181818183,
+   "net": 0.002785961528882232,
+   "gross": 0.00776761161127892,
+   "median_net": -0.0026325647755293825,
+   "win": 0.47876447876447875
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 3,
+    "officer": 0,
+    "hold": 20
+   },
+   "trades": 626,
+   "per_year": 70.22312653562653,
+   "net": 0.010255357217749077,
+   "gross": 0.015244585674997702,
+   "median_net": -0.000613118957301261,
+   "win": 0.4984025559105431
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 3,
+    "officer": 1,
+    "hold": 5
+   },
+   "trades": 197,
+   "per_year": 22.09897113022113,
+   "net": -0.005088548502684766,
+   "gross": -4.834756296287391e-05,
+   "median_net": -0.0063001614034611225,
+   "win": 0.4467005076142132
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 3,
+    "officer": 1,
+    "hold": 20
+   },
+   "trades": 186,
+   "per_year": 20.86501842751843,
+   "net": 0.00388479754277951,
+   "gross": 0.008925608473223259,
+   "median_net": 0.0019976994889912758,
+   "win": 0.5
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 5
+   },
+   "trades": 633,
+   "per_year": 71.00836916461917,
+   "net": 0.0034069854855856697,
+   "gross": 0.00838307496925838,
+   "median_net": -0.004872214030838385,
+   "win": 0.48183254344391785
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 20
+   },
+   "trades": 487,
+   "per_year": 54.63045147420148,
+   "net": 0.012382784096177477,
+   "gross": 0.017368858522237993,
+   "median_net": 2.4094994361382842e-05,
+   "win": 0.5010266940451745
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "officer": 1,
+    "hold": 5
+   },
+   "trades": 87,
+   "per_year": 9.759444103194104,
+   "net": -0.011190261015445844,
+   "gross": -0.0061309312937924375,
+   "median_net": -0.010475573771132831,
+   "win": 0.45977011494252873
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "officer": 1,
+    "hold": 20
+   },
+   "trades": 86,
+   "per_year": 9.647266584766585,
+   "net": 0.017747169889228396,
+   "gross": 0.02280801588005403,
+   "median_net": 0.02253195223437268,
+   "win": 0.5465116279069767
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "officer": 0,
+    "hold": 5
+   },
+   "trades": 288,
+   "per_year": 32.30712530712531,
+   "net": 0.0021109938694800715,
+   "gross": 0.007079307441119037,
+   "median_net": -0.005724304619158749,
+   "win": 0.4618055555555556
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "officer": 0,
+    "hold": 20
+   },
+   "trades": 225,
+   "per_year": 25.239941646191646,
+   "net": 0.026187636799891886,
+   "gross": 0.0311669228399834,
+   "median_net": 0.0023377490800337315,
+   "win": 0.5022222222222222
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "officer": 1,
+    "hold": 5
+   },
+   "trades": 41,
+   "per_year": 4.599278255528255,
+   "net": -0.022719406074698585,
+   "gross": -0.017615329679455328,
+   "median_net": -0.01720784121463594,
+   "win": 0.43902439024390244
+  },
+  {
+   "family": "news_insider_buy_long",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "officer": 1,
+    "hold": 20
+   },
+   "trades": 41,
+   "per_year": 4.599278255528255,
+   "net": 0.011060677064624345,
+   "gross": 0.016164753459867606,
+   "median_net": -0.01216211740627339,
+   "win": 0.4878048780487805
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "params": {
+    "drop": 0.15,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 1055,
+   "per_year": 118.34728194103195,
+   "net": -0.001978591570055203,
+   "gross": 0.0008024522972331903,
+   "median_net": 0.010708385322026205,
+   "win": 0.5554502369668246
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "params": {
+    "drop": 0.15,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "trades": 1055,
+   "per_year": 118.34728194103195,
+   "net": -0.005362098437792866,
+   "gross": -0.0025810545705044676,
+   "median_net": 0.0018796928192639645,
+   "win": 0.5061611374407583
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "params": {
+    "drop": 0.15,
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 996,
+   "per_year": 111.72880835380836,
+   "net": 0.012344106981563989,
+   "gross": 0.015126588064429795,
+   "median_net": 0.017211529733663702,
+   "win": 0.5522088353413654
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "params": {
+    "drop": 0.15,
+    "hold": 20,
+    "stop": 0.15
+   },
+   "trades": 996,
+   "per_year": 111.72880835380836,
+   "net": -0.0013981363122880822,
+   "gross": 0.0013843447705777267,
+   "median_net": -0.006380732707513796,
+   "win": 0.4708835341365462
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "params": {
+    "drop": 0.3,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 333,
+   "per_year": 37.35511363636364,
+   "net": 0.007164746984040781,
+   "gross": 0.009997384099107404,
+   "median_net": 0.02534084281471323,
+   "win": 0.5975975975975976
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "params": {
+    "drop": 0.3,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "trades": 333,
+   "per_year": 37.35511363636364,
+   "net": -0.02087994802314014,
+   "gross": -0.018047310908073523,
+   "median_net": -0.03205308252553121,
+   "win": 0.45045045045045046
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "params": {
+    "drop": 0.3,
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 323,
+   "per_year": 36.233338452088454,
+   "net": 0.04392970978672615,
+   "gross": 0.046761039992528154,
+   "median_net": 0.0531150184551832,
+   "win": 0.6222910216718266
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "params": {
+    "drop": 0.3,
+    "hold": 20,
+    "stop": 0.15
+   },
+   "trades": 323,
+   "per_year": 36.233338452088454,
+   "net": -0.013843743043767346,
+   "gross": -0.01101241283796534,
+   "median_net": -0.09819742253302464,
+   "win": 0.39628482972136225
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "params": {
+    "drop": 0.15,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 614,
+   "per_year": 68.87699631449632,
+   "net": -0.0043816795280998645,
+   "gross": 0.0006285346527853993,
+   "median_net": 0.0006438868116593883,
+   "win": 0.501628664495114
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "params": {
+    "drop": 0.15,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "trades": 614,
+   "per_year": 68.87699631449632,
+   "net": -0.006285493485395957,
+   "gross": -0.0012752793045106878,
+   "median_net": -0.012954838121946323,
+   "win": 0.46579804560260585
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "params": {
+    "drop": 0.15,
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 583,
+   "per_year": 65.39949324324324,
+   "net": 0.012184726952734351,
+   "gross": 0.017191532228321336,
+   "median_net": 0.006826488939120131,
+   "win": 0.5111492281303602
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "params": {
+    "drop": 0.15,
+    "hold": 20,
+    "stop": 0.15
+   },
+   "trades": 583,
+   "per_year": 65.39949324324324,
+   "net": 0.0002293248202812136,
+   "gross": 0.005236130095868203,
+   "median_net": -0.02611289422558298,
+   "win": 0.4322469982847341
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "params": {
+    "drop": 0.3,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 233,
+   "per_year": 26.137361793611795,
+   "net": 0.004687114562474537,
+   "gross": 0.009722522491771975,
+   "median_net": 0.012850067333141485,
+   "win": 0.5278969957081545
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "params": {
+    "drop": 0.3,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "trades": 233,
+   "per_year": 26.137361793611795,
+   "net": -0.006790101316042557,
+   "gross": -0.0017546933867451224,
+   "median_net": -0.04223170142939922,
+   "win": 0.44635193133047213
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "params": {
+    "drop": 0.3,
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 222,
+   "per_year": 24.903409090909093,
+   "net": 0.033101425746106965,
+   "gross": 0.03813760586055169,
+   "median_net": 0.03269104981309279,
+   "win": 0.5540540540540541
+  },
+  {
+   "family": "news_insider_buy_dip_long",
+   "tier": "small",
+   "params": {
+    "drop": 0.3,
+    "hold": 20,
+    "stop": 0.15
+   },
+   "trades": 222,
+   "per_year": 24.903409090909093,
+   "net": -0.0011256489666915258,
+   "gross": 0.003910531147753194,
+   "median_net": -0.07167319655155237,
+   "win": 0.3963963963963964
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "hold": 5
+   },
+   "trades": 11982,
+   "per_year": 1344.1110257985258,
+   "net": -0.0033129444733351514,
+   "gross": -1.3766920487007893e-05,
+   "median_net": -0.004414353008594724,
+   "win": 0.4458354197963612
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "hold": 20
+   },
+   "trades": 9084,
+   "per_year": 1019.0205773955774,
+   "net": -0.00884110174544018,
+   "gross": -0.0037555209332048216,
+   "median_net": -0.010588716994072005,
+   "win": 0.4391237340378688
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "hold": 5
+   },
+   "trades": 5131,
+   "per_year": 575.5828470515971,
+   "net": -0.004179470391725673,
+   "gross": -0.0008867565787792544,
+   "median_net": -0.004135369179848776,
+   "win": 0.4488403819918145
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "hold": 20
+   },
+   "trades": 3884,
+   "per_year": 435.6974815724816,
+   "net": -0.008654574075242548,
+   "gross": -0.003579802408928697,
+   "median_net": -0.009357735585560124,
+   "win": 0.4474768280123584
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "params": {
+    "min_value": 5000000.0,
+    "min_filings": 1,
+    "hold": 5
+   },
+   "trades": 5475,
+   "per_year": 614.1719133906635,
+   "net": -0.0028545943104676184,
+   "gross": 0.0004478641385363732,
+   "median_net": -0.004344375171404532,
+   "win": 0.4432876712328767
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "params": {
+    "min_value": 5000000.0,
+    "min_filings": 1,
+    "hold": 20
+   },
+   "trades": 4315,
+   "per_year": 484.04599201474207,
+   "net": -0.009205585160843674,
+   "gross": -0.004119138213497575,
+   "median_net": -0.012039006197661956,
+   "win": 0.42850521436848205
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "params": {
+    "min_value": 5000000.0,
+    "min_filings": 3,
+    "hold": 5
+   },
+   "trades": 3075,
+   "per_year": 344.9458691646192,
+   "net": -0.004116179212588123,
+   "gross": -0.000823021445743472,
+   "median_net": -0.004476079701196466,
+   "win": 0.4426016260162602
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "main",
+   "params": {
+    "min_value": 5000000.0,
+    "min_filings": 3,
+    "hold": 20
+   },
+   "trades": 2374,
+   "per_year": 266.30942874692875,
+   "net": -0.010289539577877054,
+   "gross": -0.0052179161364955574,
+   "median_net": -0.012818982487221601,
+   "win": 0.43218197135636055
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "hold": 5
+   },
+   "trades": 732,
+   "per_year": 82.11394348894349,
+   "net": -0.002344396152607931,
+   "gross": 0.004456319538460462,
+   "median_net": -0.0010231088746163637,
+   "win": 0.4890710382513661
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 1,
+    "hold": 20
+   },
+   "trades": 599,
+   "per_year": 67.19433353808354,
+   "net": -0.011125960918539072,
+   "gross": 0.0016229510864455374,
+   "median_net": -0.009886002507304842,
+   "win": 0.4757929883138564
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "hold": 5
+   },
+   "trades": 394,
+   "per_year": 44.19794226044226,
+   "net": -0.0038893549609874366,
+   "gross": 0.002914943592795688,
+   "median_net": -0.0032718117695893097,
+   "win": 0.4796954314720812
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "params": {
+    "min_value": 1000000.0,
+    "min_filings": 3,
+    "hold": 20
+   },
+   "trades": 327,
+   "per_year": 36.68204852579853,
+   "net": -0.009861255988385954,
+   "gross": 0.0028934687515625047,
+   "median_net": -0.010670696918047434,
+   "win": 0.4648318042813456
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "params": {
+    "min_value": 5000000.0,
+    "min_filings": 1,
+    "hold": 5
+   },
+   "trades": 116,
+   "per_year": 13.012592137592138,
+   "net": 0.009455592845480185,
+   "gross": 0.016265624454947843,
+   "median_net": 0.005806031923468699,
+   "win": 0.5431034482758621
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "params": {
+    "min_value": 5000000.0,
+    "min_filings": 1,
+    "hold": 20
+   },
+   "trades": 104,
+   "per_year": 11.666461916461918,
+   "net": 0.015806788612506055,
+   "gross": 0.028573491271284654,
+   "median_net": 0.015898624981650296,
+   "win": 0.5673076923076923
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "params": {
+    "min_value": 5000000.0,
+    "min_filings": 3,
+    "hold": 5
+   },
+   "trades": 87,
+   "per_year": 9.759444103194104,
+   "net": 0.005386915890701654,
+   "gross": 0.01218979990011764,
+   "median_net": -0.0004874618716813094,
+   "win": 0.4827586206896552
+  },
+  {
+   "family": "news_insider_sell_short",
+   "tier": "small",
+   "params": {
+    "min_value": 5000000.0,
+    "min_filings": 3,
+    "hold": 20
+   },
+   "trades": 79,
+   "per_year": 8.862023955773957,
+   "net": 0.004688481009022992,
+   "gross": 0.017450998451951135,
+   "median_net": 0.0013474807675499332,
+   "win": 0.5189873417721519
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.05,
+    "hold": 3
+   },
+   "trades": 110,
+   "per_year": 12.339527027027028,
+   "net": -0.014626813498593315,
+   "gross": -0.011802226161132029,
+   "median_net": -0.001623827492519855,
+   "win": 0.4636363636363636
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.05,
+    "hold": 10
+   },
+   "trades": 110,
+   "per_year": 12.339527027027028,
+   "net": -0.004543907582936369,
+   "gross": -0.0017193202454750898,
+   "median_net": 0.00028416198872387405,
+   "win": 0.5
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.05,
+    "hold": 20
+   },
+   "trades": 110,
+   "per_year": 12.339527027027028,
+   "net": -0.015747222132665318,
+   "gross": -0.012922634795204033,
+   "median_net": -0.0007086334688900763,
+   "win": 0.4909090909090909
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 3
+   },
+   "trades": 58,
+   "per_year": 6.506296068796069,
+   "net": -0.006197122000012378,
+   "gross": -0.003305373384856827,
+   "median_net": 0.003411744737808495,
+   "win": 0.5517241379310345
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 10
+   },
+   "trades": 58,
+   "per_year": 6.506296068796069,
+   "net": 0.012541524043271676,
+   "gross": 0.015433272658427222,
+   "median_net": 0.01311965537861076,
+   "win": 0.5689655172413793
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 20
+   },
+   "trades": 58,
+   "per_year": 6.506296068796069,
+   "net": -0.007602296999736107,
+   "gross": -0.004710548384580555,
+   "median_net": -0.0011949042552207292,
+   "win": 0.4827586206896552
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.05,
+    "hold": 3
+   },
+   "trades": 50,
+   "per_year": 5.608875921375922,
+   "net": 0.018892930840514556,
+   "gross": 0.023888685740674393,
+   "median_net": -0.008527399607086261,
+   "win": 0.48
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.05,
+    "hold": 10
+   },
+   "trades": 49,
+   "per_year": 5.496698402948403,
+   "net": 0.012711552320225219,
+   "gross": 0.017708110405189215,
+   "median_net": 0.010620568126059278,
+   "win": 0.5714285714285714
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.05,
+    "hold": 20
+   },
+   "trades": 49,
+   "per_year": 5.496698402948403,
+   "net": 0.03391948102538807,
+   "gross": 0.03891603911035206,
+   "median_net": 0.038491360737748385,
+   "win": 0.5918367346938775
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 3
+   },
+   "trades": 29,
+   "per_year": 3.2531480343980346,
+   "net": -0.013904238316708865,
+   "gross": -0.008960539934799956,
+   "median_net": -0.009323805968392395,
+   "win": 0.4827586206896552
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 10
+   },
+   "trades": 29,
+   "per_year": 3.2531480343980346,
+   "net": 0.003419293082422773,
+   "gross": 0.008362991464331691,
+   "median_net": 0.0035447882125028687,
+   "win": 0.5862068965517241
+  },
+  {
+   "family": "news_8k_material_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 20
+   },
+   "trades": 29,
+   "per_year": 3.2531480343980346,
+   "net": 0.01001873445337602,
+   "gross": 0.014962432835284943,
+   "median_net": 0.008964302818823251,
+   "win": 0.5862068965517241
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 3,
+    "stop": null
+   },
+   "trades": 131,
+   "per_year": 14.695254914004915,
+   "net": -0.0002962559962368688,
+   "gross": 0.0028427671919857467,
+   "median_net": -0.002086847100652085,
+   "win": 0.4732824427480916
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 3,
+    "stop": 0.15
+   },
+   "trades": 131,
+   "per_year": 14.695254914004915,
+   "net": -0.011221993421290356,
+   "gross": -0.008105714141882965,
+   "median_net": -0.003859204832715646,
+   "win": 0.44274809160305345
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 131,
+   "per_year": 14.695254914004915,
+   "net": 0.015801941227444053,
+   "gross": 0.019775210991009134,
+   "median_net": 0.006485794113951378,
+   "win": 0.5190839694656488
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "trades": 131,
+   "per_year": 14.695254914004915,
+   "net": -0.004184975639286714,
+   "gross": -0.00039729617165387124,
+   "median_net": -0.007429807078827391,
+   "win": 0.45038167938931295
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "params": {
+    "g": 0.2,
+    "hold": 3,
+    "stop": null
+   },
+   "trades": 50,
+   "per_year": 5.608875921375922,
+   "net": 0.005625861319872012,
+   "gross": 0.008796225754781945,
+   "median_net": 0.00041730121671898534,
+   "win": 0.5
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "params": {
+    "g": 0.2,
+    "hold": 3,
+    "stop": 0.15
+   },
+   "trades": 50,
+   "per_year": 5.608875921375922,
+   "net": -0.007454332708647109,
+   "gross": -0.004317338136750875,
+   "median_net": -0.0018908341441343877,
+   "win": 0.46
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "params": {
+    "g": 0.2,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 50,
+   "per_year": 5.608875921375922,
+   "net": 0.02569883285621569,
+   "gross": 0.029703443866468088,
+   "median_net": 0.008179211602770603,
+   "win": 0.56
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "main",
+   "params": {
+    "g": 0.2,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "trades": 50,
+   "per_year": 5.608875921375922,
+   "net": 0.0021578807552602736,
+   "gross": 0.005955121902498975,
+   "median_net": -0.005876137809397978,
+   "win": 0.46
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 3,
+    "stop": null
+   },
+   "trades": 71,
+   "per_year": 7.964603808353809,
+   "net": 0.0066044231329254275,
+   "gross": 0.012875980731844575,
+   "median_net": 0.02603824772629952,
+   "win": 0.5915492957746479
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 3,
+    "stop": 0.15
+   },
+   "trades": 71,
+   "per_year": 7.964603808353809,
+   "net": -0.0032181005949991023,
+   "gross": 0.0029583383467716774,
+   "median_net": 0.021912109849786653,
+   "win": 0.5352112676056338
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 71,
+   "per_year": 7.964603808353809,
+   "net": -0.006193076145785615,
+   "gross": 0.002859303370941749,
+   "median_net": -0.008733902609549834,
+   "win": 0.49295774647887325
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "trades": 71,
+   "per_year": 7.964603808353809,
+   "net": -0.028612326311133546,
+   "gross": -0.020494347720510744,
+   "median_net": -0.037552027386381116,
+   "win": 0.38028169014084506
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "params": {
+    "g": 0.2,
+    "hold": 3,
+    "stop": null
+   },
+   "trades": 38,
+   "per_year": 4.2627457002457,
+   "net": 0.007553872428792085,
+   "gross": 0.013799369804195707,
+   "median_net": 0.01840637166758167,
+   "win": 0.6052631578947368
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "params": {
+    "g": 0.2,
+    "hold": 3,
+    "stop": 0.15
+   },
+   "trades": 38,
+   "per_year": 4.2627457002457,
+   "net": -0.004207624837765997,
+   "gross": 0.0019228761425402956,
+   "median_net": 0.012617822748665831,
+   "win": 0.5263157894736842
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "params": {
+    "g": 0.2,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 38,
+   "per_year": 4.2627457002457,
+   "net": 0.019403945493250318,
+   "gross": 0.028430264786462163,
+   "median_net": 0.005688906879748402,
+   "win": 0.5526315789473685
+  },
+  {
+   "family": "news_8k_material_fade_short",
+   "tier": "small",
+   "params": {
+    "g": 0.2,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "trades": 38,
+   "per_year": 4.2627457002457,
+   "net": -0.03426390407276014,
+   "gross": -0.02623073546447981,
+   "median_net": -0.0438923330859239,
+   "win": 0.3684210526315789
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 5,
+    "stop": null
+   },
+   "trades": 566,
+   "per_year": 63.492475429975435,
+   "net": -0.005287095945479488,
+   "gross": -0.0019090860907176276,
+   "median_net": -0.001936816977414566,
+   "win": 0.48056537102473496
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 5,
+    "stop": 0.2
+   },
+   "trades": 566,
+   "per_year": 63.492475429975435,
+   "net": -0.005303613071383351,
+   "gross": -0.0019319200761016204,
+   "median_net": -0.002315542886550721,
+   "win": 0.48056537102473496
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 549,
+   "per_year": 61.58545761670762,
+   "net": -0.0015205618313496188,
+   "gross": 0.002454380673991731,
+   "median_net": 0.001970247149013381,
+   "win": 0.5154826958105647
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 10,
+    "stop": 0.2
+   },
+   "trades": 549,
+   "per_year": 61.58545761670762,
+   "net": -0.004672813836333631,
+   "gross": -0.0007402023437926414,
+   "median_net": 0.0005865009804251146,
+   "win": 0.5063752276867031
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 537,
+   "per_year": 60.2393273955774,
+   "net": -0.007463424552834901,
+   "gross": -0.0023005087691832194,
+   "median_net": -0.0027006187092681617,
+   "win": 0.49534450651769085
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 20,
+    "stop": 0.2
+   },
+   "trades": 537,
+   "per_year": 60.2393273955774,
+   "net": -0.01182054372738068,
+   "gross": -0.006849600087296767,
+   "median_net": -0.010605456308137987,
+   "win": 0.4655493482309125
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 5,
+    "stop": null
+   },
+   "trades": 85,
+   "per_year": 9.535089066339067,
+   "net": -0.0005961110097337477,
+   "gross": 0.002905508315701209,
+   "median_net": 0.003038481200456334,
+   "win": 0.5294117647058824
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 5,
+    "stop": 0.2
+   },
+   "trades": 85,
+   "per_year": 9.535089066339067,
+   "net": 0.00048588873877355364,
+   "gross": 0.00396647663793937,
+   "median_net": 0.003038481200456334,
+   "win": 0.5294117647058824
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 84,
+   "per_year": 9.422911547911548,
+   "net": -0.005484671828586895,
+   "gross": -0.0013938548600411587,
+   "median_net": 0.006795062106883531,
+   "win": 0.5357142857142857
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 10,
+    "stop": 0.2
+   },
+   "trades": 84,
+   "per_year": 9.422911547911548,
+   "net": -0.002142222385715546,
+   "gross": 0.0018421855808732452,
+   "median_net": 0.004617228187556097,
+   "win": 0.5238095238095238
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 82,
+   "per_year": 9.19855651105651,
+   "net": -0.008687312260707897,
+   "gross": -0.0034200581192366554,
+   "median_net": 0.020583329500261087,
+   "win": 0.5609756097560976
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 20,
+    "stop": 0.2
+   },
+   "trades": 82,
+   "per_year": 9.19855651105651,
+   "net": -0.012923721931296761,
+   "gross": -0.008051790208803138,
+   "median_net": 0.003411280853904247,
+   "win": 0.5
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 5,
+    "stop": null
+   },
+   "trades": 207,
+   "per_year": 23.220746314496317,
+   "net": 0.0010388189686870869,
+   "gross": 0.008083513016850001,
+   "median_net": 0.004694595004215101,
+   "win": 0.5458937198067633
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 5,
+    "stop": 0.2
+   },
+   "trades": 207,
+   "per_year": 23.220746314496317,
+   "net": 0.0030065022237345373,
+   "gross": 0.009966754474531297,
+   "median_net": 0.0037755578764955286,
+   "win": 0.5410628019323671
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 207,
+   "per_year": 23.220746314496317,
+   "net": 0.011241871021820008,
+   "gross": 0.020272866439845945,
+   "median_net": 0.01615872077249653,
+   "win": 0.5603864734299517
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 10,
+    "stop": 0.2
+   },
+   "trades": 207,
+   "per_year": 23.220746314496317,
+   "net": 0.014093612214747317,
+   "gross": 0.02278684044330863,
+   "median_net": 0.010137117219761838,
+   "win": 0.5410628019323671
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 201,
+   "per_year": 22.547681203931205,
+   "net": 0.038116087230525175,
+   "gross": 0.051121093835914365,
+   "median_net": 0.03620588050016281,
+   "win": 0.5920398009950248
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": 0.0,
+    "hold": 20,
+    "stop": 0.2
+   },
+   "trades": 201,
+   "per_year": 22.547681203931205,
+   "net": 0.0314835091402513,
+   "gross": 0.043448919207781836,
+   "median_net": 0.03143819821969233,
+   "win": 0.5572139303482587
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 5,
+    "stop": null
+   },
+   "trades": 60,
+   "per_year": 6.7306511056511065,
+   "net": 0.002079473955576997,
+   "gross": 0.00921222232902154,
+   "median_net": -0.008458997486299268,
+   "win": 0.48333333333333334
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 5,
+    "stop": 0.2
+   },
+   "trades": 60,
+   "per_year": 6.7306511056511065,
+   "net": -0.009939216215374257,
+   "gross": -0.0029455089378201274,
+   "median_net": -0.012924578081075066,
+   "win": 0.4666666666666667
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 60,
+   "per_year": 6.7306511056511065,
+   "net": 0.0391836731190498,
+   "gross": 0.04830272286235736,
+   "median_net": 0.039423724055118875,
+   "win": 0.5833333333333334
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 10,
+    "stop": 0.2
+   },
+   "trades": 60,
+   "per_year": 6.7306511056511065,
+   "net": 0.01958464316897183,
+   "gross": 0.028114423505886686,
+   "median_net": 0.017706756905042854,
+   "win": 0.5333333333333333
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 60,
+   "per_year": 6.7306511056511065,
+   "net": 0.0582646855397598,
+   "gross": 0.07135786710803392,
+   "median_net": 0.05626539862074541,
+   "win": 0.6166666666666667
+  },
+  {
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.05,
+    "hold": 20,
+    "stop": 0.2
+   },
+   "trades": 60,
+   "per_year": 6.7306511056511065,
+   "net": 0.033790475335849245,
+   "gross": 0.0451555747123425,
+   "median_net": 0.041461448191914094,
+   "win": 0.5333333333333333
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "main",
+   "params": {
+    "hold": 5,
+    "stop": null
+   },
+   "trades": 518,
+   "per_year": 58.10795454545455,
+   "net": -0.006647195913167654,
+   "gross": -0.0033144371186429548,
+   "median_net": -0.004728510547722416,
+   "win": 0.43243243243243246
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "main",
+   "params": {
+    "hold": 5,
+    "stop": 0.2
+   },
+   "trades": 518,
+   "per_year": 58.10795454545455,
+   "net": -0.007152522355134127,
+   "gross": -0.003824134957446578,
+   "median_net": -0.004728510547722416,
+   "win": 0.43243243243243246
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "main",
+   "params": {
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 512,
+   "per_year": 57.434889434889435,
+   "net": -0.013736575427097684,
+   "gross": -0.009808574478191305,
+   "median_net": -0.004509506475280714,
+   "win": 0.44140625
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "main",
+   "params": {
+    "hold": 10,
+    "stop": 0.2
+   },
+   "trades": 512,
+   "per_year": 57.434889434889435,
+   "net": -0.012138148870110482,
+   "gross": -0.008239011362984924,
+   "median_net": -0.00475917714685032,
+   "win": 0.439453125
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "main",
+   "params": {
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 503,
+   "per_year": 56.42529176904177,
+   "net": -0.021982391014097165,
+   "gross": -0.016864613557062702,
+   "median_net": -0.0052130862325285,
+   "win": 0.4393638170974155
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "main",
+   "params": {
+    "hold": 20,
+    "stop": 0.2
+   },
+   "trades": 503,
+   "per_year": 56.42529176904177,
+   "net": -0.016112112541056833,
+   "gross": -0.01112275361393876,
+   "median_net": -0.007743538212220496,
+   "win": 0.43141153081510936
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "small",
+   "params": {
+    "hold": 5,
+    "stop": null
+   },
+   "trades": 204,
+   "per_year": 22.88421375921376,
+   "net": -0.004746121257947889,
+   "gross": 0.002170329193170671,
+   "median_net": -0.003952698599747929,
+   "win": 0.4803921568627451
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "small",
+   "params": {
+    "hold": 5,
+    "stop": 0.2
+   },
+   "trades": 204,
+   "per_year": 22.88421375921376,
+   "net": -0.004022786811551247,
+   "gross": 0.0028566639081679048,
+   "median_net": -0.003952698599747929,
+   "win": 0.4803921568627451
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "small",
+   "params": {
+    "hold": 10,
+    "stop": null
+   },
+   "trades": 202,
+   "per_year": 22.659858722358724,
+   "net": -0.01976345242202264,
+   "gross": -0.010860947550081768,
+   "median_net": -0.01416821951899563,
+   "win": 0.39603960396039606
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "small",
+   "params": {
+    "hold": 10,
+    "stop": 0.2
+   },
+   "trades": 202,
+   "per_year": 22.659858722358724,
+   "net": -0.023941241439204397,
+   "gross": -0.01528063267468248,
+   "median_net": -0.015336472921160787,
+   "win": 0.38613861386138615
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "small",
+   "params": {
+    "hold": 20,
+    "stop": null
+   },
+   "trades": 196,
+   "per_year": 21.986793611793612,
+   "net": -0.03516262433479465,
+   "gross": -0.02229350981971253,
+   "median_net": -0.015686919730882286,
+   "win": 0.4336734693877551
+  },
+  {
+   "family": "news_8k_distress_short",
+   "tier": "small",
+   "params": {
+    "hold": 20,
+    "stop": 0.2
+   },
+   "trades": 196,
+   "per_year": 21.986793611793612,
+   "net": -0.03580270087596131,
+   "gross": -0.023991595866051124,
+   "median_net": -0.028915904676312866,
+   "win": 0.4030612244897959
+  },
+  {
+   "family": "news_8k_exec_exit_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.03,
+    "hold": 5
+   },
+   "trades": 1749,
+   "per_year": 196.19847972972974,
+   "net": -0.0018901360054107365,
+   "gross": 0.0014761192318359284,
+   "median_net": -0.005229042644759332,
+   "win": 0.4665523156089194
+  },
+  {
+   "family": "news_8k_exec_exit_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.03,
+    "hold": 20
+   },
+   "trades": 1713,
+   "per_year": 192.16008906633908,
+   "net": -0.014914252703212255,
+   "gross": -0.009763623492919196,
+   "median_net": -0.017855751388713446,
+   "win": 0.4366608289550496
+  },
+  {
+   "family": "news_8k_exec_exit_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.07,
+    "hold": 5
+   },
+   "trades": 304,
+   "per_year": 34.1019656019656,
+   "net": 0.0050988594071790586,
+   "gross": 0.008504177367921929,
+   "median_net": 0.002965943003916785,
+   "win": 0.5032894736842105
+  },
+  {
+   "family": "news_8k_exec_exit_short",
+   "tier": "main",
+   "params": {
+    "max_ret": -0.07,
+    "hold": 20
+   },
+   "trades": 302,
+   "per_year": 33.877610565110565,
+   "net": -0.0157828165326781,
+   "gross": -0.010589875316373062,
+   "median_net": -0.00953625413378186,
+   "win": 0.48344370860927155
+  },
+  {
+   "family": "news_8k_exec_exit_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.03,
+    "hold": 5
+   },
+   "trades": 855,
+   "per_year": 95.91177825552826,
+   "net": -0.009769334496981445,
+   "gross": -0.002791933310040155,
+   "median_net": -0.004892143347883656,
+   "win": 0.47953216374269003
+  },
+  {
+   "family": "news_8k_exec_exit_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.03,
+    "hold": 20
+   },
+   "trades": 836,
+   "per_year": 93.78040540540542,
+   "net": -0.020751931550140473,
+   "gross": -0.007819309748163932,
+   "median_net": -0.008989325980244524,
+   "win": 0.4700956937799043
+  },
+  {
+   "family": "news_8k_exec_exit_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.07,
+    "hold": 5
+   },
+   "trades": 231,
+   "per_year": 25.913006756756758,
+   "net": -0.01150849023620943,
+   "gross": -0.004460306374388401,
+   "median_net": -0.01071632704643534,
+   "win": 0.4675324675324675
+  },
+  {
+   "family": "news_8k_exec_exit_short",
+   "tier": "small",
+   "params": {
+    "max_ret": -0.07,
+    "hold": 20
+   },
+   "trades": 227,
+   "per_year": 25.464296683046683,
+   "net": -0.03169849661161919,
+   "gross": -0.018693441507147173,
+   "median_net": -0.0009323830726021519,
+   "win": 0.4933920704845815
+  },
+  {
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 5
+   },
+   "trades": 582,
+   "per_year": 65.28731572481573,
+   "net": -0.001046191782642884,
+   "gross": 0.0016827299945806056,
+   "median_net": -0.0014137821523738392,
+   "win": 0.48625429553264604
+  },
+  {
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 20
+   },
+   "trades": 582,
+   "per_year": 65.28731572481573,
+   "net": 0.014857632226538327,
+   "gross": 0.01758655400376182,
+   "median_net": 0.006805020602828258,
+   "win": 0.520618556701031
+  },
+  {
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.2,
+    "hold": 5
+   },
+   "trades": 83,
+   "per_year": 9.31073402948403,
+   "net": 0.018017859612681274,
+   "gross": 0.020787007430640735,
+   "median_net": 0.017109211113284603,
+   "win": 0.5542168674698795
+  },
+  {
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "main",
+   "params": {
+    "g": 0.2,
+    "hold": 20
+   },
+   "trades": 83,
+   "per_year": 9.31073402948403,
+   "net": 0.05715088708286569,
+   "gross": 0.05992003490082514,
+   "median_net": 0.01698060665010544,
+   "win": 0.5542168674698795
+  },
+  {
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 5
+   },
+   "trades": 277,
+   "per_year": 31.073172604422606,
+   "net": -0.008203740145327047,
+   "gross": -0.003314397688923808,
+   "median_net": -0.012206059514937974,
+   "win": 0.44404332129963897
+  },
+  {
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 20
+   },
+   "trades": 277,
+   "per_year": 31.073172604422606,
+   "net": 0.01920469218458483,
+   "gross": 0.02409403464098807,
+   "median_net": 0.01146388221870162,
+   "win": 0.5379061371841155
+  },
+  {
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.2,
+    "hold": 5
+   },
+   "trades": 62,
+   "per_year": 6.955006142506143,
+   "net": 0.017481317636623396,
+   "gross": 0.022426150773840598,
+   "median_net": 0.008061334464055592,
+   "win": 0.532258064516129
+  },
+  {
+   "family": "news_8k_earnings_big_gap_long",
+   "tier": "small",
+   "params": {
+    "g": 0.2,
+    "hold": 20
+   },
+   "trades": 62,
+   "per_year": 6.955006142506143,
+   "net": 0.07428091316537029,
+   "gross": 0.07922574630258748,
+   "median_net": 0.057292965201882706,
+   "win": 0.6451612903225806
+  },
+  {
+   "family": "news_8k_earnings_crash_short",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 5
+   },
+   "trades": 738,
+   "per_year": 82.78700859950861,
+   "net": -0.0044554789220510255,
+   "gross": -0.0010954062469838374,
+   "median_net": 0.00037743080539588,
+   "win": 0.5040650406504065
+  },
+  {
+   "family": "news_8k_earnings_crash_short",
+   "tier": "main",
+   "params": {
+    "g": 0.1,
+    "hold": 20
+   },
+   "trades": 738,
+   "per_year": 82.78700859950861,
+   "net": -0.014010835667242878,
+   "gross": -0.008863091759298976,
+   "median_net": -0.012885157421505755,
+   "win": 0.46070460704607047
+  },
+  {
+   "family": "news_8k_earnings_crash_short",
+   "tier": "main",
+   "params": {
+    "g": 0.2,
+    "hold": 5
+   },
+   "trades": 139,
+   "per_year": 15.592675061425062,
+   "net": -0.013508843459236865,
+   "gross": -0.010159039273929445,
+   "median_net": -0.00807203655730248,
+   "win": 0.45323741007194246
+  },
+  {
+   "family": "news_8k_earnings_crash_short",
+   "tier": "main",
+   "params": {
+    "g": 0.2,
+    "hold": 20
+   },
+   "trades": 139,
+   "per_year": 15.592675061425062,
+   "net": -0.0349095947718391,
+   "gross": -0.02977211935365497,
+   "median_net": -0.03507547962415865,
+   "win": 0.39568345323741005
+  },
+  {
+   "family": "news_8k_earnings_crash_short",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 5
+   },
+   "trades": 384,
+   "per_year": 43.07616707616708,
+   "net": -0.00696997951266164,
+   "gross": 1.4456051032650692e-05,
+   "median_net": -0.007305597195342309,
+   "win": 0.4557291666666667
+  },
+  {
+   "family": "news_8k_earnings_crash_short",
+   "tier": "small",
+   "params": {
+    "g": 0.1,
+    "hold": 20
+   },
+   "trades": 384,
+   "per_year": 43.07616707616708,
+   "net": 0.004149452732628193,
+   "gross": 0.01709279240591152,
+   "median_net": 0.000575094982121359,
+   "win": 0.5
+  },
+  {
+   "family": "news_8k_earnings_crash_short",
+   "tier": "small",
+   "params": {
+    "g": 0.2,
+    "hold": 5
+   },
+   "trades": 105,
+   "per_year": 11.778639434889435,
+   "net": -0.020917093815634915,
+   "gross": -0.013883949058294445,
+   "median_net": -0.02135843092221426,
+   "win": 0.42857142857142855
+  },
+  {
+   "family": "news_8k_earnings_crash_short",
+   "tier": "small",
+   "params": {
+    "g": 0.2,
+    "hold": 20
+   },
+   "trades": 105,
+   "per_year": 11.778639434889435,
+   "net": 0.004877776615622382,
+   "gross": 0.017869825482551893,
+   "median_net": -0.010612120193822811,
+   "win": 0.4666666666666667
+  }
+ ],
+ "notes": [
+  "Survivorship: companies that later delisted are kept where their old symbol is known (from their Form 4s) and Alpaca still has its bars; those without insider filings or bars are still missing, which mildly flatters longs and understates shorts.",
+  "Insider data runs to 31 Mar 2026 (SEC has not published later quarters), so insider holdouts are short.",
+  "Timing is point in time: 8-K acceptance time and Form 4 filing date; entry is the next open after the reaction day's close. Daily bars only, so the first-day move is never captured.",
+  "Shorts pay 3%/yr borrow (main) or 10%/yr (small); many small-cap shorts would be hard to borrow in practice.",
+  "Alpaca headline news only goes back to 29 Apr 2026, inside the locked holdout, so headline types are measured going forward by the news lab, not here."
+ ]
+}
