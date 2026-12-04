@@ -31,16 +31,16 @@
 | insider sell | 129 | +0.29% | +1.72% (10) | n/a% (0) | 90% | 0.35% | no |
 | sec 8k | 114 | +0.96% | +0.08% (2) | n/a% (0) | 50% | 1.84% | no |
 | sec 6k | 85 | +0.50% | +0.71% (6) | n/a% (0) | 67% | 0.64% | no |
-| mover 25% | 71 | -3.86% | -9.18% (25) | n/a% (0) | 24% | 1.09% | no |
+| mover 25% | 71 | -3.86% | -9.18% (25) | n/a% (0) | 20% | 1.09% | no |
 | legal | 60 | +0.06% | -0.60% (10) | n/a% (0) | 40% | 0.61% | no |
 | mover 10% | 57 | -2.68% | n/a% (0) | n/a% (0) | n/a | 1.20% | no |
 | volatility pause | 33 | +4.74% | n/a% (0) | n/a% (0) | n/a | 0.66% | no |
 | dividend | 26 | -0.05% | +1.44% (1) | n/a% (0) | 100% | 0.35% | no |
 | 8 k 8.01 | 24 | +0.92% | n/a% (0) | n/a% (0) | n/a | 0.93% | no |
 | 13d stake | 23 | -0.73% | n/a% (0) | n/a% (0) | n/a | 0.74% | no |
-| mover 50% | 22 | -8.62% | -4.57% (10) | n/a% (0) | 40% | 1.35% | no |
+| mover 50% | 22 | -8.62% | -5.74% (10) | n/a% (0) | 40% | 1.35% | no |
 | 8 k 5.02 | 20 | -0.20% | +0.28% (1) | n/a% (0) | 100% | 0.66% | no |
 | earnings | 20 | -0.50% | -1.25% (5) | n/a% (0) | 40% | 0.49% | no |
 
-By market mood (next day, against SPY): market up over 5 days -0.90% over 154 events; market down over 5 days n/a% over 0 events.
+By market mood (next day, against SPY): market up over 5 days -1.05% over 154 events; market down over 5 days n/a% over 0 events.
 
