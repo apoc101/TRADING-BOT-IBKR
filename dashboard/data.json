@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-04T18:32:27.030940+00:00",
+ "generated_at": "2026-12-04T18:44:53.841517+00:00",
  "log_day": "2026-12-04",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-04T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-04T13:32:25-05:00",
+  "last_pass_at": "2026-12-04T13:44:51-05:00",
   "last_bar": 15,
   "last_error": null,
   "runs": [
+   {
+    "id": 47400917292,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2026-12-04T18:44:27Z",
+    "updated_at": "2026-12-04T18:44:31Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47400917292"
+   },
    {
     "id": 47398722993,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-04T18:31:56Z",
-    "updated_at": "2026-12-04T18:32:01Z",
+    "updated_at": "2026-12-04T18:32:32Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47398722993"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-04T14:46:56Z",
     "updated_at": "2026-12-04T14:47:23Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47357587033"
-   },
-   {
-    "id": 47354935131,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-04T14:31:56Z",
-    "updated_at": "2026-12-04T14:34:23Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47354935131"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-04T13:32:00-05:00",
+  "as_of": "2026-12-04T13:44:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 15,
@@ -7961,6 +7961,11 @@
     "at": "2026-12-04T13:32:25-05:00",
     "bar": 15,
     "open": 0
+   },
+   {
+    "at": "2026-12-04T13:44:51-05:00",
+    "bar": 15,
+    "open": 0
    }
   ]
  },
@@ -8007,7 +8012,7 @@
   },
   {
    "date": "2026-12-04",
-   "passes": 20,
+   "passes": 21,
    "signals": 1,
    "buys": 0,
    "entries": 0,
@@ -8452,11 +8457,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-04T18:32:26+00:00",
+  "checked_at": "2026-12-04T18:44:52+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 20,
+  "passes_today": 21,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -8993,7 +8998,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-04T18:32:17.573557+00:00",
+  "fetched_at": "2026-12-04T18:44:43.092189+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -9007,7 +9012,7 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 7
+     "age": 6
     },
     {
      "name": "news-prnewswire",
@@ -9017,7 +9022,7 @@
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 8
+     "age": 7
     },
     {
      "name": "movers",
@@ -9210,12 +9215,12 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 73,
-    "up_10": 73,
+    "listed": 77,
+    "up_10": 77,
     "up_25": 50,
     "up_50": 17,
     "up_100": 11,
-    "low_float": 21
+    "low_float": 23
    }
   },
   "themes": {
@@ -9226,9 +9231,9 @@
    "list": [
     {
      "theme": "biotech",
-     "movers": 11,
-     "avg": 27.1,
-     "low_float": 4,
+     "movers": 12,
+     "avg": 26.6,
+     "low_float": 5,
      "tickers": [
       {
        "ticker": "SXTC",
@@ -9272,6 +9277,11 @@
       },
       {
        "ticker": "AVZO",
+       "percent_change": 21,
+       "low_float": true
+      },
+      {
+       "ticker": "VRCA",
        "percent_change": 21,
        "low_float": true
       },
@@ -9369,9 +9379,9 @@
     },
     {
      "theme": "other",
-     "movers": 54,
-     "avg": 55.1,
-     "low_float": 15,
+     "movers": 57,
+     "avg": 53.4,
+     "low_float": 16,
      "tickers": [
       {
        "ticker": "INV",
@@ -9719,19 +9729,13 @@
      "catalysts": []
     },
     {
-     "s": "PED",
+     "s": "OXBR",
      "score": 4,
-     "shares": 13282934,
-     "bucket": "10-20M",
-     "move": null,
+     "shares": 8178577,
+     "bucket": "under 10M",
+     "move": 21.35,
      "flags": [],
-     "catalysts": [
-      {
-       "label": "insider buy",
-       "title": "PED COO, Interim CEO and President DUKES REAGAN TUCK bought 2,000 shares at about $9.45",
-       "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495426010351/0001654954-26-010351-index.htm"
-      }
-     ]
+     "catalysts": []
     }
    ]
   },
@@ -10019,6 +10023,234 @@
    "daily_trust": []
   },
   "signals": [
+   {
+    "at": "2026-12-04T18:44:26.300Z",
+    "s": "VIA",
+    "label": "8-K 7.01",
+    "title": "VIA 8-K Item 7.01: Regulation FD Disclosure",
+    "url": "https://www.sec.gov/Archives/edgar/data/1603015/000160301526000037/0001603015-26-000037-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:44:26.300Z",
+    "s": "VIA",
+    "label": "8-K 5.02",
+    "title": "VIA 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+    "url": "https://www.sec.gov/Archives/edgar/data/1603015/000160301526000037/0001603015-26-000037-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:43:26.394Z",
+    "s": "TOL",
+    "label": "product-launch",
+    "title": "Toll Brothers Debuts New Home Designs at Toll Brothers at Heardmont Farms in Cumming, Georgia",
+    "url": "https://www.stocktitan.net/news/TOL/toll-brothers-debuts-new-home-designs-at-toll-brothers-at-heardmont-a7ek9vajykc6.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:43:26.394Z",
+    "s": "WTS",
+    "label": "recognition",
+    "title": "Watts Named to Newsweek\u2019s America\u2019s Most Responsible Companies 2027 List",
+    "url": "https://www.stocktitan.net/news/WTS/watts-named-to-newsweek-s-america-s-most-responsible-companies-2027-n32j0zuxl1nf.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:38:26.247Z",
+    "s": "PRCH",
+    "label": "13D stake",
+    "title": "PRCH filed SCHEDULE 13D/A (Ehrlichman Matt)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1784535/000091228226001602/0000912282-26-001602-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 2891641075,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:35:26.273Z",
+    "s": "VRCA",
+    "label": "mover 10%",
+    "title": "VRCA up 21% at $4.35, 17.2M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 61843630,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:35:26.273Z",
+    "s": "OXBR",
+    "label": "mover 10%",
+    "title": "OXBR up 21% at $1.0014, 8.2M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 6748962,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:35:26.273Z",
+    "s": "CHOW",
+    "label": "mover 10%",
+    "title": "CHOW up 23% at $4.4345 (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:35:26.273Z",
+    "s": "FCDH",
+    "label": "mover 10%",
+    "title": "FCDH up 24% at $2.885 (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:34:26.347Z",
+    "s": "GOVX",
+    "label": "volatility pause",
+    "title": "GOVX halted 13:31:39.843 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 2226813,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:34:26.347Z",
+    "s": "VCIG",
+    "label": "volatility pause",
+    "title": "VCIG halted 13:34:04.430 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T18:32:26.302Z",
+    "s": "GIL",
+    "label": "legal",
+    "title": "What Does Gildan Activewear Inc.'s 18.8% Stock Drop Mean for Investors? The Law Offices of Howard G. Smith Outlines Securities Fraud Class Action Lead Plaintiff",
+    "url": "https://www.prnewswire.com/news-releases/what-does-gildan-activewear-incs-18-8-stock-drop-mean-for-investors-the-law-offices-of-howard-g-smith-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302957683.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-04T18:31:26.271Z",
     "s": "ETON",
@@ -12114,239 +12346,9 @@
     "halt": "volatility trading pause",
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-04T17:13:26.241Z",
-    "s": "FTF",
-    "label": "charter change (reverse split?)",
-    "title": "FTF 8-K Item 5.03: Amendments to Articles of Incorporation or Bylaws",
-    "url": "https://www.sec.gov/Archives/edgar/data/1233087/000119312526487228/0001193125-26-487228-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": null,
-    "warn": [
-     "charter change (reverse split?)"
-    ],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "EMBJ",
-    "label": "news",
-    "title": "Embraer Receives ANAC Certification for Auto Takeoff System",
-    "url": "https://ftnnews.com/travel-news/aviation/embraer-e195-e2-becomes-worlds-first-commercial-airliner-approved-for-automatic-takeoff/",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "DTG",
-    "label": "news",
-    "title": "Torello Group Places Order for 300 Mercedes-Benz Actros L Trucks",
-    "url": "https://news.europawire.eu/torello-orders-300-actros-l-trucks-as-italy-slovakia-logistics-fleet-expands/2026/12/04/17/04/10/191820/",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "KLAR",
-    "label": "news",
-    "title": "Klarna Partners with Nintendo for Flexible Payments in the U.S. and Canada",
-    "url": "https://www.marketscreener.com/news/klarna-group-plc-enters-payment-agreement-with-nintendo-co-ltd-ce7851d2dd80f12d",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "CIG.C",
-    "label": "news",
-    "title": "Senator Cleitinho Azevedo Discusses Cost-Cutting Measures with Cemig and Gasmig",
-    "url": "https://republicanos10.org.br/noticia/cleitinho-cemig-gasmig-corte-de-gastos-fundo-infraestrutura-2",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "KMAR",
-    "label": "news",
-    "title": "Kongsberg Maritime ASA Applies for Bond Loan Listing on Oslo B\u00f8rs",
-    "url": "https://www.finanznachrichten.de/nachrichten/nachrichten-alle.htm",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "FMS",
-    "label": "news",
-    "title": "Fresenius Medical Care AG: Preliminary announcement of the publication of quarterly reports and quarterly/interim statements",
-    "url": "https://www.eqs-news.com/news/advance-financial-reports/fresenius-medical-care-ag-preliminary-announcement-of-the-publication-of-quarterly-reports-and-quarterly-interim-statements/2cb7f614-18bd-4535-b850-c8947be509e2_en",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "FTK",
-    "label": "news",
-    "title": "flatexDEGIRO SE Publishes Voting Rights Notification",
-    "url": "https://www.finanzen.ch/nachrichten/aktien/eqs-pvr-flatexdegiro-se-veroeffentlichung-gemass-%C2%A7-40-abs-1-wphg-mit-dem-ziel-der-europaweiten-verbreitung-1036825511",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 981053680,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "MICC",
-    "label": "news",
-    "title": "Magnum Ice Cream Company Announces Strategic Initiative to Drive Innovation and Global Operational Efficiency",
-    "url": "https://www.streetinsider.com/Press+Releases?before_id=27279848",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "BKT",
-    "label": "news",
-    "title": "AlphaValue/Baader Europe Upgrades Bankinter to Add",
-    "url": "https://www.marketscreener.com/news/alphavalue-baader-europe-upgrades-bankinter-to-add-ce7851d2da80f226",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "SRAD",
-    "label": "news",
-    "title": "UBS Adjusts Sportradar Group AG Price Target to $15 From $16",
-    "url": "https://www.marketscreener.com/news/ubs-adjusts-sportradar-group-ag-price-target-to-15-from-16-maintains-neutral-rating-ce7851d2dd8fff2c",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T17:10:26.317Z",
-    "s": "AM",
-    "label": "news",
-    "title": "AlphaValue/Baader Europe Downgrades Dassault Aviation to Add",
-    "url": "https://www.marketscreener.com/news/alphavalue-baader-europe-downgrades-dassault-aviation-to-add-ce7851d2da80fe2c",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 10079863640,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 1912,
+  "signals_3d": 1924,
   "ours": [
    {
     "s": "DIS",
