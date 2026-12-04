@@ -1,43 +1,43 @@
 {
- "fetched_at": "2026-12-03T21:43:20.171176+00:00",
+ "fetched_at": "2026-12-04T13:02:13.017193+00:00",
  "configured": true,
  "health": {
   "ok": true,
   "reasons": [],
-  "generated_at": "2026-12-03T21:43:20.388Z",
-  "last_tick_at": "2026-12-03T21:42:24.995Z",
+  "generated_at": "2026-12-04T13:02:13.432Z",
+  "last_tick_at": "2026-12-04T13:01:26.318Z",
   "session_open": true,
   "paused": false,
   "collectors": [
    {
     "name": "sec-feed",
     "status": "ok",
-    "last_ok_at": "2026-12-03T21:34:25.044Z",
-    "age_minutes": 9,
+    "last_ok_at": "2026-12-04T12:49:26.321Z",
+    "age_minutes": 13,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-prnewswire",
     "status": "ok",
-    "last_ok_at": "2026-12-03T21:28:25.109Z",
-    "age_minutes": 15,
+    "last_ok_at": "2026-12-04T12:56:26.235Z",
+    "age_minutes": 6,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-businesswire",
     "status": "ok",
-    "last_ok_at": "2026-12-03T21:30:25.039Z",
-    "age_minutes": 13,
+    "last_ok_at": "2026-12-04T13:01:26.318Z",
+    "age_minutes": 1,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "movers",
     "status": "ok",
-    "last_ok_at": "2026-12-03T21:26:24.981Z",
-    "age_minutes": 17,
+    "last_ok_at": "2026-12-04T12:59:26.236Z",
+    "age_minutes": 3,
     "max_age_minutes": 30,
     "last_error": null
    }
@@ -45,50 +45,90 @@
   "supporting": [
    {
     "name": "calendar-earnings",
-    "status": "never-succeeded",
-    "last_ok_at": null,
-    "age_minutes": null,
+    "status": "ok",
+    "last_ok_at": "2026-12-04T11:30:26.303Z",
+    "age_minutes": 92,
     "max_age_minutes": 2880,
-    "last_error": "Alpha Vantage earnings: {}"
+    "last_error": null
    },
    {
     "name": "prices",
     "status": "ok",
-    "last_ok_at": "2026-12-03T00:24:25.012Z",
-    "age_minutes": 1279,
+    "last_ok_at": "2026-12-03T23:18:26.322Z",
+    "age_minutes": 824,
     "max_age_minutes": 5760,
     "last_error": null
    },
    {
     "name": "signal-outcomes",
-    "status": "never-succeeded",
-    "last_ok_at": null,
-    "age_minutes": null,
+    "status": "ok",
+    "last_ok_at": "2026-12-04T13:00:26.344Z",
+    "age_minutes": 2,
     "max_age_minutes": 5760,
     "last_error": null
    },
    {
     "name": "daily-outcomes",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:54:24.999Z",
-    "age_minutes": 49,
+    "last_ok_at": "2026-12-04T00:30:26.305Z",
+    "age_minutes": 752,
     "max_age_minutes": 5760,
     "last_error": null
    },
    {
     "name": "sec-float",
     "status": "ok",
-    "last_ok_at": "2026-12-03T20:24:25.033Z",
-    "age_minutes": 79,
+    "last_ok_at": "2026-12-04T12:54:26.384Z",
+    "age_minutes": 8,
     "max_age_minutes": 5760,
+    "last_error": null
+   },
+   {
+    "name": "news-globenewswire",
+    "status": "off",
+    "last_ok_at": "2026-12-04T00:40:26.320Z",
+    "age_minutes": 742,
+    "max_age_minutes": 90,
+    "last_error": "No globenewswire.xml in apoc101/news-relay yet: run the \"News relay\" workflow there under Actions"
+   },
+   {
+    "name": "news-stocktitan",
+    "status": "ok",
+    "last_ok_at": "2026-12-04T12:53:26.345Z",
+    "age_minutes": 9,
+    "max_age_minutes": 90,
+    "last_error": null
+   },
+   {
+    "name": "news-newsfile",
+    "status": "ok",
+    "last_ok_at": "2026-12-04T12:50:26.293Z",
+    "age_minutes": 12,
+    "max_age_minutes": 90,
+    "last_error": null
+   },
+   {
+    "name": "news-benzinga",
+    "status": "ok",
+    "last_ok_at": "2026-12-04T12:52:26.308Z",
+    "age_minutes": 10,
+    "max_age_minutes": 30,
+    "last_error": null
+   },
+   {
+    "name": "halts",
+    "status": "ok",
+    "last_ok_at": "2026-12-04T12:58:26.318Z",
+    "age_minutes": 4,
+    "max_age_minutes": 30,
     "last_error": null
    }
   ],
-  "earnings_dates_ok": false
+  "earnings_dates_ok": true
  },
  "market": {
-  "generated_at": "2026-12-03T21:43:20.721Z",
-  "date": "2026-12-03",
+  "generated_at": "2026-12-04T13:02:14.994Z",
+  "date": "2026-12-04",
   "regime": "risk-on",
   "indexes": [
    {
@@ -121,77 +161,35 @@
   ],
   "movers_today": {
    "source": "top-50 gainers list",
-   "listed": 37,
-   "up_10": 37,
-   "up_25": 37,
-   "up_50": 12,
+   "listed": 18,
+   "up_10": 18,
+   "up_25": 18,
+   "up_50": 7,
    "up_100": 5,
-   "low_float": 4
+   "low_float": 5
   }
  },
  "themes": {
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03T21:43:20.818Z",
-  "movers": 37,
-  "hot": [
-   "quantum",
-   "biotech"
-  ],
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T13:02:15.300Z",
+  "movers": 18,
+  "hot": [],
   "themes": [
    {
     "theme": "quantum",
-    "movers": 5,
-    "hot": true,
-    "avg_percent_change": 53.8,
+    "movers": 2,
+    "hot": false,
+    "avg_percent_change": 74,
     "low_float": 0,
     "tickers": [
      {
       "ticker": "QXL",
-      "percent_change": 112,
+      "percent_change": 109,
       "low_float": false
      },
      {
       "ticker": "ARQQ",
-      "percent_change": 53,
-      "low_float": false
-     },
-     {
-      "ticker": "QNC",
-      "percent_change": 37,
-      "low_float": false
-     },
-     {
-      "ticker": "QPUX",
-      "percent_change": 34,
-      "low_float": false
-     },
-     {
-      "ticker": "XQTM",
-      "percent_change": 33,
-      "low_float": false
-     }
-    ]
-   },
-   {
-    "theme": "biotech",
-    "movers": 3,
-    "hot": true,
-    "avg_percent_change": 32.7,
-    "low_float": 0,
-    "tickers": [
-     {
-      "ticker": "BKYI",
-      "percent_change": 34,
-      "low_float": false
-     },
-     {
-      "ticker": "BIAF",
-      "percent_change": 32,
-      "low_float": false
-     },
-     {
-      "ticker": "PDSB",
-      "percent_change": 32,
+      "percent_change": 39,
       "low_float": false
      }
     ]
@@ -200,106 +198,86 @@
     "theme": "nuclear-uranium",
     "movers": 1,
     "hot": false,
-    "avg_percent_change": 33,
+    "avg_percent_change": 34,
     "low_float": 0,
     "tickers": [
      {
       "ticker": "FNUC",
-      "percent_change": 33,
+      "percent_change": 34,
       "low_float": false
      }
     ]
    },
    {
     "theme": "other",
-    "movers": 28,
+    "movers": 15,
     "hot": false,
-    "avg_percent_change": 57.3,
-    "low_float": 4,
+    "avg_percent_change": 90.3,
+    "low_float": 5,
     "tickers": [
      {
       "ticker": "INV",
-      "percent_change": 306,
-      "low_float": false
-     },
-     {
-      "ticker": "CCTG",
-      "percent_change": 113,
-      "low_float": false
-     },
-     {
-      "ticker": "FGL",
-      "percent_change": 109,
+      "percent_change": 440,
       "low_float": false
      },
      {
       "ticker": "AUID",
-      "percent_change": 107,
+      "percent_change": 160,
+      "low_float": true
+     },
+     {
+      "ticker": "CCTG",
+      "percent_change": 146,
+      "low_float": false
+     },
+     {
+      "ticker": "FGL",
+      "percent_change": 123,
       "low_float": false
      },
      {
       "ticker": "LICN",
-      "percent_change": 64,
+      "percent_change": 59,
       "low_float": false
      },
      {
       "ticker": "QCLS",
-      "percent_change": 60,
+      "percent_change": 59,
       "low_float": true
      },
      {
-      "ticker": "QNTU",
-      "percent_change": 57,
-      "low_float": false
-     },
-     {
       "ticker": "WQEY",
-      "percent_change": 53,
-      "low_float": false
-     },
-     {
-      "ticker": "CYAB",
-      "percent_change": 51,
+      "percent_change": 49,
       "low_float": false
      },
      {
       "ticker": "LINK",
-      "percent_change": 51,
+      "percent_change": 45,
       "low_float": true
-     },
-     {
-      "ticker": "IONL",
-      "percent_change": 43,
-      "low_float": false
-     },
-     {
-      "ticker": "IONX",
-      "percent_change": 43,
-      "low_float": false
-     },
-     {
-      "ticker": "IONC",
-      "percent_change": 42,
-      "low_float": false
      },
      {
       "ticker": "SGLY",
-      "percent_change": 38,
+      "percent_change": 45,
       "low_float": true
      },
      {
+      "ticker": "CYAB",
+      "percent_change": 43,
+      "low_float": false
+     },
+     {
+      "ticker": "EDBL",
+      "percent_change": 42,
+      "low_float": true
+     },
+     {
+      "ticker": "SLGB",
+      "percent_change": 38,
+      "low_float": false
+     },
+     {
       "ticker": "GP",
-      "percent_change": 35,
-      "low_float": false
-     },
-     {
-      "ticker": "MSTZ",
-      "percent_change": 35,
-      "low_float": false
-     },
-     {
-      "ticker": "ZECX",
-      "percent_change": 35,
+      "percent_change": 37,
       "low_float": false
      },
      {
@@ -308,53 +286,8 @@
       "low_float": false
      },
      {
-      "ticker": "RGTX",
-      "percent_change": 34,
-      "low_float": false
-     },
-     {
-      "ticker": "SMST",
-      "percent_change": 34,
-      "low_float": false
-     },
-     {
       "ticker": "SMX",
       "percent_change": 34,
-      "low_float": false
-     },
-     {
-      "ticker": "GIXI",
-      "percent_change": 33,
-      "low_float": false
-     },
-     {
-      "ticker": "PALU",
-      "percent_change": 33,
-      "low_float": false
-     },
-     {
-      "ticker": "RGTU",
-      "percent_change": 33,
-      "low_float": false
-     },
-     {
-      "ticker": "SLGB",
-      "percent_change": 33,
-      "low_float": false
-     },
-     {
-      "ticker": "EDBL",
-      "percent_change": 32,
-      "low_float": true
-     },
-     {
-      "ticker": "GOVX",
-      "percent_change": 32,
-      "low_float": false
-     },
-     {
-      "ticker": "AGXI",
-      "percent_change": 31,
       "low_float": false
      }
     ]
@@ -362,304 +295,806 @@
   ]
  },
  "watchlist": {
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03T21:43:20.948Z",
-  "count": 19,
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T13:02:15.366Z",
+  "count": 20,
   "items": [
    {
     "rank": 1,
-    "ticker": "LINK",
-    "score": 7,
-    "shares": 15753409,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "8-K 1.01",
-      "strength": 2,
-      "title": "LINK 8-K Item 1.01: Entry into a Material Definitive Agreement",
-      "url": "https://www.sec.gov/Archives/edgar/data/828146/000110465926134303/0001104659-26-134303-index.htm"
-     }
-    ],
-    "move": 50.87,
-    "flags": []
-   },
-   {
-    "rank": 2,
-    "ticker": "HHS",
-    "score": 6,
-    "shares": 7454240,
-    "bucket": "under 10M",
-    "catalysts": [
-     {
-      "label": "8-K 1.01",
-      "strength": 2,
-      "title": "HHS 8-K Item 1.01: Entry into a Material Definitive Agreement",
-      "url": "https://www.sec.gov/Archives/edgar/data/45919/000162828026077017/0001628280-26-077017-index.htm"
-     },
-     {
-      "label": "8-K 1.02",
-      "strength": 1,
-      "title": "HHS 8-K Item 1.02: Termination of a Material Definitive Agreement",
-      "url": "https://www.sec.gov/Archives/edgar/data/45919/000162828026077017/0001628280-26-077017-index.htm"
-     },
-     {
-      "label": "8-K 5.02",
-      "strength": 1,
-      "title": "HHS 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-      "url": "https://www.sec.gov/Archives/edgar/data/45919/000162828026077017/0001628280-26-077017-index.htm"
-     }
-    ],
-    "move": null,
-    "flags": []
-   },
-   {
-    "rank": 3,
     "ticker": "QCLS",
     "score": 6,
     "shares": 8619201,
     "bucket": "under 10M",
     "catalysts": [],
-    "move": 60.03,
-    "flags": []
+    "move": 58.71,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 0,
+     "float": 3,
+     "move": 3,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 4,
+    "rank": 2,
+    "ticker": "PW",
+    "score": 5,
+    "shares": 367120,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "13D stake",
+      "title": "PW filed SCHEDULE 13D/A (Bradley & Daytona Railway & Land Co. LLC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1532619/000200513826000014/0002005138-26-000014-index.htm",
+      "strength": 2,
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 2,
+     "float": 3,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 3,
     "ticker": "EDBL",
     "score": 5,
     "shares": 504135,
     "bucket": "under 10M",
     "catalysts": [],
-    "move": 32.2,
-    "flags": []
+    "move": 41.95,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 0,
+     "float": 3,
+     "move": 2,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 5,
-    "ticker": "GOVX",
-    "score": 5,
-    "shares": 544453,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 31.78,
-    "flags": []
-   },
-   {
-    "rank": 6,
-    "ticker": "BKYI",
-    "score": 5,
-    "shares": 2035149,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 33.68,
-    "flags": []
-   },
-   {
-    "rank": 7,
-    "ticker": "COSM",
-    "score": 5,
-    "shares": 5430385,
-    "bucket": "under 10M",
-    "catalysts": [
-     {
-      "label": "insider buy",
-      "strength": 2,
-      "title": "COSM Chief Executive Officer Siokas Grigorios bought 60,219 shares at about $2.74",
-      "url": "https://www.sec.gov/Archives/edgar/data/1474167/000147793226007386/0001477932-26-007386-index.htm"
-     }
-    ],
-    "move": null,
-    "flags": []
-   },
-   {
-    "rank": 8,
+    "rank": 4,
     "ticker": "SGLY",
     "score": 5,
     "shares": 5599867,
     "bucket": "under 10M",
     "catalysts": [],
-    "move": 38.15,
-    "flags": []
+    "move": 44.62,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 0,
+     "float": 3,
+     "move": 2,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 9,
-    "ticker": "BNAI",
+    "rank": 5,
+    "ticker": "ULBI",
     "score": 5,
-    "shares": 7654882,
-    "bucket": "under 10M",
-    "catalysts": [
-     {
-      "label": "earnings",
-      "strength": 2,
-      "title": "Brand Engagement Network to Host Earnings Conference Call on December 7, 2026",
-      "url": "https://www.prnewswire.com/news-releases/brand-engagement-network-to-host-earnings-conference-call-on-december-7-2026-302957196.html"
-     }
-    ],
-    "move": null,
-    "flags": []
-   },
-   {
-    "rank": 10,
-    "ticker": "AYTU",
-    "score": 5,
-    "shares": 10866708,
+    "shares": 16668049,
     "bucket": "10-20M",
     "catalysts": [
      {
       "label": "tender offer",
+      "title": "ULBI filed SC TO-T/A (EnerSys)",
+      "url": "https://www.sec.gov/Archives/edgar/data/875657/000119312526487689/0001193125-26-487689-index.htm",
       "strength": 3,
-      "title": "AYTU filed SC 14D9/A",
-      "url": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926038802/0001437749-26-038802-index.htm"
+      "weight": 3,
+      "trust": "high",
+      "confirmed": false
      }
     ],
     "move": null,
-    "flags": []
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3,
+     "float": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 11,
+    "rank": 6,
     "ticker": "AUID",
     "score": 5,
     "shares": 16720339,
     "bucket": "10-20M",
     "catalysts": [],
-    "move": 107.01,
-    "flags": []
+    "move": 160.42,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 0,
+     "float": 2,
+     "move": 3,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 12,
-    "ticker": "DSS",
-    "score": 4,
-    "shares": 10042518,
+    "rank": 7,
+    "ticker": "DLHC",
+    "score": 4.5,
+    "shares": 14493035,
     "bucket": "10-20M",
     "catalysts": [
      {
-      "label": "13D stake",
+      "label": "8-K 1.01",
+      "title": "DLHC 8-K Item 1.01: Entry into a Material Definitive Agreement",
+      "url": "https://www.sec.gov/Archives/edgar/data/785557/000162828026077131/0001628280-26-077131-index.htm",
       "strength": 2,
-      "title": "DSS filed SCHEDULE 13D/A (Chan Heng Fai Ambrose)",
-      "url": "https://www.sec.gov/Archives/edgar/data/771999/000149315226055257/0001493152-26-055257-index.htm"
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     },
+     {
+      "label": "8-K 8.01",
+      "title": "DLHC 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/785557/000162828026077131/0001628280-26-077131-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
      }
     ],
     "move": null,
-    "flags": []
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 2.5,
+     "float": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 13,
+    "rank": 8,
+    "ticker": "LFWD",
+    "score": 4,
+    "shares": 2838715,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "8-K 5.02",
+      "title": "LFWD 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+      "url": "https://www.sec.gov/Archives/edgar/data/1607962/000117891326005483/0001178913-26-005483-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 3,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 9,
+    "ticker": "LINK",
+    "score": 4,
+    "shares": 15753409,
+    "bucket": "10-20M",
+    "catalysts": [],
+    "move": 44.62,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 0,
+     "float": 2,
+     "move": 2,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 10,
     "ticker": "QXL",
     "score": 4,
     "shares": 22125921,
     "bucket": "20-50M",
     "catalysts": [],
-    "move": 112.24,
-    "flags": []
+    "move": 108.5,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 0,
+     "float": 1,
+     "move": 3,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 14,
-    "ticker": "CYAB",
+    "rank": 11,
+    "ticker": "ENS",
     "score": 4,
-    "shares": 38399374,
+    "shares": 35586729,
     "bucket": "20-50M",
-    "catalysts": [],
-    "move": 50.68,
-    "flags": []
+    "catalysts": [
+     {
+      "label": "merger-acquisition",
+      "title": "EnerSys Announces Extension of Tender Offer to Acquire Ultralife",
+      "url": "https://www.stocktitan.net/news/ENS/ener-sys-announces-extension-of-tender-offer-to-acquire-m4x45yg4fgnl.html",
+      "strength": 3,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 15,
+    "rank": 12,
+    "ticker": "TCI",
+    "score": 4,
+    "shares": 8639316,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "8-K 1.01",
+      "title": "TCI 8-K Item 1.01: Entry into a Material Definitive Agreement",
+      "url": "https://www.sec.gov/Archives/edgar/data/733590/000162828026077125/0001628280-26-077125-index.htm",
+      "strength": 2,
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     },
+     {
+      "label": "8-K 2.01",
+      "title": "TCI 8-K Item 2.01: Completion of Acquisition or Disposition of Assets",
+      "url": "https://www.sec.gov/Archives/edgar/data/733590/000162828026077125/0001628280-26-077125-index.htm",
+      "strength": 2,
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [
+     "unregistered share sale"
+    ],
+    "parts": {
+     "catalyst": 3,
+     "float": 3,
+     "move": 0,
+     "attention": 0,
+     "dilution": -2
+    }
+   },
+   {
+    "rank": 13,
     "ticker": "ALG",
     "score": 3,
     "shares": 12164936,
     "bucket": "10-20M",
     "catalysts": [
      {
-      "label": "buyback",
+      "label": "8-K 8.01",
+      "title": "ALG 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/897077/000089707726000114/0000897077-26-000114-index.htm",
       "strength": 1,
-      "title": "ALAMO GROUP INC. ANNOUNCES NEW $100 MILLION SHARE REPURCHASE PROGRAM",
-      "url": "https://www.prnewswire.com/news-releases/alamo-group-inc-announces-new-100-million-share-repurchase-program-302957338.html"
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
      }
     ],
     "move": null,
-    "flags": []
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
-    "rank": 16,
-    "ticker": "FMBH",
+    "rank": 14,
+    "ticker": "IBCP",
     "score": 3,
-    "shares": 26607197,
+    "shares": 22078490,
     "bucket": "20-50M",
     "catalysts": [
      {
       "label": "insider buy",
+      "title": "IBCP Executive Vice President Mohr Gavin A. bought 1,000 shares at about $33.93",
+      "url": "https://www.sec.gov/Archives/edgar/data/39311/000182401126000005/0001824011-26-000005-index.htm",
       "strength": 2,
-      "title": "FMBH director Zimmer James Edwin bought 500 shares at about $46.84",
-      "url": "https://www.sec.gov/Archives/edgar/data/700565/000070056526000053/0000700565-26-000053-index.htm"
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
      }
     ],
     "move": null,
-    "flags": []
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 2,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 15,
+    "ticker": "CYAB",
+    "score": 3,
+    "shares": 38399374,
+    "bucket": "20-50M",
+    "catalysts": [],
+    "move": 42.57,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 0,
+     "float": 1,
+     "move": 2,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 16,
+    "ticker": "FTFT",
+    "score": 3,
+    "shares": 8674730,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "8-K 2.01",
+      "title": "FTFT 8-K Item 2.01: Completion of Acquisition or Disposition of Assets",
+      "url": "https://www.sec.gov/Archives/edgar/data/1066923/000121390026126486/0001213900-26-126486-index.htm",
+      "strength": 2,
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [
+     "unregistered share sale"
+    ],
+    "parts": {
+     "catalyst": 2,
+     "float": 3,
+     "move": 0,
+     "attention": 0,
+     "dilution": -2
+    }
    },
    {
     "rank": 17,
-    "ticker": "RNAC",
-    "score": 3,
-    "shares": 30503005,
+    "ticker": "NTIP",
+    "score": 2,
+    "shares": 22905681,
     "bucket": "20-50M",
     "catalysts": [
      {
-      "label": "13D stake",
-      "strength": 2,
-      "title": "RNAC filed SCHEDULE 13D/A (Kalayoglu Murat)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1453687/000119312526486940/0001193125-26-486940-index.htm"
+      "label": "8-K 8.01",
+      "title": "NTIP 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065078/000107261326000945/0001072613-26-000945-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
      }
     ],
     "move": null,
-    "flags": []
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
    },
    {
     "rank": 18,
-    "ticker": "BIAF",
-    "score": 3,
-    "shares": 1820006,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 31.61,
-    "flags": [
-     "offering"
-    ]
-   },
-   {
-    "rank": 19,
-    "ticker": "SHBI",
+    "ticker": "GHI",
     "score": 2,
-    "shares": 33248325,
+    "shares": 23493038,
     "bucket": "20-50M",
     "catalysts": [
      {
       "label": "8-K 5.02",
+      "title": "GHI 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+      "url": "https://www.sec.gov/Archives/edgar/data/1059142/000119312526487030/0001193125-26-487030-index.htm",
       "strength": 1,
-      "title": "SHBI 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-      "url": "https://www.sec.gov/Archives/edgar/data/1035092/000103509226000066/0001035092-26-000066-index.htm"
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
      }
     ],
     "move": null,
-    "flags": []
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 19,
+    "ticker": "HRTG",
+    "score": 2,
+    "shares": 29632416,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "8-K 5.02",
+      "title": "HRTG 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526487045/0001193125-26-487045-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 20,
+    "ticker": "FPI",
+    "score": 2,
+    "shares": 41978212,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "8-K 8.01",
+      "title": "FPI 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/1591670/000110465926134391/0001104659-26-134391-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
    }
   ]
  },
  "outcomes": {
   "days": 30,
-  "generated_at": "2026-12-03T20:47:16.581Z",
-  "note": "Returns are fractions (0.05 = 5%) over the hour after each signal on stocks with 50M shares or fewer.",
+  "generated_at": "2026-12-04T13:02:15.440Z",
+  "note": "Returns are fractions (0.05 = 5%). by_label and by_trust: the hour after each signal, stocks with 50M shares or fewer. daily_by_label and daily_by_trust: close-to-close, every size.",
   "by_label": [
    {
     "label": "other news",
-    "signals": 1,
+    "signals": 23,
+    "traded": 8,
+    "avg_ret_15": 0.0029,
+    "avg_ret_60": 0.0147,
+    "avg_max_up": 0.0162,
+    "avg_max_down": -0.0078,
+    "win_rate_60": 0.75,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "mover 25%",
+    "signals": 12,
+    "traded": 12,
+    "avg_ret_15": 0.0158,
+    "avg_ret_60": 0.0502,
+    "avg_max_up": 0.0942,
+    "avg_max_down": -0.0181,
+    "win_rate_60": 0.833,
+    "hit_10pct_rate": 0.417
+   },
+   {
+    "label": "legal",
+    "signals": 10,
+    "traded": 5,
+    "avg_ret_15": -0.0014,
+    "avg_ret_60": 0.0065,
+    "avg_max_up": 0.0077,
+    "avg_max_down": -0.0031,
+    "win_rate_60": 0.8,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "small insider buy",
+    "signals": 9,
+    "traded": 5,
+    "avg_ret_15": 0.0002,
+    "avg_ret_60": 0.0027,
+    "avg_max_up": 0.0065,
+    "avg_max_down": -0.01,
+    "win_rate_60": 0.4,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "insider buy",
+    "signals": 7,
     "traded": 1,
-    "avg_ret_15": -0.0067,
-    "avg_ret_60": -0.0006,
-    "avg_max_up": 0,
-    "avg_max_down": -0.0067,
+    "avg_ret_15": -0.0002,
+    "avg_ret_60": -0.0002,
+    "avg_max_up": 0.0013,
+    "avg_max_down": -0.0025,
     "win_rate_60": 0,
     "hit_10pct_rate": 0
    },
    {
+    "label": "mover 50%",
+    "signals": 6,
+    "traded": 6,
+    "avg_ret_15": 0.0293,
+    "avg_ret_60": 0.0549,
+    "avg_max_up": 0.1575,
+    "avg_max_down": -0.0399,
+    "win_rate_60": 0.5,
+    "hit_10pct_rate": 0.667
+   },
+   {
+    "label": "8-K 8.01",
+    "signals": 6,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": 0,
+    "avg_max_up": 0,
+    "avg_max_down": 0,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 5.02",
+    "signals": 6,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": -0.0089,
+    "avg_max_up": 0,
+    "avg_max_down": -0.0089,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 1.01",
+    "signals": 6,
+    "traded": 3,
+    "avg_ret_15": 0,
+    "avg_ret_60": -0.0038,
+    "avg_max_up": 0,
+    "avg_max_down": -0.0038,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "13D stake",
+    "signals": 6,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": 0.0006,
+    "avg_max_up": 0.0006,
+    "avg_max_down": 0,
+    "win_rate_60": 1,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 7.01",
+    "signals": 5,
+    "traded": 3,
+    "avg_ret_15": 0.0035,
+    "avg_ret_60": -0.0001,
+    "avg_max_up": 0.0077,
+    "avg_max_down": -0.004,
+    "win_rate_60": 0.333,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "mover 100%",
+    "signals": 4,
+    "traded": 4,
+    "avg_ret_15": 0.0362,
+    "avg_ret_60": 0.0943,
+    "avg_max_up": 0.2257,
+    "avg_max_down": -0.0484,
+    "win_rate_60": 0.5,
+    "hit_10pct_rate": 0.5
+   },
+   {
+    "label": "merger-acquisition",
+    "signals": 4,
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
+   },
+   {
+    "label": "investor-event",
+    "signals": 4,
+    "traded": 1,
+    "avg_ret_15": 0.0011,
+    "avg_ret_60": 0.0011,
+    "avg_max_up": 0.0011,
+    "avg_max_down": 0,
+    "win_rate_60": 1,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 2.02",
+    "signals": 4,
+    "traded": 2,
+    "avg_ret_15": 0.0009,
+    "avg_ret_60": -0.0018,
+    "avg_max_up": 0.002,
+    "avg_max_down": -0.004,
+    "win_rate_60": 0.5,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "unregistered share sale",
+    "signals": 3,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": 0,
+    "avg_max_up": 0,
+    "avg_max_down": 0,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "offering",
+    "signals": 3,
+    "traded": 3,
+    "avg_ret_15": 0.0306,
+    "avg_ret_60": 0.0288,
+    "avg_max_up": 0.116,
+    "avg_max_down": -0.017,
+    "win_rate_60": 1,
+    "hit_10pct_rate": 0.333
+   },
+   {
     "label": "buyback",
+    "signals": 3,
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
+   },
+   {
+    "label": "reverse split",
+    "signals": 2,
+    "traded": 1,
+    "avg_ret_15": -0.0289,
+    "avg_ret_60": -0.0844,
+    "avg_max_up": 0.0327,
+    "avg_max_down": -0.1062,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "product-launch",
+    "signals": 2,
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
+   },
+   {
+    "label": "listing notice",
+    "signals": 2,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": 0,
+    "avg_max_up": 0,
+    "avg_max_down": 0,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 5.07",
+    "signals": 2,
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
+   },
+   {
+    "label": "8-K 2.01",
+    "signals": 2,
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
+   },
+   {
+    "label": "tender offer",
+    "signals": 1,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": 0,
+    "avg_max_up": 0.0018,
+    "avg_max_down": 0,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "shelf/registration",
+    "signals": 1,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": -0.0163,
+    "avg_max_up": 0,
+    "avg_max_down": -0.0163,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "recognition",
     "signals": 1,
     "traded": 0,
     "avg_ret_15": null,
@@ -668,18 +1103,224 @@
     "avg_max_down": null,
     "win_rate_60": null,
     "hit_10pct_rate": null
+   },
+   {
+    "label": "leadership-change",
+    "signals": 1,
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
+   },
+   {
+    "label": "earnings",
+    "signals": 1,
+    "traded": 1,
+    "avg_ret_15": 0.0171,
+    "avg_ret_60": 0.001,
+    "avg_max_up": 0.0324,
+    "avg_max_down": -0.0038,
+    "win_rate_60": 1,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 2.03",
+    "signals": 1,
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
+   },
+   {
+    "label": "8-K 1.02",
+    "signals": 1,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": -0.0089,
+    "avg_max_up": 0,
+    "avg_max_down": -0.0089,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
    }
-  ]
+  ],
+  "daily_by_label": [],
+  "by_trust": [
+   {
+    "trust": "high",
+    "signals": 86,
+    "traded": 46,
+    "avg_ret_15": 0.0124,
+    "avg_ret_60": 0.029,
+    "avg_max_up": 0.0683,
+    "avg_max_down": -0.0167,
+    "win_rate_60": 0.478,
+    "hit_10pct_rate": 0.239
+   },
+   {
+    "trust": "medium",
+    "signals": 52,
+    "traded": 17,
+    "avg_ret_15": 0.003,
+    "avg_ret_60": 0.0055,
+    "avg_max_up": 0.0283,
+    "avg_max_down": -0.014,
+    "win_rate_60": 0.765,
+    "hit_10pct_rate": 0.059
+   }
+  ],
+  "daily_by_trust": []
  },
- "outcomes_at": "2026-12-03T20:47:15.830705+00:00",
+ "outcomes_at": "2026-12-04T13:02:13.017193+00:00",
  "earnings": {
-  "complete": false,
-  "items": [],
+  "complete": true,
+  "items": [
+   {
+    "ticker": "AZO",
+    "date": "2026-12-08",
+    "time_of_day": "bmo",
+    "source": "calendar-earnings",
+    "title": "AZO earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "CASY",
+    "date": "2026-12-08",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "CASY earnings (period ending 2026-10-31)",
+    "first_seen_at": "2026-12-03T21:44:25.098Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "LULU",
+    "date": "2026-12-08",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "LULU earnings (period ending 2026-10-31)",
+    "first_seen_at": "2026-12-03T21:44:25.098Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "ADBE",
+    "date": "2026-12-09",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "ADBE earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-03T21:44:25.098Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "AVGO",
+    "date": "2026-12-09",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "AVGO earnings (period ending 2026-10-31)",
+    "first_seen_at": "2026-12-03T21:44:25.098Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "CIEN",
+    "date": "2026-12-10",
+    "time_of_day": "bmo",
+    "source": "calendar-earnings",
+    "title": "CIEN earnings (period ending 2026-10-31)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "COST",
+    "date": "2026-12-10",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "COST earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-03T21:44:25.098Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "ACN",
+    "date": "2026-12-17",
+    "time_of_day": "bmo",
+    "source": "calendar-earnings",
+    "title": "ACN earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "CTAS",
+    "date": "2026-12-17",
+    "time_of_day": "unknown",
+    "source": "calendar-earnings",
+    "title": "CTAS earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-03T21:44:25.098Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "CCL",
+    "date": "2026-12-18",
+    "time_of_day": "unknown",
+    "source": "calendar-earnings",
+    "title": "CCL earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "DRI",
+    "date": "2026-12-18",
+    "time_of_day": "bmo",
+    "source": "calendar-earnings",
+    "title": "DRI earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "SNPS",
+    "date": "2026-12-08",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "SNPS earnings (period ending 2026-10-31)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "NDSN",
+    "date": "2026-12-15",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "NDSN earnings (period ending 2026-10-31)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "MU",
+    "date": "2026-12-17",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "MU earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   },
+   {
+    "ticker": "PAYX",
+    "date": "2026-12-18",
+    "time_of_day": "unknown",
+    "source": "calendar-earnings",
+    "title": "PAYX earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-04T11:30:26.303Z",
+    "last_seen_at": "2026-12-04T11:30:26.303Z"
+   }
+  ],
   "days": 14,
-  "calendar_last_ok_at": null
+  "calendar_last_ok_at": "2026-12-04T11:30:26.303Z"
  },
- "earnings_at": "2026-12-03T21:31:31.166885+00:00",
- "new_signals": 32,
+ "earnings_at": "2026-12-04T13:02:13.017193+00:00",
+ "new_signals": 1014,
  "backfilled": 0,
  "errors": [],
  "shape_problems": [],
