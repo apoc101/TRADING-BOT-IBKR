@@ -25,6 +25,7 @@ from tradebot.config import load_rulebook
 from tradebot.crawler import news as crawler_news
 from tradebot.paper import logic, scores
 from tradebot.paper.alpaca import Alpaca, AlpacaError
+from tradebot.pipeline import decide, setups
 
 NY = "America/New_York"
 ROOT = Path(__file__).resolve().parents[3]
@@ -264,33 +265,26 @@ class Trader:
                                     self.today.date().isoformat(), self.rules["risk"])
 
     def gate(self, sleeve: str, sym: str, min_score: float, score: float | None, eligible: bool) -> str | None:
-        """Why this sleeve may not buy this symbol now, or None."""
-        if sym in self.rules["universe"]["excluded_symbols"]:
-            return "excluded symbol (TJX)"
-        stop = control.halted(self.state)                              # the kill switch (docs/overseer.md)
-        if stop:
-            return stop
-        if not eligible:
-            return "not eligible (price, liquidity or history)"
-        if score is None or score < min_score:
-            return f"score {score} below {min_score}"
-        if sym in self.st["traded"]:
-            return "already traded today"
-        if any(p["symbol"] == sym for p in self.st["positions"]):
-            return "symbol already held by a sleeve"
-        sq = self.state / "squeeze" / "state.json"                    # the short-after-squeeze paper test
-        if sq.exists() and any(p["symbol"] == sym for p in json.loads(sq.read_text()).get("positions", [])):
-            return "symbol held short by the squeeze test"
-        why, _ = self.limits(sleeve)
-        if why:
-            return why
-        m = self.sleeve_money(sleeve)
-        lim = logic.tier_limits(self.rules, m["balance"], self.cfg["gbp_usd"])
-        if m["open"] >= lim["max_positions"]:
-            return f"max open positions ({lim['max_positions']})"
-        if m["new_today"] >= lim["max_new_per_day"]:
-            return f"max new trades today ({lim['max_new_per_day']})"
-        return None
+        """Why this sleeve may not buy this symbol now, or None (decision stage: tradebot.pipeline.decide)."""
+        def room():
+            m = self.sleeve_money(sleeve)
+            lim = logic.tier_limits(self.rules, m["balance"], self.cfg["gbp_usd"])
+            if m["open"] >= lim["max_positions"]:
+                return f"max open positions ({lim['max_positions']})"
+            if m["new_today"] >= lim["max_new_per_day"]:
+                return f"max new trades today ({lim['max_new_per_day']})"
+            return None
+        return decide.first_failure([
+            lambda: decide.excluded(sym, self.rules),
+            lambda: decide.kill_switch(self.state),
+            lambda: None if eligible else "not eligible (price, liquidity or history)",
+            lambda: f"score {score} below {min_score}" if score is None or score < min_score else None,
+            lambda: "already traded today" if sym in self.st["traded"] else None,
+            lambda: "symbol already held by a sleeve" if any(p["symbol"] == sym for p in self.st["positions"]) else None,
+            lambda: "symbol held short by the squeeze test" if sym in decide.positions_in(self.state / "squeeze" / "state.json") else None,
+            lambda: self.limits(sleeve)[0],
+            room,
+        ])
 
     def buy(self, sleeve: str, sym: str, quotes: dict, trades: dict, score, matched_to=None) -> bool:
         q, t = quotes.get(sym), trades.get(sym)
@@ -357,13 +351,22 @@ class Trader:
                 return str(rng.choice(pool.index.to_numpy())), f"{name} (seed {seed})"
         return None, "no eligible stock left"
 
+    def setups(self, bars: dict[str, pd.DataFrame], sc: pd.DataFrame) -> list[dict]:
+        """Setup stage: this pass's new reclaim candidates, written to the shared setups file."""
+        out = [setups.make("reclaim", g["symbol"], "buy", score=g["score"], eligible=g["eligible"],
+                           stop_pct=self.cfg["strategy"]["stop_pct"], evidence=g)
+               for g in self.signals(bars, sc) if f"{g['symbol']}@{g['bar']}" not in self.st["seen"]]
+        setups.record(self.day_dir, out, self.now)
+        return out
+
     def enter(self, bars: dict[str, pd.DataFrame], sc: pd.DataFrame) -> None:
-        sigs = self.signals(bars, sc)
-        if not sigs:
+        cands = self.setups(bars, sc)
+        if not cands:
             return
         quotes, trades = self.alp.latest(sorted(sc.index.tolist()))
         cfg_s = self.cfg["sleeves"]
-        for g in sigs:
+        for c in cands:                                         # decision stage, then the executor (buy)
+            g = c["evidence"]
             sym = g["symbol"]
             if f"{sym}@{g['bar']}" in self.st["seen"]:
                 continue
