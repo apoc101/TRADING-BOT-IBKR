@@ -33,7 +33,7 @@ def write_reports(today, done):
     tally = (f"Project-wide count: {c['historic_ideas'] + c['external_ideas'] + c['loop_ideas']} ideas and about "
              f"{c['historic_variants'] + c['external_variants'] + c['loop_variants']:,} settings tested "
              f"({c['loop_ideas']} ideas / {c['loop_variants']} settings by this loop, "
-             f"{c['external_ideas']} / {c['external_variants']} by the news and filing study).")
+             f"{c['external_ideas']} / {c['external_variants']} by other threads' studies).")
     if not done:
         prev = OUT / "latest.json"
         if prev.exists():

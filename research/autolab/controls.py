@@ -84,9 +84,13 @@ def external_counts(update: bool = True):
         seen = dict(led.get("last_seen") or {"ideas": 0, "variants": 0})
         try:
             d = Path(led["path"])
-            rows = [json.loads(x) for x in (d / "ideas.jsonl").read_text().splitlines() if x.strip()]
-            n_i = len({(r["family"], r["tier"]) for r in rows})
-            n_v = sum(1 for x in (d / "trials.jsonl").read_text().splitlines() if x.strip())
+            if led.get("format") == "summary":   # one line per study: {"ideas": n, "settings": m, ...}
+                rows = [json.loads(x) for x in (d / "trials.jsonl").read_text().splitlines() if x.strip()]
+                n_i, n_v = sum(int(r["ideas"]) for r in rows), sum(int(r["settings"]) for r in rows)
+            else:                                # autolab format: ideas.jsonl + one trials line per setting
+                rows = [json.loads(x) for x in (d / "ideas.jsonl").read_text().splitlines() if x.strip()]
+                n_i = len({(r["family"], r["tier"]) for r in rows})
+                n_v = sum(1 for x in (d / "trials.jsonl").read_text().splitlines() if x.strip())
             if n_i >= seen["ideas"] and (n_i, n_v) != (seen["ideas"], seen["variants"]):   # counts never go down
                 seen = {"ideas": n_i, "variants": max(n_v, seen["variants"]), "date": str(pd.Timestamp.now().date())}
                 led["last_seen"] = seen
