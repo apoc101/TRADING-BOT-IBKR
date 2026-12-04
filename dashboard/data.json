@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-04T19:47:33.930391+00:00",
+ "generated_at": "2026-12-04T19:54:42.509886+00:00",
  "log_day": "2026-12-04",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-04T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-04T14:47:31-05:00",
+  "last_pass_at": "2026-12-04T14:54:40-05:00",
   "last_bar": 20,
   "last_error": null,
   "runs": [
+   {
+    "id": 47413075901,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2026-12-04T19:54:09Z",
+    "updated_at": "2026-12-04T19:54:13Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47413075901"
+   },
    {
     "id": 47411855805,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-04T19:46:57Z",
-    "updated_at": "2026-12-04T19:47:03Z",
+    "updated_at": "2026-12-04T19:47:39Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47411855805"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-04T16:01:56Z",
     "updated_at": "2026-12-04T16:02:37Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47371380780"
-   },
-   {
-    "id": 47368605158,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-04T15:46:56Z",
-    "updated_at": "2026-12-04T15:47:58Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47368605158"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-04T14:47:00-05:00",
+  "as_of": "2026-12-04T14:54:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 13,
@@ -6179,8 +6179,6 @@
     "lv": -0.23,
     "st": "w",
     "t": false,
-    "n": 1,
-    "nl": "other news",
     "op": null,
     "tr": null
    },
@@ -8011,6 +8009,11 @@
     "at": "2026-12-04T14:47:31-05:00",
     "bar": 20,
     "open": 0
+   },
+   {
+    "at": "2026-12-04T14:54:40-05:00",
+    "bar": 20,
+    "open": 0
    }
   ]
  },
@@ -8057,7 +8060,7 @@
   },
   {
    "date": "2026-12-04",
-   "passes": 26,
+   "passes": 27,
    "signals": 1,
    "buys": 0,
    "entries": 0,
@@ -8502,11 +8505,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-04T19:47:32+00:00",
+  "checked_at": "2026-12-04T19:54:41+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 26,
+  "passes_today": 27,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -9043,7 +9046,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-04T19:47:19.244293+00:00",
+  "fetched_at": "2026-12-04T19:54:29.631053+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -9057,22 +9060,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 6
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 12
+     "age": 5
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 7
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 9
+     "age": 3
     }
    ],
    "supporting": [
@@ -9260,8 +9263,8 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 79,
-    "up_10": 79,
+    "listed": 80,
+    "up_10": 80,
     "up_25": 52,
     "up_50": 17,
     "up_100": 11,
@@ -9430,8 +9433,8 @@
     },
     {
      "theme": "other",
-     "movers": 58,
-     "avg": 52.9,
+     "movers": 59,
+     "avg": 52.5,
      "low_float": 16,
      "tickers": [
       {
@@ -10074,6 +10077,86 @@
    "daily_trust": []
   },
   "signals": [
+   {
+    "at": "2026-12-04T19:51:26.280Z",
+    "s": "NCI",
+    "label": "mover 10%",
+    "title": "NCI up 25% at $3.94 (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T19:50:26.342Z",
+    "s": "NTHI",
+    "label": "volatility pause",
+    "title": "NTHI halted 14:44:57.506 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 97226482,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T19:49:26.272Z",
+    "s": "BAC",
+    "label": "legal",
+    "title": "What Should Bank Of America Corporation Investors Know After 4.76% Stock Drop? The Law Offices of Frank R. Cruz Outlines Securities Fraud Class Action Lead Plai",
+    "url": "https://www.prnewswire.com/news-releases/what-should-bank-of-america-corporation-investors-know-after-4-76-stock-drop-the-law-offices-of-frank-r-cruz-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302957700.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 327690925695,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-04T19:47:26.309Z",
+    "s": "LEE",
+    "label": "insider buy",
+    "title": "LEE director, 10% owner Hoffmann David Henry bought 30,087 shares at about $7.09",
+    "url": "https://www.sec.gov/Archives/edgar/data/58361/000118301026000074/0001183010-26-000074-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 155152626,
+    "ins": {
+     "planned_10b5_1": true,
+     "value": 213217,
+     "pct_of_holding": 0.0026
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
    {
     "at": "2026-12-04T19:38:26.294Z",
     "s": "DWSN",
@@ -12289,87 +12372,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-04T18:26:26.325Z",
-    "s": "GDRX",
-    "label": "legal",
-    "title": "ROSEN, A TOP RANKED LAW FIRM, Encourages GoodRx Holdings, Inc. Investors to Inquire About Securities Class Action Investigation - GDRX",
-    "url": "https://www.newsfilecorp.com/release/327247/ROSEN-A-TOP-RANKED-LAW-FIRM-Encourages-GoodRx-Holdings-Inc.-Investors-to-Inquire-About-Securities-Class-Action-Investigation-GDRX",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T18:26:26.325Z",
-    "s": "FRVO",
-    "label": "offering",
-    "title": "ROSEN, NATIONAL TRIAL COUNSEL, Encourages Fervo Energy Company Investors to Secure Counsel Before Important Deadline in Securities Class Action - FRVO",
-    "url": "https://www.newsfilecorp.com/release/327259/ROSEN-NATIONAL-TRIAL-COUNSEL-Encourages-Fervo-Energy-Company-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-FRVO",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": null,
-    "warn": [
-     "offering"
-    ],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T18:25:26.287Z",
-    "s": "NEE",
-    "label": "sec-8k",
-    "title": "NEE filed 8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000092/0000753308-26-000092-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": true
-   },
-   {
-    "at": "2026-12-04T18:23:26.350Z",
-    "s": "BYND",
-    "label": "mover 25%",
-    "title": "BYND up 28% at $8.3, 18.8M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 115910436,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 2024,
+  "signals_3d": 2028,
   "ours": [
    {
     "s": "DIS",
@@ -12597,7 +12602,7 @@
     "latest": "Morgan Stanley Downgrades Bank of America to Equalweight",
     "latest_at": "2026-12-04T11:44:26.220Z",
     "latest_url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-bank-of-america-to-equalweight-from-overweight-price-target-is-58-ce7851d2db8df52d",
-    "weak_24h": 0,
+    "weak_24h": 1,
     "halted_24h": false,
     "confirmed": false
    },
