@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import controls
 from controls import PASS, already_run, counts, mirror_ledger, restore_ledger, run_family
+from context import write_context
 from data import build_panel, funds
 from engine import Market
 from families import FAMILIES, tier_mask
@@ -45,8 +46,10 @@ def main():
         done.append(r)
         print(f"{fam.name:24s} {tier:5s} {r['verdict']:8s} oos trades {r.get('oos_trades', 0):5d} "
               f"net {100 * r.get('oos_net', float('nan')):+.2f}%  stopped at: {r['failed_at']}")
-    for s in run_shadow(mkt):
-        print("shadow", s["family"], s["tier"], "closed", s["closed_trades"], "net", s["net"], "latest", s["signals_on_latest_day"])
+    fwd = run_shadow(mkt)
+    print("forward log:", len(fwd), "ideas,", sum(s["closed_trades"] for s in fwd), "closed trades on new data")
+    ctx = write_context(mkt, today)
+    print("market:", ctx["market"].get("regime"), "| paper trades:", ctx["paper"]["reclaim"]["trades"] + ctx["paper"]["squeeze"]["trades"])
     write_reports(today, done)
     mirror_ledger()
     print(counts())

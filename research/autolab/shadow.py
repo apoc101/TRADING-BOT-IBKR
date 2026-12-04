@@ -1,46 +1,60 @@
-"""Forward shadow log: near-miss ideas tracked on NEW data only, with no orders.
+"""Forward log: every idea the loop has tested, scored on NEW data only, with no orders.
 
-An idea that looked good but had too few trades cannot be re-tested on the same
-history. The honest way to learn more is to wait: from the day it is added to
-`ledger/shadow.json`, every signal it gives is recorded and scored once the
-holding period has passed. Records only: nothing is sent to Alpaca or IBKR.
+History can only be used once per idea. After that the honest way to keep
+learning is to wait: from the day an idea entered the ledger, each new signal
+is recorded and scored once its holding period has passed. A failed idea that
+starts working, or a near miss that keeps working, shows up here over the
+following weeks. Records only: nothing is sent to Alpaca or IBKR.
+
+Settings used: the ones walk-forward picked for the latest test year. Ideas
+listed in `ledger/shadow.json` are near misses and are flagged for attention.
 """
 from __future__ import annotations
 
 import json
 
-import numpy as np
 import pandas as pd
 
-from controls import HERE, LEDGER
+from controls import HERE, LEDGER, _rows
 from engine import events, simulate
 from families import BY_NAME
 
 
 def run_shadow(mkt) -> list[dict]:
-    path = LEDGER / "shadow.json"
-    if not path.exists():
-        return []
+    watch = {}
+    if (LEDGER / "shadow.json").exists():
+        watch = {(s["family"], s["tier"]): s for s in json.loads((LEDGER / "shadow.json").read_text())}
+    todo = {}
+    for r in _rows("ideas.jsonl"):
+        if r["family"] in BY_NAME and r.get("picks"):
+            p = r["picks"][max(r["picks"], key=int)]
+            todo[(r["family"], r["tier"])] = {"family": r["family"], "tier": r["tier"], "params": p, "since": r["date"],
+                                              "backtest_net": r.get("oos_net"), "verdict": r["verdict"]}
+    for key, s in watch.items():
+        todo[key] = {**todo.get(key, {}), **s, "near_miss": True}
     out = []
-    for s in json.loads(path.read_text()):
+    for s in todo.values():
         fam, tier, p = BY_NAME[s["family"]], s["tier"], s["params"]
         rule = fam.rule(tier, p)
         ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=pd.Timestamp(s["since"]),
                         hi=mkt.dates[-1] + pd.Timedelta(days=1))
         closed = ti + rule.hold < mkt.T          # holding period fully in the data
         tr = simulate(mkt, ti[closed], ni[closed], rule)
-        open_now = [str(mkt.cols[n]) for n in ni[~closed]]
-        latest = [str(mkt.cols[n]) for t, n in zip(ti, ni) if t == mkt.T - 1]
         out.append({**s, "closed_trades": len(tr), "net": float(tr["net"].mean()) if len(tr) else None,
-                    "wins": int((tr["net"] > 0).sum()), "open_or_pending": open_now,
-                    "signals_on_latest_day": latest, "as_of": str(mkt.dates[-1].date())})
+                    "wins": int((tr["net"] > 0).sum()), "open_or_pending": [str(mkt.cols[n]) for n in ni[~closed]],
+                    "signals_on_latest_day": [str(mkt.cols[n]) for t, n in zip(ti, ni) if t == mkt.T - 1],
+                    "as_of": str(mkt.dates[-1].date())})
+    out.sort(key=lambda r: (not r.get("near_miss", False), r["family"], r["tier"]))
     (HERE / "reports").mkdir(exist_ok=True)
-    lines = ["# Shadow log (near misses, new data only, no orders)", "",
-             "| Idea | Tier | Since | Closed trades | Net/trade | Wins | Open now | Signals on latest day |", "|---|---|---|---|---|---|---|---|"]
+    pct = lambda x: "n/a" if x is None else f"{100 * x:+.2f}%"
+    lines = ["# Forward log (new data only, no orders)", "",
+             "Every idea the loop has tested, scored on data that arrived after it was tested. * = near miss being watched.", "",
+             "| Idea | Tier | Since | Backtest net/trade | Closed trades since | Net/trade since | Wins | Open now | Signals on latest day |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for r in out:
-        net = "n/a" if r["net"] is None else f"{100 * r['net']:+.2f}%"
-        lines.append(f"| {r['family']} | {r['tier']} | {r['since']} | {r['closed_trades']} | {net} | {r['wins']} | "
-                     f"{', '.join(r['open_or_pending']) or '-'} | {', '.join(r['signals_on_latest_day']) or '-'} |")
-    (HERE / "reports" / "shadow.md").write_text("\n".join(lines) + "\n")
-    (HERE / "reports" / "shadow.json").write_text(json.dumps(out, indent=1))
+        lines.append(f"| {r['family']}{' *' if r.get('near_miss') else ''} | {r['tier']} | {r['since']} | {pct(r.get('backtest_net'))} | "
+                     f"{r['closed_trades']} | {pct(r['net'])} | {r['wins']} | {', '.join(r['open_or_pending'][:8]) or '-'} | "
+                     f"{', '.join(r['signals_on_latest_day'][:8]) or '-'} |")
+    (HERE / "reports" / "forward.md").write_text("\n".join(lines) + "\n")
+    (HERE / "reports" / "forward.json").write_text(json.dumps(out, indent=1))
     return out

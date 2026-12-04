@@ -72,6 +72,13 @@ def write_reports(today, done):
               "proposals": [{k: r.get(k) for k in ("family", "tier", "verdict", "idea", "picks", "oos_trades", "oos_net",
                                                     "random_net", "dsr", "account", "holdout", "by_year")} for r in props]}
     (OUT / "latest.json").write_text(json.dumps(latest, indent=1, default=str))
+    try:   # a copy for the Obsidian vault (seed folder until the vault repo exists)
+        vault = Path("/mnt/project-files/obsidian-vault-seed/06 Research/")
+        if vault.exists():
+            (vault / "Research loop scoreboard.md").write_text(
+                "Updated by the nightly research loop. Code: repo `research/autolab`.\n\n" + "\n".join(board) + "\n")
+    except OSError:
+        pass
     try:
         (FILES / "reports").mkdir(parents=True, exist_ok=True)
         for p in list(OUT.glob("*.md")) + list(OUT.glob("*.json")):

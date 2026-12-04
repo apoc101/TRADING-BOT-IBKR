@@ -18,10 +18,19 @@ a trade or changes a rule. Promotion to paper or live is James's decision.
 Costs in every test: IBKR Tiered ($0.0035/share, $0.35 minimum, plus exchange/clearing), $500 trades,
 0.05% slippage a side in liquid names (0.15% in the small tier), borrow on shorts.
 
-## Shadow log (the paper-data stage)
-`shadow.py` follows near misses listed in `ledger/shadow.json` on NEW data only, from the day they were
-added, and writes `reports/shadow.md`. It records signals and what they would have made. It sends no
-orders. This is how an idea with too few historic trades earns more evidence without re-testing history.
+## What it reads before choosing ideas (`context.py`)
+Each run writes `reports/context.md`: the market regime, which event signals the market is producing now
+compared with normal, the paper bots' results and nightly reviewer headlines (branch `paper-log`, which the
+bots refresh every 15 minutes), crawler news labels, and the list of vault notes and earlier backtests to
+read. This steers what gets tested. It never changes how an idea is judged.
+
+## Forward log (continuous learning, `shadow.py`)
+Every idea in the ledger keeps being scored on NEW data only, from the day it was tested, in
+`reports/forward.md`. It records signals and what they would have made. It sends no orders. Near misses in
+`ledger/shadow.json` are flagged. This is how an idea earns more evidence without re-testing history.
+
+## Idea backlog (`ledger/idea_backlog.jsonl`)
+Where ideas come from and what happened to each: web research, forums, James, the vault, the market.
 
 ## The ledger (`ledger/`)
 - `historic.json`: ideas and settings tested before the loop existed.

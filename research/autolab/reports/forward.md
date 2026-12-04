@@ -1,0 +1,24 @@
+# Forward log (new data only, no orders)
+
+Every idea the loop has tested, scored on data that arrived after it was tested. * = near miss being watched.
+
+| Idea | Tier | Since | Backtest net/trade | Closed trades since | Net/trade since | Wins | Open now | Signals on latest day |
+|---|---|---|---|---|---|---|---|---|
+| deadcat_short * | small | 2026-12-04 | +4.13% | 0 | n/a | 0 | - | - |
+| gap_hold_long * | main | 2026-12-04 | +3.13% | 0 | n/a | 0 | - | - |
+| reverse_split_short * | small | 2026-12-04 | +8.31% | 0 | n/a | 0 | - | - |
+| crash_drift_short | main | 2026-12-04 | -1.36% | 0 | n/a | 0 | - | - |
+| crash_drift_short | small | 2026-12-04 | +0.52% | 0 | n/a | 0 | - | - |
+| deadcat_short | main | 2026-12-04 | -0.61% | 0 | n/a | 0 | - | - |
+| forward_split_long | main | 2026-12-04 | +0.87% | 0 | n/a | 0 | - | - |
+| forward_split_long | small | 2026-12-04 | -15.88% | 0 | n/a | 0 | - | - |
+| gap_down_reclaim_long | main | 2026-12-04 | -0.68% | 0 | n/a | 0 | - | - |
+| gap_down_reclaim_long | small | 2026-12-04 | -1.68% | 0 | n/a | 0 | - | - |
+| gap_fail_short | main | 2026-12-04 | -0.79% | 0 | n/a | 0 | - | - |
+| gap_fail_short | small | 2026-12-04 | -1.32% | 0 | n/a | 0 | - | - |
+| gap_hold_long | small | 2026-12-04 | -0.30% | 0 | n/a | 0 | - | - |
+| lockup_short | main | 2026-12-04 | +2.06% | 0 | n/a | 0 | - | - |
+| lockup_short | small | 2026-12-04 | -0.99% | 0 | n/a | 0 | - | - |
+| reverse_split_short | main | 2026-12-04 | +5.98% | 0 | n/a | 0 | - | - |
+| washout_long | main | 2026-12-04 | +0.24% | 0 | n/a | 0 | - | - |
+| washout_long | small | 2026-12-04 | -1.45% | 0 | n/a | 0 | - | - |
