@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from tradebot.analyst import learn, pipeline, shadow
+from tradebot.analyst import learn, pipeline, research, shadow
 from tradebot.config import load_rulebook
 
 NY = "America/New_York"
@@ -244,6 +244,8 @@ def report(a: dict) -> str:
     if a.get("news_lab"):
         from tradebot.newslab.run import report_lines as news_lines
         out += [""] + news_lines(a["news_lab"])
+    if a.get("research"):
+        out += [""] + research.report_lines(a["research"])
     out += ["", f"## Signal ledger: {led['total']} reclaim signals recorded over {led.get('days', 0)} days", "",
             "Every reclaim at any score, replayed with the bot's exits and costs, next to a random stock bought at the same time.", ""]
     if led["today"]:
@@ -374,7 +376,9 @@ def main() -> int:
         out["news_lab"] = json.loads(nl.read_text()) if nl.exists() else None
     except ValueError:
         out["news_lab"] = None
-    out["headlines"] = headlines(out) + [f"PIPELINE: {x}" for x in out["pipeline"]["suggestions"]] + notes
+    out["research"] = research.review(state)                            # the nightly research loop (research/autolab)
+    out["headlines"] = (headlines(out) + [f"PIPELINE: {x}" for x in out["pipeline"]["suggestions"]]
+                        + research.headlines(out["research"]) + notes)
     out["proposals"] = update_proposals(state, out)
     text = report(out)
     (state / "analysis" / "latest.json").write_text(json.dumps(out, indent=1, default=str))

@@ -85,3 +85,13 @@ Anything that needs attention is listed first in plain words and repeated in the
 These are suggestions only. The thresholds are under `pipeline:` in `config/analyst.yaml`. The overseer's
 end-of-day check now runs just before the analysis so the report includes it. The data is in
 `analysis/latest.json` under `pipeline`.
+
+## The research loop (added 4 Dec 2026)
+
+James asked that the research loop feed back into the main loop. The nightly autolab round
+(`research/autolab`, 1:32 AM UK) publishes `autolab/latest.json` and `autolab/forward.json` to the
+paper log; `tradebot.analyst.research` reads them into the report ("Research loop" section), the
+headlines (`RESEARCH:` lines, so they reach the evening email), `analysis/latest.json` under
+`research`, and the dashboard JSON under `research`. Any proposal is shown as "awaiting James":
+nothing in autolab/ changes the trading rules, which still move only through a PR he approves.
+A loop that has not published for more than 3 days is flagged.
