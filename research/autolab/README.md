@@ -1,0 +1,44 @@
+# Research loop ("autolab")
+
+A self-running loop that tests new strategy ideas on 10 years of Alpaca daily bars for every US stock
+(delisted names included) and only PROPOSES the ones that survive a strict referee. Nothing here places
+a trade or changes a rule. Promotion to paper or live is James's decision.
+
+## What happens in one round
+1. `data.py` downloads adjusted + raw daily bars (about 40 minutes, cached for a day).
+2. `run.py` takes every idea in `families.py` that is not yet in the ledger and puts it through the
+   gates in `controls.py`, in order: walk-forward (choose settings on past years, judge on the next year,
+   with a purge + embargo gap) -> 300+ test trades -> +0.5%/trade net -> positive in 4 of 5 test years ->
+   beats 95% of random-stock portfolios on the same days -> deflated Sharpe 0.95+ (deflated by every idea
+   tried project-wide) -> a ~£1k, 3-slot account makes money -> the locked final year (Dec 2025 on),
+   opened once per idea.
+3. `report.py` writes `reports/round-<date>.md`, `reports/scoreboard.md`, `reports/proposals.md` and
+   `reports/latest.json` (also copied to project files `autolab/reports/`).
+
+Costs in every test: IBKR Tiered ($0.0035/share, $0.35 minimum, plus exchange/clearing), $500 trades,
+0.05% slippage a side in liquid names (0.15% in the small tier), borrow on shorts.
+
+## Shadow log (the paper-data stage)
+`shadow.py` follows near misses listed in `ledger/shadow.json` on NEW data only, from the day they were
+added, and writes `reports/shadow.md`. It records signals and what they would have made. It sends no
+orders. This is how an idea with too few historic trades earns more evidence without re-testing history.
+
+## The ledger (`ledger/`)
+- `historic.json`: ideas and settings tested before the loop existed.
+- `trials.jsonl`: one line per setting ever tested by the loop.
+- `ideas.jsonl`: one line per idea with every gate result and the verdict.
+- `holdout_opens.jsonl`: every time the locked final year was opened (once per idea).
+An idea in the ledger is never re-run. A changed idea gets a new name and counts as a new idea.
+The ledger is mirrored to project files `autolab/ledger/` so a fresh clone can restore it.
+
+## Limits to know
+- Alpaca has no market-cap or profit history. "main" tier = $5+ and $20m+/day traded (a stand-in for
+  >$1bn); "small" = $3m-$20m/day, backtest only. A proposal must be checked against real caps.
+- Daily bars only: entries at the next open, stops checked on daily highs and lows.
+- Short ideas assume the stock can be borrowed at the stated rate; real borrow must be checked on paper.
+- New-listing dates come from a stock's first bar, so a renamed ticker can look like a new listing.
+- TJX is excluded everywhere.
+
+## Adding an idea
+Read `FAILED_ALREADY.md`, add a `Family` to `families.py` (a reason, a signal that uses only data up to
+that day's close, a grid of at most ~24 settings), add a test if the signal is tricky, run `run.py`.

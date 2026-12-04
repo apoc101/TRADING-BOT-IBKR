@@ -1,0 +1,79 @@
+"""Research loop: the simulator and the luck controls behave as documented."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "research" / "autolab"))
+
+import controls  # noqa: E402
+from engine import HOLDOUT_START, Market, Rule, events, fees_pct, simulate  # noqa: E402
+
+
+def market(T=400, N=30, seed=0, drift=0.0):
+    rng = np.random.default_rng(seed)
+    dates = pd.bdate_range("2017-01-02", periods=T)
+    c = 50 * np.exp(np.cumsum(rng.normal(drift, 0.02, (T, N)), axis=0))
+    o = np.vstack([c[:1], c[:-1]]) * (1 + rng.normal(0, 0.003, (T, N)))
+    h = np.maximum(o, c) * 1.01
+    l = np.minimum(o, c) * 0.99
+    f = lambda a: pd.DataFrame(a, index=dates, columns=[f"S{i}" for i in range(N)])
+    return Market({"open": f(o), "high": f(h), "low": f(l), "close": f(c),
+                   "volume": f(np.full((T, N), 2e6)), "rclose": f(c)})
+
+
+def test_entry_is_next_open_and_exit_is_close_of_last_day():
+    m = market()
+    tr = simulate(m, np.array([10]), np.array([3]), Rule(side=1, hold=5, slip=0))
+    assert tr["entry_date"][0] == m.dates[11]
+    assert np.isclose(tr["gross"][0], m.c[15, 3] / m.o[11, 3] - 1)
+    assert tr["net"][0] < tr["gross"][0]
+
+
+def test_gap_through_stop_fills_at_the_open():
+    m = market()
+    m.o[12, 3] = m.o[11, 3] * 0.80; m.l[12, 3] = m.o[12, 3] * 0.99
+    m.l[11, 3] = m.o[11, 3] * 0.99
+    tr = simulate(m, np.array([10]), np.array([3]), Rule(side=1, hold=5, stop=0.10, slip=0))
+    assert np.isclose(tr["gross"][0], -0.20)
+
+
+def test_short_profits_when_price_falls_and_pays_borrow():
+    m = market()
+    a = simulate(m, np.array([10]), np.array([3]), Rule(side=1, hold=5, slip=0))
+    b = simulate(m, np.array([10]), np.array([3]), Rule(side=-1, hold=5, slip=0, borrow=0.5))
+    assert np.isclose(a["gross"][0], -b["gross"][0])
+    assert (b["gross"][0] - b["net"][0]) > (a["gross"][0] - a["net"][0])
+
+
+def test_tiered_fees_minimum_bites_on_small_trades():
+    assert np.isclose(fees_pct(np.array([50.0]))[0], 2 * (0.35 + 0.0032 * 10) / 500 + 0.00003)
+
+
+def test_one_open_trade_per_stock_and_no_entries_in_the_locked_year():
+    m = market(T=2600)
+    sig = np.zeros((m.T, m.N), bool); sig[100:110, 0] = True; sig[-5:, 1] = True
+    ti, ni = events(m, sig, hold=5)
+    assert list(ti) == [100, 106]
+    assert (m.dates[ti + 1] < HOLDOUT_START).all()
+
+
+def test_luck_bar_rises_with_the_number_of_ideas():
+    assert controls.expected_max_z(100) > controls.expected_max_z(10) > 1
+    x = pd.Series(np.random.default_rng(1).normal(0.004, 0.03, 250))
+    assert controls.deflated_sharpe(x, 5) > controls.deflated_sharpe(x, 500)
+
+
+def test_noise_does_not_pass(tmp_path, monkeypatch):
+    """A coin-flip signal on driftless prices must stop at the pass mark."""
+    from families import Family
+    monkeypatch.setattr(controls, "LEDGER", tmp_path)
+    (tmp_path / "historic.json").write_text('{"studies": [{"ideas": 60, "variants": 26000}]}')
+    m = market(T=2500, N=60, seed=3)
+    rng = np.random.default_rng(5)
+    noise = rng.random((m.T, m.N)) < 0.02
+    fam = Family("noise", "coin flip", 1, {"hold": [3, 5, 10], "stop": [None, 0.1]}, lambda mk, t: noise)
+    r = controls.run_family(m, fam, "main", np.ones((m.T, m.N), bool), "2026-12-04")
+    assert r["verdict"] == "FAIL"
+    assert len((tmp_path / "trials.jsonl").read_text().splitlines()) == 6
