@@ -17,13 +17,18 @@ import gzip
 import io
 import json
 import sys
+import os
 import time
 import zipfile
 from pathlib import Path
 
 import requests
 
-UA = {"User-Agent": "tradebot-research/1.0 (personal research; noreply@github.com)", "Accept-Encoding": "gzip, deflate"}
+# SEC fair-access policy: say who you are, with a real contact address. It answers 403 to a made-up one
+# (seen 4 Dec 2026 with noreply@github.com), so the workflow passes the repo secret SEC_USER_AGENT,
+# e.g. "Your Name you@example.com".
+UA = {"User-Agent": os.environ.get("SEC_USER_AGENT") or "tradebot-research/1.0 (personal research; noreply@github.com)",
+      "Accept-Encoding": "gzip, deflate"}
 SEC = "https://www.sec.gov"
 
 

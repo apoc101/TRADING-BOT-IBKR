@@ -34,6 +34,8 @@ jobs:
       - run: pip install requests
 
       - name: Download and condense
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python research/news_history/sec_backfill.py --out out --work "$RUNNER_TEMP/sec" --from-year "${{ inputs.from_year }}" --only "${{ inputs.only }}"
 
       - name: Save to branch research-data
