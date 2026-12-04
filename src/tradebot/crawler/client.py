@@ -20,7 +20,7 @@ EXPECTED = {
     "signals": ["signals", "next_after", "more"],
     "signal": ["id", "ticker", "type", "label", "title", "url", "source", "trust", "first_seen_at", "age_minutes",
                "context_7d", "shares_outstanding", "float_bucket", "warnings", "data", "market_cap", "large_cap",
-               "last_close", "avg_volume", "next_earnings"],
+               "last_close", "avg_volume", "next_earnings", "weight", "confirmed"],
     "watchlist": ["date", "count", "items"],
     "watch_item": ["ticker", "score", "shares", "bucket", "catalysts", "move", "flags"],
     "market": ["regime", "indexes", "movers_today"],

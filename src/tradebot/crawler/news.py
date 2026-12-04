@@ -82,8 +82,23 @@ def earnings(root: Path, now: pd.Timestamp) -> dict:
     return dict(dates_ok=ok, by_symbol=by)
 
 
+def weak(s: dict) -> str | None:
+    """Why a signal says little about this stock, or None. BOT_API.md says to weigh these near zero or lower."""
+    d = s.get("data") if isinstance(s.get("data"), dict) else {}
+    if d.get("roundup"):
+        return "roundup"            # a "stocks moving" story that tags more than five tickers
+    if d.get("matched_by") == "name":
+        return "name match"         # the company is only named in someone else's press release
+    return None
+
+
 def tags(root: Path, now: pd.Timestamp, symbols=None) -> dict[str, dict]:
-    """Per symbol: signals in the last 24 hours and 7 days, labels, warnings and the newest headline."""
+    """Per symbol: signals in the last 24 hours and 7 days, labels, warnings and the newest headline.
+
+    Roundup stories and name-only matches are counted apart (weak_24h) and never set the labels or the
+    headline. A trading halt in the last 24 hours is flagged (halted_24h; news_halt for news or
+    regulatory halts). `confirmed` is true when a press release was backed by an SEC filing.
+    """
     want = None if symbols is None else set(symbols)
     day_ago = now - pd.Timedelta(hours=24)
     out: dict[str, dict] = {}
@@ -91,9 +106,18 @@ def tags(root: Path, now: pd.Timestamp, symbols=None) -> dict[str, dict]:
         sym = s.get("ticker")
         if not sym or (want is not None and sym not in want):
             continue
-        t = out.setdefault(sym, dict(n_24h=0, n_7d=0, labels=[], warnings=[], latest=None, latest_at=None, latest_url=None))
-        t["n_7d"] += 1
+        t = out.setdefault(sym, dict(n_24h=0, n_7d=0, weak_24h=0, labels=[], warnings=[], halted_24h=False, news_halt=False,
+                                     confirmed=False, latest=None, latest_at=None, latest_url=None))
         recent = pd.Timestamp(s["first_seen_at"]) >= day_ago
+        if weak(s):
+            t["weak_24h"] += int(recent)
+            continue
+        t["n_7d"] += 1
+        if recent and s.get("type") == "trading-halt":
+            t["halted_24h"] = True
+            t["news_halt"] = t["news_halt"] or bool((s.get("data") or {}).get("news_halt"))
+        if recent and s.get("confirmed"):
+            t["confirmed"] = True
         if recent:
             t["n_24h"] += 1
             if s.get("label") and s["label"] not in t["labels"]:

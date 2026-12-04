@@ -327,6 +327,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                               if "news_24h" in sv.columns else {}),
                            # trading days are not counted: calendar days to the next earnings date the crawler holds
                            **(dict(ed=int(r.earnings_in_days)) if "earnings_in_days" in sv.columns and pd.notna(r.earnings_in_days) else {}),
+                           **(dict(h=True) if "halted_24h" in sv.columns and _txt(r.halted_24h) == "yes" else {}),
                            # the trader's own opportunity label ("1 reclaimed with a high score", ...) and distance back to VWAP
                            **(dict(op=None if pd.isna(r.opportunity) or not str(r.opportunity).strip() else str(r.opportunity),
                                    tr=num(r.to_reclaim_pct)) if has_op else {}))
@@ -396,7 +397,8 @@ def news_block(state: Path, now: pd.Timestamp, universe: set, excluded=()) -> di
         slim_sig = lambda s: dict(at=s.get("first_seen_at"), s=s.get("ticker"), label=s.get("label") or s.get("type"),  # noqa: E731
                                   title=_txt(s.get("title"))[:160], url=s.get("url"), source=s.get("source"), trust=s.get("trust"),
                                   fb=s.get("float_bucket"), warn=s.get("warnings") or [], lc=s.get("large_cap"),
-                                  cap=s.get("market_cap"), ins=s.get("insider"),
+                                  cap=s.get("market_cap"), ins=s.get("insider"), weak=cn.weak(s), conf=bool(s.get("confirmed")),
+                                  halt=(s.get("data") or {}).get("reason") if s.get("type") == "trading-halt" else None,
                                   first=(s.get("context_7d") or {}).get("first_in_7d"), ours=s.get("ticker") in universe)
         tags = cn.tags(root, utc, universe)
         h, m, th, wl, oc = (j.get(k) or {} for k in ("health", "market", "themes", "watchlist", "outcomes"))
@@ -422,11 +424,13 @@ def news_block(state: Path, now: pd.Timestamp, universe: set, excluded=()) -> di
                 for i in (wl.get("items") or [])[:25]]) if wl else None,
             outcomes=dict(days=oc.get("days"), at=j.get("outcomes_at"), by_label=(oc.get("by_label") or [])[:25],
                           # close-to-close results for $1bn+ companies: the bot's own kind of stock
-                          daily_large=[o for o in (oc.get("daily_by_label") or []) if o.get("size") == "large"][:25]) if oc else None,
+                          daily_large=[o for o in (oc.get("daily_by_label") or []) if o.get("size") == "large"][:25],
+                          # the same close-to-close measure grouped by how reliable the source is (high, medium, low)
+                          daily_trust=(oc.get("daily_by_trust") or [])[:6]) if oc else None,
             signals=[slim_sig(s) for s in sigs[-120:]][::-1], signals_3d=len(sigs),
             # the bot's own stocks (the scored universe) that the crawler has news on
-            ours=[dict(s=k, **{x: v[x] for x in ("n_24h", "n_7d", "labels", "warnings", "latest", "latest_at", "latest_url")})
-                  for k, v in sorted(tags.items(), key=lambda kv: (-kv[1]["n_24h"], -kv[1]["n_7d"])) if k not in set(excluded)][:60])
+            ours=[dict(s=k, **{x: v[x] for x in ("n_24h", "n_7d", "labels", "warnings", "latest", "latest_at", "latest_url", "weak_24h", "halted_24h", "confirmed")})
+                  for k, v in sorted(tags.items(), key=lambda kv: (-kv[1]["n_24h"], -kv[1]["n_7d"])) if k not in set(excluded) and v["n_7d"]][:60])
     except Exception as e:  # noqa: BLE001 - the dashboard must never break on the news feed
         return dict(error=f"{type(e).__name__}: {e}"[:200])
 

@@ -226,7 +226,8 @@ class Trader:
         n, t = self.news(), self.news()["tags"].get(sym)
         note = dict(feed_ok=bool(n["feed"].get("ok")), n_24h=t["n_24h"] if t else 0, n_7d=t["n_7d"] if t else 0)
         if t:
-            note.update(labels=t["labels"], warnings=t["warnings"], latest=t["latest"])
+            note.update(labels=t["labels"], warnings=t["warnings"], latest=t["latest"], weak_24h=t["weak_24h"],
+                        halted_24h=t["halted_24h"], news_halt=t["news_halt"], confirmed=t["confirmed"])
         # the next earnings date on record; with earnings_dates_ok false, "none" is not proof there is none
         e = n["earnings"]
         note.update(earnings_dates_ok=e["dates_ok"], next_earnings=e["by_symbol"].get(sym))
@@ -435,7 +436,8 @@ class Trader:
                              news_24h=tags[sym]["n_24h"] if sym in tags else 0,
                              news_labels="; ".join(tags[sym]["labels"]) if sym in tags else "",
                              news_warnings="; ".join(tags[sym]["warnings"]) if sym in tags else "",
-                             earnings_in_days=earn[sym]["days_away"] if sym in earn else None))
+                             earnings_in_days=earn[sym]["days_away"] if sym in earn else None,
+                             halted_24h="yes" if sym in tags and tags[sym]["halted_24h"] else ""))
         df = pd.DataFrame(rows)
         if df.empty:
             return
