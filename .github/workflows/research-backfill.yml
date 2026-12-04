@@ -1,0 +1,50 @@
+# One-off research download: SEC 8-K filings, insider buys and sells, and shares outstanding, for the
+# news lab's history (docs/news-lab.md). Run by hand. Results go to the branch research-data.
+# Runs here because sec.gov is not reachable from the cloud sessions.
+name: Research backfill (SEC history)
+
+on:
+  workflow_dispatch:
+    inputs:
+      from_year:
+        description: "First year to keep"
+        default: "2015"
+      only:
+        description: "Which parts: 8k,insider,shares"
+        default: "8k,insider,shares"
+
+concurrency:
+  group: research-backfill
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install requests
+
+      - name: Download and condense
+        run: python research/news_history/sec_backfill.py --out out --work "$RUNNER_TEMP/sec" --from-year "${{ inputs.from_year }}" --only "${{ inputs.only }}"
+
+      - name: Save to branch research-data
+        run: |
+          ls -la out
+          git fetch --depth 1 origin research-data && git worktree add -B research-data rd FETCH_HEAD || git worktree add --orphan -b research-data rd
+          mkdir -p rd/sec
+          cp out/* rd/sec/
+          cd rd
+          git config user.name "research-backfill"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "SEC history $(date -u '+%Y-%m-%d %H:%M') UTC" || echo "nothing new"
+          git push -q origin research-data
