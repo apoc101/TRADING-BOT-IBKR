@@ -16,6 +16,7 @@ Before adding a Family, check this list and `ledger/ideas.jsonl`.
 | JEM-style micro-float spikes, buying momentum spikes | FAIL | jem-momentum/ |
 | EMA retests (5m to daily, EMA 9-200) | FAIL | research/ema_retest |
 | Smart-money / ICT (fair value gaps, sweeps, order blocks, checklist) | FAIL | backtesting-data/2026-12-04 smart money patterns |
+| Buying the extended-hours volume surge on low-share-count stocks (EVRL-style frenzy) | FAIL (-5 to -7%/trade, 3,673 triggers) | research/movers (movers lab) |
 | Short after a squeeze (3x run, 3 days no new high, 10-day hold) | PASS, on paper | research/squeeze, src/tradebot/squeeze |
 
 Lessons carried into the loop:

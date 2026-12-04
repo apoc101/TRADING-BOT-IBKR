@@ -37,9 +37,9 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
   - Signal ledger: 0 reclaim signal(s) recorded today, 2 in all.
   - Live vs history: too few (0 live shadow signals of the current rule; judging needs 20).
-- Crawler news, 2026-12-02, 2026-12-03, 2026-12-04: news 318, other news 216, insider sell 150, volatility pause 148, sec-8k 115, legal 93, sec-6k 84, mover 25% 54, mover 10% 29, dividend 27, other halt 26, earnings 22
+- Crawler news, 2026-12-02, 2026-12-03, 2026-12-04: news 327, other news 225, volatility pause 163, insider sell 156, sec-8k 116, legal 95, sec-6k 85, mover 25% 59, mover 10% 35, dividend 28, other halt 27, earnings 22
 
 ## Past research to read before choosing ideas
-- Vault: /mnt/project-files/obsidian-vault-seed (22 notes)
+- Vault: /mnt/project-files/obsidian-vault-seed (23 notes)
 - Earlier backtests (project files backtesting-data/): 2026-11-24 alpaca intraday candidate; 2026-11-25 axiom retest; 2026-12-01 axiom momentum retest; 2026-12-02 rsi fear greed; 2026-12-02 stat arb; 2026-12-02 tsmom; 2026-12-02 vol arb; 2026-12-02 weekly target; 2026-12-03 ema retest; 2026-12-04 news history; 2026-12-04 smart money patterns; raw-alpaca-bars
 - `FAILED_ALREADY.md`, `reports/scoreboard.md`, `reports/forward.md`, `ledger/idea_backlog.jsonl`

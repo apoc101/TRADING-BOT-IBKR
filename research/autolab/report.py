@@ -30,9 +30,10 @@ def write_reports(today, done):
     OUT.mkdir(exist_ok=True)
     ideas = _rows("ideas.jsonl")
     c = counts()
-    tally = (f"Project-wide count: {c['historic_ideas'] + c['loop_ideas']} ideas and about "
-             f"{c['historic_variants'] + c['loop_variants']:,} settings tested "
-             f"({c['loop_ideas']} ideas / {c['loop_variants']} settings by this loop).")
+    tally = (f"Project-wide count: {c['historic_ideas'] + c['external_ideas'] + c['loop_ideas']} ideas and about "
+             f"{c['historic_variants'] + c['external_variants'] + c['loop_variants']:,} settings tested "
+             f"({c['loop_ideas']} ideas / {c['loop_variants']} settings by this loop, "
+             f"{c['external_ideas']} / {c['external_variants']} by other threads' studies).")
     if not done:
         prev = OUT / "latest.json"
         if prev.exists():
@@ -67,7 +68,15 @@ def write_reports(today, done):
           "judged, but the final year had too few trades. Neither is traded until James approves.", ""]
     pb += ([HEAD] + [line(r) for r in props]) if props else ["None yet."]
     (OUT / "proposals.md").write_text("\n".join(pb) + "\n")
-    latest = {"updated": today, "counts": c, "pass_mark": PASS,
+    n_all = c["historic_ideas"] + c["external_ideas"] + c["loop_ideas"]
+    rnd = done if done else done_rows
+    if props:
+        headline = (f"RESEARCH: {len(props)} idea(s) awaiting James: "
+                    + ", ".join(f"{r['family']} ({r['tier']}, {r['verdict']})" for r in props))
+    else:
+        headline = (f"RESEARCH: no idea has passed yet ({n_all} tested project-wide). "
+                    + (f"Last round {len(rnd)} tested, best {max(rnd, key=lambda r: r.get('oos_net') or -9)['family']}." if rnd else ""))
+    latest = {"updated": today, "headline": headline, "counts": c, "pass_mark": PASS,
               "round": [{k: r.get(k) for k in ("family", "tier", "verdict", "oos_trades", "oos_net", "failed_at")} for r in done] if done else done_rows,
               "proposals": [{k: r.get(k) for k in ("family", "tier", "verdict", "idea", "picks", "oos_trades", "oos_net",
                                                     "random_net", "dsr", "account", "holdout", "by_year")} for r in props]}

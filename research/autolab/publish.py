@@ -1,0 +1,55 @@
+"""Publish the loop's results where the rest of the pipeline reads: branch `paper-log`, folder `autolab/`.
+
+The nightly reviewer, the dashboard and the emails all read `paper-log`, so this is how research results
+reach the main loop. Only the `autolab/` folder is written; nothing the bots use is touched. Runs at the
+end of each round (1:32 AM UK, outside the bots' hours) and retries on a push race.
+"""
+from __future__ import annotations
+
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+from controls import HERE
+
+REPO = HERE.parents[1]
+FILES = ("latest.json", "scoreboard.md", "proposals.md", "forward.md", "forward.json", "context.md", "context.json")
+
+
+def _run(*args, cwd):
+    return subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=180)
+
+
+def publish(today: str) -> bool:
+    reports = HERE / "reports"
+    rounds = sorted(reports.glob("round-*.md"))
+    with tempfile.TemporaryDirectory() as tmp:
+        wt = Path(tmp) / "paper-log"
+        for attempt in range(4):
+            _run("git", "fetch", "-q", "origin", "paper-log", cwd=REPO)
+            if wt.exists():
+                _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO)
+            r = _run("git", "worktree", "add", "-q", "--detach", str(wt), "FETCH_HEAD", cwd=REPO)
+            if r.returncode:
+                print("publish: cannot check out paper-log:", r.stderr.strip()); return False
+            dst = wt / "autolab"
+            dst.mkdir(exist_ok=True)
+            for name in FILES:
+                if (reports / name).exists():
+                    shutil.copy(reports / name, dst / name)
+            if rounds:
+                shutil.copy(rounds[-1], dst / "last_round.md")
+            _run("git", "add", "autolab", cwd=wt)
+            if not _run("git", "status", "--porcelain", cwd=wt).stdout.strip():
+                print("publish: nothing changed"); _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO); return True
+            _run("git", "-c", "user.name=research-loop", "-c", "user.email=research-loop@users.noreply.github.com",
+                 "commit", "-q", "-m", f"Research loop results {today}", cwd=wt)
+            r = _run("git", "push", "-q", "origin", "HEAD:paper-log", cwd=wt)
+            _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO)
+            if r.returncode == 0:
+                print("publish: results pushed to paper-log/autolab/"); return True
+            time.sleep(5 * (attempt + 1))
+    print("publish: push to paper-log failed after retries")
+    return False

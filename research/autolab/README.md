@@ -12,7 +12,9 @@ a trade or changes a rule. Promotion to paper or live is James's decision.
    beats 95% of random-stock portfolios on the same days -> deflated Sharpe 0.95+ (deflated by every idea
    tried project-wide) -> a ~£1k, 3-slot account makes money -> the locked final year (Dec 2025 on),
    opened once per idea.
-3. `report.py` writes `reports/round-<date>.md`, `reports/scoreboard.md`, `reports/proposals.md` and
+3. `publish.py` pushes the results to branch `paper-log`, folder `autolab/`, where the nightly reviewer,
+   dashboard and emails read (only that folder is written).
+4. `report.py` writes `reports/round-<date>.md`, `reports/scoreboard.md`, `reports/proposals.md` and
    `reports/latest.json` (also copied to project files `autolab/reports/`).
 
 Costs in every test: IBKR Tiered ($0.0035/share, $0.35 minimum, plus exchange/clearing), $500 trades,
@@ -34,6 +36,8 @@ Where ideas come from and what happened to each: web research, forums, James, th
 
 ## The ledger (`ledger/`)
 - `historic.json`: ideas and settings tested before the loop existed.
+- `external.json`: other threads' ledgers that use the same gates (the news and filing study); their ideas
+  count toward the luck bar too.
 - `trials.jsonl`: one line per setting ever tested by the loop.
 - `ideas.jsonl`: one line per idea with every gate result and the verdict.
 - `holdout_opens.jsonl`: every time the locked final year was opened (once per idea).
@@ -51,3 +55,8 @@ The ledger is mirrored to project files `autolab/ledger/` so a fresh clone can r
 ## Adding an idea
 Read `FAILED_ALREADY.md`, add a `Family` to `families.py` (a reason, a signal that uses only data up to
 that day's close, a grid of at most ~24 settings), add a test if the signal is tricky, run `run.py`.
+
+## Contract with the nightly reviewer
+`src/tradebot/analyst/research.py` (pipeline thread) reads `paper-log/autolab/latest.json` (`updated`, `headline`,
+`proposals[]` with `family`, `tier`, `oos_trades`, `oos_net`) and `forward.json` (`near_miss`, `backtest_net`,
+`closed_trades`, `net`, `signals_on_latest_day`). Do not rename these without telling that thread.

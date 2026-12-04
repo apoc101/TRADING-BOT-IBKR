@@ -24,11 +24,14 @@ Each night:
    anything tricky. Run `python -m pytest tests/test_autolab.py -q`, then `python research/autolab/run.py`.
 4. Do not edit `controls.py` gates, `PASS`, `HOLDOUT_START` or ledger lines to change a verdict. Harness
    bugs are fixed in their own commit, with affected ledger lines moved to `ledger/void/` and explained.
-5. Commit ledger + reports + code, push the branch, open or update one PR per round.
-6. Report in the thread only when there is something James needs: a PROPOSE or WATCH verdict, a near miss in
+5. `run.py` publishes results to branch `paper-log`, folder `autolab/` (the nightly reviewer, dashboard and
+   emails read it from there). Check the log line "publish: results pushed".
+6. Commit ledger + reports + code, push the branch, open or update one PR per round.
+7. Report in the thread only when there is something James needs: a PROPOSE or WATCH verdict, anything genuinely useful (for example a near miss that keeps
+   working on new data, or a finding that changes how a live bot should be run), a near miss in
    the forward log reaching 30 closed trades, or the weekly summary (Fridays). Otherwise update the checklist only.
    Send PROPOSE/WATCH results and the path `autolab/reports/latest.json` to the thread
    "Build out the multi-bot pipeline" (it owns the nightly reviewer and the news lab; do not edit
    `src/tradebot/newslab` or `src/tradebot/analyst` from here).
-7. Never place orders, never change live configs under `config/`, never use GitHub Actions for compute.
+8. Never place orders, never change live configs under `config/`, never use GitHub Actions for compute.
    Promotion to paper or live is James's decision.
