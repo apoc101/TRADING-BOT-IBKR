@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-04T14:17:23.988046+00:00",
+ "generated_at": "2026-12-04T14:18:15.741469+00:00",
  "log_day": "2026-12-04",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 47352428819,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2026-12-04T14:17:50Z",
+    "updated_at": "2026-12-04T14:17:55Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47352428819"
+   },
+   {
     "id": 47352267278,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-04T14:16:56Z",
-    "updated_at": "2026-12-04T14:17:05Z",
+    "updated_at": "2026-12-04T14:17:30Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47352267278"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-03T18:46:56Z",
     "updated_at": "2026-12-03T18:47:32Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47177665870"
-   },
-   {
-    "id": 47174849964,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-03T18:31:56Z",
-    "updated_at": "2026-12-03T18:32:29Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/47174849964"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -1200,7 +1200,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-04T14:17:19.813814+00:00",
+  "fetched_at": "2026-12-04T14:18:11.741806+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -1214,22 +1214,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 7
+     "age": 8
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 13
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 9
+     "age": 10
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 10
+     "age": 11
     }
    ],
    "supporting": [
@@ -2173,6 +2173,65 @@
    "daily_trust": []
   },
   "signals": [
+   {
+    "at": "2026-12-04T14:17:26.247Z",
+    "s": "INOD",
+    "label": "legal",
+    "title": "INOD Stock Alert: Hagens Berman Reminds Innodata Inc. (NASDAQ: INOD) Investors of February 1, 2027 Lead Plaintiff Deadline in Securities Fraud Class Action",
+    "url": "https://www.prnewswire.com/news-releases/inod-stock-alert-hagens-berman-reminds-innodata-inc-nasdaq-inod-investors-of-february-1-2027-lead-plaintiff-deadline-in-securities-fraud-class-action-302957582.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1139404232,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T14:17:26.247Z",
+    "s": "INTC",
+    "label": "legal",
+    "title": "INTC INVESTOR ALERT: Intel Corporation Investors with Substantial Losses Encouraged to Contact Hagens Berman Before Jan. 12th Deadline in Securities Class Actio",
+    "url": "https://www.prnewswire.com/news-releases/intc-investor-alert-intel-corporation-investors-with-substantial-losses-encouraged-to-contact-hagens-berman-before-jan-12th-deadline-in-securities-class-action-302957568.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 321557500000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-04T14:17:26.247Z",
+    "s": "RETO",
+    "label": "offering",
+    "title": "ReTo Eco-Solutions, Inc. Announces Pricing of $10 Million Registered Direct Offering",
+    "url": "https://www.prnewswire.com/news-releases/reto-eco-solutions-inc-announces-pricing-of-10-million-registered-direct-offering-302958016.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": null,
+    "warn": [
+     "offering"
+    ],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-04T14:16:26.332Z",
     "s": "DRK",
@@ -4413,66 +4472,9 @@
     "halt": null,
     "first": true,
     "ours": false
-   },
-   {
-    "at": "2026-12-04T13:20:26.221Z",
-    "s": "WQEY",
-    "label": "product-launch",
-    "title": "WISeQey Launches CertifyID PKI Core to Take Post-Quantum Trust Infrastructure to Market as U.S. Agencies, Cloudflare and Google Chrome Accelerate the Retirement",
-    "url": "https://www.stocktitan.net/news/WQEY/wi-se-qey-launches-certify-id-pki-core-to-take-post-quantum-trust-hfhxv1fxw6lf.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T13:20:26.221Z",
-    "s": "ZWS",
-    "label": "recognition",
-    "title": "Zurn Elkay Water Solutions Named No. 37 of 600 on Newsweek\u2019s 2027 List of America\u2019s Most Responsible Companies",
-    "url": "https://www.stocktitan.net/news/ZWS/zurn-elkay-water-solutions-named-no-37-of-600-on-newsweek-s-2027-tkgqa669u4sf.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-04T13:20:26.221Z",
-    "s": "WY",
-    "label": "other news",
-    "title": "Weyerhaeuser Provides Updates on Timberlands Portfolio Optimization Actions & Fourth Quarter Operations",
-    "url": "https://www.stocktitan.net/news/WY/weyerhaeuser-provides-updates-on-timberlands-portfolio-optimization-lhumdcwyso4b.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
    }
   ],
-  "signals_3d": 1488,
+  "signals_3d": 1491,
   "ours": []
  }
 }
