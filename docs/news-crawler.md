@@ -25,6 +25,9 @@ no news history to test against yet, so the first step is to collect.
    low-float watchlist, latest signals, how past signals did), and a small "news" tag beside any
    scanned stock with news in the last day.
 
+   Weak signals are counted apart and never set the kind or the headline: Benzinga roundup stories
+   (`data.roundup`) and stocks only named in another company's release (`data.matched_by: "name"`).
+   A trading halt in the last 24 hours and "backed by an SEC filing" (`confirmed`) are noted too.
 4. **Earnings dates.** Every three hours it reads the crawler's upcoming earnings dates for the
    bot's stocks. The next date is saved with every buy or skip (with whether the crawler's
    calendar was complete at the time), shown on the News page, and tagged on the Scanner when it
@@ -45,6 +48,14 @@ Without it the bot runs exactly as before and the News page says the token is mi
 Then run the **Crawler smoke test** workflow once. It calls every endpoint and lists any field
 `BOT_API.md` promises that the live feed does not send. The same check runs on every pass and shows
 on the News page.
+
+## Who scores what
+
+Agreed with the crawler project on 4 December 2026 (see "Who scores what" in `BOT_API.md`): the
+trading bots own the trading score, built on this side from the raw fields. The crawler's own
+`score` and `weight` only rank James's daily research note, so the bot stores them but treats
+them as one optional input at most. `POST /api/bot/weights` (the reviewer handing back what it
+learned, with its own `WEIGHTS_TOKEN`) is optional and is not used yet.
 
 ## Not done yet, and why
 

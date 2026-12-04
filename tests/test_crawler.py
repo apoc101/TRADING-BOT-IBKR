@@ -14,7 +14,7 @@ def sig(i, ticker, mins_ago, label="fda", warnings=()):
     return dict(id=i, ticker=ticker, type="press-release", label=label, title=f"{ticker} headline {i}", url="https://example.com/x",
                 source="wire", trust="high", first_seen_at=at, age_minutes=mins_ago, context_7d=dict(signals=1, first_in_7d=True),
                 shares_outstanding=5e6, float_bucket="under 10M", warnings=list(warnings), data={}, market_cap=None,
-                large_cap=None, last_close=None, avg_volume=None, next_earnings=None, insider=None)
+                large_cap=None, last_close=None, avg_volume=None, next_earnings=None, insider=None, weight=None, confirmed=False)
 
 
 class Resp:
@@ -154,3 +154,16 @@ def test_earnings_dates_and_whether_they_can_be_trusted(tmp_path):
     one_pass(tmp_path / "b", crawler(FakeHttp([sig(1, "AAPL", 5)], earnings_ok=False)), NOW, universe=["AAPL"])
     assert news.earnings(tmp_path / "b" / "crawler", NOW)["dates_ok"] is False              # a missing date proves nothing
     assert news.earnings(tmp_path / "none", NOW) == dict(dates_ok=False, by_symbol={})
+
+
+def test_roundups_and_name_matches_are_counted_apart_and_halts_are_flagged(tmp_path):
+    a, b, c, d = sig(1, "AAPL", 50, label="earnings"), sig(2, "AAPL", 40, label="other news"), sig(3, "AAPL", 30), sig(4, "AAPL", 20, label="halt")
+    b.update(type="news", data=dict(roundup=True))            # "stocks moving" list
+    c["data"] = dict(matched_by="name")                       # only named in another company's release
+    d.update(type="trading-halt", data=dict(news_halt=True, reason="News pending"))
+    a["confirmed"] = True
+    one_pass(tmp_path, crawler(FakeHttp([a, b, c, d])), NOW)
+    t = news.tags(tmp_path / "crawler", NOW)["AAPL"]
+    assert (t["n_24h"], t["n_7d"], t["weak_24h"]) == (2, 2, 2) and t["labels"] == ["earnings", "halt"]
+    assert t["halted_24h"] and t["news_halt"] and t["confirmed"] and t["latest"] == "AAPL headline 4"
+    assert [news.weak(x) for x in (a, b, c)] == [None, "roundup", "name match"]
