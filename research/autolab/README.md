@@ -55,3 +55,8 @@ The ledger is mirrored to project files `autolab/ledger/` so a fresh clone can r
 ## Adding an idea
 Read `FAILED_ALREADY.md`, add a `Family` to `families.py` (a reason, a signal that uses only data up to
 that day's close, a grid of at most ~24 settings), add a test if the signal is tricky, run `run.py`.
+
+## Contract with the nightly reviewer
+`src/tradebot/analyst/research.py` (pipeline thread) reads `paper-log/autolab/latest.json` (`updated`, `headline`,
+`proposals[]` with `family`, `tier`, `oos_trades`, `oos_net`) and `forward.json` (`near_miss`, `backtest_net`,
+`closed_trades`, `net`, `signals_on_latest_day`). Do not rename these without telling that thread.
