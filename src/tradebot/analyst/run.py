@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from tradebot.analyst import learn, pipeline, research, shadow
+from tradebot.analyst import feeds, learn, pipeline, research, shadow
 from tradebot.config import load_rulebook
 
 NY = "America/New_York"
@@ -246,6 +246,10 @@ def report(a: dict) -> str:
         out += [""] + news_lines(a["news_lab"])
     if a.get("research"):
         out += [""] + research.report_lines(a["research"])
+    if a.get("shadow_strategies"):
+        out += [""] + feeds.shadow_report_lines(a["shadow_strategies"])
+    if a.get("daily_review"):
+        out += [""] + feeds.daily_report_lines(a["daily_review"])
     out += ["", f"## Signal ledger: {led['total']} reclaim signals recorded over {led.get('days', 0)} days", "",
             "Every reclaim at any score, replayed with the bot's exits and costs, next to a random stock bought at the same time.", ""]
     if led["today"]:
@@ -377,8 +381,11 @@ def main() -> int:
     except ValueError:
         out["news_lab"] = None
     out["research"] = research.review(state)                            # the nightly research loop (research/autolab)
+    out["shadow_strategies"] = feeds.shadow_review(state)               # research near misses on live data (pipeline/shadow.py)
+    out["daily_review"] = feeds.daily_review(state)                     # weekly patterns loop (daily_review/ on the paper log)
     out["headlines"] = (headlines(out) + [f"PIPELINE: {x}" for x in out["pipeline"]["suggestions"]]
-                        + research.headlines(out["research"]) + notes)
+                        + research.headlines(out["research"]) + feeds.shadow_headlines(out["shadow_strategies"])
+                        + feeds.daily_headlines(out["daily_review"]) + notes)
     out["proposals"] = update_proposals(state, out)
     text = report(out)
     (state / "analysis" / "latest.json").write_text(json.dumps(out, indent=1, default=str))

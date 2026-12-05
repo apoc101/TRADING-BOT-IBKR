@@ -17,9 +17,11 @@ from typing import Callable
 import numpy as np
 
 np.seterr(divide="ignore", invalid="ignore")
+import warnings
+warnings.filterwarnings("ignore", message="Mean of empty slice")
 import pandas as pd
 
-from engine import Market, Rule
+from engine import DATA_START, Market, Rule
 
 SLIP = {"main": 0.0005, "small": 0.0015}
 
@@ -183,6 +185,432 @@ def s_lockup(mkt, tier, lead, lock):
     return tier_mask(mkt, tier) & sig
 
 
+def s_extension(mkt, tier, jump, run):
+    """A +`jump` day on 2x volume when the stock is already up `run` over 20 days (late-stage chase)."""
+    c20 = mkt.df["close"].shift(20).to_numpy("float64")
+    return (tier_mask(mkt, tier) & (_with(day_ret(mkt)) >= jump) & (_with(vol_ratio(mkt)) >= 2)
+            & (_with(mkt.c / c20 - 1) >= run))
+
+
+def s_coil_breakout(mkt, tier, vr):
+    """Volatility coil then breakout: 20-day band width near its 1-year low yesterday, today closes above the
+    prior 20-day high on heavy volume."""
+    def width():
+        c = mkt.df["close"]
+        w = (c.rolling(20, min_periods=15).std() / c.rolling(20, min_periods=15).mean())
+        lo = w.rolling(250, min_periods=120).min()
+        return ((w <= lo * 1.15).shift(1).fillna(False)).to_numpy(bool)
+    coiled = _memo(mkt, "coil", width)
+    hi20 = roll(mkt, "high", 20, "max", shift=1)
+    return tier_mask(mkt, tier) & coiled & (mkt.c > hi20) & (_with(vol_ratio(mkt)) >= vr)
+
+
+def s_first_new_high(mkt, tier, vr, gap_days):
+    """First close at a 1-year high after `gap_days` sessions without one, on heavy volume (anchoring to the old high)."""
+    def f(g):
+        hi = mkt.df["close"].rolling(252, min_periods=200).max()
+        at_high = (mkt.df["close"] >= hi)
+        prior = at_high.shift(1).rolling(g, min_periods=g).max()
+        return (at_high & (prior == 0)).to_numpy(bool)
+    first = _memo(mkt, ("fnh", gap_days), lambda: f(gap_days))
+    return tier_mask(mkt, tier) & first & (_with(vol_ratio(mkt)) >= vr)
+
+
+def s_new_low(mkt, tier, d, vr):
+    """Close at a 1-year low after a fall of `d`+ on `vr`x volume (capitulation at the low)."""
+    lo252 = roll(mkt, "low", 252, "min")
+    return (tier_mask(mkt, tier) & (mkt.l <= lo252 * 1.0001) & (_with(day_ret(mkt)) <= -d)
+            & (_with(vol_ratio(mkt)) >= vr) & (mkt.c > mkt.l))
+
+
+def s_tax_loss(mkt, tier, fall, days_before):
+    """`days_before` trading days before the last session of the year: stocks down `fall`+ over the past year
+    (tax-loss selling pressure ends with the year)."""
+    c252 = mkt.df["close"].shift(250).to_numpy("float64")
+    yr = mkt.dates.year
+    last = np.array([i for i in range(mkt.T - 1) if yr[i + 1] != yr[i]])     # last session of each year
+    rows = last - days_before
+    sig = np.zeros((mkt.T, mkt.N), dtype=bool)
+    sig[rows[rows >= 0]] = True
+    return tier_mask(mkt, tier) & sig & (_with(mkt.c / c252 - 1) <= -fall)
+
+
+class OvernightLong(Family):
+    """Buy at the close, sell at the next open (overnight drift in high-attention stocks)."""
+
+    def _pool(self, mkt, tier, p):
+        def build():
+            nxt_o = np.vstack([mkt.o[1:], np.full((1, mkt.N), np.nan)])
+            cond = (tier_mask(mkt, tier) & (_with(day_ret(mkt)) >= p["up"]) & (_with(range_pos(mkt)) >= 0.8)
+                    & (_with(vol_ratio(mkt)) >= p["vr"]) & np.isfinite(nxt_o))
+            ti, ni = np.nonzero(cond)
+            gross = nxt_o[ti, ni] / mkt.c[ti, ni] - 1
+            from engine import fees_pct
+            raw = mkt.rc[ti, ni]
+            net = gross - fees_pct(np.where(np.isfinite(raw) & (raw > 0), raw, mkt.c[ti, ni])) - 2 * SLIP[tier]
+            return pd.DataFrame({"ti": ti, "ni": ni, "entry_date": mkt.dates[ti], "sym": mkt.cols[ni],
+                                 "gross": gross, "net": net, "days": 0.5})
+        return _memo(mkt, ("overnight", tier, p["up"], p["vr"]), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        lo = lo or DATA_START
+        return df[(df["entry_date"] >= lo) & (df["entry_date"] < hi)].reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        """Same days, random stocks from the same tier, same close-to-open hold."""
+        nxt_o = np.vstack([mkt.o[1:], np.full((1, mkt.N), np.nan)])
+        r = nxt_o / mkt.c - 1
+        mask = tier_mask(mkt, tier) & np.isfinite(r)
+        need = grp.groupby("ti").size()
+        rng = np.random.default_rng(13)
+        cost = float((grp["gross"] - grp["net"]).mean())
+        out = np.empty(draws)
+        for d in range(draws):
+            vals = []
+            for t, n in need.items():
+                pool = np.nonzero(mask[t])[0]
+                if len(pool):
+                    vals.append(r[t, rng.choice(pool, size=min(n, len(pool)), replace=False)])
+            out[d] = np.concatenate(vals).mean() - cost if vals else np.nan
+        return out
+
+
+def _month_ends(mkt):
+    m = mkt.dates.month
+    return np.array([i for i in range(mkt.T - 1) if m[i + 1] != m[i]])
+
+
+def _top_k(score, rows, mask, k):
+    """Boolean [T, N]: on each row in `rows`, the k highest `score` values among `mask`."""
+    sig = np.zeros(score.shape, dtype=bool)
+    for t in rows:
+        s = np.where(mask[t] & np.isfinite(score[t]), score[t], -np.inf)
+        good = np.isfinite(s).sum()
+        if good == 0:
+            continue
+        pick = np.argsort(-s)[:min(k, good)]
+        sig[t, pick] = True
+    return sig
+
+
+def s_same_month(mkt, tier, years, k):
+    """At each month end, the k stocks with the best average return in the COMING calendar month over the past
+    `years` years (Heston & Sadka seasonality), requiring at least 4 years of history."""
+    def monthly():
+        me = _month_ends(mkt)
+        c = mkt.c[me]
+        ret = c[1:] / c[:-1] - 1                       # return of the month ending at me[1:]
+        return me, ret
+    me, ret = _memo(mkt, "monthly", monthly)
+    months = mkt.dates[me[1:]].month                  # calendar month of each return row
+    score = np.full((mkt.T, mkt.N), np.nan)
+    for j in range(len(me) - 1):                      # at month end me[j+1], score the next calendar month
+        t = me[j + 1]
+        nxt = (mkt.dates[t].month % 12) + 1
+        past = np.nonzero((months == nxt) & (np.arange(len(months)) <= j))[0][-years:]
+        if len(past) >= 4:
+            score[t] = np.nanmean(ret[past], axis=0)
+    return _top_k(score, me, tier_mask(mkt, tier), k)
+
+
+def s_volume_quiet(mkt, tier, vr, absret):
+    """Volume `vr`x normal with the price nearly unchanged (high-volume return premium, Gervais et al.)."""
+    return tier_mask(mkt, tier) & (_with(vol_ratio(mkt)) >= vr) & (np.abs(np.nan_to_num(day_ret(mkt), nan=9)) <= absret)
+
+
+def s_lottery(mkt, tier, k):
+    """At each month end, the k stocks with the biggest single-day gain over the past month (MAX effect,
+    Bali, Cakici & Whitelaw: lottery-like stocks are overpriced)."""
+    mx = pd.DataFrame(day_ret(mkt)).rolling(21, min_periods=15).max().to_numpy()
+    return _top_k(mx, _month_ends(mkt), tier_mask(mkt, tier), k)
+
+
+def share_change(mkt):
+    """Split-adjusted 1-year change in SEC shares outstanding (point in time, by filing date). NaN where a split
+    or reverse split happened in the window (the filing dates and split dates don't line up reliably)."""
+    def f():
+        import sec_shares
+        sh = sec_shares.load(mkt)
+        L = 252
+        r = mkt.rc / mkt.c                                     # raw/adjusted: changes only on splits (and divs)
+        ch = np.full(sh.shape, np.nan)
+        rr = r[L:] / r[:-L]
+        ch[L:] = sh[L:] / sh[:-L] - 1
+        no_split = np.zeros(sh.shape, bool)
+        no_split[L:] = (rr > 0.93) & (rr < 1.07)
+        ch[~no_split] = np.nan
+        return ch
+    return _memo(mkt, "share_change", f)
+
+
+def s_buyback(mkt, tier, shrink, k):
+    """At each month end, the k stocks whose share count fell most over the year, if by at least `shrink`
+    (net buybacks; Pontiff & Woodgate net share issuance)."""
+    ch = share_change(mkt)
+    score = np.where(ch <= -shrink, -ch, np.nan)
+    return _top_k(score, _month_ends(mkt), tier_mask(mkt, tier), k)
+
+
+def s_dilution(mkt, tier, grow, k):
+    """At each month end, the k stocks whose share count grew most over the year, if by at least `grow`
+    (heavy issuers underperform; Loughran & Ritter, Pontiff & Woodgate)."""
+    ch = share_change(mkt)
+    score = np.where(ch >= grow, ch, np.nan)
+    return _top_k(score, _month_ends(mkt), tier_mask(mkt, tier), k)
+
+
+def _age(mkt):
+    """Trading days since a stock's first bar (NaN if it was listed before the data starts)."""
+    def f():
+        fb = first_bar(mkt).astype(float)
+        fb[fb < 0] = np.nan
+        return np.arange(mkt.T)[:, None] - fb[None, :]
+    return _memo(mkt, "age", f)
+
+
+def s_ipo_breakout(mkt, tier, vr, max_age):
+    """New listing (20 to `max_age` sessions old) closes above its highest close since listing on `vr`x volume
+    (the 'IPO base' breakout)."""
+    age = _age(mkt)
+    hi_since = mkt.df["close"].cummax().shift(1).to_numpy("float64")    # highest close before today
+    young = (age >= 20) & (age <= max_age)
+    return tier_mask(mkt, tier) & young & (mkt.c > hi_since) & (_with(vol_ratio(mkt)) >= vr)
+
+
+def s_ipo_breakdown(mkt, tier, fall, max_age):
+    """New listing (20 to `max_age` sessions old) closes `fall` below its first-day close for the first time."""
+    age = _age(mkt)
+    fb = first_bar(mkt)
+    first_close = np.where(fb >= 0, mkt.c[np.maximum(fb, 0), np.arange(mkt.N)], np.nan)
+    below = mkt.c <= first_close[None, :] * (1 - fall)
+    first = below & ~np.vstack([below[:1] & False, below[:-1]])
+    young = (age >= 20) & (age <= max_age)
+    return tier_mask(mkt, tier) & young & first
+
+
+def s_accumulation(mkt, tier, days, vr):
+    """Quiet accumulation: over `days` sessions the price range is tight (high/low within 15%) while volume on up
+    days beats volume on down days 1.5:1; today breaks above the range on `vr`x volume."""
+    def build(n):
+        df = mkt.df
+        up = (df["close"] > df["close"].shift(1))
+        upv = (df["volume"] * up).rolling(n, min_periods=n).sum()
+        dnv = (df["volume"] * (~up)).rolling(n, min_periods=n).sum()
+        tight = (df["high"].rolling(n).max() / df["low"].rolling(n).min() - 1) <= 0.15
+        return ((upv / dnv.replace(0, np.nan) >= 1.5) & tight).shift(1).fillna(False).to_numpy(bool)
+    base = _memo(mkt, ("accum", days), lambda: build(days))
+    hi = roll(mkt, "high", days, "max", shift=1)
+    return tier_mask(mkt, tier) & base & (mkt.c > hi) & (_with(vol_ratio(mkt)) >= vr)
+
+
+class IntradayORB(Family):
+    """Stocks in Play: 5-minute opening range breakout on the day's highest relative-volume gappers (intraday.py)."""
+
+    def _base(self, mkt, tier, stop_atr):
+        import intraday as ix
+        def build():
+            cands = _memo(mkt, "ix_cands", lambda: ix.candidates(mkt))
+            bars = _memo(mkt, "ix_bars", lambda: ix.load_bars(mkt, cands))
+            ti, ni = cands["ti"].to_numpy(), cands["ni"].to_numpy()
+            prev = np.maximum(ti - 1, 0)
+            is_main = mkt.main[prev, ni] | mkt.main[ti, ni]
+            slip = np.where(is_main, SLIP["main"], SLIP["small"])
+            df = ix.orb(mkt, cands, bars, stop_atr, slip)
+            pi = np.maximum(df["ti"].to_numpy() - 1, 0)
+            m = mkt.main[pi, df["ni"]] | mkt.main[df["ti"], df["ni"]]
+            df["tier"] = np.where(m, "main", "small")
+            return df
+        return _memo(mkt, ("ix_orb", stop_atr), build)
+
+    def _pool(self, mkt, tier, p):
+        df = self._base(mkt, tier, p["stop_atr"])
+        df = df[df["tier"] == tier]
+        if p["sides"] == "long":
+            df = df[df["side"] > 0]
+        return df
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        df = df[df["rv"] >= p["rv_min"]]
+        df = df.sort_values(["ti", "rv"], ascending=[True, False]).groupby("ti").head(p["top_n"])
+        lo = lo or DATA_START
+        df = df[(df["entry_date"] >= lo) & (df["entry_date"] < hi)]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        pool = self._pool(mkt, tier, p)
+        by_day = {t: g["net"].to_numpy() for t, g in pool.groupby("ti")}
+        need = grp.groupby("ti").size()
+        rng = np.random.default_rng(11)
+        means = np.empty(draws)
+        for d in range(draws):
+            vals = [rng.choice(by_day[t], size=min(n, len(by_day[t])), replace=False) for t, n in need.items() if t in by_day]
+            means[d] = np.concatenate(vals).mean() if vals else np.nan
+        return means
+
+
+PM_SPREAD = {"main": 0.0025, "small": 0.006}     # pre-market cost per side (half-spread + impact), vs 0.05%/0.15% in hours
+
+
+class ExtHours(Family):
+    """Trades decided at 09:00 New York (2 PM UK) from after-hours + pre-market activity (extended.py).
+
+    Params: entry "pm" (buy/short at the 09:00 pre-market price, paying PM_SPREAD) or "open" (regular open);
+    exit "open" (pm entry only) or hold N days to the close; ext = min extended volume as a share of a normal
+    day (after-hours 17:00-20:00 + pre-market 04:00-09:00; the 16:00 bar is left out because it carries the
+    closing auction prints); gap = min pre-market gap in the trade's direction for momentum (mode "go") or
+    against it (mode "fade"); max_shares = SEC shares outstanding cap (None = any).
+    """
+    mode: str = "go"
+
+    def _feat(self, mkt):
+        import ext_study
+        return ext_study.features(mkt)
+
+    def _pool(self, mkt, tier, p):
+        key = ("exth", self.name, tier, p["entry"], p["hold"], p.get("stop"))
+        def build():
+            F = self._feat(mkt)
+            T = mkt.T
+            prev_tier = np.vstack([np.zeros((1, mkt.N), bool), tier_mask(mkt, tier)[:-1]])
+            ok = prev_tier & np.isfinite(F["ext_ratio"]) & np.isfinite(F["pm_gap"]) & np.isfinite(mkt.o)
+            ti, ni = np.nonzero(ok)
+            fac = mkt.c[ti, ni] / mkt.rc[ti, ni]                     # raw -> adjusted on day t
+            pm_adj = F["pm_px"][ti, ni] * fac
+            o = mkt.o[ti, ni]
+            good = np.isfinite(pm_adj) & (pm_adj > 0) & (np.abs(pm_adj / o - 1) < 0.5)
+            ti, ni, pm_adj, o = ti[good], ni[good], pm_adj[good], o[good]
+            entry = pm_adj if p["entry"] == "pm" else o
+            side = self.side
+            if p["hold"] == "open":
+                exit_px = o; days = np.full(len(ti), 0.3)
+            else:
+                H = int(p["hold"])
+                exit_px = np.full(len(ti), np.nan); days = np.zeros(len(ti)); live = np.ones(len(ti), bool)
+                last = entry.copy()
+                stop = p.get("stop")
+                for k in range(H):
+                    di = np.minimum(ti + k, T - 1)
+                    c = mkt.c[di, ni]; has = (ti + k < T) & np.isfinite(c) & live
+                    gone = live & ~has
+                    exit_px[gone] = last[gone]; days[gone] = k; live[gone] = False
+                    if stop:
+                        sp = entry * (1 - side * stop)
+                        adv = mkt.l[di, ni] if side > 0 else mkt.h[di, ni]
+                        hit = has & live & ((adv <= sp) if side > 0 else (adv >= sp))
+                        oo = mkt.o[di, ni]
+                        gapped = ((oo <= sp) if side > 0 else (oo >= sp)) & (k > 0 or p["entry"] == "pm")
+                        exit_px[hit] = np.where(gapped, oo, sp)[hit]; days[hit] = k + 1; live[hit] = False
+                    last = np.where(has, c, last)
+                exit_px[live] = last[live]; days[live] = H
+            gross = side * (exit_px / entry - 1)
+            from engine import fees_pct
+            raw = mkt.rc[ti, ni]
+            raw = np.where(np.isfinite(raw) & (raw > 0), raw, o)
+            pm_side = PM_SPREAD[tier] * (1 if p["entry"] == "pm" else 0)
+            reg_side = SLIP[tier] * ((1 if p["entry"] == "open" else 0) + 1)
+            borrow = (self.borrow[tier] / 252 * np.maximum(days, 1)) if side < 0 else 0
+            net = gross - fees_pct(raw) - pm_side - reg_side - borrow
+            df = pd.DataFrame({"ti": ti, "ni": ni, "entry_date": mkt.dates[ti], "sym": mkt.cols[ni],
+                               "gross": gross, "net": net, "days": days,
+                               "ext": F["ext_ratio"][ti, ni], "gap": F["pm_gap"][ti, ni], "shares": F["shares"][ti, ni]})
+            return df[np.isfinite(df["gross"]) & (df["gross"].abs() < 3)].reset_index(drop=True)
+        return _memo(mkt, key, build)
+
+    def _cond(self, df, p):
+        g = df["gap"] * self.side * (1 if self.mode == "go" else -1)
+        m = (df["ext"] >= p["ext"]) & (g >= p["gap"])
+        if p.get("gap_max"):
+            m &= g < p["gap_max"]
+        if p.get("max_shares"):
+            m &= df["shares"] <= p["max_shares"]
+        return m
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        lo = lo or DATA_START
+        df = df[self._cond(df, p) & (df["entry_date"] >= lo)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        if p.get("top_n"):
+            df = df.assign(_r=df["ext"]).sort_values(["ti", "_r"], ascending=[True, False]).groupby("ti").head(p["top_n"])
+        return df.sort_values("ti").reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        """Same days, random stocks from the same tier with the same entry/exit timing."""
+        pool = self._pool(mkt, tier, p)
+        by_day = {t: g["net"].to_numpy() for t, g in pool.groupby("ti")}
+        need = grp.groupby("ti").size()
+        rng = np.random.default_rng(17)
+        out = np.empty(draws)
+        for d in range(draws):
+            vals = [rng.choice(by_day[t], size=min(n, len(by_day[t])), replace=False) for t, n in need.items() if t in by_day]
+            out[d] = np.concatenate(vals).mean() if vals else np.nan
+        return out
+
+
+class ExtHoursFade(ExtHours):
+    mode: str = "fade"
+
+
+def follow_through(mkt):
+    """Mania gauge known before the open of day t: the average next-day return of stocks that rose 10%+ in a
+    day, over the previous 5 sessions (idea W2026-12-04-1 from the weekly pattern study). Positive = big movers
+    keep running, which is when fade shorts get hurt."""
+    def f():
+        liquid = (mkt.main | mkt.small)
+        dr = day_ret(mkt)
+        mover = np.vstack([np.zeros((1, mkt.N), bool), (liquid & (dr >= 0.10))[:-1]])     # moved yesterday
+        nxt = np.where(mover & np.isfinite(dr), dr, np.nan)
+        daily = pd.Series(np.nanmean(nxt, axis=1))                                        # today's follow-through
+        return daily.rolling(5, min_periods=3).mean().shift(1).to_numpy()                 # known before today
+    return _memo(mkt, "follow_through", f)
+
+
+class FadeBook(Family):
+    """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
+    extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
+    no new shorts while big movers are following through (follow_through > guard). Starts 2017 (extended-hours
+    data). The 3-slot account test caps the number of open shorts."""
+    PARTS = (("reverse_split_short", {"f": 2, "hold": 5, "stop": None}),
+             ("deadcat_short", {"d": 0.2, "bounce": 0.2, "hold": 10, "stop": None}))
+
+    def _pool(self, mkt, tier, ext):
+        def build():
+            from engine import events, simulate
+            out = []
+            for name, p in self.PARTS:
+                fam = BY_NAME[name]
+                rule = fam.rule(tier, p)
+                ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, "2017-01-03", "2100-01-01")
+                tr = simulate(mkt, ti, ni, rule); tr["part"] = name
+                out.append(tr)
+            fam = BY_NAME["ext_volume_gap_fade_short"]
+            tr = fam.trades(mkt, tier, {"entry": "open", "ext": ext, "gap": 0.10, "max_shares": None, "hold": 3,
+                                        "stop": None}, "2017-01-03", None)[["entry_date", "sym", "ti", "ni", "gross", "net", "days"]].copy()
+            tr["ti"] = tr["ti"] - 1; tr["part"] = "ext_volume_gap_fade_short"     # ti = day before entry, like the others
+            out.append(tr)
+            df = pd.concat(out, ignore_index=True)
+            df["ft"] = follow_through(mkt)[np.minimum(df["ti"].to_numpy() + 1, mkt.T - 1)]
+            return df.sort_values("entry_date").reset_index(drop=True)
+        return _memo(mkt, ("fadebook", tier, ext), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p["ext"])
+        lo = lo or DATA_START
+        df = df[df["entry_date"] >= lo]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        if p["guard"] is not None:
+            df = df[~(df["ft"] > p["guard"])]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        return random_benchmark(mkt, grp, self.rule(tier, p), tier_mask(mkt, tier), draws)
+
+
 FAMILIES = [
     Family("gap_fail_short", "Short a big gap up that closes weak on heavy volume (failed breakout, trapped buyers).",
            -1, {"g": [0.05, 0.10, 0.20], "hold": [3, 5, 10], "stop": [None, 0.15]},
@@ -211,5 +639,88 @@ FAMILIES = [
     Family("lockup_short", "Short a new listing just before its insider lock-up ends (known supply shock).",
            -1, {"lead": [2, 5, 10], "lock": [124, 126], "hold": [5, 10, 15], "stop": [None, 0.20]},
            s_lockup, ("lead", "lock"), borrow={"main": 0.10, "small": 0.25}, added="2026-12-04"),
+    Family("extension_short", "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days "
+           "(movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account.",
+           -1, {"jump": [0.15, 0.25], "run": [0.5, 1.0], "hold": [1, 3, 5], "stop": [None, 0.25]},
+           s_extension, ("jump", "run"), borrow={"main": 0.10, "small": 0.30}, added="2026-12-05"),
+    Family("coil_breakout_long", "Buy a breakout above the 20-day high on heavy volume after volatility shrank to a "
+           "1-year low (NR7 / compression / Bollinger squeeze, James's list B009). Long-only.",
+           1, {"vr": [1.5, 2.5], "hold": [10, 20, 40], "stop": [None, 0.08], "target": [None, 0.25]},
+           s_coil_breakout, ("vr",), added="2026-12-05"),
+    Family("first_new_high_long", "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume "
+           "(52-week-high anchoring, George & Hwang; B005). Long-only.",
+           1, {"vr": [1.5, 2.5], "gap_days": [126, 252], "hold": [20, 40, 60], "stop": [None, 0.10]},
+           s_first_new_high, ("vr", "gap_days"), added="2026-12-05"),
+    IntradayORB("stocks_in_play_orb", "Stocks in Play (Zarattini, Barbon & Aziz; James's link B008): 5-minute opening "
+                "range breakout on the day's top gappers by first-bar relative volume, flat by the close, no leverage. "
+                "sides=long is tradeable in a cash account; sides=both needs margin for the shorts.",
+                1, {"sides": ["long", "both"], "top_n": [5, 20], "rv_min": [0.05, 0.10], "stop_atr": [0.10, 0.25],
+                    "hold": [1]},
+                None, (), added="2026-12-05"),
+    Family("new_low_capitulation_long", "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with "
+           "2-4x volume (capitulation; James's list #76, B012). Long-only.",
+           1, {"d": [0.05, 0.10], "vr": [2, 4], "hold": [5, 10, 20], "stop": [None, 0.15]},
+           s_new_low, ("d", "vr"), added="2026-12-05"),
+    Family("tax_loss_rebound_long", "Buy the year's big losers in the last days of December, when tax-loss selling "
+           "ends; hold into January (B003). Long-only.",
+           1, {"fall": [0.4, 0.6], "days_before": [1, 5], "hold": [5, 10, 15]},
+           s_tax_loss, ("fall", "days_before"), added="2026-12-05"),
+    OvernightLong("overnight_attention_long", "Buy at the close a stock that rose 5-10%+ on 3x volume and closed near its "
+                  "high, sell at the next open (overnight drift in high-attention stocks; Lou, Polk & Skouras). Long-only. "
+                  "Assumes a market-on-close order placed from near-close prices.",
+                  1, {"up": [0.05, 0.10, 0.20], "vr": [3, 5], "hold": [1]}, None, (), added="2026-12-05"),
+    Family("same_month_seasonality_long", "Each month buy the stocks that have done best in that calendar month in "
+           "past years (Heston & Sadka seasonality). Long-only.",
+           1, {"years": [5, 10], "k": [10, 30], "hold": [10, 20], "stop": [None, 0.15]},
+           s_same_month, ("years", "k"), added="2026-12-05"),
+    Family("volume_quiet_long", "Buy after a day with 3-5x normal volume but almost no price change (high-volume "
+           "return premium: attention without news-driven overreaction). Long-only.",
+           1, {"vr": [3, 5], "absret": [0.01, 0.02], "hold": [10, 20], "stop": [None, 0.10]},
+           s_volume_quiet, ("vr", "absret"), added="2026-12-05"),
+    Family("lottery_short", "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: "
+           "lottery-like stocks are overpriced). Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [10, 20], "stop": [None, 0.25]},
+           s_lottery, ("k",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-05"),
+    Family("ipo_base_breakout_long", "Buy a new listing (1 month to 1 year old) the day it closes above its highest "
+           "close since listing on heavy volume (the 'IPO base' breakout). Long-only.",
+           1, {"vr": [1.5, 3], "max_age": [125, 250], "hold": [10, 20, 40], "stop": [None, 0.12]},
+           s_ipo_breakout, ("vr", "max_age"), added="2026-12-05"),
+    Family("accumulation_breakout_long", "Buy a breakout from a tight 20-40 day range in which up-day volume beat "
+           "down-day volume 1.5:1 (quiet accumulation). Long-only.",
+           1, {"days": [20, 40], "vr": [1.5, 2.5], "hold": [10, 20, 40], "stop": [None, 0.08]},
+           s_accumulation, ("days", "vr"), added="2026-12-05"),
+    Family("ipo_breakdown_short", "Short a new listing (1 month to 1 year old) the first day it closes 30-50% below "
+           "its first-day close (broken deals keep falling as early holders exit). Needs a margin account.",
+           -1, {"fall": [0.3, 0.5], "max_age": [125, 250], "hold": [10, 20], "stop": [None, 0.25]},
+           s_ipo_breakdown, ("fall", "max_age"), borrow={"main": 0.15, "small": 0.40}, added="2026-12-05"),
+    Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
+           "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
+           1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},
+           s_buyback, ("shrink", "k"), added="2026-12-05"),
+    Family("dilution_short", "Each month short the stocks whose share count (SEC filings, split-adjusted) grew "
+           "most over the past year, by 20-50%+ (heavy issuers underperform). Needs a margin account.",
+           -1, {"grow": [0.2, 0.5], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.25]},
+           s_dilution, ("grow", "k"), borrow={"main": 0.05, "small": 0.15}, added="2026-12-05"),
+    ExtHours("ext_volume_gap_long", "James's idea: buy a stock gapping up 3-10%+ in the pre-market on heavy after-hours + "
+             "pre-market volume (10-25%+ of a normal day), at the 2 PM UK pre-market price or at the open, hold 1-5 days; "
+             "with and without a 50m shares-outstanding cap. Long-only.",
+             1, {"entry": ["pm", "open"], "ext": [0.10, 0.25], "gap": [0.03, 0.10], "max_shares": [None, 50e6],
+                 "hold": [1, 3, 5], "stop": [None, 0.10]}, None, (), added="2026-12-05"),
+    ExtHoursFade("ext_volume_gap_fade_short", "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours "
+                 "volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy "
+                 "fades). Needs a margin account and borrow.",
+                 -1, {"entry": ["pm", "open"], "ext": [0.5, 1.0], "gap": [0.10, 0.25], "max_shares": [None, 50e6],
+                      "hold": [1, 3, 5], "stop": [None, 0.25]}, None, (),
+                 borrow={"main": 0.10, "small": 0.50}, added="2026-12-05"),
+    ExtHoursFade("ext_volume_gapdown_rebound_long", "Buy a stock gapping down 5-10%+ in the pre-market on heavy extended-hours "
+                 "volume (10-25%+ of a normal day), at the pre-market price or the open, hold 1-5 days (overreaction "
+                 "to bad news absorbed). Long-only.",
+                 1, {"entry": ["pm", "open"], "ext": [0.10, 0.25], "gap": [0.05, 0.10], "max_shares": [None, 50e6],
+                     "hold": [1, 3, 5], "stop": [None, 0.10]}, None, (), added="2026-12-05"),
+    FadeBook("smallcap_fade_short_book", "One pooled book of fade shorts (reverse-split day, dead-cat bounce, pre-market "
+             "volume gap fade), with an optional mania guard that stops new shorts while big movers keep running. "
+             "Counted as one idea. Needs a margin account and borrow.",
+             -1, {"ext": [0.5, 1.0], "guard": [None, 0.0, 0.02], "hold": [5]}, None, (),
+             borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}

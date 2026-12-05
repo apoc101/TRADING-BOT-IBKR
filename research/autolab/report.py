@@ -58,6 +58,9 @@ def write_reports(today, done):
             if r.get("holdout"):
                 h = r["holdout"]
                 body.append(f"Locked final year ({h['from']} to {h['to']}): {h['trades']} trades, {pct(h['net'])} net/trade.")
+            if r.get("scenarios") and "error" not in r["scenarios"]:
+                import scenarios
+                body += ["", "By scenario (bands fixed in advance; * = under 30 trades):", "", scenarios.markdown(r["scenarios"])]
             body.append("")
         (OUT / f"round-{today}.md").write_text("\n".join(body))
     board = ["# Research loop scoreboard", "", tally, "", HEAD] + [line(r) for r in ideas]
