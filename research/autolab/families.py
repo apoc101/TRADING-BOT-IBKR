@@ -19,7 +19,7 @@ import numpy as np
 np.seterr(divide="ignore", invalid="ignore")
 import pandas as pd
 
-from engine import Market, Rule
+from engine import DATA_START, Market, Rule
 
 SLIP = {"main": 0.0005, "small": 0.0015}
 
@@ -214,6 +214,52 @@ def s_first_new_high(mkt, tier, vr, gap_days):
     return tier_mask(mkt, tier) & first & (_with(vol_ratio(mkt)) >= vr)
 
 
+class IntradayORB(Family):
+    """Stocks in Play: 5-minute opening range breakout on the day's highest relative-volume gappers (intraday.py)."""
+
+    def _base(self, mkt, tier, stop_atr):
+        import intraday as ix
+        def build():
+            cands = _memo(mkt, "ix_cands", lambda: ix.candidates(mkt))
+            bars = _memo(mkt, "ix_bars", lambda: ix.load_bars(mkt, cands))
+            ti, ni = cands["ti"].to_numpy(), cands["ni"].to_numpy()
+            prev = np.maximum(ti - 1, 0)
+            is_main = mkt.main[prev, ni] | mkt.main[ti, ni]
+            slip = np.where(is_main, SLIP["main"], SLIP["small"])
+            df = ix.orb(mkt, cands, bars, stop_atr, slip)
+            pi = np.maximum(df["ti"].to_numpy() - 1, 0)
+            m = mkt.main[pi, df["ni"]] | mkt.main[df["ti"], df["ni"]]
+            df["tier"] = np.where(m, "main", "small")
+            return df
+        return _memo(mkt, ("ix_orb", stop_atr), build)
+
+    def _pool(self, mkt, tier, p):
+        df = self._base(mkt, tier, p["stop_atr"])
+        df = df[df["tier"] == tier]
+        if p["sides"] == "long":
+            df = df[df["side"] > 0]
+        return df
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        df = df[df["rv"] >= p["rv_min"]]
+        df = df.sort_values(["ti", "rv"], ascending=[True, False]).groupby("ti").head(p["top_n"])
+        lo = lo or DATA_START
+        df = df[(df["entry_date"] >= lo) & (df["entry_date"] < hi)]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        pool = self._pool(mkt, tier, p)
+        by_day = {t: g["net"].to_numpy() for t, g in pool.groupby("ti")}
+        need = grp.groupby("ti").size()
+        rng = np.random.default_rng(11)
+        means = np.empty(draws)
+        for d in range(draws):
+            vals = [rng.choice(by_day[t], size=min(n, len(by_day[t])), replace=False) for t, n in need.items() if t in by_day]
+            means[d] = np.concatenate(vals).mean() if vals else np.nan
+        return means
+
+
 FAMILIES = [
     Family("gap_fail_short", "Short a big gap up that closes weak on heavy volume (failed breakout, trapped buyers).",
            -1, {"g": [0.05, 0.10, 0.20], "hold": [3, 5, 10], "stop": [None, 0.15]},
@@ -254,5 +300,11 @@ FAMILIES = [
            "(52-week-high anchoring, George & Hwang; B005). Long-only.",
            1, {"vr": [1.5, 2.5], "gap_days": [126, 252], "hold": [20, 40, 60], "stop": [None, 0.10]},
            s_first_new_high, ("vr", "gap_days"), added="2026-12-05"),
+    IntradayORB("stocks_in_play_orb", "Stocks in Play (Zarattini, Barbon & Aziz; James's link B008): 5-minute opening "
+                "range breakout on the day's top gappers by first-bar relative volume, flat by the close, no leverage. "
+                "sides=long is tradeable in a cash account; sides=both needs margin for the shorts.",
+                1, {"sides": ["long", "both"], "top_n": [5, 20], "rv_min": [0.05, 0.10], "stop_atr": [0.10, 0.25],
+                    "hold": [1]},
+                None, (), added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}

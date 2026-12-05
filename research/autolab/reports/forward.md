@@ -26,5 +26,7 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | lockup_short | main | 2026-12-04 | +2.06% | 0 | n/a | 0 | - | - |
 | lockup_short | small | 2026-12-04 | -0.99% | 0 | n/a | 0 | - | - |
 | reverse_split_short | main | 2026-12-04 | +5.98% | 0 | n/a | 0 | - | - |
+| stocks_in_play_orb | main | 2026-12-05 | -0.67% | 0 | n/a | 0 | - | - |
+| stocks_in_play_orb | small | 2026-12-05 | -0.87% | 0 | n/a | 0 | - | - |
 | washout_long | main | 2026-12-04 | +0.24% | 0 | n/a | 0 | - | - |
 | washout_long | small | 2026-12-04 | -1.45% | 0 | n/a | 0 | - | - |
