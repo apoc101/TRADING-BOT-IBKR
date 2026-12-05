@@ -1,52 +1,52 @@
 # Research loop round, 2026-12-05
 
-Project-wide count: 181 ideas and about 27,898 settings tested (32 ideas / 616 settings by this loop, 81 / 588 by other threads' studies).
+Project-wide count: 187 ideas and about 27,978 settings tested (38 ideas / 696 settings by this loop, 81 / 588 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| new_low_capitulation_long | main | FAIL | 837 | +0.56% | +0.16% | 0.01 | +0.06% | does not beat random stocks |
-| new_low_capitulation_long | small | FAIL | 1547 | +1.89% | +1.28% | 0.08 | +0.00% | could be luck (deflated Sharpe) |
-| tax_loss_rebound_long | main | FAIL | 323 | +0.52% | +1.46% | 0.00 | -0.21% | not steady across years |
-| tax_loss_rebound_long | small | FAIL | 387 | -0.05% | - | nan | -0.10% | pass mark (+0.5%/trade net) |
-| overnight_attention_long | main | FAIL | 483 | -0.52% | - | nan | -0.37% | pass mark (+0.5%/trade net) |
-| overnight_attention_long | small | FAIL | 602 | -0.85% | - | nan | -0.75% | pass mark (+0.5%/trade net) |
+| same_month_seasonality_long | main | FAIL | 1027 | -1.05% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
+| same_month_seasonality_long | small | FAIL | 579 | -0.68% | - | nan | -0.44% | pass mark (+0.5%/trade net) |
+| volume_quiet_long | main | FAIL | 7421 | +0.39% | - | nan | +0.17% | pass mark (+0.5%/trade net) |
+| volume_quiet_long | small | FAIL | 4659 | -0.12% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| lottery_short | main | FAIL | 590 | +0.13% | - | nan | -0.19% | pass mark (+0.5%/trade net) |
+| lottery_short | small | FAIL | 824 | +2.42% | -1.49% | 0.09 | +0.15% | could be luck (deflated Sharpe) |
 
 ## Detail
 
-### new_low_capitulation_long (main): FAIL
-Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only.
+### same_month_seasonality_long (main): FAIL
+Each month buy the stocks that have done best in that calendar month in past years (Heston & Sadka seasonality). Long-only.
 
-By test year (trades, net/trade): 2021: 100 / -1.05%, 2022: 236 / +0.66%, 2023: 117 / +0.74%, 2024: 156 / +0.60%, 2025: 228 / +1.03%
-3-slot ~£1k account: +3.1%/yr, +0.06%/week, worst fall -52%, 260 trades taken.
+By test year (trades, net/trade): 2021: 340 / -0.83%, 2022: 342 / -4.44%, 2023: 116 / +3.86%, 2024: 120 / +0.75%, 2025: 109 / +1.72%
+3-slot ~£1k account: +1.5%/yr, +0.03%/week, worst fall -70%, 165 trades taken.
 
-### new_low_capitulation_long (small): FAIL
-Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only.
+### same_month_seasonality_long (small): FAIL
+Each month buy the stocks that have done best in that calendar month in past years (Heston & Sadka seasonality). Long-only.
 
-By test year (trades, net/trade): 2021: 168 / -1.86%, 2022: 536 / +3.17%, 2023: 303 / +0.42%, 2024: 199 / +0.68%, 2025: 341 / +3.72%
-3-slot ~£1k account: +0.2%/yr, +0.00%/week, worst fall -54%, 163 trades taken.
+By test year (trades, net/trade): 2021: 118 / +5.38%, 2022: 117 / -7.15%, 2023: 117 / -0.31%, 2024: 118 / +0.60%, 2025: 109 / -2.11%
+3-slot ~£1k account: -20.6%/yr, -0.44%/week, worst fall -87%, 162 trades taken.
 
-### tax_loss_rebound_long (main): FAIL
-Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only.
+### volume_quiet_long (main): FAIL
+Buy after a day with 3-5x normal volume but almost no price change (high-volume return premium: attention without news-driven overreaction). Long-only.
 
-By test year (trades, net/trade): 2021: 77 / -7.81%, 2022: 232 / +3.85%, 2023: 3 / -18.65%, 2024: 11 / -6.02%
-3-slot ~£1k account: -10.2%/yr, -0.21%/week, worst fall -27%, 12 trades taken.
+By test year (trades, net/trade): 2021: 1854 / +1.09%, 2022: 1200 / -0.79%, 2023: 1311 / +0.34%, 2024: 1797 / +1.73%, 2025: 1259 / -1.39%
+3-slot ~£1k account: +9.2%/yr, +0.17%/week, worst fall -37%, 217 trades taken.
 
-### tax_loss_rebound_long (small): FAIL
-Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only.
+### volume_quiet_long (small): FAIL
+Buy after a day with 3-5x normal volume but almost no price change (high-volume return premium: attention without news-driven overreaction). Long-only.
 
-By test year (trades, net/trade): 2021: 89 / -8.78%, 2022: 197 / +5.56%, 2023: 38 / -7.55%, 2024: 63 / -0.76%
-3-slot ~£1k account: -4.9%/yr, -0.10%/week, worst fall -17%, 12 trades taken.
+By test year (trades, net/trade): 2021: 1328 / -0.52%, 2022: 918 / -0.85%, 2023: 853 / -1.34%, 2024: 960 / +2.36%, 2025: 600 / -0.39%
+3-slot ~£1k account: -3.2%/yr, -0.06%/week, worst fall -52%, 213 trades taken.
 
-### overnight_attention_long (main): FAIL
-Buy at the close a stock that rose 5-10%+ on 3x volume and closed near its high, sell at the next open (overnight drift in high-attention stocks; Lou, Polk & Skouras). Long-only. Assumes a market-on-close order placed from near-close prices.
+### lottery_short (main): FAIL
+Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.
 
-By test year (trades, net/trade): 2021: 117 / +0.74%, 2022: 90 / -3.28%, 2023: 72 / -0.83%, 2024: 117 / +0.54%, 2025: 87 / -0.50%
-3-slot ~£1k account: -17.5%/yr, -0.37%/week, worst fall -72%, 454 trades taken.
+By test year (trades, net/trade): 2021: 120 / +0.72%, 2022: 120 / +1.30%, 2023: 120 / +1.39%, 2024: 120 / -0.09%, 2025: 110 / -2.92%
+3-slot ~£1k account: -9.6%/yr, -0.19%/week, worst fall -78%, 166 trades taken.
 
-### overnight_attention_long (small): FAIL
-Buy at the close a stock that rose 5-10%+ on 3x volume and closed near its high, sell at the next open (overnight drift in high-attention stocks; Lou, Polk & Skouras). Long-only. Assumes a market-on-close order placed from near-close prices.
+### lottery_short (small): FAIL
+Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.
 
-By test year (trades, net/trade): 2021: 176 / -1.43%, 2022: 79 / -1.82%, 2023: 91 / -0.03%, 2024: 126 / -0.38%, 2025: 130 / -0.52%
-3-slot ~£1k account: -32.4%/yr, -0.75%/week, worst fall -91%, 594 trades taken.
+By test year (trades, net/trade): 2021: 120 / +0.02%, 2022: 360 / +3.42%, 2023: 116 / +3.94%, 2024: 120 / +1.51%, 2025: 108 / +1.11%
+3-slot ~£1k account: +8.2%/yr, +0.15%/week, worst fall -81%, 156 trades taken.

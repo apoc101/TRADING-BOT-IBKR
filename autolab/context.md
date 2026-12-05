@@ -36,6 +36,12 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | new_low_capitulation_long@small | 5 | 7.1 |
 | tax_loss_rebound_long@main | 0 | 1.5 |
 | tax_loss_rebound_long@small | 0 | 1.2 |
+| same_month_seasonality_long@main | 10 | 2.4 |
+| same_month_seasonality_long@small | 10 | 2.4 |
+| volume_quiet_long@main | 17 | 18.2 |
+| volume_quiet_long@small | 10 | 14.9 |
+| lottery_short@main | 10 | 2.4 |
+| lottery_short@small | 10 | 2.4 |
 
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0
