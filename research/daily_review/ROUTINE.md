@@ -7,9 +7,11 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
 ## Setup (both runs)
 1. `cd` to the trading-bot-ibkr clone, `git fetch origin main paper-log`, check out branch
    `claude/project-thread-xq350n` (or main once merged).
-2. Use the research loop's newest code without committing it: find the newest of `origin/main` and the open
-   autolab PR branch (see project files autolab/reports/latest.json or the autolab memory note) and
-   `git checkout <ref> -- research/autolab`, then `git reset -q research/autolab`. Never commit research/autolab here.
+2. Use the research loop's newest code from a separate checkout, so this branch stays clean: find the newest
+   of `origin/main` and the open autolab PR branch (see the autolab memory note), then
+   `git worktree add --detach /home/user/autolab-wt <ref>` (or `git -C /home/user/autolab-wt checkout --detach <ref>`
+   after a fetch if it exists) and run the scripts with `AUTOLAB_DIR=/home/user/autolab-wt/research/autolab`.
+   Never copy research/autolab changes into this branch.
 3. `pip install -q pandas numpy requests` if missing. Alpaca keys come from the environment.
 4. Alpaca etiquette: the key is shared. Stay off it 2:00-9:15 PM UK (bots trading). Both runs are outside
    that window. The daily panel is only topped up with missing days (`common._top_up`), never re-downloaded.
