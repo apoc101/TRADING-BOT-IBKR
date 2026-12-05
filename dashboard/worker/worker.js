@@ -33,6 +33,10 @@ export default {
     // The after-close cron starts the post-day analyst instead (docs/post-day-analysis.md).
     const t = new Date(event.scheduledTime);
     const analyst = t.getUTCMinutes() === 20 && [20, 21].includes(t.getUTCHours());   // the "20 20,21" cron in wrangler.toml
+    if (!analyst && !inTradingWindow(event.scheduledTime)) {
+      console.log(`skip paper-trader.yml (${event.cron}): outside 09:00-16:00 New York`);
+      return;
+    }
     ctx.waitUntil(runWorkflow(env, event.cron, analyst ? "post-day-analysis.yml" : "paper-trader.yml", event.scheduledTime));
   },
 };
@@ -76,6 +80,20 @@ async function control(req, env) {
   });
   if (!r.ok) return json({ error: `GitHub said ${r.status}: ${(await r.text()).slice(0, 200)}` }, 502);
   return json({ ok: true, action: b.action });
+}
+
+// Paper-trader passes run from 09:00 to 16:00 New York time (James, 5 Dec 2026: start the scanner 30 minutes
+// before the open, 2:00 PM UK in winter). The crons in wrangler.toml are in UTC and cover both summer and
+// winter, so this keys the window to New York's clock: daylight-saving shifts in either country need no edit,
+// including the weeks in March and Oct/Nov when the US and UK change on different dates.
+// 09:00-09:29 passes scan and record only (pre-market); the bot never trades before the 09:30 open.
+// Market holidays are left to the pass itself, which checks Alpaca's clock and exits.
+function inTradingWindow(scheduledTime) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false,
+    weekday: "short", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(scheduledTime)).map((p) => [p.type, p.value]));
+  if (["Sat", "Sun"].includes(parts.weekday)) return false;
+  const m = (Number(parts.hour) % 24) * 60 + Number(parts.minute);
+  return m >= 9 * 60 && m <= 16 * 60;
 }
 
 // The time after which a run counts as having done this pass's job.

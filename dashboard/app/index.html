@@ -500,18 +500,27 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     </div>`;
   }
 
+  function premarketCard(d) {      // 09:00-09:29 New York passes: gappers, news and earnings before the open (never trades)
+    const pm = d.premarket;
+    if (!pm || pm.error || !pm.rows) return "";
+    return `<section class="card" aria-label="Pre-market gappers"><div class="ch"><h2>Pre-market gappers</h2><span>${pm.up} up, ${pm.down} down by ${pm.gapper_pct}%+ · ${pm.priced} of ${pm.stocks} priced · at ${hm(pm.as_of)} UK</span></div>
+      ${pm.rows.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Evening score</th><th>Last close</th><th>Pre-market</th><th>Gap</th><th>Traded $k</th></tr></thead><tbody>${pm.rows.slice(0, 25).map((r) =>
+        `<tr><td class="s">${esc(r.s)}${newsChip(r)}</td><td>${r.e != null ? `<span class="sc ${r.e >= 70 ? "" : "lo"}">${r.e}</span>` : "–"}</td><td class="num">$${(r.pc ?? 0).toFixed(2)}</td><td class="num">$${(r.p ?? 0).toFixed(2)} <small class="muted">${esc(r.at || "")}</small></td><td class="num ${cls(r.g)}">${pct(r.g, 1)}</td><td class="num">${r.dv ?? "–"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No pre-market prices yet.</p>`}
+      <span class="note">From 30 minutes before the open. Pre-market prices are thin and 15 minutes delayed (consolidated) or IEX only; the bot does not trade until the open, and live scores start after the first 15-minute bar.</span></section>`;
+  }
+
   function scanner(d) {
     const lv = liveScan(d);
     if (lv) return scannerLive(d, lv);
     const sc = d.scores, out = outcomes(d);
-    if (!sc) return header("Today's scored stocks", "Scores are worked out on the first run of each trading day.", d);
+    if (!sc) return header("Today's scored stocks", "Scores are worked out on the first run of each trading day.", d) + premarketCard(d);
     const rows = sc.top.filter((r) => r.score >= sc.min_score).map((r) => ({ ...r, o: out[r.symbol] }));
     const n = { all: rows.length, bought: rows.filter((r) => r.o?.k === "bought").length, skipped: rows.filter((r) => r.o?.k === "skipped").length };
     n.watching = n.all - n.bought - n.skipped;
     const show = rows.filter((r) => ui.scan === "all" || (r.o?.k || "watching") === ui.scan);
     const below = Object.entries(out).filter(([s, o]) => o.k === "skipped" && !rows.some((r) => r.symbol === s));
     const rej = (d.today?.feed || []).filter((e) => (e.kind === "signal" && e.decision === "skip") || ["reject", "unresolved", "unfilled"].includes(e.kind)).reverse();
-    return header("Today's scored stocks", `${sc.total} scanned · ${sc.qualifying} scored ${sc.min_score}+ · scores from the ${day(sc.score_date, { day: "numeric", month: "short" })} close`, d) + `
+    return header("Today's scored stocks", `${sc.total} scanned · ${sc.qualifying} scored ${sc.min_score}+ · scores from the ${day(sc.score_date, { day: "numeric", month: "short" })} close`, d) + premarketCard(d) + `
     <div class="chips" role="group" aria-label="Filter">${[["all", "All"], ["bought", "Bought"], ["watching", "Watching"], ["skipped", "Skipped"]].map(([k, l]) =>
       `<button class="chip" type="button" data-set="scan:${k}" aria-pressed="${ui.scan === k}">${l} ${n[k]}</button>`).join("")}</div>
     <section class="card"><div class="tw"><table><thead><tr><th>Stock</th><th>Score</th><th>Last close</th><th>Traded a day</th><th>Outcome</th></tr></thead><tbody>${show.map((r) =>

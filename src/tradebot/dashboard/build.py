@@ -335,6 +335,25 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         except Exception as e:  # noqa: BLE001 - a malformed scan file must not take the dashboard down
             scan = dict(error=f"{type(e).__name__}: {e}"[:200])
 
+    # pre-market gappers (09:00-09:29 New York passes, docs/paper-trading.md); absent on days before it existed
+    premarket = None
+    pp = state / "days" / log_day / "premarket.csv"
+    if pp.exists():
+        try:
+            pv = pd.read_csv(pp)
+            g = cfg.get("premarket", {}).get("gapper_pct", 3.0)
+            pr = pv[pv["gap_pct"].notna()]
+            premarket = dict(
+                as_of=ny_iso(log_day, f"{pv['as_of_ny'].iloc[0]}:00") if len(pv) else None, stocks=len(pv), priced=len(pr),
+                gapper_pct=g, up=int((pr["gap_pct"] >= g).sum()), down=int((pr["gap_pct"] <= -g).sum()),
+                rows=[dict(s=r.symbol, e=num(r.evening_score, 1), pc=num(r.prev_close), p=num(r.premarket_price), g=num(r.gap_pct),
+                           at=None if pd.isna(r.price_time_ny) else str(r.price_time_ny), dv=num(r.premarket_dollar_volume_k, 0),
+                           **({k: v for k, v in dict(n=int(r.news_24h or 0), nl=_txt(r.news_labels), nw=_txt(r.news_warnings)).items() if v}),
+                           **(dict(ed=int(r.earnings_in_days)) if pd.notna(r.earnings_in_days) else {}))
+                      for r in pr.head(40).itertuples()])
+        except Exception as e:  # noqa: BLE001 - a malformed file must not take the dashboard down
+            premarket = dict(error=f"{type(e).__name__}: {e}"[:200])
+
     # the scoring system in words, rebuilt from the live settings; remembers when it last changed
     scoring = None
     try:
@@ -368,7 +387,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
                    score_source=str(cfg["strategy"].get("score_source", "evening")), size_cap_pct=round(cfg["orders"]["displayed_size_cap"] * 100),
                    quote_max_age_s=cfg["orders"]["quote_max_age_s"], excluded=rules["universe"]["excluded_symbols"]),
         sleeves=sleeves, positions=pos_out, trades=tr_out[-200:], equity=equity, pairs=pairs[-100:],
-        scores=scores, scan=scan, scoring=scoring, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed, passes=passes_today),
+        scores=scores, scan=scan, premarket=premarket, scoring=scoring, today=dict(date=log_day, signals=len(sig_today), reasons=dict(reasons_today.most_common()), feed=feed, passes=passes_today),
         safety_events=safety_events[-40:], verdict_trades=30, pass_mark_pct=rules.get("pass_marks", {}).get("min_avg_profit_per_trade_pct", 0.5),
         reasons_all=dict(reasons_all.most_common(20)), history=history[-60:],
         analysis=read_analysis(state),
