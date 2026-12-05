@@ -443,3 +443,13 @@ Code: `crash_short_price.py`, `crash_short_base.py` (scored cache with walk-forw
 **News overlay (29 Apr-Nov 2026 only, seen period).** The picker's top 5 a day: with a headline in the 3 days before entry +9.4% vs +2.4% without; offering/dilution headlines +28% (18), listing-risk/reverse-split +13% (54), deals +8% (69), crypto -4% (8). Fewer squeezes with news (13% vs 19%).
 
 **Weekend gaps** (top-3 crash-odds shorts, ~12,000 held nights): weeknight mean -0.3% (for the short), Fri->Mon +0.2% against, 6.6% gap up 10%+ (vs 4.1%); holiday breaks +2.4% against, 10% gap up 10%+. The worst gaps were on weeknights.
+
+## Borrow fees, short interest, days to cover, short volume (5 Dec, 9:15 PM)
+
+Code: `crash_short_borrow.py`; data via `tradebot.data.shortdata` (research-data finra/). Base rule: $5+, top walk-forward crash-odds name if 3%+, hold 5.
+
+- **Borrow is expensive where the edge is.** IBKR's file today: 27 of the 49 recent top-5 crash-odds names cost over 100%/yr (OMH 382%, SMX 359%, AKAN 645%, CUE 137%, CHSN 4,438% with 1,000 shares available). Fee history for past dates was refused by iborrowdesk, so past fees are estimated by a model fitted on today's fees for 8,929 US stocks (R2 0.59; it under-states the extremes, e.g. OMH est. 150%).
+- With estimated fees (average ~57%/yr on the picks) the base rule still makes +6.6%/trade 2022-Nov 2025, every year positive; £2k account +£1,350 (vs +£2,675 at 3/10%).
+- The profit sits in the dearest-to-borrow names: inside the top-10 pool, the top fee quintile made +3.9% net of the fee vs -1.7% for the cheapest. Skipping fees over 50%/yr cuts the account to +£684; over 20%/yr loses money. Availability, not the fee, is the real constraint.
+- Days to cover: low (about 1 day) is best (+2.0%), 3+ days worse (-1.5 to -2.8%) with fewer squeezes. Skipping days to cover over 5: +£1,625, +6.9%/trade (small help). Skipping short interest over 20% of shares hurts.
+- Short-volume ratio: a sharp rise vs its 20-day level is a warning (-3.4% in the top quintile); a high level (58%+) also worse (-2.5%).
