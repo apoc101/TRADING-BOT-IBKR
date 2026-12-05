@@ -76,6 +76,26 @@ slot if a pass is already queued or running, or one started in the last 8 minute
 schedules don't double up. It needs repo secret `GH_ACTIONS_TOKEN`: a fine-grained GitHub token for
 this repo only, with Actions read and write. The dashboard deploy copies it into the Worker.
 
+## Pre-market passes (from 5 Dec 2026)
+
+James asked for the scanner to start 30 minutes before the US open (2:00 PM UK in winter, 1:30 PM UK
+in the weeks in March and late October when the US and UK clocks change on different dates). The
+Worker's cron covers 13:01-20:46 UTC, and the Worker itself only dispatches between 09:00 and 16:00
+New York time, so the window follows US daylight saving on its own and the empty slots either side
+of the session are no longer run.
+
+Passes between 09:00 and 09:29 New York **never trade**. They compute the evening scores, read the
+crawler feed, and write `days/<date>/premarket.csv` on `paper-log`: every eligible stock with its
+last close, latest pre-market price (consolidated 15-minute bars, which Alpaca's free feed holds back
+15 minutes, or a newer IEX trade), the gap, pre-market dollar volume, news in the last 24 hours with
+labels and warnings, and days to earnings, sorted by the size of the gap. A `premarket` event in
+`events.jsonl` sums it up (gappers up and down by 3%+, how many have news). The dashboard shows the
+top of the list on the Scanner page as "Pre-market gappers".
+
+Live scores still start after the first 15-minute bar of the day (10:02 New York, 3:02 PM UK in
+winter), because they need the day's volume. The settings are under `premarket:` in
+`config/paper.yaml`. Nothing is uploaded as a GitHub artifact.
+
 ## The 15-minute scan
 
 Every pass also re-scores every eligible stock as if the day closed at the latest price (today's

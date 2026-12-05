@@ -14,7 +14,8 @@ not_found_handling = "single-page-application"
 binding = "DATA"
 id = "KV_NAMESPACE_ID"
 
-# Starts the paper trader every 15 minutes in US market hours (UTC; covers summer and winter time).
+# Starts the paper trader every 15 minutes from 09:00 to 16:00 New York (UTC; covers summer and winter time;
+# worker.js inTradingWindow drops the ones outside that window by New York's clock). 09:00-09:29 is pre-market: scan only.
 # Same times as .github/workflows/paper-trader.yml, whose own schedule GitHub runs late or not at all.
 [triggers]
 # The third starts the post-day analyst 20 minutes after the close (20:20 UTC in summer, 21:20 in winter;
