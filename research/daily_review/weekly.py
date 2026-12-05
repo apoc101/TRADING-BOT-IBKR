@@ -65,6 +65,46 @@ def move_start_times(rows: pd.DataFrame) -> dict:
     return out
 
 
+def earlier_weeks(fri, up, idx, breadth) -> list[str]:
+    """Week-on-week tables: this week next to every earlier weekly study, plus all weeks pooled by catalyst."""
+    prev = []
+    for d in sorted((C.OUT / "weekly").glob("20*")):
+        if d.name < str(fri) and (d / "up_movers.csv").exists():
+            u = pd.read_csv(d / "up_movers.csv")
+            sm = json.loads((d / "summary.json").read_text()) if (d / "summary.json").exists() else {}
+            prev.append((d.name, u, sm))
+    L = ["## Compared with earlier weeks", ""]
+    if not prev:
+        return L + ["This is the first weekly study, so there is nothing to compare yet.", ""]
+
+    def row(name, u, spy, br):
+        t = lambda tag: u.loc[u["tag"] == tag, "nxt_o2c_net"].mean()
+        return {"week ending": name, "SPY": C.pct(spy, 1), "breadth": f"{br:.0%}" if br is not None else "",
+                "up-movers": len(u), "next day long net": C.pct(u["nxt_o2c_net"].mean(), 1),
+                "no news": C.pct(t("no news"), 1), "fda/clinical": C.pct(t("fda/clinical"), 1),
+                "contract/deal": C.pct(t("contract/deal"), 1), "earnings": C.pct(t("earnings"), 1),
+                "offering": C.pct(t("offering"), 1),
+                "ext vol 50%+": C.pct(u.loc[u["ext_b"] == "50%+", "nxt_o2c_net"].mean(), 1),
+                "no-news share": f"{(u['tag'] == 'no news').mean():.0%}"}
+    rows = [row(n, u, (sm.get("index_returns") or {}).get("SPY"), sm.get("breadth")) for n, u, sm in prev]
+    rows.append(row(str(fri), up, idx.get("SPY"), breadth))
+    L += ["Next-day long net (buy next open, sell next close) for 10%+ up-movers, by week and catalyst:", "",
+          C.to_md(pd.DataFrame(rows), index=False), ""]
+    pooled = pd.concat([u for _, u, _ in prev] + [up], ignore_index=True)
+    g = pooled.groupby("tag")
+    weeks_pos = pd.concat([u.assign(wk=n) for n, u, _ in prev] + [up.assign(wk=str(fri))]) \
+        .groupby(["tag", "wk"])["nxt_o2c_net"].mean().unstack()
+    t = pd.DataFrame({"trades with next day": g["nxt_o2c_net"].count(), "next day long net": g["nxt_o2c_net"].mean(),
+                      "win rate": g["nxt_o2c_net"].apply(lambda x: (x.dropna() > 0).mean()),
+                      "weeks positive": (weeks_pos > 0).sum(axis=1).astype(str) + " of " + weeks_pos.notna().sum(axis=1).astype(str)})
+    t = t.sort_values("trades with next day", ascending=False)
+    t["next day long net"] = t["next day long net"].map(lambda x: C.pct(x, 1))
+    t["win rate"] = t["win rate"].map(lambda x: "" if not np.isfinite(x) else f"{x:.0%}")
+    L += [f"All {len(prev) + 1} weeks pooled, by catalyst (a pattern that repeats across weeks is worth more "
+          "than one strong week):", "", C.to_md(t), ""]
+    return L
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--friday", default="")
@@ -348,6 +388,7 @@ def main():
           "Units, warrants, rights, preferreds and funds are excluded.", ""]
     L += ["## Theme words (far more common in up-movers' headlines than in all news)", "",
               ", ".join(f"{w} ({n})" for w, n, _ in lift), ""]
+    L += earlier_weeks(fri, up, idx, breadth)
     (out_dir / "report.md").write_text("\n".join(L) + "\n")
     summary = {
         "week": [str(mon), str(fri)], "index_returns": {k: _f(v) for k, v in idx.items()}, "breadth": breadth,
