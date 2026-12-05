@@ -37,6 +37,8 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    - crawler feed for the week (paper-log crawler/days/*, crawler/latest.json market + themes),
    - movers study (project files movers-research/latest.md, crawler_gaps.md, movers_ledger.jsonl),
    - research loop (autolab/reports/scoreboard.md, forward.md, shadow.md, extended_hours_study.md, FAILED_ALREADY.md),
+   - the pipeline's news tracker (paper-log analysis/news_tracker.json and news_tracker.md): how each news
+     type usually moves stocks, split by stock traits (cells[]); the script adds its per-type table,
    - this week's nightly reviews (daily-review/nightly/) and their ledger,
    - the Obsidian vault seed (project files obsidian-vault-seed/: 02 Backtests, 03 Decisions/Decision log.md,
      06 Research) so that nothing already tested or decided is proposed again. The vault repo
