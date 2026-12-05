@@ -1,0 +1,63 @@
+# One-off: rebuild the news-type tracker's history from Alpaca news since 29 Apr 2026 (docs/news-lab.md).
+# Run it once by hand after the tracker is merged; the nightly post-day analysis keeps it up to date after that.
+# About 6,600 news requests plus a long daily price panel: roughly 40 minutes. Writes news_tracker/ on paper-log.
+name: News tracker seed
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First day of news to read (YYYY-MM-DD). Alpaca's history starts 2026-04-29."
+        required: false
+        default: "2026-04-29"
+
+concurrency:
+  group: post-day-analysis         # same queue as the nightly analysis, so the two never write paper-log at once
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the trading log (branch paper-log)
+        run: |
+          git fetch --depth 50 origin paper-log
+          git worktree add -B paper-log paper-log FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - run: pip install -e .
+
+      - name: Rebuild the history
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          START: ${{ inputs.start }}
+        run: |
+          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
+          python -m tradebot.newslab.tracker --state paper-log --seed-from "${START:-2026-04-29}" --sec-shares /tmp/shares.csv.gz
+          cat paper-log/analysis/news_tracker.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save
+        run: |
+          cd paper-log
+          git config user.name "news-tracker"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news_tracker analysis/news_tracker.json analysis/news_tracker.md
+          if ! git diff --cached --quiet; then
+            git commit -q -m "News tracker seed from ${{ inputs.start }}"
+            for i in 1 2 3; do
+              git push -q origin paper-log && break
+              git pull -q --rebase origin paper-log
+            done
+          fi

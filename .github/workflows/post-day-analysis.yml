@@ -79,6 +79,17 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python -m tradebot.pipeline.shadow --state paper-log > /dev/null
 
+      - name: News-type tracker (how stocks move after each kind of news; descriptive, records only)
+        if: ${{ !inputs.date }}
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
+          python -m tradebot.newslab.tracker --state paper-log --sec-shares /tmp/shares.csv.gz
+
       - name: Analyse the day
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
