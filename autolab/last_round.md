@@ -1,46 +1,64 @@
 # Research loop round, 2026-12-05
 
-Project-wide count: 219 ideas and about 29,054 settings tested (62 ideas / 1488 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 222 ideas and about 29,067 settings tested (65 ideas / 1501 settings by this loop, 89 / 872 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| inplay_crash_short | main | FAIL | 644 | +1.47% | -1.07% | 0.15 | +0.30% | not steady across years |
-| inplay_crash_short | small | FAIL | 754 | +0.69% | -1.51% | 0.09 | -0.38% | not steady across years |
+| crash_odds_short | main | FAIL | 219 | +8.35% | -1.14% | 0.98 | +1.67% | too few out-of-sample trades |
+| crash_odds_short | small | FAIL | 437 | +3.91% | -2.07% | 0.49 | +1.66% | could be luck (deflated Sharpe) |
+| crash_odds_short_v2 | small | FAIL | 448 | +3.24% | -1.60% | 0.52 | +1.20% | could be luck (deflated Sharpe) |
 
 ## Detail
 
-### inplay_crash_short (main): FAIL
-Movers lab lead: each day short the 1-3 'in play' names (50%+ below the 52-week high, recent +15% day, wide ranges, $5+) that its boosted-tree model rates most likely to crash -15%, refitted walk-forward here; never re-short a stock while a short in it is open. Tier small = all $3m+/day names. Needs a margin account and borrow.
+### crash_odds_short (main): FAIL
+Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.
 
-By test year (trades, net/trade): 2021: 138 / +2.46%, 2022: 143 / +3.13%, 2023: 101 / -1.66%, 2024: 140 / -1.01%, 2025: 122 / +3.81%
-3-slot ~£1k account: +16.8%/yr, +0.30%/week, worst fall -77%, 393 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +1.41% (157) · normal: +0.46% (285) · hot: +2.93% (202) |
-| 20%+ movers (group heat) | cold: -0.14% (190) · normal: +1.70% (321) · hot: +3.19% (133) |
-| Movers following through | fading: +1.79% (337) · running: +1.11% (307) |
-| VIX | <20: +2.10% (382) · 20-30: +0.43% (221) · 30+: +1.11% (41) |
-| S&P trend | up: +1.83% (492) · down: +0.28% (152) |
-| S&P volatility vs normal | quiet: +2.11% (210) · normal: +0.87% (344) · stormy: +2.24% (90) |
-
-### inplay_crash_short (small): FAIL
-Movers lab lead: each day short the 1-3 'in play' names (50%+ below the 52-week high, recent +15% day, wide ranges, $5+) that its boosted-tree model rates most likely to crash -15%, refitted walk-forward here; never re-short a stock while a short in it is open. Tier small = all $3m+/day names. Needs a margin account and borrow.
-
-By test year (trades, net/trade): 2021: 155 / +1.80%, 2022: 177 / -0.35%, 2023: 142 / +0.94%, 2024: 144 / -0.71%, 2025: 136 / +2.02%
-3-slot ~£1k account: -17.9%/yr, -0.38%/week, worst fall -97%, 520 trades taken.
+By test year (trades, net/trade): 2021: 74 / +1.63%, 2022: 44 / +12.89%, 2023: 21 / +10.07%, 2024: 29 / +10.47%, 2025: 51 / +12.25%
+3-slot ~£1k account: +136.4%/yr, +1.67%/week, worst fall -60%, 198 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +2.10% (158) · normal: -0.02% (285) · hot: +0.61% (310) |
-| 20%+ movers (group heat) | cold: -0.99% (244) · normal: +0.61% (358) · hot: +3.60% (152) |
-| Movers following through | fading: +1.26% (401) · running: +0.05% (353) |
-| VIX | <20: +1.12% (448) · 20-30: +0.04% (257) · 30+: +0.21% (49) |
-| S&P trend | up: +1.17% (572) · down: -0.80% (182) |
-| S&P volatility vs normal | quiet: +2.03% (260) · normal: +0.05% (389) · stormy: -0.24% (105) |
+| Stock's own volatility | calm: +8.88% (46) · normal: +5.25% (65) · hot: +9.98% (108) |
+| 20%+ movers (group heat) | cold: +8.29% (44) · normal: +8.83% (112) · hot: +7.52% (63) |
+| Movers following through | fading: +7.99% (125) · running: +8.82% (94) |
+| VIX | <20: +10.53% (124) · 20-30: +3.13% (81) · 30+: +19.16% (14*) |
+| S&P trend | up: +7.72% (176) · down: +10.90% (43) |
+| S&P volatility vs normal | quiet: +8.88% (82) · normal: +7.62% (104) · stormy: +9.31% (33) |
+
+### crash_odds_short (small): FAIL
+Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.
+
+By test year (trades, net/trade): 2021: 107 / +2.11%, 2022: 135 / +0.63%, 2023: 45 / +14.03%, 2024: 66 / +6.86%, 2025: 84 / +3.71%
+3-slot ~£1k account: +136.0%/yr, +1.66%/week, worst fall -77%, 326 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +7.25% (85) · normal: +4.69% (129) · hot: +2.18% (223) |
+| 20%+ movers (group heat) | cold: +2.94% (119) · normal: +5.56% (216) · hot: +1.54% (102) |
+| Movers following through | fading: +1.94% (236) · running: +6.21% (201) |
+| VIX | <20: +7.82% (235) · 20-30: -0.74% (172) · 30+: -0.12% (30) |
+| S&P trend | up: +6.00% (318) · down: -1.68% (119) |
+| S&P volatility vs normal | quiet: +9.04% (138) · normal: +1.71% (235) · stormy: +0.91% (64) |
+
+### crash_odds_short_v2 (small): FAIL
+Movers lab audit 'version 2', pre-stated as one trial: top crash-odds in-play name ($5+, $3m+/day) if odds >= 3%, skip days to cover > 5, no entry before a market holiday, 100% catastrophe stop with gap fills, cover at day 5; per-stock estimated borrow. Odds-scaled sizing reported separately. Needs a margin account.
+
+By test year (trades, net/trade): 2021: 114 / +3.70%, 2022: 86 / +3.30%, 2023: 57 / -1.15%, 2024: 86 / +3.60%, 2025: 105 / +4.79%
+3-slot ~£1k account: +85.5%/yr, +1.20%/week, worst fall -79%, 392 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +4.29% (102) · normal: +6.43% (142) · hot: +0.51% (204) |
+| 20%+ movers (group heat) | cold: +2.76% (118) · normal: +1.88% (217) · hot: +6.38% (113) |
+| Movers following through | fading: +3.13% (244) · running: +3.38% (204) |
+| VIX | <20: +2.79% (278) · 20-30: +3.74% (146) · 30+: +5.46% (24*) |
+| S&P trend | up: +4.02% (362) · down: -0.04% (86) |
+| S&P volatility vs normal | quiet: +4.15% (164) · normal: +3.68% (225) · stormy: -0.95% (59) |
