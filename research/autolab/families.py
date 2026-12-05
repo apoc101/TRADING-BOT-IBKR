@@ -554,6 +554,63 @@ class ExtHoursFade(ExtHours):
     mode: str = "fade"
 
 
+def follow_through(mkt):
+    """Mania gauge known before the open of day t: the average next-day return of stocks that rose 10%+ in a
+    day, over the previous 5 sessions (idea W2026-12-04-1 from the weekly pattern study). Positive = big movers
+    keep running, which is when fade shorts get hurt."""
+    def f():
+        liquid = (mkt.main | mkt.small)
+        dr = day_ret(mkt)
+        mover = np.vstack([np.zeros((1, mkt.N), bool), (liquid & (dr >= 0.10))[:-1]])     # moved yesterday
+        nxt = np.where(mover & np.isfinite(dr), dr, np.nan)
+        daily = pd.Series(np.nanmean(nxt, axis=1))                                        # today's follow-through
+        return daily.rolling(5, min_periods=3).mean().shift(1).to_numpy()                 # known before today
+    return _memo(mkt, "follow_through", f)
+
+
+class FadeBook(Family):
+    """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
+    extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
+    no new shorts while big movers are following through (follow_through > guard). Starts 2017 (extended-hours
+    data). The 3-slot account test caps the number of open shorts."""
+    PARTS = (("reverse_split_short", {"f": 2, "hold": 5, "stop": None}),
+             ("deadcat_short", {"d": 0.2, "bounce": 0.2, "hold": 10, "stop": None}))
+
+    def _pool(self, mkt, tier, ext):
+        def build():
+            from engine import events, simulate
+            out = []
+            for name, p in self.PARTS:
+                fam = BY_NAME[name]
+                rule = fam.rule(tier, p)
+                ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, "2017-01-03", "2100-01-01")
+                tr = simulate(mkt, ti, ni, rule); tr["part"] = name
+                out.append(tr)
+            fam = BY_NAME["ext_volume_gap_fade_short"]
+            tr = fam.trades(mkt, tier, {"entry": "open", "ext": ext, "gap": 0.10, "max_shares": None, "hold": 3,
+                                        "stop": None}, "2017-01-03", None)[["entry_date", "sym", "ti", "ni", "gross", "net", "days"]].copy()
+            tr["ti"] = tr["ti"] - 1; tr["part"] = "ext_volume_gap_fade_short"     # ti = day before entry, like the others
+            out.append(tr)
+            df = pd.concat(out, ignore_index=True)
+            df["ft"] = follow_through(mkt)[np.minimum(df["ti"].to_numpy() + 1, mkt.T - 1)]
+            return df.sort_values("entry_date").reset_index(drop=True)
+        return _memo(mkt, ("fadebook", tier, ext), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p["ext"])
+        lo = lo or DATA_START
+        df = df[df["entry_date"] >= lo]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        if p["guard"] is not None:
+            df = df[~(df["ft"] > p["guard"])]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        return random_benchmark(mkt, grp, self.rule(tier, p), tier_mask(mkt, tier), draws)
+
+
 FAMILIES = [
     Family("gap_fail_short", "Short a big gap up that closes weak on heavy volume (failed breakout, trapped buyers).",
            -1, {"g": [0.05, 0.10, 0.20], "hold": [3, 5, 10], "stop": [None, 0.15]},
@@ -660,5 +717,10 @@ FAMILIES = [
                  "to bad news absorbed). Long-only.",
                  1, {"entry": ["pm", "open"], "ext": [0.10, 0.25], "gap": [0.05, 0.10], "max_shares": [None, 50e6],
                      "hold": [1, 3, 5], "stop": [None, 0.10]}, None, (), added="2026-12-05"),
+    FadeBook("smallcap_fade_short_book", "One pooled book of fade shorts (reverse-split day, dead-cat bounce, pre-market "
+             "volume gap fade), with an optional mania guard that stops new shorts while big movers keep running. "
+             "Counted as one idea. Needs a margin account and borrow.",
+             -1, {"ext": [0.5, 1.0], "guard": [None, 0.0, 0.02], "hold": [5]}, None, (),
+             borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}

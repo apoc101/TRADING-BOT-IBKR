@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 197 ideas and about 28,170 settings tested (48 ideas / 888 settings by this loop, 81 / 588 by other threads' studies).
+Project-wide count: 205 ideas and about 28,758 settings tested (56 ideas / 1476 settings by this loop, 81 / 588 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -52,3 +52,11 @@ Project-wide count: 197 ideas and about 28,170 settings tested (48 ideas / 888 s
 | buyback_shrink_long | small | FAIL | 1054 | +1.55% | +0.19% | 0.05 | +0.03% | could be luck (deflated Sharpe) |
 | dilution_short | main | FAIL | 469 | -1.53% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
 | dilution_short | small | FAIL | 728 | -0.78% | - | nan | -0.26% | pass mark (+0.5%/trade net) |
+| ext_volume_gap_long | main | FAIL | 410 | -1.19% | - | nan | -0.47% | pass mark (+0.5%/trade net) |
+| ext_volume_gap_long | small | FAIL | 1000 | -1.44% | - | nan | -0.83% | pass mark (+0.5%/trade net) |
+| ext_volume_gap_fade_short | main | FAIL | 212 | +1.72% | -0.20% | 0.03 | +0.31% | too few out-of-sample trades |
+| ext_volume_gap_fade_short | small | FAIL | 246 | +5.84% | -0.97% | 0.92 | +1.10% | too few out-of-sample trades |
+| ext_volume_gapdown_rebound_long | main | FAIL | 1027 | -0.20% | - | nan | +0.02% | pass mark (+0.5%/trade net) |
+| ext_volume_gapdown_rebound_long | small | FAIL | 285 | -1.70% | - | nan | -0.53% | pass mark (+0.5%/trade net) |
+| smallcap_fade_short_book | main | FAIL | 306 | +0.03% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
+| smallcap_fade_short_book | small | PROPOSE | 535 | +5.96% | -1.52% | 1.00 | +1.93% | - |

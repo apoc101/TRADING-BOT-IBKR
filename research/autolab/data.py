@@ -78,18 +78,21 @@ def _fetch(chunk, adjustment, start, end):
              "adjustment": adjustment, "feed": "sip", "limit": 10000}
         if tok:
             p["page_token"] = tok
-        d = {}
-        for _ in range(8):
+        d = None
+        for attempt in range(12):
             try:
                 r = requests.get("https://data.alpaca.markets/v2/stocks/bars",
                                  params=p, headers=_headers(), timeout=60)
                 if r.status_code == 429:
                     time.sleep(5)
                     continue
+                r.raise_for_status()
                 d = r.json()
                 break
             except Exception:
-                time.sleep(3)
+                time.sleep(3 * (attempt + 1))
+        if d is None:          # never drop a chunk silently: a gap here would look like delistings
+            raise RuntimeError(f"Alpaca daily bars failed after retries for {chunk[0]}..{chunk[-1]} ({adjustment})")
         for s, bars in (d.get("bars") or {}).items():
             got[s] += [(b["t"][:10], b["o"], b["h"], b["l"], b["c"], b["v"]) for b in bars]
         tok = d.get("next_page_token")

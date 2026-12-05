@@ -24,7 +24,7 @@ import requests
 from data import CACHE, SHARED, _headers
 
 NY = ZoneInfo("America/New_York")
-START = "2020-01-02"
+START = "2020-01-02"   # first day of the original download; extend_back() fills 2017-2019
 FIELDS = ("ah_vol", "pm_vol", "pm_px", "pm_hi", "pm_lo", "ah16")
 
 
@@ -225,3 +225,47 @@ if __name__ == "__main__":
     m = Market(build_panel(7), funds())
     e = build(m, 0)
     print({k: int(np.isfinite(v).sum()) for k, v in e.items()})
+
+
+def extend_back(mkt, start: str = "2017-01-03"):
+    """Fill earlier trading days (before the cache's first day) into the existing cache, resumable."""
+    path = CACHE / "extended_hours.npz"
+    z = dict(np.load(path, allow_pickle=False))
+    syms = list(z["symbols"]); pos = {s: j for j, s in enumerate(syms)}
+    act = mkt.main | mkt.small
+    extra = [s for s in mkt.cols[np.nonzero(act[mkt.idx(start):mkt.idx(START)].any(0))[0]] if s not in pos]
+    syms += extra; pos = {s: j for j, s in enumerate(syms)}
+    old_dates = pd.to_datetime(z["dates"]); ri = mkt.dates.get_indexer(old_dates); ok = ri >= 0
+    res = {k: np.full((mkt.T, len(syms)), np.nan, dtype="float32") for k in FIELDS}
+    for k in FIELDS:
+        res[k][ri[ok], :len(z["symbols"])] = z[k][ok]
+    part = CACHE / "extended_back_partial.npz"
+    done = np.zeros(mkt.T, bool)
+    if part.exists():
+        p = np.load(part, allow_pickle=False)
+        if list(p["symbols"]) == syms:
+            done = p["done"].copy()
+            for k in FIELDS:
+                m = done[:, None] & np.ones((1, len(syms)), bool)
+                res[k][m] = p[k][m]
+    days = [t for t in range(max(mkt.idx(start), 1), mkt.idx(START)) if not done[t]]
+    print(f"extend back: {len(days)} days, {len(syms)} symbols ({len(extra)} new)", flush=True)
+    t0 = time.time()
+    with ThreadPoolExecutor(3) as ex:
+        jobs = ex.map(lambda t: _day(t, [s for s in mkt.cols[act[t] | act[t - 1]] if s in pos], mkt.dates), days)
+        for j, (t, out) in enumerate(jobs):
+            for s, vals in out.items():
+                for f, k in enumerate(FIELDS):
+                    res[k][t, pos[s]] = vals[f]
+            done[t] = True
+            if j % 50 == 0:
+                print(f"  {j}/{len(days)} days, {time.time() - t0:.0f}s", flush=True)
+                np.savez(part, done=done, symbols=np.array(syms), **res)
+    arrays = dict(dates=mkt.dates.values.astype("datetime64[D]"), symbols=np.array(syms), **res)
+    np.savez_compressed(path, **arrays)
+    try:
+        np.savez_compressed(SHARED / "extended_hours.npz", **arrays)
+    except OSError as e:
+        print("shared copy skipped:", e)
+    part.unlink(missing_ok=True)
+    print("extend back: done", flush=True)
