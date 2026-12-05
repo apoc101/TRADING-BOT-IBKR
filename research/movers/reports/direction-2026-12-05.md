@@ -427,3 +427,19 @@ Code: `crash_short_score.py` (descriptive) and `crash_short_odds.py` (two varian
 Trade level 2022 to Nov 2025, day 5: frozen +1.32%, floor +3.49%, crash-odds rank +3.52%; both variants positive every year. Last week (5-day): floor +£242 (skips SA and GRRR), crash-odds rank -£78 (CUE squeeze -£235, BYND -£108).
 
 Caveats: the 3% floor and the switch to crash odds were picked on the test years; Dec 2025 on agrees but is not a clean holdout. High-crash-odds names are the pump-and-dump names that are hardest and dearest to borrow, so borrow is still the deciding unknown. Next: both variants go to the research loop as new trials, and the live records log each pick's crash odds so a clean forward test builds up.
+
+## Price floors, multi-factor picker, weekend gaps (5 Dec, 7:47-8:30 PM)
+
+Code: `crash_short_price.py`, `crash_short_base.py` (scored cache with walk-forward odds, size, turnover), `crash_short_picker.py`. Costs: IBKR Tiered on the real share count, spread 0.05/0.15/0.3/0.6/1.0% a side by band, borrow 3%/10% ($5+) and 50% (under $5). Margin per FINRA 4210 (under $5: max $2.50/share or 100%).
+
+**Price floors (frozen single fit).** Cheaper names cost 2-5% a trade and net about nothing. The $2+ floor looked better in the account (+£1,417 vs +£916) through tougher selection of $5+ names, BUT under walk-forward refits (below) the wider pool does not help: crash odds 3%+, 5-day, 2023-Nov 2025: $5+ +£2,675 (worst fall 11%), $2+ +£1,805 (25%).
+
+**Walk-forward crash odds hold up.** Refit each year on earlier rows only, the day's top crash-odds name ($5+, 3%+ floor): +6.1%/trade at day 5, +9.5% at day 10, every year 2022-25 positive; £2k account +£2,675 (5-day) / +£3,625 (10-day). The old ratio score is what failed the research loop's refit test.
+
+**Multi-factor picker** (walk-forward regressor of 5-day profit after costs on ~77 factors): does not beat crash odds alone (daily IC 0.05 vs 0.076 at $2+), and its 10-day version blew up in 2023 at $2+. More factors fit noise. Borrow fees, short interest and short volume were not in yet (download running).
+
+**Patterns inside the pool** (day's top 10 by crash odds, $2+, 2022-Nov 2025, mean 5-day net by quintile): best when crash odds are top quintile (+3.4% vs -2.7% bottom), the 20-day run-up is 71%+ (+3.3%), the stock is 2.7x+ its 52-week low (+3.2%), the spike day was 36%+ (+3.5%), a reverse split in 60 days (+3.2% vs -0.3%), a share-sale 8-K in 20 days (+3.1%), market cap under ~$65m (+2.7%), the spike was 4-9 sessions ago (+2.0%; 19+ sessions ago -2.6%). The chance of a 30%+ squeeze rises alongside (9% to 25% across crash-odds quintiles).
+
+**News overlay (29 Apr-Nov 2026 only, seen period).** The picker's top 5 a day: with a headline in the 3 days before entry +9.4% vs +2.4% without; offering/dilution headlines +28% (18), listing-risk/reverse-split +13% (54), deals +8% (69), crypto -4% (8). Fewer squeezes with news (13% vs 19%).
+
+**Weekend gaps** (top-3 crash-odds shorts, ~12,000 held nights): weeknight mean -0.3% (for the short), Fri->Mon +0.2% against, 6.6% gap up 10%+ (vs 4.1%); holiday breaks +2.4% against, 10% gap up 10%+. The worst gaps were on weeknights.
