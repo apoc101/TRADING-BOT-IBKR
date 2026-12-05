@@ -18,6 +18,10 @@ Each night:
    attaches catalysts (crawler feed on branch `paper-log`, Alpaca news, SEC 8-Ks where the file reaches,
    two-session look-back), fills in forward results for older rows, and writes `reports/latest.{json,md}`
    plus the ledger, mirrored to project files `movers-research/`.
+2b. Run `python -I research/movers/crash_short_forward.py` (added 5 Dec). It appends the day's top 5 crash-prone
+   shorts by the frozen score AND by crash odds, with their odds, to `movers-research/crash_forward.jsonl`, and
+   fills the 5/10-day short results once the bars exist. This is the clean forward test of "crash odds track
+   profit" (rank-1 picks under 3% crash odds lost in 2022-25). Records only.
 3. Judgement step, at most ~10 names a night, biggest first, from "Top unexplained" in `latest.md`:
    - Look for what the script can't see: EDGAR filings for that day and the day before (8-K, 8-K12B,
      S-1/424B resale, 13D/G, Form 4; WebFetch can read sec.gov, bash can't), the company's IR page and
