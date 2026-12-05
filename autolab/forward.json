@@ -1,5 +1,26 @@
 [
  {
+  "family": "buyback_shrink_long",
+  "tier": "small",
+  "params": {
+   "shrink": 0.03,
+   "k": 30,
+   "hold": 40,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.015486283293095926,
+  "verdict": "FAIL",
+  "why": "5 Dec 4 PM near miss (long-only): +1.55%/trade over 1,054 test trades, steady, beats random (p 0.04), account positive; fails only the luck test (deflated Sharpe 0.05).",
+  "near_miss": true,
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
   "family": "deadcat_short",
   "tier": "small",
   "params": {
@@ -12,6 +33,29 @@
   "backtest_net": 0.04131462392797308,
   "verdict": "FAIL",
   "why": "Round 1 near miss: +4.1%/trade over 199 test trades, positive 4 of 5 years; fails the luck test and trade count.",
+  "near_miss": true,
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ext_volume_gap_fade_short",
+  "tier": "small",
+  "params": {
+   "entry": "open",
+   "ext": 1.0,
+   "gap": 0.1,
+   "max_shares": null,
+   "hold": 3,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.05835432569468804,
+  "verdict": "FAIL",
+  "why": "5 Dec extended-hours study near miss (short, needs margin + borrow): +5.84%/trade over 246 test trades, steady, beats random (p 0.00), luck score 0.92 (needs 0.95), account +77%/yr with a 63% worst fall; fails trade count (300) and luck.",
   "near_miss": true,
   "closed_trades": 0,
   "net": null,
@@ -129,25 +173,6 @@
   },
   "since": "2026-12-05",
   "backtest_net": -0.003316191141055848,
-  "verdict": "FAIL",
-  "closed_trades": 0,
-  "net": null,
-  "wins": 0,
-  "open_or_pending": [],
-  "signals_on_latest_day": [],
-  "as_of": "2026-12-04"
- },
- {
-  "family": "buyback_shrink_long",
-  "tier": "small",
-  "params": {
-   "shrink": 0.03,
-   "k": 30,
-   "hold": 40,
-   "stop": null
-  },
-  "since": "2026-12-05",
-  "backtest_net": 0.015486283293095926,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,
@@ -279,6 +304,111 @@
   },
   "since": "2026-12-05",
   "backtest_net": -0.007840799520620506,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ext_volume_gap_fade_short",
+  "tier": "main",
+  "params": {
+   "entry": "open",
+   "ext": 0.5,
+   "gap": 0.1,
+   "max_shares": null,
+   "hold": 1,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.017205622490699974,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ext_volume_gap_long",
+  "tier": "main",
+  "params": {
+   "entry": "pm",
+   "ext": 0.1,
+   "gap": 0.03,
+   "max_shares": 50000000.0,
+   "hold": 3,
+   "stop": 0.1
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.01192958916065026,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ext_volume_gap_long",
+  "tier": "small",
+  "params": {
+   "entry": "open",
+   "ext": 0.1,
+   "gap": 0.1,
+   "max_shares": 50000000.0,
+   "hold": 5,
+   "stop": 0.1
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.014447737472677243,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ext_volume_gapdown_rebound_long",
+  "tier": "main",
+  "params": {
+   "entry": "open",
+   "ext": 0.25,
+   "gap": 0.1,
+   "max_shares": null,
+   "hold": 5,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.0020450303836840843,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ext_volume_gapdown_rebound_long",
+  "tier": "small",
+  "params": {
+   "entry": "open",
+   "ext": 0.25,
+   "gap": 0.1,
+   "max_shares": 50000000.0,
+   "hold": 1,
+   "stop": 0.1
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.017029346605007212,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,
@@ -744,6 +874,42 @@
   "since": "2026-12-05",
   "backtest_net": -0.0068488876227479675,
   "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "smallcap_fade_short_book",
+  "tier": "main",
+  "params": {
+   "ext": 0.5,
+   "guard": 0.02,
+   "hold": 5
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.00026911978073135897,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "smallcap_fade_short_book",
+  "tier": "small",
+  "params": {
+   "ext": 1.0,
+   "guard": null,
+   "hold": 5
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.05955202460679927,
+  "verdict": "PROPOSE",
   "closed_trades": 0,
   "net": null,
   "wins": 0,

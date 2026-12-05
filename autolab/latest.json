@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-05",
- "headline": "RESEARCH: no idea has passed yet (197 tested project-wide). Last round 4 tested, best buyback_shrink_long.",
+ "headline": "RESEARCH: 1 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 81,
   "external_variants": 588,
-  "loop_ideas": 48,
-  "loop_variants": 888
+  "loop_ideas": 56,
+  "loop_variants": 1476
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,37 +20,98 @@
  },
  "round": [
   {
-   "family": "buyback_shrink_long",
+   "family": "smallcap_fade_short_book",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 508,
-   "oos_net": -0.003316191141055848,
+   "oos_trades": 306,
+   "oos_net": 0.00026911978073135897,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "buyback_shrink_long",
+   "family": "smallcap_fade_short_book",
    "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 1054,
-   "oos_net": 0.015486283293095926,
-   "failed_at": "could be luck (deflated Sharpe)"
-  },
-  {
-   "family": "dilution_short",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 469,
-   "oos_net": -0.015346026654115507,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "dilution_short",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 728,
-   "oos_net": -0.007840799520620506,
-   "failed_at": "pass mark (+0.5%/trade net)"
+   "verdict": "PROPOSE",
+   "oos_trades": 535,
+   "oos_net": 0.05955202460679927,
+   "failed_at": null
   }
  ],
- "proposals": []
+ "proposals": [
+  {
+   "family": "smallcap_fade_short_book",
+   "tier": "small",
+   "verdict": "PROPOSE",
+   "idea": "One pooled book of fade shorts (reverse-split day, dead-cat bounce, pre-market volume gap fade), with an optional mania guard that stops new shorts while big movers keep running. Counted as one idea. Needs a margin account and borrow.",
+   "picks": {
+    "2021": {
+     "ext": 1.0,
+     "guard": null,
+     "hold": 5
+    },
+    "2022": {
+     "ext": 1.0,
+     "guard": null,
+     "hold": 5
+    },
+    "2023": {
+     "ext": 1.0,
+     "guard": null,
+     "hold": 5
+    },
+    "2024": {
+     "ext": 1.0,
+     "guard": null,
+     "hold": 5
+    },
+    "2025": {
+     "ext": 1.0,
+     "guard": null,
+     "hold": 5
+    }
+   },
+   "oos_trades": 535,
+   "oos_net": 0.05955202460679927,
+   "random_net": -0.01520218842823541,
+   "dsr": 0.9999770751797924,
+   "account": {
+    "per_year": 1.7024555018818504,
+    "per_week": 0.019302405371697695,
+    "worst_fall": -0.6912606421691959,
+    "taken": 349
+   },
+   "holdout": {
+    "params": {
+     "ext": 1.0,
+     "guard": null,
+     "hold": 5
+    },
+    "trades": 191,
+    "net": 0.008794008884084997,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     136,
+     0.08043858253575997
+    ],
+    "2022": [
+     90,
+     0.07578631329311826
+    ],
+    "2023": [
+     66,
+     0.0676574703602725
+    ],
+    "2024": [
+     102,
+     0.05214254704693214
+    ],
+    "2025": [
+     141,
+     0.030609821991691835
+    ]
+   }
+  }
+ ]
 }

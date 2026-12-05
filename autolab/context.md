@@ -66,6 +66,6 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 - Crawler news, 2026-12-02, 2026-12-03, 2026-12-04: news 489, other news 278, volatility pause 228, sec-8k 189, insider sell 181, legal 144, sec-6k 114, mover 25% 79, mover 10% 59, dividend 35, offering 29, 13D stake 28
 
 ## Past research to read before choosing ideas
-- Vault: /mnt/project-files/obsidian-vault-seed (23 notes)
+- Vault: /mnt/project-files/obsidian-vault-seed (24 notes)
 - Earlier backtests (project files backtesting-data/): 2026-11-24 alpaca intraday candidate; 2026-11-25 axiom retest; 2026-12-01 axiom momentum retest; 2026-12-02 rsi fear greed; 2026-12-02 stat arb; 2026-12-02 tsmom; 2026-12-02 vol arb; 2026-12-02 weekly target; 2026-12-03 ema retest; 2026-12-04 news history; 2026-12-04 smart money patterns; raw-alpaca-bars
 - `FAILED_ALREADY.md`, `reports/scoreboard.md`, `reports/forward.md`, `ledger/idea_backlog.jsonl`
