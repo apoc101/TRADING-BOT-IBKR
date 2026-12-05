@@ -7,9 +7,15 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | deadcat_short * | small | 2026-12-04 | +4.13% | 0 | n/a | 0 | - | - |
 | gap_hold_long * | main | 2026-12-04 | +3.13% | 0 | n/a | 0 | - | - |
 | reverse_split_short * | small | 2026-12-04 | +8.31% | 0 | n/a | 0 | - | - |
+| coil_breakout_long | main | 2026-12-05 | -0.48% | 0 | n/a | 0 | - | - |
+| coil_breakout_long | small | 2026-12-05 | -0.11% | 0 | n/a | 0 | - | - |
 | crash_drift_short | main | 2026-12-04 | -1.36% | 0 | n/a | 0 | - | - |
 | crash_drift_short | small | 2026-12-04 | +0.52% | 0 | n/a | 0 | - | - |
 | deadcat_short | main | 2026-12-04 | -0.61% | 0 | n/a | 0 | - | - |
+| extension_short | main | 2026-12-05 | +0.45% | 0 | n/a | 0 | - | - |
+| extension_short | small | 2026-12-05 | -0.27% | 0 | n/a | 0 | - | - |
+| first_new_high_long | main | 2026-12-05 | +1.23% | 0 | n/a | 0 | - | - |
+| first_new_high_long | small | 2026-12-05 | -1.09% | 0 | n/a | 0 | - | - |
 | forward_split_long | main | 2026-12-04 | +0.87% | 0 | n/a | 0 | - | - |
 | forward_split_long | small | 2026-12-04 | -15.88% | 0 | n/a | 0 | - | - |
 | gap_down_reclaim_long | main | 2026-12-04 | -0.68% | 0 | n/a | 0 | - | - |

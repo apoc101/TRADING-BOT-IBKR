@@ -183,6 +183,37 @@ def s_lockup(mkt, tier, lead, lock):
     return tier_mask(mkt, tier) & sig
 
 
+def s_extension(mkt, tier, jump, run):
+    """A +`jump` day on 2x volume when the stock is already up `run` over 20 days (late-stage chase)."""
+    c20 = mkt.df["close"].shift(20).to_numpy("float64")
+    return (tier_mask(mkt, tier) & (_with(day_ret(mkt)) >= jump) & (_with(vol_ratio(mkt)) >= 2)
+            & (_with(mkt.c / c20 - 1) >= run))
+
+
+def s_coil_breakout(mkt, tier, vr):
+    """Volatility coil then breakout: 20-day band width near its 1-year low yesterday, today closes above the
+    prior 20-day high on heavy volume."""
+    def width():
+        c = mkt.df["close"]
+        w = (c.rolling(20, min_periods=15).std() / c.rolling(20, min_periods=15).mean())
+        lo = w.rolling(250, min_periods=120).min()
+        return ((w <= lo * 1.15).shift(1).fillna(False)).to_numpy(bool)
+    coiled = _memo(mkt, "coil", width)
+    hi20 = roll(mkt, "high", 20, "max", shift=1)
+    return tier_mask(mkt, tier) & coiled & (mkt.c > hi20) & (_with(vol_ratio(mkt)) >= vr)
+
+
+def s_first_new_high(mkt, tier, vr, gap_days):
+    """First close at a 1-year high after `gap_days` sessions without one, on heavy volume (anchoring to the old high)."""
+    def f(g):
+        hi = mkt.df["close"].rolling(252, min_periods=200).max()
+        at_high = (mkt.df["close"] >= hi)
+        prior = at_high.shift(1).rolling(g, min_periods=g).max()
+        return (at_high & (prior == 0)).to_numpy(bool)
+    first = _memo(mkt, ("fnh", gap_days), lambda: f(gap_days))
+    return tier_mask(mkt, tier) & first & (_with(vol_ratio(mkt)) >= vr)
+
+
 FAMILIES = [
     Family("gap_fail_short", "Short a big gap up that closes weak on heavy volume (failed breakout, trapped buyers).",
            -1, {"g": [0.05, 0.10, 0.20], "hold": [3, 5, 10], "stop": [None, 0.15]},
@@ -211,5 +242,17 @@ FAMILIES = [
     Family("lockup_short", "Short a new listing just before its insider lock-up ends (known supply shock).",
            -1, {"lead": [2, 5, 10], "lock": [124, 126], "hold": [5, 10, 15], "stop": [None, 0.20]},
            s_lockup, ("lead", "lock"), borrow={"main": 0.10, "small": 0.25}, added="2026-12-04"),
+    Family("extension_short", "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days "
+           "(movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account.",
+           -1, {"jump": [0.15, 0.25], "run": [0.5, 1.0], "hold": [1, 3, 5], "stop": [None, 0.25]},
+           s_extension, ("jump", "run"), borrow={"main": 0.10, "small": 0.30}, added="2026-12-05"),
+    Family("coil_breakout_long", "Buy a breakout above the 20-day high on heavy volume after volatility shrank to a "
+           "1-year low (NR7 / compression / Bollinger squeeze, James's list B009). Long-only.",
+           1, {"vr": [1.5, 2.5], "hold": [10, 20, 40], "stop": [None, 0.08], "target": [None, 0.25]},
+           s_coil_breakout, ("vr",), added="2026-12-05"),
+    Family("first_new_high_long", "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume "
+           "(52-week-high anchoring, George & Hwang; B005). Long-only.",
+           1, {"vr": [1.5, 2.5], "gap_days": [126, 252], "hold": [20, 40, 60], "stop": [None, 0.10]},
+           s_first_new_high, ("vr", "gap_days"), added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}
