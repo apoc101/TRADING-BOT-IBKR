@@ -1,0 +1,103 @@
+"""Shared short-side data for every bot and research thread: borrow fees, short interest, daily short volume.
+
+Stored once on the branch research-data under finra/ and topped up nightly by the post-day workflow
+(research/news_history/finra_backfill.py --update), so nothing is downloaded twice:
+  shvol_<year>.csv.gz          FINRA Reg SHO daily short volume (off-exchange venues): date, symbol, short_volume, total_volume
+  short_interest.csv.gz        FINRA short interest, twice a month: settlement_date, symbol, short_interest,
+                               avg_daily_volume, days_to_cover
+  iborrowdesk.csv.gz           IBKR borrow history per symbol (one-off backfill): symbol, date, fee, rebate, available
+  ibkr_borrow_<YYYY-MM>.csv.gz IBKR's own borrow file, one row per symbol per night: date, sym, feerate, rebaterate, available
+
+    from tradebot.data import shortdata
+    fees = shortdata.borrow()            # date, symbol, fee (% a year), available (shares)
+    si = shortdata.short_interest()      # with the date it became public (settlement + 8 business days)
+    sv = shortdata.short_volume(2024)    # from 2024 on
+
+Reads a local checkout if SHORTDATA_DIR points at one (e.g. a research-data worktree's finra/), otherwise pulls the
+files from origin/research-data with git once and caches them in ~/.cache/shortdata.
+Short interest is published about 8 business days after its settlement date: use `public_date`, never
+settlement_date, as the first day a strategy may know it.
+"""
+from __future__ import annotations
+
+import io
+import os
+import subprocess
+from pathlib import Path
+
+import pandas as pd
+
+CACHE = Path(os.environ.get("SHORTDATA_CACHE", Path.home() / ".cache" / "shortdata"))
+REPO = Path(__file__).resolve().parents[3]
+PUBLISH_LAG_BDAYS = 8
+
+
+def _files() -> list[str]:
+    local = os.environ.get("SHORTDATA_DIR")
+    if local:
+        return sorted(p.name for p in Path(local).glob("*.csv.gz"))
+    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=600)
+    out = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", "origin/research-data", "finra/"],
+                         capture_output=True, text=True, timeout=60).stdout
+    return sorted(Path(x).name for x in out.split())
+
+
+def _read(name: str, refresh: bool = False) -> pd.DataFrame | None:
+    local = os.environ.get("SHORTDATA_DIR")
+    if local:
+        p = Path(local) / name
+        return pd.read_csv(p) if p.exists() else None
+    CACHE.mkdir(parents=True, exist_ok=True)
+    p = CACHE / name
+    if refresh or not p.exists():
+        r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/research-data:finra/{name}"],
+                           capture_output=True, timeout=600)
+        if r.returncode != 0:
+            return None
+        p.write_bytes(r.stdout)
+    return pd.read_csv(io.BytesIO(p.read_bytes()), compression="gzip")
+
+
+def short_volume(from_year: int = 2017, refresh: bool = False) -> pd.DataFrame:
+    names = [n for n in _files() if n.startswith("shvol_") and int(n[6:10]) >= from_year]
+    parts = [_read(n, refresh=refresh or n.startswith(f"shvol_{pd.Timestamp.today().year}")) for n in names]
+    df = pd.concat([x for x in parts if x is not None], ignore_index=True)
+    df["date"] = pd.to_datetime(df.date.astype(str), format="%Y%m%d")
+    df["short_ratio"] = df.short_volume / df.total_volume.where(df.total_volume > 0)
+    return df
+
+
+def short_interest(refresh: bool = True) -> pd.DataFrame:
+    df = _read("short_interest.csv.gz", refresh=refresh)
+    if df is None:
+        return pd.DataFrame(columns=["settlement_date", "public_date", "symbol", "short_interest", "avg_daily_volume",
+                                     "days_to_cover"])
+    df["settlement_date"] = pd.to_datetime(df.settlement_date)
+    df["public_date"] = df.settlement_date + pd.offsets.BDay(PUBLISH_LAG_BDAYS)
+    for c in ("short_interest", "avg_daily_volume", "days_to_cover"):
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    return df
+
+
+def borrow(refresh: bool = True) -> pd.DataFrame:
+    """IBKR borrow fee (% a year) and shares available: iborrowdesk history plus the nightly IBKR files."""
+    parts = []
+    hist = _read("iborrowdesk.csv.gz", refresh=False)
+    if hist is not None:
+        parts.append(hist[["date", "symbol", "fee", "available"]])
+    for n in _files():
+        if n.startswith("ibkr_borrow_"):
+            x = _read(n, refresh=refresh)
+            if x is None:
+                continue
+            if "date" not in x.columns:   # a single-day file from the first backfill
+                x["date"] = n[len("ibkr_borrow_"):len("ibkr_borrow_") + 10]
+            x = x.rename(columns={"sym": "symbol", "feerate": "fee"})
+            parts.append(x[["date", "symbol", "fee", "available"]])
+    if not parts:
+        return pd.DataFrame(columns=["date", "symbol", "fee", "available"])
+    df = pd.concat(parts, ignore_index=True)
+    df["date"] = pd.to_datetime(df.date.astype(str).str[:10])
+    df["fee"] = pd.to_numeric(df.fee, errors="coerce")
+    df["available"] = pd.to_numeric(df.available.astype(str).str.replace(">", "", regex=False), errors="coerce")
+    return df.drop_duplicates(["date", "symbol"], keep="last").sort_values(["symbol", "date"]).reset_index(drop=True)

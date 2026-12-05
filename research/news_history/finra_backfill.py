@@ -11,7 +11,9 @@ Parts (--parts, comma list):
                US stock: ibkr_borrow_<date>.csv.gz
   iborrowdesk  daily IBKR borrow history per symbol from iborrowdesk.com for the symbols in
                research/movers/borrow_symbols.txt: iborrowdesk.csv.gz (symbol, date, fee, rebate, available)
-A log of what worked goes to finra_log.txt. Every part is best effort: a failing source is logged, not fatal.
+A log of what worked goes to finra_log.txt.
+Nightly: --update <research-data>/finra adds only new days (short volume, new short-interest dates, today's IBKR
+borrow file folded into ibkr_borrow_<YYYY-MM>.csv.gz). Nothing already stored is downloaded again. Every part is best effort: a failing source is logged, not fatal.
 """
 from __future__ import annotations
 
@@ -250,13 +252,81 @@ def iborrowdesk(out: Path, symbols: list[str]):
     log(f"iborrowdesk: {ok} symbols ok, {fails} failed, {len(rows)} rows")
 
 
+# ---------------- nightly incremental update ----------------
+def merge_csv(path: Path, new_path: Path, key: list[str]):
+    """Append rows of new_path to path (both csv.gz), dropping duplicates on key; path is created if missing."""
+    import pandas as pd
+    new = pd.read_csv(new_path, dtype=str)
+    if path.exists():
+        old = pd.read_csv(path, dtype=str)
+        new = pd.concat([old, new]).drop_duplicates(key, keep="last")
+    new.to_csv(path, index=False, compression="gzip")
+    return len(new)
+
+
+def ibkr_to_month(tmp: Path, store: Path):
+    """Fold today's IBKR borrow file into ibkr_borrow_<YYYY-MM>.csv.gz (date, sym, feerate, rebaterate, available)."""
+    import pandas as pd
+    for f in sorted(tmp.glob("ibkr_borrow_*.csv.gz")):
+        day = f.name[len("ibkr_borrow_"):len("ibkr_borrow_") + 10]
+        df = pd.read_csv(f, dtype=str)
+        keep = [c for c in ("sym", "feerate", "rebaterate", "available") if c in df.columns]
+        df = df[keep].assign(date=day)
+        out = tmp / f"_m_{day[:7]}.csv.gz"
+        df.to_csv(out, index=False, compression="gzip")
+        n = merge_csv(store / f"ibkr_borrow_{day[:7]}.csv.gz", out, ["date", "sym"])
+        log(f"ibkr month file {day[:7]}: {n} rows")
+
+
+def update(store: Path, parts: set[str]):
+    """Add only what is new since the last run to the files already in store (research-data finra/)."""
+    import pandas as pd
+    tmp = store.parent / "_finra_new"
+    tmp.mkdir(exist_ok=True)
+    if "ibkr" in parts:
+        try:
+            ibkr(tmp)
+            ibkr_to_month(tmp, store)
+        except Exception as e:  # noqa: BLE001
+            log(f"ibkr update failed: {e}")
+    if "shvol" in parts:
+        try:
+            files = sorted(store.glob("shvol_*.csv.gz"))
+            last = pd.read_csv(files[-1], usecols=["date"]).date.max() if files else 20170101
+            start = (pd.Timestamp(str(int(last))) + pd.Timedelta(days=1)).date()
+            shvol(tmp, start)
+            for f in sorted(tmp.glob("shvol_*.csv.gz")):
+                n = merge_csv(store / f.name, f, ["date", "symbol"])
+                log(f"shvol {f.name}: {n} rows")
+        except Exception as e:  # noqa: BLE001
+            log(f"shvol update failed: {e}")
+    if "shortint" in parts:
+        try:
+            f = store / "short_interest.csv.gz"
+            last = pd.read_csv(f, usecols=["settlement_date"]).settlement_date.max() if f.exists() else "2017-01-01"
+            si(tmp, (pd.Timestamp(last) + pd.Timedelta(days=1)).date())
+            if (tmp / "short_interest.csv.gz").exists():
+                n = merge_csv(f, tmp / "short_interest.csv.gz", ["settlement_date", "symbol"])
+                log(f"short interest: {n} rows")
+        except Exception as e:  # noqa: BLE001
+            log(f"shortint update failed: {e}")
+    import shutil
+    shutil.rmtree(tmp, ignore_errors=True)
+    with open(store / "finra_log.txt", "a") as fh:
+        fh.write("\n".join(LOG) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out_finra")
     ap.add_argument("--parts", default="shvol,shortint,ibkr,iborrowdesk")
     ap.add_argument("--from", dest="start", default="2017-01-01")
     ap.add_argument("--symbols", default="research/movers/borrow_symbols.txt")
+    ap.add_argument("--update", default="", help="folder holding the existing files: add only new days to them")
     a = ap.parse_args()
+    if a.update:
+        update(Path(a.update), {p.strip() for p in a.parts.split(",")})
+        return
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     start = date.fromisoformat(a.start)
