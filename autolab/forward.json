@@ -21,6 +21,26 @@
   "as_of": "2026-12-04"
  },
  {
+  "family": "crash_odds_short",
+  "tier": "main",
+  "params": {
+   "min_odds": 0.05,
+   "hold": 10,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.08345921643667092,
+  "verdict": "FAIL",
+  "why": "5 Dec 10 PM near miss (short, needs margin + borrow): top-1 walk-forward crash odds 5%+, $5+, $20m+/day, hold 10. +8.35%/trade over 219 test trades (2021 +1.6%, 2022-25 +10 to +13%), beats random (p 0.00), luck score 0.98, account positive; fails only trade count (300). Holdout already seen by the movers audit, so only new data after 5 Dec counts.",
+  "near_miss": true,
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
   "family": "deadcat_short",
   "tier": "small",
   "params": {
@@ -257,14 +277,14 @@
  },
  {
   "family": "crash_odds_short",
-  "tier": "main",
+  "tier": "small",
   "params": {
    "min_odds": 0.05,
    "hold": 10,
    "stop": null
   },
   "since": "2026-12-05",
-  "backtest_net": 0.08345921643667092,
+  "backtest_net": 0.03905884728307843,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,
@@ -274,15 +294,15 @@
   "as_of": "2026-12-04"
  },
  {
-  "family": "crash_odds_short",
+  "family": "crash_odds_short_v2",
   "tier": "small",
   "params": {
-   "min_odds": 0.05,
-   "hold": 10,
-   "stop": null
+   "min_odds": 0.03,
+   "hold": 5,
+   "stop": 1.0
   },
   "since": "2026-12-05",
-  "backtest_net": 0.03905884728307843,
+  "backtest_net": 0.03244591908284252,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,
@@ -521,6 +541,42 @@
   },
   "since": "2026-12-05",
   "backtest_net": -0.0109319531184351,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "follow_through_long",
+  "tier": "main",
+  "params": {
+   "thr": 0.0,
+   "hold": 3,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.002070218909227461,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "follow_through_long",
+  "tier": "small",
+  "params": {
+   "thr": 0.005,
+   "hold": 3,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.012409408662916576,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,

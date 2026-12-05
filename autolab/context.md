@@ -48,6 +48,8 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | accumulation_breakout_long@small | 3 | 9.4 |
 | ipo_breakdown_short@main | 0 | 1.2 |
 | ipo_breakdown_short@small | 2 | 2.3 |
+| follow_through_long@main | 100 | 42.9 |
+| follow_through_long@small | 67 | 28.1 |
 | buyback_shrink_long@main | 10 | 2.4 |
 | buyback_shrink_long@small | 10 | 2.4 |
 | dilution_short@main | 10 | 2.4 |
