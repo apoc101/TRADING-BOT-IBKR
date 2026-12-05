@@ -61,8 +61,9 @@ def trailing(M, w):
     return out
 
 
-def build(live=False):
-    """live=True keeps the most recent days (to score today's names); results after TEST_END stay unread."""
+def build(live=False, min_price=1.0):
+    """live=True keeps the most recent days (to score today's names); results after TEST_END stay unread.
+    min_price: raw-close floor of the scored universe (the frozen model was trained on $1+ rows)."""
     p = ad.load_shared(30)
     dates, cols = p["close"].index, np.array(p["close"].columns)
     T, N = p["close"].shape
@@ -71,7 +72,7 @@ def build(live=False):
     dv = (p["close"] * p["volume"]).shift(1).rolling(20, min_periods=10).median().to_numpy()
     ret = np.vstack([np.full((1, N), np.nan), C[1:] / C[:-1] - 1])
     bad = np.isin(cols, list(ad.funds()) + ["TJX"])
-    uni = (RC >= 1.0) & (dv >= 1e6) & ~bad[None, :] & np.isfinite(C)
+    uni = (RC >= min_price) & (dv >= 1e6) & ~bad[None, :] & np.isfinite(C)
     uni[:260] = False
     if not live:
         uni[dates > TEST_END] = False; uni[-6:] = False

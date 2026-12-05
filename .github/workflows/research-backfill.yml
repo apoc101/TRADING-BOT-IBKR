@@ -1,6 +1,8 @@
-# One-off research download: SEC 8-K filings, insider buys and sells, and shares outstanding, for the
-# news lab's history (docs/news-lab.md). Run by hand. Results go to the branch research-data.
-# Runs here because sec.gov is not reachable from the cloud sessions.
+# One-off research downloads, run by hand, results to the branch research-data:
+#  - SEC 8-K filings, insider buys and sells, shares outstanding (parts 8k,insider,shares) -> sec/
+#  - short-side data for the movers lab (parts shvol,shortint,ibkr,iborrowdesk) -> finra/: FINRA daily short volume,
+#    FINRA short interest, IBKR's borrow file, iborrowdesk borrow history (research/news_history/finra_backfill.py)
+# Runs here because sec.gov, FINRA, IBKR's FTP and iborrowdesk are not reachable from the cloud sessions.
 name: Research backfill (SEC history)
 
 on:
@@ -10,7 +12,7 @@ on:
         description: "First year to keep"
         default: "2015"
       only:
-        description: "Which parts: 8k,insider,shares"
+        description: "Which parts: 8k,insider,shares and/or shvol,shortint,ibkr,iborrowdesk"
         default: "8k,insider,shares"
 
 concurrency:
@@ -34,16 +36,21 @@ jobs:
       - run: pip install requests
 
       - name: Download and condense
+        if: contains(inputs.only, '8k') || contains(inputs.only, 'insider') || contains(inputs.only, 'shares')
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python research/news_history/sec_backfill.py --out out --work "$RUNNER_TEMP/sec" --from-year "${{ inputs.from_year }}" --only "${{ inputs.only }}"
 
+      - name: Short-side data (FINRA short volume and short interest, IBKR borrow)
+        if: contains(inputs.only, 'shvol') || contains(inputs.only, 'shortint') || contains(inputs.only, 'ibkr') || contains(inputs.only, 'iborrowdesk')
+        run: python research/news_history/finra_backfill.py --out out_finra --parts "${{ inputs.only }}" --from "${{ inputs.from_year }}-01-01"
+
       - name: Save to branch research-data
         run: |
-          ls -la out
+          ls -la out out_finra || true
           git fetch --depth 1 origin research-data && git worktree add -B research-data rd FETCH_HEAD || git worktree add --orphan -b research-data rd
-          mkdir -p rd/sec
-          cp out/* rd/sec/
+          if [ -d out ]; then mkdir -p rd/sec && cp out/* rd/sec/; fi
+          if [ -d out_finra ]; then mkdir -p rd/finra && cp out_finra/* rd/finra/; fi
           cd rd
           git config user.name "research-backfill"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
