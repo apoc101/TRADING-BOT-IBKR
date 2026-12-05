@@ -86,6 +86,8 @@ def plan(reg: dict | None = None) -> list[dict]:
         missing = [n for n in s.get("needs") or [] if n in WAITING_FOR]
         if fam is None:
             why = f"research code for {spec['family']} is not on main yet"
+        elif getattr(fam, "signal", None) is None:            # brings its own trades() (intraday or pre-market data)
+            why = f"{spec['family']} uses its own simulator and data, which the nightly step can't run yet"
         elif p is None:
             why = f"no settings for {spec['family']} {spec['tier']} in the research ledger"
         elif missing:
@@ -148,7 +150,11 @@ def new_setups(mkt, plans: list[dict], ledger: pd.DataFrame, rules: dict, borrow
         if pl["waiting"]:
             continue
         fam, tier, p = pl["fam"], pl["spec"]["tier"], pl["params"]
-        sig = fam.sig(mkt, tier, p)[-1]
+        try:
+            sig = fam.sig(mkt, tier, p)[-1]
+        except Exception as e:                                 # noqa: BLE001 - one broken idea must not stop the others
+            pl["error"] = f"{type(e).__name__}: {e}"
+            continue
         open_now = set(ledger.loc[(ledger["strategy"] == pl["strategy"]) & (ledger["status"] == "open"), "symbol"])
         for n in np.flatnonzero(sig):
             sym = str(mkt.cols[n])
@@ -209,7 +215,8 @@ def summary(plans: list[dict], ledger: pd.DataFrame, today_setups: list[dict], a
         closed = led[led["status"] == "closed"]
         net = pd.to_numeric(closed["net_pct"], errors="coerce")
         rows.append(dict(strategy=pl["strategy"], family=pl["spec"]["family"], tier=pl["spec"]["tier"], side=pl["side"],
-                         needs=pl["needs"], status="waiting" if pl["waiting"] else "running", waiting_for=pl["waiting"],
+                         needs=pl["needs"], status="waiting" if pl["waiting"] else "error" if pl.get("error") else "running",
+                         waiting_for=pl["waiting"], error=pl.get("error"),
                          params=pl["params"], backtest_net_pct=pl["tested"],
                          since=None if led.empty else str(led["signal_date"].min()),
                          setups=int(len(led)), open=sorted(led.loc[led["status"] == "open", "symbol"].tolist()),

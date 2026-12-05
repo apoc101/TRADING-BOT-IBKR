@@ -53,6 +53,10 @@ def shadow_headlines(r: dict | None) -> list[str]:
     out = []
     if r.get("error"):
         out.append(f"SHADOW: tonight's shadow-strategy step failed ({r['error']}); setups were not recorded.")
+    broken = [x for x in r.get("strategies", []) if x.get("status") == "error"]
+    if broken:
+        out.append("SHADOW: these shadow strategies failed tonight: "
+                   + "; ".join(f"{x.get('strategy')} ({x.get('error')})" for x in broken))
     if r.get("new_tonight"):
         out.append("SHADOW: new setups tonight (records only, not traded): "
                    + "; ".join(f"{k} {', '.join(v[:5])}" for k, v in r["new_tonight"].items()))
