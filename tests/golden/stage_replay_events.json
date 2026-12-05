@@ -1,0 +1,259 @@
+{
+ "events": [
+  {
+   "kind": "signal",
+   "decision": "skip",
+   "why": "excluded symbol (TJX)",
+   "news": {
+    "feed_ok": false,
+    "n_24h": 0,
+    "n_7d": 0,
+    "earnings_dates_ok": false,
+    "next_earnings": null
+   },
+   "symbol": "TJX",
+   "bar": 5,
+   "late": 0,
+   "score": 99.0,
+   "eligible": true,
+   "evening_score": 70.0,
+   "close": 100.5,
+   "vwap": 100.0
+  },
+  {
+   "kind": "signal",
+   "decision": "skip",
+   "why": "not eligible (price, liquidity or history)",
+   "news": {
+    "feed_ok": false,
+    "n_24h": 0,
+    "n_7d": 0,
+    "earnings_dates_ok": false,
+    "next_earnings": null
+   },
+   "symbol": "DDD",
+   "bar": 5,
+   "late": 0,
+   "score": 95.0,
+   "eligible": false,
+   "evening_score": 70.0,
+   "close": 100.5,
+   "vwap": 100.0
+  },
+  {
+   "kind": "signal",
+   "decision": "buy",
+   "news": {
+    "feed_ok": false,
+    "n_24h": 0,
+    "n_7d": 0,
+    "earnings_dates_ok": false,
+    "next_earnings": null
+   },
+   "symbol": "AAA",
+   "bar": 5,
+   "late": 0,
+   "score": 90.0,
+   "eligible": true,
+   "evening_score": 70.0,
+   "close": 100.5,
+   "vwap": 100.0
+  },
+  {
+   "kind": "entry",
+   "sleeve": "reclaim70",
+   "symbol": "AAA",
+   "qty": 4,
+   "entry": 100.1,
+   "stop_price": 96.1,
+   "entry_method": "ask",
+   "limit": 100.1,
+   "score": 90.0,
+   "matched_to": null,
+   "slippage_vs_limit_pct": 0.0
+  },
+  {
+   "kind": "benchmark_pick",
+   "symbol": "BBB",
+   "matched_to": "AAA",
+   "how": "same price band and liquidity (seed 1167390494)",
+   "decision": "buy",
+   "why": null
+  },
+  {
+   "kind": "entry",
+   "sleeve": "random",
+   "symbol": "BBB",
+   "qty": 4,
+   "entry": 100.1,
+   "stop_price": 96.1,
+   "entry_method": "ask",
+   "limit": 100.1,
+   "score": 85.0,
+   "matched_to": "AAA",
+   "slippage_vs_limit_pct": 0.0
+  },
+  {
+   "kind": "signal",
+   "decision": "buy",
+   "news": {
+    "feed_ok": false,
+    "n_24h": 0,
+    "n_7d": 0,
+    "earnings_dates_ok": false,
+    "next_earnings": null
+   },
+   "symbol": "HHH",
+   "bar": 5,
+   "late": 0,
+   "score": 88.0,
+   "eligible": true,
+   "evening_score": 70.0,
+   "close": 100.5,
+   "vwap": 100.0
+  },
+  {
+   "kind": "reject",
+   "sleeve": "reclaim70",
+   "symbol": "HHH",
+   "why": "daily loss halt: this trade's $12.01 risk would take $16.00 past $25.40"
+  },
+  {
+   "kind": "benchmark_pick",
+   "symbol": "R2",
+   "matched_to": "HHH",
+   "how": "same price band and liquidity (seed 3219044105)",
+   "decision": "buy",
+   "why": null
+  },
+  {
+   "kind": "reject",
+   "sleeve": "random",
+   "symbol": "R2",
+   "why": "daily loss halt: this trade's $16.02 risk would take $16.00 past $25.40"
+  },
+  {
+   "kind": "signal",
+   "decision": "skip",
+   "why": "already traded today",
+   "news": {
+    "feed_ok": false,
+    "n_24h": 0,
+    "n_7d": 0,
+    "earnings_dates_ok": false,
+    "next_earnings": null
+   },
+   "symbol": "BBB",
+   "bar": 5,
+   "late": 0,
+   "score": 85.0,
+   "eligible": true,
+   "evening_score": 70.0,
+   "close": 100.5,
+   "vwap": 100.0
+  },
+  {
+   "kind": "signal",
+   "decision": "skip",
+   "why": "already traded today",
+   "news": {
+    "feed_ok": false,
+    "n_24h": 0,
+    "n_7d": 0,
+    "earnings_dates_ok": false,
+    "next_earnings": null
+   },
+   "symbol": "EEE",
+   "bar": 5,
+   "late": 0,
+   "score": 80.0,
+   "eligible": true,
+   "evening_score": 70.0,
+   "close": 100.5,
+   "vwap": 100.0
+  },
+  {
+   "kind": "signal",
+   "decision": "skip",
+   "why": "symbol held short by the squeeze test",
+   "news": {
+    "feed_ok": false,
+    "n_24h": 0,
+    "n_7d": 0,
+    "earnings_dates_ok": false,
+    "next_earnings": null
+   },
+   "symbol": "FFF",
+   "bar": 5,
+   "late": 0,
+   "score": 75.0,
+   "eligible": true,
+   "evening_score": 70.0,
+   "close": 100.5,
+   "vwap": 100.0
+  },
+  {
+   "kind": "signal",
+   "decision": "buy",
+   "news": {
+    "feed_ok": false,
+    "n_24h": 0,
+    "n_7d": 0,
+    "earnings_dates_ok": false,
+    "next_earnings": null
+   },
+   "symbol": "GGG",
+   "bar": 5,
+   "late": 0,
+   "score": 72.0,
+   "eligible": true,
+   "evening_score": 70.0,
+   "close": 100.5,
+   "vwap": 100.0
+  },
+  {
+   "kind": "unresolved",
+   "sleeve": "reclaim70",
+   "symbol": "GGG",
+   "what": "buy",
+   "why": "stale quote"
+  },
+  {
+   "kind": "benchmark_pick",
+   "symbol": "CCC",
+   "matched_to": "GGG",
+   "how": "same price band and liquidity (seed 1868793310)",
+   "decision": "buy",
+   "why": null
+  },
+  {
+   "kind": "reject",
+   "sleeve": "random",
+   "symbol": "CCC",
+   "why": "daily loss halt: this trade's $16.02 risk would take $16.00 past $25.40"
+  }
+ ],
+ "positions": [
+  {
+   "sleeve": "reclaim70",
+   "symbol": "AAA",
+   "qty": 4,
+   "entry": 100.1,
+   "stop_price": 96.1,
+   "matched_to": null
+  },
+  {
+   "sleeve": "random",
+   "symbol": "BBB",
+   "qty": 4,
+   "entry": 100.1,
+   "stop_price": 96.1,
+   "matched_to": "AAA"
+  }
+ ],
+ "traded": [
+  "EEE",
+  "AAA",
+  "BBB"
+ ]
+}

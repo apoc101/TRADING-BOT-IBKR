@@ -30,6 +30,7 @@ from tradebot import control, execution
 from tradebot.config import load_rulebook
 from tradebot.paper import logic
 from tradebot.paper.alpaca import Alpaca, AlpacaError
+from tradebot.pipeline import decide, setups
 from tradebot.squeeze import rules as R
 
 NY = "America/New_York"
@@ -241,37 +242,32 @@ class Squeeze:
 
     # --- step 2: new shorts ----------------------------------------------------------
     def held(self) -> set[str]:
-        out = {p["symbol"] for p in self.st["positions"]}
-        mp = self.root_state / "state.json"                              # the VWAP trader's open positions
-        if mp.exists():
-            out |= {p["symbol"] for p in json.loads(mp.read_text()).get("positions", [])}
-        return out
+        return {p["symbol"] for p in self.st["positions"]} | decide.positions_in(self.root_state / "state.json")  # + the VWAP trader's
 
     def gate(self, sleeve: str, sym: str, info: dict) -> str | None:
+        """Why this sleeve may not short this symbol now, or None (decision stage: tradebot.pipeline.decide)."""
         tr = self.cfg["trade"]
-        if sym in self.rules["universe"]["excluded_symbols"]:
-            return "excluded symbol (TJX)"
-        stop = control.halted(self.root_state)                         # the kill switch (docs/overseer.md)
-        if stop:
-            return stop
-        if f"{self.today.date()}:{sym}" in self.st["done"]:
-            return "already tried today"
-        if sym in self.held():
-            return "already held by a sleeve"
-        if sum(p["sleeve"] == sleeve for p in self.st["positions"]) >= tr["max_open"]:
-            return f"max open shorts ({tr['max_open']})"
-        if tr.get("use_rulebook_drawdown_limits", True):
+
+        def limits():
+            if not tr.get("use_rulebook_drawdown_limits", True):
+                return None
             t = self.trades[self.trades["sleeve"] == sleeve]
             net = t.groupby("exit_date")["net_usd"].sum().astype(float).to_dict() if len(t) else {}
-            why, mult = logic.account_limits(net, self.cfg["sleeves"][sleeve]["start_balance_usd"], self.today.date().isoformat(), self.rules["risk"])
+            why, mult = decide.account_limits(net, self.cfg["sleeves"][sleeve]["start_balance_usd"], self.today.date().isoformat(), self.rules)
             if why:
                 return why
             self.size_mult[sleeve] = mult                                  # half size for 2 weeks after a pause
-        if not info.get("shortable"):
-            return "not shortable at Alpaca (no shares to borrow)"
-        if not info.get("easy_to_borrow"):
-            return "hard to borrow at Alpaca (paper can't short it)"
-        return None
+            return None
+        return decide.first_failure([
+            lambda: decide.excluded(sym, self.rules),
+            lambda: decide.kill_switch(self.root_state),
+            lambda: "already tried today" if f"{self.today.date()}:{sym}" in self.st["done"] else None,
+            lambda: "already held by a sleeve" if sym in self.held() else None,
+            lambda: f"max open shorts ({tr['max_open']})" if sum(p["sleeve"] == sleeve for p in self.st["positions"]) >= tr["max_open"] else None,
+            limits,
+            lambda: None if info.get("shortable") else "not shortable at Alpaca (no shares to borrow)",
+            lambda: None if info.get("easy_to_borrow") else "hard to borrow at Alpaca (paper can't short it)",
+        ])
 
     def short(self, sleeve: str, sym: str, peak: float | None, stop_pct: float | None, run_pct, matched_to=None) -> dict | None:
         tr = self.cfg["trade"]
@@ -334,6 +330,13 @@ class Squeeze:
         if not len(scan) or self.minute > self.cfg["trade"]["entry_until_minute"]:
             return
         sig = scan[(scan["status"] == "signal") & (scan["price_ok"].astype(str) == "True")]
+        shared = self.root_state / "days" / self.today.date().isoformat()   # one setups file for every strategy
+        shared.mkdir(parents=True, exist_ok=True)
+        setups.record(shared,
+                      [setups.make("squeeze", r.symbol, "short", score=None, eligible=True,
+                                   evidence=dict(run_pct=r.run_pct, peak=r.peak, shortable=str(r.shortable) == "True",
+                                                 easy_to_borrow=str(r.easy_to_borrow) == "True"))
+                       for r in sig.itertuples() if f"{self.today.date()}:{r.symbol}" not in self.st["done"]], self.now)
         for r in sig.itertuples():
             if f"{self.today.date()}:{r.symbol}" in self.st["done"]:
                 continue

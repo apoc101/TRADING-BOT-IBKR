@@ -1,0 +1,33 @@
+# Strategy registry (phase 2/4 of the pipeline plan). One entry per strategy the bots can run.
+# The decision stage, and later the strategy allocator (James, 4 Dec 2026: pick or weight whichever proven
+# strategies suit current conditions), reads this. Changing an entry is a rule change: PR + James's OK.
+#
+# ladder: research -> shadow (records only) -> paper -> small_live -> live
+# tested: the backtest the strategy was admitted on, after IBKR Tiered fees.
+# risk_budget_pct: most of the account the allocator may give this strategy (not used until the allocator exists).
+
+strategies:
+  reclaim:
+    sleeve: reclaim70
+    benchmark_sleeve: random
+    side: buy
+    hold: intraday
+    ladder: paper
+    tested:
+      net_pct_per_trade: 0.11          # 10-year test, score 70+ ratchet, $500 trades (+0.21% at 1,000 GBP); not significant
+      trades_per_year: 24
+      source: "24 Nov 2026 10-year test; post-day analyst history file"
+    risk_budget_pct: 50
+    note: "Plumbing test. Trades live scores, which have no history test."
+  squeeze:
+    sleeve: squeeze
+    benchmark_sleeve: squeeze_random
+    side: short
+    hold: 10 trading days
+    ladder: paper
+    tested:
+      net_pct_per_trade: 4.4           # 2022-26; +6.3% 2016-21; 100%/yr borrow modelled
+      trades_per_year: null
+      source: "https://claude.ai/artifact/XyAwN1XMSMGFezUZsqJzvL"
+    risk_budget_pct: 50
+    note: "Paper only: needs a margin account to short for real."
