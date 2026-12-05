@@ -390,3 +390,40 @@ These collapses bounce 15-25% within a day on the way down, and the stops get hi
   - CUE: FDA IND acceptance. It would have cut a 5.7% loss to 2.2%.
 - That is too few to measure. It makes sense as a hard safety rule, not as a source of profit.
 - Biotech shorts since April were profitable on average (+6% held 5 days), unlike 2022-25.
+
+## Does the score line up with profit? (James, 5 Dec, 7:18 PM)
+
+Code: `crash_short_score.py` (descriptive) and `crash_short_odds.py` (two variants). Test years 2022 to Nov 2025; Dec 2025 on shown as a check only (already opened for the frozen rule).
+
+**The ratio score is a weak confidence measure. The model's crash odds are a strong one.**
+
+- Daily rank correlation with the 5-day short result, all liquid in-play names: the score (up/down ratio) +0.034 (t 5.2), crash odds P(down 15%) alone +0.061 (t 8.5). Every year positive for both. Dec 2025 on: +0.035 vs +0.112.
+- Deciles of the absolute score are nearly flat (decile 1 -0.2%, decile 10 -0.8% at day 5). The score only works through the day's rank: rank 1 +2.8% (day 5) / +4.4% (day 10), ranks 2-3 about +0.9%, rank 4+ loses.
+- Within the rank-1 picks (634, no repeats), profit climbs steadily with the pick's own crash odds:
+
+| Crash odds | n | Day 5 | Day 10 | Fell 30%+ within 5 days | Rose 30%+ |
+|---|---|---|---|---|---|
+| under 3% | 299 | -1.2% | -2.5% | 2% | 6% |
+| 3-6% | 130 | +0.6% | +1.9% | 10% | 18% |
+| 6-10% | 80 | +1.4% | +8.5% | 18% | 25% |
+| 10-20% | 76 | +6.0% | +7.3% | 29% | 26% |
+| 20%+ | 49 | +11.3% | +18.1% | 47% | 31% |
+
+  Rank correlation inside the rank-1 picks: +0.19 (day 5), +0.29 (day 10). Dec 2025 on: same order, under 3% loses (-1.1% / -2.7%), +0.37 / +0.47.
+- Why: the ratio rewards names that look unlikely to squeeze, which are often calm names with tiny crash odds (Friday's MSTR 2.3%; last week's SA, GRRR, DRUG all under 2.5%). The best shorts are the wild names where both crash and squeeze odds are in the top 10% (+2.2% at day 5, 2,663 cases).
+- Sizing the daily bottom-3 book by crash odds instead of equally: +6.7% per dollar vs +1.5% (test years), per-day return/risk 0.149 vs 0.120.
+- Biotech: the score works better outside biotech (rank 1 +4.2% vs -2.6% for biotech names).
+
+**Two variants (chosen after seeing the bands above, so exploratory; logged as trials).** £2k account, 5% a short, max 5, no stacking:
+
+| Variant | Hold | 2023-Nov 2025 | Dec 2025 on | End value | Worst fall | Trades to Nov 2025 |
+|---|---|---|---|---|---|---|
+| Frozen (rank by score) | 5 | +£226 | +£1,797 | £4,022 | -20% | 455 |
+| Frozen, skip if crash odds under 3% | 5 | +£916 | +£2,816 | £5,732 | -13% | 256 |
+| Rank by crash odds | 5 | +£1,324 | +£3,345 | £6,669 | -16% | 355 |
+| Frozen, skip if under 3% | 10 | +£1,483 | +£4,189 | £7,672 | -26% | 213 |
+| Rank by crash odds | 10 | +£1,033 | +£4,605 | £7,639 | -27% | 264 |
+
+Trade level 2022 to Nov 2025, day 5: frozen +1.32%, floor +3.49%, crash-odds rank +3.52%; both variants positive every year. Last week (5-day): floor +£242 (skips SA and GRRR), crash-odds rank -£78 (CUE squeeze -£235, BYND -£108).
+
+Caveats: the 3% floor and the switch to crash odds were picked on the test years; Dec 2025 on agrees but is not a clean holdout. High-crash-odds names are the pump-and-dump names that are hardest and dearest to borrow, so borrow is still the deciding unknown. Next: both variants go to the research loop as new trials, and the live records log each pick's crash odds so a clean forward test builds up.
