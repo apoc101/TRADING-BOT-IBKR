@@ -61,6 +61,15 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python -m tradebot.newslab.run --state paper-log > /dev/null
 
+      - name: Borrow snapshot (which stocks are shortable / easy to borrow today; record-only, one request)
+        if: ${{ !inputs.date }}
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python -m tradebot.data.borrow --state paper-log
+
       - name: Analyse the day
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
