@@ -205,8 +205,10 @@ These names often spike again before they collapse, so a stop turns a temporary 
 
 **Margin rules**
 - Shorting needs a margin account. IBKR's minimum is $2,000.
-- The FINRA $25k pattern-day-trader rule was replaced from 4 June 2026 (FINRA Regulatory Notice 26-10; brokers may phase
-  the change in until Oct 2027). A 5-day hold is not a day trade anyway, so it does not affect this strategy.
+- FINRA is replacing the $25k pattern-day-trader rule with an intraday margin check (Regulatory Notice 26-10,
+  effective 4 June 2026, phase-in until Oct 2027). IBKR's pages say UK (IBUK) accounts stay under the old rule until
+  IBKR moves them to the new standard, by Oct 2027 at the latest. A 5-day hold is not a day trade, so this
+  strategy is unaffected either way.
 - Holding a short needs margin: 50% to open, about 30% maintenance on normal US stocks, more on volatile ones. Alpaca
   lists 30% for most of today's names and 75% for MSTR.
 - A short that doubles eats margin fast, and IBKR closes positions automatically rather than giving a margin call.
