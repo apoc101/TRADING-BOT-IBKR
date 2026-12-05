@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-05",
- "headline": "RESEARCH: no idea has passed yet (175 tested project-wide). Last round 2 tested, best stocks_in_play_orb.",
+ "headline": "RESEARCH: no idea has passed yet (181 tested project-wide). Last round 6 tested, best new_low_capitulation_long.",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 81,
   "external_variants": 588,
-  "loop_ideas": 26,
-  "loop_variants": 532
+  "loop_ideas": 32,
+  "loop_variants": 616
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,19 +20,51 @@
  },
  "round": [
   {
-   "family": "stocks_in_play_orb",
+   "family": "new_low_capitulation_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 5621,
-   "oos_net": -0.006675267387698869,
+   "oos_trades": 837,
+   "oos_net": 0.005569736537172719,
+   "failed_at": "does not beat random stocks"
+  },
+  {
+   "family": "new_low_capitulation_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 1547,
+   "oos_net": 0.018868937641565737,
+   "failed_at": "could be luck (deflated Sharpe)"
+  },
+  {
+   "family": "tax_loss_rebound_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 323,
+   "oos_net": 0.005239202541449835,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "tax_loss_rebound_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 387,
+   "oos_net": -0.0005252548961461582,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "stocks_in_play_orb",
+   "family": "overnight_attention_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 483,
+   "oos_net": -0.005153795701061866,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "overnight_attention_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1356,
-   "oos_net": -0.008685746469827862,
+   "oos_trades": 602,
+   "oos_net": -0.008548749371587368,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
