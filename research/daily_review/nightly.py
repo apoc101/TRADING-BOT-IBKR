@@ -271,7 +271,7 @@ def main():
     (rep / "latest.md").write_text(md.read_text())
     print(md)
     if not a.no_publish:
-        from publish import publish
+        from review_publish import publish
         publish({"nightly/latest.md": md, "nightly/latest.json": js, "ledger/signals.jsonl": LEDGER},
                 f"Nightly strategy review {day}")
 

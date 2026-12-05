@@ -5,7 +5,7 @@
 import sys
 
 import common as C
-from publish import publish
+from review_publish import publish
 
 fri = sys.argv[1]
 d = C.OUT / "weekly" / fri
