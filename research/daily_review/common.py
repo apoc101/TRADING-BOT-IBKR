@@ -222,49 +222,13 @@ def alpaca_news(start: dt.datetime, end: dt.datetime, symbols: list[str] | None 
     return out
 
 
-# Catalyst tags, first match wins (order = how strongly the tag explains a move).
-TAGS = [
-    ("offering", r"offering|priced|pricing of|registered direct|private placement|at-the-market|\batm\b|"
-                 r"convertible|shelf|prospectus|424b|unregistered share|warrant (exercise|inducement)|dilut"),
-    ("m&a", r"acqui|merger|to be acquired|buyout|takeover|tender offer|definitive agreement|go(ing)?[- ]private|"
-            r"strategic alternatives|special committee|business combination"),
-    ("fda/clinical", r"\bfda\b|phase [1-3i]|\btrial\b|clinical|approv|pdufa|topline|readout|breakthrough designation|"
-                     r"orphan drug|\bnda\b|\bbla\b"),
-    ("earnings", r"results|earnings|quarter|\bq[1-4]\b|revenue|\beps\b|fiscal (year|20)"),
-    ("guidance", r"guidance|outlook|forecast|raises|reaffirm|preliminary"),
-    ("reverse split", r"reverse (stock )?split|1-for-\d|charter change"),
-    ("contract/deal", r"contract|agreement|partner|collaborat|\border\b|award|selected|integrat|deploy|supply|"
-                      r"licens|purchase order|joint venture|mou\b"),
-    ("analyst", r"upgrade|downgrade|price target|initiat|outperform|overweight|underweight|\brating\b|coverage"),
-    ("crypto/treasury", r"bitcoin|crypto|ethereum|\bbtc\b|\beth\b|solana|treasury (strategy|reserve)|token|blockchain"),
-    ("ai/tech theme", r"\bai\b|artificial intelligence|data cent|\bgpu\b|quantum|robot|nuclear|drone"),
-    ("buyback/dividend", r"buyback|repurchase|dividend|special distribution"),
-    ("legal", r"lawsuit|class action|investigat|investor alert|shareholder alert|securities fraud|\blaw firm\b|"
-              r"rosen|pomerantz|levi & korsinsky|bragar"),
-    ("listing/compliance", r"deficiency|delist|minimum bid|regain(ed|s)? compliance|listing notice|nasdaq notif"),
-    ("insider/stake", r"insider buy|13d|stake|activist|form 4"),
-]
-CRAWLER_LABEL = {
-    "offering": "offering", "unregistered share sale": "offering", "earnings": "earnings",
-    "clinical-trial": "fda/clinical", "merger-acquisition": "m&a", "charter change (reverse split?)": "reverse split",
-    "insider buy": "insider/stake", "13D stake": "insider/stake", "legal": "legal", "listing notice": "listing/compliance",
-    "dividend": "buyback/dividend", "8-K 1.01": "contract/deal", "8-K 2.02": "earnings", "8-K 3.01": "listing/compliance",
-}
-# Crawler labels that say "it moved" or "a filing exists" but not why.
-WEAK = {"mover 10%", "mover 25%", "mover 50%", "mover 100%", "volatility pause", "other halt", "news halt",
-        "sec-8k", "sec-6k", "other news", "news", "insider sell", "8-K 5.07", "8-K 9.01", "earnings-date",
-        "investor-event", "recognition"}
-RANK = [t for t, _ in TAGS] + ["filing/other news", "no news"]
-_RX = [(t, re.compile(rx, re.I)) for t, rx in TAGS]
+# Catalyst tags: ONE shared tagger for every loop (src/tradebot/newslab/tags.py, pipeline PR 49). It was
+# ported from this file on 5 Dec 2026 and keeps the same tag names; the news tracker uses it too.
+sys.path.insert(0, str(REPO / "src"))
+from tradebot.newslab import tags as T  # noqa: E402
 
-
-def tag_title(title: str, label: str | None = None) -> str:
-    if label in CRAWLER_LABEL:
-        return CRAWLER_LABEL[label]
-    for t, rx in _RX:
-        if rx.search(title or ""):
-            return t
-    return "filing/other news"
+TAGS, CRAWLER_LABEL, WEAK, RANK = T.TAGS, T.CRAWLER_LABEL, T.WEAK, T.RANK
+tag_title, best_tag, direction = T.tag_title, T.best_tag, T.direction
 
 
 def news_index(start: dt.datetime, end: dt.datetime, crawler_days: list[dt.date],
@@ -276,10 +240,7 @@ def news_index(start: dt.datetime, end: dt.datetime, crawler_days: list[dt.date]
             t = pd.Timestamp(s.get("event_time") or s.get("first_seen_at"))
             seen = pd.Timestamp(s.get("first_seen_at") or s.get("event_time"))
             label = s.get("label") or ""
-            if label.startswith("mover") or label in ("volatility pause", "other halt"):
-                tag = "price-only"
-            else:
-                tag = tag_title(s.get("title", ""), label)
+            tag = tag_title(s.get("title", ""), label)
             rows.append({"sym": s.get("ticker"), "t": t, "seen": seen, "src": "crawler:" + (s.get("source") or ""),
                          "label": label, "title": s.get("title", ""), "tag": tag, "trust": s.get("trust"),
                          "shares": s.get("shares_outstanding"), "float_bucket": s.get("float_bucket"),
@@ -295,13 +256,6 @@ def news_index(start: dt.datetime, end: dt.datetime, crawler_days: list[dt.date]
     for c in ("t", "seen"):
         df[c] = pd.to_datetime(df[c], utc=True, errors="coerce")
     return df[(df["t"] >= pd.Timestamp(start)) & (df["t"] <= pd.Timestamp(end))]
-
-
-def best_tag(tags) -> str:
-    tags = [t for t in tags if t and t != "price-only"]
-    if not tags:
-        return "no news"
-    return min(tags, key=lambda t: RANK.index(t) if t in RANK else len(RANK))
 
 
 def session_window(day: dt.date, prev_day: dt.date) -> tuple[dt.datetime, dt.datetime]:

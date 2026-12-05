@@ -37,6 +37,8 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    - crawler feed for the week (paper-log crawler/days/*, crawler/latest.json market + themes),
    - movers study (project files movers-research/latest.md, crawler_gaps.md, movers_ledger.jsonl),
    - research loop (autolab/reports/scoreboard.md, forward.md, shadow.md, extended_hours_study.md, FAILED_ALREADY.md),
+   - the pipeline's news tracker (paper-log analysis/news_tracker.json and news_tracker.md): how each news
+     type usually moves stocks, split by stock traits (cells[]); the script adds its per-type table,
    - this week's nightly reviews (daily-review/nightly/) and their ledger,
    - the Obsidian vault seed (project files obsidian-vault-seed/: 02 Backtests, 03 Decisions/Decision log.md,
      06 Research) so that nothing already tested or decided is proposed again. The vault repo
@@ -44,6 +46,12 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
 3. Write "## What the week says" (5-8 bullets: patterns between price rises, catalysts, volume and
    extended-hours volume, set against history) and "## Market mood" (regime, breadth, which strategy types
    the week suited).
+3b. ALWAYS look back (James, 5 Dec: analyse the previous weeks and reference them). Read every earlier
+   report in daily-review/weekly/*/report.md and the "Compared with earlier weeks" tables the script adds.
+   In "What the week says", state for each pattern whether it repeats, strengthens, weakens or reverses an
+   earlier week (name the week), and keep a short "## Running patterns" list: patterns seen in 2+ weeks,
+   with the weeks and pooled numbers. A pattern that holds across weeks goes to the inbox with that
+   evidence; one that reversed gets its inbox line's note updated in the report, not re-proposed.
 4. DESIGN STRATEGIES (James, 5 Dec: the weekly bot must look for and create strategies from what it sees).
    Turn each promising pattern into a testable rule: entry trigger known at the close (or pre-market),
    universe, side, hold, exit, data needed, why it should work, and which existing idea it might duplicate.

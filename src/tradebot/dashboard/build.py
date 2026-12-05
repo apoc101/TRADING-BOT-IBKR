@@ -396,6 +396,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         research=read_research(state),
         shadow_strategies=read_feed(state, "shadow_review"),
         daily_review=read_feed(state, "daily_review"),
+        news_tracker=read_feed(state, "news_tracker_review"),
         squeeze=squeeze_block(state, now, live),
         news=news_block(state, now, set(sc["symbol"]) if scores else set(), rules["universe"]["excluded_symbols"]),
     ))

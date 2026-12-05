@@ -86,6 +86,8 @@ def plan(reg: dict | None = None) -> list[dict]:
         missing = [n for n in s.get("needs") or [] if n in WAITING_FOR]
         if fam is None:
             why = f"research code for {spec['family']} is not on main yet"
+        elif getattr(fam, "signal", None) is None:            # brings its own trades() (intraday or pre-market data)
+            why = f"{spec['family']} uses its own simulator and data, which the nightly step can't run yet"
         elif p is None:
             why = f"no settings for {spec['family']} {spec['tier']} in the research ledger"
         elif missing:
@@ -99,15 +101,35 @@ def plan(reg: dict | None = None) -> list[dict]:
 
 # ---------- data ----------
 def panel(now: pd.Timestamp, extra: set[str] = frozenset()) -> tuple[dict, set[str]]:
-    """Daily bars for every active US common stock (plus `extra`): adjusted OHLCV and the raw close."""
+    """Daily bars for every active US common stock (plus `extra`): adjusted OHLCV and the raw close.
+
+    Kept on the runner's disk for 3 hours, so the news tracker step after this one reuses the same download."""
     _research_path()
+    import pickle
+    import time
+
     import data as ad                                          # research/autolab/data.py
 
+    cache = ad.CACHE / "live_panel.pkl"
+    if cache.exists() and time.time() - cache.stat().st_mtime < 3 * 3600:
+        p, funds, have = pickle.loads(cache.read_bytes())
+        if set(extra) <= have:
+            return p, funds
+    p, funds = _download(now, extra, ad)
+    try:
+        ad.CACHE.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(pickle.dumps((p, funds, set(p["close"].columns))))
+    except OSError:
+        pass
+    return p, funds
+
+
+def _download(now: pd.Timestamp, extra: set[str], ad, days: int = LOOKBACK_DAYS) -> tuple[dict, set[str]]:
     ad.symbols()                                               # refreshes ~/.cache/autolab/assets.json (2 requests)
     assets = json.loads((ad.CACHE / "assets.json").read_text())
     active = {a["symbol"] for a in assets if a.get("status") == "active"}
     syms = sorted((set(ad.symbols()) & active) | set(extra))
-    start = (now - pd.Timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%dT00:00:00Z")
+    start = (now - pd.Timedelta(days=days)).strftime("%Y-%m-%dT00:00:00Z")
     end = (now - pd.Timedelta(minutes=16)).strftime("%Y-%m-%dT%H:%M:%SZ")     # free feed: SIP needs 15 minutes
     chunks = [syms[i:i + 100] for i in range(0, len(syms), 100)]
     from concurrent.futures import ThreadPoolExecutor
@@ -148,7 +170,11 @@ def new_setups(mkt, plans: list[dict], ledger: pd.DataFrame, rules: dict, borrow
         if pl["waiting"]:
             continue
         fam, tier, p = pl["fam"], pl["spec"]["tier"], pl["params"]
-        sig = fam.sig(mkt, tier, p)[-1]
+        try:
+            sig = fam.sig(mkt, tier, p)[-1]
+        except Exception as e:                                 # noqa: BLE001 - one broken idea must not stop the others
+            pl["error"] = f"{type(e).__name__}: {e}"
+            continue
         open_now = set(ledger.loc[(ledger["strategy"] == pl["strategy"]) & (ledger["status"] == "open"), "symbol"])
         for n in np.flatnonzero(sig):
             sym = str(mkt.cols[n])
@@ -209,7 +235,8 @@ def summary(plans: list[dict], ledger: pd.DataFrame, today_setups: list[dict], a
         closed = led[led["status"] == "closed"]
         net = pd.to_numeric(closed["net_pct"], errors="coerce")
         rows.append(dict(strategy=pl["strategy"], family=pl["spec"]["family"], tier=pl["spec"]["tier"], side=pl["side"],
-                         needs=pl["needs"], status="waiting" if pl["waiting"] else "running", waiting_for=pl["waiting"],
+                         needs=pl["needs"], status="waiting" if pl["waiting"] else "error" if pl.get("error") else "running",
+                         waiting_for=pl["waiting"], error=pl.get("error"),
                          params=pl["params"], backtest_net_pct=pl["tested"],
                          since=None if led.empty else str(led["signal_date"].min()),
                          setups=int(len(led)), open=sorted(led.loc[led["status"] == "open", "symbol"].tolist()),

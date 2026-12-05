@@ -65,6 +65,72 @@ def move_start_times(rows: pd.DataFrame) -> dict:
     return out
 
 
+def tracker_history(week_tags: set) -> list[str]:
+    """Longer history per catalyst type from the pipeline's news tracker (paper-log analysis/news_tracker.json)."""
+    import subprocess
+    r = subprocess.run(["git", "-C", str(C.REPO), "show", "origin/paper-log:analysis/news_tracker.json"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return []
+    try:
+        tr = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        return []
+    rows = []
+    for t in tr.get("types") or []:
+        base = str(t.get("tag", "")).replace(" up", "").replace(" down", "")
+        if base in week_tags or t.get("tag") in week_tags:
+            rows.append({"news type": t.get("tag"), "events": t.get("events"),
+                         "day move vs SPY %": t.get("x_day_mean"), "next day vs SPY %": t.get("x_d1_mean"),
+                         "5 days vs SPY %": t.get("x_d5_mean"), "next day up share": t.get("d1_up_share")})
+    if not rows:
+        return []
+    return ["## The same catalyst types in the news tracker (all stored history)", "",
+            f"From the pipeline's news tracker, as of {tr.get('as_of')}, {tr.get('events')} events since "
+            f"{tr.get('since')}. Mean move in excess of SPY. Use it to judge whether this week's catalyst results "
+            "are normal for the type.", "", C.to_md(pd.DataFrame(rows), index=False), ""]
+
+
+def earlier_weeks(fri, up, idx, breadth) -> list[str]:
+    """Week-on-week tables: this week next to every earlier weekly study, plus all weeks pooled by catalyst."""
+    prev = []
+    for d in sorted((C.OUT / "weekly").glob("20*")):
+        if d.name < str(fri) and (d / "up_movers.csv").exists():
+            u = pd.read_csv(d / "up_movers.csv")
+            sm = json.loads((d / "summary.json").read_text()) if (d / "summary.json").exists() else {}
+            prev.append((d.name, u, sm))
+    L = ["## Compared with earlier weeks", ""]
+    if not prev:
+        return L + ["This is the first weekly study, so there is nothing to compare yet.", ""]
+
+    def row(name, u, spy, br):
+        t = lambda tag: u.loc[u["tag"] == tag, "nxt_o2c_net"].mean()
+        return {"week ending": name, "SPY": C.pct(spy, 1), "breadth": f"{br:.0%}" if br is not None else "",
+                "up-movers": len(u), "next day long net": C.pct(u["nxt_o2c_net"].mean(), 1),
+                "no news": C.pct(t("no news"), 1), "fda/clinical": C.pct(t("fda/clinical"), 1),
+                "contract/deal": C.pct(t("contract/deal"), 1), "earnings": C.pct(t("earnings"), 1),
+                "offering": C.pct(t("offering"), 1),
+                "ext vol 50%+": C.pct(u.loc[u["ext_b"] == "50%+", "nxt_o2c_net"].mean(), 1),
+                "no-news share": f"{(u['tag'] == 'no news').mean():.0%}"}
+    rows = [row(n, u, (sm.get("index_returns") or {}).get("SPY"), sm.get("breadth")) for n, u, sm in prev]
+    rows.append(row(str(fri), up, idx.get("SPY"), breadth))
+    L += ["Next-day long net (buy next open, sell next close) for 10%+ up-movers, by week and catalyst:", "",
+          C.to_md(pd.DataFrame(rows), index=False), ""]
+    pooled = pd.concat([u for _, u, _ in prev] + [up], ignore_index=True)
+    g = pooled.groupby("tag")
+    weeks_pos = pd.concat([u.assign(wk=n) for n, u, _ in prev] + [up.assign(wk=str(fri))]) \
+        .groupby(["tag", "wk"])["nxt_o2c_net"].mean().unstack()
+    t = pd.DataFrame({"trades with next day": g["nxt_o2c_net"].count(), "next day long net": g["nxt_o2c_net"].mean(),
+                      "win rate": g["nxt_o2c_net"].apply(lambda x: (x.dropna() > 0).mean()),
+                      "weeks positive": (weeks_pos > 0).sum(axis=1).astype(str) + " of " + weeks_pos.notna().sum(axis=1).astype(str)})
+    t = t.sort_values("trades with next day", ascending=False)
+    t["next day long net"] = t["next day long net"].map(lambda x: C.pct(x, 1))
+    t["win rate"] = t["win rate"].map(lambda x: "" if not np.isfinite(x) else f"{x:.0%}")
+    L += [f"All {len(prev) + 1} weeks pooled, by catalyst (a pattern that repeats across weeks is worth more "
+          "than one strong week):", "", C.to_md(t), ""]
+    return L
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--friday", default="")
@@ -348,6 +414,8 @@ def main():
           "Units, warrants, rights, preferreds and funds are excluded.", ""]
     L += ["## Theme words (far more common in up-movers' headlines than in all news)", "",
               ", ".join(f"{w} ({n})" for w, n, _ in lift), ""]
+    L += tracker_history(set(up["tag"]))
+    L += earlier_weeks(fri, up, idx, breadth)
     (out_dir / "report.md").write_text("\n".join(L) + "\n")
     summary = {
         "week": [str(mon), str(fri)], "index_returns": {k: _f(v) for k, v in idx.items()}, "breadth": breadth,

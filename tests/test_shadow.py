@@ -123,3 +123,21 @@ class _Always:
 
     def sig(self, mkt, tier, p):
         return np.ones((mkt.T, mkt.N), dtype=bool)
+
+
+def test_families_with_their_own_simulator_wait_and_errors_stay_per_strategy(tmp_path):
+    p = {x["strategy"]: x for x in shadow.plan()}
+    for name in ("ext_volume_gap_fade_short", "smallcap_fade_short_book"):
+        assert p[name]["waiting"], name                        # no fam.signal: never called in the nightly step
+
+    class Broken:
+        name = "broken"
+
+        def sig(self, mkt, tier, params):
+            raise ValueError("bad idea")
+    panel_, f = _panel(41, 40)
+    mkt = shadow.market(panel_, f)
+    good = p["gap_hold_long"]
+    bad = {**good, "strategy": "deadcat_short", "fam": Broken()}
+    out, rows = shadow.new_setups(mkt, [bad, good], pd.DataFrame(columns=shadow.COLS), {"universe": {"excluded_symbols": []}})
+    assert [s["symbol"] for s in out] == ["AAA"] and "bad idea" in bad["error"]

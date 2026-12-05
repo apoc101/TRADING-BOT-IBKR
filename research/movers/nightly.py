@@ -39,6 +39,7 @@ from autolab import engine as en  # noqa: E402
 import events as evm  # noqa: E402
 import news as nwm  # noqa: E402
 import study as stm  # noqa: E402
+import setups as sem  # noqa: E402
 
 REPO = HERE.parents[1]
 LEDGER = HERE / "ledger" / "movers.jsonl"
@@ -82,9 +83,13 @@ def panel_upto(day: pd.Timestamp) -> dict:
         raise SystemExit("no shared panel younger than 10 days: the research loop refreshes it")
     last = p["close"].index[-1]
     if last >= day:
-        return {k: v.loc[:day] for k, v in p.items()}
+        end = (pd.Timestamp.now("UTC") - pd.Timedelta(minutes=16)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return add_new_listings({k: v.loc[:day] for k, v in p.items()}, end)
     syms = list(p["close"].columns)
-    start, end = (last + pd.Timedelta(days=1)).strftime("%Y-%m-%d"), (day + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    start = (last + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    # the free plan refuses SIP data from the last 15 minutes, so never ask past now - 16 min
+    end_ts = min(pd.Timestamp(day + pd.Timedelta(days=1), tz="UTC"), pd.Timestamp.now("UTC") - pd.Timedelta(minutes=16))
+    end = end_ts.strftime("%Y-%m-%dT%H:%M:%SZ")
     adj, raw = _bars(syms, start, end, "all"), _bars(syms, start, end, "raw")
     new_days = sorted({d for v in adj.values() for d in v})
     if not new_days:
@@ -102,7 +107,33 @@ def panel_upto(day: pd.Timestamp) -> dict:
             for d, b in v.items():
                 add["rclose"].at[pd.Timestamp(d), s] = b[3]
     print("appended days:", new_days, flush=True)
-    return {k: pd.concat([p[k], add[k]]) for k in ad.FIELDS}
+    p = {k: pd.concat([p[k], add[k]]) for k in ad.FIELDS}
+    return add_new_listings(p, end)
+
+
+def add_new_listings(p: dict, end: str) -> dict:
+    """Tickers Alpaca lists now but the shared panel lacks (new listings, SPAC renames such as EVRL)."""
+    have = set(p["close"].columns)
+    funds = ad.funds()
+    new = sorted(s for s in ad.symbols() if s not in have and s not in funds)
+    if not new:
+        return p
+    start = (p["close"].index[-1] - pd.Timedelta(days=420)).strftime("%Y-%m-%d")
+    adj, raw = _bars(new, start, end, "all"), _bars(new, start, end, "raw")
+    new = [s for s in new if s in adj]
+    idx = p["close"].index
+    add = {k: pd.DataFrame(np.nan, index=idx, columns=new, dtype="float32") for k in ad.FIELDS}
+    for s in new:
+        for d, (o, hh, ll, c, vol) in adj[s].items():
+            t = pd.Timestamp(d)
+            if t in idx:
+                for k, x in zip(("open", "high", "low", "close", "volume"), (o, hh, ll, c, vol)):
+                    add[k].at[t, s] = x
+        for d, b in raw.get(s, {}).items():
+            if pd.Timestamp(d) in idx:
+                add["rclose"].at[pd.Timestamp(d), s] = b[3]
+    print("added new listings:", len(new), flush=True)
+    return {k: pd.concat([p[k], add[k]], axis=1) for k in ad.FIELDS}
 
 
 # ---------- 3. catalysts ----------
@@ -190,6 +221,25 @@ def attach_catalysts(ev: pd.DataFrame, cal: pd.DatetimeIndex) -> pd.DataFrame:
     ev["news_same"] = ev.news_same.fillna(0) + ev.crawler_same
     ev["news_lag"] = ev.news_lag.fillna(0) + ev.crawler_lag
     return ev
+
+
+# ---------- 4b. the chart the day before (setups.py, 5 Dec 2026) ----------
+SETUP_KEYS = ("dist_52w_high", "big_range_days_20", "movers_60d", "base20", "rvol1", "log_price",
+              "range_ratio_5_60", "vol_dry_5_60", "nr7", "inside_day")
+
+
+def add_setup(new: pd.DataFrame, p: dict) -> pd.DataFrame:
+    """Setup features at the close BEFORE the move (prefixed pre_), plus the 'in play' flag that setups.py
+    found raises the odds of a no-catalyst breakout most: 50%+ below the 52-week high, 2+ days with a 10%+
+    range in the last 20, and a +15% day in the last 60."""
+    syms = sorted(set(new.sym))
+    sub = {k: v[syms] for k, v in p.items()}
+    F = sem.features(sub)
+    cal = p["close"].index
+    for k in SETUP_KEYS:
+        new[f"pre_{k}"] = [float(F[k][r.sym].iloc[cal.get_loc(pd.Timestamp(r.date)) - 1]) for r in new.itertuples()]
+    new["pre_in_play"] = (new.pre_dist_52w_high <= -0.48) & (new.pre_big_range_days_20 >= 2) & (new.pre_movers_60d >= 1)
+    return new
 
 
 # ---------- 5. forward results ----------
@@ -311,6 +361,7 @@ def main():
             new = stm.add_shares(new.assign(date=new.date.astype("datetime64[ns]")))
             new["shares"] = new.shares.fillna(new.crawler_shares)
             new = stm.label(new)
+            new = add_setup(new, p)
             new["tier"] = stm.tier(new)
             keep = [c for c in new.columns if not c.startswith("f_") and c not in ("ti", "ni", "date_sh", "turnover")]
             new = new[keep]

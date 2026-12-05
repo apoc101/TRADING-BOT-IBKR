@@ -91,7 +91,7 @@ strategies:
     ladder: shadow
     research: {source: autolab, family: ext_volume_gap_fade_short, tier: small, params: ledger}
     tested: {net_pct_per_trade: null, trades_per_year: null, source: "research loop nightly rounds (PR 40)"}
-    needs: [margin]
+    needs: [margin, extended_hours_data]
     note: "Family arrives with the research loop's PR 40."
   deadcat_short:
     side: short

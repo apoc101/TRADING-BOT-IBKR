@@ -11,7 +11,7 @@ Records only. Nothing here places a trade or changes a rule.
   with the same buckets in 2020-26 history for comparison.
 - `ROUTINE.md`: what the two scheduled runs do, including designing strategies from the week's patterns and
   handing them to the research loop's gates through project files `daily-review/autolab_inbox.jsonl`.
-- `common.py`: price panel (shared autolab panel + missing days appended), news index and catalyst tags,
+- `common.py`: price panel (shared autolab panel + missing days appended), news index (catalyst tags come from the shared tagger src/tradebot/newslab/tags.py),
   borrow lookup. `review_publish.py` / `publish_weekly.py`: push results to branch `paper-log`, folder `daily_review/`.
 
 Outputs: project files `daily-review/` (nightly/, weekly/<friday>/, ledger/signals.jsonl, autolab_inbox.jsonl,
