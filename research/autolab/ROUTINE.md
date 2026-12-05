@@ -1,7 +1,7 @@
-# The nightly round (instructions for the scheduled Claude session)
+# The research round (instructions for the scheduled Claude session)
 
 The loop is run by a scheduled Claude session in the project thread "Run autonomous strategy research".
-Each night:
+Every 3 hours, every day (James, 5 Dec: keep testing until something passes). Each round:
 
 1. Update the repo: fetch `main`; restart branch `claude/project-thread-7pm02p` from it if the last PR merged.
    `python research/autolab/run.py` restores the ledger from project files if the clone is behind.
@@ -16,7 +16,12 @@ Each night:
       evidence. Only take rules that are specific enough to code. Log every candidate in
       `ledger/idea_backlog.jsonl` with its link and a status: queued, tested (family name), duplicate of
       <failed idea>, untestable (why), or handed to pipeline thread (needs news data).
-   d. Pick 2 to 3 (at most 3 a night, at most ~24 settings each). Prefer: a reason behind it, a large move
+   d. Side mix (James, 4 Dec): cover long-only, short-only AND combined long+short ideas (paired or market-neutral
+      books), but at least one idea a round must be LONG-ONLY: James trades a cash account, a margin account is
+      only under consideration, so long-only edges are what he can use first. Shorts and long+short are tested
+      and reported as "needs a margin account". A long+short book is one idea judged on the combined book
+      (add a portfolio-level simulator the first time one is tested; the stat arb long/short book already failed).
+   e. Pick 2 to 3 (at most 3 a round, at most ~24 settings each). Prefer: a reason behind it, a large move
       per trade, signals the market is producing now, and anything James asked for. Never a renamed copy of
       a failed idea, never a tweak of a near miss to push it over the line. An idea limited to one market
       regime is allowed but is a new idea with its own name and its own count in the ledger.
@@ -29,9 +34,32 @@ Each night:
 6. Commit ledger + reports + code, push the branch, open or update one PR per round.
 7. Report in the thread only when there is something James needs: a PROPOSE or WATCH verdict, anything genuinely useful (for example a near miss that keeps
    working on new data, or a finding that changes how a live bot should be run), a near miss in
-   the forward log reaching 30 closed trades, or the weekly summary (Fridays). Otherwise update the checklist only.
+   the forward log reaching 30 closed trades, or the daily summary (10 PM UK round). Otherwise update the checklist only.
    Send PROPOSE/WATCH results and the path `autolab/reports/latest.json` to the thread
    "Build out the multi-bot pipeline" (it owns the nightly reviewer and the news lab; do not edit
    `src/tradebot/newslab` or `src/tradebot/analyst` from here).
 8. Never place orders, never change live configs under `config/`, never use GitHub Actions for compute.
    Promotion to paper or live is James's decision.
+
+Data timing: reuse the cached or shared price panel (`data.build_panel`, up to 7 days old). Download new bars,
+and any 5-minute intraday data, only outside US market hours (before 2:30 PM or after 9:15 PM UK on weekdays,
+any time at weekends): the paper bots share the Alpaca key and its 200-requests-a-minute limit.
+
+## Added 5 Dec 2026 (James's decisions that day)
+
+- **Cadence stays every 3 hours** (James overruled the audit's "3 rounds a day").
+- **Idea quality** (audit, approved): each new idea needs a stock-specific reason or new data behind it. No more
+  variants of "short a stretched small cap" or price-only dip longs. Pooled event books count as one idea.
+- **Idea inbox**: before choosing ideas, merge new lines from `/mnt/project-files/daily-review/autolab_inbox.jsonl`
+  (ids `W<date>-<n>`, from the weekly pattern study) into `ledger/idea_backlog.jsonl`, keeping the W id as the
+  source, and test them like any backlog item. Set their `status` when tested: that thread checks it every Saturday.
+- **Scenarios**: every test reports results by the fixed bands in `scenarios.py` (reports/scenarios.md). Read it
+  before choosing ideas. A conditional rule ("only when VIX is 30+") must be written down before testing, is its
+  own idea in the luck bar and must pass the walk-forward. Never pick the band after seeing the table.
+- **Price data**: `build_panel()` now appends new days by itself (2-3 minutes, at most every 3 hours, never while
+  the US market is open) and re-downloads only stocks whose adjusted history changed. A full download happens
+  once a month. Only the newest panel set is kept in project files. `extended.build()` tops up the same way.
+- **Mirror**: `run.py` mirrors the ledger to project files at the end; if you edit `shadow.json` or the backlog by
+  hand after the run, call `controls.mirror_ledger()` again before finishing (other threads read the mirror).
+- **Proposals**: `smallcap_fade_short_book` (small) is PROPOSE since 5 Dec; James has not approved anything.
+  Never re-run it or its parts.

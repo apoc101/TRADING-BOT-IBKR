@@ -178,8 +178,11 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
     sims = []
     for p in variants:
         rule = fam.rule(tier, p)
-        ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold)
-        tr = simulate(mkt, ti, ni, rule)
+        if getattr(fam, "trades", None):          # families with their own simulator (e.g. intraday)
+            tr = fam.trades(mkt, tier, p, None, HOLDOUT_START)
+        else:
+            ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold)
+            tr = simulate(mkt, ti, ni, rule)
         sims.append((p, rule, tr))
         b = buckets(tr, rule.hold) if len(tr) else pd.Series(dtype=float)
         _append("trials.jsonl", {"date": today, "family": fam.name, "tier": tier, "params": p,
@@ -224,6 +227,11 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
                 "by_year": {int(y): [int(r["size"]), float(r["mean"])] for y, r in by_year.iterrows()}})
     acct = account_sim(oos)
     res["account"] = acct
+    try:                                   # what works when: results by pre-set scenario bands (reporting only)
+        import scenarios
+        res["scenarios"] = scenarios.table(mkt, oos)
+    except Exception as e:                 # never let reporting break a test
+        res["scenarios"] = {"error": str(e)}
     g = res["gates"]
     g["trades"] = len(oos) >= PASS["min_trades"]
     g["pass_mark"] = res["oos_net"] >= PASS["net_per_trade"]
@@ -233,7 +241,11 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
     # Past the pass mark every remaining check is computed, so a near miss is fully described.
     rand = np.zeros(200); w = 0
     for v, grp in oos.groupby("variant"):   # exit rules can differ between years
-        rand += random_benchmark(mkt, grp, sims[v][1], mask) * len(grp); w += len(grp)
+        if getattr(fam, "random", None):
+            rand += fam.random(mkt, tier, grp, sims[v][0], 200) * len(grp)
+        else:
+            rand += random_benchmark(mkt, grp, sims[v][1], mask) * len(grp)
+        w += len(grp)
     rand /= w
     res["random_net"] = float(rand.mean())
     res["random_p"] = float((rand >= res["oos_net"]).mean())
@@ -259,9 +271,12 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
             if t > best_t:
                 best, best_t = i, t
         p, rule, _ = sims[best]
-        ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=HOLDOUT_START,
-                        hi=mkt.dates[-1] + pd.Timedelta(days=1))
-        ho = simulate(mkt, ti, ni, rule)
+        if getattr(fam, "trades", None):
+            ho = fam.trades(mkt, tier, p, HOLDOUT_START, mkt.dates[-1] + pd.Timedelta(days=1))
+        else:
+            ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=HOLDOUT_START,
+                            hi=mkt.dates[-1] + pd.Timedelta(days=1))
+            ho = simulate(mkt, ti, ni, rule)
         res["holdout"] = {"params": p, "trades": len(ho),
                           "net": float(ho["net"].mean()) if len(ho) else None,
                           "from": str(HOLDOUT_START.date()), "to": str(mkt.dates[-1].date())}

@@ -60,3 +60,12 @@ that day's close, a grid of at most ~24 settings), add a test if the signal is t
 `src/tradebot/analyst/research.py` (pipeline thread) reads `paper-log/autolab/latest.json` (`updated`, `headline`,
 `proposals[]` with `family`, `tier`, `oos_trades`, `oos_net`) and `forward.json` (`near_miss`, `backtest_net`,
 `closed_trades`, `net`, `signals_on_latest_day`). Do not rename these without telling that thread.
+
+## Scenario reporting (what works when)
+
+`scenarios.py` fixes the bands in advance (stock's own volatility vs its normal; 20%+ movers count and follow-through;
+VIX <20 / 20-30 / 30+; S&P trend; S&P volatility vs normal). Every test stores its out-of-sample result by band in
+the ledger line (`scenarios`), the round report prints it, and `scenario_report.py` writes `reports/scenarios.json`
+and `scenarios.md` for every idea ever tested, plus the scenario the next session opens in (`now`). These are also
+published to `paper-log/autolab/` for the allocator. Reporting only: an "only trade when X" rule must be stated
+before testing, counts as its own idea in the luck bar and has to pass the walk-forward.

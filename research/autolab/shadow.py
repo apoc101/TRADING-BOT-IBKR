@@ -36,6 +36,12 @@ def run_shadow(mkt) -> list[dict]:
     for s in todo.values():
         fam, tier, p = BY_NAME[s["family"]], s["tier"], s["params"]
         rule = fam.rule(tier, p)
+        if getattr(fam, "trades", None):
+            tr = fam.trades(mkt, tier, p, pd.Timestamp(s["since"]), mkt.dates[-1] + pd.Timedelta(days=1))
+            out.append({**s, "closed_trades": len(tr), "net": float(tr["net"].mean()) if len(tr) else None,
+                        "wins": int((tr["net"] > 0).sum()), "open_or_pending": [], "signals_on_latest_day": [],
+                        "as_of": str(mkt.dates[-1].date())})
+            continue
         ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=pd.Timestamp(s["since"]),
                         hi=mkt.dates[-1] + pd.Timedelta(days=1))
         closed = ti + rule.hold < mkt.T          # holding period fully in the data

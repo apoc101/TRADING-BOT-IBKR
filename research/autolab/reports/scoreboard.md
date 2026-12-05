@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 106 ideas and about 27,202 settings tested (18 ideas / 356 settings by this loop, 20 / 152 by the news and filing study).
+Project-wide count: 205 ideas and about 28,758 settings tested (56 ideas / 1476 settings by this loop, 81 / 588 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -22,3 +22,41 @@ Project-wide count: 106 ideas and about 27,202 settings tested (18 ideas / 356 s
 | forward_split_long | small | FAIL | 5 | -15.88% | - | nan | -0.82% | pass mark (+0.5%/trade net) |
 | lockup_short | main | FAIL | 148 | +2.06% | -0.83% | 0.03 | +0.22% | too few out-of-sample trades |
 | lockup_short | small | FAIL | 249 | -0.99% | - | nan | -0.51% | pass mark (+0.5%/trade net) |
+| extension_short | main | FAIL | 137 | +0.45% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
+| extension_short | small | FAIL | 301 | -0.27% | - | nan | -0.87% | pass mark (+0.5%/trade net) |
+| coil_breakout_long | main | FAIL | 485 | -0.48% | - | nan | +0.05% | pass mark (+0.5%/trade net) |
+| coil_breakout_long | small | FAIL | 384 | -0.11% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
+| first_new_high_long | main | FAIL | 470 | +1.23% | +0.74% | 0.00 | -0.12% | not steady across years |
+| first_new_high_long | small | FAIL | 578 | -1.09% | - | nan | -0.08% | pass mark (+0.5%/trade net) |
+| stocks_in_play_orb | main | FAIL | 5621 | -0.67% | - | nan | -0.84% | pass mark (+0.5%/trade net) |
+| stocks_in_play_orb | small | FAIL | 1356 | -0.87% | - | nan | -0.84% | pass mark (+0.5%/trade net) |
+| new_low_capitulation_long | main | FAIL | 837 | +0.56% | +0.16% | 0.01 | +0.06% | does not beat random stocks |
+| new_low_capitulation_long | small | FAIL | 1547 | +1.89% | +1.28% | 0.08 | +0.00% | could be luck (deflated Sharpe) |
+| tax_loss_rebound_long | main | FAIL | 323 | +0.52% | +1.46% | 0.00 | -0.21% | not steady across years |
+| tax_loss_rebound_long | small | FAIL | 387 | -0.05% | - | nan | -0.10% | pass mark (+0.5%/trade net) |
+| overnight_attention_long | main | FAIL | 483 | -0.52% | - | nan | -0.37% | pass mark (+0.5%/trade net) |
+| overnight_attention_long | small | FAIL | 602 | -0.85% | - | nan | -0.75% | pass mark (+0.5%/trade net) |
+| same_month_seasonality_long | main | FAIL | 1027 | -1.05% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
+| same_month_seasonality_long | small | FAIL | 579 | -0.68% | - | nan | -0.44% | pass mark (+0.5%/trade net) |
+| volume_quiet_long | main | FAIL | 7421 | +0.39% | - | nan | +0.17% | pass mark (+0.5%/trade net) |
+| volume_quiet_long | small | FAIL | 4659 | -0.12% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| lottery_short | main | FAIL | 590 | +0.13% | - | nan | -0.19% | pass mark (+0.5%/trade net) |
+| lottery_short | small | FAIL | 824 | +2.42% | -1.49% | 0.09 | +0.15% | could be luck (deflated Sharpe) |
+| ipo_base_breakout_long | main | FAIL | 197 | -6.72% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| ipo_base_breakout_long | small | FAIL | 276 | -5.27% | - | nan | -0.79% | pass mark (+0.5%/trade net) |
+| accumulation_breakout_long | main | FAIL | 345 | +0.38% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
+| accumulation_breakout_long | small | FAIL | 270 | -0.49% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
+| ipo_breakdown_short | main | FAIL | 163 | -3.10% | - | nan | -0.08% | pass mark (+0.5%/trade net) |
+| ipo_breakdown_short | small | FAIL | 263 | +0.43% | - | nan | -0.03% | pass mark (+0.5%/trade net) |
+| buyback_shrink_long | main | FAIL | 508 | -0.33% | - | nan | -0.19% | pass mark (+0.5%/trade net) |
+| buyback_shrink_long | small | FAIL | 1054 | +1.55% | +0.19% | 0.05 | +0.03% | could be luck (deflated Sharpe) |
+| dilution_short | main | FAIL | 469 | -1.53% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
+| dilution_short | small | FAIL | 728 | -0.78% | - | nan | -0.26% | pass mark (+0.5%/trade net) |
+| ext_volume_gap_long | main | FAIL | 410 | -1.19% | - | nan | -0.47% | pass mark (+0.5%/trade net) |
+| ext_volume_gap_long | small | FAIL | 1000 | -1.44% | - | nan | -0.83% | pass mark (+0.5%/trade net) |
+| ext_volume_gap_fade_short | main | FAIL | 212 | +1.72% | -0.20% | 0.03 | +0.31% | too few out-of-sample trades |
+| ext_volume_gap_fade_short | small | FAIL | 246 | +5.84% | -0.97% | 0.92 | +1.10% | too few out-of-sample trades |
+| ext_volume_gapdown_rebound_long | main | FAIL | 1027 | -0.20% | - | nan | +0.02% | pass mark (+0.5%/trade net) |
+| ext_volume_gapdown_rebound_long | small | FAIL | 285 | -1.70% | - | nan | -0.53% | pass mark (+0.5%/trade net) |
+| smallcap_fade_short_book | main | FAIL | 306 | +0.03% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
+| smallcap_fade_short_book | small | PROPOSE | 535 | +5.96% | -1.52% | 1.00 | +1.93% | - |

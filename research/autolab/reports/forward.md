@@ -4,12 +4,31 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 
 | Idea | Tier | Since | Backtest net/trade | Closed trades since | Net/trade since | Wins | Open now | Signals on latest day |
 |---|---|---|---|---|---|---|---|---|
+| buyback_shrink_long * | small | 2026-12-05 | +1.55% | 0 | n/a | 0 | - | - |
 | deadcat_short * | small | 2026-12-04 | +4.13% | 0 | n/a | 0 | - | - |
+| ext_volume_gap_fade_short * | small | 2026-12-05 | +5.84% | 0 | n/a | 0 | - | - |
 | gap_hold_long * | main | 2026-12-04 | +3.13% | 0 | n/a | 0 | - | - |
+| lottery_short * | small | 2026-12-05 | +2.42% | 0 | n/a | 0 | - | - |
 | reverse_split_short * | small | 2026-12-04 | +8.31% | 0 | n/a | 0 | - | - |
+| accumulation_breakout_long | main | 2026-12-05 | +0.38% | 0 | n/a | 0 | - | - |
+| accumulation_breakout_long | small | 2026-12-05 | -0.49% | 0 | n/a | 0 | - | - |
+| buyback_shrink_long | main | 2026-12-05 | -0.33% | 0 | n/a | 0 | - | - |
+| coil_breakout_long | main | 2026-12-05 | -0.48% | 0 | n/a | 0 | - | - |
+| coil_breakout_long | small | 2026-12-05 | -0.11% | 0 | n/a | 0 | - | - |
 | crash_drift_short | main | 2026-12-04 | -1.36% | 0 | n/a | 0 | - | - |
 | crash_drift_short | small | 2026-12-04 | +0.52% | 0 | n/a | 0 | - | - |
 | deadcat_short | main | 2026-12-04 | -0.61% | 0 | n/a | 0 | - | - |
+| dilution_short | main | 2026-12-05 | -1.53% | 0 | n/a | 0 | - | - |
+| dilution_short | small | 2026-12-05 | -0.78% | 0 | n/a | 0 | - | - |
+| ext_volume_gap_fade_short | main | 2026-12-05 | +1.72% | 0 | n/a | 0 | - | - |
+| ext_volume_gap_long | main | 2026-12-05 | -1.19% | 0 | n/a | 0 | - | - |
+| ext_volume_gap_long | small | 2026-12-05 | -1.44% | 0 | n/a | 0 | - | - |
+| ext_volume_gapdown_rebound_long | main | 2026-12-05 | -0.20% | 0 | n/a | 0 | - | - |
+| ext_volume_gapdown_rebound_long | small | 2026-12-05 | -1.70% | 0 | n/a | 0 | - | - |
+| extension_short | main | 2026-12-05 | +0.45% | 0 | n/a | 0 | - | - |
+| extension_short | small | 2026-12-05 | -0.27% | 0 | n/a | 0 | - | - |
+| first_new_high_long | main | 2026-12-05 | +1.23% | 0 | n/a | 0 | - | - |
+| first_new_high_long | small | 2026-12-05 | -1.09% | 0 | n/a | 0 | - | - |
 | forward_split_long | main | 2026-12-04 | +0.87% | 0 | n/a | 0 | - | - |
 | forward_split_long | small | 2026-12-04 | -15.88% | 0 | n/a | 0 | - | - |
 | gap_down_reclaim_long | main | 2026-12-04 | -0.68% | 0 | n/a | 0 | - | - |
@@ -17,8 +36,27 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | gap_fail_short | main | 2026-12-04 | -0.79% | 0 | n/a | 0 | - | - |
 | gap_fail_short | small | 2026-12-04 | -1.32% | 0 | n/a | 0 | - | - |
 | gap_hold_long | small | 2026-12-04 | -0.30% | 0 | n/a | 0 | - | - |
+| ipo_base_breakout_long | main | 2026-12-05 | -6.72% | 0 | n/a | 0 | - | - |
+| ipo_base_breakout_long | small | 2026-12-05 | -5.27% | 0 | n/a | 0 | - | - |
+| ipo_breakdown_short | main | 2026-12-05 | -3.10% | 0 | n/a | 0 | - | - |
+| ipo_breakdown_short | small | 2026-12-05 | +0.43% | 0 | n/a | 0 | - | - |
 | lockup_short | main | 2026-12-04 | +2.06% | 0 | n/a | 0 | - | - |
 | lockup_short | small | 2026-12-04 | -0.99% | 0 | n/a | 0 | - | - |
+| lottery_short | main | 2026-12-05 | +0.13% | 0 | n/a | 0 | - | - |
+| new_low_capitulation_long | main | 2026-12-05 | +0.56% | 0 | n/a | 0 | - | - |
+| new_low_capitulation_long | small | 2026-12-05 | +1.89% | 0 | n/a | 0 | - | - |
+| overnight_attention_long | main | 2026-12-05 | -0.52% | 0 | n/a | 0 | - | - |
+| overnight_attention_long | small | 2026-12-05 | -0.85% | 0 | n/a | 0 | - | - |
 | reverse_split_short | main | 2026-12-04 | +5.98% | 0 | n/a | 0 | - | - |
+| same_month_seasonality_long | main | 2026-12-05 | -1.05% | 0 | n/a | 0 | - | - |
+| same_month_seasonality_long | small | 2026-12-05 | -0.68% | 0 | n/a | 0 | - | - |
+| smallcap_fade_short_book | main | 2026-12-05 | +0.03% | 0 | n/a | 0 | - | - |
+| smallcap_fade_short_book | small | 2026-12-05 | +5.96% | 0 | n/a | 0 | - | - |
+| stocks_in_play_orb | main | 2026-12-05 | -0.67% | 0 | n/a | 0 | - | - |
+| stocks_in_play_orb | small | 2026-12-05 | -0.87% | 0 | n/a | 0 | - | - |
+| tax_loss_rebound_long | main | 2026-12-05 | +0.52% | 0 | n/a | 0 | - | - |
+| tax_loss_rebound_long | small | 2026-12-05 | -0.05% | 0 | n/a | 0 | - | - |
+| volume_quiet_long | main | 2026-12-05 | +0.39% | 0 | n/a | 0 | - | - |
+| volume_quiet_long | small | 2026-12-05 | -0.12% | 0 | n/a | 0 | - | - |
 | washout_long | main | 2026-12-04 | +0.24% | 0 | n/a | 0 | - | - |
 | washout_long | small | 2026-12-04 | -1.45% | 0 | n/a | 0 | - | - |
