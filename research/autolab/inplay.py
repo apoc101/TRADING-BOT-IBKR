@@ -54,6 +54,7 @@ def build_scores(force: bool = False) -> pd.DataFrame:
     T = B["T"]
     known = ti + 1 < T                                    # label exists
     sc = np.full(len(ti), np.nan)
+    pdn = np.full(len(ti), np.nan)
     for a, b in PERIODS:
         a, b = pd.Timestamp(a), pd.Timestamp(b)
         tr = known & (d < a - pd.Timedelta(days=10))
@@ -62,14 +63,17 @@ def build_scores(force: bool = False) -> pd.DataFrame:
             continue
         cu = HistGradientBoostingClassifier(**KW).fit(XM[tr], up[tr])
         cd = HistGradientBoostingClassifier(**KW).fit(XM[tr], dn[tr])
-        sc[te] = np.log(cu.predict_proba(XM[te])[:, 1] + 1e-6) - np.log(cd.predict_proba(XM[te])[:, 1] + 1e-6)
+        pd_te = cd.predict_proba(XM[te])[:, 1]
+        pdn[te] = pd_te                                  # crash odds P(next day -15%) on their own (B029)
+        sc[te] = np.log(cu.predict_proba(XM[te])[:, 1] + 1e-6) - np.log(pd_te + 1e-6)
         print(f"  inplay scores {a.date()}..{b.date()}: trained on {int(tr.sum()):,} rows, scored {int(te.sum()):,} "
               f"({time.time() - t0:.0f}s)", flush=True)
     ok = np.isfinite(sc)
     syms = np.asarray(B["cols"])[ni[ok]]
     out = pd.DataFrame({"date": d[ok].values.astype("datetime64[D]"), "sym": syms.astype(str), "score": sc[ok]})
+    out["pdown"] = pdn[ok]
     arrays = {"date": out["date"].to_numpy().astype("datetime64[D]"), "sym": out["sym"].to_numpy().astype("U8"),
-              "score": out["score"].to_numpy("float64")}
+              "score": out["score"].to_numpy("float64"), "pdown": out["pdown"].to_numpy("float64")}
     CACHE.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, **arrays)
     try:
@@ -79,13 +83,15 @@ def build_scores(force: bool = False) -> pd.DataFrame:
     return out
 
 
-def score_matrix(mkt) -> np.ndarray:
-    """[T, N] walk-forward score (NaN where the stock is not in play that day)."""
+def score_matrix(mkt, field: str = "score") -> np.ndarray:
+    """[T, N] walk-forward score or crash odds ("pdown"); NaN where the stock is not in play that day."""
     df = build_scores()
+    if field not in df:
+        df = build_scores(force=True)
     M = np.full((mkt.T, mkt.N), np.nan)
     ri = mkt.dates.get_indexer(pd.to_datetime(df["date"]))
     col = {s: j for j, s in enumerate(mkt.cols)}
     ci = np.array([col.get(s, -1) for s in df["sym"]])
     ok = (ri >= 0) & (ci >= 0)
-    M[ri[ok], ci[ok]] = df["score"].to_numpy()[ok]
+    M[ri[ok], ci[ok]] = df[field].to_numpy()[ok]
     return M

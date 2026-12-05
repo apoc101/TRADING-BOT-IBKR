@@ -75,3 +75,8 @@ any time at weekends): the paper bots share the Alpaca key and its 200-requests-
   borrow estimate is `research/movers/crash_short_borrow.fee_model`. For short ideas, report net with the per-stock
   estimate AND with the flat tier borrow; the gates use the more expensive of the two (the fee model is fitted on
   today's fees, which can flatter or punish the past).
+
+### Benchmark account (James, 5 Dec 2026, 10 PM)
+- James's current target to beat on history: GBP 36,800, the movers lab's crash short on GBP 2,000 from 1 Jan 2023 plus GBP 250 on the first trading day of each month (GBP 13,750 paid in) to 4 Dec 2026, 5% of equity a position, max 5 open, Tiered, per-stock borrow. Its last year is already-seen data; at end Nov 2025 it stood at GBP 15,694 on GBP 10,500 paid in.
+- For every PROPOSE, WATCH or near miss, run `python research/autolab/deposit_sim.py <family>` (same schedule, test years only so the holdout stays shut) and quote the end-Nov-2025 value next to GBP 15,694. It does not change any verdict. Results go to reports/deposit_sim.json.
+- Note: the gate's own account check (3 slots, a third each) is far harsher than 5% stakes; quote both.

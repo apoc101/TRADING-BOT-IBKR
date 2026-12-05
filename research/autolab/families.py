@@ -60,6 +60,18 @@ def _memo(mkt, key, fn):
     return _cache[k]
 
 
+def clear_cache():
+    """Free memoised whole-panel arrays between stages of a round (rounds were OOM-killed at ~14 GB on 5 Dec)."""
+    import gc
+    _cache.clear()
+    try:
+        import borrow_est
+        borrow_est.release()
+    except Exception:
+        pass
+    gc.collect()
+
+
 def tier_mask(mkt, tier):
     return mkt.main if tier == "main" else mkt.small
 
@@ -873,6 +885,68 @@ class SqueezeShortLive(Family):
         return out
 
 
+class CrashOddsShort(Family):
+    """Movers lab crash-odds short (B029 / B032): each day short the single in-play name ($5+) with the highest
+    walk-forward crash odds P(next day -15%) (inplay.py refits the movers lab's crash tree on earlier years only),
+    if the odds clear `min_odds`. Never re-short a stock while a short in it is open. Borrow per trade = the dearer
+    of the flat tier rate and the per-stock estimate (borrow_est.py). v2 adds: skip days to cover > 5, no entry on
+    the last session before a market holiday, 100% catastrophe stop with gap fills; odds-scaled sizing (1% at 3%
+    odds to 3% at 20%+) is reported alongside, since the gates use equal $500 trades."""
+    v2: bool = False
+
+    def _odds(self, mkt):
+        import inplay
+        return _memo(mkt, "inplay_pdown", lambda: inplay.score_matrix(mkt, "pdown"))
+
+    def _pool(self, mkt, tier, p):
+        def build():
+            from engine import Rule, events, simulate
+            import borrow_est
+            pdn = self._odds(mkt)
+            elig = (mkt.main if tier == "main" else (mkt.main | mkt.small)) & (np.nan_to_num(mkt.rc) >= 5) & np.isfinite(pdn)
+            elig &= np.nan_to_num(pdn) >= p["min_odds"]
+            sig = _top_k(pdn, np.arange(mkt.T), elig, 1)
+            if self.v2:
+                ti0, ni0 = np.nonzero(sig)
+                dtc = borrow_est.days_to_cover(mkt, ti0, ni0)
+                e = np.minimum(ti0 + 1, mkt.T - 1)
+                nxt = np.minimum(ti0 + 2, mkt.T - 1)
+                d_e = mkt.dates[e].values.astype("datetime64[D]"); d_n = mkt.dates[nxt].values.astype("datetime64[D]")
+                before_holiday = (ti0 + 2 < mkt.T) & (np.busday_count(d_e, d_n) > 1)
+                drop = (np.nan_to_num(dtc, nan=0.0) > 5) | before_holiday
+                sig[ti0[drop], ni0[drop]] = False
+            rule = Rule(side=-1, hold=p["hold"], stop=p.get("stop"), target=None, slip=SLIP[tier], borrow=0.0)
+            ti, ni = events(mkt, sig, rule.hold, DATA_START, "2100-01-01")
+            tr = simulate(mkt, ti, ni, rule)
+            fee = borrow_est.estimate(mkt, tr["ti"].to_numpy(), tr["ni"].to_numpy())
+            flat = self.borrow[tier] * 100
+            rate = np.fmax(np.nan_to_num(fee, nan=flat), flat) / 100
+            cost = rate * np.maximum(tr["days"].to_numpy(), 1) * 1.45 / 365.0
+            tr["fee_est"] = fee; tr["net_flat"] = tr["net"] - flat / 100 * np.maximum(tr["days"], 1) * 1.45 / 365.0
+            tr["net"] = tr["net"] - cost
+            tr["odds"] = pdn[tr["ti"].to_numpy(), tr["ni"].to_numpy()]
+            tr["size"] = np.clip(1 + 2 * (tr["odds"] - 0.03) / 0.17, 1, 3)
+            return tr.reset_index(drop=True)
+        return _memo(mkt, ("crash_odds", self.name, tier, p["min_odds"], p["hold"], p.get("stop")), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        from engine import Rule
+        rule = Rule(side=-1, hold=p["hold"], stop=p.get("stop"), target=None, slip=SLIP[tier], borrow=self.borrow[tier])
+        return random_benchmark(mkt, grp, rule, tier_mask(mkt, tier), draws)
+
+
+class CrashOddsShortV2(CrashOddsShort):
+    v2: bool = True
+
+
 FAMILIES = [
     Family("gap_fail_short", "Short a big gap up that closes weak on heavy volume (failed breakout, trapped buyers).",
            -1, {"g": [0.05, 0.10, 0.20], "hold": [3, 5, 10], "stop": [None, 0.15]},
@@ -999,5 +1073,17 @@ FAMILIES = [
            "Needs a margin account and borrow.",
            -1, {"k": [1, 3], "hold": [5, 10], "stop": [None]}, s_inplay_crash, ("k",),
            borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
+    CrashOddsShort("crash_odds_short", "Movers lab B029: each day short the one in-play name ($5+) with the highest "
+                   "crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; "
+                   "hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). "
+                   "Needs a margin account.",
+                   -1, {"min_odds": [0.0, 0.03, 0.05], "hold": [5, 10], "stop": [None]}, None, (),
+                   borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
+    CrashOddsShortV2("crash_odds_short_v2", "Movers lab audit 'version 2', pre-stated as one trial: top crash-odds "
+                     "in-play name ($5+, $3m+/day) if odds >= 3%, skip days to cover > 5, no entry before a market "
+                     "holiday, 100% catastrophe stop with gap fills, cover at day 5; per-stock estimated borrow. "
+                     "Odds-scaled sizing reported separately. Needs a margin account.",
+                     -1, {"min_odds": [0.03], "hold": [5], "stop": [1.0]}, None, (),
+                     borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}

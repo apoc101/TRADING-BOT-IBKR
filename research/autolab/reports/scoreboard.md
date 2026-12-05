@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 219 ideas and about 29,054 settings tested (62 ideas / 1488 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 222 ideas and about 29,067 settings tested (65 ideas / 1501 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -66,3 +66,6 @@ Project-wide count: 219 ideas and about 29,054 settings tested (62 ideas / 1488 
 | squeeze_short_live_rule | small | FAIL | 182 | +4.22% | -5.28% | 0.12 | +0.66% | too few out-of-sample trades |
 | inplay_crash_short | main | FAIL | 644 | +1.47% | -1.07% | 0.15 | +0.30% | not steady across years |
 | inplay_crash_short | small | FAIL | 754 | +0.69% | -1.51% | 0.09 | -0.38% | not steady across years |
+| crash_odds_short | main | FAIL | 219 | +8.35% | -1.14% | 0.98 | +1.67% | too few out-of-sample trades |
+| crash_odds_short | small | FAIL | 437 | +3.91% | -2.07% | 0.49 | +1.66% | could be luck (deflated Sharpe) |
+| crash_odds_short_v2 | small | FAIL | 448 | +3.24% | -1.60% | 0.52 | +1.20% | could be luck (deflated Sharpe) |
