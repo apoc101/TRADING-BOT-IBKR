@@ -35,7 +35,8 @@ SOURCES = {"autolab": ROOT / "research" / "autolab", "newsevents": ROOT / "resea
 LOOKBACK_DAYS = 80              # calendar days: ~21 sessions of warm-up (20-day volume) + 20-day holds to score
 COLS = ["strategy", "family", "tier", "side", "symbol", "signal_date", "hold", "stop", "params", "status",
         "entry_date", "days", "gross_pct", "net_pct", "scored_on"]
-WAITING_FOR = {"live_sec_feed": "a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)"}
+WAITING_FOR = {"live_sec_feed": "a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+               "extended_hours_data": "pre-market bars in the nightly step (research/autolab extended.py)"}
 
 
 # ---------- research code ----------

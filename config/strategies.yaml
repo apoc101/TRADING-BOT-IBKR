@@ -100,3 +100,11 @@ strategies:
     research: {source: autolab, family: deadcat_short, tier: small, params: {d: 0.2, bounce: 0.2, hold: 10, stop: null}}
     tested: {net_pct_per_trade: 4.13, trades_per_year: 40, source: "research loop round 1, 4 Dec 2026"}
     needs: [margin]
+  smallcap_fade_short_book:
+    side: short
+    hold: 5
+    ladder: shadow
+    research: {source: autolab, family: smallcap_fade_short_book, tier: small, params: {ext: 1.0, guard: null, hold: 5}}
+    tested: {net_pct_per_trade: 5.96, trades_per_year: 107, source: "research loop PROPOSE 5 Dec 2026 (test 2021-Nov 2025, 535 trades; holdout +0.88% over 191)"}
+    needs: [margin, extended_hours_data]
+    note: "First PROPOSE. Research thread advises records-only first: 2017-20 lost 0.6%/trade, account worst fall 64-69%, borrow untested. Uses its own trades() and pre-market bars (autolab extended.py); code arrives with PR 40."
