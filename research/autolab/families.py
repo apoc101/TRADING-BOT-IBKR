@@ -469,7 +469,7 @@ class ExtHours(Family):
         return ext_study.features(mkt)
 
     def _pool(self, mkt, tier, p):
-        key = ("exth", self.name, tier, p["entry"], p["exit"], p.get("stop"))
+        key = ("exth", self.name, tier, p["entry"], p["hold"], p.get("stop"))
         def build():
             F = self._feat(mkt)
             T = mkt.T
@@ -483,10 +483,10 @@ class ExtHours(Family):
             ti, ni, pm_adj, o = ti[good], ni[good], pm_adj[good], o[good]
             entry = pm_adj if p["entry"] == "pm" else o
             side = self.side
-            if p["exit"] == "open":
+            if p["hold"] == "open":
                 exit_px = o; days = np.full(len(ti), 0.3)
             else:
-                H = int(p["exit"])
+                H = int(p["hold"])
                 exit_px = np.full(len(ti), np.nan); days = np.zeros(len(ti)); live = np.ones(len(ti), bool)
                 last = entry.copy()
                 stop = p.get("stop")
@@ -644,5 +644,21 @@ FAMILIES = [
            "most over the past year, by 20-50%+ (heavy issuers underperform). Needs a margin account.",
            -1, {"grow": [0.2, 0.5], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.25]},
            s_dilution, ("grow", "k"), borrow={"main": 0.05, "small": 0.15}, added="2026-12-05"),
+    ExtHours("ext_volume_gap_long", "James's idea: buy a stock gapping up 3-10%+ in the pre-market on heavy after-hours + "
+             "pre-market volume (10-25%+ of a normal day), at the 2 PM UK pre-market price or at the open, hold 1-5 days; "
+             "with and without a 50m shares-outstanding cap. Long-only.",
+             1, {"entry": ["pm", "open"], "ext": [0.10, 0.25], "gap": [0.03, 0.10], "max_shares": [None, 50e6],
+                 "hold": [1, 3, 5], "stop": [None, 0.10]}, None, (), added="2026-12-05"),
+    ExtHoursFade("ext_volume_gap_fade_short", "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours "
+                 "volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy "
+                 "fades). Needs a margin account and borrow.",
+                 -1, {"entry": ["pm", "open"], "ext": [0.5, 1.0], "gap": [0.10, 0.25], "max_shares": [None, 50e6],
+                      "hold": [1, 3, 5], "stop": [None, 0.25]}, None, (),
+                 borrow={"main": 0.10, "small": 0.50}, added="2026-12-05"),
+    ExtHoursFade("ext_volume_gapdown_rebound_long", "Buy a stock gapping down 5-10%+ in the pre-market on heavy extended-hours "
+                 "volume (10-25%+ of a normal day), at the pre-market price or the open, hold 1-5 days (overreaction "
+                 "to bad news absorbed). Long-only.",
+                 1, {"entry": ["pm", "open"], "ext": [0.10, 0.25], "gap": [0.05, 0.10], "max_shares": [None, 50e6],
+                     "hold": [1, 3, 5], "stop": [None, 0.10]}, None, (), added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}

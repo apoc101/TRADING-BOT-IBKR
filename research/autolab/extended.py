@@ -121,11 +121,49 @@ def _aggregate(dates, s_days, hours, a, dmap):
     return res
 
 
-def build(mkt, max_age_days: float = 30) -> dict:
+def _us_hours_now() -> bool:
+    now = pd.Timestamp.now(NY)
+    return now.weekday() < 5 and 9 <= now.hour < 17
+
+
+def _top_up(mkt, z, path):
+    """Add trading days that arrived after the cache was built (about 25 requests a day), so the forward log
+    can score extended-hours ideas on new data. Skipped during US market hours (shared Alpaca key)."""
+    old_dates = pd.to_datetime(z["dates"])
+    have = np.isfinite(z["pm_vol"]).any(1)
+    last = old_dates[have].max()
+    today = pd.Timestamp.now("UTC").tz_localize(None).normalize()
+    new_t = [t for t in range(1, mkt.T) if last < mkt.dates[t] < today]
+    if not new_t or _us_hours_now():
+        return z
+    syms = list(z["symbols"]); pos = {s: j for j, s in enumerate(syms)}
+    act = mkt.main | mkt.small
+    out = {k: np.full((mkt.T, len(syms)), np.nan, dtype="float32") for k in FIELDS}
+    ri = mkt.dates.get_indexer(old_dates); ok = ri >= 0
+    for k in FIELDS:
+        out[k][ri[ok]] = z[k][ok]
+    for t in new_t:
+        _, got = _day(t, [s for s in mkt.cols[act[t] | act[t - 1]] if s in pos], mkt.dates)
+        for s, vals in got.items():
+            for f, k in enumerate(FIELDS):
+                out[k][t, pos[s]] = vals[f]
+    z = dict(dates=mkt.dates.values.astype("datetime64[D]"), symbols=np.array(syms), **out)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, **z)
+    try:
+        np.savez_compressed(SHARED / "extended_hours.npz", **z)
+    except OSError:
+        pass
+    print(f"extended hours: added {len(new_t)} new day(s)", flush=True)
+    return z
+
+
+def build(mkt, max_age_days: float = 1e9) -> dict:
     path = CACHE / "extended_hours.npz"
     for src in (path, SHARED / "extended_hours.npz"):
         if src.exists() and time.time() - src.stat().st_mtime < max_age_days * 86400:
-            z = np.load(src, allow_pickle=False)
+            z = dict(np.load(src, allow_pickle=False))
+            z = _top_up(mkt, z, path)
             cols = list(z["symbols"]); dates = pd.to_datetime(z["dates"])
             out = {}
             for k in FIELDS:

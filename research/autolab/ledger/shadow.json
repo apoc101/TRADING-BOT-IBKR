@@ -55,5 +55,19 @@
   },
   "since": "2026-12-05",
   "why": "5 Dec 4 PM near miss (long-only): +1.55%/trade over 1,054 test trades, steady, beats random (p 0.04), account positive; fails only the luck test (deflated Sharpe 0.05)."
+ },
+ {
+  "family": "ext_volume_gap_fade_short",
+  "tier": "small",
+  "params": {
+   "entry": "open",
+   "ext": 1.0,
+   "gap": 0.1,
+   "max_shares": null,
+   "hold": 3,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "why": "5 Dec extended-hours study near miss (short, needs margin + borrow): +5.84%/trade over 246 test trades, steady, beats random (p 0.00), luck score 0.92 (needs 0.95), account +77%/yr with a 63% worst fall; fails trade count (300) and luck."
  }
 ]
