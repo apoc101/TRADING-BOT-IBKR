@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--max-age-days", type=float, default=7.0)
     ap.add_argument("--no-publish", action="store_true", help="do not push results to paper-log/autolab/")
     a = ap.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)   # progress survives a kill
     restore_ledger()
     today = dt.date.today().isoformat()
     todo = [(f, t) for f in FAMILIES for t in a.tiers.split(",")

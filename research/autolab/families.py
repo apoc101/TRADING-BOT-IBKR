@@ -589,6 +589,26 @@ def follow_through(mkt):
     return _memo(mkt, "follow_through", f)
 
 
+def follow_oc(mkt):
+    """Follow-through gauge known at the close of day t (idea W2026-12-04-1, open-to-close version): the average
+    open-to-close return, on the next session, of liquid stocks that rose 10%+ in a day, over the last 5 sessions."""
+    def f():
+        liquid = (mkt.main | mkt.small)
+        dr = day_ret(mkt)
+        oc = mkt.c / mkt.o - 1
+        prev = np.vstack([np.zeros((1, mkt.N), bool), (liquid & (dr >= 0.10))[:-1]])   # moved 10%+ the day before
+        daily = pd.Series(np.nanmean(np.where(prev & np.isfinite(oc), oc, np.nan), axis=1))
+        return daily.rolling(5, min_periods=3).mean().to_numpy()                       # includes today's close
+    return _memo(mkt, "follow_oc", f)
+
+
+def s_follow_long(mkt, tier, thr):
+    """Today's 10%+ up movers, bought at the next open only while recent movers have been following through."""
+    g = follow_oc(mkt)
+    on = np.nan_to_num(g, nan=-1.0) > thr
+    return tier_mask(mkt, tier) & (np.nan_to_num(day_ret(mkt)) >= 0.10) & on[:, None]
+
+
 class FadeBook(Family):
     """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
     extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
@@ -1029,6 +1049,11 @@ FAMILIES = [
            "its first-day close (broken deals keep falling as early holders exit). Needs a margin account.",
            -1, {"fall": [0.3, 0.5], "max_age": [125, 250], "hold": [10, 20], "stop": [None, 0.25]},
            s_ipo_breakdown, ("fall", "max_age"), borrow={"main": 0.15, "small": 0.40}, added="2026-12-05"),
+    Family("follow_through_long", "Daily-review idea W2026-12-04-1: buying the day after a 10%+ up day usually loses, but "
+           "momentum regimes cluster. Buy today's 10%+ movers at the next open only when the last 5 sessions' movers made "
+           "money open-to-close the day after (gauge > 0 or > 0.5%); sell at that day's close or after 3 days. Long-only.",
+           1, {"thr": [0.0, 0.005], "hold": [1, 3], "stop": [None]},
+           s_follow_long, ("thr",), added="2026-12-05"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
            1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},
