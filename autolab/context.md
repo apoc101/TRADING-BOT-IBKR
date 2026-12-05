@@ -42,6 +42,12 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | volume_quiet_long@small | 10 | 14.9 |
 | lottery_short@main | 10 | 2.4 |
 | lottery_short@small | 10 | 2.4 |
+| ipo_base_breakout_long@main | 0 | 1.6 |
+| ipo_base_breakout_long@small | 3 | 2.3 |
+| accumulation_breakout_long@main | 7 | 18.8 |
+| accumulation_breakout_long@small | 3 | 9.4 |
+| ipo_breakdown_short@main | 0 | 1.2 |
+| ipo_breakdown_short@small | 2 | 2.3 |
 
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0

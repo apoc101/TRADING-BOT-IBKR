@@ -41,6 +41,26 @@
   "as_of": "2026-12-04"
  },
  {
+  "family": "lottery_short",
+  "tier": "small",
+  "params": {
+   "k": 10,
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.02417762944563396,
+  "verdict": "FAIL",
+  "why": "Round 2026-12-05 10 AM near miss: +2.4%/trade over 824 test trades, beats random (-1.5%), no losing year, but luck score 0.09 (t 1.4) and the account sim fell 81% at worst. Needs margin.",
+  "near_miss": true,
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
   "family": "reverse_split_short",
   "tier": "small",
   "params": {
@@ -53,6 +73,44 @@
   "verdict": "FAIL",
   "why": "Round 1 near miss: +8.3%/trade over 140 test trades, positive 5 of 5 years, luck score 0.95; needs 300 trades.",
   "near_miss": true,
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "accumulation_breakout_long",
+  "tier": "main",
+  "params": {
+   "days": 40,
+   "vr": 2.5,
+   "hold": 10,
+   "stop": 0.08
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.003826449526000924,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "accumulation_breakout_long",
+  "tier": "small",
+  "params": {
+   "days": 40,
+   "vr": 1.5,
+   "hold": 40,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.0048917561272898225,
+  "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,
   "wins": 0,
@@ -356,6 +414,82 @@
   "as_of": "2026-12-04"
  },
  {
+  "family": "ipo_base_breakout_long",
+  "tier": "main",
+  "params": {
+   "vr": 1.5,
+   "max_age": 250,
+   "hold": 40,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.06724795836364492,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ipo_base_breakout_long",
+  "tier": "small",
+  "params": {
+   "vr": 1.5,
+   "max_age": 125,
+   "hold": 10,
+   "stop": 0.12
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.05274701630578504,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ipo_breakdown_short",
+  "tier": "main",
+  "params": {
+   "fall": 0.5,
+   "max_age": 125,
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": -0.03101277471351515,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "ipo_breakdown_short",
+  "tier": "small",
+  "params": {
+   "fall": 0.5,
+   "max_age": 125,
+   "hold": 10,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "backtest_net": 0.004292278846082688,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
   "family": "lockup_short",
   "tier": "main",
   "params": {
@@ -403,24 +537,6 @@
   },
   "since": "2026-12-05",
   "backtest_net": 0.0013140163086012284,
-  "verdict": "FAIL",
-  "closed_trades": 0,
-  "net": null,
-  "wins": 0,
-  "open_or_pending": [],
-  "signals_on_latest_day": [],
-  "as_of": "2026-12-04"
- },
- {
-  "family": "lottery_short",
-  "tier": "small",
-  "params": {
-   "k": 10,
-   "hold": 20,
-   "stop": null
-  },
-  "since": "2026-12-05",
-  "backtest_net": 0.02417762944563396,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,
