@@ -453,3 +453,13 @@ Code: `crash_short_borrow.py`; data via `tradebot.data.shortdata` (research-data
 - The profit sits in the dearest-to-borrow names: inside the top-10 pool, the top fee quintile made +3.9% net of the fee vs -1.7% for the cheapest. Skipping fees over 50%/yr cuts the account to +£684; over 20%/yr loses money. Availability, not the fee, is the real constraint.
 - Days to cover: low (about 1 day) is best (+2.0%), 3+ days worse (-1.5 to -2.8%) with fewer squeezes. Skipping days to cover over 5: +£1,625, +6.9%/trade (small help). Skipping short interest over 20% of shares hurts.
 - Short-volume ratio: a sharp rise vs its 20-day level is a warning (-3.4% in the top quintile); a high level (58%+) also worse (-2.5%).
+
+## Audit of the crash-odds short (5 Dec, late)
+
+Full write-up: https://claude.ai/artifact/8EeRvcJLFQkXJCm6mB5cZ7 (script `crash_short_audit.py`, raw output `audit-2026-12-05.txt` in project files).
+
+- Net per trade, estimated per-stock borrow: 2019-21 +1.5% (289), 2022 to Nov 2025 +5.25% (415), Dec 2025 on +8.5% (114, already seen).
+- All of the edge is in stocks under $300m market cap; $300m+ makes -0.5%.
+- Tail: SDOT Jun 2026 -341%, GME Jan 2021 -155%; a 5% position can lose about 15% of the account.
+- Entering a day late halves the result (+2.6%).
+- Leads: size by crash odds, skip days to cover > 5, 100% catastrophe stop, smaller positions, live IBKR borrow check.
