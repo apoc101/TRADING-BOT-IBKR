@@ -320,3 +320,41 @@ Code: research/movers/crash_short_news.py. "Value of covering" = cover at the ne
 - Borrow-fee cap: skip if the fee is above the level that kills the edge (about 50-90% a year), and cover if the fee jumps past it.
 - Cover at once on a recall or buy-in notice. Forced exit by day 10.
 - The overseer's daily and weekly loss halts stop new shorts. A minimum crash-odds bar for new shorts, fixed before testing.
+
+## Profit targets that free a slot for another short (James, 5 Dec, 7 PM)
+
+Code: research/movers/crash_short_targets.py. Setup:
+- Same £2k account. A buy-to-cover limit sits at entry x (1 - target). If the target is never hit, the short covers
+  at the normal close.
+- Freed slots are either left for the next day's #1 name ("1 a day") or refilled from the day's #2 and #3 ("fill slots").
+- Decision years are Jan 2023 to Nov 2025.
+
+**Correction to the frozen run.** The first account run let the bot re-short a stock at the open on the same day an
+older short in it was being covered at the close. That happened 62 times, and it breaks "never two shorts in one
+stock". Applied strictly, the frozen rule makes **+£2,022**, not +£2,502: +£226 from Jan 2023 to Nov 2025, +£1,797 since
+Dec 2025, worst fall -20%.
+
+**P/L from £2k, Jan 2023 to Nov 2025:**
+
+| Max hold | New shorts | No target | 10% | 15% | 20% | 30% | 50% |
+|---|---|---|---|---|---|---|---|
+| 5 days | 1 a day | +£226 | -£384 | -£125 | -£49 | +£173 | +£204 |
+| 5 days | fill slots from #2-3 | -£147 | -£665 | -£88 | +£41 | +£1 | -£241 |
+| 10 days | 1 a day | +£287 | -£393 | +£430 | -£204 | +£13 | +£234 |
+| 10 days | fill slots from #2-3 | +£221 | -£457 | +£28 | +£280 | +£764 | +£63 |
+
+- Tight targets lose everywhere. The profit comes from a few big collapses, and a target caps those while the losers
+  still run to the planned exit.
+- Refilling slots adds the day's #2-3 names, which are much weaker.
+- The one good-looking cell (30% target, 10-day max, refill) is the best of 24 tries, and its neighbours are far lower. Treat it as noise.
+
+**Last week (1 a day, 5-day max), P/L on trades entered or covered 30 Nov to 4 Dec, including open ones:**
+- No target: +£144
+- 10%: +£22
+- 15%: +£43
+- 20%: +£47
+- 30%: +£51
+- 50%: +£93
+
+OMH would have been covered at -10% to -50% instead of riding to -74%. With refill, last week was worse (-£140 at a 20% target), because the extra
+#2/#3 shorts were ARQQ (+51% against), BYND (+33%) and SCZM (+24%).
