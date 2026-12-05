@@ -65,6 +65,32 @@ def move_start_times(rows: pd.DataFrame) -> dict:
     return out
 
 
+def tracker_history(week_tags: set) -> list[str]:
+    """Longer history per catalyst type from the pipeline's news tracker (paper-log analysis/news_tracker.json)."""
+    import subprocess
+    r = subprocess.run(["git", "-C", str(C.REPO), "show", "origin/paper-log:analysis/news_tracker.json"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return []
+    try:
+        tr = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        return []
+    rows = []
+    for t in tr.get("types") or []:
+        base = str(t.get("tag", "")).replace(" up", "").replace(" down", "")
+        if base in week_tags or t.get("tag") in week_tags:
+            rows.append({"news type": t.get("tag"), "events": t.get("events"),
+                         "day move vs SPY %": t.get("x_day_mean"), "next day vs SPY %": t.get("x_d1_mean"),
+                         "5 days vs SPY %": t.get("x_d5_mean"), "next day up share": t.get("d1_up_share")})
+    if not rows:
+        return []
+    return ["## The same catalyst types in the news tracker (all stored history)", "",
+            f"From the pipeline's news tracker, as of {tr.get('as_of')}, {tr.get('events')} events since "
+            f"{tr.get('since')}. Mean move in excess of SPY. Use it to judge whether this week's catalyst results "
+            "are normal for the type.", "", C.to_md(pd.DataFrame(rows), index=False), ""]
+
+
 def earlier_weeks(fri, up, idx, breadth) -> list[str]:
     """Week-on-week tables: this week next to every earlier weekly study, plus all weeks pooled by catalyst."""
     prev = []
@@ -388,6 +414,7 @@ def main():
           "Units, warrants, rights, preferreds and funds are excluded.", ""]
     L += ["## Theme words (far more common in up-movers' headlines than in all news)", "",
               ", ".join(f"{w} ({n})" for w, n, _ in lift), ""]
+    L += tracker_history(set(up["tag"]))
     L += earlier_weeks(fri, up, idx, breadth)
     (out_dir / "report.md").write_text("\n".join(L) + "\n")
     summary = {
