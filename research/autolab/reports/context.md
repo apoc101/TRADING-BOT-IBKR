@@ -32,6 +32,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | coil_breakout_long@small | 1 | 2.7 |
 | first_new_high_long@main | 4 | 6.0 |
 | first_new_high_long@small | 3 | 4.0 |
+| new_low_capitulation_long@main | 10 | 13.8 |
+| new_low_capitulation_long@small | 5 | 7.1 |
+| tax_loss_rebound_long@main | 0 | 1.5 |
+| tax_loss_rebound_long@small | 0 | 1.2 |
 
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0

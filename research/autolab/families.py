@@ -214,6 +214,66 @@ def s_first_new_high(mkt, tier, vr, gap_days):
     return tier_mask(mkt, tier) & first & (_with(vol_ratio(mkt)) >= vr)
 
 
+def s_new_low(mkt, tier, d, vr):
+    """Close at a 1-year low after a fall of `d`+ on `vr`x volume (capitulation at the low)."""
+    lo252 = roll(mkt, "low", 252, "min")
+    return (tier_mask(mkt, tier) & (mkt.l <= lo252 * 1.0001) & (_with(day_ret(mkt)) <= -d)
+            & (_with(vol_ratio(mkt)) >= vr) & (mkt.c > mkt.l))
+
+
+def s_tax_loss(mkt, tier, fall, days_before):
+    """`days_before` trading days before the last session of the year: stocks down `fall`+ over the past year
+    (tax-loss selling pressure ends with the year)."""
+    c252 = mkt.df["close"].shift(250).to_numpy("float64")
+    yr = mkt.dates.year
+    last = np.array([i for i in range(mkt.T - 1) if yr[i + 1] != yr[i]])     # last session of each year
+    rows = last - days_before
+    sig = np.zeros((mkt.T, mkt.N), dtype=bool)
+    sig[rows[rows >= 0]] = True
+    return tier_mask(mkt, tier) & sig & (_with(mkt.c / c252 - 1) <= -fall)
+
+
+class OvernightLong(Family):
+    """Buy at the close, sell at the next open (overnight drift in high-attention stocks)."""
+
+    def _pool(self, mkt, tier, p):
+        def build():
+            nxt_o = np.vstack([mkt.o[1:], np.full((1, mkt.N), np.nan)])
+            cond = (tier_mask(mkt, tier) & (_with(day_ret(mkt)) >= p["up"]) & (_with(range_pos(mkt)) >= 0.8)
+                    & (_with(vol_ratio(mkt)) >= p["vr"]) & np.isfinite(nxt_o))
+            ti, ni = np.nonzero(cond)
+            gross = nxt_o[ti, ni] / mkt.c[ti, ni] - 1
+            from engine import fees_pct
+            raw = mkt.rc[ti, ni]
+            net = gross - fees_pct(np.where(np.isfinite(raw) & (raw > 0), raw, mkt.c[ti, ni])) - 2 * SLIP[tier]
+            return pd.DataFrame({"ti": ti, "ni": ni, "entry_date": mkt.dates[ti], "sym": mkt.cols[ni],
+                                 "gross": gross, "net": net, "days": 0.5})
+        return _memo(mkt, ("overnight", tier, p["up"], p["vr"]), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        lo = lo or DATA_START
+        return df[(df["entry_date"] >= lo) & (df["entry_date"] < hi)].reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        """Same days, random stocks from the same tier, same close-to-open hold."""
+        nxt_o = np.vstack([mkt.o[1:], np.full((1, mkt.N), np.nan)])
+        r = nxt_o / mkt.c - 1
+        mask = tier_mask(mkt, tier) & np.isfinite(r)
+        need = grp.groupby("ti").size()
+        rng = np.random.default_rng(13)
+        cost = float((grp["gross"] - grp["net"]).mean())
+        out = np.empty(draws)
+        for d in range(draws):
+            vals = []
+            for t, n in need.items():
+                pool = np.nonzero(mask[t])[0]
+                if len(pool):
+                    vals.append(r[t, rng.choice(pool, size=min(n, len(pool)), replace=False)])
+            out[d] = np.concatenate(vals).mean() - cost if vals else np.nan
+        return out
+
+
 class IntradayORB(Family):
     """Stocks in Play: 5-minute opening range breakout on the day's highest relative-volume gappers (intraday.py)."""
 
@@ -306,5 +366,17 @@ FAMILIES = [
                 1, {"sides": ["long", "both"], "top_n": [5, 20], "rv_min": [0.05, 0.10], "stop_atr": [0.10, 0.25],
                     "hold": [1]},
                 None, (), added="2026-12-05"),
+    Family("new_low_capitulation_long", "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with "
+           "2-4x volume (capitulation; James's list #76, B012). Long-only.",
+           1, {"d": [0.05, 0.10], "vr": [2, 4], "hold": [5, 10, 20], "stop": [None, 0.15]},
+           s_new_low, ("d", "vr"), added="2026-12-05"),
+    Family("tax_loss_rebound_long", "Buy the year's big losers in the last days of December, when tax-loss selling "
+           "ends; hold into January (B003). Long-only.",
+           1, {"fall": [0.4, 0.6], "days_before": [1, 5], "hold": [5, 10, 15]},
+           s_tax_loss, ("fall", "days_before"), added="2026-12-05"),
+    OvernightLong("overnight_attention_long", "Buy at the close a stock that rose 5-10%+ on 3x volume and closed near its "
+                  "high, sell at the next open (overnight drift in high-attention stocks; Lou, Polk & Skouras). Long-only. "
+                  "Assumes a market-on-close order placed from near-close prices.",
+                  1, {"up": [0.05, 0.10, 0.20], "vr": [3, 5], "hold": [1]}, None, (), added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}
