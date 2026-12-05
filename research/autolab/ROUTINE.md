@@ -63,3 +63,10 @@ any time at weekends): the paper bots share the Alpaca key and its 200-requests-
   hand after the run, call `controls.mirror_ledger()` again before finishing (other threads read the mirror).
 - **Proposals**: `smallcap_fade_short_book` (small) is PROPOSE since 5 Dec; James has not approved anything.
   Never re-run it or its parts.
+- **News tracker inbox** (pipeline thread, PR 49): once that PR is merged, also merge new lines from branch
+  `paper-log`, file `news_tracker/autolab_inbox.jsonl` (ids `N-...`, same fields plus a `stats` block) into the
+  backlog each round, and set `status` when tested. Dedupe against tested ideas (offerings ~ dilution shorts,
+  reverse splits ~ reverse_split_short / the fade book). Its news history starts 29 Apr 2026, INSIDE the locked
+  holdout: gate an N- idea only if it can be rebuilt from a pre-holdout source (SEC 8-K items 2015 on, insider
+  data, price/volume). If it can't, mark it `forward-only` and track it in the forward log; never judge it on
+  holdout-period data.
