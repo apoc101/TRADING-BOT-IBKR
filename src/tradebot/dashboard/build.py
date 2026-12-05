@@ -394,6 +394,8 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         overseer=read_overseer(state),
         execution=read_execution(state),
         research=read_research(state),
+        shadow_strategies=read_feed(state, "shadow_review"),
+        daily_review=read_feed(state, "daily_review"),
         squeeze=squeeze_block(state, now, live),
         news=news_block(state, now, set(sc["symbol"]) if scores else set(), rules["universe"]["excluded_symbols"]),
     ))
@@ -535,6 +537,15 @@ def read_research(state: Path) -> dict | None:
     try:
         from tradebot.analyst import research
         return research.review(state)
+    except Exception:  # noqa: BLE001 - the dashboard must never break on this
+        return None
+
+
+def read_feed(state: Path, name: str) -> dict | None:
+    """Shadow strategies (shadow/) or the weekly patterns loop (daily_review/); see tradebot.analyst.feeds."""
+    try:
+        from tradebot.analyst import feeds
+        return getattr(feeds, name)(state)
     except Exception:  # noqa: BLE001 - the dashboard must never break on this
         return None
 

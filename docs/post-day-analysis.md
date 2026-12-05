@@ -95,3 +95,15 @@ headlines (`RESEARCH:` lines, so they reach the evening email), `analysis/latest
 `research`, and the dashboard JSON under `research`. Any proposal is shown as "awaiting James":
 nothing in autolab/ changes the trading rules, which still move only through a PR he approves.
 A loop that has not published for more than 3 days is flagged.
+
+## Shadow strategies and weekly patterns (added 5 Dec 2026)
+
+`tradebot.analyst.feeds` adds two more inputs, both suggestions only:
+- Shadow strategies (`shadow/latest.json`, see docs/pipeline-stages.md). There is a report section,
+  `SHADOW:` headlines for new setups and a failed run, and a "promotion review is due (James
+  decides)" line once a strategy has 30 forward trades. `analysis/latest.json` and the dashboard JSON
+  carry it under `shadow_strategies`.
+- The live daily review loop (`daily_review/`, from the thread "Review strategies against live daily
+  data"; James, 5 Dec: its weekly report belongs in the pipeline, email later). There is a "Weekly
+  patterns" section, `WEEKLY PATTERNS:` and `DAILY REVIEW:` headlines, stale flags (weekly older than
+  9 days, nightly older than 4), and the key `daily_review`.

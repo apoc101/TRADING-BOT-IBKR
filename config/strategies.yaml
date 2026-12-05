@@ -31,3 +31,72 @@ strategies:
       source: "https://claude.ai/artifact/XyAwN1XMSMGFezUZsqJzvL"
     risk_budget_pct: 50
     note: "Paper only: needs a margin account to short for real."
+
+  # --- Shadow strategies: research near misses followed forward on live data, records only (never sent to a broker).
+  # The setup step runs the research code itself (research/autolab and research/newsevents Family.signal), so
+  # nothing is rewritten by hand between research and the bots. Nightly after the close: src/tradebot/pipeline/shadow.py.
+  # research.params: the settings the walk-forward picked for the latest test year (research ledger).
+  # needs: what is missing before the strategy can produce live setups ("live_sec_feed") or trade for real ("margin").
+  # Order agreed 5 Dec 2026 with the audit thread: long-only first (James trades a cash account).
+  news_insider_buy_long:
+    side: buy
+    hold: 20
+    ladder: shadow
+    research: {source: newsevents, family: news_insider_buy_long, tier: main,
+               params: {min_value: 100000.0, min_filings: 1, officer: 0, hold: 20}}
+    tested: {net_pct_per_trade: 1.06, trades_per_year: 430, source: "news/filing study 4 Dec 2026 (https://claude.ai/artifact/KZ8hJY4qC16pvbkRcw9xAh)"}
+    needs: [live_sec_feed]
+    note: "Insider open-market buys at $1bn+ companies. Failed only the luck gate."
+  news_insider_buy_dip_long:
+    side: buy
+    hold: 10
+    ladder: shadow
+    research: {source: newsevents, family: news_insider_buy_dip_long, tier: main, params: {drop: 0.3, hold: 10, stop: 0.15}}
+    tested: {net_pct_per_trade: 1.59, trades_per_year: null, source: "news/filing study 4 Dec 2026"}
+    needs: [live_sec_feed]
+  buyback_shrink_long:
+    side: buy
+    hold: null
+    ladder: shadow
+    research: {source: autolab, family: buyback_shrink_long, tier: small, params: ledger}
+    tested: {net_pct_per_trade: null, trades_per_year: null, source: "research loop nightly rounds (PR 40)"}
+    needs: [live_sec_feed]
+    note: "Family arrives with the research loop's PR 40; uses SEC shares outstanding."
+  gap_hold_long:
+    side: buy
+    hold: 20
+    ladder: shadow
+    research: {source: autolab, family: gap_hold_long, tier: main, params: {g: 0.2, hold: 20, stop: 0.1}}
+    tested: {net_pct_per_trade: 3.13, trades_per_year: 28, source: "research loop round 1, 4 Dec 2026"}
+    needs: []
+    note: "20%+ gap up that closes near the high on 3x volume, $20m+/day stocks. Failed the luck gate and trade count."
+  reverse_split_short:
+    side: short
+    hold: 5
+    ladder: shadow
+    research: {source: autolab, family: reverse_split_short, tier: small, params: {f: 2, hold: 5, stop: null}}
+    tested: {net_pct_per_trade: 8.31, trades_per_year: 28, source: "research loop round 1, 4 Dec 2026"}
+    needs: [margin]
+    note: "Needs 300 test trades; edge mostly in $1-3m/day names, which are hard to borrow."
+  news_8k_dilution_short:
+    side: short
+    hold: 20
+    ladder: shadow
+    research: {source: newsevents, family: news_8k_dilution_short, tier: small, params: {max_ret: 0.0, hold: 20, stop: null}}
+    tested: {net_pct_per_trade: 6.12, trades_per_year: 23, source: "news/filing study 4 Dec 2026"}
+    needs: [margin, live_sec_feed]
+  ext_volume_gap_fade_short:
+    side: short
+    hold: null
+    ladder: shadow
+    research: {source: autolab, family: ext_volume_gap_fade_short, tier: small, params: ledger}
+    tested: {net_pct_per_trade: null, trades_per_year: null, source: "research loop nightly rounds (PR 40)"}
+    needs: [margin]
+    note: "Family arrives with the research loop's PR 40."
+  deadcat_short:
+    side: short
+    hold: 10
+    ladder: shadow
+    research: {source: autolab, family: deadcat_short, tier: small, params: {d: 0.2, bounce: 0.2, hold: 10, stop: null}}
+    tested: {net_pct_per_trade: 4.13, trades_per_year: 40, source: "research loop round 1, 4 Dec 2026"}
+    needs: [margin]
