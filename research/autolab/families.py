@@ -17,6 +17,8 @@ from typing import Callable
 import numpy as np
 
 np.seterr(divide="ignore", invalid="ignore")
+import warnings
+warnings.filterwarnings("ignore", message="Mean of empty slice")
 import pandas as pd
 
 from engine import DATA_START, Market, Rule
@@ -324,6 +326,50 @@ def s_lottery(mkt, tier, k):
     return _top_k(mx, _month_ends(mkt), tier_mask(mkt, tier), k)
 
 
+def _age(mkt):
+    """Trading days since a stock's first bar (NaN if it was listed before the data starts)."""
+    def f():
+        fb = first_bar(mkt).astype(float)
+        fb[fb < 0] = np.nan
+        return np.arange(mkt.T)[:, None] - fb[None, :]
+    return _memo(mkt, "age", f)
+
+
+def s_ipo_breakout(mkt, tier, vr, max_age):
+    """New listing (20 to `max_age` sessions old) closes above its highest close since listing on `vr`x volume
+    (the 'IPO base' breakout)."""
+    age = _age(mkt)
+    hi_since = mkt.df["close"].cummax().shift(1).to_numpy("float64")    # highest close before today
+    young = (age >= 20) & (age <= max_age)
+    return tier_mask(mkt, tier) & young & (mkt.c > hi_since) & (_with(vol_ratio(mkt)) >= vr)
+
+
+def s_ipo_breakdown(mkt, tier, fall, max_age):
+    """New listing (20 to `max_age` sessions old) closes `fall` below its first-day close for the first time."""
+    age = _age(mkt)
+    fb = first_bar(mkt)
+    first_close = np.where(fb >= 0, mkt.c[np.maximum(fb, 0), np.arange(mkt.N)], np.nan)
+    below = mkt.c <= first_close[None, :] * (1 - fall)
+    first = below & ~np.vstack([below[:1] & False, below[:-1]])
+    young = (age >= 20) & (age <= max_age)
+    return tier_mask(mkt, tier) & young & first
+
+
+def s_accumulation(mkt, tier, days, vr):
+    """Quiet accumulation: over `days` sessions the price range is tight (high/low within 15%) while volume on up
+    days beats volume on down days 1.5:1; today breaks above the range on `vr`x volume."""
+    def build(n):
+        df = mkt.df
+        up = (df["close"] > df["close"].shift(1))
+        upv = (df["volume"] * up).rolling(n, min_periods=n).sum()
+        dnv = (df["volume"] * (~up)).rolling(n, min_periods=n).sum()
+        tight = (df["high"].rolling(n).max() / df["low"].rolling(n).min() - 1) <= 0.15
+        return ((upv / dnv.replace(0, np.nan) >= 1.5) & tight).shift(1).fillna(False).to_numpy(bool)
+    base = _memo(mkt, ("accum", days), lambda: build(days))
+    hi = roll(mkt, "high", days, "max", shift=1)
+    return tier_mask(mkt, tier) & base & (mkt.c > hi) & (_with(vol_ratio(mkt)) >= vr)
+
+
 class IntradayORB(Family):
     """Stocks in Play: 5-minute opening range breakout on the day's highest relative-volume gappers (intraday.py)."""
 
@@ -440,5 +486,17 @@ FAMILIES = [
            "lottery-like stocks are overpriced). Needs a margin account.",
            -1, {"k": [10, 30], "hold": [10, 20], "stop": [None, 0.25]},
            s_lottery, ("k",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-05"),
+    Family("ipo_base_breakout_long", "Buy a new listing (1 month to 1 year old) the day it closes above its highest "
+           "close since listing on heavy volume (the 'IPO base' breakout). Long-only.",
+           1, {"vr": [1.5, 3], "max_age": [125, 250], "hold": [10, 20, 40], "stop": [None, 0.12]},
+           s_ipo_breakout, ("vr", "max_age"), added="2026-12-05"),
+    Family("accumulation_breakout_long", "Buy a breakout from a tight 20-40 day range in which up-day volume beat "
+           "down-day volume 1.5:1 (quiet accumulation). Long-only.",
+           1, {"days": [20, 40], "vr": [1.5, 2.5], "hold": [10, 20, 40], "stop": [None, 0.08]},
+           s_accumulation, ("days", "vr"), added="2026-12-05"),
+    Family("ipo_breakdown_short", "Short a new listing (1 month to 1 year old) the first day it closes 30-50% below "
+           "its first-day close (broken deals keep falling as early holders exit). Needs a margin account.",
+           -1, {"fall": [0.3, 0.5], "max_age": [125, 250], "hold": [10, 20], "stop": [None, 0.25]},
+           s_ipo_breakdown, ("fall", "max_age"), borrow={"main": 0.15, "small": 0.40}, added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}

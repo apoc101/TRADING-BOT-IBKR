@@ -6,7 +6,10 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 |---|---|---|---|---|---|---|---|---|
 | deadcat_short * | small | 2026-12-04 | +4.13% | 0 | n/a | 0 | - | - |
 | gap_hold_long * | main | 2026-12-04 | +3.13% | 0 | n/a | 0 | - | - |
+| lottery_short * | small | 2026-12-05 | +2.42% | 0 | n/a | 0 | - | - |
 | reverse_split_short * | small | 2026-12-04 | +8.31% | 0 | n/a | 0 | - | - |
+| accumulation_breakout_long | main | 2026-12-05 | +0.38% | 0 | n/a | 0 | - | - |
+| accumulation_breakout_long | small | 2026-12-05 | -0.49% | 0 | n/a | 0 | - | - |
 | coil_breakout_long | main | 2026-12-05 | -0.48% | 0 | n/a | 0 | - | - |
 | coil_breakout_long | small | 2026-12-05 | -0.11% | 0 | n/a | 0 | - | - |
 | crash_drift_short | main | 2026-12-04 | -1.36% | 0 | n/a | 0 | - | - |
@@ -23,10 +26,13 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | gap_fail_short | main | 2026-12-04 | -0.79% | 0 | n/a | 0 | - | - |
 | gap_fail_short | small | 2026-12-04 | -1.32% | 0 | n/a | 0 | - | - |
 | gap_hold_long | small | 2026-12-04 | -0.30% | 0 | n/a | 0 | - | - |
+| ipo_base_breakout_long | main | 2026-12-05 | -6.72% | 0 | n/a | 0 | - | - |
+| ipo_base_breakout_long | small | 2026-12-05 | -5.27% | 0 | n/a | 0 | - | - |
+| ipo_breakdown_short | main | 2026-12-05 | -3.10% | 0 | n/a | 0 | - | - |
+| ipo_breakdown_short | small | 2026-12-05 | +0.43% | 0 | n/a | 0 | - | - |
 | lockup_short | main | 2026-12-04 | +2.06% | 0 | n/a | 0 | - | - |
 | lockup_short | small | 2026-12-04 | -0.99% | 0 | n/a | 0 | - | - |
 | lottery_short | main | 2026-12-05 | +0.13% | 0 | n/a | 0 | - | - |
-| lottery_short | small | 2026-12-05 | +2.42% | 0 | n/a | 0 | - | - |
 | new_low_capitulation_long | main | 2026-12-05 | +0.56% | 0 | n/a | 0 | - | - |
 | new_low_capitulation_long | small | 2026-12-05 | +1.89% | 0 | n/a | 0 | - | - |
 | overnight_attention_long | main | 2026-12-05 | -0.52% | 0 | n/a | 0 | - | - |

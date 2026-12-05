@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-05",
- "headline": "RESEARCH: no idea has passed yet (187 tested project-wide). Last round 6 tested, best lottery_short.",
+ "headline": "RESEARCH: no idea has passed yet (193 tested project-wide). Last round 6 tested, best ipo_breakdown_short.",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 81,
   "external_variants": 588,
-  "loop_ideas": 38,
-  "loop_variants": 696
+  "loop_ideas": 44,
+  "loop_variants": 824
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,52 +20,52 @@
  },
  "round": [
   {
-   "family": "same_month_seasonality_long",
+   "family": "ipo_base_breakout_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1027,
-   "oos_net": -0.010465916795433261,
+   "oos_trades": 197,
+   "oos_net": -0.06724795836364492,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "same_month_seasonality_long",
+   "family": "ipo_base_breakout_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 579,
-   "oos_net": -0.0068488876227479675,
+   "oos_trades": 276,
+   "oos_net": -0.05274701630578504,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "volume_quiet_long",
+   "family": "accumulation_breakout_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 7421,
-   "oos_net": 0.0038703708312880533,
+   "oos_trades": 345,
+   "oos_net": 0.003826449526000924,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "volume_quiet_long",
+   "family": "accumulation_breakout_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 4659,
-   "oos_net": -0.0012412911375927651,
+   "oos_trades": 270,
+   "oos_net": -0.0048917561272898225,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "lottery_short",
+   "family": "ipo_breakdown_short",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 590,
-   "oos_net": 0.0013140163086012284,
+   "oos_trades": 163,
+   "oos_net": -0.03101277471351515,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "lottery_short",
+   "family": "ipo_breakdown_short",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 824,
-   "oos_net": 0.02417762944563396,
-   "failed_at": "could be luck (deflated Sharpe)"
+   "oos_trades": 263,
+   "oos_net": 0.004292278846082688,
+   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": []
