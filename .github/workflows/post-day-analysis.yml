@@ -25,7 +25,7 @@ permissions:
 jobs:
   analyse:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
 
@@ -69,6 +69,15 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python -m tradebot.data.borrow --state paper-log
+
+      - name: Shadow strategies (research near misses on live data; setups and forward scores, records only)
+        if: ${{ !inputs.date }}
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python -m tradebot.pipeline.shadow --state paper-log > /dev/null
 
       - name: Analyse the day
         env:
