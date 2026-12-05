@@ -219,3 +219,104 @@ These names often spike again before they collapse, so a stop turns a temporary 
 BYND, UMAC, AGLT...) have only a 1-6% model chance of a 15% drop. That is far from the 8% average of past rank-1 picks.
 The rule always shorts something, even on calm days. A minimum crash-odds bar would fix that, but it is a new trial and
 has to be fixed before testing.
+
+---
+
+## £2,000 account, 1 Jan 2023 to 4 Dec 2026 (James, 5 Dec evening)
+
+The rule was frozen and written to the trial log before this ran. This run is the one look at Dec 2025 onwards for this
+idea. Code: research/movers/crash_short_account.py.
+
+**Frozen rule**
+- Each day, short the single lowest-scored liquid in-play name at the next open.
+- Never two shorts in one stock, at most 5 open, 5% of equity each.
+- No stop. Cover at the close of the 5th session.
+- IBKR Tiered fees on the real share count, plus spread.
+- Borrow at 3%/10% a year.
+- £2k held in USD at a fixed $1.27.
+
+| Version | End value | P/L | 2023 | 2024 | 2025 | 2026 | Worst fall |
+|---|---|---|---|---|---|---|---|
+| As frozen (cheap borrow) | £4,502 | +£2,502 | +£240 | +£10 | +£164 | +£2,088 | -18.6% |
+| 10% per short | £12,943 | +£10,943 | +£747 | +£23 | +£808 | +£9,279 | -31.5% |
+| Borrow 100% a year on every short | £2,355 | +£355 | -£52 | -£289 | -£147 | +£835 | -37.4% |
+| Hard-to-borrow names (Alpaca today) at 200% a year | £2,484 | +£484 | +£21 | -£231 | -£144 | +£830 | -33.0% |
+| Only names Alpaca lets you short today | £1,281 | **-£719** | -£122 | -£304 | -£266 | -£27 | -39.3% |
+
+- Of the frozen run's +£2,502, +£426 came in Jan 2023 to Nov 2025 and +£2,077 from Dec 2025 on.
+  - 2026 was full of micro-cap pump-and-dumps: OMH, WCT, WETO, SMX, SDOT.
+  - The biggest 2026 trades were checked against Alpaca's raw prices, and they are real moves.
+- **The whole profit sits in names Alpaca will not let you short today.**
+  - The 292 trades in names flagged not shortable averaged +8.9%. The 367 easy-to-borrow ones averaged -2.3%.
+  - Part of that is hindsight: a stock that collapsed often becomes unshortable afterwards. Even so, at a realistic
+    borrow fee the 2023-25 years lose money.
+  - Whether IBKR could have lent those shares, and at what fee, is unknown until live borrow quotes are logged.
+
+**Last week's trades (frozen rule, 5% size).**
+
+| Shorted (open) | Stock | Shares | Short at | Covered (close) | Cover at | P/L | Alpaca borrow today |
+|---|---|---|---|---|---|---|---|
+| Mon 23 Nov | KRMN | 8 | $31.63 | Mon 30 Nov | $32.44 | -£6.02 (-3.0%) | easy |
+| Tue 24 Nov | SA | 14 | $18.84 | Tue 1 Dec | $21.86 | -£35.00 (-16.9%) | easy |
+| Wed 25 Nov | GRRR | 34 | $8.12 | Wed 2 Dec | $7.40 | +£17.63 (+8.1%) | not shortable |
+| Mon 30 Nov | CUE | 29 | $9.32 | Fri 4 Dec | $8.14 | +£25.22 (+11.9%) | not shortable |
+| Wed 2 Dec | OMH | 27 | $10.04 | due Tue 8 Dec | $2.54 at Fri close | +£158.92 open (+74%) | not shortable |
+| Thu 3 Dec | DRUG | 8 | $32.79 | due Wed 9 Dec | $34.50 at Fri close | -£11.55 open (-5.6%) | easy |
+| Fri 4 Dec | CHSN | 67 | $4.23 | due Thu 10 Dec | $3.95 at Fri close | +£13.90 open (+6.2%) | not shortable |
+
+Friday's pick for Monday's open is MSTR. Its modelled crash odds are only 2%, which shows the rule always shorts something.
+
+## Exits: trailing stops, take-profits, holding longer (test years 2022-25 only)
+
+Code: research/movers/crash_short_trail.py. Results are for rank 1, no repeat shorts, 513 trades.
+
+| Exit | Net/trade | Median | Worst year |
+|---|---|---|---|
+| Cover at day 5 (the frozen rule) | +2.0% | +2.8% | +1.6% |
+| Cover at day 10 | +4.3% | +4.0% | +1.6% |
+| Cover at day 20 | +4.5% | +7.8% | -1.4% |
+| Trail 30% above the lowest low once 20% in profit, max 10 days | +3.8% | +4.0% | +1.8% |
+| Take profit at -30%, max 10 days | +3.0% | +4.6% | +0.9% |
+| Trail 10% above the low from day 1, max 10 days | -0.2% | -3.1% | -1.2% |
+
+- The collapses keep going, so holding longer beats any trailing stop tried.
+- Tight trails get shaken out by the swings.
+- A wide trail only helps once the short is well in profit.
+- Longer holds cost more borrow. At 100%+ a year, 10 extra days costs about 4%, which eats the gain.
+
+## Cover or hold when news lands (grid)
+
+Code: research/movers/crash_short_news.py. "Value of covering" = cover at the next open after the news, minus holding to the planned exit.
+
+- **SEC 8-Ks, 2022-25 (565 news events on 1,617 shorts).**
+  - Covering on news was worse than holding: -1.7% vs the day-5 exit and -2.4% vs day 10. Covering won only 23-42% of the time.
+  - No news type x position cell with a decent sample favours covering.
+  - Deal/agreement 8-Ks while the short is flat: covering cost -8%. The promotional news is part of the pump that fades.
+  - Small hints (fewer than 10 cases each): results or a share sale while the short is losing 20%+ favoured covering by
+    5-18%. A deal 8-K when the short is up 20%+ favoured covering by +3%.
+- **Headlines, Apr-Dec 2026 (164 events, descriptive, inside the holdout).** Same picture: covering on a headline was
+  -2.1% vs holding, better 38% of the time. Analyst notes (-3.8%) and offerings (-7.7%) were bad reasons to cover.
+- **Earnings due during the hold (72 cases).**
+  - After a 50%+ run-up, holding through results did better than covering (+5.1% vs -2.4%).
+  - For stocks already falling, covering first was better (+3.6% value).
+  - These samples are too small to act on yet. Code: research/movers/crash_short_earnings.py.
+
+## Proposed shape: a cover-or-hold judgement with hard limits on top
+
+**Judgement (learned, re-scored each 15-minute pass for every open short).**
+- Inputs:
+  - P/L so far and days held
+  - today's move and volume vs normal
+  - crawler news label and trust
+  - results due before the planned exit, and the run-up into them
+  - borrow fee and its change
+  - the model's fresh P(up 15%) / P(down 15%)
+- Output: the expected gain of holding one more day vs covering now. Cover when it turns negative.
+- It learns from this grid, then from the bot's own forward log. It records every decision and its counterfactual.
+
+**Hard limits (never overridden).**
+- 5% of equity per short, at most 5 open (about 25% exposure), never two in one stock, $5+ only, never TJX.
+- Catastrophe stop at 2% of the account per short. That is a 40% rise against at 5% size, wide because tight stops lose money here.
+- Borrow-fee cap: skip if the fee is above the level that kills the edge (about 50-90% a year), and cover if the fee jumps past it.
+- Cover at once on a recall or buy-in notice. Forced exit by day 10.
+- The overseer's daily and weekly loss halts stop new shorts. A minimum crash-odds bar for new shorts, fixed before testing.
