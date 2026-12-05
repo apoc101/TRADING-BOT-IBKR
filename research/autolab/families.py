@@ -274,6 +274,56 @@ class OvernightLong(Family):
         return out
 
 
+def _month_ends(mkt):
+    m = mkt.dates.month
+    return np.array([i for i in range(mkt.T - 1) if m[i + 1] != m[i]])
+
+
+def _top_k(score, rows, mask, k):
+    """Boolean [T, N]: on each row in `rows`, the k highest `score` values among `mask`."""
+    sig = np.zeros(score.shape, dtype=bool)
+    for t in rows:
+        s = np.where(mask[t] & np.isfinite(score[t]), score[t], -np.inf)
+        good = np.isfinite(s).sum()
+        if good == 0:
+            continue
+        pick = np.argsort(-s)[:min(k, good)]
+        sig[t, pick] = True
+    return sig
+
+
+def s_same_month(mkt, tier, years, k):
+    """At each month end, the k stocks with the best average return in the COMING calendar month over the past
+    `years` years (Heston & Sadka seasonality), requiring at least 4 years of history."""
+    def monthly():
+        me = _month_ends(mkt)
+        c = mkt.c[me]
+        ret = c[1:] / c[:-1] - 1                       # return of the month ending at me[1:]
+        return me, ret
+    me, ret = _memo(mkt, "monthly", monthly)
+    months = mkt.dates[me[1:]].month                  # calendar month of each return row
+    score = np.full((mkt.T, mkt.N), np.nan)
+    for j in range(len(me) - 1):                      # at month end me[j+1], score the next calendar month
+        t = me[j + 1]
+        nxt = (mkt.dates[t].month % 12) + 1
+        past = np.nonzero((months == nxt) & (np.arange(len(months)) <= j))[0][-years:]
+        if len(past) >= 4:
+            score[t] = np.nanmean(ret[past], axis=0)
+    return _top_k(score, me, tier_mask(mkt, tier), k)
+
+
+def s_volume_quiet(mkt, tier, vr, absret):
+    """Volume `vr`x normal with the price nearly unchanged (high-volume return premium, Gervais et al.)."""
+    return tier_mask(mkt, tier) & (_with(vol_ratio(mkt)) >= vr) & (np.abs(np.nan_to_num(day_ret(mkt), nan=9)) <= absret)
+
+
+def s_lottery(mkt, tier, k):
+    """At each month end, the k stocks with the biggest single-day gain over the past month (MAX effect,
+    Bali, Cakici & Whitelaw: lottery-like stocks are overpriced)."""
+    mx = pd.DataFrame(day_ret(mkt)).rolling(21, min_periods=15).max().to_numpy()
+    return _top_k(mx, _month_ends(mkt), tier_mask(mkt, tier), k)
+
+
 class IntradayORB(Family):
     """Stocks in Play: 5-minute opening range breakout on the day's highest relative-volume gappers (intraday.py)."""
 
@@ -378,5 +428,17 @@ FAMILIES = [
                   "high, sell at the next open (overnight drift in high-attention stocks; Lou, Polk & Skouras). Long-only. "
                   "Assumes a market-on-close order placed from near-close prices.",
                   1, {"up": [0.05, 0.10, 0.20], "vr": [3, 5], "hold": [1]}, None, (), added="2026-12-05"),
+    Family("same_month_seasonality_long", "Each month buy the stocks that have done best in that calendar month in "
+           "past years (Heston & Sadka seasonality). Long-only.",
+           1, {"years": [5, 10], "k": [10, 30], "hold": [10, 20], "stop": [None, 0.15]},
+           s_same_month, ("years", "k"), added="2026-12-05"),
+    Family("volume_quiet_long", "Buy after a day with 3-5x normal volume but almost no price change (high-volume "
+           "return premium: attention without news-driven overreaction). Long-only.",
+           1, {"vr": [3, 5], "absret": [0.01, 0.02], "hold": [10, 20], "stop": [None, 0.10]},
+           s_volume_quiet, ("vr", "absret"), added="2026-12-05"),
+    Family("lottery_short", "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: "
+           "lottery-like stocks are overpriced). Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [10, 20], "stop": [None, 0.25]},
+           s_lottery, ("k",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}

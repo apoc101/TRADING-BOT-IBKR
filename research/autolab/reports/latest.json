@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-05",
- "headline": "RESEARCH: no idea has passed yet (181 tested project-wide). Last round 6 tested, best new_low_capitulation_long.",
+ "headline": "RESEARCH: no idea has passed yet (187 tested project-wide). Last round 6 tested, best lottery_short.",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 81,
   "external_variants": 588,
-  "loop_ideas": 32,
-  "loop_variants": 616
+  "loop_ideas": 38,
+  "loop_variants": 696
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,52 +20,52 @@
  },
  "round": [
   {
-   "family": "new_low_capitulation_long",
+   "family": "same_month_seasonality_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 837,
-   "oos_net": 0.005569736537172719,
-   "failed_at": "does not beat random stocks"
+   "oos_trades": 1027,
+   "oos_net": -0.010465916795433261,
+   "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "new_low_capitulation_long",
+   "family": "same_month_seasonality_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1547,
-   "oos_net": 0.018868937641565737,
+   "oos_trades": 579,
+   "oos_net": -0.0068488876227479675,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "volume_quiet_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 7421,
+   "oos_net": 0.0038703708312880533,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "volume_quiet_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 4659,
+   "oos_net": -0.0012412911375927651,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "lottery_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 590,
+   "oos_net": 0.0013140163086012284,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "lottery_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 824,
+   "oos_net": 0.02417762944563396,
    "failed_at": "could be luck (deflated Sharpe)"
-  },
-  {
-   "family": "tax_loss_rebound_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 323,
-   "oos_net": 0.005239202541449835,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "tax_loss_rebound_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 387,
-   "oos_net": -0.0005252548961461582,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "overnight_attention_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 483,
-   "oos_net": -0.005153795701061866,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "overnight_attention_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 602,
-   "oos_net": -0.008548749371587368,
-   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": []

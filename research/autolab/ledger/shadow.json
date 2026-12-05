@@ -1,8 +1,47 @@
 [
- {"family": "reverse_split_short", "tier": "small", "params": {"f": 2, "hold": 5, "stop": null}, "since": "2026-12-04",
-  "why": "Round 1 near miss: +8.3%/trade over 140 test trades, positive 5 of 5 years, luck score 0.95; needs 300 trades."},
- {"family": "deadcat_short", "tier": "small", "params": {"d": 0.2, "bounce": 0.2, "hold": 10, "stop": null}, "since": "2026-12-04",
-  "why": "Round 1 near miss: +4.1%/trade over 199 test trades, positive 4 of 5 years; fails the luck test and trade count."},
- {"family": "gap_hold_long", "tier": "main", "params": {"g": 0.2, "hold": 20, "stop": 0.1}, "since": "2026-12-04",
-  "why": "Round 1 near miss: +3.1%/trade over 141 test trades in liquid stocks, positive 4 of 5 years; fails the luck test and trade count."}
+ {
+  "family": "reverse_split_short",
+  "tier": "small",
+  "params": {
+   "f": 2,
+   "hold": 5,
+   "stop": null
+  },
+  "since": "2026-12-04",
+  "why": "Round 1 near miss: +8.3%/trade over 140 test trades, positive 5 of 5 years, luck score 0.95; needs 300 trades."
+ },
+ {
+  "family": "deadcat_short",
+  "tier": "small",
+  "params": {
+   "d": 0.2,
+   "bounce": 0.2,
+   "hold": 10,
+   "stop": null
+  },
+  "since": "2026-12-04",
+  "why": "Round 1 near miss: +4.1%/trade over 199 test trades, positive 4 of 5 years; fails the luck test and trade count."
+ },
+ {
+  "family": "gap_hold_long",
+  "tier": "main",
+  "params": {
+   "g": 0.2,
+   "hold": 20,
+   "stop": 0.1
+  },
+  "since": "2026-12-04",
+  "why": "Round 1 near miss: +3.1%/trade over 141 test trades in liquid stocks, positive 4 of 5 years; fails the luck test and trade count."
+ },
+ {
+  "family": "lottery_short",
+  "tier": "small",
+  "params": {
+   "k": 10,
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "why": "Round 2026-12-05 10 AM near miss: +2.4%/trade over 824 test trades, beats random (-1.5%), no losing year, but luck score 0.09 (t 1.4) and the account sim fell 81% at worst. Needs margin."
+ }
 ]
