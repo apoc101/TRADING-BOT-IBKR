@@ -15,7 +15,8 @@ from pathlib import Path
 from controls import HERE
 
 REPO = HERE.parents[1]
-FILES = ("latest.json", "scoreboard.md", "proposals.md", "forward.md", "forward.json", "context.md", "context.json")
+FILES = ("latest.json", "scoreboard.md", "proposals.md", "forward.md", "forward.json", "context.md", "context.json",
+         "scenarios.json", "scenarios.md", "extended_hours_study.md")
 
 
 def _run(*args, cwd):

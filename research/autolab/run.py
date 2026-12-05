@@ -52,6 +52,13 @@ def main():
     print("forward log:", len(fwd), "ideas,", sum(s["closed_trades"] for s in fwd), "closed trades on new data")
     ctx = write_context(mkt, today)
     print("market:", ctx["market"].get("regime"), "| paper trades:", ctx["paper"]["reclaim"]["trades"] + ctx["paper"]["squeeze"]["trades"])
+    try:
+        import scenario_report
+        sc = scenario_report.build(mkt, today)
+        n = sc["now"]
+        print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
+    except Exception as e:
+        print("scenario report skipped:", e)
     write_reports(today, done)
     mirror_ledger()
     if not a.no_publish:

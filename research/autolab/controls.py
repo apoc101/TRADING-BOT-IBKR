@@ -227,6 +227,11 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
                 "by_year": {int(y): [int(r["size"]), float(r["mean"])] for y, r in by_year.iterrows()}})
     acct = account_sim(oos)
     res["account"] = acct
+    try:                                   # what works when: results by pre-set scenario bands (reporting only)
+        import scenarios
+        res["scenarios"] = scenarios.table(mkt, oos)
+    except Exception as e:                 # never let reporting break a test
+        res["scenarios"] = {"error": str(e)}
     g = res["gates"]
     g["trades"] = len(oos) >= PASS["min_trades"]
     g["pass_mark"] = res["oos_net"] >= PASS["net_per_trade"]
