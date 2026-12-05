@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 106 ideas and about 27,202 settings tested (18 ideas / 356 settings by this loop, 20 / 152 by the news and filing study).
+Project-wide count: 173 ideas and about 27,782 settings tested (24 ideas / 500 settings by this loop, 81 / 588 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -22,3 +22,9 @@ Project-wide count: 106 ideas and about 27,202 settings tested (18 ideas / 356 s
 | forward_split_long | small | FAIL | 5 | -15.88% | - | nan | -0.82% | pass mark (+0.5%/trade net) |
 | lockup_short | main | FAIL | 148 | +2.06% | -0.83% | 0.03 | +0.22% | too few out-of-sample trades |
 | lockup_short | small | FAIL | 249 | -0.99% | - | nan | -0.51% | pass mark (+0.5%/trade net) |
+| extension_short | main | FAIL | 137 | +0.45% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
+| extension_short | small | FAIL | 301 | -0.27% | - | nan | -0.87% | pass mark (+0.5%/trade net) |
+| coil_breakout_long | main | FAIL | 485 | -0.48% | - | nan | +0.05% | pass mark (+0.5%/trade net) |
+| coil_breakout_long | small | FAIL | 384 | -0.11% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
+| first_new_high_long | main | FAIL | 470 | +1.23% | +0.74% | 0.00 | -0.12% | not steady across years |
+| first_new_high_long | small | FAIL | 578 | -1.09% | - | nan | -0.08% | pass mark (+0.5%/trade net) |

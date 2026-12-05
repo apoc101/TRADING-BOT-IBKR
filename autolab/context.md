@@ -1,43 +1,49 @@
-# What the loop knows, 2026-12-04
+# What the loop knows, 2026-12-05
 
-## Market (daily bars to 2026-12-03)
-- Regime: uptrend, stressed volatility. S&P 500 fund 1.0% vs its 200-day average, -3.6% over 20 days, volatility 31.5% a year (higher than 97% of the last 5 years).
-- 57% of liquid stocks are above their 50-day average.
+## Market (daily bars to 2026-12-04)
+- Regime: downtrend, stressed volatility. S&P 500 fund -0.6% vs its 200-day average, -0.7% over 20 days, volatility 27.8% a year (higher than 92% of the last 5 years).
+- 56% of liquid stocks are above their 50-day average.
 
 Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 
 | Idea | Last 5 days | Usual |
 |---|---|---|
 | gap_fail_short@main | 6 | 11.2 |
-| gap_fail_short@small | 2 | 5.7 |
-| gap_hold_long@main | 8 | 7.3 |
+| gap_fail_short@small | 4 | 5.7 |
+| gap_hold_long@main | 10 | 7.3 |
 | gap_hold_long@small | 2 | 4.2 |
-| gap_down_reclaim_long@main | 5 | 10.1 |
+| gap_down_reclaim_long@main | 6 | 10.1 |
 | gap_down_reclaim_long@small | 3 | 4.0 |
-| crash_drift_short@main | 9 | 9.6 |
+| crash_drift_short@main | 10 | 9.6 |
 | crash_drift_short@small | 1 | 6.1 |
-| deadcat_short@main | 1 | 3.2 |
+| deadcat_short@main | 2 | 3.2 |
 | deadcat_short@small | 0 | 2.2 |
-| washout_long@main | 249 | 104.5 |
-| washout_long@small | 100 | 58.4 |
+| washout_long@main | 241 | 104.5 |
+| washout_long@small | 92 | 58.3 |
 | reverse_split_short@main | 0 | 0.2 |
 | reverse_split_short@small | 1 | 1.3 |
 | forward_split_long@main | 0 | 0.4 |
 | forward_split_long@small | 0 | 0.1 |
-| lockup_short@main | 5 | 1.1 |
-| lockup_short@small | 3 | 1.2 |
+| lockup_short@main | 2 | 1.1 |
+| lockup_short@small | 2 | 1.2 |
+| extension_short@main | 5 | 3.7 |
+| extension_short@small | 1 | 3.4 |
+| coil_breakout_long@main | 1 | 4.7 |
+| coil_breakout_long@small | 1 | 2.7 |
+| first_new_high_long@main | 4 | 6.0 |
+| first_new_high_long@small | 3 | 4.0 |
 
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0
 - squeeze: 0 trades, 0 closed, net $0
-- Nightly reviewer (2026-12-03): go-live gate too early to judge (1 of 8 weeks); 0 proposals.
+- Nightly reviewer (2026-12-04): go-live gate too early to judge (1 of 8 weeks); 0 proposals.
   - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 1 week(s). Too early to judge (1 of 8 weeks).
-  - PLUMBING: 1 error(s) today: TypeError: bad operand type for unary -: 'NoneType'
-  - PLUMBING: 2 of 25 passes did not run
   - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
-  - Signal ledger: 0 reclaim signal(s) recorded today, 2 in all.
-  - Live vs history: too few (0 live shadow signals of the current rule; judging needs 20).
-- Crawler news, 2026-12-02, 2026-12-03, 2026-12-04: news 327, other news 225, volatility pause 163, insider sell 156, sec-8k 116, legal 95, sec-6k 85, mover 25% 59, mover 10% 35, dividend 28, other halt 27, earnings 22
+  - Signal ledger: 1 reclaim signal(s) recorded today, 3 in all.
+  - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
+  - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
+  - RESEARCH: no idea has passed yet (106 tested project-wide). Last round 18 tested, best reverse_split_short.
+- Crawler news, 2026-12-02, 2026-12-03, 2026-12-04: news 489, other news 278, volatility pause 228, sec-8k 189, insider sell 181, legal 144, sec-6k 114, mover 25% 79, mover 10% 59, dividend 35, offering 29, 13D stake 28
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (23 notes)
