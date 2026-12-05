@@ -52,6 +52,8 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | buyback_shrink_long@small | 10 | 2.4 |
 | dilution_short@main | 10 | 2.4 |
 | dilution_short@small | 10 | 2.4 |
+| inplay_crash_short@main | 5 | 5.0 |
+| inplay_crash_short@small | 5 | 5.0 |
 
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0

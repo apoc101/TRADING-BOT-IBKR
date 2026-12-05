@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 205 ideas and about 28,758 settings tested (56 ideas / 1476 settings by this loop, 81 / 588 by other threads' studies).
+Project-wide count: 219 ideas and about 29,054 settings tested (62 ideas / 1488 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -60,3 +60,9 @@ Project-wide count: 205 ideas and about 28,758 settings tested (56 ideas / 1476 
 | ext_volume_gapdown_rebound_long | small | FAIL | 285 | -1.70% | - | nan | -0.53% | pass mark (+0.5%/trade net) |
 | smallcap_fade_short_book | main | FAIL | 306 | +0.03% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
 | smallcap_fade_short_book | small | PROPOSE | 535 | +5.96% | -1.52% | 1.00 | +1.93% | - |
+| insider_buyback_book_long | main | FAIL | 3238 | +1.17% | +0.38% | 0.14 | -0.11% | could be luck (deflated Sharpe) |
+| insider_buyback_book_long | small | FAIL | 3238 | +1.17% | +0.38% | 0.14 | -0.11% | could be luck (deflated Sharpe) |
+| squeeze_short_live_rule | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| squeeze_short_live_rule | small | FAIL | 182 | +4.22% | -5.28% | 0.12 | +0.66% | too few out-of-sample trades |
+| inplay_crash_short | main | FAIL | 644 | +1.47% | -1.07% | 0.15 | +0.30% | not steady across years |
+| inplay_crash_short | small | FAIL | 754 | +0.69% | -1.51% | 0.09 | -0.38% | not steady across years |
