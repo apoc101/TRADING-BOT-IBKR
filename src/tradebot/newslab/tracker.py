@@ -57,6 +57,9 @@ BANDS = {
 MIN_CELL = 30                  # events before a cell is called out
 CLIP = 0.5                     # excess moves are capped at +/-50% in averages (a few 10x squeezes would swamp them)
 MIN_SHOWN = 10                 # events before a cell is shown at all
+MONTH_MIN = 5                  # events in a calendar month before that month counts towards persistence
+# A cell is handed to the research loop (news_tracker/autolab_inbox.jsonl) once it is strong over time:
+HANDOFF = {"events": 60, "lift_pct": 1.5, "band_lift_pct": 1.0, "abs_pct": 1.0, "months": 4, "months_agree": 0.75}
 ROUNDUP_SYMBOLS = 5
 
 
@@ -283,22 +286,40 @@ def summarise(df: pd.DataFrame, as_of: str) -> dict:
         types.append(row)
         for trait in list(BANDS) + ["timing", "spy_trend", "own_history"]:
             b = band(g, trait)
-            for m in ("day", "d5"):
+            for m in ("day", "d1", "d5"):
                 x = pd.to_numeric(g[f"x_{m}"], errors="coerce").clip(-CLIP, CLIP)
-                gg = pd.DataFrame({"b": b, "x": x}).dropna()
+                gg = pd.DataFrame({"b": b, "x": x, "month": g["reaction_date"].str[:7]}).dropna()
                 if gg.empty:
                     continue
                 st = gg.groupby("b")["x"].agg(["size", "mean", "var", "median"]).reset_index()
                 st["var"] = st["var"].fillna(st["var"].mean() if st["var"].notna().any() else 0.0)
                 grand = float(gg["x"].mean())
                 sh, k = shrink(st["size"].to_numpy(float), st["mean"].to_numpy(float), st["var"].to_numpy(float), grand)
+                monthly = gg.groupby(["b", "month"])["x"].agg(["size", "mean"])
                 for (bb, n, mu, _, md), s_ in zip(st.itertuples(index=False), sh):
                     if n < MIN_SHOWN:
                         continue
-                    cells.append({"tag": tg, "trait": trait, "band": bb, "measure": f"x_{m}", "events": int(n),
+                    mo = monthly.loc[bb] if bb in monthly.index.get_level_values(0) else pd.DataFrame(columns=["size", "mean"])
+                    mo = mo[mo["size"] >= MONTH_MIN]
+                    cells.append({"months": int(len(mo)),
+                                  "months_same_sign": int((np.sign(mo["mean"]) == np.sign(s_ - grand)).sum()) if len(mo) else 0,
+                                  "months_vs_tag_same_sign": int((np.sign(mo["mean"] - grand) == np.sign(s_ - grand)).sum()) if len(mo) else 0,"tag": tg, "trait": trait, "band": bb, "measure": f"x_{m}", "events": int(n),
                                   "mean": round(100 * mu, 3), "median": round(100 * md, 3), "shrunk": round(100 * s_, 3),
                                   "tag_mean": round(100 * grand, 3), "prior_weight": None if not np.isfinite(k) else round(k, 1),
                                   "lift": round(100 * (s_ - grand), 3), "enough": bool(n >= MIN_CELL)})
+    # The same kind of stock after ANY news (all tags pooled): a cell only matters if this news type moves
+    # those stocks differently from news in general (small, cheap stocks drift lower after almost any headline).
+    base = {}
+    for trait in list(BANDS) + ["timing", "spy_trend", "own_history"]:
+        b = band(df, trait)
+        for m in ("day", "d1", "d5"):
+            x = pd.to_numeric(df[f"x_{m}"], errors="coerce").clip(-CLIP, CLIP)
+            for bb, mu in pd.DataFrame({"b": b, "x": x}).dropna().groupby("b")["x"].mean().items():
+                base[(trait, bb, f"x_{m}")] = 100 * float(mu)
+    for c in cells:
+        bm = base.get((c["trait"], c["band"], c["measure"]))
+        c["band_mean"] = None if bm is None else round(bm, 3)
+        c["lift_vs_band"] = None if bm is None else round(c["shrunk"] - bm, 3)
     types.sort(key=lambda r: -r["events"])
     standouts = sorted([c for c in cells if c["enough"]], key=lambda c: -abs(c["lift"]))[:15]
     return {"as_of": as_of, "events": int(len(df)), "since": None if df.empty else str(df["reaction_date"].min()),
@@ -325,6 +346,74 @@ def report_md(s: dict) -> str:
         L.append(f"| {c['tag']} | {c['trait']} | {c['band']} | {c['measure']} | {c['events']} | {f(c['mean'])} | "
                  f"{f(c['shrunk'])} | {f(c['tag_mean'])} |")
     return "\n".join(L) + "\n"
+
+
+# ---------- hand-off to the research loop ----------
+def handoff(cells: list[dict], already: set[str], today: str) -> list[dict]:
+    """Cells that are strong over time become pre-stated ideas for the research loop's gates (sent once each).
+
+    Strong over time = at least 60 events; after shrinkage at least 1.5 points away from its news type's
+    average, at least 1 point away from the same kind of stock after any news (so a plain small-cap drift
+    doesn't count), and at least 1% from zero; and the gap to the type average pointing the same way in at
+    least 3 of every 4 calendar months that had 5+ events (at least 4 such months). Only the tradable moves
+    count: the next day and 5 days, both from the reaction-day close. The size, price and traded-value bands
+    overlap, so at most one cell per news type and measure is sent per night (the one furthest from news in
+    general)."""
+    best: dict = {}
+    h = HANDOFF
+    for c in cells:
+        if c["measure"] not in ("x_d1", "x_d5") or c["events"] < h["events"] or c["months"] < h["months"]:
+            continue
+        if abs(c["lift"]) < h["lift_pct"] or abs(c["shrunk"]) < h["abs_pct"]:
+            continue
+        lb = c.get("lift_vs_band")
+        if lb is None or abs(lb) < h["band_lift_pct"] or np.sign(lb) != np.sign(c["lift"]):
+            continue
+        if c["months_vs_tag_same_sign"] < h["months_agree"] * c["months"]:
+            continue
+        k = (c["tag"], c["measure"])
+        if k not in best or abs(lb) > abs(best[k]["lift_vs_band"]):
+            best[k] = c
+    out = []
+    for c in best.values():
+        cid = "N-" + "-".join(str(x).lower().replace(" ", "_").replace("$", "").replace("/", "_").replace("+", "plus")
+                              for x in (c["tag"], c["trait"], c["band"], c["measure"]))
+        if cid in already:
+            continue
+        side = "short" if c["shrunk"] < 0 else "long"
+        hold = 1 if c["measure"] == "x_d1" else 5
+        out.append({"id": cid, "added": today, "source": "news-type tracker (paper-log analysis/news_tracker.json)",
+                    "side": side + (" (needs margin)" if side == "short" else ""),
+                    "idea": (f"{'Short' if side == 'short' else 'Buy'} stocks with a '{c['tag']}' headline (tradebot.newslab.tags) "
+                             f"whose {c['trait'].replace('_', ' ')} is {c['band']} (known the evening before), at the close of the "
+                             f"reaction day (news before 16:00 New York reacts that day), hold {hold} session{'s' if hold > 1 else ''}."),
+                    "why": (f"{c['events']} events since 29 Apr 2026: {c['shrunk']:+.2f}% vs SPY after shrinkage "
+                            f"(type average {c['tag_mean']:+.2f}%; the same kind of stock after any news "
+                            f"{c['band_mean']:+.2f}%), same direction vs the type in {c['months_vs_tag_same_sign']} "
+                            f"of {c['months']} months. Descriptive only: the news history sits inside the locked holdout, "
+                            "so it needs the gates on history (SEC 8-Ks or Alpaca news) before it counts."),
+                    "stats": {k: c[k] for k in ("events", "mean", "shrunk", "tag_mean", "band_mean", "lift", "lift_vs_band", "months",
+                                                 "months_vs_tag_same_sign")},
+                    "status": "queued for autolab gates"})
+    return out
+
+
+def write_handoff(state: Path, cells: list[dict], today: str) -> list[dict]:
+    f = Path(state) / "news_tracker" / "autolab_inbox.jsonl"
+    already = set()
+    if f.exists():
+        for line in f.read_text().splitlines():
+            try:
+                already.add(json.loads(line)["id"])
+            except (ValueError, KeyError):
+                pass
+    new = handoff(cells, already, today)
+    if new:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with open(f, "a") as fh:
+            for x in new:
+                fh.write(json.dumps(x) + "\n")
+    return new
 
 
 # ---------- storage ----------
@@ -413,6 +502,7 @@ def run(state: Path, now: pd.Timestamp | None = None, build=None, news=alpaca_ne
           "last_session": last, "updated": now.isoformat()}
     (base / "state.json").write_text(json.dumps(st, indent=1))
     s = summarise(load_all(state), last)
+    s["sent_to_research"] = [x["id"] for x in write_handoff(state, s["cells"], now.strftime("%Y-%m-%d"))]
     (state / "analysis").mkdir(exist_ok=True)
     (state / "analysis" / "news_tracker.json").write_text(json.dumps(s, indent=1, default=str))
     (state / "analysis" / "news_tracker.md").write_text(report_md(s))
@@ -451,6 +541,7 @@ def seed(state: Path, start: str, now: pd.Timestamp | None = None, news=alpaca_n
                                                  "last_session": str(dates[-1].date()), "updated": now.isoformat(),
                                                  "seeded_from": start}, indent=1))
     s = summarise(load_all(state), str(dates[-1].date()))
+    s["sent_to_research"] = [x["id"] for x in write_handoff(state, s["cells"], now.strftime("%Y-%m-%d"))]
     (state / "analysis").mkdir(exist_ok=True)
     (state / "analysis" / "news_tracker.json").write_text(json.dumps(s, indent=1, default=str))
     (state / "analysis" / "news_tracker.md").write_text(report_md(s))

@@ -182,14 +182,21 @@ def news_tracker_review(state: Path) -> dict | None:
     if not s or not isinstance(s, dict):
         return None
     return {"as_of": s.get("as_of"), "events": s.get("events"), "since": s.get("since"),
-            "types": (s.get("types") or [])[:20], "standouts": (s.get("standouts") or [])[:10]}
+            "types": (s.get("types") or [])[:20], "standouts": (s.get("standouts") or [])[:10],
+            "sent_to_research": s.get("sent_to_research") or []}
 
 
 def news_tracker_headlines(r: dict | None) -> list[str]:
-    if not r or not r.get("standouts"):
+    if not r:
         return []
+    out = []
+    if r.get("sent_to_research"):
+        out.append("NEWS TRACKER: patterns strong over several months sent to the research loop to be tested: "
+                   + ", ".join(r["sent_to_research"]))
+    if not r.get("standouts"):
+        return out
     top = r["standouts"][:3]
-    return ["NEWS TRACKER (descriptive): biggest differences within a news type: "
+    return out + ["NEWS TRACKER (descriptive): biggest differences within a news type: "
             + "; ".join(f"{c['tag']}, {c['trait']} {c['band']}: {c['shrunk']:+.1f}% {c['measure'].replace('x_', '')} vs "
                         f"{c['tag_mean']:+.1f}% for the type ({c['events']} events)" for c in top)]
 

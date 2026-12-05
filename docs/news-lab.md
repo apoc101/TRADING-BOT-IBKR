@@ -78,6 +78,17 @@ shadow strategies, and reuses their price download. It is descriptive and record
   - `news_tracker/state.json`
   - `analysis/news_tracker.json` and `.md`
   - plus a report section, a `NEWS TRACKER` headline and the dashboard key `news_tracker`.
+- **Hand-off to the research loop:** once a pattern has held for months, it is written to
+  `news_tracker/autolab_inbox.jsonl` (paper-log) as a pre-stated idea, in the same format as the daily
+  review's inbox. Each one is sent once. To be sent, a cell needs all of these:
+  - 60+ events;
+  - after shrinkage, at least 1.5 points from its news type's average;
+  - at least 1 point from the same kind of stock after any news, so plain small-cap drift doesn't count;
+  - at least 1% from zero;
+  - the same direction in 3 of every 4 months, over at least 4 months;
+  - a tradable measure (next day or 5 days from the reaction-day close).
+
+  At most one cell is sent per news type and measure. The research loop runs it through its gates.
 - **History:** the one-off workflow "News tracker seed" rebuilds it from 29 Apr (about 40 minutes of
   Actions time; run it once by hand).
 

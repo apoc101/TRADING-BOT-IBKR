@@ -108,3 +108,19 @@ def test_seed_then_nightly(tmp_path):
     assert st["seeded_from"] == str(d[0].date())
     s2 = tk.run(tmp_path, now + pd.Timedelta(hours=1), build=lambda n, e: (p, set()), news=lambda a, b: [])
     assert s2["events"] == 3
+
+
+def test_strong_persistent_cells_go_to_the_research_loop_once(tmp_path):
+    def cell(**k):
+        c = dict(tag="offering", trait="size", band="under $300m", measure="x_d5", events=800, mean=-5.5, shrunk=-5.4,
+                 tag_mean=-1.6, lift=-3.8, band_mean=-2.8, lift_vs_band=-2.6, months=8, months_vs_tag_same_sign=8)
+        return {**c, **k}
+    cells = [cell(), cell(band="under $5", trait="price", lift_vs_band=-2.0),        # same tag+measure: one is enough
+             cell(tag="m&a", lift_vs_band=-0.3),                                    # just the small-cap drift: no
+             cell(tag="legal", months_vs_tag_same_sign=4),                         # not steady over time: no
+             cell(tag="earnings", events=40),                                       # too few: no
+             cell(tag="analyst up", measure="x_day")]                               # not tradable from the close: no
+    new = tk.write_handoff(tmp_path, cells, "2026-12-07")
+    assert [x["id"] for x in new] == ["N-offering-size-under_300m-x_d5"] and new[0]["side"].startswith("short")
+    assert "hold 5 sessions" in new[0]["idea"] and new[0]["status"] == "queued for autolab gates"
+    assert tk.write_handoff(tmp_path, cells, "2026-12-08") == []                     # sent once only
