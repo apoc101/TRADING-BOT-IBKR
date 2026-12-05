@@ -61,7 +61,8 @@ def trailing(M, w):
     return out
 
 
-def build():
+def build(live=False):
+    """live=True keeps the most recent days (to score today's names); results after TEST_END stay unread."""
     p = ad.load_shared(30)
     dates, cols = p["close"].index, np.array(p["close"].columns)
     T, N = p["close"].shape
@@ -71,7 +72,9 @@ def build():
     ret = np.vstack([np.full((1, N), np.nan), C[1:] / C[:-1] - 1])
     bad = np.isin(cols, list(ad.funds()) + ["TJX"])
     uni = (RC >= 1.0) & (dv >= 1e6) & ~bad[None, :] & np.isfinite(C)
-    uni[:260] = False; uni[dates > TEST_END] = False; uni[-6:] = False
+    uni[:260] = False
+    if not live:
+        uni[dates > TEST_END] = False; uni[-6:] = False
     inplay = (F["dist_52w_high"].to_numpy() <= -0.48) & (F["big_range_days_20"].to_numpy() >= 2) & (F["movers_60d"].to_numpy() >= 1)
     rows = uni & inplay
     ti, ni = np.nonzero(rows)
@@ -136,7 +139,7 @@ def build():
     d = dates[ti]
     design = d <= DESIGN_END
     test = ~design
-    return dict(p=p, dates=dates, cols=cols, T=T, N=N, C=C, O=O, RC=RC, dv=dv, ret=ret, ti=ti, ni=ni, XM=XM, names=names,
+    return dict(F=F, p=p, dates=dates, cols=cols, T=T, N=N, C=C, O=O, RC=RC, dv=dv, ret=ret, ti=ti, ni=ni, XM=XM, names=names,
                 nxt1=nxt1, nxt3=nxt3, up=up, dn=dn, d=d, design=design, test=test)
 
 

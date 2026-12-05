@@ -127,3 +127,93 @@ name with shrinking volume, tight ranges and some insider buying. It crashes les
 - **Nightly movers round:** no change yet. The research loop's forward log scores every tested idea on new days.
 - **Code:** research/movers/direction.py (clue tilts, models, first economics) and research/movers/direction_check.py
   (honest check, random benchmark, short side, profile).
+
+---
+
+## Follow-up 5 Dec evening: stops, borrow, confidence, margin rules, the trades themselves
+
+James asked what was assumed, how confidence per trade works, how this fits a margin account, and for examples.
+Code: research/movers/direction_trades.py. Every test trade with its reasons and result is in project files at
+movers-research/crash-short-trades-2022-2025.csv.
+
+**What the headline assumed**
+- No profit target and no stop. Short at the next open and cover at the close 5 sessions later.
+- Borrow at 3% a year for $20m+/day names and 10% a year for $3m-20m. Over 5 days that is 0.06-0.2%.
+- IBKR Tiered fees, plus spread of 0.05% or 0.15% a side.
+
+**Stops make it worse.** Bottom 3, hold 5. A stop fills at the stop or at the open if the price gaps through it, plus an extra 1%.
+
+| Stop | Net/trade | Median | Stopped out |
+|---|---|---|---|
+| none | +1.54% | +2.06% | - |
+| 15% above entry | +0.33% | 0.00% | 32% |
+| 25% | +0.29% | +1.07% | 17% |
+| 40% | +0.71% | +1.81% | 8% |
+| 60% | +0.85% | +1.97% | 4% |
+
+These names often spike again before they collapse, so a stop turns a temporary squeeze into a realised loss.
+
+**Borrow cost.** Charging every trade the same rate:
+
+| Rate a year | 3% | 10% | 25% | 50% | 100% | 200% |
+|---|---|---|---|---|---|---|
+| Net/trade, no stop | +1.62% | +1.48% | +1.18% | +0.69% | -0.30% | -2.29% |
+| Net/trade, 40% stop | +0.79% | +0.65% | +0.36% | -0.14% | -1.13% | -3.12% |
+
+- It breaks even at about 90% a year with no stop, or about 45% with a 40% stop.
+- Borrow availability, using Alpaca's easy-to-borrow flag on 4 Dec 2026:
+  - 88% of the 110 liquid in-play names were easy to borrow.
+  - Of today's 10 most crash-prone, 6 were.
+  - 68% of the test-period short names that still trade are easy to borrow today. That is a weak proxy, because borrow then was not borrow now.
+- IBKR's own fees can't be read from here. Its fee file is blocked from cloud sessions. The pipeline's daily borrow snapshot started on 5 Dec.
+
+**Confidence per trade.**
+- The model gives every name two odds: P(+15% tomorrow) and P(-15% tomorrow). Across the test years they are roughly
+  calibrated: the top tenth was predicted at 4.8% and 5.5% happened.
+- By daily rank:
+
+| Daily rank | Trades | Net/trade | Median | Win |
+|---|---|---|---|---|
+| 1 (most crash-prone) | 981 | +2.78% | +2.65% | 57% |
+| 2 | 981 | +0.97% | +1.39% | 56% |
+| 3 | 981 | +0.86% | +1.89% | 57% |
+| 4-5 | 1,962 | -0.16% | +0.80% | 53% |
+| 6-10 | 4,899 | -0.28% | +0.98% | 53% |
+
+- The absolute score is NOT a clean size dial. The 0.5% most extreme scores overall have a median of -2.1%,
+  because those names squeeze hardest (median worst rise while held 16%). The rank within the day works better
+  than the raw score.
+- The rank-1 finding was spotted after the fact. It counts as a new trial.
+
+**The big caveat: a few collapses carry it.**
+- Every signal: 2,943 trades at +1.54%. The 10 best stocks give 84% of the profit.
+- No repeat shorts (never short a stock again while a short in it is still open): 1,617 trades at +1.10%. Without
+  the best 1% of trades it is +0.45%, and 2024 lost -0.5%.
+- Rank 1 only, no repeats: 513 trades at +2.04%, median +2.8%. But the 10 best stocks give 93% of the profit.
+- It is in effect a way of catching a handful of pump-and-dump collapses each year (TOP, BETR, HOLO, AXG...), while the
+  ordinary trades roughly break even.
+
+**Margin account simulation.** $2,500 start, 2022 to Nov 2025, daily mark-to-market, never two shorts in one stock.
+
+| New shorts a day | Size | Stop | A year | Worst fall | Worst day | Years |
+|---|---|---|---|---|---|---|
+| 1 (rank 1) | 5% | none | +13% | -16% | -4% | +23% / +14% / +2% / +12% |
+| 1 | 10% | none | +25% | -32% | -8% | +49% / +27% / +1% / +23% |
+| 1 | 5% | 40% | 0% | -36% | -5% | +10% / +9% / -17% / +1% |
+| 3 | 5% | none | +24% | -26% | -8% | +26% / +19% / +4% / +46% |
+| 3 | 10% | none | +42% | -48% | -16% | +43% / +33% / +2% / +103% |
+
+**Margin rules**
+- Shorting needs a margin account. IBKR's minimum is $2,000.
+- The FINRA $25k pattern-day-trader rule was replaced from 4 June 2026 (FINRA Regulatory Notice 26-10; brokers may phase
+  the change in until Oct 2027). A 5-day hold is not a day trade anyway, so it does not affect this strategy.
+- Holding a short needs margin: 50% to open, about 30% maintenance on normal US stocks, more on volatile ones. Alpaca
+  lists 30% for most of today's names and 75% for MSTR.
+- A short that doubles eats margin fast, and IBKR closes positions automatically rather than giving a margin call.
+  Lenders can also recall shares. Short proceeds earn no interest below $100k.
+- At 5% a trade and 1 a day there are at most 5 shorts open, worth about 25% of equity, well inside the limits.
+
+**Today's list shows a gap in the rule.** At the close on 4 Dec 2026 the most crash-prone liquid names (MSTR, WYFI,
+BYND, UMAC, AGLT...) have only a 1-6% model chance of a 15% drop. That is far from the 8% average of past rank-1 picks.
+The rule always shorts something, even on calm days. A minimum crash-odds bar would fix that, but it is a new trial and
+has to be fixed before testing.
