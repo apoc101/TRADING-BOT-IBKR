@@ -1,5 +1,6 @@
 # Live paper trading on Alpaca: one pass every 15 minutes in US market hours (see docs/paper-trading.md).
-# Times are UTC and cover both summer and winter US hours; passes outside market hours exit at once.
+# Times are UTC and cover both summer and winter US hours. The dashboard Worker starts passes from 09:00 to 16:00
+# New York; 09:00-09:29 passes are pre-market (scan and record only, never trade); closed-market passes exit at once.
 # Needs repo secrets APCA_API_KEY_ID and APCA_API_SECRET_KEY (Alpaca paper account keys).
 # Optional secret CRAWLER_BOT_TOKEN: the news crawler's read-only token (docs/news-crawler.md).
 name: Paper trader

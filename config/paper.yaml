@@ -25,6 +25,10 @@ strategy:
   stop_pct: 4.0
   exit_bar: 25                 # sell everything from the 15:45 bar
 
+premarket:                     # James, 5 Dec 2026: scanner starts 30 minutes before the open (2:00 PM UK in winter)
+  minutes_before_open: 35      # passes this close to the open record gappers, news and earnings; they never trade
+  gapper_pct: 3.0              # counted as a gapper at +/-3% from last night's close
+
 orders:
   trade_size_usd: 500          # ~390 GBP, inside the agreed 300-500 GBP
   max_trade_usd: 635           # a single share may cost up to ~500 GBP

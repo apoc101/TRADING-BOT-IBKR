@@ -499,9 +499,72 @@ class Trader:
                   for e in other] or ["None."]
         (self.day_dir / "summary.md").write_text("\n".join(lines) + "\n")
 
+    # --- pre-market (James, 5 Dec 2026: start the scanner 30 minutes before the open) -----
+    def premarket(self, clock: dict) -> bool:
+        """Before the open: record gappers, news and earnings for every eligible stock. Never trades.
+
+        Runs when the next open is today and at most `premarket.minutes_before_open` away. Writes
+        <day>/premarket.csv (rewritten each pass) and a "premarket" event. Prices: consolidated (SIP)
+        15-minute pre-market bars up to 15 minutes ago (the free plan's delay) and the latest IEX trade,
+        whichever is newer; a stock with neither has no pre-market price. Live scores need today's
+        regular-session bars, so they start with the 10:02 New York pass as before.
+        Returns True if this was a pre-market pass.
+        """
+        pm = self.cfg.get("premarket", {})
+        try:
+            nxt = pd.Timestamp(clock["next_open"]).tz_convert(NY)
+        except (KeyError, TypeError, ValueError):
+            return False
+        mins = (nxt - self.now).total_seconds() / 60
+        if nxt.normalize().tz_localize(None) != self.today or not 0 < mins <= pm.get("minutes_before_open", 35):
+            return False
+        sc = scores.load_or_compute(self.alp, self.rules, self.today, self.day_dir / "scores.csv")
+        sc["eligible"] = sc["eligible"].astype(str) == "True"
+        syms = sorted(sc.index[sc["eligible"]])
+        start = (self.today + pd.Timedelta(hours=4)).tz_localize(NY).tz_convert("UTC")      # pre-market opens 04:00
+        now = self.now.tz_convert("UTC")
+        sip_until = now - pd.Timedelta(minutes=15, seconds=5)
+        sip = self.alp.bars(syms, "15Min", start, sip_until, feed="sip") if sip_until > start else pd.DataFrame(columns=["symbol", "t", "c", "v"])
+        _, trades = self.alp.latest(syms)
+        tags, earn = self.news()["tags"], self.news()["earnings"]["by_symbol"]
+        rows = []
+        for sym in syms:
+            b = sip[sip["symbol"] == sym]
+            px, at, src = None, None, None
+            if len(b):
+                px, at, src = float(b["c"].iloc[-1]), b["t"].iloc[-1] + pd.Timedelta(minutes=15), "sip"
+            t = trades.get(sym)
+            if t and t.get("p") and pd.Timestamp(t["t"]) >= start and (at is None or pd.Timestamp(t["t"]) > at):
+                px, at, src = float(t["p"]), pd.Timestamp(t["t"]), "iex"
+            prev = float(sc.loc[sym, "close"])
+            vol = float(b["v"].sum()) if len(b) else 0.0
+            rows.append(dict(as_of_ny=self.now.strftime("%H:%M"), symbol=sym, evening_score=sc.loc[sym, "score"], prev_close=round(prev, 2),
+                             premarket_price=px, price_time_ny=at.tz_convert(NY).strftime("%H:%M") if at is not None else None, source=src,
+                             gap_pct=round((px / prev - 1) * 100, 2) if px and prev else None,
+                             premarket_volume=int(vol), premarket_dollar_volume_k=round(vol * (px or prev) / 1e3, 1),
+                             news_24h=tags[sym]["n_24h"] if sym in tags else 0,
+                             news_labels="; ".join(tags[sym]["labels"]) if sym in tags else "",
+                             news_warnings="; ".join(tags[sym]["warnings"]) if sym in tags else "",
+                             earnings_in_days=earn[sym]["days_away"] if sym in earn else None))
+        df = pd.DataFrame(rows)
+        if len(df):
+            df = df.assign(_a=df["gap_pct"].abs()).sort_values("_a", ascending=False, na_position="last").drop(columns="_a")
+        df.to_csv(self.day_dir / "premarket.csv", index=False)
+        g = pm.get("gapper_pct", 3.0)
+        priced = df[df["gap_pct"].notna()] if len(df) else df
+        up, down = priced[priced["gap_pct"] >= g], priced[priced["gap_pct"] <= -g]
+        self.log("premarket", minutes_to_open=round(mins), stocks=len(df), priced=len(priced), gappers_up=len(up), gappers_down=len(down),
+                 top_up=[f"{r.symbol} {r.gap_pct:+.1f}%" for r in up.head(5).itertuples()],
+                 top_down=[f"{r.symbol} {r.gap_pct:+.1f}%" for r in down.head(5).itertuples()],
+                 with_news=int((df["news_24h"] > 0).sum()) if len(df) else 0)
+        self.save()
+        return True
+
     # --- one pass -----------------------------------------------------------------
     def run(self) -> None:
         clock = self.alp.clock()
+        if not clock["is_open"] and self.premarket(clock):
+            return                                               # pre-market: scan and record only, no orders
         if not clock["is_open"]:
             print("Market closed; nothing to do.")
             if self.st["positions"]:
