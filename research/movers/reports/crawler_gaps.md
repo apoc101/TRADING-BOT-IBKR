@@ -1,0 +1,35 @@
+# Crawler gaps found by the movers lab
+
+Big movers (+15% on 2x volume) where Alpaca news, an SEC 8-K or a manual check found a catalyst that is not in the bot's stored copy of the crawler feed (paper-log/crawler/days, two-session look-back). For James to raise in the crawler project. Caveat: the bot's stored copy only starts on 2 Dec 2026 evening UTC.
+
+| Session | Ticker | Move | Catalyst found elsewhere | Where |
+|---|---|---|---|---|
+| 2026-12-03 | NTSK | +31% | Netskope Appoints Greg Kitchener as Chief Financial Officer | Alpaca news |
+| 2026-12-03 | QNT | +28% | Quantinuum Demonstrates First Fault-Tolerant Quantum Computation Enabled by Real-Time GPU Decoding | Alpaca news |
+| 2026-12-03 | EXYN | +24% | Exyn Technologies Integrates Ouster's Rev8 Native Color Lidar into Nexys Platform | Alpaca news |
+| 2026-12-03 | ANVS | +20% | Annovis Bio Announces Publication of Phase 3 Parkinson's Disease Study Results in npj Dementia | Alpaca news |
+| 2026-12-03 | TCRT | +19% | Stifel Initiates Coverage on Alaunos Therapeutics with Buy Rating | Alpaca news |
+| 2026-12-03 | BIIB | +19% | Biogen Announces Topline Phase 3 Results from the Litifilimab Program | Alpaca news |
+| 2026-12-03 | FFIV | +18% | F5 Receives 'Agentic AI Security Innovation of the Year' Award from HKCNSA | Alpaca news |
+| 2026-12-03 | RSI | +18% | J.P. Morgan Upgrades Rush Street Interactive to Overweight | Alpaca news |
+| 2026-12-03 | NORD | +17% | Nordicus Partners Corporation Receives Nasdaq Notification Regarding Late 10-Q Filing | Alpaca news |
+| 2026-12-03 | HMR | +17% | Homerun Resources Inc. Completes Bulk Sample Testing Supporting Planned 3N Silica Sand Purification Plant | Alpaca news |
+| 2026-12-03 | RBRK | +16% | Rubrik Launches Blast Radius Investigation for AWS | Alpaca news |
+| 2026-12-03 | RGTI | +16% | Tradr ETFs Launches 'Triple Threat' Leveraged ETF Including Rigetti Computing | Alpaca news |
+| 2026-12-03 | MB | +15% | Antitrust Authority Authorizes Intesa Sanpaolo's Acquisition of MPS with Conditions | Alpaca news |
+| 2026-12-04 | PSNY | +29% | Polestar Ends Production of Polestar 2 | Alpaca news |
+| 2026-12-04 | OPTH | +23% | Optimi Health Corp. Forms Special Committee and Engages Financial Advisor | Alpaca news |
+| 2026-12-04 | VRCA | +20% | Verrica Pharmaceuticals Announces Completion of Enrollment in COVE-3 Phase 3 Trial | Alpaca news |
+| 2026-12-04 | ANVS | +18% | Annovis Bio Announces Publication of Phase 3 Parkinson's Disease Study Results in npj Dementia | Alpaca news |
+| 2026-12-04 | TMS | +18% | Teamshares Announces Warrant Amendment and Mandatory Exchange | Alpaca news |
+| 2026-12-04 | HXHX | +16% | Haoxin Holdings Executes 1-for-18 Reverse Stock Split | Alpaca news |
+| 2026-12-04 | EVRL | +170% | Visa exclusive card partnership (GlobeNewswire, 7:30 AM ET 3 Dec) | manual; see evrl-case-study-2026-12-04.md |
+| 2026-12-04 | ATRC | +24% | Competitor news: Edwards Lifesciences reported to halt its ECLIPTIS rollout (needs cross-company linking) | manual, StreetInsider (date of the source not confirmed) |
+
+## Patterns so far
+
+- GlobeNewswire-only releases (EVRL and its earlier Stripe, Klarna and Revolut releases). The source was switched off on 4 Dec; check that StockTitan now catches them.
+- Large-cap trial results and earnings: Biogen phase 3 topline (12:32 UTC 3 Dec) and Netskope Q3 results (23:01 UTC 2 Dec) were both released after the stored feed had started, so they are real misses. Check which wire each used.
+- Analyst actions (JPM upgrade of RSI, Stifel initiation of TCRT): the crawler doesn't collect rating changes.
+- Competitor or partner news that moves another ticker (ATRC on Edwards news, RGTI on a leveraged-ETF launch): needs a link from one company's news to its peers.
+- Corporate actions (reverse splits, warrant exchanges, special committees): HXHX, TMS, OPTH.
