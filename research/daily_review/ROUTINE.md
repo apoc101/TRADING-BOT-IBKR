@@ -44,6 +44,12 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
 3. Write "## What the week says" (5-8 bullets: patterns between price rises, catalysts, volume and
    extended-hours volume, set against history) and "## Market mood" (regime, breadth, which strategy types
    the week suited).
+3b. ALWAYS look back (James, 5 Dec: analyse the previous weeks and reference them). Read every earlier
+   report in daily-review/weekly/*/report.md and the "Compared with earlier weeks" tables the script adds.
+   In "What the week says", state for each pattern whether it repeats, strengthens, weakens or reverses an
+   earlier week (name the week), and keep a short "## Running patterns" list: patterns seen in 2+ weeks,
+   with the weeks and pooled numbers. A pattern that holds across weeks goes to the inbox with that
+   evidence; one that reversed gets its inbox line's note updated in the report, not re-proposed.
 4. DESIGN STRATEGIES (James, 5 Dec: the weekly bot must look for and create strategies from what it sees).
    Turn each promising pattern into a testable rule: entry trigger known at the close (or pre-market),
    universe, side, hold, exit, data needed, why it should work, and which existing idea it might duplicate.
