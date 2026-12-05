@@ -95,6 +95,19 @@ def shvol(out: Path, start: date):
 
 
 # ---------------- short interest ----------------
+def parse_rows(text: str) -> list[dict]:
+    """FINRA answers JSON or CSV depending on the Accept header it honours."""
+    text = text.strip()
+    if not text:
+        return []
+    try:
+        js = json.loads(text)
+        return js if isinstance(js, list) else []
+    except json.JSONDecodeError:
+        import csv
+        return list(csv.DictReader(io.StringIO(text)))
+
+
 def si_api(start: date):
     base = "https://api.finra.org"
     r = get(f"{base}/partitions/group/otcMarket/name/consolidatedShortInterest")
@@ -112,14 +125,14 @@ def si_api(start: date):
                     "compareFilters": [{"compareType": "EQUAL", "fieldName": "settlementDate", "fieldValue": sd}]}
             try:
                 rr = requests.post(f"{base}/data/group/otcMarket/name/consolidatedShortInterest", json=body,
-                                   headers=UA, timeout=120)
+                                   headers={**UA, "Accept": "application/json"}, timeout=120)
             except requests.RequestException as e:
                 log(f"  si api {sd} offset {off}: {e}")
                 break
             if rr.status_code != 200:
                 log(f"  si api {sd}: {rr.status_code} {rr.text[:200]}")
                 break
-            data = rr.json() if rr.text.strip() else []
+            data = parse_rows(rr.text)
             for x in data:
                 rows.append((sd, x.get("symbolCode"), x.get("currentShortPositionQuantity"),
                              x.get("averageDailyVolumeQuantity"), x.get("daysToCoverQuantity"), x.get("marketClassCode")))
@@ -175,14 +188,19 @@ def si(out: Path, start: date):
 
 # ---------------- IBKR borrow file ----------------
 def ibkr(out: Path):
-    try:
-        ftp = ftplib.FTP("ftp3.interactivebrokers.com", timeout=120)
-        ftp.login("shortstock", "")
-        buf = io.BytesIO()
-        ftp.retrbinary("RETR usa.txt", buf.write)
-        ftp.quit()
-    except Exception as e:  # noqa: BLE001
-        log(f"ibkr ftp failed: {e}")
+    buf = None
+    for host in ("ftp3.interactivebrokers.com", "ftp2.interactivebrokers.com"):
+        try:
+            ftp = ftplib.FTP(host, timeout=60)
+            ftp.login("shortstock", "")
+            b = io.BytesIO()
+            ftp.retrbinary("RETR usa.txt", b.write)
+            ftp.quit()
+            buf = b
+            break
+        except Exception as e:  # noqa: BLE001
+            log(f"ibkr ftp {host} failed: {e}")
+    if buf is None:
         return
     text = buf.getvalue().decode("latin-1")
     lines = text.splitlines()
@@ -244,15 +262,15 @@ def main():
     start = date.fromisoformat(a.start)
     parts = {p.strip() for p in a.parts.split(",")}
     # quick ones first so a slow part can't starve them
-    if "ibkr" in parts:
-        ibkr(out)
-    if "shortint" in parts:
-        si(out, start)
-    if "shvol" in parts:
-        shvol(out, start)
-    if "iborrowdesk" in parts:
-        syms = [s.strip() for s in Path(a.symbols).read_text().split() if s.strip()] if Path(a.symbols).exists() else []
-        iborrowdesk(out, syms)
+    syms = [s.strip() for s in Path(a.symbols).read_text().split() if s.strip()] if Path(a.symbols).exists() else []
+    jobs = [("ibkr", lambda: ibkr(out)), ("shortint", lambda: si(out, start)), ("shvol", lambda: shvol(out, start)),
+            ("iborrowdesk", lambda: iborrowdesk(out, syms))]
+    for name, fn in jobs:
+        if name in parts:
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001
+                log(f"{name} failed: {type(e).__name__}: {e}")
     (out / "finra_log.txt").write_text("\n".join(LOG) + "\n")
 
 
