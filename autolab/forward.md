@@ -10,11 +10,15 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | reverse_split_short * | small | 2026-12-04 | +8.31% | 0 | n/a | 0 | - | - |
 | accumulation_breakout_long | main | 2026-12-05 | +0.38% | 0 | n/a | 0 | - | - |
 | accumulation_breakout_long | small | 2026-12-05 | -0.49% | 0 | n/a | 0 | - | - |
+| buyback_shrink_long | main | 2026-12-05 | -0.33% | 0 | n/a | 0 | - | - |
+| buyback_shrink_long | small | 2026-12-05 | +1.55% | 0 | n/a | 0 | - | - |
 | coil_breakout_long | main | 2026-12-05 | -0.48% | 0 | n/a | 0 | - | - |
 | coil_breakout_long | small | 2026-12-05 | -0.11% | 0 | n/a | 0 | - | - |
 | crash_drift_short | main | 2026-12-04 | -1.36% | 0 | n/a | 0 | - | - |
 | crash_drift_short | small | 2026-12-04 | +0.52% | 0 | n/a | 0 | - | - |
 | deadcat_short | main | 2026-12-04 | -0.61% | 0 | n/a | 0 | - | - |
+| dilution_short | main | 2026-12-05 | -1.53% | 0 | n/a | 0 | - | - |
+| dilution_short | small | 2026-12-05 | -0.78% | 0 | n/a | 0 | - | - |
 | extension_short | main | 2026-12-05 | +0.45% | 0 | n/a | 0 | - | - |
 | extension_short | small | 2026-12-05 | -0.27% | 0 | n/a | 0 | - | - |
 | first_new_high_long | main | 2026-12-05 | +1.23% | 0 | n/a | 0 | - | - |
