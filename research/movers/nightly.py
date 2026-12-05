@@ -39,6 +39,7 @@ from autolab import engine as en  # noqa: E402
 import events as evm  # noqa: E402
 import news as nwm  # noqa: E402
 import study as stm  # noqa: E402
+import setups as sem  # noqa: E402
 
 REPO = HERE.parents[1]
 LEDGER = HERE / "ledger" / "movers.jsonl"
@@ -222,6 +223,25 @@ def attach_catalysts(ev: pd.DataFrame, cal: pd.DatetimeIndex) -> pd.DataFrame:
     return ev
 
 
+# ---------- 4b. the chart the day before (setups.py, 5 Dec 2026) ----------
+SETUP_KEYS = ("dist_52w_high", "big_range_days_20", "movers_60d", "base20", "rvol1", "log_price",
+              "range_ratio_5_60", "vol_dry_5_60", "nr7", "inside_day")
+
+
+def add_setup(new: pd.DataFrame, p: dict) -> pd.DataFrame:
+    """Setup features at the close BEFORE the move (prefixed pre_), plus the 'in play' flag that setups.py
+    found raises the odds of a no-catalyst breakout most: 50%+ below the 52-week high, 2+ days with a 10%+
+    range in the last 20, and a +15% day in the last 60."""
+    syms = sorted(set(new.sym))
+    sub = {k: v[syms] for k, v in p.items()}
+    F = sem.features(sub)
+    cal = p["close"].index
+    for k in SETUP_KEYS:
+        new[f"pre_{k}"] = [float(F[k][r.sym].iloc[cal.get_loc(pd.Timestamp(r.date)) - 1]) for r in new.itertuples()]
+    new["pre_in_play"] = (new.pre_dist_52w_high <= -0.48) & (new.pre_big_range_days_20 >= 2) & (new.pre_movers_60d >= 1)
+    return new
+
+
 # ---------- 5. forward results ----------
 def forward(led: pd.DataFrame, p: dict) -> pd.DataFrame:
     mkt = en.Market(p, ad.funds())
@@ -341,6 +361,7 @@ def main():
             new = stm.add_shares(new.assign(date=new.date.astype("datetime64[ns]")))
             new["shares"] = new.shares.fillna(new.crawler_shares)
             new = stm.label(new)
+            new = add_setup(new, p)
             new["tier"] = stm.tier(new)
             keep = [c for c in new.columns if not c.startswith("f_") and c not in ("ti", "ni", "date_sh", "turnover")]
             new = new[keep]
