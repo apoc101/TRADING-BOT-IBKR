@@ -48,6 +48,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | accumulation_breakout_long@small | 3 | 9.4 |
 | ipo_breakdown_short@main | 0 | 1.2 |
 | ipo_breakdown_short@small | 2 | 2.3 |
+| buyback_shrink_long@main | 10 | 2.4 |
+| buyback_shrink_long@small | 10 | 2.4 |
+| dilution_short@main | 10 | 2.4 |
+| dilution_short@small | 10 | 2.4 |
 
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0

@@ -43,5 +43,17 @@
   },
   "since": "2026-12-05",
   "why": "Round 2026-12-05 10 AM near miss: +2.4%/trade over 824 test trades, beats random (-1.5%), no losing year, but luck score 0.09 (t 1.4) and the account sim fell 81% at worst. Needs margin."
+ },
+ {
+  "family": "buyback_shrink_long",
+  "tier": "small",
+  "params": {
+   "shrink": 0.03,
+   "k": 30,
+   "hold": 40,
+   "stop": null
+  },
+  "since": "2026-12-05",
+  "why": "5 Dec 4 PM near miss (long-only): +1.55%/trade over 1,054 test trades, steady, beats random (p 0.04), account positive; fails only the luck test (deflated Sharpe 0.05)."
  }
 ]

@@ -326,6 +326,40 @@ def s_lottery(mkt, tier, k):
     return _top_k(mx, _month_ends(mkt), tier_mask(mkt, tier), k)
 
 
+def share_change(mkt):
+    """Split-adjusted 1-year change in SEC shares outstanding (point in time, by filing date). NaN where a split
+    or reverse split happened in the window (the filing dates and split dates don't line up reliably)."""
+    def f():
+        import sec_shares
+        sh = sec_shares.load(mkt)
+        L = 252
+        r = mkt.rc / mkt.c                                     # raw/adjusted: changes only on splits (and divs)
+        ch = np.full(sh.shape, np.nan)
+        rr = r[L:] / r[:-L]
+        ch[L:] = sh[L:] / sh[:-L] - 1
+        no_split = np.zeros(sh.shape, bool)
+        no_split[L:] = (rr > 0.93) & (rr < 1.07)
+        ch[~no_split] = np.nan
+        return ch
+    return _memo(mkt, "share_change", f)
+
+
+def s_buyback(mkt, tier, shrink, k):
+    """At each month end, the k stocks whose share count fell most over the year, if by at least `shrink`
+    (net buybacks; Pontiff & Woodgate net share issuance)."""
+    ch = share_change(mkt)
+    score = np.where(ch <= -shrink, -ch, np.nan)
+    return _top_k(score, _month_ends(mkt), tier_mask(mkt, tier), k)
+
+
+def s_dilution(mkt, tier, grow, k):
+    """At each month end, the k stocks whose share count grew most over the year, if by at least `grow`
+    (heavy issuers underperform; Loughran & Ritter, Pontiff & Woodgate)."""
+    ch = share_change(mkt)
+    score = np.where(ch >= grow, ch, np.nan)
+    return _top_k(score, _month_ends(mkt), tier_mask(mkt, tier), k)
+
+
 def _age(mkt):
     """Trading days since a stock's first bar (NaN if it was listed before the data starts)."""
     def f():
@@ -416,6 +450,110 @@ class IntradayORB(Family):
         return means
 
 
+PM_SPREAD = {"main": 0.0025, "small": 0.006}     # pre-market cost per side (half-spread + impact), vs 0.05%/0.15% in hours
+
+
+class ExtHours(Family):
+    """Trades decided at 09:00 New York (2 PM UK) from after-hours + pre-market activity (extended.py).
+
+    Params: entry "pm" (buy/short at the 09:00 pre-market price, paying PM_SPREAD) or "open" (regular open);
+    exit "open" (pm entry only) or hold N days to the close; ext = min extended volume as a share of a normal
+    day (after-hours 17:00-20:00 + pre-market 04:00-09:00; the 16:00 bar is left out because it carries the
+    closing auction prints); gap = min pre-market gap in the trade's direction for momentum (mode "go") or
+    against it (mode "fade"); max_shares = SEC shares outstanding cap (None = any).
+    """
+    mode: str = "go"
+
+    def _feat(self, mkt):
+        import ext_study
+        return ext_study.features(mkt)
+
+    def _pool(self, mkt, tier, p):
+        key = ("exth", self.name, tier, p["entry"], p["exit"], p.get("stop"))
+        def build():
+            F = self._feat(mkt)
+            T = mkt.T
+            prev_tier = np.vstack([np.zeros((1, mkt.N), bool), tier_mask(mkt, tier)[:-1]])
+            ok = prev_tier & np.isfinite(F["ext_ratio"]) & np.isfinite(F["pm_gap"]) & np.isfinite(mkt.o)
+            ti, ni = np.nonzero(ok)
+            fac = mkt.c[ti, ni] / mkt.rc[ti, ni]                     # raw -> adjusted on day t
+            pm_adj = F["pm_px"][ti, ni] * fac
+            o = mkt.o[ti, ni]
+            good = np.isfinite(pm_adj) & (pm_adj > 0) & (np.abs(pm_adj / o - 1) < 0.5)
+            ti, ni, pm_adj, o = ti[good], ni[good], pm_adj[good], o[good]
+            entry = pm_adj if p["entry"] == "pm" else o
+            side = self.side
+            if p["exit"] == "open":
+                exit_px = o; days = np.full(len(ti), 0.3)
+            else:
+                H = int(p["exit"])
+                exit_px = np.full(len(ti), np.nan); days = np.zeros(len(ti)); live = np.ones(len(ti), bool)
+                last = entry.copy()
+                stop = p.get("stop")
+                for k in range(H):
+                    di = np.minimum(ti + k, T - 1)
+                    c = mkt.c[di, ni]; has = (ti + k < T) & np.isfinite(c) & live
+                    gone = live & ~has
+                    exit_px[gone] = last[gone]; days[gone] = k; live[gone] = False
+                    if stop:
+                        sp = entry * (1 - side * stop)
+                        adv = mkt.l[di, ni] if side > 0 else mkt.h[di, ni]
+                        hit = has & live & ((adv <= sp) if side > 0 else (adv >= sp))
+                        oo = mkt.o[di, ni]
+                        gapped = ((oo <= sp) if side > 0 else (oo >= sp)) & (k > 0 or p["entry"] == "pm")
+                        exit_px[hit] = np.where(gapped, oo, sp)[hit]; days[hit] = k + 1; live[hit] = False
+                    last = np.where(has, c, last)
+                exit_px[live] = last[live]; days[live] = H
+            gross = side * (exit_px / entry - 1)
+            from engine import fees_pct
+            raw = mkt.rc[ti, ni]
+            raw = np.where(np.isfinite(raw) & (raw > 0), raw, o)
+            pm_side = PM_SPREAD[tier] * (1 if p["entry"] == "pm" else 0)
+            reg_side = SLIP[tier] * ((1 if p["entry"] == "open" else 0) + 1)
+            borrow = (self.borrow[tier] / 252 * np.maximum(days, 1)) if side < 0 else 0
+            net = gross - fees_pct(raw) - pm_side - reg_side - borrow
+            df = pd.DataFrame({"ti": ti, "ni": ni, "entry_date": mkt.dates[ti], "sym": mkt.cols[ni],
+                               "gross": gross, "net": net, "days": days,
+                               "ext": F["ext_ratio"][ti, ni], "gap": F["pm_gap"][ti, ni], "shares": F["shares"][ti, ni]})
+            return df[np.isfinite(df["gross"]) & (df["gross"].abs() < 3)].reset_index(drop=True)
+        return _memo(mkt, key, build)
+
+    def _cond(self, df, p):
+        g = df["gap"] * self.side * (1 if self.mode == "go" else -1)
+        m = (df["ext"] >= p["ext"]) & (g >= p["gap"])
+        if p.get("gap_max"):
+            m &= g < p["gap_max"]
+        if p.get("max_shares"):
+            m &= df["shares"] <= p["max_shares"]
+        return m
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        lo = lo or DATA_START
+        df = df[self._cond(df, p) & (df["entry_date"] >= lo)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        if p.get("top_n"):
+            df = df.assign(_r=df["ext"]).sort_values(["ti", "_r"], ascending=[True, False]).groupby("ti").head(p["top_n"])
+        return df.sort_values("ti").reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        """Same days, random stocks from the same tier with the same entry/exit timing."""
+        pool = self._pool(mkt, tier, p)
+        by_day = {t: g["net"].to_numpy() for t, g in pool.groupby("ti")}
+        need = grp.groupby("ti").size()
+        rng = np.random.default_rng(17)
+        out = np.empty(draws)
+        for d in range(draws):
+            vals = [rng.choice(by_day[t], size=min(n, len(by_day[t])), replace=False) for t, n in need.items() if t in by_day]
+            out[d] = np.concatenate(vals).mean() if vals else np.nan
+        return out
+
+
+class ExtHoursFade(ExtHours):
+    mode: str = "fade"
+
+
 FAMILIES = [
     Family("gap_fail_short", "Short a big gap up that closes weak on heavy volume (failed breakout, trapped buyers).",
            -1, {"g": [0.05, 0.10, 0.20], "hold": [3, 5, 10], "stop": [None, 0.15]},
@@ -498,5 +636,13 @@ FAMILIES = [
            "its first-day close (broken deals keep falling as early holders exit). Needs a margin account.",
            -1, {"fall": [0.3, 0.5], "max_age": [125, 250], "hold": [10, 20], "stop": [None, 0.25]},
            s_ipo_breakdown, ("fall", "max_age"), borrow={"main": 0.15, "small": 0.40}, added="2026-12-05"),
+    Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
+           "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
+           1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},
+           s_buyback, ("shrink", "k"), added="2026-12-05"),
+    Family("dilution_short", "Each month short the stocks whose share count (SEC filings, split-adjusted) grew "
+           "most over the past year, by 20-50%+ (heavy issuers underperform). Needs a margin account.",
+           -1, {"grow": [0.2, 0.5], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.25]},
+           s_dilution, ("grow", "k"), borrow={"main": 0.05, "small": 0.15}, added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}
