@@ -70,3 +70,8 @@ any time at weekends): the paper bots share the Alpaca key and its 200-requests-
   holdout: gate an N- idea only if it can be rebuilt from a pre-holdout source (SEC 8-K items 2015 on, insider
   data, price/volume). If it can't, mark it `forward-only` and track it in the forward log; never judge it on
   holdout-period data.
+- **Short-side data** (movers lab, on main since PR 39): `src/tradebot/data/shortdata.py` gives FINRA short interest
+  (use `public_date`, never `settlement_date`), daily short volume (2017 on) and IBKR borrow fees; the per-stock
+  borrow estimate is `research/movers/crash_short_borrow.fee_model`. For short ideas, report net with the per-stock
+  estimate AND with the flat tier borrow; the gates use the more expensive of the two (the fee model is fitted on
+  today's fees, which can flatter or punish the past).
