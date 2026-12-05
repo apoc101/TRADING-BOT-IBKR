@@ -358,3 +358,35 @@ Dec 2025, worst fall -20%.
 
 OMH would have been covered at -10% to -50% instead of riding to -74%. With refill, last week was worse (-£140 at a 20% target), because the extra
 #2/#3 shorts were ARQQ (+51% against), BYND (+33%) and SCZM (+24%).
+
+## Trailing stop on 15-minute bars, biotech filter, biotech news cover (5 Dec, 7:10-7:20 PM)
+
+Shorts: the rank-1 name each day, no repeat shorts. Decision years 2022 to Nov 2025 (634 shorts, 501 without biotech).
+Code: crash_short_intraday.py, crash_short_biotech.py, crash_short_biocover.py, crash_short_biocover_april.py.
+
+**Trailing stop once in profit, checked on 15-minute bars.** It does not beat simply holding.
+
+| Exit | All names | No biotech |
+|---|---|---|
+| Cover at day 10 close | +2.65% | +3.95% |
+| Cover at day 5 close | +1.39% | +2.43% |
+| Arm at 30% profit, trail 15%, max 10 days (best trail) | +1.65% | +2.90% |
+| Arm at 20%, trail 15%, max 10 days (stated before the run) | +0.65% | +1.76% |
+| Arm at 10%, trail 10-15% | -0.1 to -0.3% | +0.4 to +1.0% |
+
+These collapses bounce 15-25% within a day on the way down, and the stops get hit on the bounces.
+
+**Excluding biotech/health names.**
+- Trade by trade, it improves every exit, and all four years are positive. Since Dec 2025: +8.6% vs +7.7% (day 5).
+- In the £2k account with a 5-day hold: +£467 vs +£226 from Jan 2023 to Nov 2025, worst fall -15% vs -20%, end
+  value £4,254 vs £4,022.
+- With a 10-day hold the account did worse (+£11 vs +£287): with only 5 slots, a different set of trades gets taken.
+- Last week it would have been -£36 instead of +£144: ARQQ and BYND came in instead of CUE and DRUG.
+- This idea was spotted after the fact, so it counts as its own trial.
+
+**Keeping biotechs but covering on positive trial or FDA headlines (April-Dec 2026 only, as 8-Ks lag the press release).**
+- Only 29 of the 279 top-3 shorts since April were biotech, and the rule fired 2-4 times:
+  - RGNX: positive Phase III topline at 5:32 PM. It would have cancelled a short that then lost 8%.
+  - CUE: FDA IND acceptance. It would have cut a 5.7% loss to 2.2%.
+- That is too few to measure. It makes sense as a hard safety rule, not as a source of profit.
+- Biotech shorts since April were profitable on average (+6% held 5 days), unlike 2022-25.
