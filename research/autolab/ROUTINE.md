@@ -44,3 +44,22 @@ Every 3 hours, every day (James, 5 Dec: keep testing until something passes). Ea
 Data timing: reuse the cached or shared price panel (`data.build_panel`, up to 7 days old). Download new bars,
 and any 5-minute intraday data, only outside US market hours (before 2:30 PM or after 9:15 PM UK on weekdays,
 any time at weekends): the paper bots share the Alpaca key and its 200-requests-a-minute limit.
+
+## Added 5 Dec 2026 (James's decisions that day)
+
+- **Cadence stays every 3 hours** (James overruled the audit's "3 rounds a day").
+- **Idea quality** (audit, approved): each new idea needs a stock-specific reason or new data behind it. No more
+  variants of "short a stretched small cap" or price-only dip longs. Pooled event books count as one idea.
+- **Idea inbox**: before choosing ideas, merge new lines from `/mnt/project-files/daily-review/autolab_inbox.jsonl`
+  (ids `W<date>-<n>`, from the weekly pattern study) into `ledger/idea_backlog.jsonl`, keeping the W id as the
+  source, and test them like any backlog item. Set their `status` when tested: that thread checks it every Saturday.
+- **Scenarios**: every test reports results by the fixed bands in `scenarios.py` (reports/scenarios.md). Read it
+  before choosing ideas. A conditional rule ("only when VIX is 30+") must be written down before testing, is its
+  own idea in the luck bar and must pass the walk-forward. Never pick the band after seeing the table.
+- **Price data**: `build_panel()` now appends new days by itself (2-3 minutes, at most every 3 hours, never while
+  the US market is open) and re-downloads only stocks whose adjusted history changed. A full download happens
+  once a month. Only the newest panel set is kept in project files. `extended.build()` tops up the same way.
+- **Mirror**: `run.py` mirrors the ledger to project files at the end; if you edit `shadow.json` or the backlog by
+  hand after the run, call `controls.mirror_ledger()` again before finishing (other threads read the mirror).
+- **Proposals**: `smallcap_fade_short_book` (small) is PROPOSE since 5 Dec; James has not approved anything.
+  Never re-run it or its parts.
