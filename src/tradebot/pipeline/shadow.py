@@ -101,15 +101,35 @@ def plan(reg: dict | None = None) -> list[dict]:
 
 # ---------- data ----------
 def panel(now: pd.Timestamp, extra: set[str] = frozenset()) -> tuple[dict, set[str]]:
-    """Daily bars for every active US common stock (plus `extra`): adjusted OHLCV and the raw close."""
+    """Daily bars for every active US common stock (plus `extra`): adjusted OHLCV and the raw close.
+
+    Kept on the runner's disk for 3 hours, so the news tracker step after this one reuses the same download."""
     _research_path()
+    import pickle
+    import time
+
     import data as ad                                          # research/autolab/data.py
 
+    cache = ad.CACHE / "live_panel.pkl"
+    if cache.exists() and time.time() - cache.stat().st_mtime < 3 * 3600:
+        p, funds, have = pickle.loads(cache.read_bytes())
+        if set(extra) <= have:
+            return p, funds
+    p, funds = _download(now, extra, ad)
+    try:
+        ad.CACHE.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(pickle.dumps((p, funds, set(p["close"].columns))))
+    except OSError:
+        pass
+    return p, funds
+
+
+def _download(now: pd.Timestamp, extra: set[str], ad, days: int = LOOKBACK_DAYS) -> tuple[dict, set[str]]:
     ad.symbols()                                               # refreshes ~/.cache/autolab/assets.json (2 requests)
     assets = json.loads((ad.CACHE / "assets.json").read_text())
     active = {a["symbol"] for a in assets if a.get("status") == "active"}
     syms = sorted((set(ad.symbols()) & active) | set(extra))
-    start = (now - pd.Timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%dT00:00:00Z")
+    start = (now - pd.Timedelta(days=days)).strftime("%Y-%m-%dT00:00:00Z")
     end = (now - pd.Timedelta(minutes=16)).strftime("%Y-%m-%dT%H:%M:%SZ")     # free feed: SIP needs 15 minutes
     chunks = [syms[i:i + 100] for i in range(0, len(syms), 100)]
     from concurrent.futures import ThreadPoolExecutor

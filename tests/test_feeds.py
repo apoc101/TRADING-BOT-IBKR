@@ -46,3 +46,14 @@ def test_odd_shapes_never_break(tmp_path):
     w.mkdir(parents=True)
     (w / "latest.json").write_text(json.dumps({"week": None, "by_tag": [1, "x", {"q": 1}], "breadth": "n/a"}))
     assert feeds.daily_report_lines(feeds.daily_review(tmp_path))
+
+
+def test_news_tracker_feed(tmp_path):
+    (tmp_path / "analysis").mkdir()
+    (tmp_path / "analysis" / "news_tracker.json").write_text(json.dumps({"as_of": "2026-12-07", "events": 1000, "since": "2026-04-29",
+        "types": [{"tag": "offering", "events": 300, "x_gap_mean": -1.0, "x_day_mean": -1.3, "x_d1_mean": -0.5, "x_d5_mean": -1.7}],
+        "standouts": [{"tag": "offering", "trait": "size", "band": "under $300m", "measure": "x_d5", "events": 821,
+                       "shrunk": -5.41, "tag_mean": -1.59}]}))
+    r = feeds.news_tracker_review(tmp_path)
+    assert "under $300m" in feeds.news_tracker_headlines(r)[0]
+    assert "offering" in "\n".join(feeds.news_tracker_report_lines(r))

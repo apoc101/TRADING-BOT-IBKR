@@ -1,10 +1,11 @@
-"""Two more inputs to the nightly review. Both are suggestions only and never change a rule.
+"""More inputs to the nightly review. All are suggestions only and never change a rule.
 
 shadow_review: the shadow strategies (src/tradebot/pipeline/shadow.py, paper-log shadow/latest.json).
   These are research near misses followed forward on live data, with no orders.
 daily_review: the "Review strategies against live daily data" loop (paper-log daily_review/). James asked
   on 5 Dec 2026 for its weekly report to be in the pipeline (email later). It has weekly/latest.json with
   the week's patterns and nightly/latest.json with near-miss signals.
+news_tracker_review: how stocks move after each kind of news (tradebot.newslab.tracker, analysis/news_tracker.json).
 """
 from __future__ import annotations
 
@@ -172,4 +173,46 @@ def daily_report_lines(r: dict | None) -> list[str]:
                   f"{_short(n.get('open'))} open, {_short(n.get('live_closed_trades_total'))} closed in total."]
     if r.get("ideas_sent_to_research"):
         L += ["", f"Ideas sent to the research loop so far: {r['ideas_sent_to_research']}."]
+    return L
+
+
+# ---------- news-type tracker ----------
+def news_tracker_review(state: Path) -> dict | None:
+    s = _load(Path(state) / "analysis" / "news_tracker.json")
+    if not s or not isinstance(s, dict):
+        return None
+    return {"as_of": s.get("as_of"), "events": s.get("events"), "since": s.get("since"),
+            "types": (s.get("types") or [])[:20], "standouts": (s.get("standouts") or [])[:10],
+            "sent_to_research": s.get("sent_to_research") or []}
+
+
+def news_tracker_headlines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    out = []
+    if r.get("sent_to_research"):
+        out.append("NEWS TRACKER: patterns strong over several months sent to the research loop to be tested: "
+                   + ", ".join(r["sent_to_research"]))
+    if not r.get("standouts"):
+        return out
+    top = r["standouts"][:3]
+    return out + ["NEWS TRACKER (descriptive): biggest differences within a news type: "
+            + "; ".join(f"{c['tag']}, {c['trait']} {c['band']}: {c['shrunk']:+.1f}% {c['measure'].replace('x_', '')} vs "
+                        f"{c['tag_mean']:+.1f}% for the type ({c['events']} events)" for c in top)]
+
+
+def news_tracker_report_lines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    L = ["## News-type tracker (how stocks move after each kind of news; descriptive)", "",
+         f"{r.get('events') or 0:,} stock-days with news since {r.get('since')}, excess over SPY. "
+         "Full tables: analysis/news_tracker.md.", "",
+         "| Tag | Events | Gap at open | First day | Next day | 5 days |", "|---|---|---|---|---|---|"]
+    for t in r["types"][:12]:
+        L.append(f"| {t.get('tag')} | {t.get('events')} | {_f(t.get('x_gap_mean'))} | {_f(t.get('x_day_mean'))} | "
+                 f"{_f(t.get('x_d1_mean'))} | {_f(t.get('x_d5_mean'))} |")
+    if r["standouts"]:
+        L += ["", "Biggest differences within a type (30+ events, shrunk toward the type average):", ""]
+        L += [f"- {c['tag']}, {c['trait']} {c['band']}: {c['shrunk']:+.2f}% ({c['measure']}) vs {c['tag_mean']:+.2f}% "
+              f"for the type, {c['events']} events" for c in r["standouts"][:8]]
     return L

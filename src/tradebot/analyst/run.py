@@ -250,6 +250,8 @@ def report(a: dict) -> str:
         out += [""] + feeds.shadow_report_lines(a["shadow_strategies"])
     if a.get("daily_review"):
         out += [""] + feeds.daily_report_lines(a["daily_review"])
+    if a.get("news_tracker"):
+        out += [""] + feeds.news_tracker_report_lines(a["news_tracker"])
     out += ["", f"## Signal ledger: {led['total']} reclaim signals recorded over {led.get('days', 0)} days", "",
             "Every reclaim at any score, replayed with the bot's exits and costs, next to a random stock bought at the same time.", ""]
     if led["today"]:
@@ -383,9 +385,10 @@ def main() -> int:
     out["research"] = research.review(state)                            # the nightly research loop (research/autolab)
     out["shadow_strategies"] = feeds.shadow_review(state)               # research near misses on live data (pipeline/shadow.py)
     out["daily_review"] = feeds.daily_review(state)                     # weekly patterns loop (daily_review/ on the paper log)
+    out["news_tracker"] = feeds.news_tracker_review(state)              # news-type tracker (tradebot.newslab.tracker)
     out["headlines"] = (headlines(out) + [f"PIPELINE: {x}" for x in out["pipeline"]["suggestions"]]
                         + research.headlines(out["research"]) + feeds.shadow_headlines(out["shadow_strategies"])
-                        + feeds.daily_headlines(out["daily_review"]) + notes)
+                        + feeds.daily_headlines(out["daily_review"]) + feeds.news_tracker_headlines(out["news_tracker"]) + notes)
     out["proposals"] = update_proposals(state, out)
     text = report(out)
     (state / "analysis" / "latest.json").write_text(json.dumps(out, indent=1, default=str))
