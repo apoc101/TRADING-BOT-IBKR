@@ -370,13 +370,20 @@
   "first_deposit": "2027-01",
   "carry_in": false,
   "require_borrow": true,
-  "confidence": {"min_expected_pct": 3.0, "min_past_trades": 20, "max_borrow_fee_pct": 25.0, "high_stake_pct": 10.0, "note": "James, 6 Dec 2026 22:12 UK: bigger positions only in the right conditions and on the bot's confidence; RECORD the confidence stake beside the flat 5% stake and adopt it once the research loop has tested it. These thresholds are starting guesses."},
+  "confidence": {
+   "min_expected_pct": 3.0,
+   "min_past_trades": 20,
+   "max_borrow_fee_pct": 25.0,
+   "high_stake_pct": 10.0,
+   "note": "James, 6 Dec 2026 22:12 UK: bigger positions only in the right conditions and on the bot's confidence; RECORD the confidence stake beside the flat 5% stake and adopt it once the research loop has tested it. These thresholds are starting guesses."
+  },
   "require_borrow_decision": "James, 6 Dec 2026 21:20 UK: for now the account skips a short that IBKR's public lending list shows no shares for, and flags that it was skipped. The all-signals record still keeps the pick, flagged. Unknown (list not read, or stock outside the nightly list) is not skipped. Set to false to take every pick.",
   "carry_in_decision": "James, 6 Dec 2026 16:57 UK: start the account EMPTY. It opens with no positions and takes live picks from Monday 7 Dec (up to 3 a day until 5 are open). The 27-position full record is unchanged. The five stake_gbp positions below are kept only as a record of the other option.",
   "carry_in_note": "The 5 positions the capped switcher account held at the 4 Dec close are carried in at GBP 100 each (5% of GBP 2,000), valued at that close: the account counts their result from the 4 Dec close, not from their entry. Set carry_in to false to start the account empty.",
   "source": "research loop, project files autolab/switcher/forward_start_account_2026-12-04.json (6 Dec 2026, after its one-day timing fix: FLXS and JJSF in, ABX and SMMT out)",
   "usd_per_gbp": 1.27,
   "fees_note": "Closed results use the research trade size ($500). The account charges the extra IBKR Tiered fees of its real stake on top (the $0.35 minimum per order is about 0.6% a round trip at GBP 100). usd_per_gbp is an assumed rate used only for that.",
-  "account_type": "margin (James, 6 Dec 2026: assume a GBP 2,000 margin account). At 5% a position it never borrows cash, so no margin interest; shorts pay borrow."
+  "account_type": "margin (James, 6 Dec 2026: assume a GBP 2,000 margin account). At 5% a position it never borrows cash, so no margin interest; shorts pay borrow.",
+  "skip_if_borrow_costs_more_than_edge": true
  }
 }

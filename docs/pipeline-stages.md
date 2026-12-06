@@ -206,3 +206,15 @@ and it passes on both the old and the new code.
 - A live SEC filings feed (Form 4 insider trades, 8-K items, shares outstanding) so the news shadow
   strategies can run.
 - Condition features (trend, volatility, breadth, news tone) logged each pass, then the allocator.
+- **Live borrow figures (6 Dec 2026).** At 2:01 PM UK the pre-market step asks the crawler's `/api/bot/borrow` (IBKR's
+  public lending list, copied about hourly) for the day's short picks and spare signals, and lays the answer over the
+  nightly list in `shadow/switch_borrow.json`. If the crawler is down, not set up, or its copy is over six hours old, the
+  nightly list decides as before. Each pick records `borrow_source` (`crawler` or `nightly`) and `borrow_as_of`. The
+  after-close step and "Strategy switcher (run now)" do the same for the provisional picks, so the page shows IBKR's fee,
+  shares and the data's age before the picks are fixed. Share classes are spelled one way ("BRK B" = "BRK.B").
+- **Borrow-fee skip.** The account passes on a short when IBKR's fee above the flat rate the tests assumed, over the
+  hold (calendar days), is at least the expected gain (`account.skip_if_borrow_costs_more_than_edge`). The pick stays in
+  the all-signals record with the reason, and the next spare signal may stand in, as for a stock with no shares.
+- **Crawler fields stored, used by no rule.** `crawler/latest.json` gains `corporate_actions` (every 3 hours) and
+  `borrow_changes` (hourly; also appended once each to `crawler/borrow_changes.jsonl`). The crawler smoke test checks the
+  three new endpoints against `worker/BOT_API.md`.

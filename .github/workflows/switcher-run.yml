@@ -38,6 +38,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
         run: |
           set -o pipefail          # without it a crash is hidden by tee and the run shows green
           python -m tradebot.pipeline.switcher --state paper-log | tee -a "$GITHUB_STEP_SUMMARY"
