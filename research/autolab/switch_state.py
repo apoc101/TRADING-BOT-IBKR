@@ -27,7 +27,9 @@ def _confidence(e, n, sd) -> dict | None:
     return {"expected_net": round(e, 4), "past_trades": int(n), "spread": None if sd is None else round(sd, 4),
             "lower_bound": None if lower is None else round(lower, 4),
             "stake_expected_gain": round(min(max(0.05 * e / 0.02, 0.025), 0.10), 4),
-            "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"}
+            "stake_with_evidence_floor": round(min(max(0.05 * e / 0.02, 0.025), 0.10 if n >= 20 else 0.05), 4),
+            "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: "
+                          "the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"}
 
 
 def build(mkt) -> dict:
