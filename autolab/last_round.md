@@ -1,29 +1,28 @@
 # Research loop round, 2026-12-06
 
-Project-wide count: 258 ideas and about 29,250 settings tested (101 ideas / 1684 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 259 ideas and about 29,256 settings tested (102 ideas / 1690 settings by this loop, 89 / 872 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| strategy_switch_v5 | main | PROPOSE | 2612 | +2.32% | -0.32% | 0.98 | +0.61% | - |
+| strategy_switch_v6 | main | FAIL | 2436 | +2.19% | -0.29% | 0.90 | +0.42% | could be luck (deflated Sharpe) |
 
 ## Detail
 
-### strategy_switch_v5 (main): PROPOSE
-James 6 Dec 17:00: 'does it take market conditions into account when selling?' v1 uses conditions only to open trades; each then runs its fixed hold. v5 = v1 plus a condition-aware exit, stated before the run: close an open trade at the close of the first later day whose market condition (VIX band, S&P trend, movers) switches its strategy off, either always ('all') or only if the trade is losing then ('losing'). Reason: a strategy that only pays in some conditions should not be held through the ones where it loses. Max 3 trades a day. One idea; shorts need margin.
+### strategy_switch_v6 (main): FAIL
+James 6 Dec 17:41: should picks be checked again at the open in case the pre-market picture has changed? v6 = v1 plus an open check, stated before the run: the day's picks are fixed before the open; a pick is skipped (not replaced) if the stock opens gapped 5% or 10%+ from the prior close in the trade's favour (the move has already happened), against it (something changed overnight), or either way. Borrow and halts cannot be tested on history. One idea.
 
-By test year (trades, net/trade): 2021: 530 / +0.66%, 2022: 511 / +1.47%, 2023: 441 / +3.02%, 2024: 547 / +3.24%, 2025: 583 / +3.18%
-3-slot ~£1k account: +37.4%/yr, +0.61%/week, worst fall -73%, 288 trades taken.
-Locked final year (2025-12-01 to 2026-12-04): 577 trades, +3.04% net/trade.
+By test year (trades, net/trade): 2021: 402 / +0.01%, 2022: 509 / +0.42%, 2023: 434 / +3.73%, 2024: 534 / +3.49%, 2025: 557 / +2.94%
+3-slot ~£1k account: +24.5%/yr, +0.42%/week, worst fall -65%, 231 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +2.31% (475) · normal: +2.57% (956) · hot: +1.66% (1116) |
-| 20%+ movers (group heat) | cold: +1.64% (772) · normal: +3.08% (1174) · hot: +1.78% (666) |
-| Movers following through | fading: +3.14% (1328) · running: +1.48% (1284) |
-| VIX | <20: +2.91% (1589) · 20-30: +0.93% (879) · 30+: +4.31% (144) |
-| S&P trend | up: +2.51% (2077) · down: +1.59% (535) |
-| S&P volatility vs normal | quiet: +2.34% (943) · normal: +2.28% (1332) · stormy: +2.46% (337) |
+| Stock's own volatility | calm: +2.56% (434) · normal: +2.70% (906) · hot: +1.23% (1041) |
+| 20%+ movers (group heat) | cold: +1.31% (756) · normal: +2.91% (1072) · hot: +2.01% (608) |
+| Movers following through | fading: +2.78% (1229) · running: +1.59% (1207) |
+| VIX | <20: +2.85% (1486) · 20-30: +0.65% (807) · 30+: +4.07% (143) |
+| S&P trend | up: +2.52% (1906) · down: +1.00% (530) |
+| S&P volatility vs normal | quiet: +2.56% (844) · normal: +2.03% (1261) · stormy: +1.88% (331) |

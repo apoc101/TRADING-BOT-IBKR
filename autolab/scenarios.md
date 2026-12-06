@@ -13,6 +13,7 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 - strategy_switch_book (main, PROPOSE): vix 20-30 +0.73% (879), spy_trend down +1.11% (535), spy_vol stormy +1.74% (337), movers hot +1.63% (666)
 - strategy_switch_book (small, PROPOSE): vix 20-30 +0.73% (879), spy_trend down +1.11% (535), spy_vol stormy +1.74% (337), movers hot +1.63% (666)
 - strategy_switch_v4 (small, FAIL): vix 20-30 +0.72% (844), spy_trend down +1.57% (502), spy_vol stormy +2.14% (331), movers hot +1.07% (610)
+- strategy_switch_v6 (main, FAIL): vix 20-30 +0.65% (807), spy_trend down +1.00% (530), spy_vol stormy +1.88% (331), movers hot +2.01% (608)
 - strategy_switch_v2 (main, PROPOSE): vix 20-30 +0.63% (795), spy_trend down +1.19% (461), spy_vol stormy +1.56% (321), movers hot +1.43% (659)
 - strategy_switch_v2 (small, PROPOSE): vix 20-30 +0.63% (795), spy_trend down +1.19% (461), spy_vol stormy +1.56% (321), movers hot +1.43% (659)
 - insider_buyback_book_long (main, FAIL): vix 20-30 +0.61% (1072), spy_trend down +1.68% (808), spy_vol stormy +1.61% (558), movers hot +1.65% (753)
@@ -248,6 +249,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: +2.96% (1589) · 20-30: +0.73% (879) · 30+: +4.05% (144) |
 | S&P trend | up: +2.57% (2077) · down: +1.11% (535) |
 | S&P volatility vs normal | quiet: +2.70% (943) · normal: +2.10% (1332) · stormy: +1.74% (337) |
+
+### strategy_switch_v6 (main): FAIL, +2.19% over 2436 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +2.56% (434) · normal: +2.70% (906) · hot: +1.23% (1041) |
+| 20%+ movers (group heat) | cold: +1.31% (756) · normal: +2.91% (1072) · hot: +2.01% (608) |
+| Movers following through | fading: +2.78% (1229) · running: +1.59% (1207) |
+| VIX | <20: +2.85% (1486) · 20-30: +0.65% (807) · 30+: +4.07% (143) |
+| S&P trend | up: +2.52% (1906) · down: +1.00% (530) |
+| S&P volatility vs normal | quiet: +2.56% (844) · normal: +2.03% (1261) · stormy: +1.88% (331) |
 
 ### lockup_short (main): FAIL, +2.06% over 148 trades
 

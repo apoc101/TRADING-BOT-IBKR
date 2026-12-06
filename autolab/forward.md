@@ -94,6 +94,7 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | strategy_switch_v4 | main | 2026-12-06 | +1.83% | 0 | n/a | 0 | - | - |
 | strategy_switch_v4 | small | 2026-12-06 | +1.98% | 0 | n/a | 0 | - | - |
 | strategy_switch_v5 | main | 2026-12-06 | +2.32% | 0 | n/a | 0 | - | - |
+| strategy_switch_v6 | main | 2026-12-06 | +2.19% | 0 | n/a | 0 | - | - |
 | tax_loss_rebound_long | main | 2026-12-05 | +0.52% | 0 | n/a | 0 | - | - |
 | tax_loss_rebound_long | small | 2026-12-05 | -0.05% | 0 | n/a | 0 | - | - |
 | theme_laggard_long | main | 2026-12-06 | -0.78% | 0 | n/a | 0 | - | - |
