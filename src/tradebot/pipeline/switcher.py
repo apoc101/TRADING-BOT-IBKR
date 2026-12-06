@@ -52,7 +52,7 @@ TEXT_COLS = ("signal_date", "symbol", "side", "part", "tier", "params", "cell", 
              "account_why", "substitute_for")
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
-    "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
+    "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
     "insider_buyback_book_long": "needs a live SEC insider filings feed",
 }
 DEFAULT_BORROW = {"main": 0.03, "small": 0.10}

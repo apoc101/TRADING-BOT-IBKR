@@ -143,6 +143,31 @@ candidate (every signal from a switched-on strategy, not only the top 3; never t
 A missing price is left blank, never guessed. The research loop reads this file to compare "would have swapped or
 skipped" with what version 1 did; any rule that comes out of it is a new trial for its gates.
 
+### Pre-market gap fade list (added 6 Dec 2026, records only, under cross-check)
+
+The switcher part `ext_volume_gap_fade_short` shorts a stock that is gapping up before the open on extreme
+out-of-hours volume. It is decided at 09:00 New York from pre-market data, so the nightly step cannot make its
+picks. `pipeline/extfade.py` builds the bot's own list in two steps:
+
+1. **Nightly** (`save_universe`): every stock in the two size tiers at the close, with its 14-session average
+   volume in unadjusted shares and its raw close, goes to `shadow/switch_extfade_universe.json`.
+2. **Pre-market, the pass from 09:15 New York** (`scan`): 15-minute consolidated bars (raw prices) for those stocks
+   from 17:00 the evening before to 09:00. The free data plan holds consolidated bars back 15 minutes, so the
+   08:45 bar is first available at 09:15. Out-of-hours volume (evening bars 17:00 to 19:59 plus today's 04:00 to
+   08:59; the 16:00 hour is left out because it carries closing-auction prints) as a share of average volume, and
+   the last pre-market price against the previous close, are checked against the research loop's settings for the
+   tier. The list goes to `shadow/switch_extfade.json` (`signals`, a `near` watch list, the settings used) with one
+   line a day in `shadow/switch_extfade_log.csv`. TJX and the other excluded symbols are never fetched.
+
+It adds **no picks**: the day's picks are fixed at 09:01 and this list is made after that. Each night `compare`
+sets the list beside the research loop's own for the same day (`ext_signals` in `autolab/switch_today.json`, once
+it publishes one) and appends to `shadow/switch_extfade_check.csv`. Replayed against the research loop's stored
+features for past sessions, the two lists matched (see the pull request). The part is switched on only after the
+live lists have agreed for several days, and that needs a second pick step at 09:16.
+
+One known difference that cannot be seen at 09:15: the research rule drops a stock with no open, or whose open is
+more than 50% away from the pre-market price.
+
 ### Borrow check and kept history (pre-Monday audit, 6 Dec 2026)
 
 James, 6 Dec 2026: for now the account skips a short that IBKR cannot lend, and flags that it skipped it.
