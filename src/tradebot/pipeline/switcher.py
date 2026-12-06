@@ -1,0 +1,584 @@
+"""Strategy switcher, forward test. Records only: it never places an order.
+
+James, 6 Dec 2026: run the research loop's strategy switcher (research/autolab/switchbook.py,
+`strategy_switch_book`) in real time across the bots, fully in the loop. The switcher holds a pool of
+already-tested strategies ("parts"). Each is switched ON only in market conditions where it paid on
+earlier data. Each day it takes at most 3 new trades, the ones with the best expected result, one per stock.
+
+Who does what:
+- The research loop publishes paper-log autolab/switch_today.json every round: the market conditions the
+  next session opens in, and for each part its settings, whether it is on, and its expected net per trade.
+- NIGHTLY, after the close (post-day analysis, with the shadow strategies): `nightly()` downloads about
+  480 sessions of daily bars for liquid stocks, runs each part's own research signal code on them, and
+  stores today's candidates in shadow/switch_candidates.json. It also scores earlier picks whose holding
+  period has ended, with the research simulator (next-open entry, IBKR Tiered fees, spread, borrow).
+- PRE-MARKET, 09:00-09:29 New York (the paper trader's pre-market pass): `finalize()` takes the candidates
+  from parts that are on, ranks them by expected net, keeps one per stock and the top 3, and records them
+  in days/<date>/setups.jsonl and shadow/switch_setups.csv. If no pre-market pass runs, that day has no
+  picks: nothing is filled in afterwards.
+
+Parts the bot cannot compute yet (they need a model or data the nightly step doesn't have) are taken from
+the research loop's own `signals` list when its file is for the same session, otherwise shown as not wired.
+Output for the dashboard and the reviewer: shadow/switch.json.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from tradebot.config import load_rulebook
+from tradebot.pipeline import decide, setups, shadow
+
+NAME = "strategy_switch_book"
+NY = "America/New_York"
+LONG_DAYS = 700                 # calendar days of history: the 1-year-high idea looks back ~380 sessions
+MIN_DOLLAR_VOL, MIN_PRICE = 1e6, 3.0      # the loosest universe any part uses (reverse split: $1m+/day, $3+)
+CHAIN_SESSIONS = 100            # how far back the "one open trade per stock" chain is rebuilt
+FUTURE_DAYS = 45                # session dates added ahead, so month-end and year-end ideas know the calendar
+MAX_AGE_DAYS = 5                # candidates older than this are never finalised
+COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expected_net_pct", "cell", "source",
+        "easy_to_borrow", "borrow_per_year", "status", "entry_date", "days", "gross_pct", "net_pct", "scored_on",
+        "account", "stake_gbp"]
+NOT_WIRED = {
+    "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
+    "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
+    "squeeze_short_live_rule": "the live squeeze bot's own entries; not linked yet",
+    "insider_buyback_book_long": "needs a live SEC insider filings feed",
+}
+DEFAULT_BORROW = {"main": 0.03, "small": 0.10}
+
+
+# ---------- inputs ----------
+def read_switch(state: Path) -> dict | None:
+    """The research loop's switch table (autolab/switch_today.json), or None if it isn't there or is malformed."""
+    try:
+        d = json.loads((Path(state) / "autolab" / "switch_today.json").read_text())
+    except (OSError, ValueError):
+        return None
+    return d if isinstance(d, dict) and isinstance(d.get("strategies"), list) else None
+
+
+def fetch_bars(symbols: list[str], start: str, end: str, adjustment: str, headers: dict, tries: int = 10) -> dict:
+    """Daily bars for up to 100 symbols. Unlike autolab's fetch, a request that keeps failing raises: a silent
+    gap would look like "no signal"."""
+    import time
+
+    import requests
+    got: dict = {s: [] for s in symbols}
+    tok = None
+    while True:
+        p = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start, "end": end, "adjustment": adjustment,
+             "feed": "sip", "limit": 10000}
+        if tok:
+            p["page_token"] = tok
+        d = None
+        for i in range(tries):
+            try:
+                r = requests.get("https://data.alpaca.markets/v2/stocks/bars", params=p, headers=headers, timeout=60)
+                if r.status_code == 200:
+                    d = r.json()
+                    break
+            except requests.RequestException:
+                pass
+            time.sleep(min(3 + 2 * i, 15))
+        if d is None:
+            raise RuntimeError("Alpaca daily bars kept failing")
+        for s, bars in (d.get("bars") or {}).items():
+            got[s] += [(b["t"][:10], b["o"], b["h"], b["l"], b["c"], b["v"]) for b in bars]
+        tok = d.get("next_page_token")
+        if not tok:
+            break
+    return {s: (np.array([b[0] for b in v], dtype="datetime64[D]"), np.array([b[1:] for b in v], dtype="float32"))
+            for s, v in got.items() if v}
+
+
+def liquid(p: dict) -> list[str]:
+    """Stocks any part could trade today: 20-day median traded value $1m+ and a raw price of $3+ (plus SPY)."""
+    dv = (p["close"] * p["volume"]).rolling(20, min_periods=15).median().iloc[-1]
+    ok = (dv >= MIN_DOLLAR_VOL) & (p["rclose"].iloc[-1] >= MIN_PRICE)
+    return sorted(set(ok[ok].index) | {"SPY"})
+
+
+def long_panel(now: pd.Timestamp, symbols: list[str]) -> dict:
+    """About 480 sessions of daily bars (adjusted, plus the raw close) for `symbols`."""
+    from concurrent.futures import ThreadPoolExecutor
+    shadow._research_path()
+    import data as ad
+    start = (now - pd.Timedelta(days=LONG_DAYS)).strftime("%Y-%m-%dT00:00:00Z")
+    end = (now - pd.Timedelta(minutes=16)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    chunks = [symbols[i:i + 100] for i in range(0, len(symbols), 100)]
+    got = {}
+    for adj in ("all", "raw"):
+        bars: dict = {}
+        with ThreadPoolExecutor(4) as ex:
+            for g in ex.map(lambda c: fetch_bars(c, start, end, adj, ad._headers()), chunks):
+                bars.update(g)
+        got[adj] = bars
+    keep = sorted(set(got["all"]) & set(got["raw"]))
+    adj, raw = {s: got["all"][s] for s in keep}, {s: got["raw"][s] for s in keep}
+    p = {k: ad._wide(adj, i) for i, k in enumerate(("open", "high", "low", "close", "volume"), start=1)}
+    p["rclose"] = ad._wide(raw, 4).reindex(index=p["close"].index, columns=p["close"].columns)
+    return p
+
+
+def future_sessions(now: pd.Timestamp) -> list[pd.Timestamp]:
+    """Trading days after today, from Alpaca's calendar."""
+    import requests
+    shadow._research_path()
+    import data as ad
+    d0 = now.tz_convert(NY).date()
+    r = requests.get("https://paper-api.alpaca.markets/v2/calendar", headers=ad._headers(), timeout=30,
+                     params={"start": str(d0), "end": str(d0 + pd.Timedelta(days=FUTURE_DAYS))})
+    r.raise_for_status()
+    return [pd.Timestamp(x["date"]) for x in r.json() if pd.Timestamp(x["date"]).date() > d0]
+
+
+def with_future(p: dict, future: list[pd.Timestamp]) -> dict:
+    """The panel with empty rows for coming sessions. Signals for today are unchanged (every indicator looks
+    back), but ideas that fire "N days before month end / year end" can now see where those days fall."""
+    last = p["close"].index[-1]
+    idx = p["close"].index.append(pd.DatetimeIndex([d for d in future if d > last]))
+    return {k: v.reindex(idx) for k, v in p.items()}
+
+
+# ---------- nightly: candidates ----------
+def _rule(fam, name: str, tier: str, side: int, params: dict):
+    shadow._research_path()
+    from engine import Rule
+    if fam is not None and name not in NOT_WIRED:
+        return fam.rule(tier, params)
+    from families import SLIP
+    borrow = (getattr(fam, "borrow", None) or DEFAULT_BORROW).get(tier, 0.10) if side < 0 else 0.0
+    return Rule(side=side, hold=int(params.get("hold", 5)), stop=params.get("stop"), target=params.get("target"),
+                slip=SLIP.get(tier, 0.0015), borrow=borrow)
+
+
+def borrow_fees(symbols: set[str]) -> dict:
+    """Latest IBKR borrow fee per stock as a yearly fraction (0.25 = 25% a year), from the shared short-side data.
+    Best effort: an empty dict if the data can't be read."""
+    try:
+        from tradebot.data import shortdata
+        b = shortdata.borrow()
+        b = b[b["symbol"].isin(symbols)].sort_values("date").groupby("symbol")["fee"].last()
+        return {str(k): round(float(v) / 100, 4) for k, v in b.items() if pd.notna(v)}
+    except Exception:                                          # noqa: BLE001
+        return {}
+
+
+def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None) -> tuple[list[dict], list[dict]]:
+    """Run every part the bot can compute, at the research loop's settings, and keep today's new signals.
+
+    `mkt` includes future session rows; `today_idx` is the last real session. Mirrors the research pool: a part
+    never opens a second trade in a stock while its earlier one is still inside its holding period.
+    Returns (candidates, one status row per part)."""
+    shadow._research_path()
+    from engine import HOLDOUT_START, events
+    day = mkt.dates[today_idx]
+    year_start = HOLDOUT_START if day.year == HOLDOUT_START.year + 1 else pd.Timestamp(f"{day.year}-01-01")
+    lo = max(year_start, mkt.dates[max(today_idx - CHAIN_SESSIONS, 0)])
+    hi = mkt.dates[today_idx + 2] if today_idx + 2 < mkt.T else day + pd.Timedelta(days=7)
+    cands, parts = [], []
+    for row in sw["strategies"]:
+        name, tier, p = row.get("strategy"), row.get("tier"), row.get("settings")
+        st = {"strategy": name, "tier": tier, "side": row.get("side"), "wired": "bot", "why": None, "candidates": []}
+        parts.append(st)
+        fam = shadow.family("autolab", name)
+        if name in NOT_WIRED or fam is None or getattr(fam, "signal", None) is None:
+            st["wired"] = "not wired"
+            st["why"] = NOT_WIRED.get(name) or ("research code is not on main yet" if fam is None else "uses its own simulator")
+            continue
+        if not isinstance(p, dict) or "hold" not in p:
+            st["wired"], st["why"] = "not wired", "no settings published"
+            continue
+        try:
+            rule = fam.rule(tier, p)
+            ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=lo, hi=hi)
+        except Exception as e:                                  # noqa: BLE001 - one part must not stop the others
+            st["wired"], st["why"] = "error", f"{type(e).__name__}: {e}"
+            continue
+        for n in ni[ti == today_idx]:
+            sym = str(mkt.cols[n])
+            st["candidates"].append(sym)
+            cands.append({"strategy": name, "tier": tier, "side": "short" if fam.side < 0 else "buy", "symbol": sym,
+                          "settings": p, "close": round(float(mkt.c[today_idx, n]), 4),
+                          "dollar_vol_m": round(float(mkt.dollar_vol.iloc[today_idx, n]) / 1e6, 2),
+                          "easy_to_borrow": None if borrow is None or fam.side > 0 else borrow.get(sym)})
+    return cands, parts
+
+
+# ---------- choosing the day's picks ----------
+def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
+    """Candidates from parts that are on, ranked by expected net, one per stock, top N.
+
+    Uses the research file's on/off table. If that file is for the same session as the candidates, its own
+    `signals` lists fill in the parts the bot can't compute, and are compared with the bot's for the rest."""
+    sig_day = cand_file["signal_date"]
+    out = {"signal_date": sig_day, "research_as_of": None if not sw else sw.get("as_of"), "conditions": None, "cell": None,
+           "stale_conditions": True, "max_new": 3, "picks": [], "skipped": [], "parts": [], "agreement": None}
+    if not sw:
+        out["note"] = "The research loop has not published its switch table, so no picks can be made."
+        return out
+    fresh = sw.get("as_of") == sig_day
+    out.update(conditions=sw.get("conditions"), cell=sw.get("cell"), stale_conditions=not fresh,
+               max_new=int((sw.get("rule") or {}).get("max_new_trades_a_day", 3)))
+    status = {(p["strategy"], p["tier"]): p for p in cand_file.get("parts", [])}
+    pool, same, checked = [], 0, 0
+    for row in sw["strategies"]:
+        key = (row.get("strategy"), row.get("tier"))
+        st = dict(status.get(key) or {"strategy": key[0], "tier": key[1], "side": row.get("side"), "wired": "not wired",
+                                      "why": "not in the bot's candidates", "candidates": []})
+        exp = row.get("expected_net")
+        st.update(on=bool(row.get("on")), expected_net_pct=None if exp is None else round(100 * float(exp), 2),
+                  past_trades=row.get("past_trades_in_these_conditions"), settings=row.get("settings"))
+        theirs = row.get("signals") if fresh and isinstance(row.get("signals"), list) else None
+        if st["wired"] == "bot":
+            mine = [c for c in cand_file["candidates"] if (c["strategy"], c["tier"]) == key]
+            if theirs is not None:
+                checked += 1
+                same += set(theirs) == {c["symbol"] for c in mine}
+                st["research_signals"] = sorted(theirs)
+        elif theirs is not None:                                # a part only the research loop can compute today
+            side = "short" if str(row.get("side")).startswith("short") else "buy"
+            mine = [{"strategy": key[0], "tier": key[1], "side": side, "symbol": str(s), "settings": row.get("settings"),
+                     "easy_to_borrow": None} for s in theirs]
+            st.update(wired="research", why=None, candidates=sorted(map(str, theirs)))
+        else:
+            mine = []
+        out["parts"].append(st)
+        if st["on"] and exp is not None:
+            flat = float(row.get("borrow_flat_per_year") or 0.0)
+            pool += [{**c, "expected_net_pct": st["expected_net_pct"],
+                      "borrow_flat_per_year": flat if c["side"] == "short" else 0.0,
+                      "source": "research" if st["wired"] == "research" else "bot"} for c in mine]
+    out["agreement"] = None if not checked else {"parts_checked": checked, "same": int(same)}
+    pool.sort(key=lambda c: (-c["expected_net_pct"], c["strategy"], c["tier"], c["symbol"]))
+    seen = set()
+    for c in pool:
+        if c["symbol"] in seen:
+            continue
+        seen.add(c["symbol"])
+        why = decide.excluded(c["symbol"], rules)
+        if why:
+            out["skipped"].append({**c, "why": why})
+        elif len(out["picks"]) < out["max_new"]:
+            out["picks"].append({**c, "rank": len(out["picks"]) + 1})
+    out["parts"].sort(key=lambda s: (not s["on"], -(s["expected_net_pct"] if s["expected_net_pct"] is not None else -1e9)))
+    return out
+
+
+# ---------- scoring and the record ----------
+START_FILE = Path(__file__).resolve().parents[3] / "config" / "switcher_start.json"
+
+
+def starting_book() -> pd.DataFrame:
+    """The positions the switcher already held when the forward test began (James, 6 Dec 2026: start from the
+    book it would hold now, not from empty). Entered before the test, so marked source "start"."""
+    try:
+        d = json.loads(START_FILE.read_text())
+    except (OSError, ValueError):
+        return pd.DataFrame(columns=COLS)
+    rows = [{"signal_date": r["signal_date"], "symbol": r["symbol"], "side": r["side"], "part": r["part"], "tier": r["tier"],
+             "params": json.dumps({"hold": r["hold"], "stop": r.get("stop")}), "expected_net_pct": r.get("expected_net_pct"),
+             "source": "start", "borrow_per_year": r.get("borrow_per_year"), "status": "open", "entry_date": r["entry_date"],
+             "account": r.get("stake_gbp") is not None, "stake_gbp": r.get("stake_gbp")}
+            for r in d.get("positions", [])]
+    return pd.DataFrame(rows).reindex(columns=COLS)
+
+
+def _ledger(state: Path) -> pd.DataFrame:
+    f = Path(state) / "shadow" / "switch_setups.csv"
+    if f.exists():
+        return pd.read_csv(f, dtype={"symbol": str, "signal_date": str, "entry_date": str, "scored_on": str, "status": str,
+                                     "source": str, "part": str, "tier": str, "side": str})
+    return starting_book()
+
+
+def score(mkt, led: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
+    """Mark every open pick with the research simulator (next-open entry, stop, exit at the close of the last
+    holding day, IBKR Tiered fees, spread, borrow). Returns the ledger with finished picks closed, and the open book."""
+    shadow._research_path()
+    from engine import Rule, simulate
+    from families import SLIP
+    col = {s: i for i, s in enumerate(mkt.cols)}
+    today = str(mkt.dates[-1].date())
+    led, book = led.copy(), []
+    for i, r in led[led["status"] == "open"].iterrows():
+        d = pd.Timestamp(r["signal_date"])
+        ti = int(mkt.dates.searchsorted(d))
+        if r["symbol"] not in col or ti >= mkt.T or mkt.dates[ti] != d:
+            book.append({"symbol": r["symbol"], "side": r["side"], "part": r["part"], "tier": r["tier"], "source": r["source"],
+                         "entry_date": r["entry_date"] if isinstance(r["entry_date"], str) else None, "note": "no price data"})
+            continue
+        params = json.loads(r["params"])
+        side = -1 if r["side"] == "short" else 1
+        fam = shadow.family("autolab", r["part"])
+        try:
+            rule = replace(fam.rule(r["tier"], params), hold=int(params["hold"]), stop=params.get("stop"))
+        except Exception:                                       # noqa: BLE001 - a part the bot has no code or settings for
+            rule = Rule(side=side, hold=int(params.get("hold", 5)), stop=params.get("stop"), target=params.get("target"),
+                        slip=SLIP.get(r["tier"], 0.0015), borrow=DEFAULT_BORROW.get(r["tier"], 0.10) if side < 0 else 0.0)
+        b = pd.to_numeric(r.get("borrow_per_year"), errors="coerce")
+        if side < 0 and pd.notna(b) and b > rule.borrow:        # the dearer of the family rate, the flat rate and the fee
+            rule = replace(rule, borrow=float(b))
+        seen = mkt.T - 1 - ti                                   # sessions of data since the entry day, inclusive
+        row = {"symbol": r["symbol"], "side": r["side"], "part": r["part"], "tier": r["tier"], "source": r["source"],
+               "expected_net_pct": None if pd.isna(r["expected_net_pct"]) else float(r["expected_net_pct"]),
+               "hold": rule.hold, "stop_pct": None if not rule.stop else round(100 * rule.stop, 1),
+               "account": _is_acct(r.get("account")), "stake_gbp": None if pd.isna(r.get("stake_gbp")) else float(r["stake_gbp"])}
+        if seen < 1:
+            book.append({**row, "entry_date": None, "note": "enters at the next open"})
+            continue
+        n = col[r["symbol"]]
+        tr = simulate(mkt, np.array([ti]), np.array([n]), rule)
+        if tr.empty:
+            led.loc[i, ["status", "scored_on"]] = ["not entered", today]
+            continue
+        t = tr.iloc[0]
+        entry_date = str(pd.Timestamp(t["entry_date"]).date())
+        if seen >= rule.hold or int(t["days"]) < seen:          # holding period over, or stopped out before today
+            led.loc[i, ["status", "entry_date", "days", "gross_pct", "net_pct", "scored_on"]] = [
+                "closed", entry_date, int(t["days"]), round(100 * t["gross"], 3), round(100 * t["net"], 3), today]
+            continue
+        led.loc[i, "entry_date"] = entry_date
+        book.append({**row, "entry_date": entry_date, "entry": round(float(mkt.o[ti + 1, n]), 4), "last": round(float(mkt.c[-1, n]), 4),
+                     "open_pct": round(100 * float(t["gross"]), 2), "sessions_held": seen, "sessions_left": rule.hold - seen})
+    both = {b["symbol"] for b in book} if book else set()
+    sides = {s: {b["side"] for b in book if b["symbol"] == s} for s in both}
+    for b in book:
+        if len(sides[b["symbol"]]) > 1:
+            b["flag"] = "held long and short at once by two different strategies"
+    book.sort(key=lambda b: (b.get("sessions_left") is None, b.get("sessions_left") or 0, b["symbol"]))
+    return led, book
+
+
+def _is_acct(v) -> bool:
+    return str(v).strip().lower() == "true"
+
+
+def _start_account() -> dict:
+    try:
+        return json.loads(START_FILE.read_text()).get("account") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def account(led: pd.DataFrame, book: list[dict], today) -> dict | None:
+    """The capped account that runs beside the full record (James, 6 Dec 2026): his benchmark deposit schedule,
+    5% of the account per position, at most 5 open. In pounds; currency moves are ignored, as in the research sim."""
+    a = _start_account()
+    if not a:
+        return None
+    mine = led[led["account"].map(_is_acct)]
+    closed = mine[mine["status"] == "closed"]
+    realised = float((pd.to_numeric(closed["net_pct"], errors="coerce") / 100 * pd.to_numeric(closed["stake_gbp"], errors="coerce")).sum())
+    held = [b for b in book if b.get("account")]
+    marks = sum((b.get("open_pct") or 0.0) / 100 * (b.get("stake_gbp") or 0.0) for b in held)
+    start, t = pd.Timestamp("2026-12-04"), pd.Timestamp(today)
+    months = max((t.year - start.year) * 12 + t.month - start.month, 0)         # a deposit at the start of each new month
+    paid = a["paid_in_gbp"] + months * a.get("monthly_deposit_gbp", 0)
+    base = a["value_gbp"] - a.get("open_marks_gbp", 0.0) + months * a.get("monthly_deposit_gbp", 0)
+    other = led[(led["source"] != "start") & ~led["account"].map(_is_acct)]
+    return {"value_gbp": round(base + realised + marks, 2), "paid_in_gbp": round(paid, 2), "start_value_gbp": a["value_gbp"],
+            "since_start_gbp": round(realised + marks - a.get("open_marks_gbp", 0.0), 2),
+            "open": len(held), "max_open": a.get("max_open", 5), "stake_pct": a.get("stake_pct", 5), "rule": a.get("rule"),
+            "closed": int(len(closed)), "closed_new": int((closed["source"] != "start").sum()),
+            "passed_over": [{"signal_date": r["signal_date"], "symbol": r["symbol"], "side": r["side"], "part": r["part"], "tier": r["tier"]}
+                            for r in other.tail(15).iloc[::-1].to_dict("records")]}
+
+
+def record(led: pd.DataFrame) -> dict:
+    closed = led[led["status"] == "closed"]
+    net = pd.to_numeric(closed["net_pct"], errors="coerce")
+
+    def grp(col):
+        return [{"name": k, "closed": int(len(g)), "net_pct": round(float(pd.to_numeric(g["net_pct"]).mean()), 2),
+                 "wins": int((pd.to_numeric(g["net_pct"]) > 0).sum())} for k, g in closed.groupby(col)]
+    recent = closed.sort_values(["scored_on", "entry_date"], ascending=False).head(40)
+    fwd = closed[closed["source"] != "start"]
+    fnet = pd.to_numeric(fwd["net_pct"], errors="coerce")
+    return {"since": None if led.empty else str(led["signal_date"].min()), "setups": int(len(led)),
+            "started_with": int((led["source"] == "start").sum()),
+            "new_picks": int((led["source"] != "start").sum()), "new_closed": int(len(fwd)),
+            "new_net_pct": None if fwd.empty else round(float(fnet.mean()), 2),
+            "open": int((led["status"] == "open").sum()), "closed": int(len(closed)),
+            "net_pct": None if closed.empty else round(float(net.mean()), 2), "wins": int((net > 0).sum()),
+            "by_part": grp("part") if len(closed) else [], "by_side": grp("side") if len(closed) else [],
+            "recent": [{k: (None if pd.isna(v) else v) for k, v in r.items()}
+                       for r in recent[["signal_date", "rank", "symbol", "side", "part", "tier", "expected_net_pct", "status",
+                                        "entry_date", "days", "net_pct", "easy_to_borrow", "source"]].to_dict("records")]}
+
+
+def _write(state: Path, sel: dict, led: pd.DataFrame, now: pd.Timestamp, **extra) -> dict:
+    out = {**sel, **extra, "updated": now.isoformat(), "record": record(led),
+           "account": account(led, extra.get("book") or [], now.tz_convert(NY).date()),
+           "start": {"as_of": "2026-12-04", "note": "The record starts from the positions the switcher would already have held "
+                                                    "at the 4 Dec 2026 close (marked start). Picks made live are counted separately."},
+           "note_records_only": "Records only. Nothing is traded; shorts would need a margin account and borrow."}
+    d = Path(state) / "shadow"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "switch.json").write_text(json.dumps(out, indent=1, default=str))
+    return out
+
+
+def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_panel, calendar=future_sessions,
+            funds: set | None = None, fees=borrow_fees) -> dict | None:
+    """After the close: score earlier picks, work out today's candidates, show tomorrow's provisional picks."""
+    state = Path(state)
+    sw = read_switch(state)
+    if sw is None:
+        return None
+    try:
+        if json.loads((state / "shadow" / "switch_candidates.json").read_text()).get("signal_date") == str(now.tz_convert(NY).date()):
+            print("Strategy switcher already ran tonight.")
+            return None
+    except (OSError, ValueError):
+        pass
+    led = _ledger(state)
+    syms = sorted(set(liquid(short_panel)) | set(led.loc[led["status"] == "open", "symbol"]))
+    p = build_long(now, syms)
+    mkt = shadow.market(p, funds or set())
+    day = str(mkt.dates[-1].date())
+    shorts = set(led.loc[(led["status"] == "open") & (led["side"] == "short"), "symbol"])
+    for sym, fee in (fees(shorts) if shorts else {}).items():   # charge the dearer of the flat rate and the IBKR fee
+        m = (led["status"] == "open") & (led["side"] == "short") & (led["symbol"] == sym)
+        led.loc[m, "borrow_per_year"] = np.fmax(pd.to_numeric(led.loc[m, "borrow_per_year"], errors="coerce"), fee)
+    led, book = score(mkt, led)
+    (state / "shadow").mkdir(parents=True, exist_ok=True)
+    led.reindex(columns=COLS).to_csv(state / "shadow" / "switch_setups.csv", index=False)
+    try:
+        made = json.loads((state / "shadow" / "switch_candidates.json").read_text()).get("signal_date")
+    except (OSError, ValueError):
+        made = None
+    if made is not None and made >= day:                       # weekend or holiday rerun: this session is already done
+        prev = {}
+        try:
+            prev = json.loads((state / "shadow" / "switch.json").read_text())
+        except (OSError, ValueError):
+            pass
+        return _write(state, {k: v for k, v in prev.items() if k not in ("record", "updated", "book")} or {"picks": [], "parts": []},
+                      led, now, book=book, book_as_of=day)
+    mkt_cal = shadow.market(with_future(p, calendar(now)), funds or set())
+    cands, parts = candidates(mkt_cal, mkt.T - 1, sw, shadow._borrow(state, day))
+    cand_file = {"signal_date": day, "made": now.isoformat(), "candidates": cands, "parts": parts}
+    (state / "shadow" / "switch_candidates.json").write_text(json.dumps(cand_file, indent=1, default=str))
+    return _write(state, choose(cand_file, sw, load_rulebook()), led, now, finalized=False, book=book, book_as_of=day)
+
+
+def finalize(state: Path, now: pd.Timestamp) -> dict | None:
+    """Before the open: fix the day's picks and record them. Returns None if there is nothing to do."""
+    state = Path(state)
+    try:
+        cand_file = json.loads((state / "shadow" / "switch_candidates.json").read_text())
+    except (OSError, ValueError):
+        return None
+    sig_day = cand_file.get("signal_date")
+    today = now.tz_convert(NY).date()
+    if not sig_day or not pd.Timestamp(sig_day).date() < today <= (pd.Timestamp(sig_day) + pd.Timedelta(days=MAX_AGE_DAYS)).date():
+        return None
+    led = _ledger(state)
+    if ((led["signal_date"] == sig_day) & (led["source"] != "start")).any():
+        return None
+    prev = {}
+    try:
+        prev = json.loads((state / "shadow" / "switch.json").read_text())
+        if prev.get("finalized") and prev.get("signal_date") == sig_day:
+            return None
+    except (OSError, ValueError):
+        pass
+    sel = choose(cand_file, read_switch(state), load_rulebook())
+    etb = shadow._borrow(state, sig_day) or {}
+    book = list(prev.get("book") or [])
+    acct = account(led, book, today)
+    held = {b["symbol"] for b in book if b.get("account")}
+    rows, recs = [], []
+    for c in sel["picks"]:
+        p = c.get("settings") or {}
+        c["account"], c["stake_gbp"] = False, None              # the capped account: a free slot and not already in the stock
+        if acct and len(held) < acct["max_open"] and c["symbol"] not in held:
+            held.add(c["symbol"])
+            c["account"], c["stake_gbp"] = True, round(acct["value_gbp"] * acct["stake_pct"] / 100, 2)
+        elif acct:
+            c["account_why"] = "already holds this stock" if c["symbol"] in held else f"all {acct['max_open']} slots are full"
+        book.append({"symbol": c["symbol"], "side": c["side"], "part": c["strategy"], "tier": c["tier"], "source": c["source"],
+                     "expected_net_pct": c["expected_net_pct"], "hold": p.get("hold"), "entry_date": str(today),
+                     "note": "entered at today's open", "account": c["account"], "stake_gbp": c["stake_gbp"]})
+        if c["side"] == "short":
+            c["borrow_per_year"] = c.get("borrow_flat_per_year") or None     # the nightly step raises it to the IBKR fee if dearer
+            if c.get("easy_to_borrow") is None:
+                c["easy_to_borrow"] = etb.get(c["symbol"])
+        part = f"{c['strategy']}"
+        recs.append(setups.make(NAME, c["symbol"], c["side"], stop_pct=None if p.get("stop") is None else 100 * p["stop"],
+                                evidence={"part": part, "tier": c["tier"], "rank": c["rank"], "expected_net_pct": c["expected_net_pct"],
+                                          "signal_date": sig_day, "entry": "today's open", "hold": p.get("hold"), "settings": p,
+                                          "conditions": sel["conditions"], "stale_conditions": sel["stale_conditions"],
+                                          "source": c["source"], "easy_to_borrow": c.get("easy_to_borrow"),
+                                          "borrow_per_year": c.get("borrow_per_year"),
+                                          "account": c["account"], "stake_gbp": c["stake_gbp"],
+                                          "needs": ["margin"] if c["side"] == "short" else []}))
+        rows.append({"signal_date": sig_day, "rank": c["rank"], "symbol": c["symbol"], "side": c["side"], "part": part,
+                     "tier": c["tier"], "params": json.dumps(p), "expected_net_pct": c["expected_net_pct"], "cell": sel["cell"],
+                     "source": c["source"], "easy_to_borrow": c.get("easy_to_borrow"),
+                     "borrow_per_year": c.get("borrow_per_year"), "status": "open",
+                     "account": c["account"], "stake_gbp": c["stake_gbp"]})
+    for c in sel["skipped"]:
+        recs.append(setups.make(NAME, c["symbol"], c["side"], eligible=False,
+                                evidence={"part": c["strategy"], "tier": c["tier"], "signal_date": sig_day, "skipped": c["why"]}))
+    if recs:
+        day_dir = state / "days" / str(today)
+        day_dir.mkdir(parents=True, exist_ok=True)
+        setups.record(day_dir, recs, now.tz_convert(NY))
+    if rows:
+        led = pd.concat([led, pd.DataFrame(rows)], ignore_index=True)
+        (state / "shadow").mkdir(parents=True, exist_ok=True)
+        led.reindex(columns=COLS).to_csv(state / "shadow" / "switch_setups.csv", index=False)
+    return _write(state, sel, led, now, finalized=True, finalized_at=now.tz_convert(NY).strftime("%Y-%m-%d %H:%M"),
+                  entry_date=str(today), book=book, book_as_of=prev.get("book_as_of"))
+
+
+def report_md(s: dict | None) -> str:
+    if not s:
+        return ""
+    f = lambda x: "-" if x is None else f"{x:+.2f}%"
+    c = s.get("conditions") or {}
+    L = ["# Strategy switcher (forward test, records only)", "",
+         f"Signals from {s.get('signal_date')}. Conditions: VIX {c.get('vix')}, S&P trend {c.get('spy_trend')}, movers {c.get('movers')}"
+         + (" (from an older research file)" if s.get("stale_conditions") else "") + ".", "",
+         ("Picks for the next open" if not s.get("finalized") else f"Picks entered at the open on {s.get('entry_date')}")
+         + (": none." if not s.get("picks") else ":"), ""]
+    for p in s.get("picks", []):
+        L.append(f"{p['rank']}. {p['symbol']} ({p['side']}) from {p['strategy']} {p['tier']}, expected {f(p['expected_net_pct'])}")
+    r = s.get("record") or {}
+    L += ["", f"Forward record since {r.get('since')}: {r.get('closed', 0)} closed at {f(r.get('net_pct'))} a trade, "
+              f"{r.get('open', 0)} open.", "",
+          "| Strategy | Tier | Side | On | Expected | Source | Candidates |", "|---|---|---|---|---|---|---|"]
+    for p in s.get("parts", []):
+        L.append(f"| {p['strategy']} | {p['tier']} | {p.get('side')} | {'ON' if p.get('on') else 'off'} | {f(p.get('expected_net_pct'))} | "
+                 f"{p['wired']}{' (' + p['why'] + ')' if p.get('why') else ''} | {', '.join(p.get('candidates') or []) or '-'} |")
+    return "\n".join(L) + "\n"
+
+
+def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--state", default="paper-log")
+    a = ap.parse_args()
+    now = pd.Timestamp.now(tz="UTC")
+    if shadow.market_open():
+        print("Market still open; the strategy switcher runs after the close.")
+        return
+    if read_switch(Path(a.state)) is None:
+        print("No switch table from the research loop (autolab/switch_today.json); nothing to do.")
+        return
+    p, funds = shadow.panel(now)                                # the shadow step's download, reused from the runner's disk
+    s = nightly(Path(a.state), now, p, funds=funds)
+    if s is not None:
+        (Path(a.state) / "shadow" / "switch.md").write_text(report_md(s))
+        print(report_md(s))
+
+
+if __name__ == "__main__":
+    main()

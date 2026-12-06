@@ -395,6 +395,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         execution=read_execution(state),
         research=read_research(state),
         shadow_strategies=read_feed(state, "shadow_review"),
+        switcher=switcher_block(state, live),
         daily_review=read_feed(state, "daily_review"),
         news_tracker=read_feed(state, "news_tracker_review"),
         squeeze=squeeze_block(state, now, live),
@@ -540,6 +541,25 @@ def read_research(state: Path) -> dict | None:
         return research.review(state)
     except Exception:  # noqa: BLE001 - the dashboard must never break on this
         return None
+
+
+def switcher_block(state: Path, live: bool = True) -> dict | None:
+    """The strategy switcher's forward test, with the open book marked to the latest prices in market hours."""
+    r = read_feed(state, "switcher_review")
+    if not r:
+        return None
+    try:
+        book = r.get("book") or []
+        px = latest_prices(sorted({b["symbol"] for b in book})) if live and book else {}
+        for b in book:
+            p, e = px.get(b["symbol"]), b.get("entry")
+            if p and e:                                         # entry is on today's price basis (adjusted), so they compare
+                b["now"] = round(float(p), 4)
+                b["now_pct"] = round((p / e - 1) * (-100 if b.get("side") == "short" else 100), 2)
+        r["live_prices"] = bool(px)
+    except Exception:  # noqa: BLE001 - the dashboard must never break on this
+        pass
+    return clean(r)
 
 
 def read_feed(state: Path, name: str) -> dict | None:
