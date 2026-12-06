@@ -162,6 +162,29 @@ James, 6 Dec 2026: for now the account skips a short that IBKR cannot lend, and 
   `shadow/switch_equity.csv` has one row per session with the account's value at that close, for the comparison
   with the benchmark path.
 
+### Changes after the audit (6 Dec 2026, evening; James: "flow through the rest of your recommended changes")
+
+- **Late picks.** If no pre-market pass fixed the day's picks, a pass in the first 45 minutes after the open still
+  does (`premarket.late_pick_minutes`), marked `late` in the ledger, the setups and `finalized_late` on the page.
+  The inputs are last night's candidates and the entry is still scored at the official open, so nothing is known
+  that was not known at 09:00. After that window the day has no picks, as before.
+- **Overseer.** 50 minutes after the open it raises an alert (never a halt) if today's picks were not fixed, or if
+  last night's step made no candidates for today.
+- **Stand-ins.** When the account skips a short (no borrow, or one share costs more than the 5% stake: a short
+  cannot be part of a share), the next spare signal the account can take stands in for it, in the account only
+  (`substitute_for`). The all-signals record keeps the research rule's top 3 and never counts a stand-in.
+- **Squeeze short linked.** `switcher.squeeze_signals` runs the live squeeze rule (`squeeze/rules.py`,
+  `config/squeeze.yaml`) on the nightly panel, the same way the research family does. Checked on real data: the
+  same signals as the research pool on 299 of 299 sessions, and the same stops. The stop is set from the run's
+  high once the entry price is known. Candidates made by older code are redone until picks are fixed
+  (`CAND_VERSION`).
+- **Benchmark account.** `shadow/benchmark_setups.csv` runs the benchmark rule (crash-odds short, 3%+ odds, 5-day
+  hold) forward on the switcher account's terms, and `switch_equity.csv` gains `benchmark_gbp`. Its signals need the
+  crash-odds model, so the research loop must publish them as `benchmark` in `autolab/switch_today.json`:
+  `{"signals": [...], "settings": {"min_odds": 0.03, "hold": 5, "stop": null}, "tier": "small",
+  "borrow_flat_per_year": 0.5}` for the `as_of` session. Until then the page says it is waiting.
+- **Still not linked:** the extended-hours gap fade (needs a whole-market pre-market volume scan at 09:00).
+
 ## Proof that nothing changed
 
 `tests/test_stage_replay.py` replays one pass with a fake broker (buy and benchmark, TJX, low score,

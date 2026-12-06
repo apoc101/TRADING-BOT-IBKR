@@ -323,6 +323,9 @@ def test_a_night_with_a_failed_strategy_is_redone_until_picks_are_fixed(tmp_path
     cf["parts"][0]["wired"] = "bot"
     (tmp_path / "shadow" / "switch.json").unlink()
     (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(cf))
+    assert switcher._session_done(tmp_path, "2026-12-08") is False     # made by older code that computed fewer parts: redo
+    cf["version"] = switcher.CAND_VERSION
+    (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(cf))
     assert switcher._session_done(tmp_path, "2026-12-08") is True and switcher._session_done(tmp_path, "2026-12-09") is False
 
 
@@ -582,3 +585,55 @@ def test_overseer_reports_a_day_with_no_picks():
     a = C.check_switcher("2026-12-07", "2026-12-07", False, 61)
     assert a[0].key == "switcher_picks" and a[0].level == "alert" and a[0].halt is False
     assert C.check_switcher("2026-12-04", "2026-12-07", False, 61)[0].key == "switcher_candidates"
+
+
+def test_benchmark_account_runs_beside_the_switcher_on_the_same_terms(tmp_path, monkeypatch):
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"].update(carry_in=False, require_borrow=True)
+    f = tmp_path / "start.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
+    table = {"ibkr": {"NOLEND": None, "BBB": [5.0, 1000]}}
+    sw = _switch("2026-12-04", [])
+    assert switcher.bench_finalize(tmp_path, sw, "2026-12-04", "2026-12-07", table) == 0          # nothing published yet
+    assert switcher.bench_nightly(tmp_path, None, sw, "2026-12-07")["waiting"].startswith("Waiting")
+    sw["benchmark"] = {"signals": ["NOLEND", "BBB", "TJX"], "settings": {"min_odds": 0.03, "hold": 5, "stop": None},
+                       "tier": "small", "borrow_flat_per_year": 0.5}
+    assert switcher.bench_finalize(tmp_path, sw, "2026-12-03", "2026-12-07", table) == 0          # table is for another session
+    assert switcher.bench_finalize(tmp_path, sw, "2026-12-04", "2026-12-07", table) == 2          # TJX never
+    led = pd.read_csv(tmp_path / "shadow" / switcher.BENCH_FILE).set_index("symbol")
+    assert str(led.loc["BBB", "account"]) == "True" and led.loc["BBB", "stake_gbp"] == 100.0 and led.loc["BBB", "source"] == "benchmark"
+    assert str(led.loc["NOLEND", "account"]) == "False" and "no shares" in led.loc["NOLEND", "account_why"]
+    assert switcher.bench_finalize(tmp_path, sw, "2026-12-04", "2026-12-07", table) == 0          # once a session
+
+
+def test_squeeze_rule_signals_come_from_the_live_rule(monkeypatch):
+    """A stock that tripled, then went three sessions without a new high, is a signal on that third session only."""
+    days = 60
+    idx = pd.bdate_range("2026-09-01", periods=days)
+    px = np.full(days, 10.0)
+    px[40:] = [35, 36, 34, 33, 32] + [32] * 15                 # 3.5x its 10-day low on day 40, high on day 41
+    p = {k: pd.DataFrame({"SQZ": px, "FLAT": 20.0, "SPY": 100.0}, index=idx) for k in ("open", "high", "low", "close", "rclose")}
+    p["volume"] = pd.DataFrame({"SQZ": 5e6, "FLAT": 5e6, "SPY": 5e7}, index=idx)
+    mkt = shadow.market(p, {"SPY"})
+    hits = {t: [s for s, _, _ in switcher.squeeze_signals(mkt, t, "small")] for t in range(40, 50)}
+    assert hits[44] == ["SQZ"] and all(not v for t, v in hits.items() if t != 44)
+    peak = switcher.squeeze_signals(mkt, 44, "small")[0][2]
+    assert peak == 36.0 and round(switcher.squeeze_stop(32.0, peak), 4) == round(36.72 / 32 - 1, 4)
+
+
+def test_account_skips_a_short_whose_single_share_costs_more_than_the_stake(tmp_path, monkeypatch):
+    monkeypatch.setattr(switcher, "START_FILE", switcher.START_FILE)
+    (tmp_path / "autolab").mkdir()
+    (tmp_path / "shadow").mkdir()
+    sw = _switch("2026-12-04", [_row("squeeze_short_live_rule", "small", "short", True, 0.09, {"hold": 10})])
+    (tmp_path / "autolab" / "switch_today.json").write_text(json.dumps(sw))
+    cand = [{"strategy": "squeeze_short_live_rule", "tier": "small", "side": "short", "symbol": s, "settings": {"hold": 10, "peak": 300.0},
+             "close": c, "easy_to_borrow": None} for s, c in (("DEAR", 216.19), ("CHEAP", 12.0))]
+    (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(
+        {"signal_date": "2026-12-04", "for_session": "2026-12-07", "candidates": cand,
+         "parts": [{"strategy": "squeeze_short_live_rule", "tier": "small", "side": "short", "wired": "bot", "why": None, "candidates": ["DEAR", "CHEAP"]}]}))
+    f = switcher.finalize(tmp_path, pd.Timestamp("2026-12-07 14:01", tz="UTC"))
+    by = {p["symbol"]: p for p in f["picks"]}
+    assert by["DEAR"]["account"] is False and "one share" in by["DEAR"]["account_why"]       # £100 is about $127
+    assert by["CHEAP"]["account"] is True and f["account"]["open"] == 1
