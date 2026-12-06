@@ -379,3 +379,57 @@ def test_near_closes_reads_the_last_close_and_skips_unknown_or_wide_lists():
     sw = {"strategies": [{"near": ["AAA", "BBB", "ZZZ"]}, {"near": None}, {"near": [str(i) for i in range(switcher.NEAR_WIDE)]}]}
     assert switcher.near_closes(M, sw) == {"AAA": 3.0}
     assert switcher.near_closes(M, {"strategies": [{"signals": ["AAA"], "near": None}]}) == {"AAA": 3.0}
+
+
+class _Alp:
+    def __init__(self, trades, quotes=None, assets=None):
+        self.t, self.q, self.a = trades, quotes or {}, assets or {}
+
+    def latest(self, symbols):
+        return {s: self.q[s] for s in symbols if s in self.q}, {s: self.t[s] for s in symbols if s in self.t}
+
+    def asset(self, symbol):
+        return self.a[symbol]
+
+
+def _finalized(tmp_path, day="2026-12-07"):
+    (tmp_path / "shadow").mkdir(exist_ok=True)
+    ops = [{"symbol": "S1", "side": "short", "strategy": "a", "tier": "main", "expected_net_pct": 4.0, "close": 10.0, "stage": "pick", "rank": 1},
+           {"symbol": "L1", "side": "buy", "strategy": "b", "tier": "main", "expected_net_pct": 3.0, "close": 50.0, "stage": "pick", "rank": 2},
+           {"symbol": "S2", "side": "short", "strategy": "a", "tier": "main", "expected_net_pct": 2.0, "close": 20.0, "stage": "signal", "rank": None},
+           {"symbol": "NQ", "side": "buy", "strategy": "b", "tier": "main", "expected_net_pct": 1.0, "close": 5.0, "stage": "signal", "rank": None},
+           {"symbol": "W1", "side": "buy", "strategy": "b", "tier": "main", "expected_net_pct": 9.0, "close": 5.0, "stage": "near", "rank": None}]
+    (tmp_path / "shadow" / "switch.json").write_text(json.dumps({"finalized": True, "entry_date": day, "opportunities": ops}))
+
+
+def test_recheck_logs_every_candidate_against_the_live_price_with_both_adjusted_ranks(tmp_path):
+    _finalized(tmp_path)
+    now = pd.Timestamp("2026-12-07 09:47", tz="America/New_York")
+    alp = _Alp(trades={"S1": {"p": 9.0, "t": "2026-12-07T14:45:00Z"}, "L1": {"p": 49.0, "t": "2026-12-07T14:46:00Z"},
+                       "S2": {"p": 22.0, "t": "2026-12-07T14:46:30Z"}},
+               quotes={"NQ": {"bp": 5.4, "ap": 5.6, "t": "2026-12-07T14:46:00Z"}},
+               assets={"S1": {"shortable": True, "easy_to_borrow": False, "tradable": True}})      # S2: the lookup fails
+    rows = switcher.recheck(tmp_path, now, alp, "scan", 0, halts={"S2": "2026-12-07T14:40:00Z"})
+    r = {x["symbol"]: x for x in rows}
+    assert list(r) == ["S1", "L1", "S2", "NQ"]                                 # the watch list is not a candidate
+    assert r["S1"]["move_pct"] == 10.0 and r["L1"]["move_pct"] == -2.0         # a short that fell 10% moved in its favour
+    assert r["S2"]["move_pct"] == -10.0 and r["NQ"]["move_pct"] == 10.0 and r["NQ"]["live"] == 5.5      # quote middle
+    assert [r[k]["score_minus"] for k in r] == [-6.0, 5.0, 12.0, -9.0] and [r[k]["rank_minus"] for k in r] == [3, 2, 1, 4]
+    assert [r[k]["score_plus"] for k in r] == [14.0, 1.0, -8.0, 11.0] and [r[k]["rank_plus"] for k in r] == [1, 3, 4, 2]
+    assert [r[k]["rank_v1"] for k in r] == [1, 2, 3, 4] and r["S1"]["live_age_min"] == 2.0
+    assert r["S1"]["easy_to_borrow"] is False and r["S1"]["shortable"] is True and r["S2"]["shortable"] is None
+    assert r["L1"]["shortable"] is None and r["S2"]["halt_min_ago"] == 7.0 and r["S1"]["halt_min_ago"] is None
+    switcher.recheck(tmp_path, now + pd.Timedelta(minutes=15), alp, "scan", 1)                  # the next pass appends
+    log = pd.read_csv(tmp_path / "shadow" / "switch_intraday.csv")
+    assert list(log.columns) == switcher.RECHECK_COLS and len(log) == 8 and list(log["at"].unique()) == ["09:47", "10:02"]
+
+
+def test_recheck_only_on_the_entry_day_and_never_guesses_a_missing_price(tmp_path):
+    _finalized(tmp_path)
+    alp = _Alp(trades={})
+    assert switcher.recheck(tmp_path, pd.Timestamp("2026-12-08 10:00", tz="America/New_York"), alp) == []    # another day
+    rows = switcher.recheck(tmp_path, pd.Timestamp("2026-12-07 10:00", tz="America/New_York"), alp)
+    assert all(x["live"] is None and x["move_pct"] is None and x["score_minus"] is None for x in rows)
+    assert [x["rank_minus"] for x in rows] == [1, 2, 3, 4]                     # no prices: the version 1 order stands
+    (tmp_path / "shadow" / "switch.json").write_text(json.dumps({"finalized": False, "entry_date": "2026-12-07"}))
+    assert switcher.recheck(tmp_path, pd.Timestamp("2026-12-07 10:15", tz="America/New_York"), alp) == []    # not fixed yet

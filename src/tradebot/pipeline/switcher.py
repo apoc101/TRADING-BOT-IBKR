@@ -747,6 +747,85 @@ def finalize(state: Path, now: pd.Timestamp) -> dict | None:
                   entry_date=str(today), book=book, book_as_of=prev.get("book_as_of"))
 
 
+# ---------- live price re-check of the day's candidates (records only) ----------
+RECHECK_COLS = ["date", "at", "phase", "bar", "symbol", "side", "strategy", "tier", "stage", "rank_v1", "expected_net_pct",
+                "signal_close", "live", "live_at", "live_age_min", "move_pct", "score_minus", "rank_minus", "score_plus",
+                "rank_plus", "shortable", "easy_to_borrow", "tradable", "halt_min_ago"]
+
+
+def _ranks(rows: list[dict], key: str) -> dict:
+    """Rank 1 = highest `key`; a row with no value ranks last. Ties keep the version 1 order."""
+    order = sorted(range(len(rows)), key=lambda i: (rows[i].get(key) is None, -(rows[i].get(key) or 0.0), i))
+    return {i: n + 1 for n, i in enumerate(order)}
+
+
+def recheck(state: Path, now: pd.Timestamp, alp, phase: str = "scan", bar: int | None = None, halts: dict | None = None) -> list[dict]:
+    """Compare every candidate on today's list (not only the top picks) with the live price, and log it.
+
+    James, 6 Dec 2026: a pick is chosen on the signal close, so by the open and through the day the price may have
+    already made (or undone) the move. This only RECORDS what a live re-check would have said; the picks and the
+    account's entries stay on version 1 (top 3 at the open). One row per candidate per pass in
+    shadow/switch_intraday.csv:
+      move_pct     the move since the signal close in the trade's direction (a short that has fallen is positive)
+      score_minus  expected net minus that move (the move has used up some of the expected result) and its rank
+      score_plus   expected net plus that move (the move is confirmation) and its rank
+    Shorts also carry the broker's shortable / easy-to-borrow flags at that time. `halts` maps a symbol to the time
+    of its latest trading halt in the news feed, if any. Returns the rows written."""
+    state = Path(state)
+    try:
+        s = json.loads((state / "shadow" / "switch.json").read_text())
+    except (OSError, ValueError):
+        return []
+    today = str(now.tz_convert(NY).date())
+    if not s.get("finalized") or s.get("entry_date") != today:
+        return []
+    cands = [o for o in s.get("opportunities") or [] if o.get("stage") in ("pick", "signal") and o.get("symbol")]
+    if not cands:
+        return []
+    quotes, trades = alp.latest(sorted({o["symbol"] for o in cands}))
+    rows = []
+    for i, o in enumerate(cands):
+        sym, short = o["symbol"], o.get("side") == "short"
+        t, q = trades.get(sym) or {}, quotes.get(sym) or {}
+        live, at = t.get("p"), t.get("t")
+        if not live and q.get("bp") and q.get("ap"):             # no trade on IEX yet: the middle of the quote
+            live, at = (float(q["bp"]) + float(q["ap"])) / 2, q.get("t")
+        close, exp = o.get("close"), o.get("expected_net_pct")
+        move = None if not live or not close else round((float(live) / float(close) - 1) * (-100 if short else 100), 2)
+        age = None
+        try:
+            age = None if not at else round((now - pd.Timestamp(at)).total_seconds() / 60, 1)
+        except (ValueError, TypeError):
+            pass
+        r = {"date": today, "at": now.tz_convert(NY).strftime("%H:%M"), "phase": phase, "bar": bar, "symbol": sym,
+             "side": o.get("side"), "strategy": o.get("strategy"), "tier": o.get("tier"), "stage": o.get("stage"), "rank_v1": i + 1,
+             "expected_net_pct": exp, "signal_close": close, "live": None if not live else round(float(live), 4), "live_at": at,
+             "live_age_min": age, "move_pct": move,
+             "score_minus": None if move is None or exp is None else round(exp - move, 2),
+             "score_plus": None if move is None or exp is None else round(exp + move, 2),
+             "shortable": None, "easy_to_borrow": None, "tradable": None, "halt_min_ago": None}
+        if short:
+            try:
+                a = alp.asset(sym)
+                r.update(shortable=bool(a.get("shortable")), easy_to_borrow=bool(a.get("easy_to_borrow")), tradable=bool(a.get("tradable")))
+            except Exception:  # noqa: BLE001 - a missing flag is recorded as unknown, never guessed
+                pass
+        h = (halts or {}).get(sym)
+        if h is not None:
+            try:
+                r["halt_min_ago"] = round((now - pd.Timestamp(h)).total_seconds() / 60, 1)
+            except (ValueError, TypeError):
+                pass
+        rows.append(r)
+    for key, col in (("score_minus", "rank_minus"), ("score_plus", "rank_plus")):
+        for i, n in _ranks(rows, key).items():
+            rows[i][col] = n
+    f = state / "shadow" / "switch_intraday.csv"
+    new = pd.DataFrame(rows).reindex(columns=RECHECK_COLS)
+    new.to_csv(f, mode="a", index=False, header=not f.exists() or f.stat().st_size == 0)
+    return rows
+
+
 def report_md(s: dict | None) -> str:
     if not s:
         return ""

@@ -526,6 +526,7 @@ class Trader:
                          picks=[f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']})" for p in sw.get("picks", [])])
         except Exception as e:                                   # noqa: BLE001 - records only; never stops the pass
             self.log("error", note=f"strategy switcher picks failed: {type(e).__name__}: {e}")
+        self.switcher_recheck("premarket")                       # the candidates against pre-market prices (records only)
         sc = scores.load_or_compute(self.alp, self.rules, self.today, self.day_dir / "scores.csv")
         sc["eligible"] = sc["eligible"].astype(str) == "True"
         syms = sorted(sc.index[sc["eligible"]])
@@ -598,9 +599,26 @@ class Trader:
                 self.scan(bars, sc, lv)
             except Exception as e:  # noqa: BLE001 - the scan is for display; it must never stop the state being saved
                 self.log("error", note=f"scan failed: {type(e).__name__}: {e}")
+        self.switcher_recheck("open" if self.last_done < 0 else "scan")
         self.log("pass", bar=self.last_done, open=len(self.st["positions"]))
         self.save()
         self.summary()
+
+    def switcher_recheck(self, phase: str) -> None:
+        """Strategy switcher forward test: log today's candidates against the live price (records only, no orders)."""
+        try:
+            from tradebot.crawler import news as cn
+            from tradebot.pipeline import switcher
+            halts = {}
+            for sig in cn.read_signals(self.state / "crawler", self.now.tz_convert("UTC"), 1):
+                if sig.get("type") == "trading-halt" and sig.get("ticker") and str(sig.get("first_seen_at", ""))[:10] == str(self.today.date()):
+                    halts[sig["ticker"]] = sig["first_seen_at"]
+            rows = switcher.recheck(self.state, self.now, self.alp, phase, self.last_done, halts)
+            if rows:
+                self.log("switcher_recheck", phase=phase, candidates=len(rows),
+                         moved=[f"{r['symbol']} {r['move_pct']:+.1f}%" for r in rows if r.get("move_pct") is not None][:10])
+        except Exception as e:                                   # noqa: BLE001 - records only; never stops the pass
+            self.log("error", note=f"strategy switcher re-check failed: {type(e).__name__}: {e}")
 
 
 def main() -> int:
