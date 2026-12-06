@@ -2,7 +2,9 @@
 3 recorded picks a day (never orders), fixed in the pre-market pass and scored with the research simulator."""
 import json
 
+import numpy as np
 import pandas as pd
+import pytest
 
 from tradebot.pipeline import registry, setups, shadow, switcher
 from test_shadow import _panel
@@ -18,6 +20,17 @@ def _row(name, tier, side, on, exp, settings=None, **kw):
 def _switch(as_of, rows):
     return {"as_of": as_of, "conditions": {"vix": "20-30", "spy_trend": "down", "movers": "hot"}, "cell": "20-30|down|hot",
             "rule": {"switch_on_above": 0.005, "shrink_k": 30.0, "max_new_trades_a_day": 3}, "strategies": rows}
+
+
+@pytest.fixture
+def carried(tmp_path, monkeypatch):
+    """The start file with the five positions carried into the account (the option James did not pick: he chose to
+    start the account empty on 6 Dec 2026; the code path stays supported)."""
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"]["carry_in"] = True
+    f = tmp_path / "start_carried.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
 
 
 def _cand(name, tier, sym, side="short"):
@@ -135,7 +148,7 @@ def _book(led, open_pct=None):
     return out
 
 
-def test_account_starts_at_two_thousand_with_five_carried_in_and_passes_over_picks_when_full(tmp_path):
+def test_account_starts_at_two_thousand_with_five_carried_in_and_passes_over_picks_when_full(tmp_path, carried):
     (tmp_path / "autolab").mkdir()
     (tmp_path / "shadow").mkdir()
     led = switcher.starting_book()
@@ -160,7 +173,7 @@ def test_account_starts_at_two_thousand_with_five_carried_in_and_passes_over_pic
     assert len(led2) == 28 and led2.iloc[-1]["borrow_per_year"] == 0.5 and not led2.iloc[-1]["account"]
 
 
-def test_carried_in_positions_count_from_the_4_dec_close_not_from_entry():
+def test_carried_in_positions_count_from_the_4_dec_close_not_from_entry(carried):
     # FLXS long stood at -9.4% on 4 Dec. Back to its entry price = +10.4% since 4 Dec on a £100 stake.
     assert round(switcher._acct_pct("buy", 0.0, -9.4), 2) == 10.38
     # SA short stood at -10.88% (price up 10.88%). If the price falls back to entry the short made 9.81% since 4 Dec.
@@ -177,7 +190,7 @@ def test_carried_in_positions_count_from_the_4_dec_close_not_from_entry():
     assert abs(c["since_start_gbp"] - (10.375 - 0.3)) < 0.01 and c["open"] == 0 and c["closed"] == 1
 
 
-def test_start_file_is_reapplied_to_a_ledger_written_before_a_correction(tmp_path):
+def test_start_file_is_reapplied_to_a_ledger_written_before_a_correction(tmp_path, carried):
     (tmp_path / "shadow").mkdir()
     old = switcher.starting_book()
     old["account"] = old["symbol"].isin(["ABX", "SMMT", "NOMD", "MD"]) | ((old["symbol"] == "SA") & (old["side"] == "short"))
@@ -198,6 +211,7 @@ def test_start_file_is_reapplied_to_a_ledger_written_before_a_correction(tmp_pat
 
 def test_account_can_start_empty(tmp_path, monkeypatch):
     d = json.loads(switcher.START_FILE.read_text())
+    assert d["account"]["carry_in"] is False                 # James, 6 Dec 2026: the account starts empty
     d["account"]["carry_in"] = False
     f = tmp_path / "start.json"
     f.write_text(json.dumps(d))
@@ -336,3 +350,32 @@ def test_account_charges_fees_at_its_real_stake(tmp_path):
     assert out["status"][0] == "closed" and 0.3 < extra < 0.6                      # about 0.6% at £100 less 0.17% already charged
     a = switcher.account(out, [], "2026-12-08")
     assert abs(a["since_start_gbp"] - 100 * (float(out["net_pct"][0]) - extra) / 100) < 0.01
+
+
+def test_scanner_opportunities_list_picks_then_spare_signals_then_the_watch_list():
+    cf = {"signal_date": "2026-12-04", "parts": _parts(("a", "main"), ("off", "main")), "near_close": {"N1": 12.5},
+          "candidates": [dict(_cand("a", "main", s), close=10.0) for s in ("X1", "X2", "X3", "X4")]}
+    rows = [dict(_row("a", "main", "short", True, 0.03), near=["N2", "X1", "TJX"]),
+            dict(_row("b", "main", "long", True, 0.08), near=["N1"]),
+            dict(_row("off", "main", "short", False, 0.2), near=["N9"]),
+            dict(_row("wide", "main", "short", True, 0.05), near=[f"W{i}" for i in range(switcher.NEAR_WIDE)])]
+    s = switcher.choose(cf, _switch("2026-12-04", rows), RULES)
+    got = [(o["symbol"], o["stage"], o["rank"]) for o in s["opportunities"]]
+    assert got == [("X1", "pick", 1), ("X2", "pick", 2), ("X3", "pick", 3), ("X4", "signal", None),
+                   ("N1", "near", None), ("N2", "near", None)]          # a part that is off, TJX, a held signal: never listed
+    near = {o["symbol"]: o for o in s["opportunities"] if o["stage"] == "near"}
+    assert near["N1"]["side"] == "buy" and near["N1"]["close"] == 12.5 and near["N2"]["side"] == "short"
+    parts = {p["strategy"]: p for p in s["parts"]}
+    assert parts["wide"]["near_wide"] is True and parts["wide"]["near"] is None      # a cut-off list of everything is dropped
+    assert [p["symbol"] for p in s["picks"]] == ["X1", "X2", "X3"]                    # the watch list never becomes a pick
+    stale = switcher.choose(cf, _switch("2026-12-03", rows), RULES)                   # an older research file: no watch list
+    assert all(o["stage"] != "near" for o in stale["opportunities"])
+
+
+def test_near_closes_reads_the_last_close_and_skips_unknown_or_wide_lists():
+    class M:
+        cols, T = ["AAA", "BBB"], 2
+        c = np.array([[1.0, 2.0], [3.0, np.nan]])
+    sw = {"strategies": [{"near": ["AAA", "BBB", "ZZZ"]}, {"near": None}, {"near": [str(i) for i in range(switcher.NEAR_WIDE)]}]}
+    assert switcher.near_closes(M, sw) == {"AAA": 3.0}
+    assert switcher.near_closes(M, {"strategies": [{"signals": ["AAA"], "near": None}]}) == {"AAA": 3.0}

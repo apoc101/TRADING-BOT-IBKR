@@ -88,9 +88,10 @@ Two records are kept side by side:
 - **All signals**: every pick, no limit on open positions. Started with the 27 positions held at the 4 Dec 2026 close.
 - **Account**: starts at £2,000 at the 4 Dec 2026 close; £250 is added at the start of each month from January 2027
   (James, 6 Dec). 5% of the account per position, 5 open at most, no second position in a stock it already holds.
-  It carries in the 5 positions the capped research account held at the start, at £100 each valued at the 4 Dec
-  close, so their result counts from that close and not from their entry. It passes over picks when its slots are
-  full, so the two records differ a lot. To start it empty instead, set `account.carry_in` to false in the start file.
+  It starts EMPTY (James, 6 Dec 2026) and takes live picks from 7 Dec, up to 3 a day until 5 are open. It passes
+  over picks when its slots are full, so the two records differ a lot. The other option (carrying in the 5 positions
+  the capped research account held at the start, at £100 each valued at the 4 Dec close) is still supported:
+  set `account.carry_in` to true in the start file.
 
 Both starting books are in `config/switcher_start.json` (from the research loop). Positions held at the start are
 marked `start` so picks made live can be judged on their own. The start file is re-applied each time the ledger is
