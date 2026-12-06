@@ -580,6 +580,17 @@ class Trader:
                 self.log("error", note="market closed with positions still recorded", positions=[p["symbol"] for p in self.st["positions"]])
                 self.save()
             return
+        if 0 <= self.minute < self.cfg.get("premarket", {}).get("late_pick_minutes", 45):
+            # no pre-market pass fixed the switcher's picks (GitHub was late or down): fix them now, flagged late.
+            # Same inputs as 09:00 (last night's candidates); the entry is still scored at the official open.
+            try:
+                from tradebot.pipeline import switcher
+                sw = switcher.finalize(self.state, self.now, self.alp, late=True)
+                if sw is not None:
+                    self.log("switcher", late=True, signal_date=sw.get("signal_date"),
+                             picks=[f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']})" for p in sw.get("picks", [])])
+            except Exception as e:                               # noqa: BLE001 - records only; never stops the pass
+                self.log("error", note=f"strategy switcher late picks failed: {type(e).__name__}: {e}")
         sc = scores.load_or_compute(self.alp, self.rules, self.today, self.day_dir / "scores.csv")
         sc["eligible"] = sc["eligible"].astype(str) == "True"
         syms = sorted(set(sc.index[sc["eligible"]]) | {p["symbol"] for p in self.st["positions"]})

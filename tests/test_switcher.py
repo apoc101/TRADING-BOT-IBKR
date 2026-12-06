@@ -529,3 +529,56 @@ def test_nightly_stores_the_lending_list_and_one_equity_row_per_session(tmp_path
                                                                "open": 1, "closed": 0}, "record": {}})
     eq = pd.read_csv(tmp_path / "shadow" / "switch_equity.csv", dtype={"date": str})
     assert len(eq) == 1 and eq["value_gbp"][0] == 2100.0                      # a rerun replaces the session's row
+
+
+# ---------- late picks, stand-ins for skipped shorts, the overseer's check (6 Dec 2026, after the audit) ----------
+def _sub_day(tmp_path, monkeypatch, late=False):
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"].update(carry_in=False, require_borrow=True)
+    f = tmp_path / "start.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
+    (tmp_path / "autolab").mkdir()
+    (tmp_path / "shadow").mkdir()
+    sw = _switch("2026-12-04", [
+        _row("crash_odds_short", "small", "short", True, 0.05, {"hold": 10, "stop": None}, signals=["NOLEND", "A2", "A3"]),
+        _row("crash_odds_short", "main", "short", True, 0.03, {"hold": 10, "stop": None}, signals=["NOLEND2", "SPARE"])])
+    (tmp_path / "autolab" / "switch_today.json").write_text(json.dumps(sw))
+    (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(
+        {"signal_date": "2026-12-04", "for_session": "2026-12-07", "candidates": [], "parts": []}))
+    (tmp_path / "shadow" / "switch_borrow.json").write_text(json.dumps(
+        {"as_of": "2026-12-05", "ibkr": {"NOLEND": None, "NOLEND2": None, "A2": [1.0, 5000], "A3": [1.0, 5000], "SPARE": [2.0, 900]}}))
+    return switcher.finalize(tmp_path, pd.Timestamp("2026-12-07 14:31" if late else "2026-12-07 14:01", tz="UTC"), late=late)
+
+
+def test_next_signal_stands_in_for_a_short_the_account_skipped(tmp_path, monkeypatch):
+    f = _sub_day(tmp_path, monkeypatch)
+    by = {p["symbol"]: p for p in f["picks"]}
+    # research rule's top three: A2, A3, NOLEND (same expected, by name). NOLEND has no borrow; the next spare signal
+    # is NOLEND2 (no borrow either, passed by), then SPARE, which stands in for the account only.
+    assert [p["symbol"] for p in f["picks"] if not p.get("substitute_for")] == ["A2", "A3", "NOLEND"]
+    assert by["NOLEND"]["account"] is False and "NOLEND2" not in by
+    assert by["SPARE"]["substitute_for"] == "NOLEND" and by["SPARE"]["account"] is True and by["SPARE"]["rank"] == 4
+    assert f["account"]["open"] == 3
+    assert f["record"]["new_picks"] == 3                                      # the all-signals record never counts a stand-in
+    led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
+    assert led.loc["SPARE", "substitute_for"] == "NOLEND" and pd.isna(led.loc["A2", "substitute_for"])
+    assert switcher.finalize(tmp_path, pd.Timestamp("2026-12-07 14:31", tz="UTC"), late=True) is None    # only once
+
+
+def test_late_picks_are_flagged(tmp_path, monkeypatch):
+    f = _sub_day(tmp_path, monkeypatch, late=True)
+    assert f["finalized"] is True and f["finalized_late"] is True
+    led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv")
+    assert (led.loc[led["source"] != "start", "late"] == 1).all()
+    assert all(r["evidence"]["late"] is True for r in setups.read(tmp_path / "days" / "2026-12-07"))
+    assert json.loads((tmp_path / "shadow" / "switch_days" / "2026-12-07.json").read_text())["finalized_late"] is True
+
+
+def test_overseer_reports_a_day_with_no_picks():
+    from tradebot.overseer import checks as C
+    assert C.check_switcher("2026-12-07", "2026-12-07", True, 120) == []
+    assert C.check_switcher("2026-12-07", "2026-12-07", False, 30) == []      # the late window is still open
+    a = C.check_switcher("2026-12-07", "2026-12-07", False, 61)
+    assert a[0].key == "switcher_picks" and a[0].level == "alert" and a[0].halt is False
+    assert C.check_switcher("2026-12-04", "2026-12-07", False, 61)[0].key == "switcher_candidates"

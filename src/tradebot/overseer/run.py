@@ -142,6 +142,10 @@ def gather(state: Path, alp, cfg: dict, pcfg: dict, scfg: dict, rules: dict, now
             found += C.check_crawler(age, (cr.get("health") or {}).get("ok"), cfg["crawler"]["max_age_minutes"])
         mins = (ny - ny.normalize()).total_seconds() / 60 - 570
         found += C.check_scores((state / "days" / today / "scores.csv").exists(), mins)
+        cand, swj = _json(state / "shadow" / "switch_candidates.json", None), _json(state / "shadow" / "switch.json", {})
+        if cand is not None:                                     # the switcher forward test is running
+            fixed = bool(swj.get("finalized")) and swj.get("entry_date") == today
+            found += C.check_switcher(cand.get("for_session"), today, fixed, mins)
 
     facts = dict(records=expected, broker=broker, passes_today=passes, realised_today={k: round(v, 2) for k, v in net.items()},
                  open_trades=len(reclaim) + len(squeeze))

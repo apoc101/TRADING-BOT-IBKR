@@ -44,9 +44,11 @@ COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expe
         "easy_to_borrow", "borrow_per_year", "status", "entry_date", "days", "gross_pct", "net_pct", "scored_on",
         "account", "stake_gbp", "start_open_pct", "fee_extra_pct",
         # borrow evidence for shorts, taken when the pick is fixed (pre-Monday audit, 6 Dec 2026)
-        "shortable", "ibkr_available", "ibkr_fee_pct", "borrowable", "account_why"]
+        "shortable", "ibkr_available", "ibkr_fee_pct", "borrowable", "account_why",
+        # substitute_for: an account-only pick that took the place of a short with no borrow. late: fixed after the open.
+        "substitute_for", "late"]
 TEXT_COLS = ("signal_date", "symbol", "side", "part", "tier", "params", "cell", "source", "status", "entry_date", "scored_on",
-             "account_why")
+             "account_why", "substitute_for")
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
     "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
@@ -322,7 +324,7 @@ def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
     `signals` lists fill in the parts the bot can't compute, and are compared with the bot's for the rest."""
     sig_day = cand_file["signal_date"]
     out = {"signal_date": sig_day, "research_as_of": None if not sw else sw.get("as_of"), "conditions": None, "cell": None,
-           "stale_conditions": True, "max_new": 3, "picks": [], "skipped": [], "parts": [], "agreement": None}
+           "stale_conditions": True, "max_new": 3, "picks": [], "skipped": [], "parts": [], "agreement": None, "spare": []}
     if not sw:
         out["note"] = "The research loop has not published its switch table, so no picks can be made."
         return out
@@ -383,6 +385,7 @@ def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
             opps.append({**o, "stage": "pick", "rank": len(out["picks"])})
         else:
             opps.append({**o, "stage": "signal", "rank": None})   # a real signal, beyond the daily limit
+            out["spare"].append(dict(c))
     for st in sorted((x for x in out["parts"] if x["on"] and x["expected_net_pct"] is not None and x.get("near")),
                      key=lambda x: (-x["expected_net_pct"], x["strategy"], x["tier"])):
         for sym in st["near"]:
@@ -617,7 +620,12 @@ def account(led: pd.DataFrame, book: list[dict], today) -> dict | None:
                             for r in other.tail(15).iloc[::-1].to_dict("records")]}
 
 
+def _is_sub(v) -> bool:
+    return isinstance(v, str) and bool(v.strip())
+
+
 def record(led: pd.DataFrame) -> dict:
+    led = led[~led["substitute_for"].map(_is_sub).astype(bool)]              # the all-signals record is the research rule: no substitutes
     closed = led[led["status"] == "closed"]
     net = pd.to_numeric(closed["net_pct"], errors="coerce")
 
@@ -685,7 +693,7 @@ def _archive(state: Path, today: str, out: dict) -> None:
     which strategies were on and what each expected, the picks, the signals beyond the daily limit, the watch list
     and the account. switch.json is overwritten every run; this is the copy the forward test is judged on."""
     keep = ("signal_date", "research_as_of", "conditions", "cell", "stale_conditions", "max_new", "picks", "skipped",
-            "opportunities", "agreement", "finalized_at", "entry_date", "account", "borrow_as_of")
+            "opportunities", "agreement", "finalized_at", "finalized_late", "entry_date", "account", "borrow_as_of")
     day = {k: out.get(k) for k in keep}
     day["parts"] = [{k: p.get(k) for k in ("strategy", "tier", "side", "on", "expected_net_pct", "past_trades", "wired", "why",
                                            "candidates", "near", "settings")} for p in out.get("parts") or []]
@@ -777,9 +785,14 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
     return _equity(state, day, _write(state, choose(cand_file, sw, load_rulebook()), led, now, finalized=False, book=book, book_as_of=day))
 
 
-def finalize(state: Path, now: pd.Timestamp, alp=None) -> dict | None:
+def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> dict | None:
     """Before the open: fix the day's picks and record them. Returns None if there is nothing to do.
-    `alp` (the broker client), when given, adds Alpaca's shortable flag to each short pick."""
+    `alp` (the broker client), when given, adds Alpaca's shortable flag to each short pick.
+    `late` marks picks fixed just after the open because no pre-market pass ran (same inputs, no hindsight:
+    the candidates are last night's and the entry is still scored at the official open).
+
+    When the account skips a short for lack of borrow, the next spare signal that it can take stands in for it
+    in the account only (`substitute_for`); the all-signals record keeps the research rule's top picks."""
     state = Path(state)
     try:
         cand_file = json.loads((state / "shadow" / "switch_candidates.json").read_text())
@@ -810,7 +823,10 @@ def finalize(state: Path, now: pd.Timestamp, alp=None) -> dict | None:
     acct = account(led, book, today)
     held = set(led.loc[(led["status"] == "open") & led["account"].map(_is_acct), "symbol"])    # from the ledger, not the page
     rows, recs = [], []
-    for c in sel["picks"]:
+    spare, subs = list(sel.pop("spare", [])), []
+
+    def consider(c, sub_for=None) -> bool:
+        """Record one pick. A substitute is only recorded if the account can take it."""
         p = c.get("settings") or {}
         c["account"], c["stake_gbp"] = False, None              # the capped account: a free slot and not already in the stock
         if c["side"] == "short":                                # borrow evidence at the moment the pick is fixed
@@ -825,6 +841,10 @@ def finalize(state: Path, now: pd.Timestamp, alp=None) -> dict | None:
             c["account"], c["stake_gbp"] = True, round(acct["value_gbp"] * acct["stake_pct"] / 100, 2)
         elif acct:
             c["account_why"] = "already holds this stock" if c["symbol"] in held else f"all {acct['max_open']} slots are full"
+        if sub_for is not None:
+            if not c["account"]:
+                return False                                # a stand-in the account can't take either: try the next
+            c["substitute_for"] = sub_for
         book.append({"symbol": c["symbol"], "side": c["side"], "part": c["strategy"], "tier": c["tier"], "source": c["source"],
                      "expected_net_pct": c["expected_net_pct"], "hold": p.get("hold"), "entry_date": str(today),
                      "note": "entered at today's open", "account": c["account"], "stake_gbp": c["stake_gbp"]})
@@ -842,6 +862,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None) -> dict | None:
                                           "shortable": c.get("shortable"), "ibkr_available": c.get("ibkr_available"),
                                           "ibkr_fee_pct": c.get("ibkr_fee_pct"), "borrowable": c.get("borrowable"),
                                           "account": c["account"], "stake_gbp": c["stake_gbp"], "account_why": c.get("account_why"),
+                                          "substitute_for": c.get("substitute_for"), "late": late,
                                           "needs": ["margin"] if c["side"] == "short" else []}))
         rows.append({"signal_date": sig_day, "rank": c["rank"], "symbol": c["symbol"], "side": c["side"], "part": part,
                      "tier": c["tier"], "params": json.dumps(p), "expected_net_pct": c["expected_net_pct"], "cell": sel["cell"],
@@ -849,7 +870,20 @@ def finalize(state: Path, now: pd.Timestamp, alp=None) -> dict | None:
                      "borrow_per_year": c.get("borrow_per_year"), "status": "open",
                      "account": c["account"], "stake_gbp": c["stake_gbp"],
                      "shortable": c.get("shortable"), "ibkr_available": c.get("ibkr_available"),
-                     "ibkr_fee_pct": c.get("ibkr_fee_pct"), "borrowable": c.get("borrowable"), "account_why": c.get("account_why")})
+                     "ibkr_fee_pct": c.get("ibkr_fee_pct"), "borrowable": c.get("borrowable"), "account_why": c.get("account_why"),
+                     "substitute_for": c.get("substitute_for"), "late": late or None})
+        return True
+
+    for c in list(sel["picks"]):
+        consider(c)
+        if c.get("account_why", "").startswith("IBKR") and acct:
+            while spare:                                        # the next spare signal the account can take stands in
+                n = spare.pop(0)
+                n["rank"] = len(sel["picks"]) + len(subs) + 1
+                if consider(n, sub_for=c["symbol"]):
+                    subs.append(n)
+                    break
+    sel["picks"] += subs
     for c in sel["skipped"]:
         recs.append(setups.make(NAME, c["symbol"], c["side"], eligible=False,
                                 evidence={"part": c["strategy"], "tier": c["tier"], "signal_date": sig_day, "skipped": c["why"]}))
@@ -862,7 +896,8 @@ def finalize(state: Path, now: pd.Timestamp, alp=None) -> dict | None:
         (state / "shadow").mkdir(parents=True, exist_ok=True)
         led.reindex(columns=COLS).to_csv(state / "shadow" / "switch_setups.csv", index=False)
     out = _write(state, sel, led, now, finalized=True, finalized_at=now.tz_convert(NY).strftime("%Y-%m-%d %H:%M"),
-                 entry_date=str(today), book=book, book_as_of=prev.get("book_as_of"), borrow_as_of=table.get("as_of"))
+                 entry_date=str(today), book=book, book_as_of=prev.get("book_as_of"), borrow_as_of=table.get("as_of"),
+                 finalized_late=late)
     _archive(state, str(today), out)
     return out
 
