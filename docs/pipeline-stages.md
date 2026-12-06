@@ -183,6 +183,11 @@ James, 6 Dec 2026: for now the account skips a short that IBKR cannot lend, and 
   crash-odds model, so the research loop must publish them as `benchmark` in `autolab/switch_today.json`:
   `{"signals": [...], "settings": {"min_odds": 0.03, "hold": 5, "stop": null}, "tier": "small",
   "borrow_flat_per_year": 0.5}` for the `as_of` session. Until then the page says it is waiting.
+- **Confidence, logged only.** James, 6 Dec 2026: bigger positions only in the right conditions and on the bot's
+  confidence; record it beside the flat stake and adopt it once tested. Each pick gets `confidence` (high / normal)
+  and `conf_stake_gbp` (10% when high, else 5%). High needs all of: expected 3%+, 20+ past trades in today's
+  conditions, a fresh conditions table, and for a short, IBKR shares at a fee under 25% a year
+  (`account.confidence` in `config/switcher_start.json`; starting guesses for the research loop to test).
 - **Still not linked:** the extended-hours gap fade (needs a whole-market pre-market volume scan at 09:00).
 
 ## Proof that nothing changed

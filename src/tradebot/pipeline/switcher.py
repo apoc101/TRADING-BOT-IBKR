@@ -47,9 +47,11 @@ COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expe
         # borrow evidence for shorts, taken when the pick is fixed (pre-Monday audit, 6 Dec 2026)
         "shortable", "ibkr_available", "ibkr_fee_pct", "borrowable", "account_why",
         # substitute_for: an account-only pick that took the place of a short with no borrow. late: fixed after the open.
-        "substitute_for", "late"]
+        "substitute_for", "late",
+        # confidence sizing, logged only (James, 6 Dec 2026: record beside the flat stake, adopt once tested)
+        "confidence", "conf_stake_gbp"]
 TEXT_COLS = ("signal_date", "symbol", "side", "part", "tier", "params", "cell", "source", "status", "entry_date", "scored_on",
-             "account_why", "substitute_for")
+             "account_why", "substitute_for", "confidence")
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
     "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
@@ -200,6 +202,29 @@ def read_borrow_table(state: Path) -> dict:
         return d if isinstance(d, dict) and isinstance(d.get("ibkr"), dict) else {}
     except (OSError, ValueError):
         return {}
+
+
+CONFIDENCE = {"min_expected_pct": 3.0, "min_past_trades": 20, "max_borrow_fee_pct": 25.0, "high_stake_pct": 10.0}
+
+
+def confidence(c: dict, past_trades, stale: bool) -> tuple[str, list[str]]:
+    """"high" only when the edge is well evidenced, the conditions table is fresh and (for a short) IBKR shows
+    shares at a modest fee. Logged beside the flat stake; it sizes nothing until the research loop has tested it.
+    Thresholds: `account.confidence` in config/switcher_start.json (starting guesses, not tested values)."""
+    k = {**CONFIDENCE, **(_start_account().get("confidence") or {})}
+    why = []
+    if (c.get("expected_net_pct") or 0) < k["min_expected_pct"]:
+        why.append(f"expected under {k['min_expected_pct']:g}%")
+    if not past_trades or past_trades < k["min_past_trades"]:
+        why.append(f"fewer than {k['min_past_trades']} past trades in these conditions")
+    if stale:
+        why.append("conditions table is from an older day")
+    if c.get("side") == "short":
+        if c.get("borrowable") is not True:
+            why.append("borrow not confirmed")
+        elif c.get("ibkr_fee_pct") is not None and c["ibkr_fee_pct"] > k["max_borrow_fee_pct"]:
+            why.append(f"borrow fee over {k['max_borrow_fee_pct']:g}% a year")
+    return ("normal" if why else "high"), why
 
 
 def borrow_evidence(sym: str, table: dict, alp=None) -> dict:
@@ -957,6 +982,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
     held = set(led.loc[(led["status"] == "open") & led["account"].map(_is_acct).astype(bool), "symbol"])    # from the ledger, not the page
     rows, recs = [], []
     spare, subs = list(sel.pop("spare", [])), []
+    past = {(x.get("strategy"), x.get("tier")): x.get("past_trades") for x in sel.get("parts") or []}
     stake_usd = (acct["value_gbp"] * acct["stake_pct"] / 100 * float(_start_account().get("usd_per_gbp", 1.27))) if acct else 0.0
 
     def consider(c, sub_for=None) -> bool:
@@ -968,6 +994,11 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
             if ev.get("easy_to_borrow") is None:
                 ev.pop("easy_to_borrow", None)
             c.update(ev)
+        c["confidence"], c["confidence_why"] = confidence(c, past.get((c["strategy"], c["tier"])), bool(sel.get("stale_conditions")))
+        if acct:                                                # what a confidence-sized account would stake; logged only
+            pct_ = (_start_account().get("confidence") or {}).get("high_stake_pct", CONFIDENCE["high_stake_pct"]) \
+                if c["confidence"] == "high" else acct["stake_pct"]
+            c["conf_stake_gbp"] = round(acct["value_gbp"] * pct_ / 100, 2)
         if acct and need_borrow and c["side"] == "short" and c.get("borrowable") is False:
             c["account_why"] = "IBKR's lending list shows no shares to borrow"
         elif acct and c["side"] == "short" and c.get("close") and float(c["close"]) > stake_usd:
@@ -1000,6 +1031,8 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
                                           "ibkr_fee_pct": c.get("ibkr_fee_pct"), "borrowable": c.get("borrowable"),
                                           "account": c["account"], "stake_gbp": c["stake_gbp"], "account_why": c.get("account_why"),
                                           "substitute_for": c.get("substitute_for"), "late": late,
+                                          "confidence": c.get("confidence"), "confidence_why": c.get("confidence_why"),
+                                          "conf_stake_gbp": c.get("conf_stake_gbp"),
                                           "needs": ["margin"] if c["side"] == "short" else []}))
         rows.append({"signal_date": sig_day, "rank": c["rank"], "symbol": c["symbol"], "side": c["side"], "part": part,
                      "tier": c["tier"], "params": json.dumps(p), "expected_net_pct": c["expected_net_pct"], "cell": sel["cell"],
@@ -1008,7 +1041,8 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
                      "account": c["account"], "stake_gbp": c["stake_gbp"],
                      "shortable": c.get("shortable"), "ibkr_available": c.get("ibkr_available"),
                      "ibkr_fee_pct": c.get("ibkr_fee_pct"), "borrowable": c.get("borrowable"), "account_why": c.get("account_why"),
-                     "substitute_for": c.get("substitute_for"), "late": late or None})
+                     "substitute_for": c.get("substitute_for"), "late": late or None,
+                     "confidence": c.get("confidence"), "conf_stake_gbp": c.get("conf_stake_gbp")})
         return True
 
     for c in list(sel["picks"]):

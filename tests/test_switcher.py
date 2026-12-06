@@ -637,3 +637,17 @@ def test_account_skips_a_short_whose_single_share_costs_more_than_the_stake(tmp_
     by = {p["symbol"]: p for p in f["picks"]}
     assert by["DEAR"]["account"] is False and "one share" in by["DEAR"]["account_why"]       # £100 is about $127
     assert by["CHEAP"]["account"] is True and f["account"]["open"] == 1
+
+
+def test_confidence_is_logged_beside_the_flat_stake_and_sizes_nothing(tmp_path, monkeypatch):
+    f = _short_day(tmp_path, monkeypatch, True, {"as_of": "2026-12-05", "ibkr": {"NOLEND": None, "LEND": [12.5, 40000], "UNKNOWN": [90.0, 500]}})
+    by = {p["symbol"]: p for p in f["picks"]}
+    # 5% expected from 40 past trades in fresh conditions: high only where the borrow is confirmed and cheap
+    assert by["LEND"]["confidence"] == "high" and by["LEND"]["conf_stake_gbp"] == 200.0 and by["LEND"]["stake_gbp"] == 100.0
+    assert by["NOLEND"]["confidence"] == "normal" and "borrow not confirmed" in by["NOLEND"]["confidence_why"]
+    assert by["UNKNOWN"]["confidence"] == "normal" and any("fee over" in w for w in by["UNKNOWN"]["confidence_why"])
+    led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
+    assert led.loc["LEND", "confidence"] == "high" and led.loc["LEND", "conf_stake_gbp"] == 200.0
+    c = {"expected_net_pct": 9.39, "side": "buy"}
+    assert switcher.confidence(c, 2, False)[0] == "normal" and switcher.confidence(c, 25, False)[0] == "high"
+    assert switcher.confidence(c, 25, True)[0] == "normal"                    # an older conditions table is never high confidence
