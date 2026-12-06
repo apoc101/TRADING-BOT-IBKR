@@ -43,11 +43,12 @@ def feeds(root: Path, now: pd.Timestamp, parts: list[dict] | None, excluded=(), 
         sym = s.get("ticker")
         if not sym or sym in skip or cn.weak(s):
             continue
-        if (s.get("insider") or {}).get("planned_10b5_1"):      # a pre-arranged plan says nothing about conviction
-            continue
         hits = _hits(s)
+        plan = bool((s.get("insider") or {}).get("planned_10b5_1"))
         for f in FEEDS:
             if not hits & set(f["match"]) or (sym, f["kind"]) in seen:
+                continue
+            if plan and "insider buy" in f["match"]:            # a pre-arranged plan says nothing about conviction
                 continue
             if f["part"] is None and sym not in held:
                 continue
@@ -61,16 +62,26 @@ def feeds(root: Path, now: pd.Timestamp, parts: list[dict] | None, excluded=(), 
 
 
 def tag(rows: list[dict], root: Path, now: pd.Timestamp) -> None:
-    """Add the crawler's week of news to rows that carry a `symbol`: n (count), nl (labels), nw (dilution warnings)."""
+    """Add the crawler's week of news to rows that carry a `symbol`: n (count), nl (labels), nw (dilution warnings).
+    All three cover the same 7 days (the shared tagger's labels cover 24 hours only, which is empty on a Monday)."""
     syms = {r.get("symbol") for r in rows if r.get("symbol")}
     if not syms:
         return
-    tags = cn.tags(Path(root), now, syms)
+    acc: dict[str, dict] = {}
+    for s in cn.read_signals(Path(root), now, DAYS):
+        sym = s.get("ticker")
+        if sym not in syms or cn.weak(s):
+            continue
+        t = acc.setdefault(sym, {"n": 0, "nl": [], "nw": []})
+        t["n"] += 1
+        if s.get("label") and s["label"] not in t["nl"]:
+            t["nl"].append(str(s["label"]))
+        t["nw"] += [str(w) for w in (s.get("warnings") or []) if str(w) not in t["nw"]]
     for r in rows:
-        t = tags.get(r.get("symbol"))
-        if t and t["n_7d"]:
-            r["n"] = t["n_7d"]
-            if t["labels"]:
-                r["nl"] = ", ".join(t["labels"])
-            if t["warnings"]:
-                r["nw"] = ", ".join(t["warnings"])
+        t = acc.get(r.get("symbol"))
+        if t:
+            r["n"] = t["n"]
+            if t["nl"]:
+                r["nl"] = ", ".join(t["nl"][:6])
+            if t["nw"]:
+                r["nw"] = ", ".join(t["nw"])

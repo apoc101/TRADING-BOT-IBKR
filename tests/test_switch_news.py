@@ -30,14 +30,16 @@ def test_feeds_match_reverse_splits_and_insider_buys_and_skip_what_says_nothing(
         _sig(7, "DIL", "offering", warnings=["offering"]),                                 # not held: left out
         _sig(8, "HELD", "offering", warnings=["offering"]),
         _sig(9, "OLD", "reverse split", at="2026-11-20T15:00:00Z"),
-        _sig(10, "SELL", "insider sell")])
+        _sig(10, "SELL", "insider sell"),
+        _sig(11, "RSP", "insider sell", warnings=["reverse split"], insider={"planned_10b5_1": True})])   # the plan only mutes the buy
     parts = [{"strategy": "reverse_split_short", "tier": "main", "on": True}, {"strategy": "reverse_split_short", "tier": "small", "on": False},
              {"strategy": "insider_buyback_book_long", "tier": "main", "on": False}]
     got = switch_news.feeds(root, NOW, parts, excluded=["TJX"], held={"HELD"})
     assert {(x["s"], x["kind"], x["part"], x["on"]) for x in got} == {
         ("APRE", "Reverse split announced", "reverse_split_short", True),
         ("FIVN", "Insider bought $10,000+", "insider_buyback_book_long", False),
-        ("HELD", "Share sale", None, None)}
+        ("HELD", "Share sale", None, None), ("RSP", "Reverse split announced", "reverse_split_short", True)}
+    assert [x["on"] for x in got][:2] == [True, True]                      # switched-on strategies come first
     assert next(x for x in got if x["s"] == "FIVN")["value"] == 288750
 
 
@@ -46,4 +48,5 @@ def test_tag_adds_the_week_of_news_to_rows(tmp_path):
     rows = [{"symbol": "DIL"}, {"symbol": "QUIET"}]
     switch_news.tag(rows, root, NOW)
     assert rows[0]["n"] == 2 and rows[0]["nw"] == "offering" and "n" not in rows[1]
+    assert rows[0]["nl"] == "offering, news"                               # labels cover the week, not only 24 hours
     assert switch_news.feeds(tmp_path / "nothing", NOW, None) == []
