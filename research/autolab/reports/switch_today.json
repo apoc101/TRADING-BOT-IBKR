@@ -26,7 +26,15 @@
    "on": true,
    "expected_net": 0.0939,
    "past_trades_in_these_conditions": 2,
-   "own_average": 0.0666
+   "own_average": 0.0666,
+   "confidence": {
+    "expected_net": 0.0939,
+    "past_trades": 2,
+    "spread": 0.3355,
+    "lower_bound": 0.0346,
+    "stake_expected_gain": 0.1,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "reverse_split_short",
@@ -43,7 +51,15 @@
    "on": true,
    "expected_net": 0.0825,
    "past_trades_in_these_conditions": 1,
-   "own_average": 0.0955
+   "own_average": 0.0955,
+   "confidence": {
+    "expected_net": 0.0825,
+    "past_trades": 1,
+    "spread": 0.2911,
+    "lower_bound": 0.0302,
+    "stake_expected_gain": 0.1,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "first_new_high_long",
@@ -63,7 +79,15 @@
    "on": true,
    "expected_net": 0.0579,
    "past_trades_in_these_conditions": 4,
-   "own_average": 0.0186
+   "own_average": 0.0186,
+   "confidence": {
+    "expected_net": 0.0579,
+    "past_trades": 4,
+    "spread": 0.178,
+    "lower_bound": 0.0274,
+    "stake_expected_gain": 0.1,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "crash_odds_short",
@@ -80,7 +104,15 @@
    "on": true,
    "expected_net": 0.0548,
    "past_trades_in_these_conditions": 7,
-   "own_average": 0.0619
+   "own_average": 0.0619,
+   "confidence": {
+    "expected_net": 0.0548,
+    "past_trades": 7,
+    "spread": 0.2873,
+    "lower_bound": 0.0075,
+    "stake_expected_gain": 0.1,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "ext_volume_gap_fade_short",
@@ -100,7 +132,15 @@
    "on": true,
    "expected_net": 0.0359,
    "past_trades_in_these_conditions": 3,
-   "own_average": 0.0288
+   "own_average": 0.0288,
+   "confidence": {
+    "expected_net": 0.0359,
+    "past_trades": 3,
+    "spread": 0.2347,
+    "lower_bound": -0.005,
+    "stake_expected_gain": 0.0897,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "crash_odds_short",
@@ -119,7 +159,15 @@
    "on": true,
    "expected_net": 0.0342,
    "past_trades_in_these_conditions": 8,
-   "own_average": 0.0559
+   "own_average": 0.0559,
+   "confidence": {
+    "expected_net": 0.0342,
+    "past_trades": 8,
+    "spread": 0.3178,
+    "lower_bound": -0.0173,
+    "stake_expected_gain": 0.0855,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "extension_short",
@@ -137,7 +185,15 @@
    "on": true,
    "expected_net": 0.0277,
    "past_trades_in_these_conditions": 4,
-   "own_average": 0.0269
+   "own_average": 0.0269,
+   "confidence": {
+    "expected_net": 0.0277,
+    "past_trades": 4,
+    "spread": 0.2832,
+    "lower_bound": -0.0209,
+    "stake_expected_gain": 0.0692,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "deadcat_short",
@@ -155,7 +211,15 @@
    "on": true,
    "expected_net": 0.0215,
    "past_trades_in_these_conditions": 20,
-   "own_average": 0.0232
+   "own_average": 0.0232,
+   "confidence": {
+    "expected_net": 0.0215,
+    "past_trades": 20,
+    "spread": 0.1698,
+    "lower_bound": -0.0025,
+    "stake_expected_gain": 0.0538,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "gap_hold_long",
@@ -172,7 +236,15 @@
    "on": true,
    "expected_net": 0.0192,
    "past_trades_in_these_conditions": 17,
-   "own_average": 0.0133
+   "own_average": 0.0133,
+   "confidence": {
+    "expected_net": 0.0192,
+    "past_trades": 17,
+    "spread": 0.1852,
+    "lower_bound": -0.0078,
+    "stake_expected_gain": 0.048,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "new_low_capitulation_long",
@@ -190,7 +262,15 @@
    "on": true,
    "expected_net": 0.0124,
    "past_trades_in_these_conditions": 34,
-   "own_average": 0.0048
+   "own_average": 0.0048,
+   "confidence": {
+    "expected_net": 0.0124,
+    "past_trades": 34,
+    "spread": 0.209,
+    "lower_bound": -0.0137,
+    "stake_expected_gain": 0.0311,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "ext_volume_gap_fade_short",
@@ -210,7 +290,15 @@
    "on": false,
    "expected_net": 0.0018,
    "past_trades_in_these_conditions": 6,
-   "own_average": 0.0081
+   "own_average": 0.0081,
+   "confidence": {
+    "expected_net": 0.0018,
+    "past_trades": 6,
+    "spread": 0.1303,
+    "lower_bound": -0.0199,
+    "stake_expected_gain": 0.025,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "reverse_split_short",
@@ -227,7 +315,15 @@
    "on": false,
    "expected_net": -0.0008,
    "past_trades_in_these_conditions": 5,
-   "own_average": 0.0556
+   "own_average": 0.0556,
+   "confidence": {
+    "expected_net": -0.0008,
+    "past_trades": 5,
+    "spread": 0.2529,
+    "lower_bound": -0.0436,
+    "stake_expected_gain": 0.025,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "first_new_high_long",
@@ -245,7 +341,15 @@
    "on": false,
    "expected_net": -0.0031,
    "past_trades_in_these_conditions": 6,
-   "own_average": 0.0092
+   "own_average": 0.0092,
+   "confidence": {
+    "expected_net": -0.0031,
+    "past_trades": 6,
+    "spread": 0.2618,
+    "lower_bound": -0.0468,
+    "stake_expected_gain": 0.025,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "new_low_capitulation_long",
@@ -263,7 +367,15 @@
    "on": false,
    "expected_net": -0.0041,
    "past_trades_in_these_conditions": 11,
-   "own_average": 0.0034
+   "own_average": 0.0034,
+   "confidence": {
+    "expected_net": -0.0041,
+    "past_trades": 11,
+    "spread": 0.1365,
+    "lower_bound": -0.0255,
+    "stake_expected_gain": 0.025,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "gap_hold_long",
@@ -280,7 +392,15 @@
    "on": false,
    "expected_net": -0.0072,
    "past_trades_in_these_conditions": 35,
-   "own_average": 0.0012
+   "own_average": 0.0012,
+   "confidence": {
+    "expected_net": -0.0072,
+    "past_trades": 35,
+    "spread": 0.1764,
+    "lower_bound": -0.0291,
+    "stake_expected_gain": 0.025,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "deadcat_short",
@@ -300,7 +420,15 @@
    "on": false,
    "expected_net": -0.008,
    "past_trades_in_these_conditions": 21,
-   "own_average": -0.0063
+   "own_average": -0.0063,
+   "confidence": {
+    "expected_net": -0.008,
+    "past_trades": 21,
+    "spread": 0.1907,
+    "lower_bound": -0.0347,
+    "stake_expected_gain": 0.025,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "extension_short",
@@ -318,7 +446,15 @@
    "on": false,
    "expected_net": -0.008,
    "past_trades_in_these_conditions": 20,
-   "own_average": -0.0154
+   "own_average": -0.0154,
+   "confidence": {
+    "expected_net": -0.008,
+    "past_trades": 20,
+    "spread": 0.34,
+    "lower_bound": -0.0561,
+    "stake_expected_gain": 0.025,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "insider_buyback_book_long",
@@ -333,7 +469,15 @@
    "on": false,
    "expected_net": -0.0287,
    "past_trades_in_these_conditions": 88,
-   "own_average": 0.0113
+   "own_average": 0.0113,
+   "confidence": {
+    "expected_net": -0.0287,
+    "past_trades": 88,
+    "spread": 0.1676,
+    "lower_bound": -0.0442,
+    "stake_expected_gain": 0.025,
+    "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"
+   }
   },
   {
    "strategy": "lottery_short",
@@ -350,7 +494,8 @@
    "on": false,
    "expected_net": null,
    "past_trades_in_these_conditions": 0,
-   "own_average": -0.0036
+   "own_average": -0.0036,
+   "confidence": null
   },
   {
    "strategy": "lottery_short",
@@ -367,7 +512,8 @@
    "on": false,
    "expected_net": null,
    "past_trades_in_these_conditions": 0,
-   "own_average": 0.0091
+   "own_average": 0.0091,
+   "confidence": null
   },
   {
    "strategy": "tax_loss_rebound_long",
@@ -384,7 +530,8 @@
    "on": false,
    "expected_net": null,
    "past_trades_in_these_conditions": 0,
-   "own_average": 0.0306
+   "own_average": 0.0306,
+   "confidence": null
   },
   {
    "strategy": "tax_loss_rebound_long",
@@ -401,7 +548,8 @@
    "on": false,
    "expected_net": null,
    "past_trades_in_these_conditions": 0,
-   "own_average": 0.0326
+   "own_average": 0.0326,
+   "confidence": null
   },
   {
    "strategy": "buyback_shrink_long",
@@ -419,7 +567,8 @@
    "on": false,
    "expected_net": null,
    "past_trades_in_these_conditions": 0,
-   "own_average": 0.0106
+   "own_average": 0.0106,
+   "confidence": null
   },
   {
    "strategy": "buyback_shrink_long",
@@ -437,7 +586,8 @@
    "on": false,
    "expected_net": null,
    "past_trades_in_these_conditions": 0,
-   "own_average": 0.0167
+   "own_average": 0.0167,
+   "confidence": null
   }
  ],
  "benchmark": {

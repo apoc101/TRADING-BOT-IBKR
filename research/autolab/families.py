@@ -939,6 +939,31 @@ class IntradayGapEntry(Family):
         return random_benchmark(mkt, grp, self.rule(tier, p), tier_mask(mkt, tier), draws)
 
 
+class IntradayModelEntry(Family):
+    """James 6 Dec 22:39: intraday entry triggered by conditions, not the clock (intraday_model.py). Long-only."""
+
+    def rule(self, tier, p):
+        return Rule(side=1, hold=int(p["hold"]), stop=None, target=None, slip=SLIP[tier], borrow=0.0)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        import intraday_model as im
+        e = im.entries(mkt, int(p["hold"]), float(p["thr"]))
+        want_small = tier == "small"
+        e = e[(e["small"] > 0) == want_small]
+        df = pd.DataFrame({"ti": e["t"].to_numpy() - 1, "ni": e["n"].to_numpy(), "entry_date": mkt.dates[e["t"].to_numpy()],
+                           "sym": mkt.cols[e["n"].to_numpy()], "gross": e["gross"].to_numpy(), "net": e["net"].to_numpy(),
+                           "days": float(p["hold"])})
+        df = df[np.isfinite(df["net"]) & (df["gross"].abs() < 3)]
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.sort_values("entry_date").reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        return random_benchmark(mkt, grp, self.rule(tier, p), tier_mask(mkt, tier), draws)
+
+
 class SwitchBook(Family):
     """Strategy switcher book (switchbook.py): 24 already-gated long and short parts, each switched on only in the
     market bands where it paid on EARLIER years (shrunk band averages), max trades a day, one idea."""
@@ -1519,6 +1544,14 @@ FAMILIES = [
                      "the day's range and on 3x normal volume pro rata; hold 5, 10 or 20 sessions. Long-only.",
                      1, {"g": [0.05, 0.10], "at": ["12:00", "14:00", "15:30"], "hold": [5, 10, 20]},
                      None, (), added="2026-12-06"),
+    IntradayModelEntry("intraday_condition_entry_long", "James 6 Dec 22:39: enter during the day when the conditions "
+                       "line up, not at a fixed time. On each day's 60 biggest gap-ups (5-minute bars, 2017 on), every "
+                       "15 minutes from 10:00 to 15:30 New York a model scores the stock on gap, move since the open, "
+                       "distance from VWAP, place in the day's range, volume pace, time of day, prior 20-day trend and "
+                       "volatility, size tier, estimated borrow fee and the market backdrop; refit each year on earlier "
+                       "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
+                       "day; hold 5 or 10 sessions. Long-only.",
+                       1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
     SwitchBook("strategy_switch_v8", "James 6 Dec 18:04: is there a benefit to cutting a long hold early when it far "
                "exceeds the expected return? v8 = v1 plus a profit-take, stated before the run: close at the first "
                "close where the gain is 2x or 3x the trade's expected net ('fixed'), or once that is reached trail "

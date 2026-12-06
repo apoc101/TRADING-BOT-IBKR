@@ -2,6 +2,7 @@
 conditions the next session opens in, with their expected net per trade. Written to reports/switch_today.json
 (published to paper-log autolab/ each round) for the pipeline's forward-testing step and the dashboard.
 Records only: this places no orders."""
+from __future__ import annotations
 import json
 import sys
 from pathlib import Path
@@ -14,6 +15,21 @@ LAYERS = ("vix", "spy_trend", "movers")
 THR, K, MAX_DAY = 0.005, 30.0, 3          # the gated version (strategy_switch_book, 6 Dec 2026)
 
 
+def _confidence(e, n, sd) -> dict | None:
+    """Confidence fields logged on every pick (James 6 Dec 22:48). Only stake_expected_gain is backed by a test
+    (switch_sizing2.py: beat a flat stake of the same average size at every shrinkage setting, luck p 0.005,
+    better in 3 of 5 years, deeper falls); the others are logged for later pre-registered tests."""
+    import math
+    if e is None or not math.isfinite(float(e)):
+        return None
+    e = float(e); sd = float(sd) if sd is not None and math.isfinite(float(sd)) else None
+    lower = None if sd is None else e - sd / math.sqrt(n + K)
+    return {"expected_net": round(e, 4), "past_trades": int(n), "spread": None if sd is None else round(sd, 4),
+            "lower_bound": None if lower is None else round(lower, 4),
+            "stake_expected_gain": round(min(max(0.05 * e / 0.02, 0.025), 0.10), 4),
+            "stake_rule": "5% x expected_net / 2%, kept between 2.5% and 10% of account value (tested; not adopted)"}
+
+
 def build(mkt) -> dict:
     import scenarios
     import switchbook as sb
@@ -24,6 +40,7 @@ def build(mkt) -> dict:
     cell = "|".join(str(now[k]) for k in LAYERS)
     train = df[df["entry_date"] < mkt.dates[-1] - pd.Timedelta(days=30)]
     pm = train.groupby("part")["net"].mean()
+    psd = train.groupby("part")["net"].std()
     g = train.groupby(["part", "cell"])["net"].agg(["size", "mean"])
     sh = (g["size"] * g["mean"] + K * pm.reindex(g.index.get_level_values(0)).to_numpy()) / (g["size"] + K)
     def signals(name, tier, p):
@@ -104,7 +121,8 @@ def build(mkt) -> dict:
                      "borrow_flat_per_year": (1.0 if name.startswith("squeeze") else BY_NAME[name].borrow[tier])
                      if BY_NAME[name].side < 0 else 0.0,
                      "on": bool(e is not None and e > THR), "expected_net": None if e is None else round(float(e), 4),
-                     "past_trades_in_these_conditions": n, "own_average": round(float(pm.get(part, float("nan"))), 4)})
+                     "past_trades_in_these_conditions": n, "own_average": round(float(pm.get(part, float("nan"))), 4),
+                     "confidence": _confidence(e, n, psd.get(part))})
     rows.sort(key=lambda r: -(r["expected_net"] or -9))
     # James's GBP 36,800 benchmark rule (movers crash short, base rule of the 5 Dec audit), for the bot's forward
     # benchmark account: $5+, $3m+/day, the single highest walk-forward crash odds name if P(down 15%) >= 3%,
