@@ -295,7 +295,19 @@ def annotate(sel: dict, table: dict) -> dict:
     return sel
 
 
-CONFIDENCE = {"min_expected_pct": 3.0, "min_past_trades": 20, "max_borrow_fee_pct": 25.0, "high_stake_pct": 10.0}
+CONFIDENCE = {"min_expected_pct": 3.0, "min_past_trades": 20, "max_borrow_fee_pct": 25.0,
+              "stake_ref_expected_pct": 2.0, "stake_min_pct": 2.5, "stake_max_pct": 10.0}
+
+
+def conf_stake_pct(expected_net_pct, base_pct: float) -> float:
+    """The stake a pick would get if sized by its expected result: the flat stake times expected / 2%, kept between
+    half and double the flat stake by default. The research loop tested this on the switcher's history (6 Dec 2026:
+    it beat a flat stake of the same average size, with deeper falls); the threshold rule it replaces added nothing.
+    Logged beside the flat stake; the account still stakes the flat amount."""
+    k = {**CONFIDENCE, **(_start_account().get("confidence") or {})}
+    if expected_net_pct is None or pd.isna(expected_net_pct):
+        return float(base_pct)
+    return round(float(np.clip(base_pct * float(expected_net_pct) / k["stake_ref_expected_pct"], k["stake_min_pct"], k["stake_max_pct"])), 2)
 
 
 def confidence(c: dict, past_trades, stale: bool) -> tuple[str, list[str]]:
@@ -1113,9 +1125,8 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
             c.update(ev)
         c["confidence"], c["confidence_why"] = confidence(c, past.get((c["strategy"], c["tier"])), bool(sel.get("stale_conditions")))
         if acct:                                                # what a confidence-sized account would stake; logged only
-            pct_ = (_start_account().get("confidence") or {}).get("high_stake_pct", CONFIDENCE["high_stake_pct"]) \
-                if c["confidence"] == "high" else acct["stake_pct"]
-            c["conf_stake_gbp"] = round(acct["value_gbp"] * pct_ / 100, 2)
+            c["conf_stake_pct"] = conf_stake_pct(c.get("expected_net_pct"), acct["stake_pct"])
+            c["conf_stake_gbp"] = round(acct["value_gbp"] * c["conf_stake_pct"] / 100, 2)
         if acct and need_borrow and c["side"] == "short" and c.get("borrowable") is False:
             c["account_why"] = "IBKR's lending list shows no shares to borrow"
         elif acct and skip_dear and c["side"] == "short" and fee_too_dear(c):
