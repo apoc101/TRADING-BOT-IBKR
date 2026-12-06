@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from tradebot.pipeline import registry, setups, shadow, switcher
 from test_shadow import _panel
@@ -19,6 +20,17 @@ def _row(name, tier, side, on, exp, settings=None, **kw):
 def _switch(as_of, rows):
     return {"as_of": as_of, "conditions": {"vix": "20-30", "spy_trend": "down", "movers": "hot"}, "cell": "20-30|down|hot",
             "rule": {"switch_on_above": 0.005, "shrink_k": 30.0, "max_new_trades_a_day": 3}, "strategies": rows}
+
+
+@pytest.fixture
+def carried(tmp_path, monkeypatch):
+    """The start file with the five positions carried into the account (the option James did not pick: he chose to
+    start the account empty on 6 Dec 2026; the code path stays supported)."""
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"]["carry_in"] = True
+    f = tmp_path / "start_carried.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
 
 
 def _cand(name, tier, sym, side="short"):
@@ -136,7 +148,7 @@ def _book(led, open_pct=None):
     return out
 
 
-def test_account_starts_at_two_thousand_with_five_carried_in_and_passes_over_picks_when_full(tmp_path):
+def test_account_starts_at_two_thousand_with_five_carried_in_and_passes_over_picks_when_full(tmp_path, carried):
     (tmp_path / "autolab").mkdir()
     (tmp_path / "shadow").mkdir()
     led = switcher.starting_book()
@@ -161,7 +173,7 @@ def test_account_starts_at_two_thousand_with_five_carried_in_and_passes_over_pic
     assert len(led2) == 28 and led2.iloc[-1]["borrow_per_year"] == 0.5 and not led2.iloc[-1]["account"]
 
 
-def test_carried_in_positions_count_from_the_4_dec_close_not_from_entry():
+def test_carried_in_positions_count_from_the_4_dec_close_not_from_entry(carried):
     # FLXS long stood at -9.4% on 4 Dec. Back to its entry price = +10.4% since 4 Dec on a £100 stake.
     assert round(switcher._acct_pct("buy", 0.0, -9.4), 2) == 10.38
     # SA short stood at -10.88% (price up 10.88%). If the price falls back to entry the short made 9.81% since 4 Dec.
@@ -178,7 +190,7 @@ def test_carried_in_positions_count_from_the_4_dec_close_not_from_entry():
     assert abs(c["since_start_gbp"] - (10.375 - 0.3)) < 0.01 and c["open"] == 0 and c["closed"] == 1
 
 
-def test_start_file_is_reapplied_to_a_ledger_written_before_a_correction(tmp_path):
+def test_start_file_is_reapplied_to_a_ledger_written_before_a_correction(tmp_path, carried):
     (tmp_path / "shadow").mkdir()
     old = switcher.starting_book()
     old["account"] = old["symbol"].isin(["ABX", "SMMT", "NOMD", "MD"]) | ((old["symbol"] == "SA") & (old["side"] == "short"))
@@ -199,6 +211,7 @@ def test_start_file_is_reapplied_to_a_ledger_written_before_a_correction(tmp_pat
 
 def test_account_can_start_empty(tmp_path, monkeypatch):
     d = json.loads(switcher.START_FILE.read_text())
+    assert d["account"]["carry_in"] is False                 # James, 6 Dec 2026: the account starts empty
     d["account"]["carry_in"] = False
     f = tmp_path / "start.json"
     f.write_text(json.dumps(d))
