@@ -62,6 +62,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | spike_raise_short@small | 0 | 0.2 |
 | short_ratio_low_long@main | 10 | 10.3 |
 | short_ratio_low_long@small | 10 | 10.3 |
+| insider_cluster_long@main | 0 | 0.0 |
+| insider_cluster_long@small | 0 | 0.0 |
+| rsplit_weak_mkt_short@main | 0 | 0.1 |
+| rsplit_weak_mkt_short@small | 0 | 0.4 |
 | buyback_shrink_long@main | 10 | 2.4 |
 | buyback_shrink_long@small | 10 | 2.4 |
 | dilution_short@main | 10 | 2.4 |
