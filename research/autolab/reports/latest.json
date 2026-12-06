@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 104,
-  "loop_variants": 1698
+  "loop_ideas": 108,
+  "loop_variants": 1710
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,20 +20,36 @@
  },
  "round": [
   {
-   "family": "strategy_switch_v8",
+   "family": "crash_odds_capped_short",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 2612,
-   "oos_net": 0.01720723446750809,
-   "failed_at": "could be luck (deflated Sharpe)"
+   "oos_trades": 166,
+   "oos_net": 0.06401533330816306,
+   "failed_at": "too few out-of-sample trades"
   },
   {
-   "family": "strategy_switch_v7",
+   "family": "crash_odds_capped_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 166,
+   "oos_net": 0.050300666370098945,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "insider_crowded_long",
    "tier": "main",
-   "verdict": "PROPOSE",
-   "oos_trades": 2253,
-   "oos_net": 0.023945854990692916,
-   "failed_at": null
+   "verdict": "FAIL",
+   "oos_trades": 158,
+   "oos_net": -0.009434069593684563,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "insider_crowded_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 99,
+   "oos_net": -0.0203157441755151,
+   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": [

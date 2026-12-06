@@ -841,6 +841,14 @@ def s_insider_cluster(mkt, tier, n, window):
     return tier_mask(mkt, tier) & (roll >= n) & (prev < n) & (F > 0)
 
 
+def s_insider_crowded(mkt, tier, min_si):
+    """An insider open-market purchase (Form 4, no 10b5-1 plan) filed in a stock where short interest is
+    min_si+ of shares outstanding (latest public FINRA report): buy the next open. Insiders know more than the
+    shorts; when they buy into a crowded short, covering adds fuel."""
+    sp = short_interest_panel(mkt)
+    return s_insider_cluster(mkt, tier, 1, 1) & (np.nan_to_num(sp["si_pct"]) >= min_si)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1206,6 +1214,11 @@ class CrashOddsShort(Family):
                 before_holiday = (ti0 + 2 < mkt.T) & (np.busday_count(d_e, d_n) > 1)
                 drop = (np.nan_to_num(dtc, nan=0.0) > 5) | before_holiday
                 sig[ti0[drop], ni0[drop]] = False
+            if p.get("max_fee"):                    # B042: skip names whose estimated borrow fee is above the cap
+                ti0, ni0 = np.nonzero(sig)
+                fee0 = borrow_est.estimate(mkt, ti0, ni0)
+                dear = np.nan_to_num(fee0, nan=0.0) > p["max_fee"]
+                sig[ti0[dear], ni0[dear]] = False
             cls = "small" if (p.get("floor") or 20) < 20 else tier   # cheaper names: small-cap spread and borrow
             rule = Rule(side=-1, hold=p["hold"], stop=p.get("stop"), target=None, slip=SLIP[cls], borrow=0.0)
             ti, ni = events(mkt, sig, rule.hold, DATA_START, "2100-01-01")
@@ -1220,7 +1233,7 @@ class CrashOddsShort(Family):
             tr["size"] = np.clip(1 + 2 * (tr["odds"] - 0.03) / 0.17, 1, 3)
             return tr.reset_index(drop=True)
         return _memo(mkt, ("crash_odds", self.name, tier, p["min_odds"], p["hold"], p.get("stop"), p.get("k", 1),
-                           p.get("floor")), build)
+                           p.get("floor"), p.get("max_fee")), build)
 
     def trades(self, mkt, tier, p, lo, hi):
         df = self._pool(mkt, tier, p)
@@ -1394,6 +1407,19 @@ FAMILIES = [
                1, {"thr": [0.001, 0.002], "layers": ["vix+spy_trend+movers"], "score": ["perday"], "gate": [True],
                    "max_day": [3]},
                None, (), added="2026-12-06"),
+    CrashOddsShort("crash_odds_capped_short", "B042: the crash-odds near miss with a borrow cap stated before the run: "
+                   "short the top name a day by walk-forward crash odds if 5%+, $5+, $20m+ a day, but only if its "
+                   "estimated borrow fee (borrow_est, known that day) is 30%/yr or less; hold 7 or 10, no stop, borrow "
+                   "charged at the dearer of model and flat. Reason: the edge sits in hard-to-borrow names; this asks "
+                   "whether any survives in names a broker would actually lend. Needs a margin account.",
+                   -1, {"min_odds": [0.05], "k": [1], "floor": [20], "max_fee": [30], "hold": [7, 10], "stop": [None]},
+                   None, (), borrow={"main": 0.15, "small": 0.50}, added="2026-12-06"),
+    Family("insider_crowded_long", "New: an insider open-market buy (SEC Form 4, no 10b5-1 plan) in a stock with short "
+           "interest 10% or 20%+ of shares (FINRA, as published): buy the next open, hold 10 or 20 days. Reason: the "
+           "people with the most information take the other side of a crowded short; covering adds fuel. Data from "
+           "2018. Long-only.",
+           1, {"min_si": [0.10, 0.20], "hold": [10, 20], "stop": [None]},
+           s_insider_crowded, ("min_si",), added="2026-12-06"),
     SwitchBook("strategy_switch_v8", "James 6 Dec 18:04: is there a benefit to cutting a long hold early when it far "
                "exceeds the expected return? v8 = v1 plus a profit-take, stated before the run: close at the first "
                "close where the gain is 2x or 3x the trade's expected net ('fixed'), or once that is reached trail "
