@@ -86,12 +86,15 @@ Who does what, each trading day:
 Two records are kept side by side:
 
 - **All signals**: every pick, no limit on open positions. Started with the 27 positions held at the 4 Dec 2026 close.
-- **Account**: James's benchmark schedule (£2,000 in January 2023 plus £250 a month), 5% of the account per position,
-  5 open at most, no second position in a stock it already holds. Started at £23,249 with 5 positions. It passes over
-  picks when its slots are full, so the two records differ a lot.
+- **Account**: starts at £2,000 at the 4 Dec 2026 close; £250 is added at the start of each month from January 2027
+  (James, 6 Dec). 5% of the account per position, 5 open at most, no second position in a stock it already holds.
+  It carries in the 5 positions the capped research account held at the start, at £100 each valued at the 4 Dec
+  close, so their result counts from that close and not from their entry. It passes over picks when its slots are
+  full, so the two records differ a lot. To start it empty instead, set `account.carry_in` to false in the start file.
 
 Both starting books are in `config/switcher_start.json` (from the research loop). Positions held at the start are
-marked `start` so picks made live can be judged on their own.
+marked `start` so picks made live can be judged on their own. The start file is re-applied each time the ledger is
+read, so a correction to which positions the account carries in takes effect on the next run.
 
 What the bot computes itself: the 18 price-based strategies (the first live check matched the research loop on 18 of
 18). Crash-odds shorts come from the research loop's `signals`, used only when its table is for the same session.

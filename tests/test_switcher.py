@@ -122,23 +122,103 @@ def test_record_starts_from_the_book_held_on_4_dec():
     assert set(sa["side"]) == {"buy", "short"}                                # the research book holds SA both ways; kept as it is
 
 
-def test_capped_account_starts_with_five_and_passes_over_picks_when_full(tmp_path):
+def _book(led, open_pct=None):
+    """An open book as the nightly step would write it, every position at `open_pct` (default: where it stood on 4 Dec)."""
+    out = []
+    for _, r in led.iterrows():
+        o = open_pct if open_pct is not None else (r["start_open_pct"] if pd.notna(r["start_open_pct"]) else 0.0)
+        b = {"symbol": r["symbol"], "side": r["side"], "part": r["part"], "tier": r["tier"], "account": bool(r["account"]),
+             "stake_gbp": r["stake_gbp"], "open_pct": o}
+        if b["account"]:
+            b["acct_pct"] = round(switcher._acct_pct(r["side"], o, r["start_open_pct"]), 2)
+        out.append(b)
+    return out
+
+
+def test_account_starts_at_two_thousand_with_five_carried_in_and_passes_over_picks_when_full(tmp_path):
     (tmp_path / "autolab").mkdir()
     (tmp_path / "shadow").mkdir()
     led = switcher.starting_book()
-    assert led["account"].sum() == 5
-    book = [{"symbol": r["symbol"], "account": bool(r["account"]), "stake_gbp": r["stake_gbp"], "open_pct": 0.0} for _, r in led.iterrows()]
-    a = switcher.account(led, book, "2026-12-07")
-    assert a["open"] == 5 and a["max_open"] == 5 and a["paid_in_gbp"] == 13750
-    assert round(a["value_gbp"] + 458.31, 2) == 23249                         # the starting value less the open marks, set to zero here
-    assert switcher.account(led, book, "2027-01-04")["paid_in_gbp"] == 14000  # the monthly £250
+    mine = led[led["account"].astype(bool)]
+    assert sorted(mine["symbol"]) == ["FLXS", "JJSF", "MD", "NOMD", "SA"] and set(mine["stake_gbp"]) == {100}
+    assert mine.set_index("symbol").loc["SA", "side"] == "short"              # the short leg of SA, not the long one
+    a = switcher.account(led, _book(led), "2026-12-07")
+    assert a["value_gbp"] == 2000 and a["paid_in_gbp"] == 2000 and a["since_start_gbp"] == 0 and a["open"] == 5
+    assert switcher.account(led, _book(led), "2026-12-31")["paid_in_gbp"] == 2000          # no £250 yet
+    jan = switcher.account(led, _book(led), "2027-01-04")
+    assert jan["paid_in_gbp"] == 2250 and jan["value_gbp"] == 2250                         # first deposit in January
+    assert switcher.account(led, _book(led), "2027-02-01")["paid_in_gbp"] == 2500
     # Monday: one signal, but all five slots are full, so it joins the full record only
-    (tmp_path / "shadow" / "switch.json").write_text(json.dumps({"book": book, "book_as_of": "2026-12-04"}))
+    (tmp_path / "shadow" / "switch.json").write_text(json.dumps({"book": _book(led), "book_as_of": "2026-12-04"}))
     (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps({"signal_date": "2026-12-04", "candidates": [], "parts": []}))
     (tmp_path / "autolab" / "switch_today.json").write_text(json.dumps(_switch("2026-12-04", [
         _row("crash_odds_short", "small", "short", True, 0.0342, {"hold": 10}, signals=["BNAI"], borrow_flat_per_year=0.5)])))
     f = switcher.finalize(tmp_path, pd.Timestamp("2026-12-07 14:01", tz="UTC"))
     assert [(p["symbol"], p["account"], p["account_why"]) for p in f["picks"]] == [("BNAI", False, "all 5 slots are full")]
-    assert f["account"]["open"] == 5 and f["account"]["passed_over"][0]["symbol"] == "BNAI"
+    assert f["account"]["open"] == 5 and f["account"]["value_gbp"] == 2000 and f["account"]["passed_over"][0]["symbol"] == "BNAI"
     led2 = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv")
     assert len(led2) == 28 and led2.iloc[-1]["borrow_per_year"] == 0.5 and not led2.iloc[-1]["account"]
+
+
+def test_carried_in_positions_count_from_the_4_dec_close_not_from_entry():
+    # FLXS long stood at -9.4% on 4 Dec. Back to its entry price = +10.4% since 4 Dec on a £100 stake.
+    assert round(switcher._acct_pct("buy", 0.0, -9.4), 2) == 10.38
+    # SA short stood at -10.88% (price up 10.88%). If the price falls back to entry the short made 9.81% since 4 Dec.
+    assert round(switcher._acct_pct("short", 0.0, -10.88), 2) == 9.81
+    assert switcher._acct_pct("buy", 5.0, None) == 5.0 and switcher._acct_pct("buy", None, 1.0) is None
+    led = switcher.starting_book()
+    a = switcher.account(led, _book(led, open_pct=0.0), "2026-12-08")          # every position back at its entry price
+    want = sum(100 * switcher._acct_pct(r["side"], 0.0, r["start_open_pct"]) / 100 for _, r in led[led["account"].astype(bool)].iterrows())
+    assert abs(a["since_start_gbp"] - want) < 0.02 and abs(a["value_gbp"] - 2000 - want) < 0.02
+    # closed: the account books the move since 4 Dec, less the trade's costs
+    i = led.index[(led["symbol"] == "FLXS")][0]
+    led.loc[i, ["status", "gross_pct", "net_pct"]] = ["closed", 0.0, -0.3]
+    c = switcher.account(led, [], "2026-12-30")
+    assert abs(c["since_start_gbp"] - (10.375 - 0.3)) < 0.01 and c["open"] == 0 and c["closed"] == 1
+
+
+def test_start_file_is_reapplied_to_a_ledger_written_before_a_correction(tmp_path):
+    (tmp_path / "shadow").mkdir()
+    old = switcher.starting_book()
+    old["account"] = old["symbol"].isin(["ABX", "SMMT", "NOMD", "MD"]) | ((old["symbol"] == "SA") & (old["side"] == "short"))
+    old["stake_gbp"] = old["account"].map({True: 1112.0, False: None})
+    old["start_open_pct"] = None
+    old.drop(columns=["start_open_pct"]).to_csv(tmp_path / "shadow" / "switch_setups.csv", index=False)     # the first run's file
+    led = switcher._ledger(tmp_path)
+    mine = led[led["account"].map(switcher._is_acct)]
+    assert sorted(mine["symbol"]) == ["FLXS", "JJSF", "MD", "NOMD", "SA"] and set(mine["stake_gbp"]) == {100}
+    assert mine["start_open_pct"].notna().all() and led[~led["account"].map(switcher._is_acct)]["stake_gbp"].isna().all()
+    book = switcher._sync_book([{"symbol": "ABX", "side": "short", "part": "deadcat_short", "tier": "small", "account": True,
+                                 "stake_gbp": 1119, "open_pct": 3.4},
+                                {"symbol": "FLXS", "side": "buy", "part": "buyback_shrink_long", "tier": "small", "account": False,
+                                 "stake_gbp": None, "open_pct": -9.4}], led)
+    assert book[0]["account"] is False and book[0]["stake_gbp"] is None
+    assert book[1]["account"] is True and book[1]["stake_gbp"] == 100 and book[1]["acct_pct"] == 0.0
+
+
+def test_account_can_start_empty(tmp_path, monkeypatch):
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"]["carry_in"] = False
+    f = tmp_path / "start.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
+    led = switcher.starting_book()
+    assert len(led) == 27 and not led["account"].astype(bool).any()
+    a = switcher.account(led, _book(led), "2026-12-07")
+    assert a["open"] == 0 and a["value_gbp"] == 2000 and a["carried_in"] == 0
+
+
+def test_source_runs_on_the_python_github_uses():
+    """The workflows run Python 3.11. Newer syntax (such as quotes nested inside an f-string) breaks them silently:
+    the dashboard and the reviewer catch the import error and just drop the section."""
+    import shutil
+    import subprocess
+    from pathlib import Path
+    py = shutil.which("python3.11")
+    if py is None:
+        import pytest
+        pytest.skip("python3.11 is not installed here")
+    root = Path(switcher.__file__).resolve().parents[3]
+    files = [str(p) for d in ("src", "research/autolab") for p in (root / d).rglob("*.py")]
+    r = subprocess.run([py, "-m", "py_compile", *files], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]

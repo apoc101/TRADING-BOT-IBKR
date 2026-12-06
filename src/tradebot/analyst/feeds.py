@@ -246,7 +246,8 @@ def switcher_headlines(r: dict | None) -> list[str]:
                                                                   + ("" if p.get("account", True) else ", not taken by the account") + ")"
                                                                   for p in picks) if picks else "no new picks") + ".")
     if a:
-        out.append(f"SWITCHER account: £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in ({round(a["since_start_gbp"]) + 0:+,} since the "
+        since = round(a["since_start_gbp"]) + 0                 # + 0 turns -0 into 0
+        out.append(f"SWITCHER account: £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in ({since:+,} since the "
                    f"forward test began on 4 Dec), {a['open']} of {a['max_open']} slots in use; full record {rec.get('open', 0)} open, "
                    f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade.")
     ag = r.get("agreement")
@@ -266,8 +267,9 @@ def switcher_report_lines(r: dict | None) -> list[str]:
          f"Signals from the {r.get('signal_date')} close. Conditions: VIX {c.get('vix')}, S&P trend {c.get('spy_trend')}, movers {c.get('movers')}"
          + (" (older research table)" if r.get("stale_conditions") else "") + ".", ""]
     if a:
-        L += [f"Account (5% a position, 5 open at most): £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in, "
-              f"{round(a["since_start_gbp"]) + 0:+,} since 4 Dec, {a['open']} of {a['max_open']} slots in use.", ""]
+        since = round(a["since_start_gbp"]) + 0
+        L += [f"Account (started at £2,000 on 4 Dec; 5% a position, 5 open at most): £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in, "
+              f"{since:+,} since 4 Dec, {a['open']} of {a['max_open']} slots in use.", ""]
     L += [f"Full record (every pick, no cap): started with {rec.get('started_with', 0)} positions; {rec.get('open', 0)} open, "
           f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade ({rec.get('wins', 0)} wins); "
           f"picks made live: {rec.get('new_picks', 0)}, closed {rec.get('new_closed', 0)} at {_f(rec.get('new_net_pct'))}.", ""]
