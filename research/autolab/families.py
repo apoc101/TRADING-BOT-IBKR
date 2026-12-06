@@ -60,15 +60,17 @@ def _memo(mkt, key, fn):
     return _cache[k]
 
 
-def clear_cache():
-    """Free memoised whole-panel arrays between stages of a round (rounds were OOM-killed at ~14 GB on 5 Dec)."""
+def clear_cache(keep_borrow: bool = False):
+    """Free memoised whole-panel arrays between stages of a round (rounds were OOM-killed at ~14 GB on 5 Dec).
+    keep_borrow keeps the borrow model's panel features (~1 GB float32), which take minutes to rebuild."""
     import gc
     _cache.clear()
-    try:
-        import borrow_est
-        borrow_est.release()
-    except Exception:
-        pass
+    if not keep_borrow:
+        try:
+            import borrow_est
+            borrow_est.release()
+        except Exception:
+            pass
     gc.collect()
 
 
@@ -609,6 +611,51 @@ def s_follow_long(mkt, tier, thr):
     return tier_mask(mkt, tier) & (np.nan_to_num(day_ret(mkt)) >= 0.10) & on[:, None]
 
 
+def theme_neighbours(mkt, k=10, look=120):
+    """Per month: for each liquid stock, its k most correlated stocks over the last `look` daily returns
+    (price-only stand-in for a theme). Built at each month end, used for the next month."""
+    def f():
+        r = mkt.c[1:] / mkt.c[:-1] - 1
+        r = np.vstack([np.full((1, mkt.N), np.nan), r])
+        liquid = mkt.main | mkt.small
+        ends = np.flatnonzero(np.diff(mkt.dates.month.to_numpy()) != 0)   # last day of each month
+        out = {}
+        for m in ends:
+            if m < look:
+                continue
+            u = np.flatnonzero(liquid[m])
+            R = r[m - look + 1:m + 1][:, u]
+            ok = np.isfinite(R).sum(0) >= look * 0.85
+            u, R = u[ok], np.nan_to_num(R[:, ok])
+            if len(u) < 50:
+                continue
+            Z = (R - R.mean(0)) / (R.std(0) + 1e-12)
+            C = (Z.T @ Z) / look
+            np.fill_diagonal(C, -np.inf)
+            nb = np.argpartition(-C, k, axis=1)[:, :k]
+            out[int(m)] = (u, u[nb])
+        return out
+    return _memo(mkt, ("theme_nb", k, look), f)
+
+
+def s_theme_laggard(mkt, tier, hit):
+    """Buy a stock that has NOT moved 10% in the last 2 days when `hit`+ of its 10 most correlated stocks have."""
+    nbm = theme_neighbours(mkt)
+    dr = np.nan_to_num(day_ret(mkt))
+    liquid = mkt.main | mkt.small
+    mv = liquid & (dr >= 0.10)
+    mv2 = mv | np.vstack([np.zeros((1, mkt.N), bool), mv[:-1]])
+    sig = np.zeros((mkt.T, mkt.N), bool)
+    ends = sorted(nbm)
+    for a, b in zip(ends, ends[1:] + [mkt.T - 1]):
+        u, nb = nbm[a]
+        for t in range(a + 1, b + 1):
+            hits = mv2[t][nb].sum(1)
+            pick = u[(hits >= hit) & ~mv2[t, u]]
+            sig[t, pick] = True
+    return sig & tier_mask(mkt, tier)
+
+
 class FadeBook(Family):
     """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
     extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
@@ -923,9 +970,13 @@ class CrashOddsShort(Family):
             from engine import Rule, events, simulate
             import borrow_est
             pdn = self._odds(mkt)
-            elig = (mkt.main if tier == "main" else (mkt.main | mkt.small)) & (np.nan_to_num(mkt.rc) >= 5) & np.isfinite(pdn)
+            if p.get("floor"):                    # B033: explicit $/day floor instead of the tier
+                liq = (mkt.dollar_vol >= p["floor"] * 1e6).to_numpy() & mkt.stock[None, :]
+            else:
+                liq = mkt.main if tier == "main" else (mkt.main | mkt.small)
+            elig = liq & (np.nan_to_num(mkt.rc) >= 5) & np.isfinite(pdn)
             elig &= np.nan_to_num(pdn) >= p["min_odds"]
-            sig = _top_k(pdn, np.arange(mkt.T), elig, 1)
+            sig = _top_k(pdn, np.arange(mkt.T), elig, p.get("k", 1))
             if self.v2:
                 ti0, ni0 = np.nonzero(sig)
                 dtc = borrow_est.days_to_cover(mkt, ti0, ni0)
@@ -935,11 +986,12 @@ class CrashOddsShort(Family):
                 before_holiday = (ti0 + 2 < mkt.T) & (np.busday_count(d_e, d_n) > 1)
                 drop = (np.nan_to_num(dtc, nan=0.0) > 5) | before_holiday
                 sig[ti0[drop], ni0[drop]] = False
-            rule = Rule(side=-1, hold=p["hold"], stop=p.get("stop"), target=None, slip=SLIP[tier], borrow=0.0)
+            cls = "small" if (p.get("floor") or 20) < 20 else tier   # cheaper names: small-cap spread and borrow
+            rule = Rule(side=-1, hold=p["hold"], stop=p.get("stop"), target=None, slip=SLIP[cls], borrow=0.0)
             ti, ni = events(mkt, sig, rule.hold, DATA_START, "2100-01-01")
             tr = simulate(mkt, ti, ni, rule)
             fee = borrow_est.estimate(mkt, tr["ti"].to_numpy(), tr["ni"].to_numpy())
-            flat = self.borrow[tier] * 100
+            flat = self.borrow[cls] * 100
             rate = np.fmax(np.nan_to_num(fee, nan=flat), flat) / 100
             cost = rate * np.maximum(tr["days"].to_numpy(), 1) * 1.45 / 365.0
             tr["fee_est"] = fee; tr["net_flat"] = tr["net"] - flat / 100 * np.maximum(tr["days"], 1) * 1.45 / 365.0
@@ -947,7 +999,8 @@ class CrashOddsShort(Family):
             tr["odds"] = pdn[tr["ti"].to_numpy(), tr["ni"].to_numpy()]
             tr["size"] = np.clip(1 + 2 * (tr["odds"] - 0.03) / 0.17, 1, 3)
             return tr.reset_index(drop=True)
-        return _memo(mkt, ("crash_odds", self.name, tier, p["min_odds"], p["hold"], p.get("stop")), build)
+        return _memo(mkt, ("crash_odds", self.name, tier, p["min_odds"], p["hold"], p.get("stop"), p.get("k", 1),
+                           p.get("floor")), build)
 
     def trades(self, mkt, tier, p, lo, hi):
         df = self._pool(mkt, tier, p)
@@ -1054,6 +1107,17 @@ FAMILIES = [
            "money open-to-close the day after (gauge > 0 or > 0.5%); sell at that day's close or after 3 days. Long-only.",
            1, {"thr": [0.0, 0.005], "hold": [1, 3], "stop": [None]},
            s_follow_long, ("thr",), added="2026-12-05"),
+    CrashOddsShort("crash_odds_more_short", "B033 (James 5 Dec: refine the crash-odds near miss, which failed only on trade "
+                   "count). Pre-stated as one idea: short the top 1 or 2 names a day by walk-forward crash odds P(next day "
+                   "-15%) if 5%+, $5+, liquidity floor $20m or $10m a day, hold 7 or 10, no stop, per-stock borrow (dearer "
+                   "of model and flat). Needs a margin account.",
+                   -1, {"min_odds": [0.05], "k": [1, 2], "floor": [20, 10], "hold": [7, 10], "stop": [None]},
+                   None, (), borrow={"main": 0.15, "small": 0.50}, added="2026-12-06"),
+    Family("theme_laggard_long", "Daily-review idea W2026-12-04-4: when 3-4+ of a stock's 10 most correlated stocks "
+           "(120-day returns, a price-only theme) rose 10%+ in the last 2 days and it has not, buy it at the next open "
+           "and hold 3 or 5 days (retail rotates through a theme; laggards catch up). Long-only.",
+           1, {"hit": [3, 4], "hold": [3, 5], "stop": [None]},
+           s_theme_laggard, ("hit",), added="2026-12-06"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
            1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},

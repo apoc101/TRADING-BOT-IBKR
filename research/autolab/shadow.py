@@ -35,12 +35,12 @@ def run_shadow(mkt) -> list[dict]:
     out = []
     for i, s in enumerate(todo.values()):
         if i and i % 8 == 0:
-            clear_cache()                        # memoised panels pile up over 60+ ideas (OOM-killed 5 Dec)
+            clear_cache(keep_borrow=True)        # memoised panels pile up over 60+ ideas (OOM-killed 5 Dec)
         fam, tier, p = BY_NAME[s["family"]], s["tier"], s["params"]
         rule = fam.rule(tier, p)
         if getattr(fam, "trades", None):
             tr = fam.trades(mkt, tier, p, pd.Timestamp(s["since"]), mkt.dates[-1] + pd.Timedelta(days=1))
-            clear_cache()                        # book / model families hold GBs of arrays
+            clear_cache(keep_borrow=True)        # book / model families hold GBs of arrays
             out.append({**s, "closed_trades": len(tr), "net": float(tr["net"].mean()) if len(tr) else None,
                         "wins": int((tr["net"] > 0).sum()), "open_or_pending": [], "signals_on_latest_day": [],
                         "as_of": str(mkt.dates[-1].date())})
