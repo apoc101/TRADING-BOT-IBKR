@@ -62,6 +62,12 @@ def main():
         print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
     except Exception as e:
         print("scenario report skipped:", e)
+    try:                                   # today's switch table for the bot's forward testing and the dashboard
+        import switch_state
+        st = switch_state.build(mkt)
+        print("switcher:", st["cell"], "|", sum(x["on"] for x in st["strategies"]), "strategies on")
+    except Exception as e:
+        print("switch state skipped:", e)
     clear_cache()
     write_reports(today, done)
     mirror_ledger()

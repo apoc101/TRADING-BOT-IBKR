@@ -16,7 +16,7 @@ from controls import HERE
 
 REPO = HERE.parents[1]
 FILES = ("latest.json", "scoreboard.md", "proposals.md", "forward.md", "forward.json", "context.md", "context.json",
-         "scenarios.json", "scenarios.md", "extended_hours_study.md", "deposit_sim.json")
+         "scenarios.json", "scenarios.md", "extended_hours_study.md", "deposit_sim.json", "switch_today.json")
 
 
 def _run(*args, cwd):

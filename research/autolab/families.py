@@ -836,7 +836,8 @@ class SwitchBook(Family):
 
     def trades(self, mkt, tier, p, lo, hi):
         import switchbook
-        df = switchbook.book(mkt, p["thr"], tuple(p["layers"].split("+")), p["max_day"])
+        df = switchbook.book(mkt, p["thr"], tuple(p["layers"].split("+")), p["max_day"],
+                             score=p.get("score", "mean"), gate=p.get("gate", False))
         df = df[df["entry_date"] >= (lo or DATA_START)]
         if hi is not None:
             df = df[df["entry_date"] < hi]
@@ -1349,6 +1350,21 @@ FAMILIES = [
                "S&P trend, small-cap movers temperature) where it paid in EARLIER years (band averages shrunk toward "
                "the strategy's own average), at most 3 trades a day, best expected first. One idea; shorts need margin.",
                1, {"thr": [0.005, 0.01], "layers": ["vix+movers", "vix+spy_trend+movers"], "max_day": [3]},
+               None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v2", "James 6 Dec: optimise the switcher. Same 24-strategy pool; changes, each for a "
+               "stated reason: (1) confidence, a strategy is on in a market condition only if a cautious estimate "
+               "(shrunk average minus one standard error) is positive, and trades are ranked by it; (2) optional "
+               "stock-level condition (the stock's own volatility vs normal); (3) a strategy with a losing record on "
+               "earlier years is off everywhere. Max 3 trades a day. One idea; shorts need margin.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers", "vix+spy_trend+movers+stock_vol"],
+                   "score": ["mean", "lcb"], "gate": [True], "max_day": [3]},
+               None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v3", "James 6 Dec: optimise the switcher, step 2. Reason: in v1/v2 low-return 20-40 day "
+               "trades (insider and buyback longs) tie up slots that 5-10 day shorts would use better. v3 ranks and "
+               "gates by expected net PER DAY HELD (shrunk band average / holding days must clear 0.1% or 0.2% a day), "
+               "losing-record strategies off, max 3 trades a day. One idea; shorts need margin.",
+               1, {"thr": [0.001, 0.002], "layers": ["vix+spy_trend+movers"], "score": ["perday"], "gate": [True],
+                   "max_day": [3]},
                None, (), added="2026-12-06"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",

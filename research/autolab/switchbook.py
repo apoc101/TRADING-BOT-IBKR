@@ -52,6 +52,11 @@ def pool(mkt) -> pd.DataFrame:
     if key in _POOL:
         return _POOL[key]
     from families import BY_NAME, clear_cache
+    from data import CACHE
+    disk = CACHE / f"switch_pool-{mkt.dates[-1].date()}-{len(PARTS)}.pkl"     # 15 minutes to rebuild otherwise
+    if disk.exists():
+        _POOL[key] = pd.read_pickle(disk)
+        return _POOL[key]
     out = []
     for name, tier in PARTS:
         fam, picks = BY_NAME.get(name), _picks(name, tier)
@@ -85,10 +90,18 @@ def pool(mkt) -> pd.DataFrame:
     df = scenarios.tag(mkt, df)
     clear_cache(keep_borrow=True)
     _POOL[key] = df
+    try:
+        df.to_pickle(disk)
+    except Exception:
+        pass
     return df
 
 
-def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0) -> pd.DataFrame:
+def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: str = "mean",
+         gate: bool = False) -> pd.DataFrame:
+    """score "mean": shrunk band average must clear thr. score "lcb" (version 2): a cautious estimate, the shrunk
+    average minus one standard error (part's own trade spread / sqrt(n + k)), must be above zero; trades are ranked
+    by it. gate: a part with a losing record on earlier years is off everywhere."""
     df = pool(mkt)
     df = df.assign(cell=df[list(layers)].astype(str).agg("|".join, axis=1))
     years = range(2019, mkt.dates[-1].year + 1)
@@ -104,10 +117,23 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0) -> pd.Da
         part_mean = train.groupby("part")["net"].mean()
         g = train.groupby(["part", "cell"])["net"].agg(["size", "mean"])
         shrunk = (g["size"] * g["mean"] + k * part_mean.reindex(g.index.get_level_values(0)).to_numpy()) / (g["size"] + k)
-        on = shrunk[shrunk > thr]
+        if score == "lcb":
+            sd = train.groupby("part")["net"].std().reindex(g.index.get_level_values(0)).to_numpy()
+            shrunk = shrunk - sd / np.sqrt(g["size"] + k)
+            on = shrunk[shrunk > 0]
+        elif score == "perday":
+            on = shrunk[shrunk > 0]
+        else:
+            on = shrunk[shrunk > thr]
+        if gate:
+            good = set(part_mean[part_mean > 0].index)
+            on = on[[p in good for p in on.index.get_level_values(0)]]
         test = df[(df["entry_date"] >= t0) & (df["entry_date"] < t1)]
         exp = pd.Series(list(zip(test["part"], test["cell"]))).map(on.to_dict()).to_numpy()
         test = test.assign(expect=exp).dropna(subset=["expect"])
+        if score == "perday":     # version 3: capital efficiency, expected net per day the slot is tied up
+            test = test.assign(expect=test["expect"] / test["hold"].clip(lower=1))
+            test = test[test["expect"] > thr]
         chosen.append(test)
     b = pd.concat(chosen, ignore_index=True) if chosen else df.iloc[:0]
     b = b.sort_values(["entry_date", "expect"], ascending=[True, False])
