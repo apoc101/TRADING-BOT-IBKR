@@ -68,6 +68,13 @@ def main():
         print("switcher:", st["cell"], "|", sum(x["on"] for x in st["strategies"]), "strategies on")
     except Exception as e:
         print("switch state skipped:", e)
+    try:                                   # the same book as a capped 5-slot account: what it would hold now
+        import switch_capped
+        ac = switch_capped.build(mkt)
+        print("switcher account:", ", ".join(f"{p['sym']} {p['dir']}" for p in ac["positions"]) or "flat",
+              f"| GBP {ac['value_gbp']:,}")
+    except Exception as e:
+        print("switch account skipped:", e)
     clear_cache()
     write_reports(today, done)
     mirror_ledger()
