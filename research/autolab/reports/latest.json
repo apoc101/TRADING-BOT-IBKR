@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-06",
- "headline": "RESEARCH: 6 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE)",
+ "headline": "RESEARCH: 7 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 101,
-  "loop_variants": 1684
+  "loop_ideas": 104,
+  "loop_variants": 1698
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,11 +20,19 @@
  },
  "round": [
   {
-   "family": "strategy_switch_v5",
+   "family": "strategy_switch_v8",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 2612,
+   "oos_net": 0.01720723446750809,
+   "failed_at": "could be luck (deflated Sharpe)"
+  },
+  {
+   "family": "strategy_switch_v7",
    "tier": "main",
    "verdict": "PROPOSE",
-   "oos_trades": 2612,
-   "oos_net": 0.023214970227214585,
+   "oos_trades": 2253,
+   "oos_net": 0.023945854990692916,
    "failed_at": null
   }
  ],
@@ -512,6 +520,94 @@
     "2025": [
      583,
      0.031786681316710315
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v7",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec 17:48: compare the signal price with a live price at the open, work out the opportunity again and let a different stock take the slot. v7 = v1 with every candidate's expected net adjusted by its move from the signal close to the open (in the trade's direction, times 0.5 or 1), then re-ranked; best 3 that still clear the bar are taken. Both directions stated before the run: 'minus' (a gap in the trade's favour has used up edge) and 'plus' (it confirms the trade). History uses the opening print. One idea.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    }
+   },
+   "oos_trades": 2253,
+   "oos_net": 0.023945854990692916,
+   "random_net": -0.0032744200006987493,
+   "dsr": 0.9546973270558547,
+   "account": {
+    "per_year": 0.049621674523493864,
+    "per_week": 0.0009317759349685151,
+    "worst_fall": -0.7442660618847448,
+    "taken": 220
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "trades": 558,
+    "net": 0.03810419271061349,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     472,
+     0.015712890453898135
+    ],
+    "2022": [
+     468,
+     -0.0024241687129611745
+    ],
+    "2023": [
+     323,
+     0.049819750521413096
+    ],
+    "2024": [
+     447,
+     0.035545287033228526
+    ],
+    "2025": [
+     543,
+     0.028890451630179486
     ]
    }
   }

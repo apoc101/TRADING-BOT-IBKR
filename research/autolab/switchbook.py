@@ -126,6 +126,33 @@ def _take(b: pd.DataFrame, max_day: int, hold_block: bool) -> pd.DataFrame:
     return b[keep]
 
 
+def _take_profit(mkt, test: pd.DataFrame, mode: str, m: float) -> pd.DataFrame:
+    """Version 8. "fixed": close at the first close where the open gain is at least m x the trade's expected net.
+    "trail": once that level has been reached, close at the first close that has given back a quarter of the best
+    gain seen. Checked on closes only; costs kept as charged for the full hold; days shortened so slots free sooner."""
+    o, c = mkt.o, mkt.c
+    test = test.copy()
+    net, gross, days = test["net"].to_numpy().copy(), test["gross"].to_numpy().copy(), test["days"].to_numpy().copy()
+    ti = test["ti"].to_numpy().astype(int); ni = test["ni"].to_numpy().astype(int)
+    side = test["side"].to_numpy(); target = m * test["expect"].to_numpy()
+    for j in range(len(test)):
+        e = ti[j] + 1; last = e + int(np.ceil(days[j])) - 1
+        if e >= mkt.T or not np.isfinite(o[e, ni[j]]) or o[e, ni[j]] <= 0:
+            continue
+        best, armed = -np.inf, False
+        for dd in range(e, min(last, mkt.T - 1)):                # an exit before the trade's own last day
+            px = c[dd, ni[j]]
+            if not np.isfinite(px):
+                break
+            g = side[j] * (px / o[e, ni[j]] - 1)
+            best = max(best, g); armed = armed or g >= target[j]
+            if (mode == "fixed" and g >= target[j]) or (mode == "trail" and armed and g <= 0.75 * best):
+                net[j] = g - (gross[j] - net[j]); gross[j] = g; days[j] = dd - e + 1
+                break
+    test["net"], test["gross"], test["days"] = net, gross, days
+    return test
+
+
 def _exit_off(mkt, test: pd.DataFrame, on, layers: tuple, mode: str) -> pd.DataFrame:
     import scenarios
     d = scenarios.daily(mkt)
@@ -157,7 +184,9 @@ def _exit_off(mkt, test: pd.DataFrame, on, layers: tuple, mode: str) -> pd.DataF
 
 def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: str = "mean",
          gate: bool = False, refit: str = "year", mom_days: int = 0, mom_min: int = 20, n_min: int = 0,
-         hold_block: bool = False, exit_off: str = "none") -> pd.DataFrame:
+         hold_block: bool = False, exit_off: str = "none", open_chk: str = "none",
+         open_x: float = 0.05, open_rank: str = "none", open_w: float = 1.0,
+         take: str = "none", take_m: float = 2.0) -> pd.DataFrame:
     """score "mean": shrunk band average must clear thr. score "lcb" (version 2): a cautious estimate, the shrunk
     average minus one standard error (part's own trade spread / sqrt(n + k)), must be above zero; trades are ranked
     by it. gate: a part with a losing record on earlier years is off everywhere.
@@ -213,11 +242,33 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
         if score == "perday":     # version 3: capital efficiency, expected net per day the slot is tied up
             test = test.assign(expect=test["expect"] / test["hold"].clip(lower=1))
             test = test[test["expect"] > thr]
+        if take != "none" and len(test):
+            test = _take_profit(mkt, test, take, take_m)
         if exit_off != "none" and len(test):
             test = _exit_off(mkt, test, on, layers, exit_off)
         chosen.append(test)
     b = pd.concat(chosen, ignore_index=True) if chosen else df.iloc[:0]
-    return _take(b, max_day, hold_block).sort_values("entry_date").reset_index(drop=True)
+    if open_rank != "none" and len(b):
+        # version 7, re-rank at the open: every candidate's expected net is adjusted by the move from the signal
+        # close to the open, in the trade's direction, times open_w. "minus": a gap in the trade's favour has used
+        # up edge, a gap against it leaves more. "plus": a gap in favour confirms the trade. Candidates are then
+        # ranked again, must still clear thr, and the best max_day are taken, so a new stock can take a slot.
+        ti = b["ti"].to_numpy().astype(int); ni = b["ni"].to_numpy().astype(int)
+        e = np.minimum(ti + 1, mkt.T - 1)
+        gap = np.clip(np.nan_to_num(mkt.o[e, ni] / mkt.c[ti, ni] - 1) * b["side"].to_numpy(), -0.5, 0.5)
+        b = b.assign(expect=b["expect"] + (-1 if open_rank == "minus" else 1) * open_w * gap)
+        b = b[b["expect"] > thr]
+    b = _take(b, max_day, hold_block).sort_values("entry_date").reset_index(drop=True)
+    if open_chk != "none" and len(b):
+        # version 6, the open check: the day's picks are fixed before the open; a pick is skipped (not replaced) if
+        # the stock opens gapped open_x+ from the prior close in the trade's favour (the move has gone), against it
+        # (the picture changed), or either. History uses the opening print; live would use the 09:25-09:30 quote.
+        ti = b["ti"].to_numpy().astype(int); ni = b["ni"].to_numpy().astype(int)
+        e = np.minimum(ti + 1, mkt.T - 1)
+        gap = np.nan_to_num(mkt.o[e, ni] / mkt.c[ti, ni] - 1) * b["side"].to_numpy()
+        skip = {"favour": gap >= open_x, "against": gap <= -open_x, "both": np.abs(gap) >= open_x}[open_chk]
+        b = b[~skip].reset_index(drop=True)
+    return b
 
 
 def random_for(mkt, grp: pd.DataFrame, draws: int):

@@ -862,7 +862,10 @@ class SwitchBook(Family):
         df = switchbook.book(mkt, p["thr"], tuple(p["layers"].split("+")), p["max_day"],
                              score=p.get("score", "mean"), gate=p.get("gate", False), refit=p.get("refit", "year"),
                              mom_days=p.get("mom_days", 0), n_min=p.get("n_min", 0),
-                             hold_block=p.get("hold_block", False), exit_off=p.get("exit_off", "none"))
+                             hold_block=p.get("hold_block", False), exit_off=p.get("exit_off", "none"),
+                             open_chk=p.get("open_chk", "none"), open_x=p.get("open_x", 0.05),
+                             open_rank=p.get("open_rank", "none"), open_w=p.get("open_w", 1.0),
+                             take=p.get("take", "none"), take_m=p.get("take_m", 2.0))
         df = df[df["entry_date"] >= (lo or DATA_START)]
         if hi is not None:
             df = df[df["entry_date"] < hi]
@@ -1390,6 +1393,31 @@ FAMILIES = [
                "losing-record strategies off, max 3 trades a day. One idea; shorts need margin.",
                1, {"thr": [0.001, 0.002], "layers": ["vix+spy_trend+movers"], "score": ["perday"], "gate": [True],
                    "max_day": [3]},
+               None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v8", "James 6 Dec 18:04: is there a benefit to cutting a long hold early when it far "
+               "exceeds the expected return? v8 = v1 plus a profit-take, stated before the run: close at the first "
+               "close where the gain is 2x or 3x the trade's expected net ('fixed'), or once that is reached trail "
+               "it and close after giving back a quarter of the best gain ('trail'). Reason: frees slots sooner and "
+               "banks outsized moves; risk: it cuts the few big winners that carry the average. One idea.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3],
+                   "take": ["fixed", "trail"], "take_m": [2.0, 3.0]},
+               None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v7", "James 6 Dec 17:48: compare the signal price with a live price at the open, "
+               "work out the opportunity again and let a different stock take the slot. v7 = v1 with every candidate's "
+               "expected net adjusted by its move from the signal close to the open (in the trade's direction, times "
+               "0.5 or 1), then re-ranked; best 3 that still clear the bar are taken. Both directions stated before "
+               "the run: 'minus' (a gap in the trade's favour has used up edge) and 'plus' (it confirms the trade). "
+               "History uses the opening print. One idea.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3],
+                   "open_rank": ["minus", "plus"], "open_w": [0.5, 1.0]},
+               None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v6", "James 6 Dec 17:41: should picks be checked again at the open in case the "
+               "pre-market picture has changed? v6 = v1 plus an open check, stated before the run: the day's picks "
+               "are fixed before the open; a pick is skipped (not replaced) if the stock opens gapped 5% or 10%+ from "
+               "the prior close in the trade's favour (the move has already happened), against it (something "
+               "changed overnight), or either way. Borrow and halts cannot be tested on history. One idea.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3],
+                   "open_chk": ["favour", "against", "both"], "open_x": [0.05, 0.10]},
                None, (), added="2026-12-06"),
     SwitchBook("strategy_switch_v5", "James 6 Dec 17:00: 'does it take market conditions into account when selling?' "
                "v1 uses conditions only to open trades; each then runs its fixed hold. v5 = v1 plus a condition-aware "
