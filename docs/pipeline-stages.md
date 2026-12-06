@@ -209,10 +209,24 @@ James, 6 Dec 2026: for now the account skips a short that IBKR cannot lend, and 
   `{"signals": [...], "settings": {"min_odds": 0.03, "hold": 5, "stop": null}, "tier": "small",
   "borrow_flat_per_year": 0.5}` for the `as_of` session. Until then the page says it is waiting.
 - **Confidence, logged only.** James, 6 Dec 2026: bigger positions only in the right conditions and on the bot's
-  confidence; record it beside the flat stake and adopt it once tested. Each pick gets `confidence` (high / normal)
-  and `conf_stake_gbp` (10% when high, else 5%). High needs all of: expected 3%+, 20+ past trades in today's
-  conditions, a fresh conditions table, and for a short, IBKR shares at a fee under 25% a year
-  (`account.confidence` in `config/switcher_start.json`; starting guesses for the research loop to test).
+  confidence, from a rigid, data-backed score per strategy; the account stays at a flat 5% until he decides. The
+  research loop publishes a `confidence` block on every row of `autolab/switch_today.json`, and the bot logs it on
+  each pick in `switch_setups.csv` (`switcher.sizing`), in percent:
+
+  | Column | Meaning |
+  | --- | --- |
+  | `expected_net_pct`, `conf_past_trades` | the strategy's expected result today, and its past trades in today's conditions |
+  | `conf_spread_pct` | how widely its trades varied on earlier years |
+  | `conf_lower_bound_pct` | a cautious estimate: expected minus spread / sqrt(past trades + 30) |
+  | `stake_gain_pct`, `stake_gain_gbp` | shadow stake by expected gain: 5% x expected / 2%, kept between 2.5% and 10% |
+  | `stake_floor_pct`, `stake_floor_gbp` | the same, but never over 5% with fewer than 20 past trades |
+  | `conf_source` | `research` (from the block) or `bot` (no block yet: the two stakes worked out by the same rule) |
+  | `ibkr_fee_pct`, `ibkr_available`, `shortable` | shorts: the borrow evidence when the pick was fixed |
+  | `open_move_pct`, `open_spread_pct` | from the first pass after the open: the overnight move in the trade's direction and the quoted spread (IEX quotes only, so often wider than the whole market's) |
+
+  Every candidate, not only the picks, carries `lower_bound_pct`, `stake_gain_pct`, `stake_floor_pct` and
+  `spread_pct` in `switch_intraday.csv`. `stake_gbp` is still what the account actually put on. This replaces the
+  earlier high / normal rule, which did no better on history than a flat stake of the same average size.
 - **Still not linked:** the extended-hours gap fade (needs a whole-market pre-market volume scan at 09:00).
 
 ## Proof that nothing changed

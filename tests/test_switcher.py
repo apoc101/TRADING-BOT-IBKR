@@ -639,18 +639,38 @@ def test_account_skips_a_short_whose_single_share_costs_more_than_the_stake(tmp_
     assert by["CHEAP"]["account"] is True and f["account"]["open"] == 1
 
 
-def test_confidence_is_logged_beside_the_flat_stake_and_sizes_nothing(tmp_path, monkeypatch):
+def test_confidence_numbers_and_two_shadow_stakes_are_logged_and_size_nothing(tmp_path, monkeypatch):
     f = _short_day(tmp_path, monkeypatch, True, {"as_of": "2026-12-05", "ibkr": {"NOLEND": None, "LEND": [12.5, 40000], "UNKNOWN": [90.0, 500]}})
     by = {p["symbol"]: p for p in f["picks"]}
-    # 5% expected from 40 past trades in fresh conditions: high only where the borrow is confirmed and cheap
-    assert by["LEND"]["confidence"] == "high" and by["LEND"]["conf_stake_gbp"] == 200.0 and by["LEND"]["stake_gbp"] == 100.0
-    assert by["NOLEND"]["confidence"] == "normal" and "borrow not confirmed" in by["NOLEND"]["confidence_why"]
-    assert by["UNKNOWN"]["confidence"] == "normal" and any("fee over" in w for w in by["UNKNOWN"]["confidence_why"])
+    # no confidence block in the research file yet: 5% expected from 40 past trades gives the 10% ceiling on both stakes
+    assert by["LEND"]["stake_gbp"] == 100.0 and by["LEND"]["stake_gain_gbp"] == 200.0 and by["LEND"]["stake_floor_gbp"] == 200.0
+    assert by["LEND"]["conf_source"] == "bot" and by["LEND"]["conf_past_trades"] == 40 and by["LEND"]["conf_lower_bound_pct"] is None
+    assert by["NOLEND"]["stake_gain_pct"] == 10.0 and by["NOLEND"]["account"] is False       # logged for every pick, taken or not
     led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
-    assert led.loc["LEND", "confidence"] == "high" and led.loc["LEND", "conf_stake_gbp"] == 200.0
-    c = {"expected_net_pct": 9.39, "side": "buy"}
-    assert switcher.confidence(c, 2, False)[0] == "normal" and switcher.confidence(c, 25, False)[0] == "high"
-    assert switcher.confidence(c, 25, True)[0] == "normal"                    # an older conditions table is never high confidence
+    assert led.loc["LEND", "stake_gain_gbp"] == 200.0 and led.loc["LEND", "stake_gbp"] == 100.0 and led.loc["LEND", "conf_source"] == "bot"
+    # the research loop's own block wins, converted to percent
+    z = switcher.sizing({"expected_net": 0.03, "past_trades": 8, "spread": 0.2, "lower_bound": -0.0024,
+                         "stake_expected_gain": 0.075, "stake_with_evidence_floor": 0.05, "stake_rule": "x"}, 3.0, 40)
+    assert z == {"conf_past_trades": 8, "conf_spread_pct": 20.0, "conf_lower_bound_pct": -0.24, "stake_gain_pct": 7.5,
+                 "stake_floor_pct": 5.0, "conf_source": "research"}
+    assert switcher.sizing(None, 3.0, 8)["stake_gain_pct"] == 7.5 and switcher.sizing(None, 3.0, 8)["stake_floor_pct"] == 5.0
+    assert switcher.sizing(None, 0.6, 50)["stake_gain_pct"] == 2.5 and switcher.sizing(None, None, 5)["stake_gain_pct"] is None
+
+
+def test_open_move_and_spread_are_copied_onto_the_pick_from_the_first_pass_after_the_open(tmp_path):
+    _finalized(tmp_path)
+    old = tmp_path / "shadow" / "switch_intraday.csv"
+    old.write_text("date,at,phase,symbol,move_pct\n2026-12-04,09:31,open,OLD,1.5\n")       # a log from before the new columns
+    alp = _Alp(trades={"S1": {"p": 9.0, "t": "2026-12-07T14:31:00Z"}}, quotes={"S1": {"bp": 8.9, "ap": 9.1, "t": "2026-12-07T14:31:00Z"}})
+    rows = switcher.recheck(tmp_path, pd.Timestamp("2026-12-07 09:32", tz="America/New_York"), alp, "open", 0)
+    assert rows[0]["spread_pct"] == 2.222 and rows[1]["spread_pct"] is None
+    log = pd.read_csv(old)
+    assert list(log.columns) == switcher.RECHECK_COLS and log["symbol"].tolist()[:2] == ["OLD", "S1"]
+    led = pd.DataFrame([{"symbol": "S1", "entry_date": "2026-12-07"}, {"symbol": "L1", "entry_date": "2026-12-07"},
+                        {"symbol": "S1", "entry_date": "2026-12-08"}]).reindex(columns=switcher.COLS)
+    led = switcher.open_facts(tmp_path, led)
+    assert led.loc[0, "open_move_pct"] == 10.0 and led.loc[0, "open_spread_pct"] == 2.222
+    assert pd.isna(led.loc[1, "open_move_pct"]) and pd.isna(led.loc[2, "open_move_pct"])    # no price, or another day: left blank
 
 
 # ---------- live borrow figures from the crawler, and the borrow-fee skip ----------
