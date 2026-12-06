@@ -520,7 +520,7 @@ class Trader:
             return False
         try:                                                     # strategy switcher forward test: fix today's picks (records only)
             from tradebot.pipeline import switcher
-            sw = switcher.finalize(self.state, self.now)
+            sw = switcher.finalize(self.state, self.now, self.alp)
             if sw is not None:
                 self.log("switcher", signal_date=sw.get("signal_date"), stale_conditions=sw.get("stale_conditions"),
                          picks=[f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']})" for p in sw.get("picks", [])])

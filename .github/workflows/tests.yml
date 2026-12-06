@@ -1,0 +1,29 @@
+# Runs the test suite on every pull request, on the same Python the live workflows use (3.11).
+# Added by the pre-Monday audit, 6 Dec 2026: a Python 3.11 syntax error reached main that day (fixed in PR 54)
+# because nothing ran the tests before a merge. About one minute per run.
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q

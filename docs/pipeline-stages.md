@@ -143,6 +143,25 @@ candidate (every signal from a switched-on strategy, not only the top 3; never t
 A missing price is left blank, never guessed. The research loop reads this file to compare "would have swapped or
 skipped" with what version 1 did; any rule that comes out of it is a new trial for its gates.
 
+### Borrow check and kept history (pre-Monday audit, 6 Dec 2026)
+
+James, 6 Dec 2026: for now the account skips a short that IBKR cannot lend, and flags that it skipped it.
+
+- **Where the evidence comes from.** IBKR publishes a list of every US stock it has shares to lend, with the fee and
+  the shares available. The nightly short-side top-up already downloads it. The switcher's nightly step stores the
+  rows for its own universe in `shadow/switch_borrow.json` (`null` = IBKR's list does not show the stock).
+- **At 09:00 New York** each short pick gets `borrowable` (IBKR: yes / no / not known), `ibkr_available`,
+  `ibkr_fee_pct` and Alpaca's `shortable` flag at that moment, in the ledger, the day's setups and the dashboard.
+- **The account** (`account.require_borrow` in `config/switcher_start.json`, on) does not take a short whose
+  `borrowable` is no. The pick keeps its rank, stays in the all-signals record, and is listed as skipped with the
+  reason. "Not known" is never treated as no. The skipped pick's slot is not given to a lower-ranked signal.
+- Limits: the list is last night's, not live, and it is IBKR's general list, not James's own account. Tie it to the
+  real account once that is live. `record.new_shorts_by_borrow` splits live short results by this flag.
+- **Kept history.** `shadow/switch_days/<date>.json` is the day's decision as it stood when the picks were fixed
+  (conditions, every strategy's on/off and expected result, picks, spare signals, watch list, account).
+  `shadow/switch_equity.csv` has one row per session with the account's value at that close, for the comparison
+  with the benchmark path.
+
 ## Proof that nothing changed
 
 `tests/test_stage_replay.py` replays one pass with a fake broker (buy and benchmark, TJX, low score,
