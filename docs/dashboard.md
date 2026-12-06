@@ -79,6 +79,11 @@ exists and falls back to the evening `scores.csv` when it does not.
   A "News feeding the strategies" card lists the crawler's last 7 days of reverse-split announcements and insider
   buys of $10,000+ against the strategy each one feeds (`tradebot.pipeline.switch_news`, read from the stored feed
   in `crawler/`; share-sale news only for stocks the switcher has lined up or holds). Display only, never a signal.
+- **Scoring** (two tabs, like the Scanner). "Strategy switcher" opens first and explains how a pick gets its
+  score: conditions, each strategy's expected result in those conditions, the +0.5% bar to switch on, ranking, the
+  holding period, and how the paper account sizes and charges trades; it lists every strategy's score today and
+  marks one that is on with fewer than 30 past trades in these conditions as "thin". "VWAP reclaim" holds the
+  earlier page (the score out of 100) unchanged.
 - **Scanner, VWAP reclaim tab**: every scanned stock with filter chips, live score and its change since last night.
 - Which score gates a buy comes from `strategy.score_source` in `config/paper.yaml` (`live` or `evening`).
 
