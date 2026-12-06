@@ -837,7 +837,9 @@ class SwitchBook(Family):
     def trades(self, mkt, tier, p, lo, hi):
         import switchbook
         df = switchbook.book(mkt, p["thr"], tuple(p["layers"].split("+")), p["max_day"],
-                             score=p.get("score", "mean"), gate=p.get("gate", False))
+                             score=p.get("score", "mean"), gate=p.get("gate", False), refit=p.get("refit", "year"),
+                             mom_days=p.get("mom_days", 0), n_min=p.get("n_min", 0),
+                             hold_block=p.get("hold_block", False))
         df = df[df["entry_date"] >= (lo or DATA_START)]
         if hi is not None:
             df = df[df["entry_date"] < hi]
@@ -1365,6 +1367,18 @@ FAMILIES = [
                "losing-record strategies off, max 3 trades a day. One idea; shorts need margin.",
                1, {"thr": [0.001, 0.002], "layers": ["vix+spy_trend+movers"], "score": ["perday"], "gate": [True],
                    "max_day": [3]},
+               None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v4", "James 6 Dec: optimise the switcher, step 3: make it adapt in real time. Stated "
+               "before the run, each for a reason: (1) the switch table is rebuilt every MONTH from trades that had "
+               "already closed (v1 rebuilt it once a year, and its 30-day gap let a few 40-60 day trades count before "
+               "they had finished); this is how the live table is built each round; (2) strategy momentum, from the "
+               "research on factor momentum (recent winners among strategies keep winning): a strategy whose trades "
+               "closed in the last 12 months lost money on average is off, or not (grid); (3) a strategy needs 10 "
+               "earlier trades in a market condition to be on there, or not (grid); (4) a stock already held is not "
+               "entered again, long or short, until it has closed (fixes v1 holding SA long and short at once). "
+               "Max 3 trades a day. One idea; shorts need margin.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3], "refit": ["month"],
+                   "hold_block": [True], "mom_days": [0, 365], "n_min": [0, 10]},
                None, (), added="2026-12-06"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",

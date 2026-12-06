@@ -46,6 +46,17 @@ def _picks(fam, tier):
     return {int(y): p for y, p in rows[0]["picks"].items()} if rows else {}
 
 
+def _norm(mkt, df: pd.DataFrame) -> pd.DataFrame:
+    """ti is the day BEFORE entry for every part. The extended-hours families report the entry day itself, which
+    put their trades one day late in the account simulations and the open-position lists (found 6 Dec)."""
+    ti = df["ti"].to_numpy().astype(int)
+    same = np.asarray(pd.DatetimeIndex(mkt.dates)[ti] == pd.DatetimeIndex(df["entry_date"]))
+    if same.any():
+        df = df.copy()
+        df.loc[same, "ti"] = ti[same] - 1
+    return df
+
+
 def pool(mkt) -> pd.DataFrame:
     """All parts' trades 2017 to date, each year on that year's walk-forward settings (2025's in the holdout)."""
     key = id(mkt)
@@ -55,7 +66,7 @@ def pool(mkt) -> pd.DataFrame:
     from data import CACHE
     disk = CACHE / f"switch_pool-{mkt.dates[-1].date()}-{len(PARTS)}.pkl"     # 15 minutes to rebuild otherwise
     if disk.exists():
-        _POOL[key] = pd.read_pickle(disk)
+        _POOL[key] = _norm(mkt, pd.read_pickle(disk))
         return _POOL[key]
     out = []
     for name, tier in PARTS:
@@ -85,7 +96,7 @@ def pool(mkt) -> pd.DataFrame:
                 tr["pjson"] = json.dumps(p, sort_keys=True, default=str)
                 out.append(tr)
         clear_cache(keep_borrow=True)
-    df = pd.concat(out, ignore_index=True).sort_values("entry_date").reset_index(drop=True)
+    df = _norm(mkt, pd.concat(out, ignore_index=True).sort_values("entry_date").reset_index(drop=True))
     import scenarios
     df = scenarios.tag(mkt, df)
     clear_cache(keep_borrow=True)
@@ -97,23 +108,52 @@ def pool(mkt) -> pd.DataFrame:
     return df
 
 
+def _take(b: pd.DataFrame, max_day: int, hold_block: bool) -> pd.DataFrame:
+    """Best expected first, one per stock per day, at most max_day new trades a day. hold_block (version 4): a stock
+    the book still holds, long or short, is skipped until that position has closed."""
+    b = b.sort_values(["entry_date", "expect"], ascending=[True, False]).drop_duplicates(["entry_date", "sym"])
+    if not hold_block:
+        return b.groupby("entry_date", group_keys=False).head(max_day)
+    ti = b["ti"].to_numpy().astype(int); xi = np.maximum(ti + b["days"].to_numpy().astype(int), ti + 1)
+    sym = b["sym"].to_numpy(); held, keep, day, n = {}, np.zeros(len(b), bool), None, 0
+    for i in range(len(b)):
+        if ti[i] != day:
+            day, n = ti[i], 0
+        if n >= max_day or held.get(sym[i], -1) >= ti[i] + 1:     # still open on this trade's entry day
+            continue
+        keep[i] = True; n += 1; held[sym[i]] = xi[i]
+    return b[keep]
+
+
 def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: str = "mean",
-         gate: bool = False) -> pd.DataFrame:
+         gate: bool = False, refit: str = "year", mom_days: int = 0, mom_min: int = 20, n_min: int = 0,
+         hold_block: bool = False) -> pd.DataFrame:
     """score "mean": shrunk band average must clear thr. score "lcb" (version 2): a cautious estimate, the shrunk
     average minus one standard error (part's own trade spread / sqrt(n + k)), must be above zero; trades are ranked
-    by it. gate: a part with a losing record on earlier years is off everywhere."""
+    by it. gate: a part with a losing record on earlier years is off everywhere.
+    refit "month" (version 4): the switch table is rebuilt at the start of every month from trades that had already
+    CLOSED by then (the way the live table is built each round), instead of once a year. mom_days: a part whose
+    trades closed in the last mom_days lost money on average (at least mom_min of them) is off for the month.
+    n_min: a part needs at least this many earlier trades in a market condition to be on there."""
     df = pool(mkt)
     df = df.assign(cell=df[list(layers)].astype(str).agg("|".join, axis=1))
-    years = range(2019, mkt.dates[-1].year + 1)
+    last = mkt.dates[-1]
+    if refit == "month":
+        ti = df["ti"].to_numpy().astype(int)
+        closed = np.maximum(ti + df["days"].to_numpy().astype(int), ti + 1)
+        df = df.assign(exit_date=pd.DatetimeIndex(mkt.dates)[np.minimum(closed, mkt.T - 1)])
+        df.loc[closed > mkt.T - 1, "exit_date"] = pd.Timestamp("2100-01-01")
+        starts = pd.date_range("2019-01-01", last, freq="MS")
+        periods = [(t0, t0 + pd.offsets.MonthBegin(1), None) for t0 in starts]
+    else:
+        periods = []
+        for y in range(2019, last.year + 1):
+            t0 = HOLDOUT_START if y == 2026 else pd.Timestamp(f"{y}-01-01")
+            t1 = pd.Timestamp("2100-01-01") if y == 2026 else min(pd.Timestamp(f"{y + 1}-01-01"), HOLDOUT_START)
+            periods.append((t0, t1, t0 - pd.Timedelta(days=30)))
     chosen = []
-    for y in years:
-        t0 = HOLDOUT_START if y == 2026 else pd.Timestamp(f"{y}-01-01")
-        t1 = pd.Timestamp("2100-01-01") if y == 2026 else min(pd.Timestamp(f"{y + 1}-01-01"), HOLDOUT_START)
-        if y == 2025:
-            t1 = HOLDOUT_START
-        train = df[df["entry_date"] < t0 - pd.Timedelta(days=30)]
-        if y == 2026:
-            train = df[df["entry_date"] < HOLDOUT_START - pd.Timedelta(days=30)]
+    for t0, t1, cut in periods:
+        train = df[df["exit_date"] < t0] if cut is None else df[df["entry_date"] < cut]
         part_mean = train.groupby("part")["net"].mean()
         g = train.groupby(["part", "cell"])["net"].agg(["size", "mean"])
         shrunk = (g["size"] * g["mean"] + k * part_mean.reindex(g.index.get_level_values(0)).to_numpy()) / (g["size"] + k)
@@ -125,9 +165,15 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
             on = shrunk[shrunk > 0]
         else:
             on = shrunk[shrunk > thr]
+        if n_min:
+            on = on[g["size"].reindex(on.index) >= n_min]
         if gate:
             good = set(part_mean[part_mean > 0].index)
             on = on[[p in good for p in on.index.get_level_values(0)]]
+        if mom_days and cut is None:
+            rec = train[train["exit_date"] >= t0 - pd.Timedelta(days=mom_days)].groupby("part")["net"].agg(["size", "mean"])
+            cold = set(rec[(rec["size"] >= mom_min) & (rec["mean"] <= 0)].index)
+            on = on[[p not in cold for p in on.index.get_level_values(0)]]
         test = df[(df["entry_date"] >= t0) & (df["entry_date"] < t1)]
         exp = pd.Series(list(zip(test["part"], test["cell"]))).map(on.to_dict()).to_numpy()
         test = test.assign(expect=exp).dropna(subset=["expect"])
@@ -136,10 +182,7 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
             test = test[test["expect"] > thr]
         chosen.append(test)
     b = pd.concat(chosen, ignore_index=True) if chosen else df.iloc[:0]
-    b = b.sort_values(["entry_date", "expect"], ascending=[True, False])
-    b = b.drop_duplicates(["entry_date", "sym"])
-    b = b.groupby("entry_date", group_keys=False).head(max_day)
-    return b.sort_values("entry_date").reset_index(drop=True)
+    return _take(b, max_day, hold_block).sort_values("entry_date").reset_index(drop=True)
 
 
 def random_for(mkt, grp: pd.DataFrame, draws: int):
