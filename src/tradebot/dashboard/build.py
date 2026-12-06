@@ -395,7 +395,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         execution=read_execution(state),
         research=read_research(state),
         shadow_strategies=read_feed(state, "shadow_review"),
-        switcher=switcher_block(state, live),
+        switcher=switcher_block(state, live, now, rules["universe"]["excluded_symbols"]),
         daily_review=read_feed(state, "daily_review"),
         news_tracker=read_feed(state, "news_tracker_review"),
         squeeze=squeeze_block(state, now, live),
@@ -543,7 +543,7 @@ def read_research(state: Path) -> dict | None:
         return None
 
 
-def switcher_block(state: Path, live: bool = True) -> dict | None:
+def switcher_block(state: Path, live: bool = True, now: pd.Timestamp | None = None, excluded=()) -> dict | None:
     """The strategy switcher's forward test, with the open book marked to the latest prices in market hours."""
     r = read_feed(state, "switcher_review")
     if not r:
@@ -570,6 +570,13 @@ def switcher_block(state: Path, live: bool = True) -> dict | None:
                 o["now"] = round(float(p), 4)
                 if c:
                     o["move_pct"] = round((p / c - 1) * 100, 2)
+        if (state / "crawler" / "days").exists():               # crawler news that feeds the switcher (display only)
+            from tradebot.pipeline import switch_news
+            utc = (now or pd.Timestamp.now(tz="UTC")).tz_convert("UTC")
+            switch_news.tag(opps, state / "crawler", utc)
+            switch_news.tag(book, state / "crawler", utc)
+            r["news_feeds"] = switch_news.feeds(state / "crawler", utc, r.get("parts"), excluded,
+                                                held={x["symbol"] for x in opps + book})
     except Exception:  # noqa: BLE001 - the dashboard must never break on this
         pass
     return clean(r)

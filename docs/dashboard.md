@@ -76,6 +76,9 @@ exists and falls back to the evening `scores.csv` when it does not.
   25% looser; a list of 25 names means the looser test matched nearly everything and is left out). Prices show the
   move since the signal close. A second table says in plain words what each switched-on strategy looks for.
   Records only. The **VWAP reclaim** tab holds the earlier scanner unchanged.
+  A "News feeding the strategies" card lists the crawler's last 7 days of reverse-split announcements and insider
+  buys of $10,000+ against the strategy each one feeds (`tradebot.pipeline.switch_news`, read from the stored feed
+  in `crawler/`; share-sale news only for stocks the switcher has lined up or holds). Display only, never a signal.
 - **Scanner, VWAP reclaim tab**: every scanned stock with filter chips, live score and its change since last night.
 - Which score gates a buy comes from `strategy.score_source` in `config/paper.yaml` (`live` or `evening`).
 
