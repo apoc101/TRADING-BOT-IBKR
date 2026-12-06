@@ -1,4 +1,4 @@
-# What the loop knows, 2026-12-05
+# What the loop knows, 2026-12-06
 
 ## Market (daily bars to 2026-12-04)
 - Regime: downtrend, stressed volatility. S&P 500 fund -0.6% vs its 200-day average, -0.7% over 20 days, volatility 27.8% a year (higher than 92% of the last 5 years).
@@ -50,6 +50,8 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | ipo_breakdown_short@small | 2 | 2.3 |
 | follow_through_long@main | 100 | 42.9 |
 | follow_through_long@small | 67 | 28.1 |
+| theme_laggard_long@main | 113 | 70.9 |
+| theme_laggard_long@small | 25 | 29.0 |
 | buyback_shrink_long@main | 10 | 2.4 |
 | buyback_shrink_long@small | 10 | 2.4 |
 | dilution_short@main | 10 | 2.4 |
