@@ -629,25 +629,25 @@ def test_account_skips_a_short_whose_single_share_costs_more_than_the_stake(tmp_
     sw = _switch("2026-12-04", [_row("squeeze_short_live_rule", "small", "short", True, 0.09, {"hold": 10})])
     (tmp_path / "autolab" / "switch_today.json").write_text(json.dumps(sw))
     cand = [{"strategy": "squeeze_short_live_rule", "tier": "small", "side": "short", "symbol": s, "settings": {"hold": 10, "peak": 300.0},
-             "close": c, "easy_to_borrow": None} for s, c in (("DEAR", 216.19), ("CHEAP", 12.0))]
+             "close": c, "easy_to_borrow": None} for s, c in (("DEAR", 316.19), ("CHEAP", 12.0))]
     (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(
         {"signal_date": "2026-12-04", "for_session": "2026-12-07", "candidates": cand,
          "parts": [{"strategy": "squeeze_short_live_rule", "tier": "small", "side": "short", "wired": "bot", "why": None, "candidates": ["DEAR", "CHEAP"]}]}))
     f = switcher.finalize(tmp_path, pd.Timestamp("2026-12-07 14:01", tz="UTC"))
     by = {p["symbol"]: p for p in f["picks"]}
-    assert by["DEAR"]["account"] is False and "one share" in by["DEAR"]["account_why"]       # £100 is about $127
+    assert by["DEAR"]["account"] is False and "one share" in by["DEAR"]["account_why"]       # the 10% stake, £200, is about $254
     assert by["CHEAP"]["account"] is True and f["account"]["open"] == 1
 
 
-def test_confidence_numbers_and_two_shadow_stakes_are_logged_and_size_nothing(tmp_path, monkeypatch):
+def test_account_stakes_by_expected_gain_with_the_evidence_floor_and_logs_the_other_two(tmp_path, monkeypatch):
     f = _short_day(tmp_path, monkeypatch, True, {"as_of": "2026-12-05", "ibkr": {"NOLEND": None, "LEND": [12.5, 40000], "UNKNOWN": [90.0, 500]}})
     by = {p["symbol"]: p for p in f["picks"]}
     # no confidence block in the research file yet: 5% expected from 40 past trades gives the 10% ceiling on both stakes
-    assert by["LEND"]["stake_gbp"] == 100.0 and by["LEND"]["stake_gain_gbp"] == 200.0 and by["LEND"]["stake_floor_gbp"] == 200.0
+    assert by["LEND"]["stake_gbp"] == 200.0 and by["LEND"]["stake_gain_gbp"] == 200.0 and by["LEND"]["stake_flat_gbp"] == 100.0
     assert by["LEND"]["conf_source"] == "bot" and by["LEND"]["conf_past_trades"] == 40 and by["LEND"]["conf_lower_bound_pct"] is None
     assert by["NOLEND"]["stake_gain_pct"] == 10.0 and by["NOLEND"]["account"] is False       # logged for every pick, taken or not
     led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
-    assert led.loc["LEND", "stake_gain_gbp"] == 200.0 and led.loc["LEND", "stake_gbp"] == 100.0 and led.loc["LEND", "conf_source"] == "bot"
+    assert led.loc["LEND", "stake_flat_gbp"] == 100.0 and led.loc["LEND", "stake_gbp"] == 200.0 and led.loc["LEND", "conf_source"] == "bot"
     # the research loop's own block wins, converted to percent
     z = switcher.sizing({"expected_net": 0.03, "past_trades": 8, "spread": 0.2, "lower_bound": -0.0024,
                          "stake_expected_gain": 0.075, "stake_with_evidence_floor": 0.05, "stake_rule": "x"}, 3.0, 40)
@@ -655,6 +655,13 @@ def test_confidence_numbers_and_two_shadow_stakes_are_logged_and_size_nothing(tm
                  "stake_floor_pct": 5.0, "conf_source": "research"}
     assert switcher.sizing(None, 3.0, 8)["stake_gain_pct"] == 7.5 and switcher.sizing(None, 3.0, 8)["stake_floor_pct"] == 5.0
     assert switcher.sizing(None, 0.6, 50)["stake_gain_pct"] == 2.5 and switcher.sizing(None, None, 5)["stake_gain_pct"] is None
+    assert switcher.sizing(None, 9.0, None)["stake_floor_pct"] == 5.0                        # trade count unknown: the flat 5%
+
+
+def test_account_stake_rule_can_go_back_to_flat(tmp_path, monkeypatch):
+    f = _short_day(tmp_path, monkeypatch, True, TABLE, {"stake_rule": "flat"})
+    by = {p["symbol"]: p for p in f["picks"]}
+    assert by["LEND"]["stake_gbp"] == 100.0 and by["LEND"]["stake_floor_gbp"] == 200.0
 
 
 def test_open_move_and_spread_are_copied_onto_the_pick_from_the_first_pass_after_the_open(tmp_path):

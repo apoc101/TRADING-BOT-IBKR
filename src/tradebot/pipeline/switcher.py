@@ -50,9 +50,11 @@ COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expe
         "substitute_for", "late",
         "borrow_source", "borrow_as_of",
         # the research loop's confidence numbers and two shadow stakes, logged only (James, 6 Dec 2026: the account
-        # stays at a flat 5% until he decides); open_*: the move and quoted spread at the first pass after the open
+        # stakes by stake_floor_pct, see finalize); open_*: the move and quoted spread at the first pass after the open
         "conf_past_trades", "conf_spread_pct", "conf_lower_bound_pct", "stake_gain_pct", "stake_gain_gbp",
-        "stake_floor_pct", "stake_floor_gbp", "conf_source", "open_move_pct", "open_spread_pct"]
+        "stake_floor_pct", "stake_floor_gbp", "conf_source", "open_move_pct", "open_spread_pct",
+        # stake_gbp is what the account put on (James, 6 Dec 2026: the evidence-floor stake); the flat 5% beside it
+        "stake_flat_gbp"]
 TEXT_COLS = ("signal_date", "borrow_source", "borrow_as_of", "symbol", "side", "part", "tier", "params", "cell", "source", "status", "entry_date", "scored_on",
              "account_why", "substitute_for", "conf_source")
 NOT_WIRED = {
@@ -318,7 +320,7 @@ def sizing(conf, expected_net_pct, past_trades) -> dict:
         if gain is None:
             gain = min(0.10, max(0.025, 0.05 * (float(expected_net_pct) / 100) / 0.02))
         if floor is None:
-            floor = gain if (n or 0) >= 20 else min(gain, 0.05)
+            floor = 0.05 if n is None else gain if n >= 20 else min(gain, 0.05)     # trade count unknown: the flat 5%
     return {"conf_past_trades": n, "conf_spread_pct": pct(conf.get("spread")), "conf_lower_bound_pct": pct(conf.get("lower_bound")),
             "stake_gain_pct": pct(gain), "stake_floor_pct": pct(floor), "conf_source": src}
 
@@ -779,7 +781,8 @@ def _sync_book(book: list[dict], led: pd.DataFrame) -> list[dict]:
 
 def account(led: pd.DataFrame, book: list[dict], today) -> dict | None:
     """The capped account that runs beside the full record. James, 6 Dec 2026: it starts at £2,000 at the 4 Dec close,
-    with £250 added at the start of each month from January 2027; 5% of the account per position, at most 5 open.
+    with £250 added at the start of each month from January 2027; 2.5-10% of the account per position (the evidence-floor
+    stake; flat 5% before 7 Dec 2026 and for the benchmark), at most 5 open.
     In pounds; currency moves are ignored, as in the research sim."""
     a = _start_account()
     if not a:
@@ -1108,7 +1111,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
     rows, recs = [], []
     spare, subs = list(sel.pop("spare", [])), []
     past = {(x.get("strategy"), x.get("tier")): x.get("past_trades") for x in sel.get("parts") or []}
-    stake_usd = (acct["value_gbp"] * acct["stake_pct"] / 100 * float(_start_account().get("usd_per_gbp", 1.27))) if acct else 0.0
+    by_evidence = _start_account().get("stake_rule", "evidence_floor") == "evidence_floor"
 
     def consider(c, sub_for=None) -> bool:
         """Record one pick. A substitute is only recorded if the account can take it."""
@@ -1123,6 +1126,10 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
         c.update(sz)                                            # the research loop's confidence numbers; logged only
         for k in ("gain", "floor"):                             # what the two shadow stakes would put on; sizes nothing
             c[f"stake_{k}_gbp"] = None if not acct or sz[f"stake_{k}_pct"] is None else round(acct["value_gbp"] * sz[f"stake_{k}_pct"] / 100, 2)
+        # James, 6 Dec 2026: the account stakes by expected gain with the 20-trade floor; flat 5% and no-floor are logged beside it
+        c["stake_flat_gbp"] = round(acct["value_gbp"] * acct["stake_pct"] / 100, 2) if acct else None
+        stake = (c["stake_floor_gbp"] if by_evidence and c.get("stake_floor_gbp") is not None else c["stake_flat_gbp"]) if acct else None
+        stake_usd = (stake or 0.0) * float(_start_account().get("usd_per_gbp", 1.27))
         if acct and need_borrow and c["side"] == "short" and c.get("borrowable") is False:
             c["account_why"] = "IBKR's lending list shows no shares to borrow"
         elif acct and skip_dear and c["side"] == "short" and fee_too_dear(c):
@@ -1132,7 +1139,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
             c["account_why"] = f"one share (${float(c['close']):,.0f}) costs more than the stake (${stake_usd:,.0f}); shorts can't be part shares"
         elif acct and len(held) < acct["max_open"] and c["symbol"] not in held:
             held.add(c["symbol"])
-            c["account"], c["stake_gbp"] = True, round(acct["value_gbp"] * acct["stake_pct"] / 100, 2)
+            c["account"], c["stake_gbp"] = True, stake
         elif acct:
             c["account_why"] = "already holds this stock" if c["symbol"] in held else f"all {acct['max_open']} slots are full"
         if sub_for is not None:
@@ -1160,6 +1167,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
                                           "substitute_for": c.get("substitute_for"), "late": late,
                                           **{k: c.get(k) for k in SIZING_COLS},
                                           "stake_gain_gbp": c.get("stake_gain_gbp"), "stake_floor_gbp": c.get("stake_floor_gbp"),
+                                          "stake_flat_gbp": c.get("stake_flat_gbp"),
                                           "needs": ["margin"] if c["side"] == "short" else []}))
         rows.append({"signal_date": sig_day, "rank": c["rank"], "symbol": c["symbol"], "side": c["side"], "part": part,
                      "tier": c["tier"], "params": json.dumps(p), "expected_net_pct": c["expected_net_pct"], "cell": sel["cell"],
@@ -1171,6 +1179,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
                      "substitute_for": c.get("substitute_for"), "late": late or None,
                      **{k: c.get(k) for k in SIZING_COLS},
                      "stake_gain_gbp": c.get("stake_gain_gbp"), "stake_floor_gbp": c.get("stake_floor_gbp"),
+                     "stake_flat_gbp": c.get("stake_flat_gbp"),
                      "borrow_source": c.get("borrow_source"), "borrow_as_of": c.get("borrow_as_of")})
         return True
 
