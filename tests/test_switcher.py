@@ -648,6 +648,9 @@ def test_confidence_is_logged_beside_the_flat_stake_and_sizes_nothing(tmp_path, 
     assert by["UNKNOWN"]["confidence"] == "normal" and any("fee over" in w for w in by["UNKNOWN"]["confidence_why"])
     led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
     assert led.loc["LEND", "confidence"] == "high" and led.loc["LEND", "conf_stake_gbp"] == 200.0
+    # the recorded stake follows the expected result (5% x expected / 2%, between 2.5% and 10%), whatever the label says
+    assert by["NOLEND"]["conf_stake_gbp"] == 200.0 and by["NOLEND"]["stake_gbp"] is None
+    assert [switcher.conf_stake_pct(x, 5.0) for x in (0.6, 2.0, 3.42, 9.39, None)] == [2.5, 5.0, 8.55, 10.0, 5.0]
     c = {"expected_net_pct": 9.39, "side": "buy"}
     assert switcher.confidence(c, 2, False)[0] == "normal" and switcher.confidence(c, 25, False)[0] == "high"
     assert switcher.confidence(c, 25, True)[0] == "normal"                    # an older conditions table is never high confidence
