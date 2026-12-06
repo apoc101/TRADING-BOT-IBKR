@@ -527,6 +527,15 @@ class Trader:
         except Exception as e:                                   # noqa: BLE001 - records only; never stops the pass
             self.log("error", note=f"strategy switcher picks failed: {type(e).__name__}: {e}")
         self.switcher_recheck("premarket")                       # the candidates against pre-market prices (records only)
+        try:                                                     # pre-market gap fade list, from 09:15 New York (records only)
+            from tradebot.pipeline import extfade, switcher
+            ef = extfade.scan(self.state, self.now, self.alp, switcher.read_switch(self.state),
+                              self.rules["universe"]["excluded_symbols"])
+            if ef is not None:
+                self.log("extfade", universe=ef["universe"], active=ef["active_out_of_hours"],
+                         signals=[f"{r['symbol']} {r['tier']} gap {100 * r['pm_gap']:+.0f}% vol {r['ext_ratio']:.1f}x" for r in ef["signals"]][:15])
+        except Exception as e:                                   # noqa: BLE001 - records only; never stops the pass
+            self.log("error", note=f"pre-market gap fade scan failed: {type(e).__name__}: {e}")
         sc = scores.load_or_compute(self.alp, self.rules, self.today, self.day_dir / "scores.csv")
         sc["eligible"] = sc["eligible"].astype(str) == "True"
         syms = sorted(sc.index[sc["eligible"]])

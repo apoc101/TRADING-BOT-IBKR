@@ -54,7 +54,7 @@ TEXT_COLS = ("signal_date", "borrow_source", "borrow_as_of", "symbol", "side", "
              "account_why", "substitute_for", "confidence")
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
-    "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
+    "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
     "insider_buyback_book_long": "needs a live SEC insider filings feed",
 }
 DEFAULT_BORROW = {"main": 0.03, "small": 0.10}
@@ -946,6 +946,12 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
         bench = bench_nightly(state, mkt, sw, day)
     except Exception as e:                                     # noqa: BLE001
         bench = {"waiting": f"benchmark account failed tonight: {type(e).__name__}: {e}", "account": None, "signals": 0}
+    try:                                                       # the pre-market gap fade: tomorrow's universe, today's cross-check
+        from tradebot.pipeline import extfade
+        extfade.save_universe(state, mkt)
+        extfade.compare(state, sw)
+    except Exception as e:  # noqa: BLE001 - records only; must not stop the switcher's own step
+        print(f"pre-market gap fade: universe not saved ({type(e).__name__}: {e})")
     if _session_done(state, day):                              # weekend or holiday rerun: this session is already done
         prev = {}
         try:
