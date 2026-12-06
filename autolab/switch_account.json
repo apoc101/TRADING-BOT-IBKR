@@ -3,11 +3,11 @@
  "account": "GBP 2,000 on 1 Jan 2023 + GBP 250 a month, 5% of equity a position, max 5 open, same-day signals ranked by expected net, no second position in a stock already held",
  "slots": 5,
  "stake_frac": 0.05,
- "value_gbp": 23249,
+ "value_gbp": 25576,
  "paid_in_gbp": 13750,
- "trades_taken": 420,
- "skipped_slots_full": 1721,
- "skipped_stock_already_held": 7,
+ "trades_taken": 397,
+ "skipped_slots_full": 1742,
+ "skipped_stock_already_held": 9,
  "free_slots": 0,
  "positions": [
   {
@@ -17,7 +17,7 @@
    "entry_date": "2026-11-02",
    "hold": 40,
    "sessions_left": 16,
-   "stake_gbp": 1112,
+   "stake_gbp": 1263,
    "open_pnl_pct": 0.8,
    "expect": 0.034
   },
@@ -28,20 +28,31 @@
    "entry_date": "2026-11-02",
    "hold": 40,
    "sessions_left": 16,
-   "stake_gbp": 1112,
+   "stake_gbp": 1263,
    "open_pnl_pct": 1.6,
    "expect": 0.034
   },
   {
-   "sym": "ABX",
-   "dir": "short",
-   "part": "deadcat_short|small",
-   "entry_date": "2026-11-24",
-   "hold": 10,
-   "sessions_left": 2,
-   "stake_gbp": 1119,
-   "open_pnl_pct": 3.4,
-   "expect": 0.02
+   "sym": "FLXS",
+   "dir": "long",
+   "part": "buyback_shrink_long|small",
+   "entry_date": "2026-11-02",
+   "hold": 40,
+   "sessions_left": 16,
+   "stake_gbp": 1263,
+   "open_pnl_pct": -9.4,
+   "expect": 0.034
+  },
+  {
+   "sym": "JJSF",
+   "dir": "long",
+   "part": "first_new_high_long|small",
+   "entry_date": "2026-11-19",
+   "hold": 60,
+   "sessions_left": 49,
+   "stake_gbp": 1270,
+   "open_pnl_pct": -6.0,
+   "expect": 0.065
   },
   {
    "sym": "SA",
@@ -50,25 +61,14 @@
    "entry_date": "2026-11-30",
    "hold": 10,
    "sessions_left": 5,
-   "stake_gbp": 1127,
+   "stake_gbp": 1282,
    "open_pnl_pct": -10.9,
    "expect": 0.02
-  },
-  {
-   "sym": "SMMT",
-   "dir": "long",
-   "part": "gap_hold_long|main",
-   "entry_date": "2026-12-01",
-   "hold": 20,
-   "sessions_left": 16,
-   "stake_gbp": 1140,
-   "open_pnl_pct": 45.3,
-   "expect": 0.041
   }
  ],
  "also": {
   "5x10pct": {
-   "value_gbp": 40710,
+   "value_gbp": 50174,
    "paid_in_gbp": 13750,
    "positions": [
     {
@@ -78,7 +78,7 @@
      "entry_date": "2026-11-02",
      "hold": 40,
      "sessions_left": 16,
-     "stake_gbp": 3795,
+     "stake_gbp": 4965,
      "open_pnl_pct": 0.8,
      "expect": 0.034
     },
@@ -89,68 +89,7 @@
      "entry_date": "2026-11-02",
      "hold": 40,
      "sessions_left": 16,
-     "stake_gbp": 3795,
-     "open_pnl_pct": 1.6,
-     "expect": 0.034
-    },
-    {
-     "sym": "ABX",
-     "dir": "short",
-     "part": "deadcat_short|small",
-     "entry_date": "2026-11-24",
-     "hold": 10,
-     "sessions_left": 2,
-     "stake_gbp": 3832,
-     "open_pnl_pct": 3.4,
-     "expect": 0.02
-    },
-    {
-     "sym": "SA",
-     "dir": "short",
-     "part": "deadcat_short|small",
-     "entry_date": "2026-11-30",
-     "hold": 10,
-     "sessions_left": 5,
-     "stake_gbp": 3889,
-     "open_pnl_pct": -10.9,
-     "expect": 0.02
-    },
-    {
-     "sym": "SMMT",
-     "dir": "long",
-     "part": "gap_hold_long|main",
-     "entry_date": "2026-12-01",
-     "hold": 20,
-     "sessions_left": 16,
-     "stake_gbp": 3914,
-     "open_pnl_pct": 45.3,
-     "expect": 0.041
-    }
-   ]
-  },
-  "10x5pct": {
-   "value_gbp": 40087,
-   "paid_in_gbp": 13750,
-   "positions": [
-    {
-     "sym": "NOMD",
-     "dir": "long",
-     "part": "buyback_shrink_long|small",
-     "entry_date": "2026-11-02",
-     "hold": 40,
-     "sessions_left": 16,
-     "stake_gbp": 1831,
-     "open_pnl_pct": 0.8,
-     "expect": 0.034
-    },
-    {
-     "sym": "MD",
-     "dir": "long",
-     "part": "buyback_shrink_long|small",
-     "entry_date": "2026-11-02",
-     "hold": 40,
-     "sessions_left": 16,
-     "stake_gbp": 1831,
+     "stake_gbp": 4965,
      "open_pnl_pct": 1.6,
      "expect": 0.034
     },
@@ -161,7 +100,7 @@
      "entry_date": "2026-11-02",
      "hold": 40,
      "sessions_left": 16,
-     "stake_gbp": 1831,
+     "stake_gbp": 4965,
      "open_pnl_pct": -9.4,
      "expect": 0.034
     },
@@ -172,7 +111,68 @@
      "entry_date": "2026-11-19",
      "hold": 60,
      "sessions_left": 49,
-     "stake_gbp": 1863,
+     "stake_gbp": 5023,
+     "open_pnl_pct": -6.0,
+     "expect": 0.065
+    },
+    {
+     "sym": "SA",
+     "dir": "short",
+     "part": "deadcat_short|small",
+     "entry_date": "2026-11-30",
+     "hold": 10,
+     "sessions_left": 5,
+     "stake_gbp": 5113,
+     "open_pnl_pct": -10.9,
+     "expect": 0.02
+    }
+   ]
+  },
+  "10x5pct": {
+   "value_gbp": 43403,
+   "paid_in_gbp": 13750,
+   "positions": [
+    {
+     "sym": "NOMD",
+     "dir": "long",
+     "part": "buyback_shrink_long|small",
+     "entry_date": "2026-11-02",
+     "hold": 40,
+     "sessions_left": 16,
+     "stake_gbp": 2052,
+     "open_pnl_pct": 0.8,
+     "expect": 0.034
+    },
+    {
+     "sym": "MD",
+     "dir": "long",
+     "part": "buyback_shrink_long|small",
+     "entry_date": "2026-11-02",
+     "hold": 40,
+     "sessions_left": 16,
+     "stake_gbp": 2052,
+     "open_pnl_pct": 1.6,
+     "expect": 0.034
+    },
+    {
+     "sym": "FLXS",
+     "dir": "long",
+     "part": "buyback_shrink_long|small",
+     "entry_date": "2026-11-02",
+     "hold": 40,
+     "sessions_left": 16,
+     "stake_gbp": 2052,
+     "open_pnl_pct": -9.4,
+     "expect": 0.034
+    },
+    {
+     "sym": "JJSF",
+     "dir": "long",
+     "part": "first_new_high_long|small",
+     "entry_date": "2026-11-19",
+     "hold": 60,
+     "sessions_left": 49,
+     "stake_gbp": 2110,
      "open_pnl_pct": -6.0,
      "expect": 0.065
     },
@@ -183,7 +183,7 @@
      "entry_date": "2026-11-23",
      "hold": 10,
      "sessions_left": 1,
-     "stake_gbp": 1853,
+     "stake_gbp": 2099,
      "open_pnl_pct": 7.1,
      "expect": 0.09
     },
@@ -194,7 +194,7 @@
      "entry_date": "2026-11-24",
      "hold": 10,
      "sessions_left": 2,
-     "stake_gbp": 1891,
+     "stake_gbp": 2152,
      "open_pnl_pct": 3.4,
      "expect": 0.02
     },
@@ -205,9 +205,20 @@
      "entry_date": "2026-11-24",
      "hold": 10,
      "sessions_left": 2,
-     "stake_gbp": 1891,
+     "stake_gbp": 2152,
      "open_pnl_pct": -0.2,
      "expect": 0.02
+    },
+    {
+     "sym": "CUE",
+     "dir": "short",
+     "part": "crash_odds_short|small",
+     "entry_date": "2026-11-24",
+     "hold": 10,
+     "sessions_left": 2,
+     "stake_gbp": 2152,
+     "open_pnl_pct": -42.8,
+     "expect": 0.014
     },
     {
      "sym": "SA",
@@ -216,34 +227,93 @@
      "entry_date": "2026-11-30",
      "hold": 10,
      "sessions_left": 5,
-     "stake_gbp": 1904,
+     "stake_gbp": 2172,
      "open_pnl_pct": -10.9,
      "expect": 0.02
     },
     {
-     "sym": "SMMT",
-     "dir": "long",
-     "part": "gap_hold_long|main",
-     "entry_date": "2026-12-01",
-     "hold": 20,
-     "sessions_left": 16,
-     "stake_gbp": 1917,
-     "open_pnl_pct": 45.3,
-     "expect": 0.041
-    },
-    {
-     "sym": "OMH",
+     "sym": "CHSN",
      "dir": "short",
-     "part": "crash_odds_short|main",
-     "entry_date": "2026-12-02",
-     "hold": 10,
-     "sessions_left": 7,
-     "stake_gbp": 1903,
-     "open_pnl_pct": 74.7,
-     "expect": 0.093
+     "part": "reverse_split_short|small",
+     "entry_date": "2026-12-04",
+     "hold": 5,
+     "sessions_left": 4,
+     "stake_gbp": 2223,
+     "open_pnl_pct": 6.6,
+     "expect": 0.075
     }
    ]
   }
  },
- "note": "Open results are entry open to last close, before costs. The value includes the holdout year that research had already seen. Records only."
+ "note": "Open results are entry open to last close, before costs. The value includes the holdout year that research had already seen. Records only.",
+ "forward_start": {
+  "as_of": "2026-12-04",
+  "start_value_gbp": 2000,
+  "cash_gbp": 1500,
+  "rule": "James 6 Dec: the forward test starts at GBP 2,000 at the 4 Dec close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of account value a position, max 5 open, same-day signals ranked by expected net, no second position in a stock already held.",
+  "positions_note": "The 5 positions the capped switcher account holds at the 4 Dec close, each carried in at GBP 100 (5% of GBP 2,000) valued at the 4 Dec close (start_price). Forward results count from start_price; each exits at the close of its last holding session (sessions_left).",
+  "free_slots": 0,
+  "positions": [
+   {
+    "sym": "NOMD",
+    "dir": "long",
+    "part": "buyback_shrink_long|small",
+    "entry_date": "2026-11-02",
+    "hold": 40,
+    "sessions_left": 16,
+    "stake_gbp": 100,
+    "start_price": 12.02,
+    "open_pnl_pct_before_start": 0.8,
+    "expect": 0.034
+   },
+   {
+    "sym": "MD",
+    "dir": "long",
+    "part": "buyback_shrink_long|small",
+    "entry_date": "2026-11-02",
+    "hold": 40,
+    "sessions_left": 16,
+    "stake_gbp": 100,
+    "start_price": 30.58,
+    "open_pnl_pct_before_start": 1.6,
+    "expect": 0.034
+   },
+   {
+    "sym": "FLXS",
+    "dir": "long",
+    "part": "buyback_shrink_long|small",
+    "entry_date": "2026-11-02",
+    "hold": 40,
+    "sessions_left": 16,
+    "stake_gbp": 100,
+    "start_price": 66.86,
+    "open_pnl_pct_before_start": -9.4,
+    "expect": 0.034
+   },
+   {
+    "sym": "JJSF",
+    "dir": "long",
+    "part": "first_new_high_long|small",
+    "entry_date": "2026-11-19",
+    "hold": 60,
+    "sessions_left": 49,
+    "stake_gbp": 100,
+    "start_price": 93.23,
+    "open_pnl_pct_before_start": -6.0,
+    "expect": 0.065
+   },
+   {
+    "sym": "SA",
+    "dir": "short",
+    "part": "deadcat_short|small",
+    "entry_date": "2026-11-30",
+    "hold": 10,
+    "sessions_left": 5,
+    "stake_gbp": 100,
+    "start_price": 23.33,
+    "open_pnl_pct_before_start": -10.9,
+    "expect": 0.02
+   }
+  ]
+ }
 }
