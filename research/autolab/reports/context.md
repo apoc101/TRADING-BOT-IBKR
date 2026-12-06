@@ -58,6 +58,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | dtc_short@small | 0 | 4.8 |
 | russell_climbers_long@main | 0 | 0.6 |
 | russell_climbers_long@small | 0 | 0.6 |
+| spike_raise_short@main | 0 | 0.1 |
+| spike_raise_short@small | 0 | 0.2 |
+| short_ratio_low_long@main | 10 | 10.3 |
+| short_ratio_low_long@small | 10 | 10.3 |
 | buyback_shrink_long@main | 10 | 2.4 |
 | buyback_shrink_long@small | 10 | 2.4 |
 | dilution_short@main | 10 | 2.4 |

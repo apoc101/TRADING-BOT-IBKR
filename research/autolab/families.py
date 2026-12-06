@@ -729,6 +729,74 @@ def s_russell_climbers(mkt, tier, k):
     return sig
 
 
+def filings_8k(mkt, pattern):
+    """[T, N] bool: an 8-K with an item matching `pattern` became known by the close of day t (accepted before
+    16:00 New York counts that day, later counts the next session). EDGAR acceptance times are UTC."""
+    def f():
+        d = _sec_dir()
+        k = pd.read_csv(d / "sec_8k.csv.gz", usecols=["ticker", "accepted", "items"])
+        k = k[k["items"].astype(str).str.contains(pattern, regex=True)]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        k = k[k.ticker.isin(col)]
+        ts = pd.to_datetime(k.accepted, errors="coerce").dt.tz_localize("UTC").dt.tz_convert("America/New_York")
+        day = ts.dt.normalize().dt.tz_localize(None) + pd.to_timedelta((ts.dt.hour >= 16).astype(int), unit="D")
+        ok = day.notna()
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, day[ok].values.astype("datetime64[D]"))
+        ni = k.ticker[ok].map(col).to_numpy()
+        keep = ti < mkt.T
+        out = np.zeros((mkt.T, mkt.N), bool)
+        out[ti[keep], ni[keep]] = True
+        return out
+    return _memo(mkt, ("8k", pattern), f)
+
+
+def s_spike_raise(mkt, tier, items, runup):
+    """Up `runup`+ over the 5 sessions to day t-1 or t, and an 8-K for unregistered sales / an underwriting-type
+    agreement known by today's close: short the next open (companies sell stock into spikes)."""
+    pat = r"3\.02" if items == "3.02" else r"3\.02|1\.01"
+    ev = filings_8k(mkt, pat)
+    c = mkt.c
+    r5 = np.full_like(c, np.nan); r5[5:] = c[5:] / c[:-5] - 1
+    r5p = np.vstack([np.full((1, mkt.N), np.nan), r5[:-1]])
+    spike = (np.nan_to_num(r5) >= runup) | (np.nan_to_num(r5p) >= runup)
+    return ev & spike & tier_mask(mkt, tier)
+
+
+def short_ratio_panel(mkt):
+    """FINRA Reg SHO daily short volume / total volume as [T, N] (2018 on), with 5- and 60-day averages."""
+    def f():
+        import borrow_est
+        borrow_est._movers()
+        from tradebot.data import shortdata
+        sv = shortdata.short_volume(2018)
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        sv = sv[sv.symbol.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(sv.date).values.astype("datetime64[D]"))
+        match = (ti < mkt.T)
+        ti, sv = ti[match], sv[match]
+        match = dd[ti] == pd.to_datetime(sv.date).values.astype("datetime64[D]")
+        R = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        R[ti[match], sv.symbol[match].map(col).to_numpy()] = sv.short_ratio[match].to_numpy("float32")
+        df = pd.DataFrame(R)
+        r5 = df.rolling(5, min_periods=3).mean().to_numpy("float32")
+        r60 = df.rolling(60, min_periods=40).mean().to_numpy("float32")
+        return r5, r60
+    return _memo(mkt, "short_ratio", f)
+
+
+def s_short_ratio_low(mkt, tier, k):
+    """Each week's first session: buy the k stocks whose off-exchange short-sale share of volume over the last
+    5 days fell furthest below its own 60-day norm (short sellers stepping away)."""
+    r5, r60 = short_ratio_panel(mkt)
+    ab = (r5 - r60).astype("float64")
+    wk = mkt.dates.to_period("W").to_numpy()
+    first = np.flatnonzero(np.r_[True, wk[1:] != wk[:-1]])
+    mask = tier_mask(mkt, tier) & np.isfinite(ab)
+    return _top_k(-ab, first, mask, k)
+
+
 class FadeBook(Family):
     """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
     extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
@@ -1205,6 +1273,17 @@ FAMILIES = [
            "day (20 sessions). Long-only.",
            1, {"k": [30, 60], "hold": [20], "stop": [None, 0.15]},
            s_russell_climbers, ("k",), added="2026-12-06"),
+    Family("spike_raise_short", "Daily-review W2026-12-04-3 / news tracker N-offering, rebuilt from SEC 8-Ks back to 2015: "
+           "a stock up 50% or 100%+ in 5 sessions files an 8-K for unregistered share sales (3.02), or 3.02 or a "
+           "material agreement (1.01, often the underwriting deal); short the next open, hold 5 or 10. Companies sell "
+           "stock into spikes. Needs a margin account.",
+           -1, {"items": ["3.02", "3.02|1.01"], "runup": [0.5, 1.0], "hold": [5, 10], "stop": [None]},
+           s_spike_raise, ("items", "runup"), borrow={"main": 0.15, "small": 0.50}, added="2026-12-06"),
+    Family("short_ratio_low_long", "New data (FINRA Reg SHO daily short volume, 2018 on): each week buy the 10 or 30 "
+           "stocks whose short-sale share of volume over 5 days fell furthest below their own 60-day norm (short "
+           "sellers, often informed, stepping away); hold 5 or 10 days. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 10], "stop": [None]},
+           s_short_ratio_low, ("k",), added="2026-12-06"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
            1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},
