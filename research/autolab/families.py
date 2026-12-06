@@ -656,6 +656,79 @@ def s_theme_laggard(mkt, tier, hit):
     return sig & tier_mask(mkt, tier)
 
 
+def short_interest_panel(mkt):
+    """FINRA short interest on the day it became public (settlement + 8 business days), as [T, N] arrays:
+    si_pct (short interest / SEC shares), dtc (days to cover), chg (si / previous report's si - 1) and
+    new (True on the publication day). Data from 2018 (research-data finra/, tradebot.data.shortdata)."""
+    def f():
+        import borrow_est
+        _, cbase = borrow_est._movers()              # also puts the repo's src/ on sys.path
+        from tradebot.data import shortdata
+        si = shortdata.short_interest(refresh=False)
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        si = si[si.symbol.isin(col) & si.short_interest.notna()].sort_values(["symbol", "public_date"]).copy()
+        si["prev"] = si.groupby("symbol").short_interest.shift(1)
+        d = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(d, si.public_date.values.astype("datetime64[D]"))
+        ok = ti < mkt.T
+        si, ti = si[ok], ti[ok]
+        ni = si.symbol.map(col).to_numpy()
+        T, N = mkt.T, mkt.N
+        raw_si, dtc, chg = (np.full((T, N), np.nan) for _ in range(3))
+        new = np.zeros((T, N), bool)
+        raw_si[ti, ni] = si.short_interest.to_numpy()
+        dtc[ti, ni] = np.where(si.days_to_cover < 900, si.days_to_cover, np.nan)
+        chg[ti, ni] = (si.short_interest / si.prev - 1).to_numpy()
+        new[ti, ni] = True
+        ff = lambda a: pd.DataFrame(a).ffill(limit=25).to_numpy()
+        S = cbase.shares_matrix(mkt.dates, np.asarray(mkt.cols))
+        si_pct = ff(raw_si) / S
+        return {"si_pct": np.where(np.isfinite(si_pct) & (si_pct < 2), si_pct, np.nan), "dtc": ff(dtc),
+                "chg": chg, "new": new}
+    return _memo(mkt, "short_interest", f)
+
+
+def s_si_cover_long(mkt, tier, min_si, drop, k):
+    """On each stock's short-interest publication day: it was heavily shorted (si/shares >= min_si on the previous
+    report) and short interest has fallen by `drop`+ since; buy the k biggest drops that day (shorts are covering)."""
+    sp = short_interest_panel(mkt)
+    prev_pct = np.vstack([np.full((1, mkt.N), np.nan), sp["si_pct"][:-1]])     # level before today's report
+    cand = sp["new"] & (np.nan_to_num(prev_pct) >= min_si) & (np.nan_to_num(sp["chg"], nan=0) <= -drop)
+    cand &= tier_mask(mkt, tier)
+    rows = np.flatnonzero(cand.any(1))
+    return _top_k(-np.nan_to_num(sp["chg"], nan=0), rows, cand, k)
+
+
+def s_dtc_short(mkt, tier, min_dtc, k):
+    """On publication days, short the k stocks with the most days to cover (>= min_dtc): crowded shorts keep
+    underperforming (Hong, Li, Ni, Scheinkman, Yan 2015)."""
+    sp = short_interest_panel(mkt)
+    cand = sp["new"] & (np.nan_to_num(sp["dtc"]) >= min_dtc) & tier_mask(mkt, tier)
+    rows = np.flatnonzero(cand.any(1))
+    return _top_k(np.nan_to_num(sp["dtc"]), rows, cand, k)
+
+
+def s_russell_climbers(mkt, tier, k):
+    """About 20 sessions before the last Friday of June (Russell reconstitution), buy the k small-tier stocks with
+    the biggest 12-month gain (likely index additions that face forced buying)."""
+    c = mkt.c
+    r12 = np.full_like(c, np.nan); r12[250:] = c[250:] / c[:-250] - 1
+    sig = np.zeros((mkt.T, mkt.N), bool)
+    dates = mkt.dates
+    for y in sorted(set(dates.year)):
+        june = np.flatnonzero((dates.year == y) & (dates.month == 6) & (dates.dayofweek == 4))
+        if len(june) == 0:
+            continue
+        t = june[-1] - 20
+        if t < 250:
+            continue
+        m = tier_mask(mkt, tier)[t] & np.isfinite(r12[t])
+        sc = np.where(m, r12[t], -np.inf)
+        pick = np.argsort(-sc)[:k]
+        sig[t, pick[np.isfinite(sc[pick])]] = True
+    return sig
+
+
 class FadeBook(Family):
     """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
     extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
@@ -1118,6 +1191,20 @@ FAMILIES = [
            "and hold 3 or 5 days (retail rotates through a theme; laggards catch up). Long-only.",
            1, {"hit": [3, 4], "hold": [3, 5], "stop": [None]},
            s_theme_laggard, ("hit",), added="2026-12-06"),
+    Family("si_cover_long", "Backlog B010, new data (FINRA short interest, known only from its publication date): buy a "
+           "heavily shorted stock (5% or 10%+ of shares) whose short interest just fell by a third or a half, the "
+           "biggest 10 or 30 drops that day; hold 10 or 20 days. Shorts covering removes the overhang. Long-only.",
+           1, {"min_si": [0.05, 0.10], "drop": [0.33, 0.5], "k": [10, 30], "hold": [10, 20], "stop": [None]},
+           s_si_cover_long, ("min_si", "drop", "k"), added="2026-12-06"),
+    Family("dtc_short", "Backlog B010, new data: on short-interest publication days, short the 10 or 30 stocks with the "
+           "most days to cover (5 or 10+); hold 10 or 20 days. Crowded shorts tend to be right. Needs a margin account.",
+           -1, {"min_dtc": [5, 10], "k": [10, 30], "hold": [10, 20], "stop": [None]},
+           s_dtc_short, ("min_dtc", "k"), borrow={"main": 0.05, "small": 0.20}, added="2026-12-06"),
+    Family("russell_climbers_long", "Backlog B002: about 4 weeks before the June Russell reconstitution, buy the 30 or 60 "
+           "small stocks with the biggest 12-month gain (likely index additions facing forced buying); sell on the "
+           "day (20 sessions). Long-only.",
+           1, {"k": [30, 60], "hold": [20], "stop": [None, 0.15]},
+           s_russell_climbers, ("k",), added="2026-12-06"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
            1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},
