@@ -518,6 +518,14 @@ class Trader:
         mins = (nxt - self.now).total_seconds() / 60
         if nxt.normalize().tz_localize(None) != self.today or not 0 < mins <= pm.get("minutes_before_open", 35):
             return False
+        try:                                                     # strategy switcher forward test: fix today's picks (records only)
+            from tradebot.pipeline import switcher
+            sw = switcher.finalize(self.state, self.now)
+            if sw is not None:
+                self.log("switcher", signal_date=sw.get("signal_date"), stale_conditions=sw.get("stale_conditions"),
+                         picks=[f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']})" for p in sw.get("picks", [])])
+        except Exception as e:                                   # noqa: BLE001 - records only; never stops the pass
+            self.log("error", note=f"strategy switcher picks failed: {type(e).__name__}: {e}")
         sc = scores.load_or_compute(self.alp, self.rules, self.today, self.day_dir / "scores.csv")
         sc["eligible"] = sc["eligible"].astype(str) == "True"
         syms = sorted(sc.index[sc["eligible"]])

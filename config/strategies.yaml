@@ -108,3 +108,11 @@ strategies:
     tested: {net_pct_per_trade: 5.96, trades_per_year: 107, source: "research loop PROPOSE 5 Dec 2026 (test 2021-Nov 2025, 535 trades; holdout +0.88% over 191)"}
     needs: [margin, extended_hours_data]
     note: "First PROPOSE. Research thread advises records-only first: 2017-20 lost 0.6%/trade, account worst fall 64-69%, borrow untested. Uses its own trades() and pre-market bars (autolab extended.py); code arrives with PR 40."
+  strategy_switch_book:
+    side: both
+    hold: null
+    ladder: shadow
+    runner: tradebot.pipeline.switcher        # its own nightly step; reads the research loop's paper-log autolab/switch_today.json
+    tested: {net_pct_per_trade: 2.27, trades_per_year: 530, source: "research loop PROPOSE 6 Dec 2026 (test 2021-Nov 2025, 2,612 trades; holdout +4.0% over 577)"}
+    needs: [margin]
+    note: "Strategy switcher: a pool of 24 tested strategies, each switched on only in market conditions (VIX band, S&P trend, movers) where it paid on earlier years; at most 3 new trades a day, best expected result first. Run by src/tradebot/pipeline/switcher.py, not by the shadow step. James approved forward testing on 6 Dec 2026, starting from the book it would hold at the 4 Dec close (config/switcher_start.json). Most of the profit is from shorts."

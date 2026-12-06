@@ -25,7 +25,7 @@ permissions:
 jobs:
   analyse:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
 
@@ -99,6 +99,15 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python -m tradebot.pipeline.shadow --state paper-log > /dev/null
+
+      - name: Strategy switcher (forward test of the research loop's switcher; candidates, open book and scores, records only)
+        if: ${{ !inputs.date }}
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python -m tradebot.pipeline.switcher --state paper-log > /dev/null
 
       - name: News-type tracker (how stocks move after each kind of news; descriptive, records only)
         if: ${{ !inputs.date }}

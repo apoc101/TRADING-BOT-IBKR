@@ -216,3 +216,77 @@ def news_tracker_report_lines(r: dict | None) -> list[str]:
         L += [f"- {c['tag']}, {c['trait']} {c['band']}: {c['shrunk']:+.2f}% ({c['measure']}) vs {c['tag_mean']:+.2f}% "
               f"for the type, {c['events']} events" for c in r["standouts"][:8]]
     return L
+
+
+# ---------- strategy switcher forward test ----------
+def switcher_review(state: Path) -> dict | None:
+    """The strategy switcher's forward test (tradebot.pipeline.switcher, paper-log shadow/switch.json). Records only."""
+    s = _load(Path(state) / "shadow" / "switch.json")
+    if not s or not isinstance(s, dict):
+        return None
+    keep = ("signal_date", "research_as_of", "conditions", "cell", "stale_conditions", "max_new", "picks", "skipped", "parts",
+            "agreement", "finalized", "finalized_at", "entry_date", "book", "book_as_of", "record", "account", "start", "updated", "note")
+    out = {k: s.get(k) for k in keep}
+    hist = _load(Path(state) / "autolab" / "switch_account.json")          # the research loop's backtested account, for context
+    if isinstance(hist, dict):
+        out["history"] = {k: hist.get(k) for k in ("trades_taken", "skipped_slots_full", "skipped_stock_already_held")}
+    return out
+
+
+def switcher_headlines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    out = []
+    a, rec, c = r.get("account") or {}, r.get("record") or {}, r.get("conditions") or {}
+    picks = r.get("picks") or []
+    when = f"entered at the open on {r.get('entry_date')}" if r.get("finalized") else "lined up for the next open"
+    out.append(f"SWITCHER (records only): conditions VIX {c.get('vix')}, S&P trend {c.get('spy_trend')}, movers {c.get('movers')}; "
+               f"{sum(bool(p.get('on')) for p in r.get('parts') or [])} of {len(r.get('parts') or [])} strategies on; "
+               + (f"{len(picks)} pick(s) {when}: " + ", ".join(f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']}"
+                                                                  + ("" if p.get("account", True) else ", not taken by the account") + ")"
+                                                                  for p in picks) if picks else "no new picks") + ".")
+    if a:
+        out.append(f"SWITCHER account: £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in ({round(a["since_start_gbp"]) + 0:+,} since the "
+                   f"forward test began on 4 Dec), {a['open']} of {a['max_open']} slots in use; full record {rec.get('open', 0)} open, "
+                   f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade.")
+    ag = r.get("agreement")
+    if ag and ag["same"] < ag["parts_checked"]:
+        out.append(f"SWITCHER: the bot's signals differ from the research loop's on {ag['parts_checked'] - ag['same']} of "
+                   f"{ag['parts_checked']} strategies; check the data before trusting either.")
+    if r.get("stale_conditions") and r.get("finalized"):
+        out.append("SWITCHER: picks were fixed with an older research switch table (the research round after the close was missing).")
+    return out
+
+
+def switcher_report_lines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    c, rec, a = r.get("conditions") or {}, r.get("record") or {}, r.get("account") or {}
+    L = ["## Strategy switcher (forward test, records only)", "",
+         f"Signals from the {r.get('signal_date')} close. Conditions: VIX {c.get('vix')}, S&P trend {c.get('spy_trend')}, movers {c.get('movers')}"
+         + (" (older research table)" if r.get("stale_conditions") else "") + ".", ""]
+    if a:
+        L += [f"Account (5% a position, 5 open at most): £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in, "
+              f"{round(a["since_start_gbp"]) + 0:+,} since 4 Dec, {a['open']} of {a['max_open']} slots in use.", ""]
+    L += [f"Full record (every pick, no cap): started with {rec.get('started_with', 0)} positions; {rec.get('open', 0)} open, "
+          f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade ({rec.get('wins', 0)} wins); "
+          f"picks made live: {rec.get('new_picks', 0)}, closed {rec.get('new_closed', 0)} at {_f(rec.get('new_net_pct'))}.", ""]
+    picks = r.get("picks") or []
+    L.append(("Picks entered at the open on " + str(r.get("entry_date")) if r.get("finalized") else "Picks for the next open")
+             + (": none." if not picks else ": " + "; ".join(
+                 f"{p['symbol']} {p['side']} from {p['strategy']} {p['tier']} (expected {_f(p.get('expected_net_pct'))}"
+                 + ("" if p.get("account", True) else ", not taken by the account: " + str(p.get("account_why") or "no slot")) + ")"
+                 for p in picks) + "."))
+    book = r.get("book") or []
+    if book:
+        L += ["", "| Stock | Side | Strategy | Entered | Open result | Sessions left | Account |", "|---|---|---|---|---|---|---|"]
+        for b in book:
+            L.append(f"| {b.get('symbol')} | {b.get('side')} | {b.get('part')} {b.get('tier')} | {b.get('entry_date') or '-'} | "
+                     f"{_f(b.get('open_pct'))} | {b.get('sessions_left', '-')} | {'yes' if b.get('account') else ''} |")
+    off = [p for p in r.get("parts") or [] if p.get("wired") in ("not wired", "error")]
+    if off:
+        L += ["", "Not computed by the bot yet: " + "; ".join(f"{p['strategy']} {p['tier']} ({p.get('why')})" for p in off) + "."]
+    by = rec.get("by_part") or []
+    if by:
+        L += ["", "Closed so far by strategy: " + "; ".join(f"{x['name']} {x['closed']} at {_f(x['net_pct'])}" for x in by) + "."]
+    return L

@@ -61,6 +61,50 @@ show as "waiting" and start by themselves once it arrives. The two from the rese
 arrive when that PR merges. The insider and 8-K ideas need a live SEC feed, which is the next build.
 Promotion from shadow to paper is a rule change: a PR plus James's OK.
 
+## Strategy switcher forward test (added 6 Dec 2026)
+
+James, 6 Dec 2026: run the research loop's strategy switcher (`strategy_switch_book`) in real time across the bots and
+the dashboard, starting from the positions it would already hold. It is registered at `shadow`: records only, no orders.
+Code: `src/tradebot/pipeline/switcher.py`.
+
+How it works. The switcher has a pool of 24 tested strategies. Each one is ON only when its average result in earlier
+years, in market conditions like today's (VIX band, S&P trend, how hot the movers are), is above +0.5% a trade.
+Each day it takes at most 3 new trades: the signals from ON strategies with the best expected result, one per stock.
+
+Who does what, each trading day:
+
+1. **Research loop, every 3 hours**: publishes `autolab/switch_today.json` on paper-log: the conditions, and for each
+   strategy its settings, on/off, expected net and (for the session in `as_of`) its own `signals`.
+2. **After the close** (post-day analysis, step "Strategy switcher"): downloads about 480 sessions of daily bars for
+   every stock with $1m+ a day traded, runs each strategy's own research signal code, and writes
+   `shadow/switch_candidates.json`. It also marks every open position with the research simulator (next-open entry,
+   stop, exit at the close of the last holding day, IBKR Tiered fees, spread, borrow) and closes the finished ones.
+3. **09:00 New York** (the paper trader's first pre-market pass): fixes the day's picks with the newest research table,
+   writes them to `days/<date>/setups.jsonl` and `shadow/switch_setups.csv`, and decides which ones the capped account
+   takes. If no pre-market pass runs that day, the day has no picks; nothing is filled in afterwards.
+
+Two records are kept side by side:
+
+- **All signals**: every pick, no limit on open positions. Started with the 27 positions held at the 4 Dec 2026 close.
+- **Account**: James's benchmark schedule (£2,000 in January 2023 plus £250 a month), 5% of the account per position,
+  5 open at most, no second position in a stock it already holds. Started at £23,249 with 5 positions. It passes over
+  picks when its slots are full, so the two records differ a lot.
+
+Both starting books are in `config/switcher_start.json` (from the research loop). Positions held at the start are
+marked `start` so picks made live can be judged on their own.
+
+What the bot computes itself: the 18 price-based strategies (the first live check matched the research loop on 18 of
+18). Crash-odds shorts come from the research loop's `signals`, used only when its table is for the same session.
+Not linked yet, so they can be ON but add no picks: the squeeze short (needs the squeeze bot's entries), the
+extended-hours gap fade (needs a pre-market volume scan) and the insider and buyback book (needs a live SEC feed).
+
+Borrow for shorts is charged at the dearer of the research loop's flat yearly rate, the strategy's own rate and the
+latest IBKR fee from the shared short-side data. Every short is marked as needing a margin account.
+
+Outputs on paper-log: `shadow/switch.json` (dashboard page "Strategy switcher" and the nightly report),
+`shadow/switch_setups.csv` (the ledger), `shadow/switch_candidates.json`, `shadow/switch.md`.
+To start it or redo a failed night, run the workflow "Strategy switcher (run now)".
+
 ## Proof that nothing changed
 
 `tests/test_stage_replay.py` replays one pass with a fake broker (buy and benchmark, TJX, low score,
