@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 233 ideas and about 29,147 settings tested (76 ideas / 1581 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 237 ideas and about 29,171 settings tested (80 ideas / 1605 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -80,3 +80,7 @@ Project-wide count: 233 ideas and about 29,147 settings tested (76 ideas / 1581 
 | dtc_short | small | FAIL | 2155 | -1.74% | - | nan | -0.70% | pass mark (+0.5%/trade net) |
 | russell_climbers_long | main | FAIL | 180 | +1.62% | +2.26% | 0.00 | -0.01% | too few out-of-sample trades |
 | russell_climbers_long | small | FAIL | 270 | -4.05% | - | nan | -0.13% | pass mark (+0.5%/trade net) |
+| spike_raise_short | main | FAIL | 46 | +1.01% | -1.37% | 0.00 | -0.01% | too few out-of-sample trades |
+| spike_raise_short | small | FAIL | 84 | +0.40% | - | nan | -0.03% | pass mark (+0.5%/trade net) |
+| short_ratio_low_long | main | FAIL | 2924 | -0.14% | - | nan | +0.02% | pass mark (+0.5%/trade net) |
+| short_ratio_low_long | small | FAIL | 2776 | -0.24% | - | nan | -0.07% | pass mark (+0.5%/trade net) |
