@@ -48,10 +48,15 @@ COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expe
         "shortable", "ibkr_available", "ibkr_fee_pct", "borrowable", "account_why",
         # substitute_for: an account-only pick that took the place of a short with no borrow. late: fixed after the open.
         "substitute_for", "late",
-        # confidence sizing, logged only (James, 6 Dec 2026: record beside the flat stake, adopt once tested)
-        "confidence", "conf_stake_gbp", "borrow_source", "borrow_as_of"]
+        "borrow_source", "borrow_as_of",
+        # the research loop's confidence numbers and two shadow stakes, logged only (James, 6 Dec 2026: the account
+        # stakes by stake_floor_pct, see finalize); open_*: the move and quoted spread at the first pass after the open
+        "conf_past_trades", "conf_spread_pct", "conf_lower_bound_pct", "stake_gain_pct", "stake_gain_gbp",
+        "stake_floor_pct", "stake_floor_gbp", "conf_source", "open_move_pct", "open_spread_pct",
+        # stake_gbp is what the account put on (James, 6 Dec 2026: the evidence-floor stake); the flat 5% beside it
+        "stake_flat_gbp"]
 TEXT_COLS = ("signal_date", "borrow_source", "borrow_as_of", "symbol", "side", "part", "tier", "params", "cell", "source", "status", "entry_date", "scored_on",
-             "account_why", "substitute_for", "confidence")
+             "account_why", "substitute_for", "conf_source")
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
     "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
@@ -295,39 +300,29 @@ def annotate(sel: dict, table: dict) -> dict:
     return sel
 
 
-CONFIDENCE = {"min_expected_pct": 3.0, "min_past_trades": 20, "max_borrow_fee_pct": 25.0,
-              "stake_ref_expected_pct": 2.0, "stake_min_pct": 2.5, "stake_max_pct": 10.0}
+SIZING_COLS = ("conf_past_trades", "conf_spread_pct", "conf_lower_bound_pct", "stake_gain_pct", "stake_floor_pct", "conf_source")
 
 
-def conf_stake_pct(expected_net_pct, base_pct: float) -> float:
-    """The stake a pick would get if sized by its expected result: the flat stake times expected / 2%, kept between
-    half and double the flat stake by default. The research loop tested this on the switcher's history (6 Dec 2026:
-    it beat a flat stake of the same average size, with deeper falls); the threshold rule it replaces added nothing.
-    Logged beside the flat stake; the account still stakes the flat amount."""
-    k = {**CONFIDENCE, **(_start_account().get("confidence") or {})}
-    if expected_net_pct is None or pd.isna(expected_net_pct):
-        return float(base_pct)
-    return round(float(np.clip(base_pct * float(expected_net_pct) / k["stake_ref_expected_pct"], k["stake_min_pct"], k["stake_max_pct"])), 2)
+def sizing(conf, expected_net_pct, past_trades) -> dict:
+    """The research loop's confidence numbers for a strategy today, in percent (logged only; the account stays flat).
 
-
-def confidence(c: dict, past_trades, stale: bool) -> tuple[str, list[str]]:
-    """"high" only when the edge is well evidenced, the conditions table is fresh and (for a short) IBKR shows
-    shares at a modest fee. Logged beside the flat stake; it sizes nothing until the research loop has tested it.
-    Thresholds: `account.confidence` in config/switcher_start.json (starting guesses, not tested values)."""
-    k = {**CONFIDENCE, **(_start_account().get("confidence") or {})}
-    why = []
-    if (c.get("expected_net_pct") or 0) < k["min_expected_pct"]:
-        why.append(f"expected under {k['min_expected_pct']:g}%")
-    if not past_trades or past_trades < k["min_past_trades"]:
-        why.append(f"fewer than {k['min_past_trades']} past trades in these conditions")
-    if stale:
-        why.append("conditions table is from an older day")
-    if c.get("side") == "short":
-        if c.get("borrowable") is not True:
-            why.append("borrow not confirmed")
-        elif c.get("ibkr_fee_pct") is not None and c["ibkr_fee_pct"] > k["max_borrow_fee_pct"]:
-            why.append(f"borrow fee over {k['max_borrow_fee_pct']:g}% a year")
-    return ("normal" if why else "high"), why
+    `conf` is the row's `confidence` block in autolab/switch_today.json: past_trades in today's conditions, spread
+    (the strategy's trade-by-trade spread on earlier years), lower_bound (expected minus spread / sqrt(trades + 30))
+    and two stakes as a share of the account: stake_expected_gain = 5% x expected / 2%, held between 2.5% and 10%,
+    and stake_with_evidence_floor = the same, but never over 5% with fewer than 20 past trades. Where the research
+    file has no block yet, the two stakes are worked out here by the same rule (`conf_source` = bot)."""
+    conf = conf if isinstance(conf, dict) else {}
+    pct = lambda x: None if x is None else round(100 * float(x), 3)  # noqa: E731
+    n = conf.get("past_trades", past_trades)
+    gain, floor = conf.get("stake_expected_gain"), conf.get("stake_with_evidence_floor")
+    src = "research" if gain is not None and floor is not None else "bot"
+    if expected_net_pct is not None:
+        if gain is None:
+            gain = min(0.10, max(0.025, 0.05 * (float(expected_net_pct) / 100) / 0.02))
+        if floor is None:
+            floor = 0.05 if n is None else gain if n >= 20 else min(gain, 0.05)     # trade count unknown: the flat 5%
+    return {"conf_past_trades": n, "conf_spread_pct": pct(conf.get("spread")), "conf_lower_bound_pct": pct(conf.get("lower_bound")),
+            "stake_gain_pct": pct(gain), "stake_floor_pct": pct(floor), "conf_source": src}
 
 
 def borrow_evidence(sym: str, table: dict, alp=None) -> dict:
@@ -528,6 +523,7 @@ def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
         exp = row.get("expected_net")
         st.update(on=bool(row.get("on")), expected_net_pct=None if exp is None else round(100 * float(exp), 2),
                   past_trades=row.get("past_trades_in_these_conditions"), settings=row.get("settings"))
+        st["sizing"] = None if exp is None else sizing(row.get("confidence"), st["expected_net_pct"], st["past_trades"])
         theirs = row.get("signals") if fresh and isinstance(row.get("signals"), list) else None
         near = row.get("near") if fresh and isinstance(row.get("near"), list) else None
         st["near"], st["near_wide"] = None, False
@@ -551,7 +547,7 @@ def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
         out["parts"].append(st)
         if st["on"] and exp is not None:
             flat = float(row.get("borrow_flat_per_year") or 0.0)
-            pool += [{**c, "expected_net_pct": st["expected_net_pct"],
+            pool += [{**c, "expected_net_pct": st["expected_net_pct"], "sizing": st["sizing"],
                       "borrow_flat_per_year": flat if c["side"] == "short" else 0.0,
                       "source": "research" if st["wired"] == "research" else "bot"} for c in mine]
     out["agreement"] = None if not checked else {"parts_checked": checked, "same": int(same)}
@@ -565,6 +561,7 @@ def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
         why = decide.excluded(c["symbol"], rules)
         o = {k: c.get(k) for k in ("symbol", "side", "strategy", "tier", "expected_net_pct", "close")}
         o["close"] = o["close"] if o["close"] is not None else closes.get(c["symbol"])
+        o.update({k: (c.get("sizing") or {}).get(k) for k in ("conf_lower_bound_pct", "stake_gain_pct", "stake_floor_pct")})
         if why:
             out["skipped"].append({**c, "why": why})
             continue
@@ -784,7 +781,8 @@ def _sync_book(book: list[dict], led: pd.DataFrame) -> list[dict]:
 
 def account(led: pd.DataFrame, book: list[dict], today) -> dict | None:
     """The capped account that runs beside the full record. James, 6 Dec 2026: it starts at £2,000 at the 4 Dec close,
-    with £250 added at the start of each month from January 2027; 5% of the account per position, at most 5 open.
+    with £250 added at the start of each month from January 2027; 2.5-10% of the account per position (the evidence-floor
+    stake; flat 5% before 7 Dec 2026 and for the benchmark), at most 5 open.
     In pounds; currency moves are ignored, as in the research sim."""
     a = _start_account()
     if not a:
@@ -952,6 +950,7 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
         m = (led["status"] == "open") & (led["side"] == "short") & (led["symbol"] == sym)
         led.loc[m, "borrow_per_year"] = np.fmax(pd.to_numeric(led.loc[m, "borrow_per_year"], errors="coerce"), fee)
     led, book = score(mkt, led)
+    led = open_facts(state, led)
     (state / "shadow").mkdir(parents=True, exist_ok=True)
     led.reindex(columns=COLS).to_csv(state / "shadow" / "switch_setups.csv", index=False)
     try:
@@ -1112,7 +1111,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
     rows, recs = [], []
     spare, subs = list(sel.pop("spare", [])), []
     past = {(x.get("strategy"), x.get("tier")): x.get("past_trades") for x in sel.get("parts") or []}
-    stake_usd = (acct["value_gbp"] * acct["stake_pct"] / 100 * float(_start_account().get("usd_per_gbp", 1.27))) if acct else 0.0
+    by_evidence = _start_account().get("stake_rule", "evidence_floor") == "evidence_floor"
 
     def consider(c, sub_for=None) -> bool:
         """Record one pick. A substitute is only recorded if the account can take it."""
@@ -1123,10 +1122,14 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
             if ev.get("easy_to_borrow") is None:
                 ev.pop("easy_to_borrow", None)
             c.update(ev)
-        c["confidence"], c["confidence_why"] = confidence(c, past.get((c["strategy"], c["tier"])), bool(sel.get("stale_conditions")))
-        if acct:                                                # what a confidence-sized account would stake; logged only
-            c["conf_stake_pct"] = conf_stake_pct(c.get("expected_net_pct"), acct["stake_pct"])
-            c["conf_stake_gbp"] = round(acct["value_gbp"] * c["conf_stake_pct"] / 100, 2)
+        sz = c.pop("sizing", None) or sizing(None, c.get("expected_net_pct"), past.get((c["strategy"], c["tier"])))
+        c.update(sz)                                            # the research loop's confidence numbers; logged only
+        for k in ("gain", "floor"):                             # what the two shadow stakes would put on; sizes nothing
+            c[f"stake_{k}_gbp"] = None if not acct or sz[f"stake_{k}_pct"] is None else round(acct["value_gbp"] * sz[f"stake_{k}_pct"] / 100, 2)
+        # James, 6 Dec 2026: the account stakes by expected gain with the 20-trade floor; flat 5% and no-floor are logged beside it
+        c["stake_flat_gbp"] = round(acct["value_gbp"] * acct["stake_pct"] / 100, 2) if acct else None
+        stake = (c["stake_floor_gbp"] if by_evidence and c.get("stake_floor_gbp") is not None else c["stake_flat_gbp"]) if acct else None
+        stake_usd = (stake or 0.0) * float(_start_account().get("usd_per_gbp", 1.27))
         if acct and need_borrow and c["side"] == "short" and c.get("borrowable") is False:
             c["account_why"] = "IBKR's lending list shows no shares to borrow"
         elif acct and skip_dear and c["side"] == "short" and fee_too_dear(c):
@@ -1136,7 +1139,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
             c["account_why"] = f"one share (${float(c['close']):,.0f}) costs more than the stake (${stake_usd:,.0f}); shorts can't be part shares"
         elif acct and len(held) < acct["max_open"] and c["symbol"] not in held:
             held.add(c["symbol"])
-            c["account"], c["stake_gbp"] = True, round(acct["value_gbp"] * acct["stake_pct"] / 100, 2)
+            c["account"], c["stake_gbp"] = True, stake
         elif acct:
             c["account_why"] = "already holds this stock" if c["symbol"] in held else f"all {acct['max_open']} slots are full"
         if sub_for is not None:
@@ -1162,8 +1165,9 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
                                           "borrow_source": c.get("borrow_source"), "borrow_as_of": c.get("borrow_as_of"),
                                           "account": c["account"], "stake_gbp": c["stake_gbp"], "account_why": c.get("account_why"),
                                           "substitute_for": c.get("substitute_for"), "late": late,
-                                          "confidence": c.get("confidence"), "confidence_why": c.get("confidence_why"),
-                                          "conf_stake_gbp": c.get("conf_stake_gbp"),
+                                          **{k: c.get(k) for k in SIZING_COLS},
+                                          "stake_gain_gbp": c.get("stake_gain_gbp"), "stake_floor_gbp": c.get("stake_floor_gbp"),
+                                          "stake_flat_gbp": c.get("stake_flat_gbp"),
                                           "needs": ["margin"] if c["side"] == "short" else []}))
         rows.append({"signal_date": sig_day, "rank": c["rank"], "symbol": c["symbol"], "side": c["side"], "part": part,
                      "tier": c["tier"], "params": json.dumps(p), "expected_net_pct": c["expected_net_pct"], "cell": sel["cell"],
@@ -1173,7 +1177,9 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
                      "shortable": c.get("shortable"), "ibkr_available": c.get("ibkr_available"),
                      "ibkr_fee_pct": c.get("ibkr_fee_pct"), "borrowable": c.get("borrowable"), "account_why": c.get("account_why"),
                      "substitute_for": c.get("substitute_for"), "late": late or None,
-                     "confidence": c.get("confidence"), "conf_stake_gbp": c.get("conf_stake_gbp"),
+                     **{k: c.get(k) for k in SIZING_COLS},
+                     "stake_gain_gbp": c.get("stake_gain_gbp"), "stake_floor_gbp": c.get("stake_floor_gbp"),
+                     "stake_flat_gbp": c.get("stake_flat_gbp"),
                      "borrow_source": c.get("borrow_source"), "borrow_as_of": c.get("borrow_as_of")})
         return True
 
@@ -1214,7 +1220,28 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
 # ---------- live price re-check of the day's candidates (records only) ----------
 RECHECK_COLS = ["date", "at", "phase", "bar", "symbol", "side", "strategy", "tier", "stage", "rank_v1", "expected_net_pct",
                 "signal_close", "live", "live_at", "live_age_min", "move_pct", "score_minus", "rank_minus", "score_plus",
-                "rank_plus", "shortable", "easy_to_borrow", "tradable", "halt_min_ago"]
+                "rank_plus", "shortable", "easy_to_borrow", "tradable", "halt_min_ago",
+                # the quoted spread (IEX only: often wider than the whole market's) and the confidence numbers
+                "spread_pct", "lower_bound_pct", "stake_gain_pct", "stake_floor_pct"]
+
+
+def open_facts(state: Path, led: pd.DataFrame) -> pd.DataFrame:
+    """Copy onto each pick what the first pass after its open saw: the overnight move in the trade's direction
+    and the quoted spread (from shadow/switch_intraday.csv). Blank where that pass had no price; never guessed."""
+    f = Path(state) / "shadow" / "switch_intraday.csv"
+    if led.empty or not f.exists() or not f.stat().st_size:
+        return led
+    try:
+        log = pd.read_csv(f, dtype={"date": str, "symbol": str, "phase": str})
+    except (OSError, ValueError):
+        return led
+    first = log[log["phase"] == "open"].drop_duplicates(["date", "symbol"]).set_index(["date", "symbol"])
+    for i, r in led.iterrows():
+        key = (str(r.get("entry_date")), str(r.get("symbol")))
+        if key in first.index and pd.isna(r.get("open_move_pct")) and pd.isna(r.get("open_spread_pct")):
+            led.loc[i, "open_move_pct"] = first.loc[key].get("move_pct")
+            led.loc[i, "open_spread_pct"] = first.loc[key].get("spread_pct")
+    return led
 
 
 def _ranks(rows: list[dict], key: str) -> dict:
@@ -1267,7 +1294,15 @@ def recheck(state: Path, now: pd.Timestamp, alp, phase: str = "scan", bar: int |
              "live_age_min": age, "move_pct": move,
              "score_minus": None if move is None or exp is None else round(exp - move, 2),
              "score_plus": None if move is None or exp is None else round(exp + move, 2),
-             "shortable": None, "easy_to_borrow": None, "tradable": None, "halt_min_ago": None}
+             "shortable": None, "easy_to_borrow": None, "tradable": None, "halt_min_ago": None,
+             "spread_pct": None, "lower_bound_pct": o.get("conf_lower_bound_pct"), "stake_gain_pct": o.get("stake_gain_pct"),
+             "stake_floor_pct": o.get("stake_floor_pct")}
+        try:
+            bid, ask = float(q.get("bp") or 0), float(q.get("ap") or 0)
+            if bid > 0 and ask >= bid:
+                r["spread_pct"] = round(200 * (ask - bid) / (ask + bid), 3)
+        except (ValueError, TypeError):
+            pass
         if short:
             try:
                 a = alp.asset(sym)
@@ -1286,6 +1321,8 @@ def recheck(state: Path, now: pd.Timestamp, alp, phase: str = "scan", bar: int |
             rows[i][col] = n
     f = state / "shadow" / "switch_intraday.csv"
     new = pd.DataFrame(rows).reindex(columns=RECHECK_COLS)
+    if f.exists() and f.stat().st_size and f.open().readline().strip().split(",") != RECHECK_COLS:
+        pd.read_csv(f, dtype=str).reindex(columns=RECHECK_COLS).to_csv(f, index=False)       # a log from before a column was added
     new.to_csv(f, mode="a", index=False, header=not f.exists() or f.stat().st_size == 0)
     return rows
 
