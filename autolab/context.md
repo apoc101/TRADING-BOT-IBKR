@@ -52,6 +52,12 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | follow_through_long@small | 67 | 28.1 |
 | theme_laggard_long@main | 113 | 70.9 |
 | theme_laggard_long@small | 25 | 29.0 |
+| si_cover_long@main | 0 | 2.1 |
+| si_cover_long@small | 0 | 1.4 |
+| dtc_short@main | 0 | 4.8 |
+| dtc_short@small | 0 | 4.8 |
+| russell_climbers_long@main | 0 | 0.6 |
+| russell_climbers_long@small | 0 | 0.6 |
 | buyback_shrink_long@main | 10 | 2.4 |
 | buyback_shrink_long@small | 10 | 2.4 |
 | dilution_short@main | 10 | 2.4 |
