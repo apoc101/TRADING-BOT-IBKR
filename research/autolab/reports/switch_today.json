@@ -21,6 +21,7 @@
     "hold": 10
    },
    "signals": null,
+   "near": null,
    "borrow_flat_per_year": 1.0,
    "on": true,
    "expected_net": 0.0939,
@@ -37,6 +38,7 @@
     "stop": 0.3
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.25,
    "on": true,
    "expected_net": 0.0825,
@@ -54,6 +56,9 @@
     "stop": 0.1
    },
    "signals": [],
+   "near": [
+    "BAH"
+   ],
    "borrow_flat_per_year": 0.0,
    "on": true,
    "expected_net": 0.0579,
@@ -70,6 +75,7 @@
     "stop": null
    },
    "signals": [],
+   "near": null,
    "borrow_flat_per_year": 0.15,
    "on": true,
    "expected_net": 0.0548,
@@ -89,6 +95,7 @@
     "stop": null
    },
    "signals": null,
+   "near": null,
    "borrow_flat_per_year": 0.5,
    "on": true,
    "expected_net": 0.0359,
@@ -107,6 +114,7 @@
    "signals": [
     "BNAI"
    ],
+   "near": null,
    "borrow_flat_per_year": 0.5,
    "on": true,
    "expected_net": 0.0342,
@@ -124,6 +132,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.1,
    "on": true,
    "expected_net": 0.0277,
@@ -141,6 +150,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.1,
    "on": true,
    "expected_net": 0.0215,
@@ -157,6 +167,7 @@
     "stop": 0.1
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": true,
    "expected_net": 0.0192,
@@ -174,6 +185,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": true,
    "expected_net": 0.0124,
@@ -193,6 +205,7 @@
     "stop": null
    },
    "signals": null,
+   "near": null,
    "borrow_flat_per_year": 0.1,
    "on": false,
    "expected_net": 0.0018,
@@ -209,6 +222,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.6,
    "on": false,
    "expected_net": -0.0008,
@@ -226,6 +240,7 @@
     "stop": 0.1
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": -0.0031,
@@ -243,6 +258,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": -0.0041,
@@ -259,6 +275,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": -0.0072,
@@ -278,6 +295,7 @@
    "signals": [
     "VSXY"
    ],
+   "near": [],
    "borrow_flat_per_year": 0.03,
    "on": false,
    "expected_net": -0.008,
@@ -295,6 +313,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.3,
    "on": false,
    "expected_net": -0.008,
@@ -309,6 +328,7 @@
     "hold": 20
    },
    "signals": null,
+   "near": null,
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": -0.0287,
@@ -325,6 +345,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.05,
    "on": false,
    "expected_net": null,
@@ -341,6 +362,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.2,
    "on": false,
    "expected_net": null,
@@ -357,6 +379,7 @@
     "hold": 10
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": null,
@@ -373,6 +396,7 @@
     "hold": 10
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": null,
@@ -390,6 +414,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": null,
@@ -407,6 +432,7 @@
     "stop": null
    },
    "signals": [],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": null,
@@ -414,5 +440,6 @@
    "own_average": 0.0167
   }
  ],
- "note": "records only; shorts need a margin account and borrow"
+ "note": "records only; shorts need a margin account and borrow",
+ "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule"
 }

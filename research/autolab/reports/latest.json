@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-06",
- "headline": "RESEARCH: 3 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE)",
+ "headline": "RESEARCH: 6 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 88,
-  "loop_variants": 1639
+  "loop_ideas": 101,
+  "loop_variants": 1684
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,12 +20,12 @@
  },
  "round": [
   {
-   "family": "strategy_switch_v4",
+   "family": "strategy_switch_v5",
    "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 2622,
-   "oos_net": 0.01829612220943041,
-   "failed_at": "could be luck (deflated Sharpe)"
+   "verdict": "PROPOSE",
+   "oos_trades": 2612,
+   "oos_net": 0.023214970227214585,
+   "failed_at": null
   }
  ],
  "proposals": [
@@ -266,6 +266,252 @@
     "2025": [
      583,
      0.02476753057747768
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_book",
+   "tier": "small",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec: a bot that picks the strategy that suits the market now. 24 already-tested long and short strategies; each is switched on only in the market conditions (VIX band, S&P trend, small-cap movers temperature) where it paid in EARLIER years (band averages shrunk toward the strategy's own average), at most 3 trades a day, best expected first. One idea; shorts need margin.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    }
+   },
+   "oos_trades": 2612,
+   "oos_net": 0.022721018862595567,
+   "random_net": -0.003211671389873008,
+   "dsr": 0.9525803522572651,
+   "account": {
+    "per_year": 0.2327328935709183,
+    "per_week": 0.004031828528007209,
+    "worst_fall": -0.7029567740579313,
+    "taken": 231
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "trades": 577,
+    "net": 0.04019094230461181,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     530,
+     0.00776061423176699
+    ],
+    "2022": [
+     511,
+     0.005021421213672718
+    ],
+    "2023": [
+     441,
+     0.03712101170768539
+    ],
+    "2024": [
+     547,
+     0.03580706217816593
+    ],
+    "2025": [
+     583,
+     0.028664494530926815
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v2",
+   "tier": "small",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec: optimise the switcher. Same 24-strategy pool; changes, each for a stated reason: (1) confidence, a strategy is on in a market condition only if a cautious estimate (shrunk average minus one standard error) is positive, and trades are ranked by it; (2) optional stock-level condition (the stock's own volatility vs normal); (3) a strategy with a losing record on earlier years is off everywhere. Max 3 trades a day. One idea; shorts need margin.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    }
+   },
+   "oos_trades": 2474,
+   "oos_net": 0.022779243525966716,
+   "random_net": -0.0043888777647693306,
+   "dsr": 0.958958898338051,
+   "account": {
+    "per_year": 0.3075986905205297,
+    "per_week": 0.005170869082219642,
+    "worst_fall": -0.6696917896510588,
+    "taken": 234
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "trades": 554,
+    "net": 0.043678816872967,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     491,
+     0.01032252217923901
+    ],
+    "2022": [
+     437,
+     0.0022627172314822522
+    ],
+    "2023": [
+     416,
+     0.039117185877286784
+    ],
+    "2024": [
+     547,
+     0.03580706217816593
+    ],
+    "2025": [
+     583,
+     0.02476753057747768
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v5",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec 17:00: 'does it take market conditions into account when selling?' v1 uses conditions only to open trades; each then runs its fixed hold. v5 = v1 plus a condition-aware exit, stated before the run: close an open trade at the close of the first later day whose market condition (VIX band, S&P trend, movers) switches its strategy off, either always ('all') or only if the trade is losing then ('losing'). Reason: a strategy that only pays in some conditions should not be held through the ones where it loses. Max 3 trades a day. One idea; shorts need margin.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    }
+   },
+   "oos_trades": 2612,
+   "oos_net": 0.023214970227214585,
+   "random_net": -0.003211671389873008,
+   "dsr": 0.9845419576367372,
+   "account": {
+    "per_year": 0.3738965169420694,
+    "per_week": 0.006127366666734968,
+    "worst_fall": -0.7269211345781715,
+    "taken": 288
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "trades": 577,
+    "net": 0.0303805587311553,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     530,
+     0.006617251772507846
+    ],
+    "2022": [
+     511,
+     0.014734959418835288
+    ],
+    "2023": [
+     441,
+     0.03020966461241615
+    ],
+    "2024": [
+     547,
+     0.032443687804959535
+    ],
+    "2025": [
+     583,
+     0.031786681316710315
     ]
    }
   }

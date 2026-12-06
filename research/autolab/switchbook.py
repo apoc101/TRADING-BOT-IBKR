@@ -64,7 +64,7 @@ def pool(mkt) -> pd.DataFrame:
         return _POOL[key]
     from families import BY_NAME, clear_cache
     from data import CACHE
-    disk = CACHE / f"switch_pool-{mkt.dates[-1].date()}-{len(PARTS)}.pkl"     # 15 minutes to rebuild otherwise
+    disk = CACHE / f"switch_pool-{mkt.dates[-1].date()}-{len(PARTS)}-v2.pkl"     # 15 minutes to rebuild otherwise
     if disk.exists():
         _POOL[key] = _norm(mkt, pd.read_pickle(disk))
         return _POOL[key]
@@ -82,7 +82,8 @@ def pool(mkt) -> pd.DataFrame:
                 lo = HOLDOUT_START
             if getattr(fam, "trades", None):
                 tr = fam.trades(mkt, tier, p, lo, hi)
-                hold = int(p.get("hold", 5))
+                # a book's own trades carry each sub-part's hold (the insider book's buyback leg holds 40, not 20)
+                hold = tr["hold"].astype(int).to_numpy() if "hold" in tr else int(p.get("hold", 5))
             else:
                 rule = fam.rule(tier, p)
                 ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo.strftime("%Y-%m-%d"), hi.strftime("%Y-%m-%d"))
@@ -125,16 +126,48 @@ def _take(b: pd.DataFrame, max_day: int, hold_block: bool) -> pd.DataFrame:
     return b[keep]
 
 
+def _exit_off(mkt, test: pd.DataFrame, on, layers: tuple, mode: str) -> pd.DataFrame:
+    import scenarios
+    d = scenarios.daily(mkt)
+    cells = np.array(["|".join(str(d[k][i]) for k in layers) for i in range(mkt.T)])
+    onset = set(on.index) if hasattr(on, "index") else set(on)
+    o, c = mkt.o, mkt.c
+    test = test.copy()
+    net, gross, days = test["net"].to_numpy().copy(), test["gross"].to_numpy().copy(), test["days"].to_numpy().copy()
+    ti = test["ti"].to_numpy().astype(int); ni = test["ni"].to_numpy().astype(int)
+    side = test["side"].to_numpy(); part = test["part"].to_numpy()
+    for j in range(len(test)):
+        e = ti[j] + 1; last = e + int(np.ceil(days[j])) - 1
+        if e >= mkt.T or not np.isfinite(o[e, ni[j]]) or o[e, ni[j]] <= 0:
+            continue
+        for dd in range(e + 1, min(last, mkt.T - 1)):            # an exit before the trade's own last day
+            if (part[j], cells[dd]) in onset:
+                continue
+            px = c[dd, ni[j]]
+            if not np.isfinite(px):
+                break
+            g = side[j] * (px / o[e, ni[j]] - 1)
+            if mode == "losing" and g >= 0:
+                continue
+            net[j] = g - (gross[j] - net[j]); gross[j] = g; days[j] = dd - e + 1
+            break
+    test["net"], test["gross"], test["days"] = net, gross, days
+    return test
+
+
 def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: str = "mean",
          gate: bool = False, refit: str = "year", mom_days: int = 0, mom_min: int = 20, n_min: int = 0,
-         hold_block: bool = False) -> pd.DataFrame:
+         hold_block: bool = False, exit_off: str = "none") -> pd.DataFrame:
     """score "mean": shrunk band average must clear thr. score "lcb" (version 2): a cautious estimate, the shrunk
     average minus one standard error (part's own trade spread / sqrt(n + k)), must be above zero; trades are ranked
     by it. gate: a part with a losing record on earlier years is off everywhere.
     refit "month" (version 4): the switch table is rebuilt at the start of every month from trades that had already
     CLOSED by then (the way the live table is built each round), instead of once a year. mom_days: a part whose
     trades closed in the last mom_days lost money on average (at least mom_min of them) is off for the month.
-    n_min: a part needs at least this many earlier trades in a market condition to be on there."""
+    n_min: a part needs at least this many earlier trades in a market condition to be on there.
+    exit_off (version 5): "all" closes an open trade at the close of the first later day whose market condition
+    switches its strategy off (conditions are known before that day's open); "losing" does so only if the trade is
+    under water at that close. Stops and earlier exits still apply; costs are kept as charged for the full hold."""
     df = pool(mkt)
     df = df.assign(cell=df[list(layers)].astype(str).agg("|".join, axis=1))
     last = mkt.dates[-1]
@@ -180,6 +213,8 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
         if score == "perday":     # version 3: capital efficiency, expected net per day the slot is tied up
             test = test.assign(expect=test["expect"] / test["hold"].clip(lower=1))
             test = test[test["expect"] > thr]
+        if exit_off != "none" and len(test):
+            test = _exit_off(mkt, test, on, layers, exit_off)
         chosen.append(test)
     b = pd.concat(chosen, ignore_index=True) if chosen else df.iloc[:0]
     return _take(b, max_day, hold_block).sort_values("entry_date").reset_index(drop=True)

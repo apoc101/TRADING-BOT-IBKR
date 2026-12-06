@@ -763,6 +763,29 @@ def s_spike_raise(mkt, tier, items, runup):
     return ev & spike & tier_mask(mkt, tier)
 
 
+def s_earn_gapdown(mkt, tier, gap):
+    """Results 8-K (item 2.02) known by today's close and the stock opened `gap`+ below yesterday's close:
+    buy the next open (large caps overshoot on earnings disappointments and part of the gap comes back)."""
+    ev = filings_8k(mkt, r"2\.02")
+    pc = np.vstack([np.full((1, mkt.N), np.nan), mkt.c[:-1]])
+    g = np.nan_to_num(mkt.o / pc - 1)
+    return ev & (g <= -gap) & (np.nan_to_num(mkt.c / pc - 1) < 0) & tier_mask(mkt, tier)
+
+
+def s_restatement(mkt, tier):
+    """8-K item 4.02 (earlier financial statements can no longer be relied on) known by today's close: short the
+    next open. Restatements are followed by late filings, lawsuits and forced selling."""
+    return filings_8k(mkt, r"4\.02") & tier_mask(mkt, tier)
+
+
+def s_exec_exit(mkt, tier, drop):
+    """8-K item 5.02 (officer or director departure/appointment) filed on its own, without exhibits (no 9.01, so
+    usually an unplanned exit and not a packaged succession), on a day the stock fell `drop`+: short the next open."""
+    ev = filings_8k(mkt, r"^(?!.*9\.01).*5\.02")
+    pc = np.vstack([np.full((1, mkt.N), np.nan), mkt.c[:-1]])
+    return ev & (np.nan_to_num(mkt.c / pc - 1) <= -drop) & tier_mask(mkt, tier)
+
+
 def short_ratio_panel(mkt):
     """FINRA Reg SHO daily short volume / total volume as [T, N] (2018 on), with 5- and 60-day averages."""
     def f():
@@ -839,7 +862,7 @@ class SwitchBook(Family):
         df = switchbook.book(mkt, p["thr"], tuple(p["layers"].split("+")), p["max_day"],
                              score=p.get("score", "mean"), gate=p.get("gate", False), refit=p.get("refit", "year"),
                              mom_days=p.get("mom_days", 0), n_min=p.get("n_min", 0),
-                             hold_block=p.get("hold_block", False))
+                             hold_block=p.get("hold_block", False), exit_off=p.get("exit_off", "none"))
         df = df[df["entry_date"] >= (lo or DATA_START)]
         if hi is not None:
             df = df[df["entry_date"] < hi]
@@ -1368,6 +1391,29 @@ FAMILIES = [
                1, {"thr": [0.001, 0.002], "layers": ["vix+spy_trend+movers"], "score": ["perday"], "gate": [True],
                    "max_day": [3]},
                None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v5", "James 6 Dec 17:00: 'does it take market conditions into account when selling?' "
+               "v1 uses conditions only to open trades; each then runs its fixed hold. v5 = v1 plus a condition-aware "
+               "exit, stated before the run: close an open trade at the close of the first later day whose market "
+               "condition (VIX band, S&P trend, movers) switches its strategy off, either always ('all') or only if "
+               "the trade is losing then ('losing'). Reason: a strategy that only pays in some conditions should not "
+               "be held through the ones where it loses. Max 3 trades a day. One idea; shorts need margin.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3], "exit_off": ["all", "losing"]},
+               None, (), added="2026-12-06"),
+    Family("earn_gapdown_rebound_long", "B039, SEC 8-Ks back to 2015: results filing (item 2.02) and the stock opens "
+           "5-10%+ below the prior close and closes down: buy the next open, hold 5-10 days. Reason: the news lab "
+           "found $1bn+ stocks rebound after analyst cuts; earnings gap-downs are the same forced, crowded selling. Long-only.",
+           1, {"gap": [0.05, 0.10], "hold": [5, 10], "stop": [None]},
+           s_earn_gapdown, ("gap",), added="2026-12-06"),
+    Family("restatement_short", "B040, SEC 8-K item 4.02 (prior financials can't be relied on): short the next open, "
+           "hold 10-20 days. Reason: restatements bring late filings, lawsuits and index or fund selling over the "
+           "following weeks. Needs margin.",
+           -1, {"hold": [10, 20], "stop": [None]},
+           s_restatement, (), borrow={"main": 0.25, "small": 0.60}, added="2026-12-06"),
+    Family("exec_exit_short", "B041, SEC 8-K item 5.02 filed on its own (no exhibits, so likely an unplanned officer "
+           "exit) on a day the stock falls 3-5%+: short the next open, hold 5-10 days. Reason: abrupt CEO/CFO exits "
+           "often come ahead of worse news. Needs margin.",
+           -1, {"drop": [0.03, 0.05], "hold": [5, 10], "stop": [None]},
+           s_exec_exit, ("drop",), borrow={"main": 0.25, "small": 0.60}, added="2026-12-06"),
     SwitchBook("strategy_switch_v4", "James 6 Dec: optimise the switcher, step 3: make it adapt in real time. Stated "
                "before the run, each for a reason: (1) the switch table is rebuilt every MONTH from trades that had "
                "already closed (v1 rebuilt it once a year, and its 30-day gap let a few 40-60 day trades count before "

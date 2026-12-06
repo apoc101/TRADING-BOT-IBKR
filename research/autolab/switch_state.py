@@ -53,15 +53,54 @@ def build(mkt) -> dict:
         except Exception as e:
             return {"error": str(e)[:120]}
 
+    SKIP = {"hold", "stop", "target", "entry", "exit", "min_odds"}
+
+    def near(name, tier, p, real):
+        """Watch list for the scanner: symbols that would have signalled at the as_of close if ANY ONE numeric
+        threshold of the part's settings were 25% looser (floats x0.75 and x1.25, whole numbers -1 and +1), minus
+        the real signals and stocks the part already holds. Not a tested rule. None where signals is None."""
+        import numpy as np
+        from engine import events
+        fam = BY_NAME[name]
+        if real is None or isinstance(real, dict) or name == "crash_odds_short" or getattr(fam, "trades", None):
+            return None
+        keys = [k for k, v in p.items() if k not in SKIP and isinstance(v, (int, float)) and not isinstance(v, bool)]
+        if not keys:
+            return None
+        try:
+            hold = int(p.get("hold", fam.rule(tier, p).hold))
+            sig0 = fam.sig(mkt, tier, p)
+            ti, ni = events(mkt, sig0, hold, lo=mkt.dates[max(mkt.T - 4 * hold - 5, 0)], hi=mkt.dates[-1] + pd.Timedelta(days=1))
+            busy = {str(mkt.cols[int(n)]) for t, n in zip(ti, ni) if t + hold + 1 > mkt.T - 1}
+            got = set()
+            for k in keys:
+                v = p[k]
+                for w in ((v - 1, v + 1) if isinstance(v, int) else (v * 0.75, v * 1.25)):
+                    if isinstance(v, int) and w < 1:
+                        continue
+                    q = dict(p); q[k] = w
+                    try:
+                        hit = {str(mkt.cols[n]) for n in np.flatnonzero(fam.sig(mkt, tier, q)[mkt.T - 1])}
+                    except Exception:
+                        continue
+                    if len(hit) <= 50:          # a relaxation that flags 50+ stocks has removed the condition
+                        got |= hit
+            return sorted(got - set(real) - busy)[:25]
+        except Exception as e:
+            return {"error": str(e)[:120]}
+
     rows = []
     for name, tier in sb.PARTS:
         part = f"{name}|{tier}"
         picks = sb._picks(name, tier)
         e = sh.get((part, cell))
         n = int(g["size"].get((part, cell), 0))
+        p_now = picks.get(max(picks)) if picks else None
+        sigs = signals(name, tier, p_now) if picks else None
         rows.append({"strategy": name, "tier": tier, "side": "short" if BY_NAME[name].side < 0 else "long",
-                     "settings": picks.get(max(picks)) if picks else None,
-                     "signals": signals(name, tier, picks.get(max(picks))) if picks else None,
+                     "settings": p_now,
+                     "signals": sigs,
+                     "near": near(name, tier, p_now, sigs) if picks else None,
                      "borrow_flat_per_year": (1.0 if name.startswith("squeeze") else BY_NAME[name].borrow[tier])
                      if BY_NAME[name].side < 0 else 0.0,
                      "on": bool(e is not None and e > THR), "expected_net": None if e is None else round(float(e), 4),
@@ -70,7 +109,9 @@ def build(mkt) -> dict:
     out = {"as_of": now["as_of"], "conditions": {k: now[k] for k in LAYERS}, "cell": cell,
            "rule": {"switch_on_above": THR, "shrink_k": K, "max_new_trades_a_day": MAX_DAY,
                     "rank": "expected_net, highest first; one position per stock per day"},
-           "strategies": rows, "note": "records only; shorts need a margin account and borrow"}
+           "strategies": rows, "note": "records only; shorts need a margin account and borrow",
+           "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser "
+                        "(whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule"}
     (HERE / "reports").mkdir(exist_ok=True)
     (HERE / "reports" / "switch_today.json").write_text(json.dumps(out, indent=1, default=str))
     return out

@@ -78,6 +78,9 @@ def build(mkt) -> dict:
     out["also"] = {f"{s}x{int(f * 100)}pct": {k: v for k, v in account(mkt, b, s, f).items()
                                               if k in ("value_gbp", "paid_in_gbp", "positions")}
                    for s, f in ((5, 0.10), (10, 0.05))}
+    fs = HERE / "switch_forward_start.json"       # James 6 Dec: the forward test starts at GBP 2,000 at the 4 Dec close
+    if fs.exists():
+        out["forward_start"] = json.loads(fs.read_text())
     out["note"] = ("Open results are entry open to last close, before costs. The value includes the holdout year "
                    "that research had already seen. Records only.")
     (HERE / "reports").mkdir(exist_ok=True)
