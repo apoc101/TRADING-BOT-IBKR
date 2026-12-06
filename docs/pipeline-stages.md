@@ -104,8 +104,17 @@ extended-hours gap fade (needs a pre-market volume scan) and the insider and buy
 Borrow for shorts is charged at the dearer of the research loop's flat yearly rate, the strategy's own rate and the
 latest IBKR fee from the shared short-side data. Every short is marked as needing a margin account.
 
+Rules that keep the record honest (from the independent review on 6 Dec 2026):
+
+- Picks are fixed only on the session right after the signal (`for_session` in the candidates file). A missed day is
+  never filled in later.
+- "One open trade per stock per strategy" uses a stored record of kept signals (`shadow/switch_chain.json`), started
+  once from the year start, not a recompute of history each night.
+- A stop hit on the latest bar closes the position that night, so it frees its account slot for the next morning.
+- A night on which a strategy's code failed is redone by the next run, until that session's picks are fixed.
+
 Outputs on paper-log: `shadow/switch.json` (dashboard page "Strategy switcher" and the nightly report),
-`shadow/switch_setups.csv` (the ledger), `shadow/switch_candidates.json`, `shadow/switch.md`.
+`shadow/switch_setups.csv` (the ledger), `shadow/switch_candidates.json`, `shadow/switch_chain.json`, `shadow/switch.md`.
 To start it or redo a failed night, run the workflow "Strategy switcher (run now)".
 
 ## Proof that nothing changed

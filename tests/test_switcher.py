@@ -222,3 +222,117 @@ def test_source_runs_on_the_python_github_uses():
     files = [str(p) for d in ("src", "research/autolab") for p in (root / d).rglob("*.py")]
     r = subprocess.run([py, "-m", "py_compile", *files], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-800:]
+
+
+# ---- from the independent review of 6 Dec 2026 ----
+def _flat(days, start="2026-09-01"):
+    idx = pd.bdate_range(start, periods=days)
+    syms = [f"S{i:02d}" for i in range(29)] + ["AAA"]
+    c = pd.DataFrame(50.0, index=idx, columns=syms)
+    return {"open": c.copy(), "high": c * 1.01, "low": c * 0.99, "close": c.copy(), "volume": pd.DataFrame(1e6, index=idx, columns=syms),
+            "rclose": c.copy()}
+
+
+def test_first_run_from_the_starting_book_can_close_a_position(tmp_path):
+    """On pandas 3 writing the scoring date into an all-empty (float) column raised, and every later night too."""
+    led = switcher.starting_book()
+    assert led["scored_on"].dtype == object and led["cell"].dtype == object
+    p = _flat(70, "2026-09-01")
+    p["close"].columns = p["open"].columns = p["high"].columns = p["low"].columns = p["volume"].columns = p["rclose"].columns = \
+        ["FROG", "AAOI"] + list(p["close"].columns[2:])
+    mkt = shadow.market(p, set())
+    led = led[led["symbol"].isin(["FROG", "AAOI"])].copy()
+    led["signal_date"] = str(mkt.dates[10].date())               # long enough ago that both holding periods are over
+    out, book = switcher.score(mkt, led)
+    assert set(out["status"]) == {"closed"} and book == [] and out["scored_on"].notna().all()
+
+
+def test_picks_are_fixed_only_on_the_session_after_the_signal(tmp_path, monkeypatch):
+    monkeypatch.setattr(switcher, "START_FILE", tmp_path / "none.json")
+    (tmp_path / "shadow").mkdir()
+    (tmp_path / "autolab").mkdir()
+    (tmp_path / "autolab" / "switch_today.json").write_text(json.dumps(_switch("2026-12-08", [_row("a", "main", "short", True, 0.03)])))
+    (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(
+        {"signal_date": "2026-12-08", "for_session": "2026-12-09", "candidates": [_cand("a", "main", "X1")], "parts": _parts(("a", "main"))}))
+    assert switcher.finalize(tmp_path, pd.Timestamp("2026-12-10 14:05", tz="UTC")) is None        # Wednesday was missed: no back-fill
+    f = switcher.finalize(tmp_path, pd.Timestamp("2026-12-09 14:05", tz="UTC"))
+    assert [p["symbol"] for p in f["picks"]] == ["X1"]
+
+
+def test_stop_hit_on_the_latest_bar_closes_the_position_that_night(monkeypatch, tmp_path):
+    monkeypatch.setattr(switcher, "START_FILE", tmp_path / "none.json")
+    p = _flat(45)
+    d = p["close"].index
+    p["low"].loc[d[-1], "AAA"] = 40.0                            # 20% below the entry on the latest bar; the close recovers
+    mkt = shadow.market(p, set())
+    led = pd.DataFrame([{"signal_date": str(d[-4].date()), "symbol": "AAA", "side": "buy", "part": "gap_hold_long", "tier": "main",
+                         "params": json.dumps({"g": 0.2, "hold": 20, "stop": 0.1}), "expected_net_pct": 4.0, "source": "bot",
+                         "status": "open", "account": True, "stake_gbp": 100.0}]).reindex(columns=switcher.COLS).astype(
+                             {c: object for c in switcher.TEXT_COLS})
+    out, book = switcher.score(mkt, led)
+    assert out["status"][0] == "closed" and book == [] and round(float(out["gross_pct"][0])) == -10
+    p2 = _flat(45)                                               # same position, no stop hit: still open
+    out2, book2 = switcher.score(shadow.market(p2, set()), led)
+    assert out2["status"][0] == "open" and book2[0]["sessions_held"] == 3
+
+
+def test_kept_signals_are_remembered_so_a_stock_is_not_re_entered_inside_its_hold(tmp_path, monkeypatch):
+    """A stored record, not a nightly recompute: the gap day is a kept signal, and a second signal inside the
+    20-session hold is dropped even though the recorded one is the only history the bot is given."""
+    gap = 40
+    p, _ = _panel(gap + 6, gap)
+    d = p["close"].index
+    mkt = shadow.market(switcher.with_future(p, list(pd.bdate_range(d[-1] + pd.Timedelta(days=1), periods=30))), set())
+    sw = _switch(str(d[-1].date()), [_row("gap_hold_long", "main", "long", True, 0.04, {"g": 0.2, "hold": 20, "stop": 0.1})])
+    fam = shadow.family("autolab", "gap_hold_long")
+    real = fam.sig
+
+    def always(m, tier, pp):                                     # AAA signals again on the latest session
+        s = real(m, tier, pp).copy()
+        s[len(d) - 1, list(m.cols).index("AAA")] = True
+        return s
+    monkeypatch.setattr(fam, "sig", always)
+    c1, parts, chain = switcher.candidates(mkt, len(d) - 1, sw, None, {})
+    assert c1 == [] and chain["gap_hold_long|main"]["AAA"] == str(d[gap].date())           # started from history: busy
+    c2, _, chain2 = switcher.candidates(mkt, len(d) - 1, sw, None, {"gap_hold_long|main": {"AAA": str(d[gap - 30].date())}})
+    assert [c["symbol"] for c in c2] == ["AAA"] and chain2["gap_hold_long|main"]["AAA"] == str(d[-1].date())   # hold long over: kept
+
+
+def test_a_night_with_a_failed_strategy_is_redone_until_picks_are_fixed(tmp_path, monkeypatch):
+    monkeypatch.setattr(switcher, "START_FILE", tmp_path / "none.json")
+    (tmp_path / "shadow").mkdir()
+    cf = {"signal_date": "2026-12-08", "candidates": [], "parts": [{"strategy": "a", "tier": "main", "wired": "error", "why": "TimeoutError"}]}
+    (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(cf))
+    assert switcher._session_done(tmp_path, "2026-12-08") is False                         # redo it
+    (tmp_path / "shadow" / "switch.json").write_text(json.dumps({"finalized": True, "signal_date": "2026-12-08"}))
+    assert switcher._session_done(tmp_path, "2026-12-08") is True                          # picks already fixed
+    cf["parts"][0]["wired"] = "bot"
+    (tmp_path / "shadow" / "switch.json").unlink()
+    (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(cf))
+    assert switcher._session_done(tmp_path, "2026-12-08") is True and switcher._session_done(tmp_path, "2026-12-09") is False
+
+
+def test_start_file_corrects_the_hold_of_a_stored_starting_row(tmp_path):
+    (tmp_path / "shadow").mkdir()
+    old = switcher.starting_book()
+    i = old.index[old["symbol"] == "CARS"][0]
+    old.at[i, "params"] = json.dumps({"hold": 20, "stop": None})
+    old.to_csv(tmp_path / "shadow" / "switch_setups.csv", index=False)
+    led = switcher._ledger(tmp_path)
+    assert json.loads(led.loc[led["symbol"] == "CARS", "params"].iloc[0])["hold"] == 40
+
+
+def test_account_charges_fees_at_its_real_stake(tmp_path):
+    """IBKR's $0.35 minimum per order: about 0.6% a round trip at £100, against 0.17% at the tested $500."""
+    p = _flat(45)
+    mkt = shadow.market(p, set())
+    d = p["close"].index
+    led = pd.DataFrame([{"signal_date": str(d[5].date()), "symbol": "AAA", "side": "buy", "part": "gap_hold_long", "tier": "main",
+                         "params": json.dumps({"g": 0.2, "hold": 20, "stop": None}), "expected_net_pct": 4.0, "source": "bot",
+                         "status": "open", "account": True, "stake_gbp": 100.0}]).reindex(columns=switcher.COLS).astype(
+                             {c: object for c in switcher.TEXT_COLS})
+    out, _ = switcher.score(mkt, led)
+    extra = float(out["fee_extra_pct"][0])
+    assert out["status"][0] == "closed" and 0.3 < extra < 0.6                      # about 0.6% at £100 less 0.17% already charged
+    a = switcher.account(out, [], "2026-12-08")
+    assert abs(a["since_start_gbp"] - 100 * (float(out["net_pct"][0]) - extra) / 100) < 0.01

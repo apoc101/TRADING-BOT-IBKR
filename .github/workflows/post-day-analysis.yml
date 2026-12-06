@@ -126,6 +126,7 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           DAY: ${{ inputs.date }}
         run: |
+          set -o pipefail          # without it a crash in the analysis is hidden by tee and the job shows green
           python -m tradebot.analyst.run --state paper-log ${DAY:+--date "$DAY"} | tee report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -149,8 +150,12 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "Post-day analysis $(date -u '+%Y-%m-%d %H:%M') UTC"
             # a trading pass may have pushed meanwhile (they touch different files): replay on top and retry
+            # Both jobs rewrite dashboard/data.json, so the replay can stop on that one file: keep this run's copy
+            # (during a rebase "theirs" is the commit being replayed). Any other conflict still fails the step.
             for i in 1 2 3; do
               git push -q origin paper-log && break
-              git pull -q --rebase origin paper-log
+              git pull -q --rebase origin paper-log || {
+                git checkout --theirs dashboard/data.json && git add dashboard/data.json && GIT_EDITOR=true git rebase --continue
+              }
             done
           fi
