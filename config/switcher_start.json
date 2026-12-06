@@ -288,7 +288,7 @@
    "side": "buy",
    "part": "insider_buyback_book_long",
    "tier": "main",
-   "hold": 20,
+   "hold": 40,
    "stop": null,
    "expected_net_pct": 3.04,
    "borrow_per_year": null,
@@ -301,7 +301,7 @@
    "side": "buy",
    "part": "insider_buyback_book_long",
    "tier": "main",
-   "hold": 20,
+   "hold": 40,
    "stop": null,
    "expected_net_pct": 3.04,
    "borrow_per_year": null,
@@ -370,6 +370,9 @@
   "first_deposit": "2027-01",
   "carry_in": true,
   "carry_in_note": "The 5 positions the capped switcher account held at the 4 Dec close are carried in at GBP 100 each (5% of GBP 2,000), valued at that close: the account counts their result from the 4 Dec close, not from their entry. Set carry_in to false to start the account empty.",
-  "source": "research loop, project files autolab/switcher/forward_start_account_2026-12-04.json (6 Dec 2026, after its one-day timing fix: FLXS and JJSF in, ABX and SMMT out)"
+  "source": "research loop, project files autolab/switcher/forward_start_account_2026-12-04.json (6 Dec 2026, after its one-day timing fix: FLXS and JJSF in, ABX and SMMT out)",
+  "usd_per_gbp": 1.27,
+  "fees_note": "Closed results use the research trade size ($500). The account charges the extra IBKR Tiered fees of its real stake on top (the $0.35 minimum per order is about 0.6% a round trip at GBP 100). usd_per_gbp is an assumed rate used only for that.",
+  "account_type": "margin (James, 6 Dec 2026: assume a GBP 2,000 margin account). At 5% a position it never borrows cash, so no margin interest; shorts pay borrow."
  }
 }

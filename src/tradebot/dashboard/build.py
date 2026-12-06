@@ -556,6 +556,8 @@ def switcher_block(state: Path, live: bool = True) -> dict | None:
             if p and e:                                         # entry is on today's price basis (adjusted), so they compare
                 b["now"] = round(float(p), 4)
                 b["now_pct"] = round((p / e - 1) * (-100 if b.get("side") == "short" else 100), 2)
+                if b.get("last") and abs(p / b["last"] - 1) > 0.3 and not b.get("flag"):
+                    b["flag"] = "large move since the last close; check for a split before trusting the live result"
                 if b.get("account"):                            # what the account counts: from the 4 Dec close if carried in
                     from tradebot.pipeline import switcher
                     b["acct_now_pct"] = round(switcher._acct_pct(b.get("side"), b["now_pct"], b.get("start_open_pct")), 2)

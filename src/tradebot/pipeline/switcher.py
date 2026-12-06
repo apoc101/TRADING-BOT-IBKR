@@ -37,12 +37,12 @@ NAME = "strategy_switch_book"
 NY = "America/New_York"
 LONG_DAYS = 700                 # calendar days of history: the 1-year-high idea looks back ~380 sessions
 MIN_DOLLAR_VOL, MIN_PRICE = 1e6, 3.0      # the loosest universe any part uses (reverse split: $1m+/day, $3+)
-CHAIN_SESSIONS = 100            # how far back the "one open trade per stock" chain is rebuilt
 FUTURE_DAYS = 45                # session dates added ahead, so month-end and year-end ideas know the calendar
 MAX_AGE_DAYS = 5                # candidates older than this are never finalised
 COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expected_net_pct", "cell", "source",
         "easy_to_borrow", "borrow_per_year", "status", "entry_date", "days", "gross_pct", "net_pct", "scored_on",
-        "account", "stake_gbp", "start_open_pct"]
+        "account", "stake_gbp", "start_open_pct", "fee_extra_pct"]
+TEXT_COLS = ("signal_date", "symbol", "side", "part", "tier", "params", "cell", "source", "status", "entry_date", "scored_on")
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
     "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
@@ -134,7 +134,9 @@ def future_sessions(now: pd.Timestamp) -> list[pd.Timestamp]:
     r = requests.get("https://paper-api.alpaca.markets/v2/calendar", headers=ad._headers(), timeout=30,
                      params={"start": str(d0), "end": str(d0 + pd.Timedelta(days=FUTURE_DAYS))})
     r.raise_for_status()
-    return [pd.Timestamp(x["date"]) for x in r.json() if pd.Timestamp(x["date"]).date() > d0]
+    # today is included: with_future() drops anything not after the panel's last bar, and a run before the open
+    # (a morning redo) must still see today as a session or month ends and year ends shift by a day
+    return [pd.Timestamp(x["date"]) for x in r.json() if pd.Timestamp(x["date"]).date() >= d0]
 
 
 def with_future(p: dict, future: list[pd.Timestamp]) -> dict:
@@ -169,18 +171,40 @@ def borrow_fees(symbols: set[str]) -> dict:
         return {}
 
 
-def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None) -> tuple[list[dict], list[dict]]:
+def _year_start(day: pd.Timestamp) -> pd.Timestamp:
+    """Where the research pool restarts its "one open trade per stock" chain: each 1 January (2026: 1 Dec 2025)."""
+    shadow._research_path()
+    from engine import HOLDOUT_START
+    return HOLDOUT_START if day.year == HOLDOUT_START.year + 1 else pd.Timestamp(f"{day.year}-01-01")
+
+
+def read_chain(state: Path) -> dict:
+    """Last kept signal per part and stock (shadow/switch_chain.json): {"part|tier": {symbol: "YYYY-MM-DD"}}."""
+    try:
+        d = json.loads((Path(state) / "shadow" / "switch_chain.json").read_text())
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None,
+               chain: dict | None = None) -> tuple[list[dict], list[dict], dict]:
     """Run every part the bot can compute, at the research loop's settings, and keep today's new signals.
 
     `mkt` includes future session rows; `today_idx` is the last real session. Mirrors the research pool: a part
-    never opens a second trade in a stock while its earlier one is still inside its holding period.
-    Returns (candidates, one status row per part)."""
+    never opens a second trade in a stock while its earlier one is still inside its holding period (the stock is
+    busy for hold + 1 sessions after a kept signal), and the chain restarts each year.
+
+    The chain is NOT rebuilt from recomputed history each night: past signals of ranked ideas (top-k lists) change
+    with today's universe, and a sliding window changes which signals count as kept. `chain` is the stored record of
+    kept signals; a part missing from it is started once from a recompute back to the year start.
+    Returns (candidates, one status row per part, the updated chain)."""
     shadow._research_path()
-    from engine import HOLDOUT_START, events
+    from engine import events
     day = mkt.dates[today_idx]
-    year_start = HOLDOUT_START if day.year == HOLDOUT_START.year + 1 else pd.Timestamp(f"{day.year}-01-01")
-    lo = max(year_start, mkt.dates[max(today_idx - CHAIN_SESSIONS, 0)])
-    hi = mkt.dates[today_idx + 2] if today_idx + 2 < mkt.T else day + pd.Timedelta(days=7)
+    today = str(day.date())
+    lo = _year_start(day)
+    chain = {k: dict(v) for k, v in (chain or {}).items()}
     cands, parts = [], []
     for row in sw["strategies"]:
         name, tier, p = row.get("strategy"), row.get("tier"), row.get("settings")
@@ -194,20 +218,35 @@ def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None) -> tup
         if not isinstance(p, dict) or "hold" not in p:
             st["wired"], st["why"] = "not wired", "no settings published"
             continue
+        key = f"{name}|{tier}"
         try:
             rule = fam.rule(tier, p)
-            ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=lo, hi=hi)
+            sig = fam.sig(mkt, tier, p)
+            if key not in chain:                                # first night for this part: start the record
+                hi = mkt.dates[today_idx + 1] if today_idx + 1 < mkt.T else day + pd.Timedelta(days=1)
+                ti, ni = events(mkt, sig, rule.hold, lo=lo, hi=hi)          # kept signals before today
+                chain[key] = {str(mkt.cols[n]): str(mkt.dates[t].date()) for t, n in zip(ti, ni) if t < today_idx}
+            last = chain[key]
+            kept = []
+            for n in np.nonzero(sig[today_idx])[0]:
+                sym = str(mkt.cols[n])
+                prev = last.get(sym)
+                if prev is not None and prev < today and pd.Timestamp(prev) >= lo:
+                    t0 = int(mkt.dates.searchsorted(pd.Timestamp(prev)))
+                    if today_idx < t0 + rule.hold + 1:          # still inside the earlier trade's holding period
+                        continue
+                kept.append((sym, int(n)))
         except Exception as e:                                  # noqa: BLE001 - one part must not stop the others
             st["wired"], st["why"] = "error", f"{type(e).__name__}: {e}"
             continue
-        for n in ni[ti == today_idx]:
-            sym = str(mkt.cols[n])
+        for sym, n in kept:
+            last[sym] = today
             st["candidates"].append(sym)
             cands.append({"strategy": name, "tier": tier, "side": "short" if fam.side < 0 else "buy", "symbol": sym,
                           "settings": p, "close": round(float(mkt.c[today_idx, n]), 4),
                           "dollar_vol_m": round(float(mkt.dollar_vol.iloc[today_idx, n]) / 1e6, 2),
                           "easy_to_borrow": None if borrow is None or fam.side > 0 else borrow.get(sym)})
-    return cands, parts
+    return cands, parts, chain
 
 
 # ---------- choosing the day's picks ----------
@@ -297,7 +336,8 @@ def starting_book() -> pd.DataFrame:
              "account": _carried(r, acct), "stake_gbp": r.get("stake_gbp") if _carried(r, acct) else None,
              "start_open_pct": r.get("open_pct_at_start") if _carried(r, acct) else None}
             for r in d.get("positions", [])]
-    return pd.DataFrame(rows).reindex(columns=COLS)
+    # text columns no starting row fills must not be float (all-NaN): pandas 3 refuses to write a date into them
+    return pd.DataFrame(rows).reindex(columns=COLS).astype({c: object for c in TEXT_COLS})
 
 
 def _apply_start(led: pd.DataFrame) -> pd.DataFrame:
@@ -315,6 +355,8 @@ def _apply_start(led: pd.DataFrame) -> pd.DataFrame:
         p = key.get((r["symbol"], r["side"], r["part"], r["tier"], r["signal_date"]))
         if p is None:
             continue
+        if r["status"] == "open":
+            led.at[i, "params"] = json.dumps({"hold": p["hold"], "stop": p.get("stop")})
         on = _carried(p, acct)
         led.at[i, "account"] = on
         led.at[i, "stake_gbp"] = p.get("stake_gbp") if on else None
@@ -327,7 +369,7 @@ def _ledger(state: Path) -> pd.DataFrame:
     if f.exists():
         led = pd.read_csv(f, dtype={"symbol": str, "signal_date": str, "entry_date": str, "scored_on": str, "status": str,
                                     "source": str, "part": str, "tier": str, "side": str})
-        return _apply_start(led.reindex(columns=COLS))
+        return _apply_start(led.reindex(columns=COLS).astype({c: object for c in TEXT_COLS}))
     return starting_book()
 
 
@@ -347,7 +389,7 @@ def score(mkt, led: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
     """Mark every open pick with the research simulator (next-open entry, stop, exit at the close of the last
     holding day, IBKR Tiered fees, spread, borrow). Returns the ledger with finished picks closed, and the open book."""
     shadow._research_path()
-    from engine import Rule, simulate
+    from engine import Rule, fees_pct, simulate
     from families import SLIP
     col = {s: i for i, s in enumerate(mkt.cols)}
     today = str(mkt.dates[-1].date())
@@ -386,9 +428,20 @@ def score(mkt, led: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
             continue
         t = tr.iloc[0]
         entry_date = str(pd.Timestamp(t["entry_date"]).date())
-        if seen >= rule.hold or int(t["days"]) < seen:          # holding period over, or stopped out before today
+        # a position that is still open is marked at the latest close; any other result means its stop or target
+        # was hit on the latest bar itself (days == seen), which the day count alone cannot show
+        mark = side * (float(mkt.c[-1, n]) / float(mkt.o[ti + 1, n]) - 1)
+        hit_today = np.isfinite(mark) and abs(float(t["gross"]) - mark) > 1e-9
+        if seen >= rule.hold or int(t["days"]) < seen or hit_today:   # holding period over, or stopped out
             led.loc[i, ["status", "entry_date", "days", "gross_pct", "net_pct", "scored_on"]] = [
                 "closed", entry_date, int(t["days"]), round(100 * t["gross"], 3), round(100 * t["net"], 3), today]
+            stake = pd.to_numeric(r.get("stake_gbp"), errors="coerce")
+            if _is_acct(r.get("account")) and pd.notna(stake) and stake > 0:
+                # net_pct uses the research trade size ($500). The account's real stake is smaller, and IBKR's
+                # $0.35 minimum per order then costs more: charge the difference to the account.
+                raw = float(mkt.rc[ti, n]) if np.isfinite(mkt.rc[ti, n]) and mkt.rc[ti, n] > 0 else float(mkt.o[ti + 1, n])
+                usd = float(stake) * float(_start_account().get("usd_per_gbp", 1.27))
+                led.loc[i, "fee_extra_pct"] = round(100 * float(fees_pct(np.array([raw]), usd)[0] - fees_pct(np.array([raw]))[0]), 3)
             continue
         led.loc[i, "entry_date"] = entry_date
         book.append({**row, "entry_date": entry_date, "entry": round(float(mkt.o[ti + 1, n]), 4), "last": round(float(mkt.c[-1, n]), 4),
@@ -451,7 +504,8 @@ def account(led: pd.DataFrame, book: list[dict], today) -> dict | None:
         if pd.isna(stake) or pd.isna(net):
             continue
         counted = _acct_pct(r["side"], gross, r.get("start_open_pct"))
-        realised += stake * ((net if counted is None else counted - (gross - net)) / 100)       # costs charged in full
+        extra = pd.to_numeric(r.get("fee_extra_pct"), errors="coerce")                          # fees at the account's real stake
+        realised += stake * ((net if counted is None else counted - (gross - net)) - (0.0 if pd.isna(extra) else extra)) / 100
     held = [b for b in book if b.get("account")]
     marks = sum((b.get("acct_pct", b.get("open_pct")) or 0.0) / 100 * (b.get("stake_gbp") or 0.0) for b in held)
     start, t = pd.Timestamp("2026-12-04"), pd.Timestamp(today)
@@ -502,6 +556,28 @@ def _write(state: Path, sel: dict, led: pd.DataFrame, now: pd.Timestamp, **extra
     return out
 
 
+def _session_done(state: Path, day: str) -> bool:
+    """Are the candidates for session `day` (or a later one) already made and usable? A night on which a part
+    failed is redone by the next run, unless that session's picks have already been fixed."""
+    try:
+        c = json.loads((state / "shadow" / "switch_candidates.json").read_text())
+    except (OSError, ValueError):
+        return False
+    made = c.get("signal_date")
+    if made is None or made < day:
+        return False
+    if made > day or not any(p.get("wired") == "error" for p in c.get("parts", [])):
+        return True
+    try:
+        prev = json.loads((state / "shadow" / "switch.json").read_text())
+        if prev.get("finalized") and prev.get("signal_date") == made:
+            return True                                         # picks already fixed from it: leave it alone
+    except (OSError, ValueError):
+        pass
+    led = _ledger(state)
+    return bool(((led["signal_date"] == made) & (led["source"] != "start")).any())
+
+
 def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_panel, calendar=future_sessions,
             funds: set | None = None, fees=borrow_fees) -> dict | None:
     """After the close: score earlier picks, work out today's candidates, show tomorrow's provisional picks."""
@@ -509,12 +585,9 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
     sw = read_switch(state)
     if sw is None:
         return None
-    try:
-        if json.loads((state / "shadow" / "switch_candidates.json").read_text()).get("signal_date") == str(now.tz_convert(NY).date()):
-            print("Strategy switcher already ran tonight.")
-            return None
-    except (OSError, ValueError):
-        pass
+    if _session_done(state, str(now.tz_convert(NY).date())):
+        print("Strategy switcher already ran tonight.")
+        return None
     led = _ledger(state)
     syms = sorted(set(liquid(short_panel)) | set(led.loc[led["status"] == "open", "symbol"]))
     p = build_long(now, syms)
@@ -527,11 +600,7 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
     led, book = score(mkt, led)
     (state / "shadow").mkdir(parents=True, exist_ok=True)
     led.reindex(columns=COLS).to_csv(state / "shadow" / "switch_setups.csv", index=False)
-    try:
-        made = json.loads((state / "shadow" / "switch_candidates.json").read_text()).get("signal_date")
-    except (OSError, ValueError):
-        made = None
-    if made is not None and made >= day:                       # weekend or holiday rerun: this session is already done
+    if _session_done(state, day):                              # weekend or holiday rerun: this session is already done
         prev = {}
         try:
             prev = json.loads((state / "shadow" / "switch.json").read_text())
@@ -540,8 +609,16 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
         return _write(state, {k: v for k, v in prev.items() if k not in ("record", "updated", "book")} or {"picks": [], "parts": []},
                       led, now, book=book, book_as_of=day)
     mkt_cal = shadow.market(with_future(p, calendar(now)), funds or set())
-    cands, parts = candidates(mkt_cal, mkt.T - 1, sw, shadow._borrow(state, day))
-    cand_file = {"signal_date": day, "made": now.isoformat(), "candidates": cands, "parts": parts}
+    today_idx = mkt.T - 1
+    if today_idx + 1 >= mkt_cal.T:
+        raise RuntimeError("no trading calendar after the last price bar; month-end and year-end ideas would misfire")
+    chain = read_chain(state)
+    chain = {k: {s_: d for s_, d in v.items() if d < day} for k, v in chain.items()}      # a redo of the same session starts clean
+    cands, parts, chain = candidates(mkt_cal, today_idx, sw, shadow._borrow(state, day), chain)
+    failed = {f"{x['strategy']}|{x['tier']}" for x in parts if x["wired"] == "error"}
+    (state / "shadow" / "switch_chain.json").write_text(json.dumps({k: v for k, v in chain.items() if k not in failed}, indent=0, sort_keys=True))
+    cand_file = {"signal_date": day, "for_session": str(mkt_cal.dates[today_idx + 1].date()), "made": now.isoformat(),
+                 "candidates": cands, "parts": parts}
     (state / "shadow" / "switch_candidates.json").write_text(json.dumps(cand_file, indent=1, default=str))
     return _write(state, choose(cand_file, sw, load_rulebook()), led, now, finalized=False, book=book, book_as_of=day)
 
@@ -556,6 +633,9 @@ def finalize(state: Path, now: pd.Timestamp) -> dict | None:
     sig_day = cand_file.get("signal_date")
     today = now.tz_convert(NY).date()
     if not sig_day or not pd.Timestamp(sig_day).date() < today <= (pd.Timestamp(sig_day) + pd.Timedelta(days=MAX_AGE_DAYS)).date():
+        return None
+    # only on the session right after the signal: a missed day is never filled in later from an open already gone
+    if cand_file.get("for_session") and cand_file["for_session"] != str(today):
         return None
     led = _ledger(state)
     if ((led["signal_date"] == sig_day) & (led["source"] != "start")).any():
@@ -630,8 +710,9 @@ def report_md(s: dict | None) -> str:
     for p in s.get("picks", []):
         L.append(f"{p['rank']}. {p['symbol']} ({p['side']}) from {p['strategy']} {p['tier']}, expected {f(p['expected_net_pct'])}")
     r = s.get("record") or {}
-    L += ["", f"Forward record since {r.get('since')}: {r.get('closed', 0)} closed at {f(r.get('net_pct'))} a trade, "
-              f"{r.get('open', 0)} open.", "",
+    L += ["", f"Record (started on {(s.get('start') or {}).get('as_of')} with {r.get('started_with', 0)} positions already held): "
+              f"{r.get('closed', 0)} closed at {f(r.get('net_pct'))} a trade, {r.get('open', 0)} open; "
+              f"picks made live: {r.get('new_picks', 0)}, closed {r.get('new_closed', 0)} at {f(r.get('new_net_pct'))}.", "",
           "| Strategy | Tier | Side | On | Expected | Source | Candidates |", "|---|---|---|---|---|---|---|"]
     for p in s.get("parts", []):
         L.append(f"| {p['strategy']} | {p['tier']} | {p.get('side')} | {'ON' if p.get('on') else 'off'} | {f(p.get('expected_net_pct'))} | "

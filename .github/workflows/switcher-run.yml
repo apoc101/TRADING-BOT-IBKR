@@ -13,6 +13,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read            # the dashboard build lists recent runs
 
 jobs:
   run:
@@ -37,7 +38,9 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.pipeline.switcher --state paper-log | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail          # without it a crash is hidden by tee and the run shows green
+          python -m tradebot.pipeline.switcher --state paper-log | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Update the dashboard
         continue-on-error: true
@@ -47,7 +50,8 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: python -m tradebot.dashboard.build --state paper-log --publish
+        # written outside the trading log: a changed dashboard/data.json there would block the rebase in Save
+        run: python -m tradebot.dashboard.build --state paper-log --publish --out "$RUNNER_TEMP/data.json"
 
       - name: Save
         run: |
