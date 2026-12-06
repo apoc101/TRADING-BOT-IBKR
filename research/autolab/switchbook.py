@@ -238,7 +238,8 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
             on = on[[p not in cold for p in on.index.get_level_values(0)]]
         test = df[(df["entry_date"] >= t0) & (df["entry_date"] < t1)]
         exp = pd.Series(list(zip(test["part"], test["cell"]))).map(on.to_dict()).to_numpy()
-        test = test.assign(expect=exp).dropna(subset=["expect"])
+        cn = pd.Series(list(zip(test["part"], test["cell"]))).map(g["size"].to_dict()).to_numpy()
+        test = test.assign(expect=exp, cell_n=cn).dropna(subset=["expect"])
         if score == "perday":     # version 3: capital efficiency, expected net per day the slot is tied up
             test = test.assign(expect=test["expect"] / test["hold"].clip(lower=1))
             test = test[test["expect"] > thr]

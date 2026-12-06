@@ -849,6 +849,26 @@ def s_insider_crowded(mkt, tier, min_si):
     return s_insider_cluster(mkt, tier, 1, 1) & (np.nan_to_num(sp["si_pct"]) >= min_si)
 
 
+def s_catalyst_8k_long(mkt, tier, up, vr):
+    """Daily-review W2026-12-04-2 rebuilt from SEC 8-Ks back to 2015: a company press-release filing (item 7.01 or
+    8.01, no 2.02 earnings) known by today's close, the stock up `up`+ on the day on `vr`x its 20-day average
+    volume and closing in the top quarter of its range: buy the next open (company-announced good news such as
+    trial data or contracts keeps being priced in)."""
+    ev = filings_8k(mkt, r"^(?!.*2\.02).*(7\.01|8\.01)")
+    pc = np.vstack([np.full((1, mkt.N), np.nan), mkt.c[:-1]])
+    r = np.nan_to_num(mkt.c / pc - 1)
+    v = mkt.df["volume"].to_numpy(dtype="float64")
+    av = pd.DataFrame(v).rolling(20, min_periods=15).mean().shift(1).to_numpy()
+    rng = np.where(mkt.h > mkt.l, (mkt.c - mkt.l) / (mkt.h - mkt.l), 0.0)
+    return ev & (r >= up) & (np.nan_to_num(v / av) >= vr) & (np.nan_to_num(rng) >= 0.75) & tier_mask(mkt, tier)
+
+
+def s_delisting_notice(mkt, tier):
+    """8-K item 3.01 (notice of delisting or failure to meet a listing rule) known by today's close: short the
+    next open. Distressed issuers then raise money, reverse split or get dropped by funds."""
+    return filings_8k(mkt, r"3\.01") & tier_mask(mkt, tier)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -856,6 +876,67 @@ def s_rsplit_weak_mkt(mkt, tier, f):
     spy = pd.Series(mkt.c[:, j])
     weak = (spy < spy.rolling(20).mean()).to_numpy()
     return s_reverse_split(mkt, tier, f) & weak[:, None]
+
+
+class IntradayGapEntry(Family):
+    """James 6 Dec 22:07: enter during the day when the opportunity shows, instead of waiting for the next open
+    (especially longs). Tested where 5-minute history exists: each day's 60 biggest opening gappers (intraday.py,
+    2017 on). A gap-up long is entered at the close of the 5-minute bar ending at a fixed time (12:00, 14:00 or
+    15:30 New York) if by then it is above its open, in the top 30% of the day's range so far, and has traded 3x
+    its normal daily volume pro rata to the time of day (bars elapsed / 78). Exit at the close of the hold-th
+    session counting the entry day. Costs: IBKR Tiered at the raw price plus the tier's spread on both sides."""
+    TIMES = {"12:00": 29, "14:00": 53, "15:30": 71}
+
+    def rule(self, tier, p):
+        return Rule(side=1, hold=int(p["hold"]), stop=None, target=None, slip=SLIP[tier], borrow=0.0)
+
+    def _pool(self, mkt, tier, p):
+        def build():
+            import intraday
+            from engine import fees_pct
+            cands = intraday.candidates(mkt)
+            bars = intraday.load_bars(mkt, cands)
+            t = cands["ti"].to_numpy(); n = cands["ni"].to_numpy()
+            pc = mkt.df["rclose"].shift(1).to_numpy("float64")[t, n]          # raw prior close
+            o_raw = bars[:, 0, 0]
+            g = o_raw / pc - 1
+            k = self.TIMES[p["at"]]
+            hi = np.nanmax(bars[:, :k + 1, 1], axis=1); lo = np.nanmin(bars[:, :k + 1, 2], axis=1)
+            last = bars[:, k, 3]
+            vol = np.nansum(bars[:, :k + 1, 4], axis=1)
+            adv = intraday._avg_raw_volume(mkt)[t, n]
+            prev_tier = tier_mask(mkt, tier)[np.maximum(t - 1, 0), n]
+            ok = (prev_tier & (g >= p["g"]) & (last > o_raw) & (hi > lo)
+                  & ((last - lo) / np.where(hi > lo, hi - lo, np.nan) >= 0.7)
+                  & (vol >= 3.0 * adv * (k + 1) / 78) & np.isfinite(last))
+            t, n, last = t[ok], n[ok], last[ok]
+            H = int(p["hold"])
+            x = np.minimum(t + H - 1, mkt.T - 1)
+            days = (x - t + 1).astype(float)
+            fac = mkt.c[t, n] / mkt.rc[t, n]                                   # raw -> adjusted on day t
+            entry = last * fac
+            exit_px = mkt.c[x, n]
+            # if the stock stops trading, exit at its last close
+            for j in np.flatnonzero(~np.isfinite(exit_px)):
+                col = mkt.c[t[j]:x[j] + 1, n[j]]; f = np.flatnonzero(np.isfinite(col))
+                exit_px[j] = col[f[-1]] if len(f) else np.nan; days[j] = f[-1] + 1 if len(f) else 1
+            gross = exit_px / entry - 1
+            net = gross - fees_pct(last) - 2 * SLIP[tier]
+            df = pd.DataFrame({"ti": t - 1, "ni": n, "entry_date": mkt.dates[t], "sym": mkt.cols[n],
+                               "gross": gross, "net": net, "days": days})
+            return df[np.isfinite(df["net"]) & (df["gross"].abs() < 3)].sort_values("entry_date").reset_index(drop=True)
+        return _memo(mkt, ("intraday_gap_entry", tier, p["g"], p["at"], p["hold"]), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        return random_benchmark(mkt, grp, self.rule(tier, p), tier_mask(mkt, tier), draws)
 
 
 class SwitchBook(Family):
@@ -1420,6 +1501,24 @@ FAMILIES = [
            "2018. Long-only.",
            1, {"min_si": [0.10, 0.20], "hold": [10, 20], "stop": [None]},
            s_insider_crowded, ("min_si",), added="2026-12-06"),
+    Family("catalyst_8k_long", "Daily-review W2026-12-04-2 (FDA/trial continuation, e.g. SMMT) rebuilt from SEC 8-Ks to "
+           "2015: a non-earnings press-release 8-K (item 7.01 or 8.01) filed by the close, the stock up 15% or 30%+ on "
+           "3x its usual volume and closing near the high: buy the next open, hold 3, 5 or 10 days. Reason: "
+           "company-announced good news keeps being priced in for days. Long-only.",
+           1, {"up": [0.15, 0.30], "vr": [3.0], "hold": [3, 5, 10], "stop": [None]},
+           s_catalyst_8k_long, ("up", "vr"), added="2026-12-06"),
+    Family("delisting_notice_short", "New, SEC 8-K item 3.01 (delisting notice or failure to meet a listing rule): short "
+           "the next open, hold 10 or 20 days. Reason: distressed issuers follow with offerings, reverse splits and "
+           "fund selling. Needs margin.",
+           -1, {"hold": [10, 20], "stop": [None]},
+           s_delisting_notice, (), borrow={"main": 0.25, "small": 0.60}, added="2026-12-06"),
+    IntradayGapEntry("intraday_gap_entry_long", "James 6 Dec 22:07: enter mid-day when an opportunity shows rather "
+                     "than at the next open, especially longs. The intraday version of gap_hold_long (a defended gap up "
+                     "on heavy volume): among each day's 60 biggest gappers (5-minute bars, 2017 on), buy at 12:00, "
+                     "14:00 or 15:30 New York if the stock gapped up 5% or 10%+, is above its open, in the top 30% of "
+                     "the day's range and on 3x normal volume pro rata; hold 5, 10 or 20 sessions. Long-only.",
+                     1, {"g": [0.05, 0.10], "at": ["12:00", "14:00", "15:30"], "hold": [5, 10, 20]},
+                     None, (), added="2026-12-06"),
     SwitchBook("strategy_switch_v8", "James 6 Dec 18:04: is there a benefit to cutting a long hold early when it far "
                "exceeds the expected return? v8 = v1 plus a profit-take, stated before the run: close at the first "
                "close where the gain is 2x or 3x the trade's expected net ('fixed'), or once that is reached trail "

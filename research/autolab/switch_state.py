@@ -106,10 +106,20 @@ def build(mkt) -> dict:
                      "on": bool(e is not None and e > THR), "expected_net": None if e is None else round(float(e), 4),
                      "past_trades_in_these_conditions": n, "own_average": round(float(pm.get(part, float("nan"))), 4)})
     rows.sort(key=lambda r: -(r["expected_net"] or -9))
+    # James's GBP 36,800 benchmark rule (movers crash short, base rule of the 5 Dec audit), for the bot's forward
+    # benchmark account: $5+, $3m+/day, the single highest walk-forward crash odds name if P(down 15%) >= 3%,
+    # short the next open, cover at the close of the 5th session, never re-short an open name. Odds come from this
+    # loop's yearly refit of the movers crash tree (inplay.py), so a pick can differ from the movers lab's own refit.
+    bp = {"min_odds": 0.03, "hold": 5, "k": 1, "stop": None}
+    bench = {"strategy": "crash_odds_short", "tier": "small", "settings": bp,
+             "signals": signals("crash_odds_short", "small", bp), "borrow_flat_per_year": BY_NAME["crash_odds_short"].borrow["small"],
+             "borrow_rule": "per-stock estimate (borrow_est) or the flat rate, whichever is dearer",
+             "max_new_trades_a_day": 1, "max_open": 5, "stake": "5% of equity",
+             "note": "odds from the research loop's refit of the movers crash model; the movers lab's own refit can pick differently"}
     out = {"as_of": now["as_of"], "conditions": {k: now[k] for k in LAYERS}, "cell": cell,
            "rule": {"switch_on_above": THR, "shrink_k": K, "max_new_trades_a_day": MAX_DAY,
                     "rank": "expected_net, highest first; one position per stock per day"},
-           "strategies": rows, "note": "records only; shorts need a margin account and borrow",
+           "strategies": rows, "benchmark": bench, "note": "records only; shorts need a margin account and borrow",
            "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser "
                         "(whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule"}
     (HERE / "reports").mkdir(exist_ok=True)

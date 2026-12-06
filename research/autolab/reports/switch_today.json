@@ -440,6 +440,25 @@
    "own_average": 0.0167
   }
  ],
+ "benchmark": {
+  "strategy": "crash_odds_short",
+  "tier": "small",
+  "settings": {
+   "min_odds": 0.03,
+   "hold": 5,
+   "k": 1,
+   "stop": null
+  },
+  "signals": [
+   "BNAI"
+  ],
+  "borrow_flat_per_year": 0.5,
+  "borrow_rule": "per-stock estimate (borrow_est) or the flat rate, whichever is dearer",
+  "max_new_trades_a_day": 1,
+  "max_open": 5,
+  "stake": "5% of equity",
+  "note": "odds from the research loop's refit of the movers crash model; the movers lab's own refit can pick differently"
+ },
  "note": "records only; shorts need a margin account and borrow",
  "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule"
 }

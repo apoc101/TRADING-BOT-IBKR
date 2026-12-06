@@ -68,6 +68,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | rsplit_weak_mkt_short@small | 0 | 0.4 |
 | insider_crowded_long@main | 0 | 0.0 |
 | insider_crowded_long@small | 0 | 0.0 |
+| catalyst_8k_long@main | 1 | 0.7 |
+| catalyst_8k_long@small | 1 | 0.5 |
+| delisting_notice_short@main | 0 | 0.6 |
+| delisting_notice_short@small | 3 | 0.6 |
 | earn_gapdown_rebound_long@main | 13 | 22.7 |
 | earn_gapdown_rebound_long@small | 2 | 10.1 |
 | restatement_short@main | 0 | 0.2 |
