@@ -5,3 +5,4 @@ PROPOSE = passed every gate including the locked final year. WATCH = passed ever
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
 | smallcap_fade_short_book | small | PROPOSE | 535 | +5.96% | -1.52% | 1.00 | +1.93% | - |
+| strategy_switch_book | main | PROPOSE | 2612 | +2.27% | -0.34% | 0.95 | +0.40% | - |
