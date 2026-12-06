@@ -216,7 +216,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
   const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["switcher", "Strategy switcher", "Switcher"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
-  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher" };
+  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
 
   // ---------- loading ----------
@@ -616,7 +616,66 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
         : `<p class="empty">No closed trades yet. The 10-year test made about 20 trades a year, so expect one or two a month.</p>`}</section>`;
   }
 
+  // ---------- Scoring: how the strategy switcher scores and ranks picks; the VWAP reclaim score sits behind it ----------
+  const scoreTabs = () => `<div class="chips" role="group" aria-label="Which scoring"><button class="chip" type="button" data-set="sgt:switcher" aria-pressed="${ui.sgt !== "vwap"}">Strategy switcher</button><button class="chip" type="button" data-set="sgt:vwap" aria-pressed="${ui.sgt === "vwap"}">VWAP reclaim</button></div>`;
   function scoring(d) {
+    return ui.sgt === "vwap" ? scoringVwap(d).replace("</header>", "</header>" + scoreTabs()) : scoringSwitcher(d);
+  }
+  function scoringSwitcher(d) {
+    const q = d.switcher, sub = "The strategy switcher scores a stock by the strategy that picked it: what that strategy has made per trade in conditions like today's";
+    if (!q) return header("How picks are scored", sub, d) + scoreTabs() + `<div class="banner sample">No switcher data yet. Its first run is after the next US close.</div>`;
+    const c = q.conditions || {}, parts = q.parts || [], a = q.account, maxNew = q.max_new ?? 3, BAR = 0.5, THIN = 30;
+    const onN = parts.filter((x) => x.on).length, thin = parts.filter((x) => x.on && x.past_trades != null && x.past_trades < THIN).length;
+    const dm = (x) => x ? day(x, { day: "numeric", month: "short" }) : "–";
+    const nice = (n) => cap(String(n || "").replace(/_(long|short)$/, "").replace(/_/g, " "));
+    const side = (x) => String(x || "").startsWith("short") ? `<span class="down">Short</span>` : `<span class="up">Long</span>`;
+    const tier = (t) => t === "main" ? "larger stocks" : t === "small" ? "smaller stocks" : esc(t || "");
+    const stake = a ? Math.round(a.value_gbp * a.stake_pct / 100) : null;
+    const steps = [
+      ["Read the market", `Each evening three conditions are read from the close: the VIX level (now ${esc(c.vix ?? "–")}), the S&P 500 trend (now ${esc(c.spy_trend ?? "–")}) and how hot the market's big movers are (now ${esc(c.movers ?? "–")}).`],
+      ["Score each strategy", `Every strategy gets an expected result per trade for those conditions. It is the strategy's average net result, after fees, spread and borrow, in earlier years when conditions looked the same. Where there were few such trades the figure is pulled towards the strategy's overall average, so a handful of lucky trades cannot carry it.`],
+      ["Switch strategies on or off", `A strategy is on only when its expected result is above +${BAR}% a trade. Today ${onN} of ${parts.length} are on.`],
+      ["Find the signals", `Each strategy that is on checks every stock against its own rule at the close. A stock that passes is a signal, and its score is its strategy's expected result. Stocks picked by the same strategy share the same score.`],
+      ["Rank and pick", `Signals are ranked by score, highest first, one per stock, and never TJX. The top ${maxNew} are fixed as picks at 2:01 PM UK and entered at the US open.`],
+      ["Hold and exit", `Each pick is held for its strategy's fixed holding period, or closed sooner if the strategy has a stop and the loss reaches it. Nothing else closes it.`],
+    ];
+    return header("How picks are scored", sub, d) + scoreTabs() + `
+    <section class="kpis" aria-label="The bar">
+      <div class="card kpi"><span class="lbl">Bar to switch on</span><b class="botc">+${BAR}%</b><small>expected net result per trade</small></div>
+      <div class="card kpi"><span class="lbl">Strategies on</span><b>${onN} of ${parts.length}</b><small>table from the ${dm(q.research_as_of || q.signal_date)} close${q.stale_conditions ? ` · <span class="warn">older table</span>` : ""}</small></div>
+      <div class="card kpi"><span class="lbl">Picks a day</span><b>up to ${maxNew}</b><small>best expected result first</small></div>
+      <div class="card kpi"><span class="lbl">Conditions</span><b style="font-size:20px">VIX ${esc(c.vix ?? "–")}</b><small>S&amp;P trend ${esc(c.spy_trend ?? "–")} · movers ${esc(c.movers ?? "–")}</small></div>
+    </section>
+    <div class="banner sample">Records only. The switcher is being forward-tested from 7 Dec: it places no orders, and the shorts would need a margin account and shares to borrow.</div>
+    <div class="cols">
+      <div class="stack">
+        <section class="card"><div class="ch"><h2>How a pick gets its score</h2><span>${steps.length} steps, once a day</span></div>
+          ${steps.map(([h, t], i) => `<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding-top:14px;border-top:1px solid var(--line-2)">
+            <b class="num botc" style="font-size:15px">${i + 1}</b><h2 style="font-size:15px">${esc(h)}</h2>
+            <span></span><span style="font-size:14px">${t}</span></div>`).join("")}</section>
+      </div>
+      <div class="stack">
+        <section class="card"><div class="ch"><h2>The paper account</h2><span>how picks are sized and charged</span></div>
+          <div class="log">
+            <div><span class="ic up">✓</span><p>${a ? `Assumed to be a margin account of £${Math.round(a.paid_in_gbp).toLocaleString("en-GB")}, started empty at the 4 Dec close, with £250 added on the first trading day of each month from January.` : "The account is not set up."}</p></div>
+            <div><span class="ic up">✓</span><p>${a ? `${a.stake_pct}% of the account per position${stake ? `, about £${stake} now` : ""}, and ${a.max_open} open at most. When all slots are full it passes over new picks.` : ""}</p></div>
+            <div><span class="ic up">✓</span><p>IBKR Tiered fees are charged at the real stake. The $0.35 minimum per order costs about 0.6% a round trip at £100, against 0.17% at the $500 the tests assumed, so small stakes weigh on results until the account grows.</p></div>
+            <div><span class="ic up">✓</span><p>Shorts are charged a borrow fee for every day held: the dearer of the tested flat rate and IBKR's published fee for that stock.</p></div>
+          </div><a href="#switcher" style="font-size:14px">See the account and its positions</a></section>
+        <section class="card"><div class="ch"><h2>What the score does not use yet</h2></div>
+          <div class="log">
+            <div><span class="ic warn">•</span><p>The stock itself. Two stocks picked by the same strategy score the same, and are listed in alphabetical order.</p></div>
+            <div><span class="ic warn">•</span><p>The live price. Each pass logs how far every candidate has moved since its signal close and how that would re-rank the list. It is recorded for testing and does not change the picks.</p></div>
+            <div><span class="ic warn">•</span><p>News. The crawler's reverse-split announcements and insider buys are shown on the Scanner as early notice only.</p></div>
+          </div><a href="#scanner" style="font-size:14px">See today's candidates on the Scanner</a></section>
+      </div>
+    </div>
+    <section class="card"><div class="ch"><h2>Today's score for each strategy</h2><span>${onN} on · ${parts.length - onN} off${thin ? ` · ${thin} on with fewer than ${THIN} past trades` : ""}</span></div>
+      <div class="tw"><table><thead><tr><th>Strategy</th><th>Side</th><th>Now</th><th>Score: expected a trade</th><th>Past trades in these conditions</th><th>Holds for</th></tr></thead><tbody>${parts.map((x) =>
+        `<tr><td>${esc(nice(x.strategy))} <small class="muted">${tier(x.tier)}</small></td><td>${side(x.side)}</td><td>${x.on ? `<span class="up" style="font-weight:600">On</span>` : `<span class="muted">Off</span>`}</td><td class="num ${cls(x.expected_net_pct)}">${x.expected_net_pct != null ? pct(x.expected_net_pct) : `<span class="muted">no history here</span>`}</td><td class="num">${x.past_trades ?? "–"}${x.on && x.past_trades != null && x.past_trades < THIN ? ` <small class="warn">thin</small>` : ""}</td><td style="white-space:nowrap">${swHold(x.settings)}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">None.</td></tr>`}</tbody></table></div>
+      <span class="note">"Thin" marks a strategy that is on with fewer than ${THIN} past trades in today's conditions: its score leans mostly on its overall average. The scores come from tests on earlier years and are not a forecast. The forward test exists to see whether they hold up.</span></section>`;
+  }
+  function scoringVwap(d) {
     const sg = d.scoring;
     if (!sg || !sg.checks?.length) return header("How stocks are scored", "The description appears after the bot's next run.", d) + (sg?.error ? `<div class="banner bad">${esc(sg.error)}</div>` : sg?.note ? `<div class="banner sample">${esc(sg.note)}</div>` : "");
     const live = sg.score_source === "live", lv = liveScan(d), total = sg.total || 100;
