@@ -216,7 +216,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
   const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["switcher", "Strategy switcher", "Switcher"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
-  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on" };
+  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher" };
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
 
   // ---------- loading ----------
@@ -510,7 +510,58 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       <span class="note">From 30 minutes before the open. Pre-market prices are thin and 15 minutes delayed (consolidated) or IEX only; the bot does not trade until the open, and live scores start after the first 15-minute bar.</span></section>`;
   }
 
+  // ---------- Scanner: the strategy switcher leads, the VWAP reclaim list sits behind it (James, 6 Dec 2026) ----------
+  const scanTabs = (d) => `<div class="chips" role="group" aria-label="Which scanner"><button class="chip" type="button" data-set="sct:switcher" aria-pressed="${ui.sct !== "vwap"}">Strategy switcher${d.switcher?.opportunities ? " " + d.switcher.opportunities.length : ""}</button><button class="chip" type="button" data-set="sct:vwap" aria-pressed="${ui.sct === "vwap"}">VWAP reclaim${liveScan(d) ? " " + liveScan(d).live_qualifying : ""}</button></div>`;
   function scanner(d) {
+    return ui.sct === "vwap" ? scannerVwap(d).replace("</header>", "</header>" + scanTabs(d)) : scannerSwitcher(d);
+  }
+  function scannerSwitcher(d) {
+    const q = d.switcher, sub = "Stocks the strategy switcher is lining up · records only, nothing is traded";
+    if (!q) return header("Scanner", sub, d) + scanTabs(d) + `<div class="banner sample">No switcher data yet. Its first run is after the next US close.</div>` + premarketCard(d);
+    const c = q.conditions || {}, parts = (q.parts || []).filter((p) => p.on), ops = q.opportunities || [], picks = q.picks || [];
+    const dm = (x) => x ? day(x, { day: "numeric", month: "short" }) : "–";
+    const nice = (n) => cap(String(n || "").replace(/_(long|short)$/, "").replace(/_/g, " "));
+    const side = (x) => x === "short" ? `<span class="down">Short</span>` : `<span class="up">Long</span>`;
+    const tier = (t) => t === "main" ? "larger stocks" : t === "small" ? "smaller stocks" : esc(t || "");
+    const LOOKS = { squeeze_short_live_rule: "A stock that tripled in 10 days, shorted after 3 days with no new high. Held 10 days.",
+      reverse_split_short: "Short on the day a reverse split takes effect. Distressed companies tend to keep falling and issue more shares.",
+      first_new_high_long: "Buy the first close at a 1-year high after 6 to 12 months without one, on heavy volume.",
+      crash_odds_short: "Each day, short the one in-play stock ($5+) the crash model rates most likely to drop 15% the next day.",
+      ext_volume_gap_fade_short: "Short a stock gapping up 10%+ before the open on extreme out-of-hours volume. The frenzy tends to fade over 1 to 5 days.",
+      extension_short: "Short the next open after a 15%+ day on double volume in a stock already up 50%+ in 20 days.",
+      deadcat_short: "Short the first bounce after a crash day. Relief rallies tend to fade.",
+      gap_hold_long: "Buy a big gap up that closes strong on 3 times normal volume.",
+      new_low_capitulation_long: "Buy the next open after a close at a 1-year low on a 5 to 10%+ drop with 2 to 4 times normal volume.",
+      lottery_short: "Each month, short the stocks with the biggest one-day jump in the past month.",
+      tax_loss_rebound_long: "Buy the year's big losers in the last days of December, when tax-loss selling ends.",
+      buyback_shrink_long: "Buy companies whose share count is shrinking through buybacks.",
+      insider_buyback_book_long: "Buy where insiders and the company itself are buying shares." };
+    const acct = (o) => { const p = picks.find((x) => x.symbol === o.symbol); return !p || p.account == null ? "" : p.account ? " The paper account takes it." : ` The paper account passes: ${esc(p.account_why || "no free slot")}.`; };
+    const stage = (o) => o.stage === "pick" ? [`<span class="up" style="font-weight:600">Signal · pick ${o.rank}</span>`, (q.finalized ? `Entered at the open on ${dm(q.entry_date)}.` : `Enters at the next open if it is still in the top ${q.max_new ?? 3} when picks are fixed at 2:01 PM UK.`) + acct(o)]
+      : o.stage === "signal" ? [`<span class="botc" style="font-weight:600">Signal · over the limit</span>`, `A real signal, but ${q.max_new ?? 3} with a higher expected result came first.`]
+      : [`<span class="warn" style="font-weight:600">Close</span>`, "Would have signalled at the last close with one threshold 25% looser. Watch list only."];
+    const n = (k) => ops.filter((o) => o.stage === k).length;
+    const sig = (p) => (p.candidates || []).length, wide = parts.filter((p) => p.near_wide).length;
+    const src = (p) => p.wired === "bot" || p.wired === "research" ? "" : ` <small class="warn" title="${esc(p.why || "")}">${p.wired === "error" ? "failed tonight" : "not linked yet"}</small>`;
+    return header("Scanner", `${sub} · signals from the ${dm(q.signal_date)} close`, d) + scanTabs(d) + `
+    <section class="kpis" aria-label="Switcher scan">
+      <div class="card kpi"><span class="lbl">Signals</span><b>${n("pick") + n("signal")}</b><small>${n("pick")} pick${n("pick") === 1 ? "" : "s"} · at most ${q.max_new ?? 3} a day</small></div>
+      <div class="card kpi"><span class="lbl">Close to a signal</span><b>${n("near")}</b><small>one threshold 25% looser</small></div>
+      <div class="card kpi"><span class="lbl">Strategies on</span><b>${parts.length} of ${(q.parts || []).length}</b><small><a href="#switcher">see the switcher page</a></small></div>
+      <div class="card kpi"><span class="lbl">Conditions</span><b style="font-size:20px">VIX ${esc(c.vix ?? "–")}</b><small>S&amp;P trend ${esc(c.spy_trend ?? "–")} · movers ${esc(c.movers ?? "–")}${q.stale_conditions ? ` <span class="warn">older research table</span>` : ""}</small></div>
+    </section>
+    <section class="card" aria-label="Switcher opportunities"><div class="ch"><h2>Opportunities</h2><span>${n("pick")} pick${n("pick") === 1 ? "" : "s"} · ${n("signal")} more signal${n("signal") === 1 ? "" : "s"} · ${n("near")} close${q.live_prices ? " · prices up to 15 min old" : ""}</span></div>
+      ${ops.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Side</th><th>Strategy</th><th>Stage</th><th>Expected</th><th>Signal close</th><th>Now</th><th>Since</th><th>What happens next</th></tr></thead><tbody>${ops.map((o) => { const [lab, txt] = stage(o);
+        return `<tr><td class="s">${esc(o.symbol)}</td><td>${side(o.side)}</td><td>${esc(nice(o.strategy))} <small class="muted">${tier(o.tier)}</small></td><td>${lab}</td><td class="num ${cls(o.expected_net_pct)}">${pct(o.expected_net_pct)}</td><td class="num">${o.close != null ? "$" + Number(o.close).toFixed(2) : "–"}</td><td class="num">${o.now != null ? "$" + Number(o.now).toFixed(2) : "–"}</td><td class="num ${cls(o.move_pct)}">${o.move_pct != null ? pct(o.move_pct, 1) : "–"}</td><td style="white-space:normal;min-width:220px">${txt}</td></tr>`; }).join("")}</tbody></table></div>`
+        : `<p class="empty">${q.note ? esc(q.note) : "No strategy that is switched on has a signal or a near miss from the last close."}</p>`}
+      <span class="note">Signals are worked out once a day from the close, so this list changes each evening (about 9:45 PM UK) and picks are fixed at 2:01 PM UK the next day. "Expected" is the strategy's average net result per trade in earlier years when conditions looked like today's. "Close" names come from the research loop's watch list: they are not signals and the looser thresholds are untested.</span></section>
+    <section class="card"><div class="ch"><h2>What each switched-on strategy is looking for</h2><span>${parts.length} on in today's conditions</span></div>
+      ${parts.length ? `<div class="tw"><table><thead><tr><th>Strategy</th><th>Side</th><th>Looks for</th><th>Expected</th><th>Signals</th><th>Close</th></tr></thead><tbody>${parts.map((p) =>
+        `<tr><td>${esc(nice(p.strategy))} <small class="muted">${tier(p.tier)}</small>${src(p)}</td><td>${side(String(p.side || "").startsWith("short") ? "short" : "buy")}</td><td style="white-space:normal;min-width:260px">${esc(LOOKS[p.strategy] || p.idea || "–")}</td><td class="num ${cls(p.expected_net_pct)}">${pct(p.expected_net_pct)}</td><td class="num">${p.wired === "bot" || p.wired === "research" ? sig(p) : "–"}</td><td class="num">${p.near_wide ? `<span class="muted" title="The looser test matched nearly every stock, so it says nothing">too wide</span>` : p.near ? p.near.length : "–"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No strategy is switched on in today's conditions.</p>`}
+      <span class="note">"Not linked yet" strategies are switched on but the bot cannot produce their signals yet, so they add nothing here.${wide ? ` ${wide} watch list${wide === 1 ? " was" : "s were"} left out because the looser test matched nearly every stock.` : ""} The pre-market gappers below feed the gap-fade strategy once it is linked.</span></section>
+    ${premarketCard(d)}`;
+  }
+  function scannerVwap(d) {
     const lv = liveScan(d);
     if (lv) return scannerLive(d, lv);
     const sc = d.scores, out = outcomes(d);

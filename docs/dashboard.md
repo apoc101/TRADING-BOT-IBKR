@@ -70,7 +70,13 @@ exists and falls back to the evening `scores.csv` when it does not.
 - **Current opportunities** (top of Overview and Scanner): the stocks closest to a buy, in the bot's own
   order. Buy signal, Armed (dropped, waiting to close back above VWAP), Just short (dropped, score
   within 10 of the bar), Nearing (within 1 point of the drop).
-- **Scanner**: every scanned stock with filter chips, live score and its change since last night.
+- **Scanner, strategy switcher tab** (opens first; James, 6 Dec 2026: the switcher leads, VWAP sits behind it):
+  the switcher's picks for the next open, its other signals beyond the three-a-day limit, and the research
+  loop's watch list (`near` in `autolab/switch_today.json`: stocks that would have signalled with one threshold
+  25% looser; a list of 25 names means the looser test matched nearly everything and is left out). Prices show the
+  move since the signal close. A second table says in plain words what each switched-on strategy looks for.
+  Records only. The **VWAP reclaim** tab holds the earlier scanner unchanged.
+- **Scanner, VWAP reclaim tab**: every scanned stock with filter chips, live score and its change since last night.
 - Which score gates a buy comes from `strategy.score_source` in `config/paper.yaml` (`live` or `evening`).
 
 ## The Scoring page

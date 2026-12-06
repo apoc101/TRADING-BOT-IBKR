@@ -2,6 +2,7 @@
 3 recorded picks a day (never orders), fixed in the pre-market pass and scored with the research simulator."""
 import json
 
+import numpy as np
 import pandas as pd
 
 from tradebot.pipeline import registry, setups, shadow, switcher
@@ -336,3 +337,32 @@ def test_account_charges_fees_at_its_real_stake(tmp_path):
     assert out["status"][0] == "closed" and 0.3 < extra < 0.6                      # about 0.6% at £100 less 0.17% already charged
     a = switcher.account(out, [], "2026-12-08")
     assert abs(a["since_start_gbp"] - 100 * (float(out["net_pct"][0]) - extra) / 100) < 0.01
+
+
+def test_scanner_opportunities_list_picks_then_spare_signals_then_the_watch_list():
+    cf = {"signal_date": "2026-12-04", "parts": _parts(("a", "main"), ("off", "main")), "near_close": {"N1": 12.5},
+          "candidates": [dict(_cand("a", "main", s), close=10.0) for s in ("X1", "X2", "X3", "X4")]}
+    rows = [dict(_row("a", "main", "short", True, 0.03), near=["N2", "X1", "TJX"]),
+            dict(_row("b", "main", "long", True, 0.08), near=["N1"]),
+            dict(_row("off", "main", "short", False, 0.2), near=["N9"]),
+            dict(_row("wide", "main", "short", True, 0.05), near=[f"W{i}" for i in range(switcher.NEAR_WIDE)])]
+    s = switcher.choose(cf, _switch("2026-12-04", rows), RULES)
+    got = [(o["symbol"], o["stage"], o["rank"]) for o in s["opportunities"]]
+    assert got == [("X1", "pick", 1), ("X2", "pick", 2), ("X3", "pick", 3), ("X4", "signal", None),
+                   ("N1", "near", None), ("N2", "near", None)]          # a part that is off, TJX, a held signal: never listed
+    near = {o["symbol"]: o for o in s["opportunities"] if o["stage"] == "near"}
+    assert near["N1"]["side"] == "buy" and near["N1"]["close"] == 12.5 and near["N2"]["side"] == "short"
+    parts = {p["strategy"]: p for p in s["parts"]}
+    assert parts["wide"]["near_wide"] is True and parts["wide"]["near"] is None      # a cut-off list of everything is dropped
+    assert [p["symbol"] for p in s["picks"]] == ["X1", "X2", "X3"]                    # the watch list never becomes a pick
+    stale = switcher.choose(cf, _switch("2026-12-03", rows), RULES)                   # an older research file: no watch list
+    assert all(o["stage"] != "near" for o in stale["opportunities"])
+
+
+def test_near_closes_reads_the_last_close_and_skips_unknown_or_wide_lists():
+    class M:
+        cols, T = ["AAA", "BBB"], 2
+        c = np.array([[1.0, 2.0], [3.0, np.nan]])
+    sw = {"strategies": [{"near": ["AAA", "BBB", "ZZZ"]}, {"near": None}, {"near": [str(i) for i in range(switcher.NEAR_WIDE)]}]}
+    assert switcher.near_closes(M, sw) == {"AAA": 3.0}
+    assert switcher.near_closes(M, {"strategies": [{"signals": ["AAA"], "near": None}]}) == {"AAA": 3.0}

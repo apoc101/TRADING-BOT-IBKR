@@ -562,6 +562,14 @@ def switcher_block(state: Path, live: bool = True) -> dict | None:
                     from tradebot.pipeline import switcher
                     b["acct_now_pct"] = round(switcher._acct_pct(b.get("side"), b["now_pct"], b.get("start_open_pct")), 2)
         r["live_prices"] = bool(px)
+        opps = r.get("opportunities") or []
+        ox = latest_prices(sorted({o["symbol"] for o in opps})) if live and opps else {}
+        for o in opps:                                          # the Scanner: how far each has moved since the signal close
+            p, c = ox.get(o["symbol"]), o.get("close")
+            if p:
+                o["now"] = round(float(p), 4)
+                if c:
+                    o["move_pct"] = round((p / c - 1) * 100, 2)
     except Exception:  # noqa: BLE001 - the dashboard must never break on this
         pass
     return clean(r)

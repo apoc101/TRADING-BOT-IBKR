@@ -39,6 +39,7 @@ LONG_DAYS = 700                 # calendar days of history: the 1-year-high idea
 MIN_DOLLAR_VOL, MIN_PRICE = 1e6, 3.0      # the loosest universe any part uses (reverse split: $1m+/day, $3+)
 FUTURE_DAYS = 45                # session dates added ahead, so month-end and year-end ideas know the calendar
 MAX_AGE_DAYS = 5                # candidates older than this are never finalised
+NEAR_WIDE = 25                     # the research loop cuts its watch lists at 25 names: a full list means "nearly everything"
 COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expected_net_pct", "cell", "source",
         "easy_to_borrow", "borrow_per_year", "status", "entry_date", "days", "gross_pct", "net_pct", "scored_on",
         "account", "stake_gbp", "start_open_pct", "fee_extra_pct"]
@@ -211,6 +212,7 @@ def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None,
         st = {"strategy": name, "tier": tier, "side": row.get("side"), "wired": "bot", "why": None, "candidates": []}
         parts.append(st)
         fam = shadow.family("autolab", name)
+        st["idea"] = getattr(fam, "idea", None)                 # the research loop's one-line description, for the Scanner
         if name in NOT_WIRED or fam is None or getattr(fam, "signal", None) is None:
             st["wired"] = "not wired"
             st["why"] = NOT_WIRED.get(name) or ("research code is not on main yet" if fam is None else "uses its own simulator")
@@ -249,6 +251,21 @@ def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None,
     return cands, parts, chain
 
 
+def near_closes(mkt, sw: dict) -> dict:
+    """Last close of each stock on the research loop's watch lists (`near`) and signal lists, so the Scanner can show
+    its move since."""
+    col = {str(c): i for i, c in enumerate(mkt.cols)}
+    out = {}
+    for row in sw.get("strategies") or []:
+        near, sigs = row.get("near"), row.get("signals")
+        names = (near if isinstance(near, list) and len(near) < NEAR_WIDE else []) + (sigs if isinstance(sigs, list) else [])
+        for sym in map(str, names):
+            v = float(mkt.c[mkt.T - 1, col[sym]]) if sym in col else float("nan")
+            if np.isfinite(v):
+                out[sym] = round(v, 4)
+    return out
+
+
 # ---------- choosing the day's picks ----------
 def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
     """Candidates from parts that are on, ranked by expected net, one per stock, top N.
@@ -274,6 +291,12 @@ def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
         st.update(on=bool(row.get("on")), expected_net_pct=None if exp is None else round(100 * float(exp), 2),
                   past_trades=row.get("past_trades_in_these_conditions"), settings=row.get("settings"))
         theirs = row.get("signals") if fresh and isinstance(row.get("signals"), list) else None
+        near = row.get("near") if fresh and isinstance(row.get("near"), list) else None
+        st["near"], st["near_wide"] = None, False
+        if near is not None and len(near) >= NEAR_WIDE:         # a cut-off slice of the whole market is not a watch list
+            st["near_wide"] = True
+        elif near is not None:
+            st["near"] = sorted({str(x) for x in near})
         if st["wired"] == "bot":
             mine = [c for c in cand_file["candidates"] if (c["strategy"], c["tier"]) == key]
             if theirs is not None:
@@ -295,16 +318,34 @@ def choose(cand_file: dict, sw: dict | None, rules: dict) -> dict:
                       "source": "research" if st["wired"] == "research" else "bot"} for c in mine]
     out["agreement"] = None if not checked else {"parts_checked": checked, "same": int(same)}
     pool.sort(key=lambda c: (-c["expected_net_pct"], c["strategy"], c["tier"], c["symbol"]))
-    seen = set()
+    seen, opps = set(), []
+    closes = cand_file.get("near_close") or {}
     for c in pool:
         if c["symbol"] in seen:
             continue
         seen.add(c["symbol"])
         why = decide.excluded(c["symbol"], rules)
+        o = {k: c.get(k) for k in ("symbol", "side", "strategy", "tier", "expected_net_pct", "close")}
+        o["close"] = o["close"] if o["close"] is not None else closes.get(c["symbol"])
         if why:
             out["skipped"].append({**c, "why": why})
-        elif len(out["picks"]) < out["max_new"]:
+            continue
+        if len(out["picks"]) < out["max_new"]:
             out["picks"].append({**c, "rank": len(out["picks"]) + 1})
+            opps.append({**o, "stage": "pick", "rank": len(out["picks"])})
+        else:
+            opps.append({**o, "stage": "signal", "rank": None})   # a real signal, beyond the daily limit
+    for st in sorted((x for x in out["parts"] if x["on"] and x["expected_net_pct"] is not None and x.get("near")),
+                     key=lambda x: (-x["expected_net_pct"], x["strategy"], x["tier"])):
+        for sym in st["near"]:
+            if sym in seen or decide.excluded(sym, rules):
+                continue
+            seen.add(sym)
+            opps.append({"symbol": sym, "side": "short" if str(st.get("side")).startswith("short") else "buy",
+                         "strategy": st["strategy"], "tier": st["tier"], "expected_net_pct": st["expected_net_pct"],
+                         "close": closes.get(sym), "stage": "near", "rank": None})
+    out["opportunities"] = opps
+    out["near_rule"] = sw.get("near_rule")
     out["parts"].sort(key=lambda s: (not s["on"], -(s["expected_net_pct"] if s["expected_net_pct"] is not None else -1e9)))
     return out
 
@@ -606,8 +647,17 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
             prev = json.loads((state / "shadow" / "switch.json").read_text())
         except (OSError, ValueError):
             pass
-        return _write(state, {k: v for k, v in prev.items() if k not in ("record", "updated", "book")} or {"picks": [], "parts": []},
-                      led, now, book=book, book_as_of=day)
+        sel = {k: v for k, v in prev.items() if k not in ("record", "updated", "book")} or {"picks": [], "parts": []}
+        if not prev.get("finalized"):                           # picks not fixed yet: show them against the newest research
+            try:                                                # table and watch list, as the 2:01 PM UK step will
+                cand_file = json.loads((state / "shadow" / "switch_candidates.json").read_text())
+                if cand_file.get("signal_date") == day:
+                    cand_file["near_close"] = near_closes(mkt, sw)
+                    (state / "shadow" / "switch_candidates.json").write_text(json.dumps(cand_file, indent=1, default=str))
+                    sel = {**sel, **choose(cand_file, sw, load_rulebook())}
+            except (OSError, ValueError):
+                pass
+        return _write(state, sel, led, now, book=book, book_as_of=day)
     mkt_cal = shadow.market(with_future(p, calendar(now)), funds or set())
     today_idx = mkt.T - 1
     if today_idx + 1 >= mkt_cal.T:
@@ -618,7 +668,7 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
     failed = {f"{x['strategy']}|{x['tier']}" for x in parts if x["wired"] == "error"}
     (state / "shadow" / "switch_chain.json").write_text(json.dumps({k: v for k, v in chain.items() if k not in failed}, indent=0, sort_keys=True))
     cand_file = {"signal_date": day, "for_session": str(mkt_cal.dates[today_idx + 1].date()), "made": now.isoformat(),
-                 "candidates": cands, "parts": parts}
+                 "candidates": cands, "parts": parts, "near_close": near_closes(mkt, sw)}
     (state / "shadow" / "switch_candidates.json").write_text(json.dumps(cand_file, indent=1, default=str))
     return _write(state, choose(cand_file, sw, load_rulebook()), led, now, finalized=False, book=book, book_as_of=day)
 
