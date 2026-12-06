@@ -745,3 +745,17 @@ def test_provisional_picks_show_the_real_fee_and_what_the_account_would_do():
     assert a["ibkr_fee_pct"] == 737.0 and a["borrow_source"] == "crawler" and a["borrow_warning"].startswith("borrow fee too high")
     assert b["borrowable"] is False and "no shares" in b["borrow_warning"] and b["borrow_source"] == "nightly"
     assert "ibkr_fee_pct" not in c and "account" not in a                      # nothing is decided before 2:01 PM
+
+
+def test_benchmark_pays_the_real_borrow_fee_when_ibkr_shows_one(tmp_path, monkeypatch):
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"].update(carry_in=False, require_borrow=True)
+    f = tmp_path / "start.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
+    sw = {"as_of": "2026-12-04", "benchmark": {"strategy": "crash_odds_short", "tier": "small", "signals": ["DEAR"],
+                                               "settings": {"hold": 5}, "borrow_flat_per_year": 0.5, "max_new_trades_a_day": 1}}
+    table = {"as_of": "2026-12-05", "ibkr": {"DEAR": [737.0, 3000]}, "live": {"DEAR": "2026-12-07T13:20:00Z"}}
+    assert switcher.bench_finalize(tmp_path, sw, "2026-12-04", pd.Timestamp("2026-12-07").date(), table) == 1
+    row = pd.read_csv(tmp_path / "shadow" / "benchmark_setups.csv").iloc[0]
+    assert row["borrow_per_year"] == 7.37 and row["borrow_source"] == "crawler" and bool(row["account"]) is True

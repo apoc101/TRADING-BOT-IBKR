@@ -1024,7 +1024,9 @@ def bench_finalize(state: Path, sw: dict | None, sig_day: str, today, table: dic
             why = "already holds this stock" if sym in held else "all slots are full"
         rows.append({"signal_date": sig_day, "rank": i + 1, "symbol": sym, "side": "short", "part": b.get("strategy", "crash_odds_short"),
                      "tier": b.get("tier", "small"), "params": json.dumps(p), "source": "benchmark",
-                     "borrow_per_year": b.get("borrow_flat_per_year"), "status": "open", "account": taken,
+                     # the benchmark's own rule: the dearer of the flat rate and the stock's fee (IBKR's, when the list shows one)
+                     "borrow_per_year": max(float(b.get("borrow_flat_per_year") or 0), float(ev.get("ibkr_fee_pct") or 0) / 100) or None,
+                     "status": "open", "account": taken,
                      "stake_gbp": round(acct["value_gbp"] * acct["stake_pct"] / 100, 2) if taken and acct else None,
                      "shortable": ev.get("shortable"), "easy_to_borrow": ev.get("easy_to_borrow"), "ibkr_available": ev.get("ibkr_available"),
                      "ibkr_fee_pct": ev.get("ibkr_fee_pct"), "borrowable": ev.get("borrowable"), "account_why": why, "late": late or None,
