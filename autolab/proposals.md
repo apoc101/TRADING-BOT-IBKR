@@ -9,3 +9,4 @@ PROPOSE = passed every gate including the locked final year. WATCH = passed ever
 | strategy_switch_v2 | main | PROPOSE | 2474 | +2.28% | -0.46% | 0.96 | +0.52% | - |
 | strategy_switch_book | small | PROPOSE | 2612 | +2.27% | -0.32% | 0.95 | +0.40% | - |
 | strategy_switch_v2 | small | PROPOSE | 2474 | +2.28% | -0.44% | 0.96 | +0.52% | - |
+| strategy_switch_v5 | main | PROPOSE | 2612 | +2.32% | -0.32% | 0.98 | +0.61% | - |

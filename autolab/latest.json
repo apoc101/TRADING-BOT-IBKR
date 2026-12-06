@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-06",
- "headline": "RESEARCH: 5 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE)",
+ "headline": "RESEARCH: 6 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 100,
-  "loop_variants": 1682
+  "loop_ideas": 101,
+  "loop_variants": 1684
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,100 +20,12 @@
  },
  "round": [
   {
-   "family": "crash_odds_more_short",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 212,
-   "oos_net": 0.08598018142979266,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "strategy_switch_book",
-   "tier": "small",
+   "family": "strategy_switch_v5",
+   "tier": "main",
    "verdict": "PROPOSE",
    "oos_trades": 2612,
-   "oos_net": 0.022721018862595567,
+   "oos_net": 0.023214970227214585,
    "failed_at": null
-  },
-  {
-   "family": "strategy_switch_v2",
-   "tier": "small",
-   "verdict": "PROPOSE",
-   "oos_trades": 2474,
-   "oos_net": 0.022779243525966716,
-   "failed_at": null
-  },
-  {
-   "family": "strategy_switch_v3",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 1605,
-   "oos_net": 0.027255056582950094,
-   "failed_at": "could be luck (deflated Sharpe)"
-  },
-  {
-   "family": "earn_gapdown_rebound_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 3417,
-   "oos_net": -0.0073989480409152415,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "earn_gapdown_rebound_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 953,
-   "oos_net": -0.011275663808066792,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "restatement_short",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 30,
-   "oos_net": 0.01968597685102574,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "restatement_short",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 51,
-   "oos_net": -0.03990829889097965,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "exec_exit_short",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 279,
-   "oos_net": -0.018627175986766775,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "exec_exit_short",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 187,
-   "oos_net": -0.01447346026049581,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "strategy_switch_v4",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 2410,
-   "oos_net": 0.019821085788178816,
-   "failed_at": "could be luck (deflated Sharpe)"
-  },
-  {
-   "family": "crash_odds_short_v2",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 303,
-   "oos_net": 0.057573300216196825,
-   "failed_at": "could be luck (deflated Sharpe)"
   }
  ],
  "proposals": [
@@ -518,6 +430,88 @@
     "2025": [
      583,
      0.02476753057747768
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v5",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec 17:00: 'does it take market conditions into account when selling?' v1 uses conditions only to open trades; each then runs its fixed hold. v5 = v1 plus a condition-aware exit, stated before the run: close an open trade at the close of the first later day whose market condition (VIX band, S&P trend, movers) switches its strategy off, either always ('all') or only if the trade is losing then ('losing'). Reason: a strategy that only pays in some conditions should not be held through the ones where it loses. Max 3 trades a day. One idea; shorts need margin.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    }
+   },
+   "oos_trades": 2612,
+   "oos_net": 0.023214970227214585,
+   "random_net": -0.003211671389873008,
+   "dsr": 0.9845419576367372,
+   "account": {
+    "per_year": 0.3738965169420694,
+    "per_week": 0.006127366666734968,
+    "worst_fall": -0.7269211345781715,
+    "taken": 288
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "trades": 577,
+    "net": 0.0303805587311553,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     530,
+     0.006617251772507846
+    ],
+    "2022": [
+     511,
+     0.014734959418835288
+    ],
+    "2023": [
+     441,
+     0.03020966461241615
+    ],
+    "2024": [
+     547,
+     0.032443687804959535
+    ],
+    "2025": [
+     583,
+     0.031786681316710315
     ]
    }
   }
