@@ -60,6 +60,20 @@ def _memo(mkt, key, fn):
     return _cache[k]
 
 
+def clear_cache(keep_borrow: bool = False):
+    """Free memoised whole-panel arrays between stages of a round (rounds were OOM-killed at ~14 GB on 5 Dec).
+    keep_borrow keeps the borrow model's panel features (~1 GB float32), which take minutes to rebuild."""
+    import gc
+    _cache.clear()
+    if not keep_borrow:
+        try:
+            import borrow_est
+            borrow_est.release()
+        except Exception:
+            pass
+    gc.collect()
+
+
 def tier_mask(mkt, tier):
     return mkt.main if tier == "main" else mkt.small
 
@@ -360,6 +374,15 @@ def s_dilution(mkt, tier, grow, k):
     return _top_k(score, _month_ends(mkt), tier_mask(mkt, tier), k)
 
 
+def s_inplay_crash(mkt, tier, k):
+    """Each day, the k in-play names with the lowest walk-forward direction score (most crash-prone), among $5+
+    stocks in the tier (inplay.py; movers lab model refitted walk-forward)."""
+    import inplay
+    sc = _memo(mkt, "inplay_score", lambda: inplay.score_matrix(mkt))
+    elig = (mkt.main if tier == "main" else (mkt.main | mkt.small)) & (np.nan_to_num(mkt.rc) >= 5) & np.isfinite(sc)
+    return _top_k(-sc, np.arange(mkt.T), elig, k)
+
+
 def _age(mkt):
     """Trading days since a stock's first bar (NaN if it was listed before the data starts)."""
     def f():
@@ -568,6 +591,263 @@ def follow_through(mkt):
     return _memo(mkt, "follow_through", f)
 
 
+def follow_oc(mkt):
+    """Follow-through gauge known at the close of day t (idea W2026-12-04-1, open-to-close version): the average
+    open-to-close return, on the next session, of liquid stocks that rose 10%+ in a day, over the last 5 sessions."""
+    def f():
+        liquid = (mkt.main | mkt.small)
+        dr = day_ret(mkt)
+        oc = mkt.c / mkt.o - 1
+        prev = np.vstack([np.zeros((1, mkt.N), bool), (liquid & (dr >= 0.10))[:-1]])   # moved 10%+ the day before
+        daily = pd.Series(np.nanmean(np.where(prev & np.isfinite(oc), oc, np.nan), axis=1))
+        return daily.rolling(5, min_periods=3).mean().to_numpy()                       # includes today's close
+    return _memo(mkt, "follow_oc", f)
+
+
+def s_follow_long(mkt, tier, thr):
+    """Today's 10%+ up movers, bought at the next open only while recent movers have been following through."""
+    g = follow_oc(mkt)
+    on = np.nan_to_num(g, nan=-1.0) > thr
+    return tier_mask(mkt, tier) & (np.nan_to_num(day_ret(mkt)) >= 0.10) & on[:, None]
+
+
+def theme_neighbours(mkt, k=10, look=120):
+    """Per month: for each liquid stock, its k most correlated stocks over the last `look` daily returns
+    (price-only stand-in for a theme). Built at each month end, used for the next month."""
+    def f():
+        r = mkt.c[1:] / mkt.c[:-1] - 1
+        r = np.vstack([np.full((1, mkt.N), np.nan), r])
+        liquid = mkt.main | mkt.small
+        ends = np.flatnonzero(np.diff(mkt.dates.month.to_numpy()) != 0)   # last day of each month
+        out = {}
+        for m in ends:
+            if m < look:
+                continue
+            u = np.flatnonzero(liquid[m])
+            R = r[m - look + 1:m + 1][:, u]
+            ok = np.isfinite(R).sum(0) >= look * 0.85
+            u, R = u[ok], np.nan_to_num(R[:, ok])
+            if len(u) < 50:
+                continue
+            Z = (R - R.mean(0)) / (R.std(0) + 1e-12)
+            C = (Z.T @ Z) / look
+            np.fill_diagonal(C, -np.inf)
+            nb = np.argpartition(-C, k, axis=1)[:, :k]
+            out[int(m)] = (u, u[nb])
+        return out
+    return _memo(mkt, ("theme_nb", k, look), f)
+
+
+def s_theme_laggard(mkt, tier, hit):
+    """Buy a stock that has NOT moved 10% in the last 2 days when `hit`+ of its 10 most correlated stocks have."""
+    nbm = theme_neighbours(mkt)
+    dr = np.nan_to_num(day_ret(mkt))
+    liquid = mkt.main | mkt.small
+    mv = liquid & (dr >= 0.10)
+    mv2 = mv | np.vstack([np.zeros((1, mkt.N), bool), mv[:-1]])
+    sig = np.zeros((mkt.T, mkt.N), bool)
+    ends = sorted(nbm)
+    for a, b in zip(ends, ends[1:] + [mkt.T - 1]):
+        u, nb = nbm[a]
+        for t in range(a + 1, b + 1):
+            hits = mv2[t][nb].sum(1)
+            pick = u[(hits >= hit) & ~mv2[t, u]]
+            sig[t, pick] = True
+    return sig & tier_mask(mkt, tier)
+
+
+def short_interest_panel(mkt):
+    """FINRA short interest on the day it became public (settlement + 8 business days), as [T, N] arrays:
+    si_pct (short interest / SEC shares), dtc (days to cover), chg (si / previous report's si - 1) and
+    new (True on the publication day). Data from 2018 (research-data finra/, tradebot.data.shortdata)."""
+    def f():
+        import borrow_est
+        _, cbase = borrow_est._movers()              # also puts the repo's src/ on sys.path
+        from tradebot.data import shortdata
+        si = shortdata.short_interest(refresh=False)
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        si = si[si.symbol.isin(col) & si.short_interest.notna()].sort_values(["symbol", "public_date"]).copy()
+        si["prev"] = si.groupby("symbol").short_interest.shift(1)
+        d = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(d, si.public_date.values.astype("datetime64[D]"))
+        ok = ti < mkt.T
+        si, ti = si[ok], ti[ok]
+        ni = si.symbol.map(col).to_numpy()
+        T, N = mkt.T, mkt.N
+        raw_si, dtc, chg = (np.full((T, N), np.nan) for _ in range(3))
+        new = np.zeros((T, N), bool)
+        raw_si[ti, ni] = si.short_interest.to_numpy()
+        dtc[ti, ni] = np.where(si.days_to_cover < 900, si.days_to_cover, np.nan)
+        chg[ti, ni] = (si.short_interest / si.prev - 1).to_numpy()
+        new[ti, ni] = True
+        ff = lambda a: pd.DataFrame(a).ffill(limit=25).to_numpy()
+        S = cbase.shares_matrix(mkt.dates, np.asarray(mkt.cols))
+        si_pct = ff(raw_si) / S
+        return {"si_pct": np.where(np.isfinite(si_pct) & (si_pct < 2), si_pct, np.nan), "dtc": ff(dtc),
+                "chg": chg, "new": new}
+    return _memo(mkt, "short_interest", f)
+
+
+def s_si_cover_long(mkt, tier, min_si, drop, k):
+    """On each stock's short-interest publication day: it was heavily shorted (si/shares >= min_si on the previous
+    report) and short interest has fallen by `drop`+ since; buy the k biggest drops that day (shorts are covering)."""
+    sp = short_interest_panel(mkt)
+    prev_pct = np.vstack([np.full((1, mkt.N), np.nan), sp["si_pct"][:-1]])     # level before today's report
+    cand = sp["new"] & (np.nan_to_num(prev_pct) >= min_si) & (np.nan_to_num(sp["chg"], nan=0) <= -drop)
+    cand &= tier_mask(mkt, tier)
+    rows = np.flatnonzero(cand.any(1))
+    return _top_k(-np.nan_to_num(sp["chg"], nan=0), rows, cand, k)
+
+
+def s_dtc_short(mkt, tier, min_dtc, k):
+    """On publication days, short the k stocks with the most days to cover (>= min_dtc): crowded shorts keep
+    underperforming (Hong, Li, Ni, Scheinkman, Yan 2015)."""
+    sp = short_interest_panel(mkt)
+    cand = sp["new"] & (np.nan_to_num(sp["dtc"]) >= min_dtc) & tier_mask(mkt, tier)
+    rows = np.flatnonzero(cand.any(1))
+    return _top_k(np.nan_to_num(sp["dtc"]), rows, cand, k)
+
+
+def s_russell_climbers(mkt, tier, k):
+    """About 20 sessions before the last Friday of June (Russell reconstitution), buy the k small-tier stocks with
+    the biggest 12-month gain (likely index additions that face forced buying)."""
+    c = mkt.c
+    r12 = np.full_like(c, np.nan); r12[250:] = c[250:] / c[:-250] - 1
+    sig = np.zeros((mkt.T, mkt.N), bool)
+    dates = mkt.dates
+    for y in sorted(set(dates.year)):
+        june = np.flatnonzero((dates.year == y) & (dates.month == 6) & (dates.dayofweek == 4))
+        if len(june) == 0:
+            continue
+        t = june[-1] - 20
+        if t < 250:
+            continue
+        m = tier_mask(mkt, tier)[t] & np.isfinite(r12[t])
+        sc = np.where(m, r12[t], -np.inf)
+        pick = np.argsort(-sc)[:k]
+        sig[t, pick[np.isfinite(sc[pick])]] = True
+    return sig
+
+
+def filings_8k(mkt, pattern):
+    """[T, N] bool: an 8-K with an item matching `pattern` became known by the close of day t (accepted before
+    16:00 New York counts that day, later counts the next session). EDGAR acceptance times are UTC."""
+    def f():
+        d = _sec_dir()
+        k = pd.read_csv(d / "sec_8k.csv.gz", usecols=["ticker", "accepted", "items"])
+        k = k[k["items"].astype(str).str.contains(pattern, regex=True)]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        k = k[k.ticker.isin(col)]
+        ts = pd.to_datetime(k.accepted, errors="coerce").dt.tz_localize("UTC").dt.tz_convert("America/New_York")
+        day = ts.dt.normalize().dt.tz_localize(None) + pd.to_timedelta((ts.dt.hour >= 16).astype(int), unit="D")
+        ok = day.notna()
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, day[ok].values.astype("datetime64[D]"))
+        ni = k.ticker[ok].map(col).to_numpy()
+        keep = ti < mkt.T
+        out = np.zeros((mkt.T, mkt.N), bool)
+        out[ti[keep], ni[keep]] = True
+        return out
+    return _memo(mkt, ("8k", pattern), f)
+
+
+def s_spike_raise(mkt, tier, items, runup):
+    """Up `runup`+ over the 5 sessions to day t-1 or t, and an 8-K for unregistered sales / an underwriting-type
+    agreement known by today's close: short the next open (companies sell stock into spikes)."""
+    pat = r"3\.02" if items == "3.02" else r"3\.02|1\.01"
+    ev = filings_8k(mkt, pat)
+    c = mkt.c
+    r5 = np.full_like(c, np.nan); r5[5:] = c[5:] / c[:-5] - 1
+    r5p = np.vstack([np.full((1, mkt.N), np.nan), r5[:-1]])
+    spike = (np.nan_to_num(r5) >= runup) | (np.nan_to_num(r5p) >= runup)
+    return ev & spike & tier_mask(mkt, tier)
+
+
+def short_ratio_panel(mkt):
+    """FINRA Reg SHO daily short volume / total volume as [T, N] (2018 on), with 5- and 60-day averages."""
+    def f():
+        import borrow_est
+        borrow_est._movers()
+        from tradebot.data import shortdata
+        sv = shortdata.short_volume(2018)
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        sv = sv[sv.symbol.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(sv.date).values.astype("datetime64[D]"))
+        match = (ti < mkt.T)
+        ti, sv = ti[match], sv[match]
+        match = dd[ti] == pd.to_datetime(sv.date).values.astype("datetime64[D]")
+        R = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        R[ti[match], sv.symbol[match].map(col).to_numpy()] = sv.short_ratio[match].to_numpy("float32")
+        df = pd.DataFrame(R)
+        r5 = df.rolling(5, min_periods=3).mean().to_numpy("float32")
+        r60 = df.rolling(60, min_periods=40).mean().to_numpy("float32")
+        return r5, r60
+    return _memo(mkt, "short_ratio", f)
+
+
+def s_short_ratio_low(mkt, tier, k):
+    """Each week's first session: buy the k stocks whose off-exchange short-sale share of volume over the last
+    5 days fell furthest below its own 60-day norm (short sellers stepping away)."""
+    r5, r60 = short_ratio_panel(mkt)
+    ab = (r5 - r60).astype("float64")
+    wk = mkt.dates.to_period("W").to_numpy()
+    first = np.flatnonzero(np.r_[True, wk[1:] != wk[:-1]])
+    mask = tier_mask(mkt, tier) & np.isfinite(ab)
+    return _top_k(-ab, first, mask, k)
+
+
+def s_insider_cluster(mkt, tier, n, window):
+    """n+ open-market insider purchase filings (Form 4, excluding 10b5-1 plans) in `window` sessions; signal the
+    session after the filing that completes the cluster (filings land late, so wait a day)."""
+    def build():
+        d = _sec_dir()
+        ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "filings", "plan_10b5_1"])
+        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        F = np.zeros((mkt.T, mkt.N), dtype="float32")
+        np.add.at(F, (ti[keep], ins.ticker[keep].map(col).to_numpy()), ins.filings[keep].to_numpy("float32"))
+        return F
+    F = _memo(mkt, "insider_buy_filings", build)
+    roll = pd.DataFrame(F).rolling(window, min_periods=1).sum().to_numpy()
+    prev = np.vstack([np.zeros((1, mkt.N)), roll[:-1]])
+    return tier_mask(mkt, tier) & (roll >= n) & (prev < n) & (F > 0)
+
+
+def s_rsplit_weak_mkt(mkt, tier, f):
+    """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
+    20-day average (weak tape: distressed issuers get no bid)."""
+    j = int(np.flatnonzero(np.asarray(mkt.cols) == "SPY")[0])
+    spy = pd.Series(mkt.c[:, j])
+    weak = (spy < spy.rolling(20).mean()).to_numpy()
+    return s_reverse_split(mkt, tier, f) & weak[:, None]
+
+
+class SwitchBook(Family):
+    """Strategy switcher book (switchbook.py): 24 already-gated long and short parts, each switched on only in the
+    market bands where it paid on EARLIER years (shrunk band averages), max trades a day, one idea."""
+
+    def rule(self, tier, p):
+        return Rule(side=1, hold=10, stop=None, target=None, slip=SLIP[tier], borrow=0.0)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        import switchbook
+        df = switchbook.book(mkt, p["thr"], tuple(p["layers"].split("+")), p["max_day"],
+                             score=p.get("score", "mean"), gate=p.get("gate", False))
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        import switchbook
+        return switchbook.random_for(mkt, grp, draws)
+
+
 class FadeBook(Family):
     """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
     extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
@@ -609,6 +889,327 @@ class FadeBook(Family):
     def random(self, mkt, tier, grp, p, draws):
         from controls import random_benchmark
         return random_benchmark(mkt, grp, self.rule(tier, p), tier_mask(mkt, tier), draws)
+
+
+# ---------- 5 Dec evening: books and re-referees (audit recommendations James approved) ----------
+def _sec_dir():
+    """SEC data from the pipeline thread's research-data branch (sec/*.csv.gz), extracted once into the cache."""
+    import subprocess
+    from pathlib import Path
+    from data import CACHE
+    d = CACHE / "sec"
+    names = ("insider", "sec_8k", "shares", "tickers", "tickers_old")
+    if not all((d / f"{n}.csv.gz").exists() for n in names):
+        d.mkdir(parents=True, exist_ok=True)
+        repo = Path(__file__).resolve().parents[2]
+        subprocess.run(["git", "-C", str(repo), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=300)
+        for n in names:
+            raw = subprocess.run(["git", "-C", str(repo), "show", f"origin/research-data:sec/{n}.csv.gz"],
+                                 capture_output=True, timeout=300, check=True).stdout
+            (d / f"{n}.csv.gz").write_bytes(raw)
+    return d
+
+
+def _newsevents():
+    import sys
+    from pathlib import Path
+    p = str(Path(__file__).resolve().parents[1] / "newsevents")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import news_families as nf
+    import sec_events as se
+    return nf, se
+
+
+def _picks_by_year(ledger_path, family, tier):
+    import json
+    rows = [json.loads(l) for l in open(ledger_path) if l.strip()]
+    rows = [r for r in rows if r["family"] == family and r["tier"] == tier and r.get("picks")]
+    return {int(y): p for y, p in rows[-1]["picks"].items()}
+
+
+class InsiderBuybackBook(Family):
+    """One long-only book: insiders buying their own stock ($1bn+ companies), insiders buying after a 20-day fall
+    ($1bn+), and companies shrinking their share count by 3%+ a year (buybacks, $3-20m/day stocks). Counted as
+    ONE idea. Each part uses the settings its own walk-forward chose FOR THAT YEAR (chosen on earlier years only;
+    2021's choice is used before 2021, 2025's in the holdout), so the book's test years stay out of sample."""
+    NEWS_LEDGER = "/mnt/project-files/backtesting-data/2026-12-04 news history/ledger/ideas.jsonl"
+
+    def _parts(self):
+        from controls import HERE
+        own = HERE / "ledger" / "ideas.jsonl"
+        return (("news_insider_buy_long", "cap1bn", _picks_by_year(self.NEWS_LEDGER, "news_insider_buy_long", "main")),
+                ("news_insider_buy_dip_long", "cap1bn", _picks_by_year(self.NEWS_LEDGER, "news_insider_buy_dip_long", "main")),
+                ("buyback_shrink_long", "small", _picks_by_year(own, "buyback_shrink_long", "small")))
+
+    def _masks(self, mkt):
+        def f():
+            nf, se = _newsevents()
+            sec = _sec_dir()
+            if "k8" not in nf.CTX:
+                nf.CTX.update(k8=se.load_8k(sec, mkt.dates, mkt.cols), ins=se.load_insider(sec, mkt.dates, mkt.cols))
+            mcap = se.shares_matrix(sec, mkt.dates, mkt.cols) * mkt.rc
+            with np.errstate(invalid="ignore"):
+                return {"cap1bn": mkt.main & (mcap >= 1e9), "small": mkt.small}
+        return _memo(mkt, "insider_book_masks", f)
+
+    def _pool(self, mkt):
+        def build():
+            from engine import events, simulate
+            nf, _ = _newsevents()
+            masks = self._masks(mkt)
+            fams = {f.name: f for f in nf.FAMILIES}
+            fams.update(BY_NAME)
+            out = []
+            for name, tmask, picks in self._parts():
+                fam = fams[name]
+                for y in range(2017, mkt.dates[-1].year + 1):
+                    p = picks[min(max(y, min(picks)), max(picks))]
+                    lo = pd.Timestamp(f"{y}-01-01"); hi = pd.Timestamp(f"{y + 1}-01-01")
+                    if y == 2025:
+                        hi = pd.Timestamp("2025-12-01")
+                    if y >= 2026 or (y == 2025 and False):
+                        pass
+                    saved = mkt.main
+                    try:
+                        if tmask == "cap1bn":
+                            mkt.main = masks["cap1bn"]
+                        tier = "main" if tmask == "cap1bn" else "small"
+                        rule = fam.rule(tier, p)
+                        sig = fam.sig(mkt, tier, p)
+                    finally:
+                        mkt.main = saved
+                    ti, ni = events(mkt, sig, rule.hold, lo.strftime("%Y-%m-%d"), hi.strftime("%Y-%m-%d"))
+                    tr = simulate(mkt, ti, ni, rule)
+                    tr["part"] = name; tr["pkey"] = f"{name}|{y}"; tr["hold"] = rule.hold
+                    out.append(tr)
+                # holdout: the latest choice
+                p = picks[max(picks)]
+                saved = mkt.main
+                try:
+                    if tmask == "cap1bn":
+                        mkt.main = masks["cap1bn"]
+                    tier = "main" if tmask == "cap1bn" else "small"
+                    rule = fam.rule(tier, p); sig = fam.sig(mkt, tier, p)
+                finally:
+                    mkt.main = saved
+                ti, ni = events(mkt, sig, rule.hold, "2025-12-01", "2100-01-01")
+                tr = simulate(mkt, ti, ni, rule)
+                tr["part"] = name; tr["pkey"] = f"{name}|holdout"; tr["hold"] = rule.hold
+                out.append(tr)
+            df = pd.concat(out, ignore_index=True)
+            df = df.drop_duplicates(["entry_date", "sym"])        # one position per stock per day across parts
+            return df.sort_values("entry_date").reset_index(drop=True)
+        return _memo(mkt, "insider_book_pool", build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt)
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        from engine import Rule
+        masks = self._masks(mkt)
+        total = np.zeros(draws); w = 0
+        for (part, hold), g in grp.groupby(["part", "hold"]):
+            m = masks["small"] if part == "buyback_shrink_long" else masks["cap1bn"]
+            rule = Rule(side=1, hold=int(hold), stop=None, target=None,
+                        slip=SLIP["small" if part == "buyback_shrink_long" else "main"], borrow=0.0)
+            total += random_benchmark(mkt, g, rule, m, draws) * len(g); w += len(g)
+        return total / w
+
+
+class SqueezeShortLive(Family):
+    """The live paper squeeze-short rule, unchanged, re-refereed through the loop's gates with 2021 in the test
+    years (audit recommendation 3). Uses src/tradebot/squeeze/rules.py and config/squeeze.yaml directly.
+    Tier "small" = the rule's own universe ($3+, $5m+ traded on the event day, any size); "main" = only signals
+    on stocks in the $20m+/day tier the day before entry."""
+
+    def _cfg(self):
+        import sys
+        from pathlib import Path
+        import yaml
+        root = Path(__file__).resolve().parents[2]
+        if str(root / "src") not in sys.path:
+            sys.path.insert(0, str(root / "src"))
+        from tradebot.squeeze import rules as R
+        return R, yaml.safe_load((root / "config" / "squeeze.yaml").read_text())
+
+    def _pool(self, mkt):
+        def build():
+            from engine import fees_pct
+            R, cfg = self._cfg()
+            f, s, trd = cfg["find"], cfg["stall"], cfg["trade"]
+            c, h, o, v = mkt.c, mkt.h, mkt.o, mkt.v if hasattr(mkt, "v") else mkt.df["volume"].to_numpy("float64")
+            L = f["lookback_days"]
+            base = pd.DataFrame(c).rolling(L, min_periods=L).min().shift(1).to_numpy()
+            with np.errstate(invalid="ignore", divide="ignore"):
+                run = c / base - 1
+                cand = (run >= f["event_run"]) & (c * v >= f["min_dollar_volume"]) & mkt.stock
+            rows = []
+            H = trd["hold_days"]
+            for n in np.nonzero(cand.any(0))[0]:
+                last = -10**9
+                for t in np.nonzero(cand[:, n])[0]:
+                    if t - last <= f["event_gap_days"]:
+                        continue
+                    last = t
+                    if run[t, n] < f["min_run"]:
+                        continue
+                    ok = np.isfinite(c[:, n])
+                    end = min(mkt.T, t + s["max_wait_days"] + 1)
+                    cc, hh = np.nan_to_num(c[:end, n]), np.nan_to_num(h[:end, n])
+                    st = R.stall_state(hh, cc, t, float(base[t, n]), float(run[t, n]), s["days_without_new_high"], s)
+                    if st["status"] not in ("entered", "signal"):
+                        continue
+                    e = st["entry"]
+                    if e >= mkt.T or not np.isfinite(o[e, n]) or o[e, n] <= 0:
+                        continue
+                    if not (np.isfinite(mkt.rc[e - 1, n]) and mkt.rc[e - 1, n] >= f["min_price"]):
+                        continue
+                    entry = float(o[e, n])
+                    stop = R.stop_price(entry, st["peak"], trd)
+                    exit_px, days = np.nan, 0
+                    for k in range(H):
+                        d = e + k
+                        if d >= mkt.T or not np.isfinite(c[d, n]):
+                            exit_px = float(c[d - 1, n]) if d - 1 >= e else entry; days = k; break
+                        if k > 0 and o[d, n] >= stop:
+                            exit_px, days = float(o[d, n]), k + 1; break
+                        if h[d, n] >= stop:
+                            exit_px, days = stop, k + 1; break
+                        exit_px, days = float(c[d, n]), k + 1
+                    if days < H and d < mkt.T and exit_px == float(c[min(d, mkt.T - 1), n]) and False:
+                        pass
+                    rows.append((e - 1, n, entry, exit_px, max(days, 1), stop / entry - 1))
+            df = pd.DataFrame(rows, columns=["ti", "ni", "entry", "exit", "days", "stop_pct"])
+            ei = df["ti"].to_numpy() + 1
+            df["entry_date"] = mkt.dates[ei]; df["sym"] = mkt.cols[df["ni"].to_numpy()]
+            df["gross"] = -(df["exit"] / df["entry"] - 1)
+            raw = mkt.rc[df["ti"].to_numpy(), df["ni"].to_numpy()]
+            raw = np.where(np.isfinite(raw) & (raw > 0), raw, df["entry"])
+            borrow = trd["borrow_rate_pct_year"] / 100 * df["days"] * 1.45 / 360
+            df["net"] = df["gross"] - fees_pct(raw) - 2 * SLIP["small"] - borrow
+            df["main"] = mkt.main[df["ti"].to_numpy(), df["ni"].to_numpy()]
+            return df.sort_values("entry_date").reset_index(drop=True)
+        return _memo(mkt, "squeeze_live_pool", build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt)
+        if tier == "main":
+            df = df[df["main"]]
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        """Random stocks shorted the same mornings ($3+, $5m+ traded the day before), same stop % and 10-day
+        cover, like the live squeeze_random sleeve."""
+        from engine import fees_pct
+        R, cfg = self._cfg()
+        H = cfg["trade"]["hold_days"]
+        dv = mkt.c * mkt.df["volume"].to_numpy("float64")
+        pool_mask = mkt.stock & (np.nan_to_num(mkt.rc) >= 3) & (np.nan_to_num(dv) >= 5e6)
+        if tier == "main":
+            pool_mask = pool_mask & mkt.main
+        rng = np.random.default_rng(23)
+        ti = grp["ti"].to_numpy(); sp = grp["stop_pct"].to_numpy()
+        out = np.empty(draws)
+        pools = {t: np.nonzero(pool_mask[t] & np.isfinite(mkt.o[min(t + 1, mkt.T - 1)]))[0] for t in np.unique(ti)}
+        for d in range(draws):
+            vals = []
+            for t, stp in zip(ti, sp):
+                pl = pools[t]
+                if not len(pl):
+                    continue
+                n = pl[rng.integers(len(pl))]; e = t + 1
+                entry = mkt.o[e, n]; stop = entry * (1 + stp); px = entry; days = 1
+                for k in range(H):
+                    dd = e + k
+                    if dd >= mkt.T or not np.isfinite(mkt.c[dd, n]):
+                        break
+                    if k > 0 and mkt.o[dd, n] >= stop:
+                        px, days = mkt.o[dd, n], k + 1; break
+                    if mkt.h[dd, n] >= stop:
+                        px, days = stop, k + 1; break
+                    px, days = mkt.c[dd, n], k + 1
+                raw = mkt.rc[t, n] if np.isfinite(mkt.rc[t, n]) and mkt.rc[t, n] > 0 else entry
+                vals.append(-(px / entry - 1) - fees_pct(np.array([raw]))[0] - 2 * SLIP["small"]
+                            - cfg["trade"]["borrow_rate_pct_year"] / 100 * days * 1.45 / 360)
+            out[d] = np.mean(vals) if vals else np.nan
+        return out
+
+
+class CrashOddsShort(Family):
+    """Movers lab crash-odds short (B029 / B032): each day short the single in-play name ($5+) with the highest
+    walk-forward crash odds P(next day -15%) (inplay.py refits the movers lab's crash tree on earlier years only),
+    if the odds clear `min_odds`. Never re-short a stock while a short in it is open. Borrow per trade = the dearer
+    of the flat tier rate and the per-stock estimate (borrow_est.py). v2 adds: skip days to cover > 5, no entry on
+    the last session before a market holiday, 100% catastrophe stop with gap fills; odds-scaled sizing (1% at 3%
+    odds to 3% at 20%+) is reported alongside, since the gates use equal $500 trades."""
+    v2: bool = False
+
+    def _odds(self, mkt):
+        import inplay
+        return _memo(mkt, "inplay_pdown", lambda: inplay.score_matrix(mkt, "pdown"))
+
+    def _pool(self, mkt, tier, p):
+        def build():
+            from engine import Rule, events, simulate
+            import borrow_est
+            pdn = self._odds(mkt)
+            if p.get("floor"):                    # B033: explicit $/day floor instead of the tier
+                liq = (mkt.dollar_vol >= p["floor"] * 1e6).to_numpy() & mkt.stock[None, :]
+            else:
+                liq = mkt.main if tier == "main" else (mkt.main | mkt.small)
+            elig = liq & (np.nan_to_num(mkt.rc) >= 5) & np.isfinite(pdn)
+            elig &= np.nan_to_num(pdn) >= p["min_odds"]
+            sig = _top_k(pdn, np.arange(mkt.T), elig, p.get("k", 1))
+            if self.v2:
+                ti0, ni0 = np.nonzero(sig)
+                dtc = borrow_est.days_to_cover(mkt, ti0, ni0)
+                e = np.minimum(ti0 + 1, mkt.T - 1)
+                nxt = np.minimum(ti0 + 2, mkt.T - 1)
+                d_e = mkt.dates[e].values.astype("datetime64[D]"); d_n = mkt.dates[nxt].values.astype("datetime64[D]")
+                before_holiday = (ti0 + 2 < mkt.T) & (np.busday_count(d_e, d_n) > 1)
+                drop = (np.nan_to_num(dtc, nan=0.0) > 5) | before_holiday
+                sig[ti0[drop], ni0[drop]] = False
+            cls = "small" if (p.get("floor") or 20) < 20 else tier   # cheaper names: small-cap spread and borrow
+            rule = Rule(side=-1, hold=p["hold"], stop=p.get("stop"), target=None, slip=SLIP[cls], borrow=0.0)
+            ti, ni = events(mkt, sig, rule.hold, DATA_START, "2100-01-01")
+            tr = simulate(mkt, ti, ni, rule)
+            fee = borrow_est.estimate(mkt, tr["ti"].to_numpy(), tr["ni"].to_numpy())
+            flat = self.borrow[cls] * 100
+            rate = np.fmax(np.nan_to_num(fee, nan=flat), flat) / 100
+            cost = rate * np.maximum(tr["days"].to_numpy(), 1) * 1.45 / 365.0
+            tr["fee_est"] = fee; tr["net_flat"] = tr["net"] - flat / 100 * np.maximum(tr["days"], 1) * 1.45 / 365.0
+            tr["net"] = tr["net"] - cost
+            tr["odds"] = pdn[tr["ti"].to_numpy(), tr["ni"].to_numpy()]
+            tr["size"] = np.clip(1 + 2 * (tr["odds"] - 0.03) / 0.17, 1, 3)
+            return tr.reset_index(drop=True)
+        return _memo(mkt, ("crash_odds", self.name, tier, p["min_odds"], p["hold"], p.get("stop"), p.get("k", 1),
+                           p.get("floor")), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        from engine import Rule
+        rule = Rule(side=-1, hold=p["hold"], stop=p.get("stop"), target=None, slip=SLIP[tier], borrow=self.borrow[tier])
+        return random_benchmark(mkt, grp, rule, tier_mask(mkt, tier), draws)
+
+
+class CrashOddsShortV2(CrashOddsShort):
+    v2: bool = True
 
 
 FAMILIES = [
@@ -693,6 +1294,78 @@ FAMILIES = [
            "its first-day close (broken deals keep falling as early holders exit). Needs a margin account.",
            -1, {"fall": [0.3, 0.5], "max_age": [125, 250], "hold": [10, 20], "stop": [None, 0.25]},
            s_ipo_breakdown, ("fall", "max_age"), borrow={"main": 0.15, "small": 0.40}, added="2026-12-05"),
+    Family("follow_through_long", "Daily-review idea W2026-12-04-1: buying the day after a 10%+ up day usually loses, but "
+           "momentum regimes cluster. Buy today's 10%+ movers at the next open only when the last 5 sessions' movers made "
+           "money open-to-close the day after (gauge > 0 or > 0.5%); sell at that day's close or after 3 days. Long-only.",
+           1, {"thr": [0.0, 0.005], "hold": [1, 3], "stop": [None]},
+           s_follow_long, ("thr",), added="2026-12-05"),
+    CrashOddsShort("crash_odds_more_short", "B033 (James 5 Dec: refine the crash-odds near miss, which failed only on trade "
+                   "count). Pre-stated as one idea: short the top 1 or 2 names a day by walk-forward crash odds P(next day "
+                   "-15%) if 5%+, $5+, liquidity floor $20m or $10m a day, hold 7 or 10, no stop, per-stock borrow (dearer "
+                   "of model and flat). Needs a margin account.",
+                   -1, {"min_odds": [0.05], "k": [1, 2], "floor": [20, 10], "hold": [7, 10], "stop": [None]},
+                   None, (), borrow={"main": 0.15, "small": 0.50}, added="2026-12-06"),
+    Family("theme_laggard_long", "Daily-review idea W2026-12-04-4: when 3-4+ of a stock's 10 most correlated stocks "
+           "(120-day returns, a price-only theme) rose 10%+ in the last 2 days and it has not, buy it at the next open "
+           "and hold 3 or 5 days (retail rotates through a theme; laggards catch up). Long-only.",
+           1, {"hit": [3, 4], "hold": [3, 5], "stop": [None]},
+           s_theme_laggard, ("hit",), added="2026-12-06"),
+    Family("si_cover_long", "Backlog B010, new data (FINRA short interest, known only from its publication date): buy a "
+           "heavily shorted stock (5% or 10%+ of shares) whose short interest just fell by a third or a half, the "
+           "biggest 10 or 30 drops that day; hold 10 or 20 days. Shorts covering removes the overhang. Long-only.",
+           1, {"min_si": [0.05, 0.10], "drop": [0.33, 0.5], "k": [10, 30], "hold": [10, 20], "stop": [None]},
+           s_si_cover_long, ("min_si", "drop", "k"), added="2026-12-06"),
+    Family("dtc_short", "Backlog B010, new data: on short-interest publication days, short the 10 or 30 stocks with the "
+           "most days to cover (5 or 10+); hold 10 or 20 days. Crowded shorts tend to be right. Needs a margin account.",
+           -1, {"min_dtc": [5, 10], "k": [10, 30], "hold": [10, 20], "stop": [None]},
+           s_dtc_short, ("min_dtc", "k"), borrow={"main": 0.05, "small": 0.20}, added="2026-12-06"),
+    Family("russell_climbers_long", "Backlog B002: about 4 weeks before the June Russell reconstitution, buy the 30 or 60 "
+           "small stocks with the biggest 12-month gain (likely index additions facing forced buying); sell on the "
+           "day (20 sessions). Long-only.",
+           1, {"k": [30, 60], "hold": [20], "stop": [None, 0.15]},
+           s_russell_climbers, ("k",), added="2026-12-06"),
+    Family("spike_raise_short", "Daily-review W2026-12-04-3 / news tracker N-offering, rebuilt from SEC 8-Ks back to 2015: "
+           "a stock up 50% or 100%+ in 5 sessions files an 8-K for unregistered share sales (3.02), or 3.02 or a "
+           "material agreement (1.01, often the underwriting deal); short the next open, hold 5 or 10. Companies sell "
+           "stock into spikes. Needs a margin account.",
+           -1, {"items": ["3.02", "3.02|1.01"], "runup": [0.5, 1.0], "hold": [5, 10], "stop": [None]},
+           s_spike_raise, ("items", "runup"), borrow={"main": 0.15, "small": 0.50}, added="2026-12-06"),
+    Family("short_ratio_low_long", "New data (FINRA Reg SHO daily short volume, 2018 on): each week buy the 10 or 30 "
+           "stocks whose short-sale share of volume over 5 days fell furthest below their own 60-day norm (short "
+           "sellers, often informed, stepping away); hold 5 or 10 days. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 10], "stop": [None]},
+           s_short_ratio_low, ("k",), added="2026-12-06"),
+    Family("insider_cluster_long", "Insider CLUSTER buying (SEC Form 4, open-market buys, no 10b5-1 plans): 3 or 5+ buy "
+           "filings within 10 or 20 sessions, buy the session after the cluster completes, hold 20 or 40. Several "
+           "insiders buying together is a stronger signal than one (Alldredge & Blank 2019). Long-only.",
+           1, {"n": [3, 5], "window": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_insider_cluster, ("n", "window"), added="2026-12-06"),
+    Family("rsplit_weak_mkt_short", "News tracker N-reverse_split-spy_trend (pre-stated conditional trial): short on the "
+           "day a reverse split takes effect only while SPY is below its 20-day average; hold 5 or 10. "
+           "Needs a margin account.",
+           -1, {"f": [2], "hold": [5, 10], "stop": [None]},
+           s_rsplit_weak_mkt, ("f",), borrow={"main": 0.25, "small": 0.60}, added="2026-12-06"),
+    SwitchBook("strategy_switch_book", "James 6 Dec: a bot that picks the strategy that suits the market now. 24 "
+               "already-tested long and short strategies; each is switched on only in the market conditions (VIX band, "
+               "S&P trend, small-cap movers temperature) where it paid in EARLIER years (band averages shrunk toward "
+               "the strategy's own average), at most 3 trades a day, best expected first. One idea; shorts need margin.",
+               1, {"thr": [0.005, 0.01], "layers": ["vix+movers", "vix+spy_trend+movers"], "max_day": [3]},
+               None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v2", "James 6 Dec: optimise the switcher. Same 24-strategy pool; changes, each for a "
+               "stated reason: (1) confidence, a strategy is on in a market condition only if a cautious estimate "
+               "(shrunk average minus one standard error) is positive, and trades are ranked by it; (2) optional "
+               "stock-level condition (the stock's own volatility vs normal); (3) a strategy with a losing record on "
+               "earlier years is off everywhere. Max 3 trades a day. One idea; shorts need margin.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers", "vix+spy_trend+movers+stock_vol"],
+                   "score": ["mean", "lcb"], "gate": [True], "max_day": [3]},
+               None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v3", "James 6 Dec: optimise the switcher, step 2. Reason: in v1/v2 low-return 20-40 day "
+               "trades (insider and buyback longs) tie up slots that 5-10 day shorts would use better. v3 ranks and "
+               "gates by expected net PER DAY HELD (shrunk band average / holding days must clear 0.1% or 0.2% a day), "
+               "losing-record strategies off, max 3 trades a day. One idea; shorts need margin.",
+               1, {"thr": [0.001, 0.002], "layers": ["vix+spy_trend+movers"], "score": ["perday"], "gate": [True],
+                   "max_day": [3]},
+               None, (), added="2026-12-06"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
            1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},
@@ -722,5 +1395,32 @@ FAMILIES = [
              "Counted as one idea. Needs a margin account and borrow.",
              -1, {"ext": [0.5, 1.0], "guard": [None, 0.0, 0.02], "hold": [5]}, None, (),
              borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
+    InsiderBuybackBook("insider_buyback_book_long", "One long-only book of 'insiders and the company are buying': "
+                       "insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share "
+                       "count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses "
+                       "the settings its own walk-forward chose for that year. Long-only.",
+                       1, {"hold": [20]}, None, (), added="2026-12-05"),
+    SqueezeShortLive("squeeze_short_live_rule", "The live paper squeeze short, unchanged (close 3x its 10-day low on "
+                     "$5m+, $3+, short after 3 days with no new high, stop just above the peak capped at +50%, cover "
+                     "day 10, 100%/yr borrow), re-refereed with 2021 in the test years. Needs a margin account.",
+                     -1, {"hold": [10]}, None, (), added="2026-12-05"),
+    Family("inplay_crash_short", "Movers lab lead: each day short the 1-3 'in play' names (50%+ below the 52-week high, "
+           "recent +15% day, wide ranges, $5+) that its boosted-tree model rates most likely to crash -15%, refitted "
+           "walk-forward here; never re-short a stock while a short in it is open. Tier small = all $3m+/day names. "
+           "Needs a margin account and borrow.",
+           -1, {"k": [1, 3], "hold": [5, 10], "stop": [None]}, s_inplay_crash, ("k",),
+           borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
+    CrashOddsShort("crash_odds_short", "Movers lab B029: each day short the one in-play name ($5+) with the highest "
+                   "crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; "
+                   "hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). "
+                   "Needs a margin account.",
+                   -1, {"min_odds": [0.0, 0.03, 0.05], "hold": [5, 10], "stop": [None]}, None, (),
+                   borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
+    CrashOddsShortV2("crash_odds_short_v2", "Movers lab audit 'version 2', pre-stated as one trial: top crash-odds "
+                     "in-play name ($5+, $3m+/day) if odds >= 3%, skip days to cover > 5, no entry before a market "
+                     "holiday, 100% catastrophe stop with gap fills, cover at day 5; per-stock estimated borrow. "
+                     "Odds-scaled sizing reported separately. Needs a margin account.",
+                     -1, {"min_odds": [0.03], "hold": [5], "stop": [1.0]}, None, (),
+                     borrow={"main": 0.15, "small": 0.50}, added="2026-12-05"),
 ]
 BY_NAME = {f.name: f for f in FAMILIES}

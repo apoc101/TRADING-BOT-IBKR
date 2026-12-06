@@ -63,3 +63,20 @@ any time at weekends): the paper bots share the Alpaca key and its 200-requests-
   hand after the run, call `controls.mirror_ledger()` again before finishing (other threads read the mirror).
 - **Proposals**: `smallcap_fade_short_book` (small) is PROPOSE since 5 Dec; James has not approved anything.
   Never re-run it or its parts.
+- **News tracker inbox** (pipeline thread, PR 49): once that PR is merged, also merge new lines from branch
+  `paper-log`, file `news_tracker/autolab_inbox.jsonl` (ids `N-...`, same fields plus a `stats` block) into the
+  backlog each round, and set `status` when tested. Dedupe against tested ideas (offerings ~ dilution shorts,
+  reverse splits ~ reverse_split_short / the fade book). Its news history starts 29 Apr 2026, INSIDE the locked
+  holdout: gate an N- idea only if it can be rebuilt from a pre-holdout source (SEC 8-K items 2015 on, insider
+  data, price/volume). If it can't, mark it `forward-only` and track it in the forward log; never judge it on
+  holdout-period data.
+- **Short-side data** (movers lab, on main since PR 39): `src/tradebot/data/shortdata.py` gives FINRA short interest
+  (use `public_date`, never `settlement_date`), daily short volume (2017 on) and IBKR borrow fees; the per-stock
+  borrow estimate is `research/movers/crash_short_borrow.fee_model`. For short ideas, report net with the per-stock
+  estimate AND with the flat tier borrow; the gates use the more expensive of the two (the fee model is fitted on
+  today's fees, which can flatter or punish the past).
+
+### Benchmark account (James, 5 Dec 2026, 10 PM)
+- James's current target to beat on history: GBP 36,800, the movers lab's crash short on GBP 2,000 from 1 Jan 2023 plus GBP 250 on the first trading day of each month (GBP 13,750 paid in) to 4 Dec 2026, 5% of equity a position, max 5 open, Tiered, per-stock borrow. Its last year is already-seen data; at end Nov 2025 it stood at GBP 15,694 on GBP 10,500 paid in.
+- For every PROPOSE, WATCH or near miss, run `python research/autolab/deposit_sim.py <family>` (same schedule, test years only so the holdout stays shut) and quote the end-Nov-2025 value next to GBP 15,694. It does not change any verdict. Results go to reports/deposit_sim.json.
+- Note: the gate's own account check (3 slots, a third each) is far harsher than 5% stakes; quote both.

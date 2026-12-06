@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 205 ideas and about 28,758 settings tested (56 ideas / 1476 settings by this loop, 81 / 588 by other threads' studies).
+Project-wide count: 244 ideas and about 29,201 settings tested (87 ideas / 1635 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -60,3 +60,34 @@ Project-wide count: 205 ideas and about 28,758 settings tested (56 ideas / 1476 
 | ext_volume_gapdown_rebound_long | small | FAIL | 285 | -1.70% | - | nan | -0.53% | pass mark (+0.5%/trade net) |
 | smallcap_fade_short_book | main | FAIL | 306 | +0.03% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
 | smallcap_fade_short_book | small | PROPOSE | 535 | +5.96% | -1.52% | 1.00 | +1.93% | - |
+| insider_buyback_book_long | main | FAIL | 3238 | +1.17% | +0.38% | 0.14 | -0.11% | could be luck (deflated Sharpe) |
+| insider_buyback_book_long | small | FAIL | 3238 | +1.17% | +0.38% | 0.14 | -0.11% | could be luck (deflated Sharpe) |
+| squeeze_short_live_rule | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| squeeze_short_live_rule | small | FAIL | 182 | +4.22% | -5.28% | 0.12 | +0.66% | too few out-of-sample trades |
+| inplay_crash_short | main | FAIL | 644 | +1.47% | -1.07% | 0.15 | +0.30% | not steady across years |
+| inplay_crash_short | small | FAIL | 754 | +0.69% | -1.51% | 0.09 | -0.38% | not steady across years |
+| crash_odds_short | main | FAIL | 219 | +8.35% | -1.14% | 0.98 | +1.67% | too few out-of-sample trades |
+| crash_odds_short | small | FAIL | 437 | +3.91% | -2.07% | 0.49 | +1.66% | could be luck (deflated Sharpe) |
+| crash_odds_short_v2 | small | FAIL | 448 | +3.24% | -1.60% | 0.52 | +1.20% | could be luck (deflated Sharpe) |
+| follow_through_long | main | FAIL | 4644 | -0.21% | - | nan | -0.61% | pass mark (+0.5%/trade net) |
+| follow_through_long | small | FAIL | 2919 | -1.24% | - | nan | -0.65% | pass mark (+0.5%/trade net) |
+| crash_odds_more_short | main | FAIL | 212 | +9.73% | -1.12% | 0.96 | +2.05% | too few out-of-sample trades |
+| theme_laggard_long | main | FAIL | 3533 | -0.78% | - | nan | -0.53% | pass mark (+0.5%/trade net) |
+| theme_laggard_long | small | FAIL | 1777 | -0.98% | - | nan | -0.67% | pass mark (+0.5%/trade net) |
+| si_cover_long | main | FAIL | 193 | -2.03% | - | nan | -0.36% | pass mark (+0.5%/trade net) |
+| si_cover_long | small | FAIL | 180 | -0.23% | - | nan | -0.26% | pass mark (+0.5%/trade net) |
+| dtc_short | main | FAIL | 2231 | -0.51% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
+| dtc_short | small | FAIL | 2155 | -1.74% | - | nan | -0.70% | pass mark (+0.5%/trade net) |
+| russell_climbers_long | main | FAIL | 180 | +1.62% | +2.26% | 0.00 | -0.01% | too few out-of-sample trades |
+| russell_climbers_long | small | FAIL | 270 | -4.05% | - | nan | -0.13% | pass mark (+0.5%/trade net) |
+| spike_raise_short | main | FAIL | 46 | +1.01% | -1.37% | 0.00 | -0.01% | too few out-of-sample trades |
+| spike_raise_short | small | FAIL | 84 | +0.40% | - | nan | -0.03% | pass mark (+0.5%/trade net) |
+| short_ratio_low_long | main | FAIL | 2924 | -0.14% | - | nan | +0.02% | pass mark (+0.5%/trade net) |
+| short_ratio_low_long | small | FAIL | 2776 | -0.24% | - | nan | -0.07% | pass mark (+0.5%/trade net) |
+| insider_cluster_long | main | FAIL | 316 | -0.31% | - | nan | +0.19% | pass mark (+0.5%/trade net) |
+| insider_cluster_long | small | FAIL | 181 | -3.13% | - | nan | -0.59% | pass mark (+0.5%/trade net) |
+| rsplit_weak_mkt_short | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| rsplit_weak_mkt_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| strategy_switch_book | main | PROPOSE | 2612 | +2.27% | -0.34% | 0.95 | +0.40% | - |
+| strategy_switch_v2 | main | PROPOSE | 2474 | +2.28% | -0.46% | 0.96 | +0.52% | - |
+| strategy_switch_v3 | main | FAIL | 1605 | +2.73% | -0.52% | 0.93 | +0.81% | could be luck (deflated Sharpe) |
