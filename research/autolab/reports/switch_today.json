@@ -459,6 +459,16 @@
   "stake": "5% of equity",
   "note": "odds from the research loop's refit of the movers crash model; the movers lab's own refit can pick differently"
  },
+ "ext_signals": {
+  "entry_date": "2026-12-04",
+  "rule": "before the open check; ext_ratio >= ext and pm_gap >= gap at the switch table settings, tier from the previous close",
+  "small": [],
+  "main": [],
+  "after_open_check": {
+   "small": [],
+   "main": []
+  }
+ },
  "note": "records only; shorts need a margin account and borrow",
  "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule"
 }

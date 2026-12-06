@@ -116,10 +116,45 @@ def build(mkt) -> dict:
              "borrow_rule": "per-stock estimate (borrow_est) or the flat rate, whichever is dearer",
              "max_new_trades_a_day": 1, "max_open": 5, "stake": "5% of equity",
              "note": "odds from the research loop's refit of the movers crash model; the movers lab's own refit can pick differently"}
+    def ext_signals():
+        """The pre-market fade's own list for the latest session with pre-market data, before the open-vs-pre-market
+        50% sanity drop (the bot's 09:15 list should match it), plus the list after that drop once the open exists."""
+        import numpy as np
+        from families import tier_mask
+        fam = BY_NAME["ext_volume_gap_fade_short"]
+        try:
+            F = fam._feat(mkt)
+            have = np.flatnonzero(np.isfinite(F["pm_gap"]).any(1))
+            t = int(have[-1])
+            res = {"entry_date": str(mkt.dates[t].date()), "rule": "before the open check; ext_ratio >= ext and "
+                   "pm_gap >= gap at the switch table settings, tier from the previous close"}
+            after = {}
+            for tier in ("small", "main"):
+                pk = sb._picks("ext_volume_gap_fade_short", tier)
+                if not pk:
+                    res[tier] = None; continue
+                p = pk[max(pk)]
+                m = tier_mask(mkt, tier)[t - 1] & np.isfinite(F["ext_ratio"][t]) & np.isfinite(F["pm_gap"][t])
+                m &= (np.nan_to_num(F["ext_ratio"][t]) >= p["ext"]) & (np.nan_to_num(F["pm_gap"][t]) >= p["gap"])
+                if p.get("gap_max"):
+                    m &= np.nan_to_num(F["pm_gap"][t]) < p["gap_max"]
+                if p.get("max_shares"):
+                    m &= np.nan_to_num(F["shares"][t], nan=np.inf) <= p["max_shares"]
+                res[tier] = [str(mkt.cols[n]) for n in np.flatnonzero(m)]
+                if np.isfinite(mkt.o[t]).any():
+                    pm_adj = F["pm_px"][t] * mkt.c[t] / mkt.rc[t]
+                    okk = m & (np.abs(np.nan_to_num(pm_adj / mkt.o[t] - 1, nan=9)) < 0.5)
+                    after[tier] = [str(mkt.cols[n]) for n in np.flatnonzero(okk)]
+            if after:
+                res["after_open_check"] = after
+            return res
+        except Exception as e:
+            return {"error": str(e)[:120]}
+
     out = {"as_of": now["as_of"], "conditions": {k: now[k] for k in LAYERS}, "cell": cell,
            "rule": {"switch_on_above": THR, "shrink_k": K, "max_new_trades_a_day": MAX_DAY,
                     "rank": "expected_net, highest first; one position per stock per day"},
-           "strategies": rows, "benchmark": bench, "note": "records only; shorts need a margin account and borrow",
+           "strategies": rows, "benchmark": bench, "ext_signals": ext_signals(), "note": "records only; shorts need a margin account and borrow",
            "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser "
                         "(whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule"}
     (HERE / "reports").mkdir(exist_ok=True)
