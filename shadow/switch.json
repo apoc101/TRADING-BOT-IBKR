@@ -11,6 +11,23 @@
  "max_new": 3,
  "picks": [
   {
+   "strategy": "squeeze_short_live_rule",
+   "tier": "small",
+   "side": "short",
+   "symbol": "SLGL",
+   "settings": {
+    "hold": 10,
+    "peak": 286.5499
+   },
+   "close": 216.19,
+   "dollar_vol_m": 2.73,
+   "easy_to_borrow": null,
+   "expected_net_pct": 9.39,
+   "borrow_flat_per_year": 1.0,
+   "source": "bot",
+   "rank": 1
+  },
+  {
    "strategy": "crash_odds_short",
    "tier": "small",
    "side": "short",
@@ -24,7 +41,7 @@
    "expected_net_pct": 3.42,
    "borrow_flat_per_year": 0.5,
    "source": "research",
-   "rank": 1
+   "rank": 2
   }
  ],
  "skipped": [],
@@ -33,9 +50,12 @@
    "strategy": "squeeze_short_live_rule",
    "tier": "small",
    "side": "short",
-   "wired": "not wired",
-   "why": "the live squeeze bot's own entries; not linked yet",
-   "candidates": [],
+   "wired": "bot",
+   "why": null,
+   "candidates": [
+    "SLGL"
+   ],
+   "idea": "The live paper squeeze short, unchanged (close 3x its 10-day low on $5m+, $3+, short after 3 days with no new high, stop just above the peak capped at +50%, cover day 10, 100%/yr borrow), re-refereed with 2021 in the test years. Needs a margin account.",
    "on": true,
    "expected_net_pct": 9.39,
    "past_trades": 2,
@@ -52,6 +72,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows).",
    "on": true,
    "expected_net_pct": 8.25,
    "past_trades": 1,
@@ -60,8 +81,8 @@
     "hold": 20,
     "stop": 0.3
    },
-   "near": null,
-   "near_wide": true,
+   "near": [],
+   "near_wide": false,
    "research_signals": []
   },
   {
@@ -71,6 +92,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only.",
    "on": true,
    "expected_net_pct": 5.79,
    "past_trades": 4,
@@ -93,6 +115,7 @@
    "wired": "research",
    "why": null,
    "candidates": [],
+   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.",
    "on": true,
    "expected_net_pct": 5.48,
    "past_trades": 7,
@@ -111,6 +134,7 @@
    "wired": "not wired",
    "why": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
    "candidates": [],
+   "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow.",
    "on": true,
    "expected_net_pct": 3.59,
    "past_trades": 3,
@@ -134,6 +158,7 @@
    "candidates": [
     "BNAI"
    ],
+   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.",
    "on": true,
    "expected_net_pct": 3.42,
    "past_trades": 8,
@@ -152,6 +177,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account.",
    "on": true,
    "expected_net_pct": 2.77,
    "past_trades": 4,
@@ -172,6 +198,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Short the first bounce after a crash day (relief rally fades).",
    "on": true,
    "expected_net_pct": 2.15,
    "past_trades": 20,
@@ -192,6 +219,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap).",
    "on": true,
    "expected_net_pct": 1.92,
    "past_trades": 17,
@@ -211,6 +239,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only.",
    "on": true,
    "expected_net_pct": 1.24,
    "past_trades": 34,
@@ -231,6 +260,7 @@
    "wired": "not wired",
    "why": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
    "candidates": [],
+   "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow.",
    "on": false,
    "expected_net_pct": 0.18,
    "past_trades": 6,
@@ -252,6 +282,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows).",
    "on": false,
    "expected_net_pct": -0.08,
    "past_trades": 5,
@@ -260,8 +291,8 @@
     "hold": 5,
     "stop": null
    },
-   "near": null,
-   "near_wide": true,
+   "near": [],
+   "near_wide": false,
    "research_signals": []
   },
   {
@@ -271,6 +302,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only.",
    "on": false,
    "expected_net_pct": -0.31,
    "past_trades": 6,
@@ -291,6 +323,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only.",
    "on": false,
    "expected_net_pct": -0.41,
    "past_trades": 11,
@@ -311,6 +344,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap).",
    "on": false,
    "expected_net_pct": -0.72,
    "past_trades": 35,
@@ -332,6 +366,7 @@
    "candidates": [
     "VSXY"
    ],
+   "idea": "Short the first bounce after a crash day (relief rally fades).",
    "on": false,
    "expected_net_pct": -0.8,
    "past_trades": 21,
@@ -354,6 +389,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account.",
    "on": false,
    "expected_net_pct": -0.8,
    "past_trades": 20,
@@ -374,6 +410,7 @@
    "wired": "not wired",
    "why": "needs a live SEC insider filings feed",
    "candidates": [],
+   "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
    "on": false,
    "expected_net_pct": -2.87,
    "past_trades": 88,
@@ -390,6 +427,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.",
    "on": false,
    "expected_net_pct": null,
    "past_trades": 0,
@@ -409,6 +447,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.",
    "on": false,
    "expected_net_pct": null,
    "past_trades": 0,
@@ -428,6 +467,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only.",
    "on": false,
    "expected_net_pct": null,
    "past_trades": 0,
@@ -447,6 +487,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only.",
    "on": false,
    "expected_net_pct": null,
    "past_trades": 0,
@@ -466,6 +507,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
    "on": false,
    "expected_net_pct": null,
    "past_trades": 0,
@@ -486,6 +528,7 @@
    "wired": "bot",
    "why": null,
    "candidates": [],
+   "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
    "on": false,
    "expected_net_pct": null,
    "past_trades": 0,
@@ -504,28 +547,18 @@
   "parts_checked": 18,
   "same": 18
  },
- "finalized": false,
- "book_as_of": "2026-12-04",
- "account": {
-  "value_gbp": 2000.0,
-  "paid_in_gbp": 2000,
-  "start_value_gbp": 2000,
-  "since_start_gbp": 0.0,
-  "open": 0,
-  "max_open": 5,
-  "stake_pct": 5,
-  "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
-  "carried_in": 0,
-  "closed": 0,
-  "closed_new": 0,
-  "passed_over": []
- },
- "start": {
-  "as_of": "2026-12-04",
-  "note": "The record starts from the positions the switcher would already have held at the 4 Dec 2026 close (marked start). Picks made live are counted separately. The account starts at \u00a32,000; positions it carries in count from that close."
- },
- "note_records_only": "Records only. Nothing is traded; shorts would need a margin account and borrow.",
+ "spare": [],
  "opportunities": [
+  {
+   "symbol": "SLGL",
+   "side": "short",
+   "strategy": "squeeze_short_live_rule",
+   "tier": "small",
+   "expected_net_pct": 9.39,
+   "close": 216.19,
+   "stage": "pick",
+   "rank": 1
+  },
   {
    "symbol": "BNAI",
    "side": "short",
@@ -534,7 +567,7 @@
    "expected_net_pct": 3.42,
    "close": 12.46,
    "stage": "pick",
-   "rank": 1
+   "rank": 2
   },
   {
    "symbol": "BAH",
@@ -547,7 +580,8 @@
    "rank": null
   }
  ],
- "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1); minus real signals and stocks already held; a watch list, not a tested rule",
+ "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule",
+ "finalized": false,
  "book": [
   {
    "symbol": "AAOI",
@@ -1065,7 +1099,26 @@
    "sessions_left": 49
   }
  ],
- "updated": "2026-12-06T17:22:58.887380+00:00",
+ "book_as_of": "2026-12-04",
+ "benchmark": {
+  "waiting": "Waiting for the research loop to publish the benchmark rule's daily signals (`benchmark` in autolab/switch_today.json: crash-odds short, 3%+ odds, 5-day hold).",
+  "account": {
+   "value_gbp": 2000.0,
+   "paid_in_gbp": 2000,
+   "start_value_gbp": 2000,
+   "since_start_gbp": 0.0,
+   "open": 0,
+   "max_open": 5,
+   "stake_pct": 5,
+   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+   "carried_in": 0,
+   "closed": 0,
+   "closed_new": 0,
+   "passed_over": []
+  },
+  "signals": 0
+ },
+ "updated": "2026-12-06T22:23:29.068213+00:00",
  "record": {
   "since": "2026-10-12",
   "setups": 27,
@@ -1079,6 +1132,26 @@
   "wins": 0,
   "by_part": [],
   "by_side": [],
+  "new_shorts_by_borrow": [],
   "recent": []
- }
+ },
+ "account": {
+  "value_gbp": 2000.0,
+  "paid_in_gbp": 2000,
+  "start_value_gbp": 2000,
+  "since_start_gbp": 0.0,
+  "open": 0,
+  "max_open": 5,
+  "stake_pct": 5,
+  "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+  "carried_in": 0,
+  "closed": 0,
+  "closed_new": 0,
+  "passed_over": []
+ },
+ "start": {
+  "as_of": "2026-12-04",
+  "note": "The record starts from the positions the switcher would already have held at the 4 Dec 2026 close (marked start). Picks made live are counted separately. The account starts at \u00a32,000; positions it carries in count from that close."
+ },
+ "note_records_only": "Records only. Nothing is traded; shorts would need a margin account and borrow."
 }

@@ -4,13 +4,14 @@ Signals from 2026-12-04. Conditions: VIX 20-30, S&P trend down, movers hot.
 
 Picks for the next open:
 
-1. BNAI (short) from crash_odds_short small, expected +3.42%
+1. SLGL (short) from squeeze_short_live_rule small, expected +9.39%
+2. BNAI (short) from crash_odds_short small, expected +3.42%
 
 Record (started on 2026-12-04 with 27 positions already held): 0 closed at - a trade, 27 open; picks made live: 0, closed 0 at -.
 
 | Strategy | Tier | Side | On | Expected | Source | Candidates |
 |---|---|---|---|---|---|---|
-| squeeze_short_live_rule | small | short | ON | +9.39% | not wired (the live squeeze bot's own entries; not linked yet) | - |
+| squeeze_short_live_rule | small | short | ON | +9.39% | bot | SLGL |
 | reverse_split_short | main | short | ON | +8.25% | bot | - |
 | first_new_high_long | main | long | ON | +5.79% | bot | - |
 | crash_odds_short | main | short | ON | +5.48% | research | - |
