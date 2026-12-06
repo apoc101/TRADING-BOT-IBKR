@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 80,
-  "loop_variants": 1605
+  "loop_ideas": 84,
+  "loop_variants": 1625
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,36 +20,36 @@
  },
  "round": [
   {
-   "family": "spike_raise_short",
+   "family": "insider_cluster_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 46,
-   "oos_net": 0.010076886247672166,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "spike_raise_short",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 84,
-   "oos_net": 0.003991515987921789,
+   "oos_trades": 316,
+   "oos_net": -0.003131426555534553,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "short_ratio_low_long",
+   "family": "insider_cluster_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 181,
+   "oos_net": -0.03132307021410932,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "rsplit_weak_mkt_short",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 2924,
-   "oos_net": -0.0013901817164132379,
-   "failed_at": "pass mark (+0.5%/trade net)"
+   "oos_trades": 0,
+   "oos_net": null,
+   "failed_at": "walk-forward (too few trades to choose settings)"
   },
   {
-   "family": "short_ratio_low_long",
+   "family": "rsplit_weak_mkt_short",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 2776,
-   "oos_net": -0.0024334008925513406,
-   "failed_at": "pass mark (+0.5%/trade net)"
+   "oos_trades": 0,
+   "oos_net": null,
+   "failed_at": "walk-forward (too few trades to choose settings)"
   }
  ],
  "proposals": [

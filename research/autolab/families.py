@@ -797,6 +797,36 @@ def s_short_ratio_low(mkt, tier, k):
     return _top_k(-ab, first, mask, k)
 
 
+def s_insider_cluster(mkt, tier, n, window):
+    """n+ open-market insider purchase filings (Form 4, excluding 10b5-1 plans) in `window` sessions; signal the
+    session after the filing that completes the cluster (filings land late, so wait a day)."""
+    def build():
+        d = _sec_dir()
+        ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "filings", "plan_10b5_1"])
+        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        F = np.zeros((mkt.T, mkt.N), dtype="float32")
+        np.add.at(F, (ti[keep], ins.ticker[keep].map(col).to_numpy()), ins.filings[keep].to_numpy("float32"))
+        return F
+    F = _memo(mkt, "insider_buy_filings", build)
+    roll = pd.DataFrame(F).rolling(window, min_periods=1).sum().to_numpy()
+    prev = np.vstack([np.zeros((1, mkt.N)), roll[:-1]])
+    return tier_mask(mkt, tier) & (roll >= n) & (prev < n) & (F > 0)
+
+
+def s_rsplit_weak_mkt(mkt, tier, f):
+    """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
+    20-day average (weak tape: distressed issuers get no bid)."""
+    j = int(np.flatnonzero(np.asarray(mkt.cols) == "SPY")[0])
+    spy = pd.Series(mkt.c[:, j])
+    weak = (spy < spy.rolling(20).mean()).to_numpy()
+    return s_reverse_split(mkt, tier, f) & weak[:, None]
+
+
 class FadeBook(Family):
     """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
     extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
@@ -1284,6 +1314,16 @@ FAMILIES = [
            "sellers, often informed, stepping away); hold 5 or 10 days. Long-only.",
            1, {"k": [10, 30], "hold": [5, 10], "stop": [None]},
            s_short_ratio_low, ("k",), added="2026-12-06"),
+    Family("insider_cluster_long", "Insider CLUSTER buying (SEC Form 4, open-market buys, no 10b5-1 plans): 3 or 5+ buy "
+           "filings within 10 or 20 sessions, buy the session after the cluster completes, hold 20 or 40. Several "
+           "insiders buying together is a stronger signal than one (Alldredge & Blank 2019). Long-only.",
+           1, {"n": [3, 5], "window": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_insider_cluster, ("n", "window"), added="2026-12-06"),
+    Family("rsplit_weak_mkt_short", "News tracker N-reverse_split-spy_trend (pre-stated conditional trial): short on the "
+           "day a reverse split takes effect only while SPY is below its 20-day average; hold 5 or 10. "
+           "Needs a margin account.",
+           -1, {"f": [2], "hold": [5, 10], "stop": [None]},
+           s_rsplit_weak_mkt, ("f",), borrow={"main": 0.25, "small": 0.60}, added="2026-12-06"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
            1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},
