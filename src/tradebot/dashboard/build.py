@@ -379,7 +379,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         bot=dict(last_pass_at=last_pass and last_pass["at"], last_bar=last_pass and last_pass.get("bar"),
                  last_error=last_error, runs=runs,
                  actions_url=(f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/paper-trader.yml"
-                              if live and os.environ.get("GITHUB_REPOSITORY") else None), schedule="every 15 minutes, 14:31 to 21:01 UK (US market hours)"),
+                              if live and os.environ.get("GITHUB_REPOSITORY") else None), schedule="every 15 minutes, 14:01 to 21:01 UK (pre-market scan from 14:01, trading from the 14:30 open)"),
         rules=dict(strategy="VWAP reclaim, evening score 70+", drop_pct=cfg["strategy"]["drop_below_vwap_pct"],
                    target_pct=tp_pct, ratchet_step_pct=cfg["strategy"]["ratchet_step_pct"], stop_pct=cfg["strategy"]["stop_pct"],
                    trade_size_usd=cfg["orders"]["trade_size_usd"],

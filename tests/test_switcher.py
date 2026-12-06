@@ -433,3 +433,99 @@ def test_recheck_only_on_the_entry_day_and_never_guesses_a_missing_price(tmp_pat
     assert [x["rank_minus"] for x in rows] == [1, 2, 3, 4]                     # no prices: the version 1 order stands
     (tmp_path / "shadow" / "switch.json").write_text(json.dumps({"finalized": False, "entry_date": "2026-12-07"}))
     assert switcher.recheck(tmp_path, pd.Timestamp("2026-12-07 10:15", tz="America/New_York"), alp) == []    # not fixed yet
+
+
+# ---------- borrow evidence, the account's skip rule, and the kept history (pre-Monday audit, 6 Dec 2026) ----------
+def _short_day(tmp_path, monkeypatch, require, table, start_extra=None):
+    """Candidates for three research-only short picks, ready for the pre-market step on 7 Dec."""
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"].update(carry_in=False, require_borrow=require, **(start_extra or {}))
+    f = tmp_path / "start.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
+    (tmp_path / "autolab").mkdir()
+    (tmp_path / "shadow").mkdir()
+    sw = _switch("2026-12-04", [_row("crash_odds_short", "small", "short", True, 0.05, {"hold": 10, "stop": None},
+                                     signals=["NOLEND", "LEND", "UNKNOWN"], borrow_flat_per_year=0.5)])
+    (tmp_path / "autolab" / "switch_today.json").write_text(json.dumps(sw))
+    (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(
+        {"signal_date": "2026-12-04", "for_session": "2026-12-07", "candidates": [], "parts": []}))
+    if table is not None:
+        (tmp_path / "shadow" / "switch_borrow.json").write_text(json.dumps(table))
+    alp = _Alp({}, assets={"NOLEND": {"shortable": False, "easy_to_borrow": False}, "LEND": {"shortable": True, "easy_to_borrow": True}})
+    return switcher.finalize(tmp_path, pd.Timestamp("2026-12-07 14:01", tz="UTC"), alp)
+
+
+TABLE = {"as_of": "2026-12-05", "ibkr": {"NOLEND": None, "LEND": [12.5, 40000]}}
+
+
+def test_account_skips_a_short_ibkr_cannot_lend_and_says_so(tmp_path, monkeypatch):
+    f = _short_day(tmp_path, monkeypatch, True, TABLE)
+    by = {p["symbol"]: p for p in f["picks"]}
+    assert set(by) == {"NOLEND", "LEND", "UNKNOWN"}                           # still a pick in the all-signals record
+    assert by["NOLEND"]["account"] is False and "no shares" in by["NOLEND"]["account_why"]
+    assert by["NOLEND"]["borrowable"] is False and by["NOLEND"]["ibkr_available"] == 0 and by["NOLEND"]["shortable"] is False
+    assert by["LEND"]["account"] is True and by["LEND"]["borrowable"] is True and by["LEND"]["ibkr_available"] == 40000
+    assert by["LEND"]["ibkr_fee_pct"] == 12.5 and by["LEND"]["shortable"] is True
+    assert by["UNKNOWN"]["account"] is True and by["UNKNOWN"]["borrowable"] is None     # not known is never treated as "no"
+    assert f["account"]["open"] == 2 and f["borrow_as_of"] == "2026-12-05"
+    skipped = [x for x in f["account"]["passed_over"] if x["symbol"] == "NOLEND"]
+    assert skipped and "no shares" in skipped[0]["why"]
+    led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
+    assert str(led.loc["NOLEND", "borrowable"]) == "False" and "no shares" in led.loc["NOLEND", "account_why"]
+    assert str(led.loc["NOLEND", "account"]) == "False" and led.loc["LEND", "ibkr_available"] == 40000
+    rec = {r["symbol"]: r["evidence"] for r in setups.read(tmp_path / "days" / "2026-12-07")}
+    assert rec["NOLEND"]["borrowable"] is False and rec["NOLEND"]["account"] is False and "no shares" in rec["NOLEND"]["account_why"]
+    assert {r["borrowable"]: r["picks"] for r in f["record"]["new_shorts_by_borrow"]} == {"no": 1, "yes": 1, "unknown": 1}
+    # the ledger survives a reload with the new columns in place
+    again = switcher._ledger(tmp_path)
+    assert list(again.columns) == switcher.COLS and int((again["source"] != "start").sum()) == 3
+
+
+def test_skip_rule_can_be_switched_off_and_a_missing_list_skips_nothing(tmp_path, monkeypatch):
+    f = _short_day(tmp_path, monkeypatch, False, TABLE)
+    assert all(p["account"] for p in f["picks"]) and {p["symbol"]: p["borrowable"] for p in f["picks"]}["NOLEND"] is False
+    t2 = tmp_path / "second"
+    t2.mkdir()
+    f2 = _short_day(t2, monkeypatch, True, None)                               # no lending list stored: nothing is known
+    assert all(p["account"] for p in f2["picks"]) and all(p["borrowable"] is None for p in f2["picks"])
+
+
+def test_each_days_decision_is_kept_as_it_stood(tmp_path, monkeypatch):
+    f = _short_day(tmp_path, monkeypatch, True, TABLE)
+    day = json.loads((tmp_path / "shadow" / "switch_days" / "2026-12-07.json").read_text())
+    assert day["entry_date"] == "2026-12-07" and day["cell"] == "20-30|down|hot" and len(day["picks"]) == 3
+    assert day["parts"][0]["strategy"] == "crash_odds_short" and day["parts"][0]["on"] is True and day["parts"][0]["expected_net_pct"] == 5.0
+    assert day["account"]["open"] == f["account"]["open"]
+
+
+def test_borrow_evidence_never_guesses():
+    assert switcher.borrow_evidence("X", {})["borrowable"] is None
+    assert switcher.borrow_evidence("X", {"ibkr": {"X": [3.0, 0]}})["borrowable"] is False
+    assert switcher.borrow_evidence("X", {"ibkr": {"X": [None, 500]}})["borrowable"] is True
+
+    class Down:
+        def asset(self, s):
+            raise RuntimeError("broker down")
+    assert switcher.borrow_evidence("X", {}, Down())["shortable"] is None
+
+
+def test_nightly_stores_the_lending_list_and_one_equity_row_per_session(tmp_path, monkeypatch):
+    monkeypatch.setattr(switcher, "START_FILE", switcher.START_FILE)          # the real start file: £2,000, empty
+    (tmp_path / "autolab").mkdir()
+    (tmp_path / "autolab" / "switch_today.json").write_text(json.dumps(_switch("2026-01-01", [
+        _row("gap_hold_long", "main", "long", True, 0.04, {"g": 0.2, "hold": 20, "stop": 0.1})])))
+    p, _ = _panel(41, 40)
+    day = p["close"].index[-1]
+    run = lambda: switcher.nightly(tmp_path, pd.Timestamp(f"{day.date()} 21:30", tz="UTC"), p, build_long=lambda n, s: p,
+                                   fees=lambda s: {}, calendar=lambda n: list(pd.bdate_range(day + pd.Timedelta(days=1), periods=30)),
+                                   lending=lambda syms: {"as_of": "x", "ibkr": {s: None for s in syms}})
+    assert run() is not None
+    assert set(json.loads((tmp_path / "shadow" / "switch_borrow.json").read_text())["ibkr"]) >= {"AAA"}
+    eq = pd.read_csv(tmp_path / "shadow" / "switch_equity.csv", dtype={"date": str})
+    assert list(eq.columns) == switcher.EQUITY_COLS and len(eq) == 1 and eq["date"][0] == str(day.date())
+    assert eq["value_gbp"][0] > 0 and eq["paid_in_gbp"][0] == 2000
+    switcher._equity(tmp_path, str(day.date()), {"account": {"value_gbp": 2100.0, "paid_in_gbp": 2000, "since_start_gbp": 100.0,
+                                                               "open": 1, "closed": 0}, "record": {}})
+    eq = pd.read_csv(tmp_path / "shadow" / "switch_equity.csv", dtype={"date": str})
+    assert len(eq) == 1 and eq["value_gbp"][0] == 2100.0                      # a rerun replaces the session's row
