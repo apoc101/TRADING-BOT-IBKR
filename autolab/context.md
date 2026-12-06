@@ -66,6 +66,12 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | insider_cluster_long@small | 0 | 0.0 |
 | rsplit_weak_mkt_short@main | 0 | 0.1 |
 | rsplit_weak_mkt_short@small | 0 | 0.4 |
+| earn_gapdown_rebound_long@main | 13 | 22.7 |
+| earn_gapdown_rebound_long@small | 2 | 10.1 |
+| restatement_short@main | 0 | 0.2 |
+| restatement_short@small | 0 | 0.1 |
+| exec_exit_short@main | 6 | 4.3 |
+| exec_exit_short@small | 1 | 1.8 |
 | buyback_shrink_long@main | 10 | 2.4 |
 | buyback_shrink_long@small | 10 | 2.4 |
 | dilution_short@main | 10 | 2.4 |
