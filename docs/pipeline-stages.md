@@ -118,6 +118,31 @@ Outputs on paper-log: `shadow/switch.json` (dashboard page "Strategy switcher" a
 `shadow/switch_setups.csv` (the ledger), `shadow/switch_candidates.json`, `shadow/switch_chain.json`, `shadow/switch.md`.
 To start it or redo a failed night, run the workflow "Strategy switcher (run now)".
 
+### Live price re-check (added 6 Dec 2026, records only)
+
+James, 6 Dec 2026: a pick is chosen on the signal close, so by the open and through the day the live price may have
+already made or undone the move, and that could change which candidates are best. The research loop has no
+all-market intraday history to test this on, so it is logged forward. Nothing changes in the picks or the account:
+those stay on version 1 (top 3 by expected net, entered at the open).
+
+On the entry day, the pre-market passes, the first pass after the open and every 15-minute pass append one row per
+candidate (every signal from a switched-on strategy, not only the top 3; never the watch list) to
+`shadow/switch_intraday.csv` (`switcher.recheck`):
+
+| Column | Meaning |
+| --- | --- |
+| `phase`, `bar`, `at` | `premarket`, `open` (first pass after the open) or `scan`; the 15-minute bar; New York time |
+| `rank_v1`, `expected_net_pct`, `signal_close` | the version 1 order and its inputs |
+| `live`, `live_at`, `live_age_min` | latest IEX trade (or the middle of the quote if there is no trade), and how old it is |
+| `move_pct` | move since the signal close in the trade's direction: a short that has fallen is positive |
+| `score_minus`, `rank_minus` | expected net minus the move (the move has used up some of the result), and the rank it gives |
+| `score_plus`, `rank_plus` | expected net plus the move (the move is confirmation), and the rank it gives |
+| `shortable`, `easy_to_borrow`, `tradable` | shorts only: the broker's flags at that moment (blank = lookup failed) |
+| `halt_min_ago` | minutes since the news feed's latest trading halt in the stock today, if any |
+
+A missing price is left blank, never guessed. The research loop reads this file to compare "would have swapped or
+skipped" with what version 1 did; any rule that comes out of it is a new trial for its gates.
+
 ## Proof that nothing changed
 
 `tests/test_stage_replay.py` replays one pass with a fake broker (buy and benchmark, TJX, low score,
