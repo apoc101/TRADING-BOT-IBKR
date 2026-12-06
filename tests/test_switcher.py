@@ -637,3 +637,125 @@ def test_account_skips_a_short_whose_single_share_costs_more_than_the_stake(tmp_
     by = {p["symbol"]: p for p in f["picks"]}
     assert by["DEAR"]["account"] is False and "one share" in by["DEAR"]["account_why"]       # £100 is about $127
     assert by["CHEAP"]["account"] is True and f["account"]["open"] == 1
+
+
+def test_confidence_is_logged_beside_the_flat_stake_and_sizes_nothing(tmp_path, monkeypatch):
+    f = _short_day(tmp_path, monkeypatch, True, {"as_of": "2026-12-05", "ibkr": {"NOLEND": None, "LEND": [12.5, 40000], "UNKNOWN": [90.0, 500]}})
+    by = {p["symbol"]: p for p in f["picks"]}
+    # 5% expected from 40 past trades in fresh conditions: high only where the borrow is confirmed and cheap
+    assert by["LEND"]["confidence"] == "high" and by["LEND"]["conf_stake_gbp"] == 200.0 and by["LEND"]["stake_gbp"] == 100.0
+    assert by["NOLEND"]["confidence"] == "normal" and "borrow not confirmed" in by["NOLEND"]["confidence_why"]
+    assert by["UNKNOWN"]["confidence"] == "normal" and any("fee over" in w for w in by["UNKNOWN"]["confidence_why"])
+    led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
+    assert led.loc["LEND", "confidence"] == "high" and led.loc["LEND", "conf_stake_gbp"] == 200.0
+    c = {"expected_net_pct": 9.39, "side": "buy"}
+    assert switcher.confidence(c, 2, False)[0] == "normal" and switcher.confidence(c, 25, False)[0] == "high"
+    assert switcher.confidence(c, 25, True)[0] == "normal"                    # an older conditions table is never high confidence
+
+
+# ---------- live borrow figures from the crawler, and the borrow-fee skip ----------
+def _live(rows, age=41, as_of="2026-12-07T13:20:00Z"):
+    class C:
+        configured = True
+
+        def borrow(self, symbols):
+            return {"as_of": as_of, "age_minutes": age, "ibkr_file_time": "x",
+                    "items": [{"symbol": t, "listed": t in rows, "fee_pct_year": rows[t][0] if t in rows else None,
+                               "available_shares": rows[t][1] if t in rows else None} for t in symbols]}
+    return lambda symbols: switcher.live_borrow(symbols, C())
+
+
+def test_live_borrow_reads_the_crawler_and_spells_share_classes_one_way():
+    got = _live({"BRK.B": (0.25, 10_000_000), "LEND": (12.5, 40000)})(["BRK B", "LEND", "NOPE"])
+    assert got["source"] == "crawler" and got["age_minutes"] == 41
+    assert got["ibkr"] == {"BRK B": [0.25, 10_000_000], "LEND": [12.5, 40000], "NOPE": None}
+    assert _live({"LEND": (1, 1)}, age=400)(["LEND"]) is None                  # too old: the nightly list stays in charge
+    assert _live({"LEND": (1, 1)}, as_of=None)(["LEND"]) is None
+
+    class Broken:
+        configured = True
+
+        def borrow(self, symbols):
+            raise RuntimeError("boom")
+    assert switcher.live_borrow(["LEND"], Broken()) is None                    # never raises
+
+    class Off:
+        configured = False
+    assert switcher.live_borrow(["LEND"], Off()) is None
+
+
+def test_fee_rule_counts_only_the_fee_above_the_rate_the_tests_assumed():
+    c = {"ibkr_fee_pct": 737.0, "expected_net_pct": 3.42, "settings": {"hold": 10}, "borrow_flat_per_year": 0.5}
+    assert "737% a year" in switcher.fee_too_dear(c) and "28.3% over the hold" in switcher.fee_too_dear(c)
+    assert switcher.fee_too_dear({**c, "ibkr_fee_pct": 60.0}) is None          # 10 points above the assumed 50%: 0.4% over the hold
+    assert switcher.fee_too_dear({**c, "ibkr_fee_pct": None}) is None          # not known is never treated as too dear
+    assert switcher.borrow_cost_pct(365, 5) == 7.0                             # 5 sessions = 7 calendar days
+
+
+def test_account_uses_the_live_feed_and_skips_a_short_whose_fee_eats_the_edge(tmp_path, monkeypatch):
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"].update(carry_in=False, require_borrow=True)
+    f = tmp_path / "start.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
+    (tmp_path / "autolab").mkdir()
+    (tmp_path / "shadow").mkdir()
+    sw = _switch("2026-12-04", [_row("crash_odds_short", "small", "short", True, 0.05, {"hold": 10, "stop": None},
+                                     signals=["DEAR", "LEND", "STALE"], borrow_flat_per_year=0.5)])
+    (tmp_path / "autolab" / "switch_today.json").write_text(json.dumps(sw))
+    (tmp_path / "shadow" / "switch_candidates.json").write_text(json.dumps(
+        {"signal_date": "2026-12-04", "for_session": "2026-12-07", "candidates": [], "parts": []}))
+    # the nightly list is a day behind: it does not show DEAR at all, and has an old fee for LEND
+    (tmp_path / "shadow" / "switch_borrow.json").write_text(json.dumps(
+        {"as_of": "2026-12-05", "ibkr": {"DEAR": None, "LEND": [30.0, 100], "STALE": [5.0, 700]}}))
+
+    def live(symbols):                                                         # the crawler answers for two of the three
+        return _live({"DEAR": (737.0, 3000), "LEND": (12.5, 40000)})([s_ for s_ in symbols if s_ != "STALE"])
+    out = switcher.finalize(tmp_path, pd.Timestamp("2026-12-07 14:01", tz="UTC"), live=live)
+    by = {p["symbol"]: p for p in out["picks"]}
+    assert by["DEAR"]["borrowable"] is True and by["DEAR"]["ibkr_fee_pct"] == 737.0 and by["DEAR"]["borrow_source"] == "crawler"
+    assert by["DEAR"]["account"] is False and by["DEAR"]["account_why"].startswith("borrow fee too high")
+    assert by["LEND"]["account"] is True and by["LEND"]["ibkr_fee_pct"] == 12.5 and by["LEND"]["borrow_as_of"] == "2026-12-07T13:20:00Z"
+    assert by["STALE"]["account"] is True and by["STALE"]["borrow_source"] == "nightly" and by["STALE"]["borrow_as_of"] == "2026-12-05"
+    assert out["borrow_live_as_of"] == "2026-12-07T13:20:00Z" and out["borrow_as_of"] == "2026-12-05"
+    led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
+    assert led.loc["DEAR", "borrow_source"] == "crawler" and "borrow fee too high" in led.loc["DEAR", "account_why"]
+    assert str(led.loc["DEAR", "account"]) == "False" and led.loc["STALE", "borrow_source"] == "nightly"
+    rec = {r["symbol"]: r["evidence"] for r in setups.read(tmp_path / "days" / "2026-12-07")}
+    assert rec["DEAR"]["borrow_source"] == "crawler" and rec["DEAR"]["account"] is False
+    assert [x for x in out["account"]["passed_over"] if x["symbol"] == "DEAR"]
+    kept = json.loads((tmp_path / "shadow" / "switch_borrow.json").read_text())
+    assert kept["ibkr"]["DEAR"] == [737.0, 3000] and kept["live"]["DEAR"] == "2026-12-07T13:20:00Z" and "STALE" not in kept["live"]
+
+
+def test_crawler_down_means_the_nightly_list_decides_as_before(tmp_path, monkeypatch):
+    monkeypatch.setattr(switcher, "live_borrow", lambda symbols, client=None: None)
+    f = _short_day(tmp_path, monkeypatch, True, TABLE)
+    by = {p["symbol"]: p for p in f["picks"]}
+    assert by["NOLEND"]["account"] is False and by["LEND"]["account"] is True and by["LEND"]["borrow_source"] == "nightly"
+    assert f.get("borrow_live_as_of") is None
+
+
+def test_provisional_picks_show_the_real_fee_and_what_the_account_would_do():
+    sel = {"picks": [{"symbol": "DEAR", "side": "short", "expected_net_pct": 3.42, "settings": {"hold": 10}, "borrow_flat_per_year": 0.5},
+                     {"symbol": "GONE", "side": "short", "expected_net_pct": 5.0, "settings": {"hold": 10}},
+                     {"symbol": "LONG", "side": "long", "expected_net_pct": 2.0}]}
+    out = switcher.annotate(sel, {"as_of": "2026-12-05", "ibkr": {"DEAR": [737.0, 3000], "GONE": None}, "live": {"DEAR": "2026-12-07T13:20:00Z"}})
+    a, b, c = out["picks"]
+    assert a["ibkr_fee_pct"] == 737.0 and a["borrow_source"] == "crawler" and a["borrow_warning"].startswith("borrow fee too high")
+    assert b["borrowable"] is False and "no shares" in b["borrow_warning"] and b["borrow_source"] == "nightly"
+    assert "ibkr_fee_pct" not in c and "account" not in a                      # nothing is decided before 2:01 PM
+
+
+def test_benchmark_pays_the_real_borrow_fee_when_ibkr_shows_one(tmp_path, monkeypatch):
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"].update(carry_in=False, require_borrow=True)
+    f = tmp_path / "start.json"
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f)
+    sw = {"as_of": "2026-12-04", "benchmark": {"strategy": "crash_odds_short", "tier": "small", "signals": ["DEAR"],
+                                               "settings": {"hold": 5}, "borrow_flat_per_year": 0.5, "max_new_trades_a_day": 1}}
+    table = {"as_of": "2026-12-05", "ibkr": {"DEAR": [737.0, 3000]}, "live": {"DEAR": "2026-12-07T13:20:00Z"}}
+    assert switcher.bench_finalize(tmp_path, sw, "2026-12-04", pd.Timestamp("2026-12-07").date(), table) == 1
+    row = pd.read_csv(tmp_path / "shadow" / "benchmark_setups.csv").iloc[0]
+    assert row["borrow_per_year"] == 7.37 and row["borrow_source"] == "crawler" and bool(row["account"]) is True

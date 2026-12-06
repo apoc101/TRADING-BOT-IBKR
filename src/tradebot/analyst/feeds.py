@@ -226,7 +226,7 @@ def switcher_review(state: Path) -> dict | None:
         return None
     keep = ("signal_date", "research_as_of", "conditions", "cell", "stale_conditions", "max_new", "picks", "skipped", "parts",
             "agreement", "finalized", "finalized_at", "entry_date", "book", "book_as_of", "record", "account", "start", "updated", "note", "opportunities", "near_rule",
-            "benchmark", "finalized_late", "borrow_as_of")
+            "benchmark", "finalized_late", "borrow_as_of", "borrow_live_as_of")
     out = {k: s.get(k) for k in keep}
     hist = _load(Path(state) / "autolab" / "switch_account.json")          # the research loop's backtested account, for context
     if isinstance(hist, dict):

@@ -29,6 +29,8 @@ from tradebot.crawler.client import Crawler, CrawlerError, missing
 NY = "America/New_York"
 OUTCOMES_EVERY_H = 6
 EARNINGS_EVERY_H = 3
+ACTIONS_EVERY_H = 3
+BORROW_CHANGES_EVERY_H = 1
 BACKFILL_DAYS = 30          # one-off: history from before the bot's first read (the crawler allows 30 days)
 BACKFILL_PAGES = 15         # per pass, so a long history spreads over a few passes
 
@@ -80,6 +82,24 @@ def backfill(root: Path, cr: Crawler, st: dict, now: pd.Timestamp) -> int:
     return len(sigs)
 
 
+def _keep_changes(root: Path, body) -> None:
+    """Append borrow changes not stored yet to crawler/borrow_changes.jsonl (the 24-hour answer overlaps run to run)."""
+    items = [x for x in (body or {}).get("items") or [] if isinstance(x, dict)] if isinstance(body, dict) else []
+    f = root / "borrow_changes.jsonl"
+    seen = set()
+    if f.exists():
+        for line in f.read_text().splitlines()[-5000:]:
+            try:
+                d = json.loads(line)
+                seen.add((d.get("at"), d.get("symbol"), d.get("kind")))
+            except ValueError:
+                pass
+    new = [x for x in items if (x.get("at"), x.get("symbol"), x.get("kind")) not in seen]
+    if new:
+        with f.open("a") as fh:
+            fh.writelines(json.dumps(x, separators=(",", ":")) + "\n" for x in new)
+
+
 def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded=(), universe=()) -> dict:
     """Fetch, store, and return the snapshot written to latest.json."""
     now = now or pd.Timestamp.now(tz="UTC")
@@ -90,6 +110,8 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
     snap = dict(fetched_at=now.isoformat(), configured=cr.configured, health=None, market=prev.get("market"),
                 themes=prev.get("themes"), watchlist=prev.get("watchlist"), outcomes=prev.get("outcomes"),
                 outcomes_at=prev.get("outcomes_at"), earnings=prev.get("earnings"), earnings_at=prev.get("earnings_at"),
+                corporate_actions=prev.get("corporate_actions"), corporate_actions_at=prev.get("corporate_actions_at"),
+                borrow_changes=prev.get("borrow_changes"), borrow_changes_at=prev.get("borrow_changes_at"),
                 new_signals=0, backfilled=0, errors=[], shape_problems=[])
     if not cr.configured:
         snap["health"] = {"ok": False, "reasons": ["CRAWLER_BOT_TOKEN is not set"], "collectors": []}
@@ -150,6 +172,16 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
         grab("earnings", lambda: cr.earnings(syms), "earnings")
         if not any("earnings" in e for e in snap["errors"]):
             snap["earnings_at"] = now.isoformat()
+    # added by the crawler on 6 Dec 2026; stored for the reviewer and research, used by no rule
+    if due("corporate_actions_at", ACTIONS_EVERY_H):
+        grab("corporate_actions", cr.corporate_actions, "corporate_actions")
+        if not any("corporate-actions" in e for e in snap["errors"]):
+            snap["corporate_actions_at"] = now.isoformat()
+    if due("borrow_changes_at", BORROW_CHANGES_EVERY_H):
+        grab("borrow_changes", cr.borrow_changes, "borrow_changes")
+        if not any("borrow/changes" in e for e in snap["errors"]):
+            snap["borrow_changes_at"] = now.isoformat()
+            _keep_changes(root, snap["borrow_changes"])
     snap["shape_problems"] = sorted(probs)
     (root / "latest.json").write_text(json.dumps(snap, indent=1))
     return snap
@@ -167,7 +199,9 @@ def smoke(cr: Crawler, symbol: str = "AAPL") -> int:
         print(f"  collector {c.get('name')}: {c.get('status')} (age {c.get('age_minutes')} min)")
     calls = [("signals", lambda: cr.get("/api/bot/signals", limit=5)), ("watchlist", cr.watchlist), ("market", cr.market),
              ("themes", cr.themes), ("outcomes", cr.outcomes), ("earnings", lambda: cr.earnings([symbol])),
-             ("ticker", lambda: cr.ticker(symbol))]
+             ("ticker", lambda: cr.ticker(symbol)),
+             ("borrow", lambda: cr.borrow([symbol, "BRK.B"])), ("borrow_changes", cr.borrow_changes),
+             ("corporate_actions", cr.corporate_actions)]
     for kind, call in calls:
         try:
             body = call()
@@ -179,12 +213,19 @@ def smoke(cr: Crawler, symbol: str = "AAPL") -> int:
         if kind == "signals":
             for s in body.get("signals") or []:
                 miss += [m for m in missing("signal", s) if m not in miss]
+        if kind == "borrow":
+            for it in body.get("items") or []:
+                miss += [m for m in missing("borrow_item", it) if m not in miss]
         if kind == "watchlist":
             for it in (body.get("items") or [])[:5]:
                 miss += [m for m in missing("watch_item", it) if m not in miss]
         size = {"signals": lambda b: len(b.get("signals") or []), "watchlist": lambda b: b.get("count"),
                 "market": lambda b: b.get("regime"), "themes": lambda b: b.get("hot"),
                 "outcomes": lambda b: len(b.get("by_label") or []), "ticker": lambda b: b.get("ticker"),
+                "borrow": lambda b: f"{b.get('age_minutes')} min old, " + ", ".join(
+                    f"{x.get('symbol')} listed={x.get('listed')} fee={x.get('fee_pct_year')}" for x in b.get("items") or []),
+                "borrow_changes": lambda b: f"{len(b.get('items') or [])} changes",
+                "corporate_actions": lambda b: f"{len(b.get('items') or [])} actions",
                 "earnings": lambda b: f"complete={b.get('complete')}, {len(b.get('items') or [])} dates"}[kind](body)
         print(f"{kind}: {'OK' if not miss else 'MISSING ' + ', '.join(miss)} ({size})")
         bad += bool(miss)

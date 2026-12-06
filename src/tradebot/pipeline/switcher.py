@@ -47,9 +47,11 @@ COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expe
         # borrow evidence for shorts, taken when the pick is fixed (pre-Monday audit, 6 Dec 2026)
         "shortable", "ibkr_available", "ibkr_fee_pct", "borrowable", "account_why",
         # substitute_for: an account-only pick that took the place of a short with no borrow. late: fixed after the open.
-        "substitute_for", "late"]
-TEXT_COLS = ("signal_date", "symbol", "side", "part", "tier", "params", "cell", "source", "status", "entry_date", "scored_on",
-             "account_why", "substitute_for")
+        "substitute_for", "late",
+        # confidence sizing, logged only (James, 6 Dec 2026: record beside the flat stake, adopt once tested)
+        "confidence", "conf_stake_gbp", "borrow_source", "borrow_as_of"]
+TEXT_COLS = ("signal_date", "borrow_source", "borrow_as_of", "symbol", "side", "part", "tier", "params", "cell", "source", "status", "entry_date", "scored_on",
+             "account_why", "substitute_for", "confidence")
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
     "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
@@ -177,6 +179,11 @@ def borrow_fees(symbols: set[str]) -> dict:
         return {}
 
 
+def _tick(sym) -> str:
+    """One spelling for share classes: IBKR's file writes "BRK B", Alpaca and the crawler "BRK.B"."""
+    return str(sym).strip().upper().replace(" ", ".").replace("/", ".")
+
+
 def borrow_table(symbols: list[str]) -> dict | None:
     """IBKR's latest public lending list for `symbols`: {"as_of": date, "ibkr": {symbol: [fee % a year, shares] or None}}.
     None for a symbol means IBKR's list does not show it, so it has no shares to lend. Returns None if the list
@@ -187,9 +194,10 @@ def borrow_table(symbols: list[str]) -> dict | None:
         b = b[b["date"] == b["date"].max()]
         if len(b) < 1000:                                       # a broken or partial file must not read as "nothing to lend"
             return None
-        have = {str(r.symbol): [None if pd.isna(r.fee) else round(float(r.fee), 4), None if pd.isna(r.available) else int(r.available)]
+        have = {_tick(r.symbol): [None if pd.isna(r.fee) else round(float(r.fee), 4), None if pd.isna(r.available) else int(r.available)]
                 for r in b.itertuples()}
-        return {"as_of": str(pd.Timestamp(b["date"].max()).date()), "listed": len(have), "ibkr": {s_: have.get(s_) for s_ in symbols}}
+        return {"as_of": str(pd.Timestamp(b["date"].max()).date()), "listed": len(have), "source": "nightly",
+                "ibkr": {s_: have.get(_tick(s_)) for s_ in symbols}}
     except Exception:                                          # noqa: BLE001
         return None
 
@@ -202,13 +210,124 @@ def read_borrow_table(state: Path) -> dict:
         return {}
 
 
+LIVE_MAX_AGE_MIN = 360             # the crawler refuses a copy older than this too; past it the nightly list is used
+
+
+def live_borrow(symbols: list[str], client=None) -> dict | None:
+    """IBKR's lending list for `symbols` from the crawler's hourly copy, in the shape of `borrow_table`, with the
+    time the copy was read. None when the crawler is not set up, fails, answers oddly or is too old: the caller
+    then keeps the nightly list. Never raises."""
+    if not symbols:
+        return None
+    try:
+        if client is None:
+            from tradebot.crawler.client import Crawler
+            client = Crawler(timeout=10)
+        if not getattr(client, "configured", True):
+            return None
+        body = client.borrow(sorted({_tick(s_) for s_ in symbols}))
+        age = body.get("age_minutes")
+        if age is None or float(age) > LIVE_MAX_AGE_MIN or not body.get("as_of"):
+            return None
+        got = {}
+        for x in body.get("items") or []:
+            if not isinstance(x.get("listed"), bool) or not x.get("symbol"):
+                continue                                        # an item without a clear answer says nothing
+            fee, av = x.get("fee_pct_year"), x.get("available_shares")
+            got[_tick(x["symbol"])] = [None if fee is None else round(float(fee), 4), None if av is None else int(av)] if x["listed"] else None
+        ibkr = {s_: got[_tick(s_)] for s_ in symbols if _tick(s_) in got}
+        if not ibkr:
+            return None
+        return {"as_of": str(body["as_of"]), "age_minutes": int(float(age)), "ibkr_file_time": body.get("ibkr_file_time"),
+                "source": "crawler", "ibkr": ibkr}
+    except Exception as e:                                     # noqa: BLE001 - the picks never wait on the crawler
+        print(f"live borrow not read: {type(e).__name__}")
+        return None
+
+
+def refresh_borrow(state: Path, symbols: list[str], live=live_borrow) -> dict:
+    """The stored lending list with the crawler's fresher rows laid over it for `symbols`. `live` maps each such
+    symbol to the time its row was read; the result is saved, so the dashboard and the record show the same thing."""
+    table = read_borrow_table(state)
+    fresh = live(list(symbols)) if live and symbols else None
+    if fresh:
+        table = {**table, "ibkr": {**(table.get("ibkr") or {}), **fresh["ibkr"]},
+                 "live": {**(table.get("live") or {}), **{s_: fresh["as_of"] for s_ in fresh["ibkr"]}},
+                 "live_as_of": fresh["as_of"], "ibkr_file_time": fresh.get("ibkr_file_time")}
+        try:
+            (Path(state) / "shadow").mkdir(parents=True, exist_ok=True)
+            (Path(state) / "shadow" / "switch_borrow.json").write_text(json.dumps(table, separators=(",", ":"), sort_keys=True))
+        except OSError:
+            pass
+    return table
+
+
+def hold_days(hold) -> float:
+    """Calendar days a position of `hold` sessions is borrowed for (weekends are charged too)."""
+    return float(hold or 5) * 7 / 5
+
+
+def borrow_cost_pct(fee_pct_year, hold) -> float | None:
+    return None if fee_pct_year is None else round(float(fee_pct_year) * hold_days(hold) / 365, 2)
+
+
+def fee_too_dear(c: dict) -> str | None:
+    """Why the account passes on a short for its borrow fee, or None. The expected result already paid the flat
+    rate the tests assumed, so only the fee above that rate counts against it."""
+    fee, exp = c.get("ibkr_fee_pct"), c.get("expected_net_pct")
+    if fee is None or exp is None:
+        return None
+    hold = (c.get("settings") or {}).get("hold")
+    extra = borrow_cost_pct(max(float(fee) - 100 * float(c.get("borrow_flat_per_year") or 0), 0.0), hold)
+    if extra >= float(exp):
+        return (f"borrow fee too high: IBKR charges {float(fee):,.0f}% a year, about {borrow_cost_pct(fee, hold):.1f}% over the hold, "
+                f"more than the expected +{float(exp):.1f}%")
+    return None
+
+
+def annotate(sel: dict, table: dict) -> dict:
+    """Put the lending list's figures on provisional short picks, so the page shows the real fee before 2:01 PM."""
+    for c in sel.get("picks") or []:
+        if c.get("side") == "short":
+            c.update({k: v for k, v in borrow_evidence(c["symbol"], table).items() if k != "shortable"})
+            c["borrow_warning"] = ("IBKR's lending list shows no shares to borrow" if c.get("borrowable") is False
+                                   else fee_too_dear(c))      # what the account would do at 2:01 PM on these figures
+    return sel
+
+
+CONFIDENCE = {"min_expected_pct": 3.0, "min_past_trades": 20, "max_borrow_fee_pct": 25.0, "high_stake_pct": 10.0}
+
+
+def confidence(c: dict, past_trades, stale: bool) -> tuple[str, list[str]]:
+    """"high" only when the edge is well evidenced, the conditions table is fresh and (for a short) IBKR shows
+    shares at a modest fee. Logged beside the flat stake; it sizes nothing until the research loop has tested it.
+    Thresholds: `account.confidence` in config/switcher_start.json (starting guesses, not tested values)."""
+    k = {**CONFIDENCE, **(_start_account().get("confidence") or {})}
+    why = []
+    if (c.get("expected_net_pct") or 0) < k["min_expected_pct"]:
+        why.append(f"expected under {k['min_expected_pct']:g}%")
+    if not past_trades or past_trades < k["min_past_trades"]:
+        why.append(f"fewer than {k['min_past_trades']} past trades in these conditions")
+    if stale:
+        why.append("conditions table is from an older day")
+    if c.get("side") == "short":
+        if c.get("borrowable") is not True:
+            why.append("borrow not confirmed")
+        elif c.get("ibkr_fee_pct") is not None and c["ibkr_fee_pct"] > k["max_borrow_fee_pct"]:
+            why.append(f"borrow fee over {k['max_borrow_fee_pct']:g}% a year")
+    return ("normal" if why else "high"), why
+
+
 def borrow_evidence(sym: str, table: dict, alp=None) -> dict:
     """What is known about borrowing `sym` when its short is fixed. `borrowable` is IBKR's view (the account is an
     IBKR margin account): True = on IBKR's list with shares, False = not on it or none left, None = not known.
     `shortable` and `easy_to_borrow` are Alpaca's flags at that moment, recorded beside it."""
-    out = {"shortable": None, "ibkr_available": None, "ibkr_fee_pct": None, "borrowable": None}
+    out = {"shortable": None, "ibkr_available": None, "ibkr_fee_pct": None, "borrowable": None,
+           "borrow_source": None, "borrow_as_of": None}
     if sym in (table.get("ibkr") or {}):
         row = table["ibkr"][sym]
+        at = (table.get("live") or {}).get(sym)
+        out.update(borrow_source="crawler" if at else "nightly", borrow_as_of=at or table.get("as_of"))
         if row is None:
             out.update(ibkr_available=0, borrowable=False)
         else:
@@ -796,7 +915,7 @@ def _session_done(state: Path, day: str) -> bool:
 
 
 def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_panel, calendar=future_sessions,
-            funds: set | None = None, fees=borrow_fees, lending=None) -> dict | None:
+            funds: set | None = None, fees=borrow_fees, lending=None, live=live_borrow) -> dict | None:
     """After the close: score earlier picks, work out today's candidates, show tomorrow's provisional picks."""
     state = Path(state)
     sw = read_switch(state)
@@ -841,6 +960,9 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
                     cand_file["near_close"] = near_closes(mkt, sw)
                     (state / "shadow" / "switch_candidates.json").write_text(json.dumps(cand_file, indent=1, default=str))
                     sel = {**sel, **choose(cand_file, sw, load_rulebook())}
+                    sel.pop("spare", None)
+                    tb = refresh_borrow(state, [c["symbol"] for c in sel.get("picks") or [] if c["side"] == "short"], live)
+                    sel = {**annotate(sel, tb), "borrow_as_of": tb.get("as_of"), "borrow_live_as_of": tb.get("live_as_of")}
             except (OSError, ValueError):
                 pass
         return _equity(state, day, _write(state, sel, led, now, book=book, book_as_of=day, benchmark=bench))
@@ -857,7 +979,10 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
                  "version": CAND_VERSION,
                  "candidates": cands, "parts": parts, "near_close": near_closes(mkt, sw)}
     (state / "shadow" / "switch_candidates.json").write_text(json.dumps(cand_file, indent=1, default=str))
-    return _equity(state, day, _write(state, choose(cand_file, sw, load_rulebook()), led, now, finalized=False, book=book, book_as_of=day, benchmark=bench))
+    sel = choose(cand_file, sw, load_rulebook())
+    tb = refresh_borrow(state, [c["symbol"] for c in sel.get("picks") or [] if c["side"] == "short"], live)
+    return _equity(state, day, _write(state, annotate(sel, tb), led, now, finalized=False,
+                                      borrow_as_of=tb.get("as_of"), borrow_live_as_of=tb.get("live_as_of"), book=book, book_as_of=day, benchmark=bench))
 
 
 # ---------- the benchmark account (James, 5 Dec 2026: the crash-odds short base rule is the one to beat) ----------
@@ -888,6 +1013,10 @@ def bench_finalize(state: Path, sw: dict | None, sig_day: str, today, table: dic
         taken, why = False, None
         if need and ev.get("borrowable") is False:
             why = "IBKR's lending list shows no shares to borrow"
+        elif need and fee_too_dear({**ev, "expected_net_pct": b.get("expected_net_pct"), "settings": p,
+                                    "borrow_flat_per_year": b.get("borrow_flat_per_year")}):
+            why = fee_too_dear({**ev, "expected_net_pct": b.get("expected_net_pct"), "settings": p,
+                                "borrow_flat_per_year": b.get("borrow_flat_per_year")})
         elif acct and len(held) < acct["max_open"] and sym not in held:
             taken = True
             held.add(sym)
@@ -895,10 +1024,13 @@ def bench_finalize(state: Path, sw: dict | None, sig_day: str, today, table: dic
             why = "already holds this stock" if sym in held else "all slots are full"
         rows.append({"signal_date": sig_day, "rank": i + 1, "symbol": sym, "side": "short", "part": b.get("strategy", "crash_odds_short"),
                      "tier": b.get("tier", "small"), "params": json.dumps(p), "source": "benchmark",
-                     "borrow_per_year": b.get("borrow_flat_per_year"), "status": "open", "account": taken,
+                     # the benchmark's own rule: the dearer of the flat rate and the stock's fee (IBKR's, when the list shows one)
+                     "borrow_per_year": max(float(b.get("borrow_flat_per_year") or 0), float(ev.get("ibkr_fee_pct") or 0) / 100) or None,
+                     "status": "open", "account": taken,
                      "stake_gbp": round(acct["value_gbp"] * acct["stake_pct"] / 100, 2) if taken and acct else None,
                      "shortable": ev.get("shortable"), "easy_to_borrow": ev.get("easy_to_borrow"), "ibkr_available": ev.get("ibkr_available"),
-                     "ibkr_fee_pct": ev.get("ibkr_fee_pct"), "borrowable": ev.get("borrowable"), "account_why": why, "late": late or None})
+                     "ibkr_fee_pct": ev.get("ibkr_fee_pct"), "borrowable": ev.get("borrowable"), "account_why": why, "late": late or None,
+                     "borrow_source": ev.get("borrow_source"), "borrow_as_of": ev.get("borrow_as_of")})
     if rows:
         led = pd.concat([led, pd.DataFrame(rows)], ignore_index=True)
         (Path(state) / "shadow").mkdir(parents=True, exist_ok=True)
@@ -918,7 +1050,7 @@ def bench_nightly(state: Path, mkt, sw: dict | None, day: str) -> dict:
     return {"waiting": None, "account": a, "signals": int(len(led)), "open": [b for b in book if b.get("account")]}
 
 
-def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> dict | None:
+def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=live_borrow) -> dict | None:
     """Before the open: fix the day's picks and record them. Returns None if there is nothing to do.
     `alp` (the broker client), when given, adds Alpaca's shortable flag to each short pick.
     `late` marks picks fixed just after the open because no pre-market pass ran (same inputs, no hindsight:
@@ -950,13 +1082,18 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
         pass
     sel = choose(cand_file, read_switch(state), load_rulebook())
     etb = shadow._borrow(state, sig_day) or {}
-    table = read_borrow_table(state)
+    spare_ = list(sel.get("spare") or [])
+    bsig = [str(x) for x in ((read_switch(state) or {}).get("benchmark") or {}).get("signals") or []][:5] \
+        if isinstance((read_switch(state) or {}).get("benchmark"), dict) else []
+    table = refresh_borrow(state, sorted({c["symbol"] for c in list(sel["picks"]) + spare_ if c["side"] == "short"} | set(bsig)), live)
+    skip_dear = bool(_start_account().get("skip_if_borrow_costs_more_than_edge", True))
     need_borrow = bool(_start_account().get("require_borrow", False))
     book = _sync_book(list(prev.get("book") or []), led)
     acct = account(led, book, today)
     held = set(led.loc[(led["status"] == "open") & led["account"].map(_is_acct).astype(bool), "symbol"])    # from the ledger, not the page
     rows, recs = [], []
     spare, subs = list(sel.pop("spare", [])), []
+    past = {(x.get("strategy"), x.get("tier")): x.get("past_trades") for x in sel.get("parts") or []}
     stake_usd = (acct["value_gbp"] * acct["stake_pct"] / 100 * float(_start_account().get("usd_per_gbp", 1.27))) if acct else 0.0
 
     def consider(c, sub_for=None) -> bool:
@@ -968,8 +1105,15 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
             if ev.get("easy_to_borrow") is None:
                 ev.pop("easy_to_borrow", None)
             c.update(ev)
+        c["confidence"], c["confidence_why"] = confidence(c, past.get((c["strategy"], c["tier"])), bool(sel.get("stale_conditions")))
+        if acct:                                                # what a confidence-sized account would stake; logged only
+            pct_ = (_start_account().get("confidence") or {}).get("high_stake_pct", CONFIDENCE["high_stake_pct"]) \
+                if c["confidence"] == "high" else acct["stake_pct"]
+            c["conf_stake_gbp"] = round(acct["value_gbp"] * pct_ / 100, 2)
         if acct and need_borrow and c["side"] == "short" and c.get("borrowable") is False:
             c["account_why"] = "IBKR's lending list shows no shares to borrow"
+        elif acct and skip_dear and c["side"] == "short" and fee_too_dear(c):
+            c["account_why"] = fee_too_dear(c)
         elif acct and c["side"] == "short" and c.get("close") and float(c["close"]) > stake_usd:
             # a short can't be a fraction of a share at IBKR: one share already costs more than the 5% stake
             c["account_why"] = f"one share (${float(c['close']):,.0f}) costs more than the stake (${stake_usd:,.0f}); shorts can't be part shares"
@@ -998,8 +1142,11 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
                                           "borrow_per_year": c.get("borrow_per_year"),
                                           "shortable": c.get("shortable"), "ibkr_available": c.get("ibkr_available"),
                                           "ibkr_fee_pct": c.get("ibkr_fee_pct"), "borrowable": c.get("borrowable"),
+                                          "borrow_source": c.get("borrow_source"), "borrow_as_of": c.get("borrow_as_of"),
                                           "account": c["account"], "stake_gbp": c["stake_gbp"], "account_why": c.get("account_why"),
                                           "substitute_for": c.get("substitute_for"), "late": late,
+                                          "confidence": c.get("confidence"), "confidence_why": c.get("confidence_why"),
+                                          "conf_stake_gbp": c.get("conf_stake_gbp"),
                                           "needs": ["margin"] if c["side"] == "short" else []}))
         rows.append({"signal_date": sig_day, "rank": c["rank"], "symbol": c["symbol"], "side": c["side"], "part": part,
                      "tier": c["tier"], "params": json.dumps(p), "expected_net_pct": c["expected_net_pct"], "cell": sel["cell"],
@@ -1008,12 +1155,14 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
                      "account": c["account"], "stake_gbp": c["stake_gbp"],
                      "shortable": c.get("shortable"), "ibkr_available": c.get("ibkr_available"),
                      "ibkr_fee_pct": c.get("ibkr_fee_pct"), "borrowable": c.get("borrowable"), "account_why": c.get("account_why"),
-                     "substitute_for": c.get("substitute_for"), "late": late or None})
+                     "substitute_for": c.get("substitute_for"), "late": late or None,
+                     "confidence": c.get("confidence"), "conf_stake_gbp": c.get("conf_stake_gbp"),
+                     "borrow_source": c.get("borrow_source"), "borrow_as_of": c.get("borrow_as_of")})
         return True
 
     for c in list(sel["picks"]):
         consider(c)
-        if (c.get("account_why") or "").startswith(("IBKR", "one share")) and acct:
+        if (c.get("account_why") or "").startswith(("IBKR", "one share", "borrow fee")) and acct:
             while spare:                                        # the next spare signal the account can take stands in
                 n = spare.pop(0)
                 n["rank"] = len(sel["picks"]) + len(subs) + 1
@@ -1039,7 +1188,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False) -> di
     except Exception as e:                                     # noqa: BLE001 - the benchmark must never stop the picks
         print(f"benchmark account not updated: {type(e).__name__}: {e}")
     out = _write(state, sel, led, now, benchmark=bench, finalized=True, finalized_at=now.tz_convert(NY).strftime("%Y-%m-%d %H:%M"),
-                 entry_date=str(today), book=book, book_as_of=prev.get("book_as_of"), borrow_as_of=table.get("as_of"),
+                 entry_date=str(today), book=book, book_as_of=prev.get("book_as_of"), borrow_as_of=table.get("as_of"), borrow_live_as_of=table.get("live_as_of"),
                  finalized_late=late)
     _archive(state, str(today), out)
     return out

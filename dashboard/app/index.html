@@ -437,6 +437,23 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
   }
 
   // The strategy switcher leads the desk (James, 6 Dec 2026): its account and today's picks sit at the top of the Overview.
+    // Borrow figures on a short pick: IBKR's fee and shares with the data's source and age; the tested flat rate only as a fallback.
+    const swBorrowAge = (p) => {
+      if (!p.borrow_as_of) return "";
+      const live = p.borrow_source === "crawler", t = new Date(p.borrow_as_of);
+      if (!live || isNaN(t)) return `nightly list, ${day(String(p.borrow_as_of).slice(0, 10), { day: "numeric", month: "short" })}`;
+      const mins = Math.max(0, Math.round((Date.now() - t.getTime()) / 60000));
+      return `hourly feed, ${t.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" })} UK${q0(mins)}`;
+    };
+    const q0 = (mins) => mins < 90 ? ` (${mins} min ago)` : mins < 2880 ? ` (${Math.round(mins / 60)} h ago)` : ` (${Math.round(mins / 1440)} days ago)`;
+    const swBorrow = (p, q) => {
+      const hold = (p.settings || {}).hold || 5, fee = p.ibkr_fee_pct, age = swBorrowAge(p);
+      const cost = fee != null ? fee * hold * 1.4 / 365 : null;
+      const assumed = p.borrow_flat_per_year ? `${Math.round(p.borrow_flat_per_year * 100)}%/yr` : null;
+      if (p.borrowable === true) return `<br><small class="${fee != null && fee > 50 ? "down" : "up"}">IBKR: ${fee != null ? Number(fee).toFixed(1) + "%/yr" : "fee not shown"} · ${Number(p.ibkr_available).toLocaleString("en-GB")} shares</small>${cost != null ? `<br><small class="muted">about ${cost.toFixed(1)}% over the hold${assumed ? " · tests assumed " + assumed : ""}</small>` : ""}${age ? `<br><small class="muted">${age}</small>` : ""}${p.account == null && p.borrow_warning ? `<br><small class="warn">Account would skip: ${esc(p.borrow_warning)}</small>` : ""}`;
+      if (p.borrowable === false) return `<br><small class="down">IBKR: no shares to lend</small>${age ? `<br><small class="muted">${age}</small>` : ""}`;
+      return `${assumed ? ` <small class="muted">${assumed} assumed</small>` : ""}<br><small class="muted">IBKR: not known${q.finalized ? "" : " yet"}</small>`;
+    };
   function swCard(d) {
     const q = d.switcher; if (!q || !q.account) return "";
     const a = q.account, picks = q.picks || [], gain = a.since_start_gbp ?? 0;
@@ -803,7 +820,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     </section>
     <section class="card"><div class="ch"><h2>${q.finalized ? "Today's picks" : "Next picks"}</h2><span>${when} · signals from the ${dm(q.signal_date)} close · at most ${q.max_new ?? 3} a day</span></div>
       ${picks.length ? `<div class="tw"><table><thead><tr><th>Rank</th><th>Stock</th><th>Side</th><th>Strategy</th><th>Expected</th><th>Holds for</th><th>Account</th><th>Borrow</th></tr></thead><tbody>${picks.map((p) =>
-        `<tr><td class="num">${p.rank}</td><td class="s">${esc(p.symbol)}${p.substitute_for ? `<br><small class="muted">stands in for ${esc(p.substitute_for)}</small>` : ""}</td><td>${side(p.side)}</td><td>${esc(nice(p.strategy))} <small class="muted">${tier(p.tier)}</small></td><td class="num ${cls(p.expected_net_pct)}">${pct(p.expected_net_pct)}</td><td style="white-space:nowrap">${swHold(p.settings || swSet(q, p.strategy, p.tier))}</td><td style="white-space:normal">${p.account == null ? `<span class="muted">decided at 2:01 PM UK</span>` : p.account ? `<span class="up">Taken${p.stake_gbp ? " · " + gbp(p.stake_gbp) : ""}</span>` : `<span class="warn">Skipped: ${esc(p.account_why || "no free slot")}</span>`}</td><td style="white-space:normal">${p.side !== "short" ? `<span class="muted">–</span>` : `<span class="warn">Needs margin</span>${p.easy_to_borrow === true ? ` <small class="up">easy to borrow</small>` : p.easy_to_borrow === false ? ` <small class="down">hard to borrow</small>` : ""}${p.borrow_flat_per_year ? ` <small class="muted">${Math.round(p.borrow_flat_per_year * 100)}%/yr assumed</small>` : ""}${p.borrowable === false ? `<br><small class="down">IBKR: no shares to lend</small>` : p.borrowable === true ? `<br><small class="up">IBKR: ${Number(p.ibkr_available).toLocaleString("en-GB")} shares${p.ibkr_fee_pct != null ? " at " + Number(p.ibkr_fee_pct).toFixed(1) + "%/yr" : ""}</small>` : q.finalized ? `<br><small class="muted">IBKR: not known</small>` : ""}${p.shortable === false ? ` <small class="down">· Alpaca: not shortable</small>` : ""}`}</td></tr>`).join("")}</tbody></table></div>`
+        `<tr><td class="num">${p.rank}</td><td class="s">${esc(p.symbol)}${p.substitute_for ? `<br><small class="muted">stands in for ${esc(p.substitute_for)}</small>` : ""}</td><td>${side(p.side)}</td><td>${esc(nice(p.strategy))} <small class="muted">${tier(p.tier)}</small></td><td class="num ${cls(p.expected_net_pct)}">${pct(p.expected_net_pct)}</td><td style="white-space:nowrap">${swHold(p.settings || swSet(q, p.strategy, p.tier))}</td><td style="white-space:normal">${p.account == null ? `<span class="muted">decided at 2:01 PM UK</span>` : p.account ? `<span class="up">Taken${p.stake_gbp ? " · " + gbp(p.stake_gbp) : ""}</span>${p.confidence ? `<br><small class="muted" title="${esc((p.confidence_why || []).join("; "))}">confidence ${esc(p.confidence)}${p.confidence === "high" && p.conf_stake_gbp ? ": would stake " + gbp(p.conf_stake_gbp) : ""} · logged only</small>` : ""}` : `<span class="warn">Skipped: ${esc(p.account_why || "no free slot")}</span>`}</td><td style="white-space:normal">${p.side !== "short" ? `<span class="muted">–</span>` : `<span class="warn">Needs margin</span>${p.easy_to_borrow === true ? ` <small class="up">easy to borrow</small>` : p.easy_to_borrow === false ? ` <small class="down">hard to borrow</small>` : ""}${swBorrow(p, q)}${p.shortable === false ? ` <small class="down">· Alpaca: not shortable</small>` : ""}`}</td></tr>`).join("")}</tbody></table></div>`
         : `<p class="empty">${q.note ? esc(q.note) : "No strategy that is switched on has a signal."}</p>`}
       ${(q.skipped || []).length ? `<span class="note">Left out by the rulebook: ${q.skipped.map((x) => `${esc(x.symbol)} (${esc(x.why)})`).join(", ")}.</span>` : ""}
       ${q.finalized_late ? `<span class="note">Today's picks were fixed late, just after the open, because no pre-market pass ran. Same inputs; entries are still scored at the official open.</span>` : ""}

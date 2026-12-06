@@ -183,6 +183,11 @@ James, 6 Dec 2026: for now the account skips a short that IBKR cannot lend, and 
   crash-odds model, so the research loop must publish them as `benchmark` in `autolab/switch_today.json`:
   `{"signals": [...], "settings": {"min_odds": 0.03, "hold": 5, "stop": null}, "tier": "small",
   "borrow_flat_per_year": 0.5}` for the `as_of` session. Until then the page says it is waiting.
+- **Confidence, logged only.** James, 6 Dec 2026: bigger positions only in the right conditions and on the bot's
+  confidence; record it beside the flat stake and adopt it once tested. Each pick gets `confidence` (high / normal)
+  and `conf_stake_gbp` (10% when high, else 5%). High needs all of: expected 3%+, 20+ past trades in today's
+  conditions, a fresh conditions table, and for a short, IBKR shares at a fee under 25% a year
+  (`account.confidence` in `config/switcher_start.json`; starting guesses for the research loop to test).
 - **Still not linked:** the extended-hours gap fade (needs a whole-market pre-market volume scan at 09:00).
 
 ## Proof that nothing changed
@@ -201,3 +206,15 @@ and it passes on both the old and the new code.
 - A live SEC filings feed (Form 4 insider trades, 8-K items, shares outstanding) so the news shadow
   strategies can run.
 - Condition features (trend, volatility, breadth, news tone) logged each pass, then the allocator.
+- **Live borrow figures (6 Dec 2026).** At 2:01 PM UK the pre-market step asks the crawler's `/api/bot/borrow` (IBKR's
+  public lending list, copied about hourly) for the day's short picks and spare signals, and lays the answer over the
+  nightly list in `shadow/switch_borrow.json`. If the crawler is down, not set up, or its copy is over six hours old, the
+  nightly list decides as before. Each pick records `borrow_source` (`crawler` or `nightly`) and `borrow_as_of`. The
+  after-close step and "Strategy switcher (run now)" do the same for the provisional picks, so the page shows IBKR's fee,
+  shares and the data's age before the picks are fixed. Share classes are spelled one way ("BRK B" = "BRK.B").
+- **Borrow-fee skip.** The account passes on a short when IBKR's fee above the flat rate the tests assumed, over the
+  hold (calendar days), is at least the expected gain (`account.skip_if_borrow_costs_more_than_edge`). The pick stays in
+  the all-signals record with the reason, and the next spare signal may stand in, as for a stock with no shares.
+- **Crawler fields stored, used by no rule.** `crawler/latest.json` gains `corporate_actions` (every 3 hours) and
+  `borrow_changes` (hourly; also appended once each to `crawler/borrow_changes.jsonl`). The crawler smoke test checks the
+  three new endpoints against `worker/BOT_API.md`.
