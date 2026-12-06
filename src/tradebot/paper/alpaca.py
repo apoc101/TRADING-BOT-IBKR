@@ -100,6 +100,10 @@ class Alpaca:
             trades.update(self._req("GET", f"{DATA}/stocks/trades/latest", params={"symbols": part, "feed": "iex"})["trades"])
         return quotes, trades
 
+    def bars_page(self, params: dict) -> dict:
+        """One page of the bars endpoint, for callers that page and chunk themselves."""
+        return self._req("GET", f"{DATA}/stocks/bars", params=params) or {}
+
     def bars(self, symbols: list[str], timeframe: str, start: pd.Timestamp, end: pd.Timestamp | None = None,
              feed: str = "sip", adjustment: str = "raw") -> pd.DataFrame:
         """Bars as rows: symbol, t (UTC), o, h, l, c, v, vw."""
