@@ -6,7 +6,7 @@ Picks for the next open:
 
 1. BNAI (short) from crash_odds_short small, expected +3.42%
 
-Forward record since 2026-10-12: 0 closed at - a trade, 27 open.
+Record (started on 2026-12-04 with 27 positions already held): 0 closed at - a trade, 27 open; picks made live: 0, closed 0 at -.
 
 | Strategy | Tier | Side | On | Expected | Source | Candidates |
 |---|---|---|---|---|---|---|
