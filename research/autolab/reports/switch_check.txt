@@ -1,0 +1,37 @@
+fee model: 8929 US stocks with today's IBKR fee (median 1.34%/yr, 5% over 50%), 5-fold R2 0.59
+switch (as gated)                            test n  2612 net +2.27% {2021: 0.78, 2022: 0.5, 2023: 3.71, 2024: 3.58, 2025: 2.87} | holdout n 577 +4.02% | deposit end Nov25 £14,582 fall -8%
+no switch, rank by part's past average       test n  3442 net +2.13% {2021: 1.22, 2022: 0.62, 2023: 2.72, 2024: 3.94, 2025: 2.2} | holdout n 711 +3.72% | deposit end Nov25 £11,277 fall -11%
+parts with past avg >0.5%, no conditions     test n  2970 net +2.24% {2021: 1.55, 2022: 0.05, 2023: 3.24, 2024: 4.11, 2025: 2.42} | holdout n 584 +4.94% | deposit end Nov25 £12,477 fall -7%
+test
+                                 size   mean  share
+part                                               
+ext_volume_gap_fade_short|small   174  0.057  0.169
+crash_odds_short|small            189  0.048  0.154
+crash_odds_short|main              83  0.106  0.148
+new_low_capitulation_long|small   193  0.035  0.115
+reverse_split_short|small          85  0.078  0.112
+first_new_high_long|main          252  0.026  0.109
+squeeze_short_live_rule|small     168  0.037  0.105
+insider_buyback_book_long|main    610  0.007  0.073
+deadcat_short|small                90  0.045  0.069
+reverse_split_short|main           29  0.124  0.060
+gap_hold_long|main                 69  0.039  0.045
+lottery_short|small                 8  0.140  0.019
+holdout
+                                 size   mean  share
+part                                               
+crash_odds_short|small             61  0.189  0.498
+crash_odds_short|main              44  0.125  0.238
+squeeze_short_live_rule|small      39  0.094  0.159
+reverse_split_short|small          58  0.060  0.150
+new_low_capitulation_long|small    11  0.135  0.064
+lottery_short|small                 2  0.607  0.052
+reverse_split_short|main           13  0.074  0.041
+buyback_shrink_long|small           9  0.064  0.025
+gap_hold_long|small                 3  0.098  0.013
+deadcat_short|small                31  0.004  0.006
+tax_loss_rebound_long|main          2  0.049  0.004
+first_new_high_long|small           8  0.002  0.001
+switch minus crash-odds parts (post-filter)  test n  2340 net +1.77% {2021: 0.75, 2022: 0.25, 2023: 3.06, 2024: 3.29, 2025: 1.69} | holdout n 472 +1.30% | deposit end Nov25 £11,884 fall -10%
+side 1 1462 0.9 | holdout 134 0.94
+side -1 1150 4.01 | holdout 443 4.95

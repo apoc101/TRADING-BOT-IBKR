@@ -827,6 +827,26 @@ def s_rsplit_weak_mkt(mkt, tier, f):
     return s_reverse_split(mkt, tier, f) & weak[:, None]
 
 
+class SwitchBook(Family):
+    """Strategy switcher book (switchbook.py): 24 already-gated long and short parts, each switched on only in the
+    market bands where it paid on EARLIER years (shrunk band averages), max trades a day, one idea."""
+
+    def rule(self, tier, p):
+        return Rule(side=1, hold=10, stop=None, target=None, slip=SLIP[tier], borrow=0.0)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        import switchbook
+        df = switchbook.book(mkt, p["thr"], tuple(p["layers"].split("+")), p["max_day"])
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        import switchbook
+        return switchbook.random_for(mkt, grp, draws)
+
+
 class FadeBook(Family):
     """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
     extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
@@ -1324,6 +1344,12 @@ FAMILIES = [
            "Needs a margin account.",
            -1, {"f": [2], "hold": [5, 10], "stop": [None]},
            s_rsplit_weak_mkt, ("f",), borrow={"main": 0.25, "small": 0.60}, added="2026-12-06"),
+    SwitchBook("strategy_switch_book", "James 6 Dec: a bot that picks the strategy that suits the market now. 24 "
+               "already-tested long and short strategies; each is switched on only in the market conditions (VIX band, "
+               "S&P trend, small-cap movers temperature) where it paid in EARLIER years (band averages shrunk toward "
+               "the strategy's own average), at most 3 trades a day, best expected first. One idea; shorts need margin.",
+               1, {"thr": [0.005, 0.01], "layers": ["vix+movers", "vix+spy_trend+movers"], "max_day": [3]},
+               None, (), added="2026-12-06"),
     Family("buyback_shrink_long", "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell "
            "most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
            1, {"shrink": [0.03, 0.05], "k": [10, 30], "hold": [20, 40], "stop": [None, 0.15]},

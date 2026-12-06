@@ -40,6 +40,7 @@ def deposit_sim(mkt, trades: pd.DataFrame, side: int, start=START, end=HOLDOUT_S
     xi = np.maximum(tr["ti"].to_numpy() + tr["days"].to_numpy(), ei)
     ni = tr["ni"].to_numpy()
     net = tr["net"].to_numpy()
+    sides = tr["side"].to_numpy() if "side" in tr else None      # mixed long/short books
     raw = mkt.rc[tr["ti"].to_numpy(), ni]
     raw = np.where(np.isfinite(raw) & (raw > 0), raw, mkt.o[ei, ni])
     by_day: dict[int, list[int]] = {}
@@ -75,7 +76,8 @@ def deposit_sim(mkt, trades: pd.DataFrame, side: int, start=START, end=HOLDOUT_S
                 cash += s * (1 + r_by_k[k]); mark += s * (1 + r_by_k[k])
             else:
                 c = mkt.c[d, ni[k]]; e = mkt.o[ei[k], ni[k]]
-                r = side * (c / e - 1) if np.isfinite(c) and e > 0 else 0.0
+                sd = sides[k] if sides is not None else side
+                r = sd * (c / e - 1) if np.isfinite(c) and e > 0 else 0.0
                 mark += s * (1 + r)
                 still.append((x, s, k))
         open_pos = still

@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 241 ideas and about 29,191 settings tested (84 ideas / 1625 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 242 ideas and about 29,195 settings tested (85 ideas / 1629 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -88,3 +88,4 @@ Project-wide count: 241 ideas and about 29,191 settings tested (84 ideas / 1625 
 | insider_cluster_long | small | FAIL | 181 | -3.13% | - | nan | -0.59% | pass mark (+0.5%/trade net) |
 | rsplit_weak_mkt_short | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
 | rsplit_weak_mkt_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| strategy_switch_book | main | PROPOSE | 2612 | +2.27% | -0.34% | 0.95 | +0.40% | - |

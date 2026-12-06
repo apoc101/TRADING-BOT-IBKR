@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-06",
- "headline": "RESEARCH: 1 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE)",
+ "headline": "RESEARCH: 2 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 84,
-  "loop_variants": 1625
+  "loop_ideas": 85,
+  "loop_variants": 1629
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,36 +20,12 @@
  },
  "round": [
   {
-   "family": "insider_cluster_long",
+   "family": "strategy_switch_book",
    "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 316,
-   "oos_net": -0.003131426555534553,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "insider_cluster_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 181,
-   "oos_net": -0.03132307021410932,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "rsplit_weak_mkt_short",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 0,
-   "oos_net": null,
-   "failed_at": "walk-forward (too few trades to choose settings)"
-  },
-  {
-   "family": "rsplit_weak_mkt_short",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 0,
-   "oos_net": null,
-   "failed_at": "walk-forward (too few trades to choose settings)"
+   "verdict": "PROPOSE",
+   "oos_trades": 2612,
+   "oos_net": 0.022721018862595567,
+   "failed_at": null
   }
  ],
  "proposals": [
@@ -126,6 +102,82 @@
     "2025": [
      141,
      0.030609821991691835
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_book",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec: a bot that picks the strategy that suits the market now. 24 already-tested long and short strategies; each is switched on only in the market conditions (VIX band, S&P trend, small-cap movers temperature) where it paid in EARLIER years (band averages shrunk toward the strategy's own average), at most 3 trades a day, best expected first. One idea; shorts need margin.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    }
+   },
+   "oos_trades": 2612,
+   "oos_net": 0.022721018862595567,
+   "random_net": -0.003422302093890741,
+   "dsr": 0.9531931314461397,
+   "account": {
+    "per_year": 0.2327328935709183,
+    "per_week": 0.004031828528007209,
+    "worst_fall": -0.7029567740579313,
+    "taken": 231
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "trades": 577,
+    "net": 0.04019094230461181,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     530,
+     0.00776061423176699
+    ],
+    "2022": [
+     511,
+     0.005021421213672718
+    ],
+    "2023": [
+     441,
+     0.03712101170768539
+    ],
+    "2024": [
+     547,
+     0.03580706217816593
+    ],
+    "2025": [
+     583,
+     0.028664494530926815
     ]
    }
   }
