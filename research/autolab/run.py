@@ -21,7 +21,7 @@ from controls import PASS, already_run, counts, mirror_ledger, restore_ledger, r
 from context import write_context
 from data import build_panel, funds
 from engine import Market
-from families import FAMILIES, tier_mask
+from families import FAMILIES, clear_cache, tier_mask
 from report import write_reports
 from shadow import run_shadow
 from publish import publish
@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--max-age-days", type=float, default=7.0)
     ap.add_argument("--no-publish", action="store_true", help="do not push results to paper-log/autolab/")
     a = ap.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)   # progress survives a kill
     restore_ledger()
     today = dt.date.today().isoformat()
     todo = [(f, t) for f in FAMILIES for t in a.tiers.split(",")
@@ -48,8 +49,10 @@ def main():
         done.append(r)
         print(f"{fam.name:24s} {tier:5s} {r['verdict']:8s} oos trades {r.get('oos_trades', 0):5d} "
               f"net {100 * r.get('oos_net', float('nan')):+.2f}%  stopped at: {r['failed_at']}")
+    clear_cache()
     fwd = run_shadow(mkt)
     print("forward log:", len(fwd), "ideas,", sum(s["closed_trades"] for s in fwd), "closed trades on new data")
+    clear_cache()
     ctx = write_context(mkt, today)
     print("market:", ctx["market"].get("regime"), "| paper trades:", ctx["paper"]["reclaim"]["trades"] + ctx["paper"]["squeeze"]["trades"])
     try:
@@ -59,6 +62,13 @@ def main():
         print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
     except Exception as e:
         print("scenario report skipped:", e)
+    try:                                   # today's switch table for the bot's forward testing and the dashboard
+        import switch_state
+        st = switch_state.build(mkt)
+        print("switcher:", st["cell"], "|", sum(x["on"] for x in st["strategies"]), "strategies on")
+    except Exception as e:
+        print("switch state skipped:", e)
+    clear_cache()
     write_reports(today, done)
     mirror_ledger()
     if not a.no_publish:

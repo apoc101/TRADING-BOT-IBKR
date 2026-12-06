@@ -1,4 +1,4 @@
-# What the loop knows, 2026-12-05
+# What the loop knows, 2026-12-06
 
 ## Market (daily bars to 2026-12-04)
 - Regime: downtrend, stressed volatility. S&P 500 fund -0.6% vs its 200-day average, -0.7% over 20 days, volatility 27.8% a year (higher than 92% of the last 5 years).
@@ -48,10 +48,30 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | accumulation_breakout_long@small | 3 | 9.4 |
 | ipo_breakdown_short@main | 0 | 1.2 |
 | ipo_breakdown_short@small | 2 | 2.3 |
+| follow_through_long@main | 100 | 42.9 |
+| follow_through_long@small | 67 | 28.1 |
+| theme_laggard_long@main | 113 | 70.9 |
+| theme_laggard_long@small | 25 | 29.0 |
+| si_cover_long@main | 0 | 2.1 |
+| si_cover_long@small | 0 | 1.4 |
+| dtc_short@main | 0 | 4.8 |
+| dtc_short@small | 0 | 4.8 |
+| russell_climbers_long@main | 0 | 0.6 |
+| russell_climbers_long@small | 0 | 0.6 |
+| spike_raise_short@main | 0 | 0.1 |
+| spike_raise_short@small | 0 | 0.2 |
+| short_ratio_low_long@main | 10 | 10.3 |
+| short_ratio_low_long@small | 10 | 10.3 |
+| insider_cluster_long@main | 0 | 0.0 |
+| insider_cluster_long@small | 0 | 0.0 |
+| rsplit_weak_mkt_short@main | 0 | 0.1 |
+| rsplit_weak_mkt_short@small | 0 | 0.4 |
 | buyback_shrink_long@main | 10 | 2.4 |
 | buyback_shrink_long@small | 10 | 2.4 |
 | dilution_short@main | 10 | 2.4 |
 | dilution_short@small | 10 | 2.4 |
+| inplay_crash_short@main | 5 | 5.0 |
+| inplay_crash_short@small | 5 | 5.0 |
 
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0

@@ -1,0 +1,418 @@
+{
+ "as_of": "2026-12-04",
+ "conditions": {
+  "vix": "20-30",
+  "spy_trend": "down",
+  "movers": "hot"
+ },
+ "cell": "20-30|down|hot",
+ "rule": {
+  "switch_on_above": 0.005,
+  "shrink_k": 30.0,
+  "max_new_trades_a_day": 3,
+  "rank": "expected_net, highest first; one position per stock per day"
+ },
+ "strategies": [
+  {
+   "strategy": "squeeze_short_live_rule",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "hold": 10
+   },
+   "signals": null,
+   "borrow_flat_per_year": 1.0,
+   "on": true,
+   "expected_net": 0.0939,
+   "past_trades_in_these_conditions": 2,
+   "own_average": 0.0666
+  },
+  {
+   "strategy": "reverse_split_short",
+   "tier": "main",
+   "side": "short",
+   "settings": {
+    "f": 2,
+    "hold": 20,
+    "stop": 0.3
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.25,
+   "on": true,
+   "expected_net": 0.0825,
+   "past_trades_in_these_conditions": 1,
+   "own_average": 0.0955
+  },
+  {
+   "strategy": "first_new_high_long",
+   "tier": "main",
+   "side": "long",
+   "settings": {
+    "vr": 2.5,
+    "gap_days": 126,
+    "hold": 40,
+    "stop": 0.1
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": true,
+   "expected_net": 0.0579,
+   "past_trades_in_these_conditions": 4,
+   "own_average": 0.0186
+  },
+  {
+   "strategy": "crash_odds_short",
+   "tier": "main",
+   "side": "short",
+   "settings": {
+    "min_odds": 0.05,
+    "hold": 10,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.15,
+   "on": true,
+   "expected_net": 0.0548,
+   "past_trades_in_these_conditions": 7,
+   "own_average": 0.0619
+  },
+  {
+   "strategy": "ext_volume_gap_fade_short",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "entry": "open",
+    "ext": 1.0,
+    "gap": 0.1,
+    "max_shares": null,
+    "hold": 3,
+    "stop": null
+   },
+   "signals": null,
+   "borrow_flat_per_year": 0.5,
+   "on": true,
+   "expected_net": 0.0359,
+   "past_trades_in_these_conditions": 3,
+   "own_average": 0.0288
+  },
+  {
+   "strategy": "crash_odds_short",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "min_odds": 0.05,
+    "hold": 10,
+    "stop": null
+   },
+   "signals": [
+    "BNAI"
+   ],
+   "borrow_flat_per_year": 0.5,
+   "on": true,
+   "expected_net": 0.0342,
+   "past_trades_in_these_conditions": 8,
+   "own_average": 0.0559
+  },
+  {
+   "strategy": "extension_short",
+   "tier": "main",
+   "side": "short",
+   "settings": {
+    "jump": 0.25,
+    "run": 1.0,
+    "hold": 1,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.1,
+   "on": true,
+   "expected_net": 0.0277,
+   "past_trades_in_these_conditions": 4,
+   "own_average": 0.0269
+  },
+  {
+   "strategy": "deadcat_short",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "d": 0.2,
+    "bounce": 0.2,
+    "hold": 10,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.1,
+   "on": true,
+   "expected_net": 0.0215,
+   "past_trades_in_these_conditions": 20,
+   "own_average": 0.0232
+  },
+  {
+   "strategy": "gap_hold_long",
+   "tier": "main",
+   "side": "long",
+   "settings": {
+    "g": 0.2,
+    "hold": 20,
+    "stop": 0.1
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": true,
+   "expected_net": 0.0192,
+   "past_trades_in_these_conditions": 17,
+   "own_average": 0.0133
+  },
+  {
+   "strategy": "new_low_capitulation_long",
+   "tier": "small",
+   "side": "long",
+   "settings": {
+    "d": 0.05,
+    "vr": 2,
+    "hold": 20,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": true,
+   "expected_net": 0.0124,
+   "past_trades_in_these_conditions": 34,
+   "own_average": 0.0048
+  },
+  {
+   "strategy": "ext_volume_gap_fade_short",
+   "tier": "main",
+   "side": "short",
+   "settings": {
+    "entry": "open",
+    "ext": 0.5,
+    "gap": 0.1,
+    "max_shares": null,
+    "hold": 1,
+    "stop": null
+   },
+   "signals": null,
+   "borrow_flat_per_year": 0.1,
+   "on": false,
+   "expected_net": 0.0018,
+   "past_trades_in_these_conditions": 6,
+   "own_average": 0.0081
+  },
+  {
+   "strategy": "reverse_split_short",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "f": 2,
+    "hold": 5,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.6,
+   "on": false,
+   "expected_net": -0.0008,
+   "past_trades_in_these_conditions": 5,
+   "own_average": 0.0556
+  },
+  {
+   "strategy": "first_new_high_long",
+   "tier": "small",
+   "side": "long",
+   "settings": {
+    "vr": 2.5,
+    "gap_days": 126,
+    "hold": 60,
+    "stop": 0.1
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": false,
+   "expected_net": -0.0031,
+   "past_trades_in_these_conditions": 6,
+   "own_average": 0.0092
+  },
+  {
+   "strategy": "new_low_capitulation_long",
+   "tier": "main",
+   "side": "long",
+   "settings": {
+    "d": 0.05,
+    "vr": 4,
+    "hold": 10,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": false,
+   "expected_net": -0.0041,
+   "past_trades_in_these_conditions": 11,
+   "own_average": 0.0034
+  },
+  {
+   "strategy": "gap_hold_long",
+   "tier": "small",
+   "side": "long",
+   "settings": {
+    "g": 0.1,
+    "hold": 20,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": false,
+   "expected_net": -0.0072,
+   "past_trades_in_these_conditions": 35,
+   "own_average": 0.0012
+  },
+  {
+   "strategy": "deadcat_short",
+   "tier": "main",
+   "side": "short",
+   "settings": {
+    "d": 0.2,
+    "bounce": 0.1,
+    "hold": 10,
+    "stop": null
+   },
+   "signals": [
+    "VSXY"
+   ],
+   "borrow_flat_per_year": 0.03,
+   "on": false,
+   "expected_net": -0.008,
+   "past_trades_in_these_conditions": 21,
+   "own_average": -0.0063
+  },
+  {
+   "strategy": "extension_short",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "jump": 0.15,
+    "run": 1.0,
+    "hold": 5,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.3,
+   "on": false,
+   "expected_net": -0.008,
+   "past_trades_in_these_conditions": 20,
+   "own_average": -0.0154
+  },
+  {
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "long",
+   "settings": {
+    "hold": 20
+   },
+   "signals": null,
+   "borrow_flat_per_year": 0.0,
+   "on": false,
+   "expected_net": -0.0287,
+   "past_trades_in_these_conditions": 88,
+   "own_average": 0.0113
+  },
+  {
+   "strategy": "lottery_short",
+   "tier": "main",
+   "side": "short",
+   "settings": {
+    "k": 10,
+    "hold": 10,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.05,
+   "on": false,
+   "expected_net": null,
+   "past_trades_in_these_conditions": 0,
+   "own_average": -0.0036
+  },
+  {
+   "strategy": "lottery_short",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "k": 10,
+    "hold": 20,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.2,
+   "on": false,
+   "expected_net": null,
+   "past_trades_in_these_conditions": 0,
+   "own_average": 0.0091
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "main",
+   "side": "long",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 5,
+    "hold": 10
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": false,
+   "expected_net": null,
+   "past_trades_in_these_conditions": 0,
+   "own_average": 0.0306
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "long",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": false,
+   "expected_net": null,
+   "past_trades_in_these_conditions": 0,
+   "own_average": 0.0326
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "side": "long",
+   "settings": {
+    "shrink": 0.03,
+    "k": 10,
+    "hold": 40,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": false,
+   "expected_net": null,
+   "past_trades_in_these_conditions": 0,
+   "own_average": 0.0106
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "long",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "signals": [],
+   "borrow_flat_per_year": 0.0,
+   "on": false,
+   "expected_net": null,
+   "past_trades_in_these_conditions": 0,
+   "own_average": 0.0167
+  }
+ ],
+ "note": "records only; shorts need a margin account and borrow"
+}
