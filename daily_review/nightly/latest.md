@@ -1,14 +1,16 @@
-# Nightly strategy review: 2026-12-04
+# Nightly strategy review: 2026-12-07
 
 The research loop's ideas applied to today's real prices and news. Records only, no orders. Net = after IBKR Tiered fees, slippage and (shorts) borrow, $500 trades, next-open entry. * = near miss being watched.
 
-Market: SPY -1.5% | QQQ -2.6% | IWM -0.3% | VIXY +7.2%
+Market: SPY -1.0% | QQQ -1.6% | IWM -1.6% | VIXY +5.3%
 
 # Near misses (the ideas closest to passing)
 
-## New signals (would enter at the next open) (0)
+## New signals (would enter at the next open) (1)
 
-None.
+| idea | sym | side | price | news_tag | headline | movers_driver | borrow |
+|---|---|---|---|---|---|---|---|
+| reverse_split_short * (small) | VIVS | -1 | 3.8 | no news |  |  | hard_to_borrow |
 
 ## Trades that closed today (0)
 
@@ -22,24 +24,54 @@ None.
 
 | family | tier | new signals | closed today | closed today net | open | open mark |
 |---|---|---|---|---|---|---|
-| crash_drift_short | main | 1 | 0 |  | 0 |  |
-| deadcat_short | main | 1 | 0 |  | 0 |  |
-| gap_fail_short | small | 1 | 0 |  | 0 |  |
-| washout_long | main | 4 | 0 |  | 0 |  |
+| bear_rally_fade_short | main | 1 | 0 |  | 0 |  |
+| crash_drift_short | main | 2 | 0 |  | 0 |  |
+| follow_through_long | main | 3 | 0 |  | 0 |  |
+| follow_through_long | small | 4 | 0 |  | 0 |  |
+| forward_split_long | main | 1 | 0 |  | 0 |  |
+| gap_fail_short | main | 1 | 0 |  | 0 |  |
+| leader_pullback_long | main | 2 | 0 |  | 0 |  |
+| leader_shock_long | main | 2 | 0 |  | 0 |  |
+| lev_etf_panic_long | main | 1 | 0 |  | 0 |  |
+| lockup_short | main | 1 | 0 |  | 0 |  |
+| new_low_capitulation_long | main | 2 | 0 |  | 0 |  |
+| short_ratio_low_long | main | 10 | 0 |  | 0 |  |
+| short_ratio_low_long | small | 30 | 0 |  | 0 |  |
+| volume_quiet_long | main | 1 | 0 |  | 0 |  |
+| volume_quiet_long | small | 1 | 0 |  | 0 |  |
+| washout_long | main | 9 | 0 |  | 0 |  |
 
 Their new signals today:
 
 | idea | sym | side | price | news_tag | headline | movers_driver |
 |---|---|---|---|---|---|---|
-| crash_drift_short (main) | FRHC | -1 | 131.01 | filing/other news | SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud | None |
-| deadcat_short (main) | VSXY | -1 | 75.92 | analyst | UBS Upgrades Victoria's Secret to Buy | None |
-| gap_fail_short (small) | CHPT | -1 | 9.4 | earnings | ChargePoint Reports Third Quarter Fiscal Year 2027 Financial Results | None |
-| washout_long (main) | ALHC | 1 | 6.6 | no news |  | None |
-| washout_long (main) | AZTA | 1 | 49.48 | no news |  | None |
-| washout_long (main) | OSCR | 1 | 25.69 | no news |  | None |
-| washout_long (main) | UI | 1 | 757.96 | filing/other news | Ubiquiti Launches Professional Monitoring for UniFi Protect | None |
+| bear_rally_fade_short (main) | MOD | -1 | 189.06 | m&a | Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion | filing_same |
+| crash_drift_short (main) | BHF | -1 | 35.76 | m&a | Brighthouse Financial Announces Decision to Terminate Merger Agreement with Aquarian |  |
+| crash_drift_short (main) | BKV | -1 | 11.44 | offering | BKV Corporation Announces Launch of Public Offering of Common Stock |  |
+| follow_through_long (main) | BLSH | 1 | 19.98 | no news |  |  |
+| follow_through_long (main) | MMSI | 1 | 91.09 | m&a | Merit Medical announces definitive agreement to acquire portfolio of peripheral embolization coils f |  |
+| follow_through_long (main) | MOD | 1 | 189.06 | m&a | Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion | filing_same |
+| follow_through_long (small) | BNAI | 1 | 14.13 | no news |  |  |
+| follow_through_long (small) | CRTO | 1 | 22.36 | no news |  |  |
+| follow_through_long (small) | FUBO | 1 | 6.37 | analyst | Needham Maintains Buy Rating on FuboTV, Adjusts Price Target |  |
+| follow_through_long (small) | SILC | 1 | 45.36 | no news |  |  |
+| forward_split_long (main) | SITM | 1 | 130.09 | reverse split | SITM 8-K Item 5.03: Amendments to Articles of Incorporation or Bylaws |  |
+| gap_fail_short (main) | MOD | -1 | 189.06 | m&a | Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion | filing_same |
+| leader_pullback_long (main) | ECO | 1 | 84.42 | no news |  |  |
+| leader_pullback_long (main) | PD | 1 | 16.88 | filing/other news | PagerDuty to Present at the 2026 Raymond James Technology, Media, Telecom and Consumer Conference |  |
+| leader_shock_long (main) | ETON | 1 | 61.54 | filing/other news | ETON Chief Operating Officer Radosavljevic Danka sold 100,000 shares at about $66.56 |  |
+| leader_shock_long (main) | SAIL | 1 | 23.57 | contract/deal | SailPoint Announces Availability of AgentCore Integrations and Secret Protection |  |
+| lev_etf_panic_long (main) | SOXL | 1 | 33.36 | no news |  |  |
+| lockup_short (main) | DPC | -1 | 33.02 | no news |  |  |
+| new_low_capitulation_long (main) | BHF | 1 | 35.76 | m&a | Brighthouse Financial Announces Decision to Terminate Merger Agreement with Aquarian |  |
+| new_low_capitulation_long (main) | BKV | 1 | 11.44 | offering | BKV Corporation Announces Launch of Public Offering of Common Stock |  |
+| short_ratio_low_long (main) | ASH | 1 | 71.73 | legal | $HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Ashland Inc. (NYSE: ASH) |  |
+| short_ratio_low_long (main) | EZPW | 1 | 24.3 | no news |  |  |
+| short_ratio_low_long (main) | GL | 1 | 155.11 | filing/other news | AM Best Affirms Credit Ratings of Globe Life Inc. and Its Subsidiaries |  |
+| short_ratio_low_long (main) | KNTK | 1 | 58.81 | no news |  |  |
+| short_ratio_low_long (main) | LIND | 1 | 40.43 | legal | $HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Lindblad Expeditions Hold |  |
 
-Not scored here (intraday ideas, scored by the loop's own forward log): ext_volume_gap_fade_short, ext_volume_gap_long, ext_volume_gapdown_rebound_long, overnight_attention_long, stocks_in_play_orb
+Not scored here (intraday ideas, scored by the loop's own forward log): crash_odds_capped_short, crash_odds_more_short, crash_odds_short, crash_odds_short_v2, dtc_short (FileNotFoundError), ext_volume_gap_fade_short, ext_volume_gap_long, ext_volume_gapdown_rebound_long, insider_buyback_book_long, insider_crowded_long (FileNotFoundError), intraday_condition_entry_long, intraday_gap_entry_long, overnight_attention_long, premarket_gap_fade_intraday_short, si_breakout_long (FileNotFoundError), si_cover_long (FileNotFoundError), smallcap_fade_short_book, squeeze_short_live_rule, stocks_in_play_orb, strategy_switch_book, strategy_switch_v10, strategy_switch_v11, strategy_switch_v2, strategy_switch_v3, strategy_switch_v4, strategy_switch_v5, strategy_switch_v6, strategy_switch_v7, strategy_switch_v8, strategy_switch_v9
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
