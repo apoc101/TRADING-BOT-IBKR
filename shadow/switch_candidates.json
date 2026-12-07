@@ -1,35 +1,51 @@
 {
- "signal_date": "2026-12-04",
- "for_session": "2026-12-07",
- "made": "2026-12-06T22:23:29.068213+00:00",
+ "signal_date": "2026-12-07",
+ "for_session": "2026-12-08",
+ "made": "2026-12-07T21:23:44.489762+00:00",
  "version": 2,
  "candidates": [
   {
-   "strategy": "squeeze_short_live_rule",
+   "strategy": "reverse_split_short",
    "tier": "small",
    "side": "short",
-   "symbol": "SLGL",
+   "symbol": "VIVS",
    "settings": {
-    "hold": 10,
-    "peak": 286.5499
+    "f": 2,
+    "hold": 5,
+    "stop": null
    },
-   "close": 216.19,
-   "dollar_vol_m": 2.73,
-   "easy_to_borrow": null
+   "close": 3.8,
+   "dollar_vol_m": 1.09,
+   "easy_to_borrow": false
   },
   {
-   "strategy": "deadcat_short",
+   "strategy": "new_low_capitulation_long",
    "tier": "main",
-   "side": "short",
-   "symbol": "VSXY",
+   "side": "buy",
+   "symbol": "BHF",
    "settings": {
-    "d": 0.2,
-    "bounce": 0.1,
+    "d": 0.05,
+    "vr": 4,
     "hold": 10,
     "stop": null
    },
-   "close": 75.92,
-   "dollar_vol_m": 147.26,
+   "close": 35.76,
+   "dollar_vol_m": 29.57,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "new_low_capitulation_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "BKV",
+   "settings": {
+    "d": 0.05,
+    "vr": 4,
+    "hold": 10,
+    "stop": null
+   },
+   "close": 11.44,
+   "dollar_vol_m": 22.92,
    "easy_to_borrow": null
   }
  ],
@@ -40,9 +56,7 @@
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "SLGL"
-   ],
+   "candidates": [],
    "idea": "The live paper squeeze short, unchanged (close 3x its 10-day low on $5m+, $3+, short after 3 days with no new high, stop just above the peak capped at +50%, cover day 10, 100%/yr borrow), re-refereed with 2021 in the test years. Needs a margin account."
   },
   {
@@ -77,7 +91,7 @@
    "tier": "small",
    "side": "short",
    "wired": "not wired",
-   "why": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
+   "why": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
    "candidates": [],
    "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow."
   },
@@ -131,7 +145,7 @@
    "tier": "main",
    "side": "short",
    "wired": "not wired",
-   "why": "decided at 09:00 New York from pre-market volume; not in the pre-market scan yet",
+   "why": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
    "candidates": [],
    "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow."
   },
@@ -141,7 +155,9 @@
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "VIVS"
+   ],
    "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows)."
   },
   {
@@ -159,7 +175,10 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "BHF",
+    "BKV"
+   ],
    "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only."
   },
   {
@@ -177,9 +196,7 @@
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "VSXY"
-   ],
+   "candidates": [],
    "idea": "Short the first bounce after a crash day (relief rally fades)."
   },
   {
@@ -256,8 +273,8 @@
   }
  ],
  "near_close": {
-  "BAH": 102.49,
-  "BNAI": 12.46,
-  "VSXY": 75.92
+  "BAH": 105.71,
+  "BNAI": 14.13,
+  "VSXY": 80.06
  }
 }

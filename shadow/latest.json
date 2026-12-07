@@ -1,0 +1,243 @@
+{
+ "as_of": "2026-12-07",
+ "error": null,
+ "strategies": [
+  {
+   "strategy": "news_insider_buy_long",
+   "family": "news_insider_buy_long",
+   "tier": "main",
+   "side": "buy",
+   "needs": [
+    "live_sec_feed"
+   ],
+   "status": "waiting",
+   "waiting_for": "waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+   "error": null,
+   "params": {
+    "min_value": 100000.0,
+    "min_filings": 1,
+    "officer": 0,
+    "hold": 20
+   },
+   "backtest_net_pct": 1.06,
+   "since": null,
+   "setups": 0,
+   "open": [],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": []
+  },
+  {
+   "strategy": "news_insider_buy_dip_long",
+   "family": "news_insider_buy_dip_long",
+   "tier": "main",
+   "side": "buy",
+   "needs": [
+    "live_sec_feed"
+   ],
+   "status": "waiting",
+   "waiting_for": "waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+   "error": null,
+   "params": {
+    "drop": 0.3,
+    "hold": 10,
+    "stop": 0.15
+   },
+   "backtest_net_pct": 1.59,
+   "since": null,
+   "setups": 0,
+   "open": [],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": []
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "family": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "needs": [
+    "live_sec_feed"
+   ],
+   "status": "waiting",
+   "waiting_for": "waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+   "error": null,
+   "params": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "backtest_net_pct": null,
+   "since": null,
+   "setups": 0,
+   "open": [],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": []
+  },
+  {
+   "strategy": "gap_hold_long",
+   "family": "gap_hold_long",
+   "tier": "main",
+   "side": "buy",
+   "needs": [],
+   "status": "running",
+   "waiting_for": null,
+   "error": null,
+   "params": {
+    "g": 0.2,
+    "hold": 20,
+    "stop": 0.1
+   },
+   "backtest_net_pct": 3.13,
+   "since": null,
+   "setups": 0,
+   "open": [],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": []
+  },
+  {
+   "strategy": "reverse_split_short",
+   "family": "reverse_split_short",
+   "tier": "small",
+   "side": "short",
+   "needs": [
+    "margin"
+   ],
+   "status": "running",
+   "waiting_for": null,
+   "error": null,
+   "params": {
+    "f": 2,
+    "hold": 5,
+    "stop": null
+   },
+   "backtest_net_pct": 8.31,
+   "since": "2026-12-07",
+   "setups": 1,
+   "open": [
+    "VIVS"
+   ],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": [
+    "VIVS"
+   ]
+  },
+  {
+   "strategy": "news_8k_dilution_short",
+   "family": "news_8k_dilution_short",
+   "tier": "small",
+   "side": "short",
+   "needs": [
+    "margin",
+    "live_sec_feed"
+   ],
+   "status": "waiting",
+   "waiting_for": "waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+   "error": null,
+   "params": {
+    "max_ret": 0.0,
+    "hold": 20,
+    "stop": null
+   },
+   "backtest_net_pct": 6.12,
+   "since": null,
+   "setups": 0,
+   "open": [],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": []
+  },
+  {
+   "strategy": "ext_volume_gap_fade_short",
+   "family": "ext_volume_gap_fade_short",
+   "tier": "small",
+   "side": "short",
+   "needs": [
+    "margin",
+    "extended_hours_data"
+   ],
+   "status": "waiting",
+   "waiting_for": "ext_volume_gap_fade_short uses its own simulator and data, which the nightly step can't run yet",
+   "error": null,
+   "params": {
+    "entry": "open",
+    "ext": 1.0,
+    "gap": 0.1,
+    "max_shares": null,
+    "hold": 3,
+    "stop": null
+   },
+   "backtest_net_pct": null,
+   "since": null,
+   "setups": 0,
+   "open": [],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": []
+  },
+  {
+   "strategy": "deadcat_short",
+   "family": "deadcat_short",
+   "tier": "small",
+   "side": "short",
+   "needs": [
+    "margin"
+   ],
+   "status": "running",
+   "waiting_for": null,
+   "error": null,
+   "params": {
+    "d": 0.2,
+    "bounce": 0.2,
+    "hold": 10,
+    "stop": null
+   },
+   "backtest_net_pct": 4.13,
+   "since": null,
+   "setups": 0,
+   "open": [],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": []
+  },
+  {
+   "strategy": "smallcap_fade_short_book",
+   "family": "smallcap_fade_short_book",
+   "tier": "small",
+   "side": "short",
+   "needs": [
+    "margin",
+    "extended_hours_data"
+   ],
+   "status": "waiting",
+   "waiting_for": "smallcap_fade_short_book uses its own simulator and data, which the nightly step can't run yet",
+   "error": null,
+   "params": {
+    "ext": 1.0,
+    "guard": null,
+    "hold": 5
+   },
+   "backtest_net_pct": 5.96,
+   "since": null,
+   "setups": 0,
+   "open": [],
+   "closed": 0,
+   "net_pct": null,
+   "wins": 0,
+   "today": []
+  }
+ ],
+ "note": "Records only. Shadow strategies never trade; promotion to paper needs a PR and James's OK."
+}

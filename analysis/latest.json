@@ -1,6 +1,6 @@
 {
- "date": "2026-12-04",
- "written_uk": "04 Dec 2026 22:14",
+ "date": "2026-12-07",
+ "written_uk": "07 Dec 2026 21:26",
  "scorecard": {
   "sleeves": {
    "reclaim70": {
@@ -47,13 +47,13 @@
    "verdict": "no matched pairs yet (30 needed to judge)"
   },
   "plumbing": {
-   "passes": 26,
-   "missed_bars": [],
-   "signals": 1,
+   "passes": 25,
+   "missed_bars": [
+    18
+   ],
+   "signals": 0,
    "bought": 0,
-   "skip_reasons": {
-    "score N below N": 1
-   },
+   "skip_reasons": {},
    "problems": {},
    "problem_reasons": {},
    "entries": 0,
@@ -66,10 +66,10 @@
   "target_min_pct": 2.0,
   "target_max_pct": 5.0,
   "min_weeks": 8,
-  "weeks": 1,
+  "weeks": 2,
   "avg_weekly_net_pct": 0.0,
   "this_week_net_pct": 0.0,
-  "status": "too early to judge (1 of 8 weeks)",
+  "status": "too early to judge (2 of 8 weeks)",
   "passed": false,
   "needed_usd_a_week": 25.4,
   "random_avg_weekly_net_pct": 0.0,
@@ -80,26 +80,19 @@
     "trades": 0,
     "net_usd": 0.0,
     "net_pct": 0.0
+   },
+   {
+    "week_of": "2026-12-07",
+    "trades": 0,
+    "net_usd": 0.0,
+    "net_pct": 0.0
    }
   ]
  },
  "ledger": {
   "total": 3,
   "days": 2,
-  "today": [
-   {
-    "symbol": "FFIV",
-    "score": 85.0,
-    "live_score": 48.0,
-    "buy_bar": 9,
-    "drop_depth_pct": -2.59,
-    "rvol": 3.126,
-    "net": 1.213,
-    "rnd_net": 1.213,
-    "live_decision": "skip",
-    "live_reason": "score 48.0 below 70"
-   }
-  ],
+  "today": [],
   "bands": [
    {
     "band": "70+",
@@ -118,7 +111,7 @@
     "edge_vs_random_pct": 0.716
    }
   ],
-  "dip_signals": 8
+  "dip_signals": 16
  },
  "learning": {
   "data": {
@@ -381,9 +374,13 @@
  "pipeline": {
   "crawler": {
    "configured": true,
-   "healthy": true,
-   "reasons": [],
-   "last_read": "2026-12-04T21:41:56.117797+00:00",
+   "healthy": false,
+   "reasons": [
+    "crawler has not run for 34 minutes",
+    "crawler paused itself at its daily database limit",
+    "sec-feed is stale"
+   ],
+   "last_read": "2026-12-07T20:54:36.406870+00:00",
    "errors": [],
    "shape_problems": []
   },
@@ -406,60 +403,62 @@
    },
    "open": 0,
    "open_symbols": [],
-   "signals_today": 1,
+   "signals_today": 0,
    "entries_today": 0,
-   "skip_reasons": {
-    "not shortable at Alpaca": 1
-   },
+   "skip_reasons": {},
    "errors": []
   },
   "fills": null,
   "overseer": {
-   "checks": 36,
-   "clear": 36,
+   "checks": 29,
+   "clear": 25,
    "alerts": [],
-   "warnings": [],
+   "warnings": [
+    "warn: The news crawler reports itself unhealthy"
+   ],
    "halted": false,
    "halt_reason": null,
    "halt_by": null
   },
   "funnel": {
-   "setups": 1,
+   "setups": 0,
    "decided_buy": 0,
    "filled": 0,
    "unfilled": 0,
    "no_usable_price": 0,
    "rejected_by_limits": 0
   },
-  "suggestions": []
+  "suggestions": [
+   "News feed needs a look: crawler has not run for 34 minutes; crawler paused itself at its daily database limit; sec-feed is stale"
+  ]
  },
  "news_lab": {
-  "signals": 2274,
-  "measured": 1970,
-  "days": 2,
+  "signals": 5140,
+  "measured": 4952,
+  "days": 3,
   "first_day": "2026-12-03",
-  "weak_left_out": 46,
-  "tradable_events": 376,
+  "weak_left_out": 121,
+  "tradable_events": 1395,
   "min_events": 30,
   "all": [
    {
     "label": "news",
-    "events": 369,
-    "stocks": 369,
-    "days": 1,
+    "events": 981,
+    "stocks": 854,
+    "days": 2,
     "x_close": {
-     "n": 369,
-     "avg_pct": 0.68,
-     "win_pct": 59.1,
-     "t": 3.4,
-     "shrunk_pct": 0.629
+     "n": 981,
+     "avg_pct": -0.303,
+     "win_pct": 45.8,
+     "t": -2.08,
+     "shrunk_pct": -0.294
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "n": 369,
+     "avg_pct": 2.821,
+     "win_pct": 55.0,
+     "t": 1.1,
+     "shrunk_pct": 2.609
     },
     "x_d5": {
      "n": 0,
@@ -468,27 +467,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.428,
-    "enough": false
+    "avg_cost_pct": 0.479,
+    "enough": true
    },
    {
     "label": "other news",
-    "events": 201,
-    "stocks": 198,
-    "days": 2,
+    "events": 419,
+    "stocks": 390,
+    "days": 3,
     "x_close": {
-     "n": 201,
-     "avg_pct": 0.08,
-     "win_pct": 54.2,
-     "t": 0.25,
-     "shrunk_pct": 0.069
+     "n": 419,
+     "avg_pct": -1.113,
+     "win_pct": 43.9,
+     "t": -3.76,
+     "shrunk_pct": -1.039
     },
     "x_d1": {
-     "n": 49,
-     "avg_pct": 0.566,
-     "win_pct": 71.4,
-     "t": 0.61,
-     "shrunk_pct": 0.351
+     "n": 200,
+     "avg_pct": -0.691,
+     "win_pct": 58.0,
+     "t": -1.36,
+     "shrunk_pct": -0.601
     },
     "x_d5": {
      "n": 0,
@@ -497,27 +496,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.673,
+    "avg_cost_pct": 0.715,
     "enough": true
    },
    {
     "label": "insider sell",
-    "events": 129,
-    "stocks": 129,
-    "days": 2,
+    "events": 355,
+    "stocks": 338,
+    "days": 3,
     "x_close": {
-     "n": 129,
-     "avg_pct": 0.29,
-     "win_pct": 58.9,
-     "t": 1.22,
-     "shrunk_pct": 0.236
+     "n": 355,
+     "avg_pct": -0.338,
+     "win_pct": 43.9,
+     "t": -2.12,
+     "shrunk_pct": -0.311
     },
     "x_d1": {
-     "n": 10,
-     "avg_pct": 1.724,
-     "win_pct": 90.0,
-     "t": 2.9,
-     "shrunk_pct": 0.431
+     "n": 129,
+     "avg_pct": -0.341,
+     "win_pct": 56.6,
+     "t": -0.79,
+     "shrunk_pct": -0.277
     },
     "x_d5": {
      "n": 0,
@@ -526,27 +525,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.35,
-    "enough": false
+    "avg_cost_pct": 0.411,
+    "enough": true
    },
    {
     "label": "sec 8k",
-    "events": 114,
-    "stocks": 114,
-    "days": 2,
+    "events": 301,
+    "stocks": 294,
+    "days": 3,
     "x_close": {
-     "n": 114,
-     "avg_pct": 0.956,
-     "win_pct": 61.4,
-     "t": 1.25,
-     "shrunk_pct": 0.757
+     "n": 301,
+     "avg_pct": -0.924,
+     "win_pct": 45.5,
+     "t": -1.96,
+     "shrunk_pct": -0.84
     },
     "x_d1": {
-     "n": 2,
-     "avg_pct": 0.077,
-     "win_pct": 50.0,
-     "t": 0.38,
-     "shrunk_pct": 0.005
+     "n": 113,
+     "avg_pct": 142.619,
+     "win_pct": 54.0,
+     "t": 0.99,
+     "shrunk_pct": 112.699
     },
     "x_d5": {
      "n": 0,
@@ -555,27 +554,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 1.84,
-    "enough": false
+    "avg_cost_pct": 1.549,
+    "enough": true
    },
    {
     "label": "sec 6k",
-    "events": 85,
-    "stocks": 84,
-    "days": 2,
+    "events": 176,
+    "stocks": 164,
+    "days": 3,
     "x_close": {
+     "n": 176,
+     "avg_pct": -0.829,
+     "win_pct": 54.0,
+     "t": -1.52,
+     "shrunk_pct": -0.708
+    },
+    "x_d1": {
      "n": 85,
-     "avg_pct": 0.502,
-     "win_pct": 57.6,
-     "t": 0.72,
-     "shrunk_pct": 0.371
-    },
-    "x_d1": {
-     "n": 6,
-     "avg_pct": 0.713,
-     "win_pct": 66.7,
-     "t": 1.52,
-     "shrunk_pct": 0.119
+     "avg_pct": 1.862,
+     "win_pct": 67.1,
+     "t": 2.02,
+     "shrunk_pct": 1.376
     },
     "x_d5": {
      "n": 0,
@@ -584,85 +583,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.644,
-    "enough": false
-   },
-   {
-    "label": "mover 25%",
-    "events": 71,
-    "stocks": 63,
-    "days": 2,
-    "x_close": {
-     "n": 71,
-     "avg_pct": -3.858,
-     "win_pct": 33.8,
-     "t": -2.8,
-     "shrunk_pct": -2.712
-    },
-    "x_d1": {
-     "n": 25,
-     "avg_pct": -9.183,
-     "win_pct": 20.0,
-     "t": -2.32,
-     "shrunk_pct": -4.174
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 1.086,
-    "enough": false
-   },
-   {
-    "label": "legal",
-    "events": 60,
-    "stocks": 50,
-    "days": 2,
-    "x_close": {
-     "n": 60,
-     "avg_pct": 0.061,
-     "win_pct": 48.3,
-     "t": 0.15,
-     "shrunk_pct": 0.041
-    },
-    "x_d1": {
-     "n": 10,
-     "avg_pct": -0.599,
-     "win_pct": 40.0,
-     "t": -0.47,
-     "shrunk_pct": -0.15
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.608,
-    "enough": false
+    "avg_cost_pct": 0.897,
+    "enough": true
    },
    {
     "label": "mover 10%",
-    "events": 57,
-    "stocks": 57,
-    "days": 1,
+    "events": 123,
+    "stocks": 119,
+    "days": 2,
     "x_close": {
-     "n": 57,
-     "avg_pct": -2.676,
-     "win_pct": 38.6,
-     "t": -1.5,
-     "shrunk_pct": -1.753
+     "n": 123,
+     "avg_pct": -2.807,
+     "win_pct": 38.2,
+     "t": -1.74,
+     "shrunk_pct": -2.257
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "n": 56,
+     "avg_pct": 26.611,
+     "win_pct": 35.7,
+     "t": 1.05,
+     "shrunk_pct": 17.328
     },
     "x_d5": {
      "n": 0,
@@ -671,56 +612,201 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 1.197,
+    "avg_cost_pct": 1.595,
+    "enough": true
+   },
+   {
+    "label": "mover 25%",
+    "events": 122,
+    "stocks": 112,
+    "days": 3,
+    "x_close": {
+     "n": 122,
+     "avg_pct": -2.345,
+     "win_pct": 31.1,
+     "t": -0.94,
+     "shrunk_pct": -1.882
+    },
+    "x_d1": {
+     "n": 71,
+     "avg_pct": 19.248,
+     "win_pct": 21.1,
+     "t": 0.93,
+     "shrunk_pct": 13.531
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.298,
+    "enough": true
+   },
+   {
+    "label": "legal",
+    "events": 120,
+    "stocks": 66,
+    "days": 3,
+    "x_close": {
+     "n": 120,
+     "avg_pct": -0.913,
+     "win_pct": 35.8,
+     "t": -2.5,
+     "shrunk_pct": -0.731
+    },
+    "x_d1": {
+     "n": 60,
+     "avg_pct": -1.998,
+     "win_pct": 38.3,
+     "t": -2.49,
+     "shrunk_pct": -1.332
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.598,
+    "enough": true
+   },
+   {
+    "label": "8 k 8.01",
+    "events": 88,
+    "stocks": 88,
+    "days": 2,
+    "x_close": {
+     "n": 88,
+     "avg_pct": -1.224,
+     "win_pct": 48.9,
+     "t": -1.63,
+     "shrunk_pct": -0.913
+    },
+    "x_d1": {
+     "n": 24,
+     "avg_pct": 0.057,
+     "win_pct": 58.3,
+     "t": 0.06,
+     "shrunk_pct": 0.025
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.696,
+    "enough": false
+   },
+   {
+    "label": "8 k 5.02",
+    "events": 85,
+    "stocks": 85,
+    "days": 3,
+    "x_close": {
+     "n": 85,
+     "avg_pct": -2.002,
+     "win_pct": 27.1,
+     "t": -2.99,
+     "shrunk_pct": -1.48
+    },
+    "x_d1": {
+     "n": 20,
+     "avg_pct": -1.583,
+     "win_pct": 45.0,
+     "t": -1.68,
+     "shrunk_pct": -0.633
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.745,
+    "enough": false
+   },
+   {
+    "label": "8 k 7.01",
+    "events": 79,
+    "stocks": 79,
+    "days": 3,
+    "x_close": {
+     "n": 79,
+     "avg_pct": -1.863,
+     "win_pct": 36.7,
+     "t": -2.13,
+     "shrunk_pct": -1.35
+    },
+    "x_d1": {
+     "n": 19,
+     "avg_pct": 906.76,
+     "win_pct": 57.9,
+     "t": 1.0,
+     "shrunk_pct": 351.601
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 2.021,
+    "enough": false
+   },
+   {
+    "label": "insider buy",
+    "events": 79,
+    "stocks": 75,
+    "days": 3,
+    "x_close": {
+     "n": 79,
+     "avg_pct": -1.279,
+     "win_pct": 38.0,
+     "t": -2.06,
+     "shrunk_pct": -0.927
+    },
+    "x_d1": {
+     "n": 18,
+     "avg_pct": -0.722,
+     "win_pct": 44.4,
+     "t": -1.07,
+     "shrunk_pct": -0.271
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.532,
     "enough": false
    },
    {
     "label": "volatility pause",
-    "events": 33,
-    "stocks": 33,
-    "days": 1,
-    "x_close": {
-     "n": 33,
-     "avg_pct": 4.74,
-     "win_pct": 51.5,
-     "t": 0.82,
-     "shrunk_pct": 2.483
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.656,
-    "enough": false
-   },
-   {
-    "label": "dividend",
-    "events": 26,
-    "stocks": 26,
+    "events": 62,
+    "stocks": 55,
     "days": 2,
     "x_close": {
-     "n": 26,
-     "avg_pct": -0.053,
-     "win_pct": 50.0,
-     "t": -0.29,
-     "shrunk_pct": -0.025
+     "n": 62,
+     "avg_pct": 8.953,
+     "win_pct": 48.4,
+     "t": 1.08,
+     "shrunk_pct": 6.034
     },
     "x_d1": {
-     "n": 1,
-     "avg_pct": 1.439,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.046
+     "n": 32,
+     "avg_pct": 9.923,
+     "win_pct": 46.9,
+     "t": 0.91,
+     "shrunk_pct": 5.121
     },
     "x_d5": {
      "n": 0,
@@ -729,27 +815,56 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.35,
+    "avg_cost_pct": 0.613,
+    "enough": true
+   },
+   {
+    "label": "offering",
+    "events": 57,
+    "stocks": 51,
+    "days": 3,
+    "x_close": {
+     "n": 57,
+     "avg_pct": -2.764,
+     "win_pct": 38.6,
+     "t": -1.8,
+     "shrunk_pct": -1.811
+    },
+    "x_d1": {
+     "n": 17,
+     "avg_pct": -6.714,
+     "win_pct": 58.8,
+     "t": -1.1,
+     "shrunk_pct": -2.428
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.253,
     "enough": false
    },
    {
-    "label": "8 k 8.01",
-    "events": 24,
-    "stocks": 24,
-    "days": 1,
+    "label": "8 k 1.01",
+    "events": 52,
+    "stocks": 52,
+    "days": 3,
     "x_close": {
-     "n": 24,
-     "avg_pct": 0.916,
-     "win_pct": 70.8,
-     "t": 1.36,
-     "shrunk_pct": 0.407
+     "n": 52,
+     "avg_pct": 0.228,
+     "win_pct": 42.3,
+     "t": 0.14,
+     "shrunk_pct": 0.145
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "n": 10,
+     "avg_pct": 5.625,
+     "win_pct": 50.0,
+     "t": 1.18,
+     "shrunk_pct": 1.406
     },
     "x_d5": {
      "n": 0,
@@ -758,27 +873,172 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.931,
+    "avg_cost_pct": 0.857,
     "enough": false
    },
    {
     "label": "13d stake",
-    "events": 23,
-    "stocks": 23,
-    "days": 1,
+    "events": 44,
+    "stocks": 43,
+    "days": 2,
     "x_close": {
-     "n": 23,
-     "avg_pct": -0.728,
-     "win_pct": 39.1,
-     "t": -1.26,
-     "shrunk_pct": -0.316
+     "n": 44,
+     "avg_pct": -1.731,
+     "win_pct": 34.1,
+     "t": -2.8,
+     "shrunk_pct": -1.029
     },
     "x_d1": {
+     "n": 23,
+     "avg_pct": -2.51,
+     "win_pct": 39.1,
+     "t": -1.77,
+     "shrunk_pct": -1.089
+    },
+    "x_d5": {
      "n": 0,
      "avg_pct": null,
      "win_pct": null,
      "t": null,
      "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.852,
+    "enough": false
+   },
+   {
+    "label": "dividend",
+    "events": 38,
+    "stocks": 38,
+    "days": 3,
+    "x_close": {
+     "n": 38,
+     "avg_pct": -0.208,
+     "win_pct": 47.4,
+     "t": -0.91,
+     "shrunk_pct": -0.116
+    },
+    "x_d1": {
+     "n": 26,
+     "avg_pct": -0.266,
+     "win_pct": 50.0,
+     "t": -0.59,
+     "shrunk_pct": -0.124
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.34,
+    "enough": false
+   },
+   {
+    "label": "mover 50%",
+    "events": 37,
+    "stocks": 35,
+    "days": 3,
+    "x_close": {
+     "n": 37,
+     "avg_pct": -3.734,
+     "win_pct": 29.7,
+     "t": -0.66,
+     "shrunk_pct": -2.062
+    },
+    "x_d1": {
+     "n": 22,
+     "avg_pct": 28.58,
+     "win_pct": 36.4,
+     "t": 0.61,
+     "shrunk_pct": 12.092
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.329,
+    "enough": false
+   },
+   {
+    "label": "other halt",
+    "events": 33,
+    "stocks": 32,
+    "days": 2,
+    "x_close": {
+     "n": 33,
+     "avg_pct": -1.088,
+     "win_pct": 42.4,
+     "t": -0.43,
+     "shrunk_pct": -0.57
+    },
+    "x_d1": {
+     "n": 20,
+     "avg_pct": -9.731,
+     "win_pct": 20.0,
+     "t": -2.77,
+     "shrunk_pct": -3.893
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.72,
+    "enough": false
+   },
+   {
+    "label": "investor event",
+    "events": 29,
+    "stocks": 29,
+    "days": 2,
+    "x_close": {
+     "n": 29,
+     "avg_pct": 0.249,
+     "win_pct": 58.6,
+     "t": 0.34,
+     "shrunk_pct": 0.122
+    },
+    "x_d1": {
+     "n": 16,
+     "avg_pct": -1.914,
+     "win_pct": 50.0,
+     "t": -1.12,
+     "shrunk_pct": -0.666
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.72,
+    "enough": false
+   },
+   {
+    "label": "merger acquisition",
+    "events": 29,
+    "stocks": 29,
+    "days": 2,
+    "x_close": {
+     "n": 29,
+     "avg_pct": -1.07,
+     "win_pct": 55.2,
+     "t": -0.87,
+     "shrunk_pct": -0.526
+    },
+    "x_d1": {
+     "n": 12,
+     "avg_pct": -1.523,
+     "win_pct": 58.3,
+     "t": -0.46,
+     "shrunk_pct": -0.435
     },
     "x_d5": {
      "n": 0,
@@ -791,23 +1051,23 @@
     "enough": false
    },
    {
-    "label": "mover 50%",
-    "events": 22,
-    "stocks": 20,
+    "label": "product launch",
+    "events": 27,
+    "stocks": 27,
     "days": 2,
     "x_close": {
-     "n": 22,
-     "avg_pct": -8.622,
-     "win_pct": 27.3,
-     "t": -2.08,
-     "shrunk_pct": -3.648
+     "n": 27,
+     "avg_pct": 1.992,
+     "win_pct": 55.6,
+     "t": 0.57,
+     "shrunk_pct": 0.944
     },
     "x_d1": {
-     "n": 10,
-     "avg_pct": -5.737,
-     "win_pct": 40.0,
-     "t": -0.84,
-     "shrunk_pct": -1.434
+     "n": 8,
+     "avg_pct": -1.813,
+     "win_pct": 37.5,
+     "t": -1.24,
+     "shrunk_pct": -0.382
     },
     "x_d5": {
      "n": 0,
@@ -816,56 +1076,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 1.348,
-    "enough": false
-   },
-   {
-    "label": "8 k 5.02",
-    "events": 20,
-    "stocks": 20,
-    "days": 2,
-    "x_close": {
-     "n": 20,
-     "avg_pct": -0.198,
-     "win_pct": 35.0,
-     "t": -0.29,
-     "shrunk_pct": -0.079
-    },
-    "x_d1": {
-     "n": 1,
-     "avg_pct": 0.28,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.009
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.661,
+    "avg_cost_pct": 0.756,
     "enough": false
    },
    {
     "label": "earnings",
-    "events": 20,
-    "stocks": 19,
-    "days": 2,
+    "events": 26,
+    "stocks": 25,
+    "days": 3,
     "x_close": {
-     "n": 20,
-     "avg_pct": -0.499,
-     "win_pct": 45.0,
-     "t": -0.35,
-     "shrunk_pct": -0.2
+     "n": 26,
+     "avg_pct": -0.477,
+     "win_pct": 42.3,
+     "t": -0.41,
+     "shrunk_pct": -0.222
     },
     "x_d1": {
-     "n": 5,
-     "avg_pct": -1.25,
-     "win_pct": 40.0,
-     "t": -0.2,
-     "shrunk_pct": -0.179
+     "n": 20,
+     "avg_pct": 1.475,
+     "win_pct": 65.0,
+     "t": 0.77,
+     "shrunk_pct": 0.59
     },
     "x_d5": {
      "n": 0,
@@ -874,27 +1105,143 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.488,
+    "avg_cost_pct": 0.487,
     "enough": false
    },
    {
-    "label": "other halt",
+    "label": "listing notice",
+    "events": 25,
+    "stocks": 25,
+    "days": 3,
+    "x_close": {
+     "n": 25,
+     "avg_pct": -4.349,
+     "win_pct": 32.0,
+     "t": -2.28,
+     "shrunk_pct": -1.977
+    },
+    "x_d1": {
+     "n": 7,
+     "avg_pct": -10.27,
+     "win_pct": 28.6,
+     "t": -1.3,
+     "shrunk_pct": -1.943
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 4.594,
+    "enough": false
+   },
+   {
+    "label": "leadership change",
+    "events": 24,
+    "stocks": 24,
+    "days": 3,
+    "x_close": {
+     "n": 24,
+     "avg_pct": -1.302,
+     "win_pct": 29.2,
+     "t": -1.13,
+     "shrunk_pct": -0.579
+    },
+    "x_d1": {
+     "n": 10,
+     "avg_pct": -0.406,
+     "win_pct": 50.0,
+     "t": -0.65,
+     "shrunk_pct": -0.102
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.87,
+    "enough": false
+   },
+   {
+    "label": "small insider buy",
+    "events": 23,
+    "stocks": 22,
+    "days": 3,
+    "x_close": {
+     "n": 23,
+     "avg_pct": -1.975,
+     "win_pct": 17.4,
+     "t": -2.31,
+     "shrunk_pct": -0.857
+    },
+    "x_d1": {
+     "n": 6,
+     "avg_pct": -6.212,
+     "win_pct": 16.7,
+     "t": -2.95,
+     "shrunk_pct": -1.035
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.177,
+    "enough": false
+   },
+   {
+    "label": "mover 100%",
+    "events": 21,
+    "stocks": 16,
+    "days": 3,
+    "x_close": {
+     "n": 21,
+     "avg_pct": 6.103,
+     "win_pct": 52.4,
+     "t": 0.68,
+     "shrunk_pct": 2.513
+    },
+    "x_d1": {
+     "n": 16,
+     "avg_pct": -4.697,
+     "win_pct": 43.8,
+     "t": -0.47,
+     "shrunk_pct": -1.634
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.57,
+    "enough": false
+   },
+   {
+    "label": "buyback",
     "events": 20,
     "stocks": 20,
-    "days": 1,
+    "days": 3,
     "x_close": {
      "n": 20,
-     "avg_pct": -3.602,
-     "win_pct": 30.0,
-     "t": -1.45,
-     "shrunk_pct": -1.441
+     "avg_pct": -0.856,
+     "win_pct": 50.0,
+     "t": -1.05,
+     "shrunk_pct": -0.342
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "n": 7,
+     "avg_pct": 1.226,
+     "win_pct": 85.7,
+     "t": 1.35,
+     "shrunk_pct": 0.232
     },
     "x_d5": {
      "n": 0,
@@ -903,27 +1250,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.599,
+    "avg_cost_pct": 0.397,
     "enough": false
    },
    {
-    "label": "8 k 7.01",
+    "label": "8 k 2.03",
     "events": 19,
     "stocks": 19,
     "days": 2,
     "x_close": {
      "n": 19,
-     "avg_pct": -0.102,
+     "avg_pct": -0.071,
      "win_pct": 52.6,
-     "t": -0.05,
-     "shrunk_pct": -0.039
+     "t": -0.06,
+     "shrunk_pct": -0.027
     },
     "x_d1": {
-     "n": 1,
-     "avg_pct": 0.28,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.009
+     "n": 2,
+     "avg_pct": -0.434,
+     "win_pct": 0.0,
+     "t": -45.74,
+     "shrunk_pct": -0.027
     },
     "x_d5": {
      "n": 0,
@@ -932,114 +1279,56 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 4.82,
+    "avg_cost_pct": 0.747,
     "enough": false
    },
    {
-    "label": "insider buy",
+    "label": "recognition",
+    "events": 19,
+    "stocks": 19,
+    "days": 2,
+    "x_close": {
+     "n": 19,
+     "avg_pct": -0.897,
+     "win_pct": 21.1,
+     "t": -2.97,
+     "shrunk_pct": -0.348
+    },
+    "x_d1": {
+     "n": 9,
+     "avg_pct": -1.637,
+     "win_pct": 22.2,
+     "t": -1.93,
+     "shrunk_pct": -0.378
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.273,
+    "enough": false
+   },
+   {
+    "label": "unregistered share sale",
     "events": 18,
     "stocks": 18,
     "days": 2,
     "x_close": {
      "n": 18,
-     "avg_pct": -0.494,
-     "win_pct": 38.9,
-     "t": -0.85,
-     "shrunk_pct": -0.185
-    },
-    "x_d1": {
-     "n": 4,
-     "avg_pct": 1.097,
-     "win_pct": 100.0,
-     "t": 6.79,
-     "shrunk_pct": 0.129
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.385,
-    "enough": false
-   },
-   {
-    "label": "offering",
-    "events": 17,
-    "stocks": 16,
-    "days": 2,
-    "x_close": {
-     "n": 17,
-     "avg_pct": -2.381,
-     "win_pct": 52.9,
-     "t": -0.54,
-     "shrunk_pct": -0.861
-    },
-    "x_d1": {
-     "n": 2,
-     "avg_pct": 0.485,
-     "win_pct": 50.0,
-     "t": 0.13,
-     "shrunk_pct": 0.03
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 1.074,
-    "enough": false
-   },
-   {
-    "label": "investor event",
-    "events": 16,
-    "stocks": 16,
-    "days": 1,
-    "x_close": {
-     "n": 16,
-     "avg_pct": -0.114,
-     "win_pct": 68.8,
-     "t": -0.11,
-     "shrunk_pct": -0.04
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 1.016,
-    "enough": false
-   },
-   {
-    "label": "mover 100%",
-    "events": 16,
-    "stocks": 11,
-    "days": 2,
-    "x_close": {
-     "n": 16,
-     "avg_pct": 9.086,
-     "win_pct": 56.2,
-     "t": 0.91,
-     "shrunk_pct": 3.16
+     "avg_pct": 1.791,
+     "win_pct": 55.6,
+     "t": 0.4,
+     "shrunk_pct": 0.671
     },
     "x_d1": {
      "n": 5,
-     "avg_pct": 21.67,
-     "win_pct": 80.0,
-     "t": 1.17,
-     "shrunk_pct": 3.096
+     "avg_pct": 9.921,
+     "win_pct": 60.0,
+     "t": 1.05,
+     "shrunk_pct": 1.417
     },
     "x_d5": {
      "n": 0,
@@ -1048,27 +1337,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 1.886,
+    "avg_cost_pct": 1.641,
     "enough": false
    },
    {
-    "label": "merger acquisition",
-    "events": 13,
-    "stocks": 13,
-    "days": 1,
+    "label": "8 k 5.07",
+    "events": 17,
+    "stocks": 17,
+    "days": 2,
     "x_close": {
-     "n": 13,
-     "avg_pct": -1.399,
-     "win_pct": 69.2,
-     "t": -0.72,
-     "shrunk_pct": -0.423
+     "n": 17,
+     "avg_pct": -4.103,
+     "win_pct": 41.2,
+     "t": -1.62,
+     "shrunk_pct": -1.484
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "n": 5,
+     "avg_pct": -4.683,
+     "win_pct": 40.0,
+     "t": -1.66,
+     "shrunk_pct": -0.669
     },
     "x_d5": {
      "n": 0,
@@ -1077,85 +1366,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 1.143,
+    "avg_cost_pct": 5.08,
     "enough": false
    },
    {
     "label": "partnership",
-    "events": 13,
-    "stocks": 13,
-    "days": 2,
+    "events": 17,
+    "stocks": 17,
+    "days": 3,
     "x_close": {
+     "n": 17,
+     "avg_pct": 2.497,
+     "win_pct": 58.8,
+     "t": 1.57,
+     "shrunk_pct": 0.903
+    },
+    "x_d1": {
      "n": 13,
-     "avg_pct": 3.549,
-     "win_pct": 69.2,
-     "t": 1.8,
-     "shrunk_pct": 1.073
-    },
-    "x_d1": {
-     "n": 5,
-     "avg_pct": -0.375,
-     "win_pct": 60.0,
-     "t": -0.28,
-     "shrunk_pct": -0.054
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.849,
-    "enough": false
-   },
-   {
-    "label": "8 k 2.02",
-    "events": 12,
-    "stocks": 12,
-    "days": 1,
-    "x_close": {
-     "n": 12,
-     "avg_pct": 1.183,
-     "win_pct": 50.0,
-     "t": 0.67,
-     "shrunk_pct": 0.338
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.64,
-    "enough": false
-   },
-   {
-    "label": "8 k 1.01",
-    "events": 10,
-    "stocks": 10,
-    "days": 2,
-    "x_close": {
-     "n": 10,
-     "avg_pct": 7.579,
-     "win_pct": 50.0,
-     "t": 1.12,
-     "shrunk_pct": 1.895
-    },
-    "x_d1": {
-     "n": 1,
-     "avg_pct": 0.28,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.009
+     "avg_pct": 2.194,
+     "win_pct": 76.9,
+     "t": 1.45,
+     "shrunk_pct": 0.663
     },
     "x_d5": {
      "n": 0,
@@ -1168,23 +1399,23 @@
     "enough": false
    },
    {
-    "label": "leadership change",
-    "events": 10,
-    "stocks": 10,
+    "label": "charter change (reverse split?)",
+    "events": 16,
+    "stocks": 16,
     "days": 2,
     "x_close": {
-     "n": 10,
-     "avg_pct": 0.735,
-     "win_pct": 50.0,
-     "t": 0.35,
-     "shrunk_pct": 0.184
+     "n": 16,
+     "avg_pct": -1.866,
+     "win_pct": 37.5,
+     "t": -1.26,
+     "shrunk_pct": -0.649
     },
     "x_d1": {
-     "n": 1,
-     "avg_pct": -3.692,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.119
+     "n": 6,
+     "avg_pct": 2874.016,
+     "win_pct": 83.3,
+     "t": 1.0,
+     "shrunk_pct": 479.003
     },
     "x_d5": {
      "n": 0,
@@ -1193,20 +1424,310 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.699,
+    "avg_cost_pct": 5.205,
+    "enough": false
+   },
+   {
+    "label": "expansion",
+    "events": 16,
+    "stocks": 16,
+    "days": 2,
+    "x_close": {
+     "n": 16,
+     "avg_pct": -1.446,
+     "win_pct": 37.5,
+     "t": -1.92,
+     "shrunk_pct": -0.503
+    },
+    "x_d1": {
+     "n": 4,
+     "avg_pct": -3.364,
+     "win_pct": 25.0,
+     "t": -1.22,
+     "shrunk_pct": -0.396
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.691,
+    "enough": false
+   },
+   {
+    "label": "8 k 2.02",
+    "events": 15,
+    "stocks": 15,
+    "days": 2,
+    "x_close": {
+     "n": 15,
+     "avg_pct": -0.96,
+     "win_pct": 40.0,
+     "t": -0.42,
+     "shrunk_pct": -0.32
+    },
+    "x_d1": {
+     "n": 12,
+     "avg_pct": 1.652,
+     "win_pct": 58.3,
+     "t": 0.76,
+     "shrunk_pct": 0.472
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.573,
+    "enough": false
+   },
+   {
+    "label": "clinical trial",
+    "events": 14,
+    "stocks": 14,
+    "days": 2,
+    "x_close": {
+     "n": 14,
+     "avg_pct": -0.554,
+     "win_pct": 35.7,
+     "t": -0.28,
+     "shrunk_pct": -0.176
+    },
+    "x_d1": {
+     "n": 5,
+     "avg_pct": 6.178,
+     "win_pct": 60.0,
+     "t": 1.13,
+     "shrunk_pct": 0.883
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.379,
+    "enough": false
+   },
+   {
+    "label": "shelf/registration",
+    "events": 13,
+    "stocks": 13,
+    "days": 3,
+    "x_close": {
+     "n": 13,
+     "avg_pct": -4.715,
+     "win_pct": 7.7,
+     "t": -3.23,
+     "shrunk_pct": -1.426
+    },
+    "x_d1": {
+     "n": 2,
+     "avg_pct": -10.361,
+     "win_pct": 0.0,
+     "t": -1.39,
+     "shrunk_pct": -0.648
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.114,
+    "enough": false
+   },
+   {
+    "label": "trial results posted",
+    "events": 13,
+    "stocks": 13,
+    "days": 1,
+    "x_close": {
+     "n": 13,
+     "avg_pct": -0.252,
+     "win_pct": 30.8,
+     "t": -0.42,
+     "shrunk_pct": -0.076
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.619,
+    "enough": false
+   },
+   {
+    "label": "earnings date",
+    "events": 12,
+    "stocks": 12,
+    "days": 2,
+    "x_close": {
+     "n": 12,
+     "avg_pct": 0.535,
+     "win_pct": 58.3,
+     "t": 0.52,
+     "shrunk_pct": 0.153
+    },
+    "x_d1": {
+     "n": 7,
+     "avg_pct": 3.595,
+     "win_pct": 71.4,
+     "t": 1.62,
+     "shrunk_pct": 0.68
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.71,
     "enough": false
    },
    {
     "label": "news halt",
+    "events": 11,
+    "stocks": 11,
+    "days": 2,
+    "x_close": {
+     "n": 11,
+     "avg_pct": -6.643,
+     "win_pct": 36.4,
+     "t": -1.59,
+     "shrunk_pct": -1.782
+    },
+    "x_d1": {
+     "n": 9,
+     "avg_pct": -17.328,
+     "win_pct": 0.0,
+     "t": -4.92,
+     "shrunk_pct": -3.999
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.615,
+    "enough": false
+   },
+   {
+    "label": "contract award",
     "events": 9,
     "stocks": 9,
-    "days": 1,
+    "days": 2,
     "x_close": {
      "n": 9,
-     "avg_pct": -4.044,
-     "win_pct": 33.3,
-     "t": -1.49,
-     "shrunk_pct": -0.933
+     "avg_pct": -2.702,
+     "win_pct": 44.4,
+     "t": -1.84,
+     "shrunk_pct": -0.624
+    },
+    "x_d1": {
+     "n": 4,
+     "avg_pct": -2.189,
+     "win_pct": 25.0,
+     "t": -1.27,
+     "shrunk_pct": -0.258
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.234,
+    "enough": false
+   },
+   {
+    "label": "fda",
+    "events": 9,
+    "stocks": 9,
+    "days": 2,
+    "x_close": {
+     "n": 9,
+     "avg_pct": -2.924,
+     "win_pct": 44.4,
+     "t": -1.05,
+     "shrunk_pct": -0.675
+    },
+    "x_d1": {
+     "n": 2,
+     "avg_pct": -13.55,
+     "win_pct": 0.0,
+     "t": -33.5,
+     "shrunk_pct": -0.847
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.399,
+    "enough": false
+   },
+   {
+    "label": "8 k 3.03",
+    "events": 8,
+    "stocks": 8,
+    "days": 2,
+    "x_close": {
+     "n": 8,
+     "avg_pct": -2.271,
+     "win_pct": 25.0,
+     "t": -0.89,
+     "shrunk_pct": -0.478
+    },
+    "x_d1": {
+     "n": 1,
+     "avg_pct": 17241.733,
+     "win_pct": 100.0,
+     "t": null,
+     "shrunk_pct": 556.185
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 9.813,
+    "enough": false
+   },
+   {
+    "label": "trial stopped",
+    "events": 8,
+    "stocks": 8,
+    "days": 1,
+    "x_close": {
+     "n": 8,
+     "avg_pct": 1.568,
+     "win_pct": 75.0,
+     "t": 1.65,
+     "shrunk_pct": 0.33
     },
     "x_d1": {
      "n": 0,
@@ -1222,19 +1743,106 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.396,
+    "avg_cost_pct": 0.331,
     "enough": false
    },
    {
-    "label": "recognition",
-    "events": 9,
-    "stocks": 9,
+    "label": "guidance",
+    "events": 7,
+    "stocks": 7,
+    "days": 2,
+    "x_close": {
+     "n": 7,
+     "avg_pct": -2.672,
+     "win_pct": 14.3,
+     "t": -1.04,
+     "shrunk_pct": -0.506
+    },
+    "x_d1": {
+     "n": 2,
+     "avg_pct": 1.773,
+     "win_pct": 100.0,
+     "t": 1.03,
+     "shrunk_pct": 0.111
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.446,
+    "enough": false
+   },
+   {
+    "label": "8 k 1.02",
+    "events": 5,
+    "stocks": 5,
+    "days": 2,
+    "x_close": {
+     "n": 5,
+     "avg_pct": -1.76,
+     "win_pct": 0.0,
+     "t": -3.64,
+     "shrunk_pct": -0.251
+    },
+    "x_d1": {
+     "n": 1,
+     "avg_pct": 0.28,
+     "win_pct": 100.0,
+     "t": null,
+     "shrunk_pct": 0.009
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 1.197,
+    "enough": false
+   },
+   {
+    "label": "8 k 2.01",
+    "events": 5,
+    "stocks": 5,
+    "days": 2,
+    "x_close": {
+     "n": 5,
+     "avg_pct": 2.614,
+     "win_pct": 60.0,
+     "t": 0.54,
+     "shrunk_pct": 0.373
+    },
+    "x_d1": {
+     "n": 1,
+     "avg_pct": 2.371,
+     "win_pct": 100.0,
+     "t": null,
+     "shrunk_pct": 0.076
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 2.171,
+    "enough": false
+   },
+   {
+    "label": "fda approval",
+    "events": 5,
+    "stocks": 5,
     "days": 1,
     "x_close": {
-     "n": 9,
-     "avg_pct": -0.378,
-     "win_pct": 33.3,
-     "t": -0.85,
+     "n": 5,
+     "avg_pct": -0.612,
+     "win_pct": 40.0,
+     "t": -0.93,
      "shrunk_pct": -0.087
     },
     "x_d1": {
@@ -1251,310 +1859,20 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.267,
+    "avg_cost_pct": 0.317,
     "enough": false
    },
    {
-    "label": "product launch",
-    "events": 8,
-    "stocks": 8,
-    "days": 1,
-    "x_close": {
-     "n": 8,
-     "avg_pct": 0.231,
-     "win_pct": 62.5,
-     "t": 0.2,
-     "shrunk_pct": 0.049
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.71,
-    "enough": false
-   },
-   {
-    "label": "buyback",
-    "events": 7,
-    "stocks": 7,
-    "days": 2,
-    "x_close": {
-     "n": 7,
-     "avg_pct": 2.093,
-     "win_pct": 100.0,
-     "t": 2.67,
-     "shrunk_pct": 0.396
-    },
-    "x_d1": {
-     "n": 1,
-     "avg_pct": -2.955,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.095
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.266,
-    "enough": false
-   },
-   {
-    "label": "earnings date",
-    "events": 7,
-    "stocks": 7,
-    "days": 1,
-    "x_close": {
-     "n": 7,
-     "avg_pct": 0.899,
-     "win_pct": 71.4,
-     "t": 0.82,
-     "shrunk_pct": 0.17
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.965,
-    "enough": false
-   },
-   {
-    "label": "listing notice",
-    "events": 7,
-    "stocks": 7,
-    "days": 2,
-    "x_close": {
-     "n": 7,
-     "avg_pct": -2.517,
-     "win_pct": 42.9,
-     "t": -0.99,
-     "shrunk_pct": -0.476
-    },
-    "x_d1": {
-     "n": 1,
-     "avg_pct": -0.126,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.004
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 8.752,
-    "enough": false
-   },
-   {
-    "label": "charter change (reverse split?)",
-    "events": 6,
-    "stocks": 6,
-    "days": 1,
-    "x_close": {
-     "n": 6,
-     "avg_pct": -1.577,
-     "win_pct": 50.0,
-     "t": -1.02,
-     "shrunk_pct": -0.263
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 12.267,
-    "enough": false
-   },
-   {
-    "label": "small insider buy",
-    "events": 6,
-    "stocks": 6,
-    "days": 2,
-    "x_close": {
-     "n": 6,
-     "avg_pct": -2.823,
-     "win_pct": 16.7,
-     "t": -1.96,
-     "shrunk_pct": -0.471
-    },
-    "x_d1": {
-     "n": 1,
-     "avg_pct": 2.368,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.076
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.91,
-    "enough": false
-   },
-   {
-    "label": "8 k 5.07",
-    "events": 5,
-    "stocks": 5,
-    "days": 1,
-    "x_close": {
-     "n": 5,
-     "avg_pct": 1.723,
-     "win_pct": 80.0,
-     "t": 0.72,
-     "shrunk_pct": 0.246
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 2.184,
-    "enough": false
-   },
-   {
-    "label": "clinical trial",
-    "events": 5,
-    "stocks": 5,
-    "days": 1,
-    "x_close": {
-     "n": 5,
-     "avg_pct": 4.882,
-     "win_pct": 80.0,
-     "t": 1.66,
-     "shrunk_pct": 0.697
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.442,
-    "enough": false
-   },
-   {
-    "label": "unregistered share sale",
-    "events": 5,
-    "stocks": 5,
-    "days": 1,
-    "x_close": {
-     "n": 5,
-     "avg_pct": 12.392,
-     "win_pct": 60.0,
-     "t": 0.91,
-     "shrunk_pct": 1.77
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.85,
-    "enough": false
-   },
-   {
-    "label": "contract award",
+    "label": "8 k 2.05",
     "events": 4,
     "stocks": 4,
     "days": 1,
     "x_close": {
      "n": 4,
-     "avg_pct": -0.113,
-     "win_pct": 75.0,
-     "t": -0.06,
-     "shrunk_pct": -0.013
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.311,
-    "enough": false
-   },
-   {
-    "label": "expansion",
-    "events": 4,
-    "stocks": 4,
-    "days": 1,
-    "x_close": {
-     "n": 4,
-     "avg_pct": -1.389,
+     "avg_pct": -5.387,
      "win_pct": 25.0,
-     "t": -0.76,
-     "shrunk_pct": -0.163
+     "t": -1.64,
+     "shrunk_pct": -0.634
     },
     "x_d1": {
      "n": 0,
@@ -1570,20 +1888,107 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.258,
+    "avg_cost_pct": 1.963,
+    "enough": false
+   },
+   {
+    "label": "debt financing",
+    "events": 4,
+    "stocks": 4,
+    "days": 1,
+    "x_close": {
+     "n": 4,
+     "avg_pct": -1.397,
+     "win_pct": 25.0,
+     "t": -1.43,
+     "shrunk_pct": -0.164
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.27,
+    "enough": false
+   },
+   {
+    "label": "reverse split",
+    "events": 4,
+    "stocks": 3,
+    "days": 3,
+    "x_close": {
+     "n": 4,
+     "avg_pct": 5.303,
+     "win_pct": 75.0,
+     "t": 0.84,
+     "shrunk_pct": 0.624
+    },
+    "x_d1": {
+     "n": 2,
+     "avg_pct": -10.265,
+     "win_pct": 50.0,
+     "t": -0.81,
+     "shrunk_pct": -0.642
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 4.106,
     "enough": false
    },
    {
     "label": "tender offer",
+    "events": 4,
+    "stocks": 4,
+    "days": 2,
+    "x_close": {
+     "n": 4,
+     "avg_pct": 1.218,
+     "win_pct": 100.0,
+     "t": 7.0,
+     "shrunk_pct": 0.143
+    },
+    "x_d1": {
+     "n": 3,
+     "avg_pct": 1.651,
+     "win_pct": 100.0,
+     "t": 14.19,
+     "shrunk_pct": 0.15
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.775,
+    "enough": false
+   },
+   {
+    "label": "dod contract",
     "events": 3,
     "stocks": 3,
     "days": 1,
     "x_close": {
      "n": 3,
-     "avg_pct": 1.045,
-     "win_pct": 100.0,
-     "t": 50.39,
-     "shrunk_pct": 0.095
+     "avg_pct": -0.377,
+     "win_pct": 33.3,
+     "t": -0.36,
+     "shrunk_pct": -0.034
     },
     "x_d1": {
      "n": 0,
@@ -1599,20 +2004,20 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.939,
+    "avg_cost_pct": 0.22,
     "enough": false
    },
    {
-    "label": "8 k 2.03",
-    "events": 2,
-    "stocks": 2,
+    "label": "trial completed",
+    "events": 3,
+    "stocks": 3,
     "days": 1,
     "x_close": {
-     "n": 2,
-     "avg_pct": -0.577,
-     "win_pct": 50.0,
-     "t": -0.72,
-     "shrunk_pct": -0.036
+     "n": 3,
+     "avg_pct": 0.517,
+     "win_pct": 66.7,
+     "t": 1.85,
+     "shrunk_pct": 0.047
     },
     "x_d1": {
      "n": 0,
@@ -1628,7 +2033,7 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.263,
+    "avg_cost_pct": 0.288,
     "enough": false
    },
    {
@@ -1644,11 +2049,11 @@
      "shrunk_pct": 0.058
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "n": 2,
+     "avg_pct": -1.134,
+     "win_pct": 0.0,
+     "t": -1.09,
+     "shrunk_pct": -0.071
     },
     "x_d5": {
      "n": 0,
@@ -1661,16 +2066,16 @@
     "enough": false
    },
    {
-    "label": "fda",
+    "label": "delayed reaction",
     "events": 2,
     "stocks": 2,
     "days": 1,
     "x_close": {
      "n": 2,
-     "avg_pct": -2.721,
-     "win_pct": 50.0,
-     "t": -0.92,
-     "shrunk_pct": -0.17
+     "avg_pct": 32.556,
+     "win_pct": 100.0,
+     "t": 1.11,
+     "shrunk_pct": 2.035
     },
     "x_d1": {
      "n": 0,
@@ -1686,114 +2091,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.491,
+    "avg_cost_pct": 1.524,
     "enough": false
    },
    {
-    "label": "guidance",
-    "events": 2,
-    "stocks": 2,
-    "days": 1,
-    "x_close": {
-     "n": 2,
-     "avg_pct": 3.951,
-     "win_pct": 50.0,
-     "t": 0.8,
-     "shrunk_pct": 0.247
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 3.906,
-    "enough": false
-   },
-   {
-    "label": "reverse split",
-    "events": 2,
-    "stocks": 2,
-    "days": 2,
-    "x_close": {
-     "n": 2,
-     "avg_pct": -2.938,
-     "win_pct": 50.0,
-     "t": -0.29,
-     "shrunk_pct": -0.184
-    },
-    "x_d1": {
-     "n": 1,
-     "avg_pct": -22.912,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.739
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 4.926,
-    "enough": false
-   },
-   {
-    "label": "shelf/registration",
-    "events": 2,
-    "stocks": 2,
-    "days": 2,
-    "x_close": {
-     "n": 2,
-     "avg_pct": -11.65,
-     "win_pct": 0.0,
-     "t": -1.64,
-     "shrunk_pct": -0.728
-    },
-    "x_d1": {
-     "n": 1,
-     "avg_pct": -2.908,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.094
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 2.246,
-    "enough": false
-   },
-   {
-    "label": "8 k 1.02",
+    "label": "8 k 2.04",
     "events": 1,
     "stocks": 1,
     "days": 1,
     "x_close": {
      "n": 1,
-     "avg_pct": -0.535,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.017
-    },
-    "x_d1": {
-     "n": 1,
-     "avg_pct": 0.28,
+     "avg_pct": 5.795,
      "win_pct": 100.0,
      "t": null,
-     "shrunk_pct": 0.009
+     "shrunk_pct": 0.187
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
     },
     "x_d5": {
      "n": 0,
@@ -1802,20 +2120,20 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.406,
+    "avg_cost_pct": 1.887,
     "enough": false
    },
    {
-    "label": "8 k 2.01",
+    "label": "8 k 2.06",
     "events": 1,
     "stocks": 1,
     "days": 1,
     "x_close": {
      "n": 1,
-     "avg_pct": 0.817,
+     "avg_pct": 2.813,
      "win_pct": 100.0,
      "t": null,
-     "shrunk_pct": 0.026
+     "shrunk_pct": 0.091
     },
     "x_d1": {
      "n": 0,
@@ -1831,20 +2149,20 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.512,
+    "avg_cost_pct": 0.368,
     "enough": false
    },
    {
-    "label": "8 k 3.03",
+    "label": "spin off",
     "events": 1,
     "stocks": 1,
     "days": 1,
     "x_close": {
      "n": 1,
-     "avg_pct": -9.221,
-     "win_pct": 0.0,
+     "avg_pct": 0.769,
+     "win_pct": 100.0,
      "t": null,
-     "shrunk_pct": -0.297
+     "shrunk_pct": 0.025
     },
     "x_d1": {
      "n": 0,
@@ -1860,29 +2178,116 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 71.953,
+    "avg_cost_pct": 0.269,
     "enough": false
    }
   ],
   "tradable": [
    {
     "label": "news",
-    "events": 114,
-    "stocks": 114,
-    "days": 1,
+    "events": 395,
+    "stocks": 352,
+    "days": 2,
     "x_close": {
-     "n": 114,
-     "avg_pct": 0.382,
-     "win_pct": 58.8,
-     "t": 2.03,
-     "shrunk_pct": 0.302
+     "n": 395,
+     "avg_pct": -0.265,
+     "win_pct": 39.5,
+     "t": -2.33,
+     "shrunk_pct": -0.247
     },
     "x_d1": {
+     "n": 114,
+     "avg_pct": -0.135,
+     "win_pct": 53.5,
+     "t": -0.41,
+     "shrunk_pct": -0.107
+    },
+    "x_d5": {
      "n": 0,
      "avg_pct": null,
      "win_pct": null,
      "t": null,
      "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.276,
+    "enough": true
+   },
+   {
+    "label": "insider sell",
+    "events": 158,
+    "stocks": 151,
+    "days": 3,
+    "x_close": {
+     "n": 158,
+     "avg_pct": -0.357,
+     "win_pct": 41.8,
+     "t": -1.72,
+     "shrunk_pct": -0.3
+    },
+    "x_d1": {
+     "n": 39,
+     "avg_pct": -0.445,
+     "win_pct": 59.0,
+     "t": -0.8,
+     "shrunk_pct": -0.252
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.274,
+    "enough": true
+   },
+   {
+    "label": "other news",
+    "events": 120,
+    "stocks": 112,
+    "days": 3,
+    "x_close": {
+     "n": 120,
+     "avg_pct": 0.076,
+     "win_pct": 41.7,
+     "t": 0.32,
+     "shrunk_pct": 0.061
+    },
+    "x_d1": {
+     "n": 38,
+     "avg_pct": 1.442,
+     "win_pct": 65.8,
+     "t": 1.86,
+     "shrunk_pct": 0.806
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.281,
+    "enough": true
+   },
+   {
+    "label": "sec 8k",
+    "events": 77,
+    "stocks": 75,
+    "days": 2,
+    "x_close": {
+     "n": 77,
+     "avg_pct": -0.498,
+     "win_pct": 35.1,
+     "t": -1.09,
+     "shrunk_pct": -0.358
+    },
+    "x_d1": {
+     "n": 17,
+     "avg_pct": 0.39,
+     "win_pct": 58.8,
+     "t": 0.53,
+     "shrunk_pct": 0.141
     },
     "x_d5": {
      "n": 0,
@@ -1895,110 +2300,110 @@
     "enough": false
    },
    {
-    "label": "insider sell",
+    "label": "legal",
     "events": 39,
-    "stocks": 39,
-    "days": 2,
+    "stocks": 23,
+    "days": 3,
     "x_close": {
      "n": 39,
-     "avg_pct": 0.619,
-     "win_pct": 66.7,
-     "t": 2.35,
-     "shrunk_pct": 0.35
+     "avg_pct": -0.507,
+     "win_pct": 30.8,
+     "t": -0.91,
+     "shrunk_pct": -0.287
+    },
+    "x_d1": {
+     "n": 17,
+     "avg_pct": -2.479,
+     "win_pct": 29.4,
+     "t": -3.05,
+     "shrunk_pct": -0.897
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.285,
+    "enough": false
+   },
+   {
+    "label": "8 k 5.02",
+    "events": 34,
+    "stocks": 34,
+    "days": 2,
+    "x_close": {
+     "n": 34,
+     "avg_pct": -0.253,
+     "win_pct": 29.4,
+     "t": -0.82,
+     "shrunk_pct": -0.134
+    },
+    "x_d1": {
+     "n": 7,
+     "avg_pct": -0.091,
+     "win_pct": 57.1,
+     "t": -0.1,
+     "shrunk_pct": -0.017
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.276,
+    "enough": false
+   },
+   {
+    "label": "8 k 8.01",
+    "events": 34,
+    "stocks": 34,
+    "days": 2,
+    "x_close": {
+     "n": 34,
+     "avg_pct": -0.889,
+     "win_pct": 50.0,
+     "t": -1.1,
+     "shrunk_pct": -0.472
+    },
+    "x_d1": {
+     "n": 10,
+     "avg_pct": 1.149,
+     "win_pct": 70.0,
+     "t": 1.07,
+     "shrunk_pct": 0.287
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.275,
+    "enough": false
+   },
+   {
+    "label": "8 k 7.01",
+    "events": 21,
+    "stocks": 21,
+    "days": 2,
+    "x_close": {
+     "n": 21,
+     "avg_pct": -0.823,
+     "win_pct": 33.3,
+     "t": -0.57,
+     "shrunk_pct": -0.339
     },
     "x_d1": {
      "n": 1,
-     "avg_pct": 3.521,
+     "avg_pct": 0.267,
      "win_pct": 100.0,
      "t": null,
-     "shrunk_pct": 0.114
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.277,
-    "enough": false
-   },
-   {
-    "label": "other news",
-    "events": 38,
-    "stocks": 37,
-    "days": 2,
-    "x_close": {
-     "n": 38,
-     "avg_pct": 0.952,
-     "win_pct": 60.5,
-     "t": 2.35,
-     "shrunk_pct": 0.532
-    },
-    "x_d1": {
-     "n": 4,
-     "avg_pct": 2.221,
-     "win_pct": 75.0,
-     "t": 0.49,
-     "shrunk_pct": 0.261
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.282,
-    "enough": false
-   },
-   {
-    "label": "legal",
-    "events": 17,
-    "stocks": 15,
-    "days": 2,
-    "x_close": {
-     "n": 17,
-     "avg_pct": -0.917,
-     "win_pct": 29.4,
-     "t": -1.72,
-     "shrunk_pct": -0.332
-    },
-    "x_d1": {
-     "n": 2,
-     "avg_pct": -3.276,
-     "win_pct": 0.0,
-     "t": -1.06,
-     "shrunk_pct": -0.205
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.281,
-    "enough": false
-   },
-   {
-    "label": "sec 8k",
-    "events": 17,
-    "stocks": 17,
-    "days": 1,
-    "x_close": {
-     "n": 17,
-     "avg_pct": 0.551,
-     "win_pct": 70.6,
-     "t": 0.99,
-     "shrunk_pct": 0.199
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "shrunk_pct": 0.009
     },
     "x_d5": {
      "n": 0,
@@ -2011,23 +2416,110 @@
     "enough": false
    },
    {
-    "label": "dividend",
-    "events": 12,
-    "stocks": 12,
-    "days": 1,
+    "label": "8 k 1.01",
+    "events": 20,
+    "stocks": 20,
+    "days": 2,
     "x_close": {
-     "n": 12,
-     "avg_pct": -0.297,
-     "win_pct": 41.7,
-     "t": -1.07,
-     "shrunk_pct": -0.085
+     "n": 20,
+     "avg_pct": -1.371,
+     "win_pct": 30.0,
+     "t": -0.93,
+     "shrunk_pct": -0.548
     },
     "x_d1": {
+     "n": 2,
+     "avg_pct": 4.189,
+     "win_pct": 50.0,
+     "t": 0.91,
+     "shrunk_pct": 0.262
+    },
+    "x_d5": {
      "n": 0,
      "avg_pct": null,
      "win_pct": null,
      "t": null,
      "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.273,
+    "enough": false
+   },
+   {
+    "label": "dividend",
+    "events": 14,
+    "stocks": 14,
+    "days": 2,
+    "x_close": {
+     "n": 14,
+     "avg_pct": -0.482,
+     "win_pct": 35.7,
+     "t": -1.7,
+     "shrunk_pct": -0.153
+    },
+    "x_d1": {
+     "n": 12,
+     "avg_pct": -0.214,
+     "win_pct": 50.0,
+     "t": -0.41,
+     "shrunk_pct": -0.061
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.281,
+    "enough": false
+   },
+   {
+    "label": "merger acquisition",
+    "events": 12,
+    "stocks": 12,
+    "days": 2,
+    "x_close": {
+     "n": 12,
+     "avg_pct": 0.782,
+     "win_pct": 50.0,
+     "t": 0.71,
+     "shrunk_pct": 0.224
+    },
+    "x_d1": {
+     "n": 2,
+     "avg_pct": 0.666,
+     "win_pct": 50.0,
+     "t": 0.25,
+     "shrunk_pct": 0.042
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.27,
+    "enough": false
+   },
+   {
+    "label": "insider buy",
+    "events": 10,
+    "stocks": 9,
+    "days": 2,
+    "x_close": {
+     "n": 10,
+     "avg_pct": -1.142,
+     "win_pct": 40.0,
+     "t": -0.97,
+     "shrunk_pct": -0.286
+    },
+    "x_d1": {
+     "n": 4,
+     "avg_pct": -3.393,
+     "win_pct": 0.0,
+     "t": -3.33,
+     "shrunk_pct": -0.399
     },
     "x_d5": {
      "n": 0,
@@ -2040,45 +2532,16 @@
     "enough": false
    },
    {
-    "label": "8 k 8.01",
+    "label": "trial results posted",
     "events": 10,
     "stocks": 10,
     "days": 1,
     "x_close": {
      "n": 10,
-     "avg_pct": 1.187,
-     "win_pct": 90.0,
-     "t": 2.9,
-     "shrunk_pct": 0.297
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.264,
-    "enough": false
-   },
-   {
-    "label": "8 k 5.02",
-    "events": 7,
-    "stocks": 7,
-    "days": 1,
-    "x_close": {
-     "n": 7,
-     "avg_pct": -0.544,
-     "win_pct": 42.9,
-     "t": -1.08,
-     "shrunk_pct": -0.103
+     "avg_pct": -0.177,
+     "win_pct": 30.0,
+     "t": -0.49,
+     "shrunk_pct": -0.044
     },
     "x_d1": {
      "n": 0,
@@ -2099,22 +2562,22 @@
    },
    {
     "label": "buyback",
-    "events": 4,
-    "stocks": 4,
-    "days": 2,
+    "events": 9,
+    "stocks": 9,
+    "days": 3,
     "x_close": {
-     "n": 4,
-     "avg_pct": 1.4,
-     "win_pct": 100.0,
-     "t": 2.45,
-     "shrunk_pct": 0.165
+     "n": 9,
+     "avg_pct": -0.328,
+     "win_pct": 55.6,
+     "t": -0.48,
+     "shrunk_pct": -0.076
     },
     "x_d1": {
-     "n": 1,
-     "avg_pct": -2.955,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.095
+     "n": 4,
+     "avg_pct": 0.161,
+     "win_pct": 75.0,
+     "t": 0.14,
+     "shrunk_pct": 0.019
     },
     "x_d5": {
      "n": 0,
@@ -2123,56 +2586,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.251,
-    "enough": false
-   },
-   {
-    "label": "insider buy",
-    "events": 4,
-    "stocks": 4,
-    "days": 1,
-    "x_close": {
-     "n": 4,
-     "avg_pct": -1.688,
-     "win_pct": 25.0,
-     "t": -1.22,
-     "shrunk_pct": -0.199
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.281,
+    "avg_cost_pct": 0.257,
     "enough": false
    },
    {
     "label": "investor event",
-    "events": 4,
-    "stocks": 4,
-    "days": 1,
+    "events": 9,
+    "stocks": 9,
+    "days": 2,
     "x_close": {
-     "n": 4,
-     "avg_pct": 0.947,
-     "win_pct": 100.0,
-     "t": 2.78,
-     "shrunk_pct": 0.111
+     "n": 9,
+     "avg_pct": 1.475,
+     "win_pct": 66.7,
+     "t": 1.27,
+     "shrunk_pct": 0.34
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "n": 4,
+     "avg_pct": 0.996,
+     "win_pct": 75.0,
+     "t": 1.57,
+     "shrunk_pct": 0.117
     },
     "x_d5": {
      "n": 0,
@@ -2185,16 +2619,16 @@
     "enough": false
    },
    {
-    "label": "leadership change",
-    "events": 3,
-    "stocks": 3,
+    "label": "product launch",
+    "events": 9,
+    "stocks": 9,
     "days": 1,
     "x_close": {
-     "n": 3,
-     "avg_pct": -0.102,
-     "win_pct": 66.7,
-     "t": -0.43,
-     "shrunk_pct": -0.009
+     "n": 9,
+     "avg_pct": -0.798,
+     "win_pct": 55.6,
+     "t": -0.88,
+     "shrunk_pct": -0.184
     },
     "x_d1": {
      "n": 0,
@@ -2210,27 +2644,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.296,
+    "avg_cost_pct": 0.282,
     "enough": false
    },
    {
-    "label": "partnership",
-    "events": 3,
-    "stocks": 3,
+    "label": "8 k 2.03",
+    "events": 8,
+    "stocks": 8,
     "days": 2,
     "x_close": {
-     "n": 3,
-     "avg_pct": 0.036,
-     "win_pct": 66.7,
-     "t": 0.02,
-     "shrunk_pct": 0.003
+     "n": 8,
+     "avg_pct": -0.805,
+     "win_pct": 37.5,
+     "t": -1.5,
+     "shrunk_pct": -0.17
     },
     "x_d1": {
      "n": 1,
-     "avg_pct": -2.633,
+     "avg_pct": -0.425,
      "win_pct": 0.0,
      "t": null,
-     "shrunk_pct": -0.085
+     "shrunk_pct": -0.014
     },
     "x_d5": {
      "n": 0,
@@ -2239,27 +2673,56 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.323,
+    "avg_cost_pct": 0.269,
+    "enough": false
+   },
+   {
+    "label": "leadership change",
+    "events": 8,
+    "stocks": 8,
+    "days": 2,
+    "x_close": {
+     "n": 8,
+     "avg_pct": 0.559,
+     "win_pct": 37.5,
+     "t": 0.51,
+     "shrunk_pct": 0.118
+    },
+    "x_d1": {
+     "n": 3,
+     "avg_pct": -0.07,
+     "win_pct": 33.3,
+     "t": -0.04,
+     "shrunk_pct": -0.006
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.306,
     "enough": false
    },
    {
     "label": "recognition",
-    "events": 3,
-    "stocks": 3,
-    "days": 1,
+    "events": 8,
+    "stocks": 8,
+    "days": 2,
     "x_close": {
+     "n": 8,
+     "avg_pct": -0.832,
+     "win_pct": 12.5,
+     "t": -4.16,
+     "shrunk_pct": -0.175
+    },
+    "x_d1": {
      "n": 3,
-     "avg_pct": -0.592,
+     "avg_pct": -3.082,
      "win_pct": 33.3,
-     "t": -1.74,
-     "shrunk_pct": -0.054
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "t": -1.26,
+     "shrunk_pct": -0.28
     },
     "x_d5": {
      "n": 0,
@@ -2268,27 +2731,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.26,
+    "avg_cost_pct": 0.275,
     "enough": false
    },
    {
-    "label": "8 k 1.01",
-    "events": 2,
-    "stocks": 2,
-    "days": 1,
+    "label": "clinical trial",
+    "events": 7,
+    "stocks": 7,
+    "days": 2,
     "x_close": {
-     "n": 2,
-     "avg_pct": 1.938,
-     "win_pct": 100.0,
-     "t": 1.13,
-     "shrunk_pct": 0.121
+     "n": 7,
+     "avg_pct": -0.721,
+     "win_pct": 14.3,
+     "t": -1.47,
+     "shrunk_pct": -0.136
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
+     "n": 1,
+     "avg_pct": -1.838,
+     "win_pct": 0.0,
      "t": null,
-     "shrunk_pct": null
+     "shrunk_pct": -0.059
     },
     "x_d5": {
      "n": 0,
@@ -2297,20 +2760,49 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.26,
+    "avg_cost_pct": 0.262,
     "enough": false
    },
    {
-    "label": "merger acquisition",
-    "events": 2,
-    "stocks": 2,
+    "label": "partnership",
+    "events": 7,
+    "stocks": 7,
+    "days": 3,
+    "x_close": {
+     "n": 7,
+     "avg_pct": -0.512,
+     "win_pct": 42.9,
+     "t": -0.59,
+     "shrunk_pct": -0.097
+    },
+    "x_d1": {
+     "n": 3,
+     "avg_pct": 0.782,
+     "win_pct": 66.7,
+     "t": 0.43,
+     "shrunk_pct": 0.071
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.304,
+    "enough": false
+   },
+   {
+    "label": "offering",
+    "events": 6,
+    "stocks": 6,
     "days": 1,
     "x_close": {
-     "n": 2,
-     "avg_pct": 1.505,
-     "win_pct": 100.0,
-     "t": 1.69,
-     "shrunk_pct": 0.094
+     "n": 6,
+     "avg_pct": -5.569,
+     "win_pct": 16.7,
+     "t": -1.38,
+     "shrunk_pct": -0.928
     },
     "x_d1": {
      "n": 0,
@@ -2330,45 +2822,45 @@
     "enough": false
    },
    {
-    "label": "mover 10%",
-    "events": 2,
-    "stocks": 2,
-    "days": 1,
-    "x_close": {
-     "n": 2,
-     "avg_pct": 0.021,
-     "win_pct": 50.0,
-     "t": 0.01,
-     "shrunk_pct": 0.001
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.265,
-    "enough": false
-   },
-   {
     "label": "13d stake",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
+    "events": 5,
+    "stocks": 5,
+    "days": 2,
     "x_close": {
+     "n": 5,
+     "avg_pct": -3.817,
+     "win_pct": 20.0,
+     "t": -2.49,
+     "shrunk_pct": -0.545
+    },
+    "x_d1": {
      "n": 1,
-     "avg_pct": 0.421,
+     "avg_pct": 1.239,
      "win_pct": 100.0,
      "t": null,
-     "shrunk_pct": 0.014
+     "shrunk_pct": 0.04
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.271,
+    "enough": false
+   },
+   {
+    "label": "sec 6k",
+    "events": 5,
+    "stocks": 5,
+    "days": 1,
+    "x_close": {
+     "n": 5,
+     "avg_pct": 0.083,
+     "win_pct": 60.0,
+     "t": 0.65,
+     "shrunk_pct": 0.012
     },
     "x_d1": {
      "n": 0,
@@ -2384,20 +2876,49 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.273,
+    "avg_cost_pct": 0.291,
     "enough": false
    },
    {
-    "label": "8 k 2.02",
-    "events": 1,
-    "stocks": 1,
+    "label": "earnings date",
+    "events": 4,
+    "stocks": 4,
+    "days": 2,
+    "x_close": {
+     "n": 4,
+     "avg_pct": -1.339,
+     "win_pct": 25.0,
+     "t": -1.7,
+     "shrunk_pct": -0.158
+    },
+    "x_d1": {
+     "n": 1,
+     "avg_pct": -1.949,
+     "win_pct": 0.0,
+     "t": null,
+     "shrunk_pct": -0.063
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.267,
+    "enough": false
+   },
+   {
+    "label": "8 k 3.03",
+    "events": 3,
+    "stocks": 3,
     "days": 1,
     "x_close": {
-     "n": 1,
-     "avg_pct": 4.307,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.139
+     "n": 3,
+     "avg_pct": -2.037,
+     "win_pct": 0.0,
+     "t": -1.99,
+     "shrunk_pct": -0.185
     },
     "x_d1": {
      "n": 0,
@@ -2413,20 +2934,20 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.261,
+    "avg_cost_pct": 0.262,
     "enough": false
    },
    {
-    "label": "8 k 2.03",
-    "events": 1,
-    "stocks": 1,
+    "label": "charter change (reverse split?)",
+    "events": 3,
+    "stocks": 3,
     "days": 1,
     "x_close": {
-     "n": 1,
-     "avg_pct": 0.228,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.007
+     "n": 3,
+     "avg_pct": -1.97,
+     "win_pct": 0.0,
+     "t": -2.22,
+     "shrunk_pct": -0.179
     },
     "x_d1": {
      "n": 0,
@@ -2442,20 +2963,20 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.254,
+    "avg_cost_pct": 0.282,
     "enough": false
    },
    {
-    "label": "8 k 7.01",
-    "events": 1,
-    "stocks": 1,
+    "label": "debt financing",
+    "events": 3,
+    "stocks": 3,
     "days": 1,
     "x_close": {
-     "n": 1,
-     "avg_pct": 0.111,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.004
+     "n": 3,
+     "avg_pct": -0.671,
+     "win_pct": 33.3,
+     "t": -0.72,
+     "shrunk_pct": -0.061
     },
     "x_d1": {
      "n": 0,
@@ -2475,16 +2996,16 @@
     "enough": false
    },
    {
-    "label": "analyst rating",
-    "events": 1,
-    "stocks": 1,
+    "label": "dod contract",
+    "events": 3,
+    "stocks": 3,
     "days": 1,
     "x_close": {
-     "n": 1,
-     "avg_pct": 0.416,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.013
+     "n": 3,
+     "avg_pct": -0.377,
+     "win_pct": 33.3,
+     "t": -0.36,
+     "shrunk_pct": -0.034
     },
     "x_d1": {
      "n": 0,
@@ -2500,85 +3021,27 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.256,
-    "enough": false
-   },
-   {
-    "label": "clinical trial",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
-    "x_close": {
-     "n": 1,
-     "avg_pct": -0.665,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.021
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.334,
-    "enough": false
-   },
-   {
-    "label": "contract award",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
-    "x_close": {
-     "n": 1,
-     "avg_pct": 0.718,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.023
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.269,
+    "avg_cost_pct": 0.22,
     "enough": false
    },
    {
     "label": "earnings",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
+    "events": 3,
+    "stocks": 3,
+    "days": 2,
     "x_close": {
+     "n": 3,
+     "avg_pct": 0.124,
+     "win_pct": 33.3,
+     "t": 0.15,
+     "shrunk_pct": 0.011
+    },
+    "x_d1": {
      "n": 1,
-     "avg_pct": 1.709,
+     "avg_pct": 2.304,
      "win_pct": 100.0,
      "t": null,
-     "shrunk_pct": 0.055
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
+     "shrunk_pct": 0.074
     },
     "x_d5": {
      "n": 0,
@@ -2587,49 +3050,49 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.27,
-    "enough": false
-   },
-   {
-    "label": "earnings date",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
-    "x_close": {
-     "n": 1,
-     "avg_pct": -2.833,
-     "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.091
-    },
-    "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "x_d5": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
-     "t": null,
-     "shrunk_pct": null
-    },
-    "avg_cost_pct": 0.286,
+    "avg_cost_pct": 0.271,
     "enough": false
    },
    {
     "label": "expansion",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
+    "events": 3,
+    "stocks": 3,
+    "days": 2,
     "x_close": {
+     "n": 3,
+     "avg_pct": -1.706,
+     "win_pct": 0.0,
+     "t": -1.13,
+     "shrunk_pct": -0.155
+    },
+    "x_d1": {
      "n": 1,
-     "avg_pct": -4.713,
+     "avg_pct": -11.257,
      "win_pct": 0.0,
      "t": null,
-     "shrunk_pct": -0.152
+     "shrunk_pct": -0.363
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.271,
+    "enough": false
+   },
+   {
+    "label": "8 k 1.02",
+    "events": 2,
+    "stocks": 2,
+    "days": 1,
+    "x_close": {
+     "n": 2,
+     "avg_pct": -1.639,
+     "win_pct": 0.0,
+     "t": -2.45,
+     "shrunk_pct": -0.102
     },
     "x_d1": {
      "n": 0,
@@ -2645,27 +3108,172 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.256,
+    "avg_cost_pct": 0.268,
+    "enough": false
+   },
+   {
+    "label": "8 k 2.02",
+    "events": 2,
+    "stocks": 2,
+    "days": 2,
+    "x_close": {
+     "n": 2,
+     "avg_pct": -10.597,
+     "win_pct": 50.0,
+     "t": -0.71,
+     "shrunk_pct": -0.662
+    },
+    "x_d1": {
+     "n": 1,
+     "avg_pct": 6.426,
+     "win_pct": 100.0,
+     "t": null,
+     "shrunk_pct": 0.207
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.274,
+    "enough": false
+   },
+   {
+    "label": "8 k 5.07",
+    "events": 2,
+    "stocks": 2,
+    "days": 1,
+    "x_close": {
+     "n": 2,
+     "avg_pct": -0.949,
+     "win_pct": 0.0,
+     "t": -1.01,
+     "shrunk_pct": -0.059
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.243,
+    "enough": false
+   },
+   {
+    "label": "contract award",
+    "events": 2,
+    "stocks": 2,
+    "days": 2,
+    "x_close": {
+     "n": 2,
+     "avg_pct": 1.106,
+     "win_pct": 100.0,
+     "t": 2.85,
+     "shrunk_pct": 0.069
+    },
+    "x_d1": {
+     "n": 1,
+     "avg_pct": -0.567,
+     "win_pct": 0.0,
+     "t": null,
+     "shrunk_pct": -0.018
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.287,
+    "enough": false
+   },
+   {
+    "label": "fda",
+    "events": 2,
+    "stocks": 2,
+    "days": 1,
+    "x_close": {
+     "n": 2,
+     "avg_pct": -1.745,
+     "win_pct": 0.0,
+     "t": -4.63,
+     "shrunk_pct": -0.109
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.271,
+    "enough": false
+   },
+   {
+    "label": "fda approval",
+    "events": 2,
+    "stocks": 2,
+    "days": 1,
+    "x_close": {
+     "n": 2,
+     "avg_pct": -1.231,
+     "win_pct": 0.0,
+     "t": -1.03,
+     "shrunk_pct": -0.077
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.305,
     "enough": false
    },
    {
     "label": "guidance",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
+    "events": 2,
+    "stocks": 2,
+    "days": 2,
     "x_close": {
-     "n": 1,
-     "avg_pct": -0.994,
+     "n": 2,
+     "avg_pct": -0.65,
      "win_pct": 0.0,
-     "t": null,
-     "shrunk_pct": -0.032
+     "t": -1.89,
+     "shrunk_pct": -0.041
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
+     "n": 1,
+     "avg_pct": 0.049,
+     "win_pct": 100.0,
      "t": null,
-     "shrunk_pct": null
+     "shrunk_pct": 0.002
     },
     "x_d5": {
      "n": 0,
@@ -2674,27 +3282,56 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.296,
+    "avg_cost_pct": 0.311,
+    "enough": false
+   },
+   {
+    "label": "mover 10%",
+    "events": 2,
+    "stocks": 2,
+    "days": 1,
+    "x_close": {
+     "n": 2,
+     "avg_pct": 0.021,
+     "win_pct": 50.0,
+     "t": 0.01,
+     "shrunk_pct": 0.001
+    },
+    "x_d1": {
+     "n": 2,
+     "avg_pct": -2.688,
+     "win_pct": 0.0,
+     "t": -2.73,
+     "shrunk_pct": -0.168
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.265,
     "enough": false
    },
    {
     "label": "mover 25%",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
+    "events": 2,
+    "stocks": 2,
+    "days": 2,
     "x_close": {
-     "n": 1,
-     "avg_pct": 0.192,
-     "win_pct": 100.0,
-     "t": null,
-     "shrunk_pct": 0.006
+     "n": 2,
+     "avg_pct": -1.776,
+     "win_pct": 50.0,
+     "t": -0.9,
+     "shrunk_pct": -0.111
     },
     "x_d1": {
-     "n": 0,
-     "avg_pct": null,
-     "win_pct": null,
+     "n": 1,
+     "avg_pct": -5.695,
+     "win_pct": 0.0,
      "t": null,
-     "shrunk_pct": null
+     "shrunk_pct": -0.184
     },
     "x_d5": {
      "n": 0,
@@ -2703,20 +3340,49 @@
      "t": null,
      "shrunk_pct": null
     },
-    "avg_cost_pct": 0.263,
+    "avg_cost_pct": 0.273,
     "enough": false
    },
    {
     "label": "other halt",
-    "events": 1,
-    "stocks": 1,
-    "days": 1,
+    "events": 2,
+    "stocks": 2,
+    "days": 2,
     "x_close": {
+     "n": 2,
+     "avg_pct": 0.134,
+     "win_pct": 50.0,
+     "t": 0.04,
+     "shrunk_pct": 0.008
+    },
+    "x_d1": {
      "n": 1,
-     "avg_pct": 3.649,
+     "avg_pct": 8.803,
      "win_pct": 100.0,
      "t": null,
-     "shrunk_pct": 0.118
+     "shrunk_pct": 0.284
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.273,
+    "enough": false
+   },
+   {
+    "label": "trial stopped",
+    "events": 2,
+    "stocks": 2,
+    "days": 1,
+    "x_close": {
+     "n": 2,
+     "avg_pct": -0.159,
+     "win_pct": 50.0,
+     "t": -0.3,
+     "shrunk_pct": -0.01
     },
     "x_d1": {
      "n": 0,
@@ -2736,16 +3402,16 @@
     "enough": false
    },
    {
-    "label": "volatility pause",
+    "label": "8 k 2.01",
     "events": 1,
     "stocks": 1,
     "days": 1,
     "x_close": {
      "n": 1,
-     "avg_pct": -5.585,
+     "avg_pct": -2.813,
      "win_pct": 0.0,
      "t": null,
-     "shrunk_pct": -0.18
+     "shrunk_pct": -0.091
     },
     "x_d1": {
      "n": 0,
@@ -2763,13 +3429,187 @@
     },
     "avg_cost_pct": 0.273,
     "enough": false
+   },
+   {
+    "label": "analyst rating",
+    "events": 1,
+    "stocks": 1,
+    "days": 1,
+    "x_close": {
+     "n": 1,
+     "avg_pct": 0.416,
+     "win_pct": 100.0,
+     "t": null,
+     "shrunk_pct": 0.013
+    },
+    "x_d1": {
+     "n": 1,
+     "avg_pct": -0.091,
+     "win_pct": 0.0,
+     "t": null,
+     "shrunk_pct": -0.003
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.256,
+    "enough": false
+   },
+   {
+    "label": "small insider buy",
+    "events": 1,
+    "stocks": 1,
+    "days": 1,
+    "x_close": {
+     "n": 1,
+     "avg_pct": -2.144,
+     "win_pct": 0.0,
+     "t": null,
+     "shrunk_pct": -0.069
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.308,
+    "enough": false
+   },
+   {
+    "label": "spin off",
+    "events": 1,
+    "stocks": 1,
+    "days": 1,
+    "x_close": {
+     "n": 1,
+     "avg_pct": 0.769,
+     "win_pct": 100.0,
+     "t": null,
+     "shrunk_pct": 0.025
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.269,
+    "enough": false
+   },
+   {
+    "label": "trial completed",
+    "events": 1,
+    "stocks": 1,
+    "days": 1,
+    "x_close": {
+     "n": 1,
+     "avg_pct": -0.031,
+     "win_pct": 0.0,
+     "t": null,
+     "shrunk_pct": -0.001
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.345,
+    "enough": false
+   },
+   {
+    "label": "unregistered share sale",
+    "events": 1,
+    "stocks": 1,
+    "days": 1,
+    "x_close": {
+     "n": 1,
+     "avg_pct": -2.979,
+     "win_pct": 0.0,
+     "t": null,
+     "shrunk_pct": -0.096
+    },
+    "x_d1": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.37,
+    "enough": false
+   },
+   {
+    "label": "volatility pause",
+    "events": 1,
+    "stocks": 1,
+    "days": 1,
+    "x_close": {
+     "n": 1,
+     "avg_pct": -5.585,
+     "win_pct": 0.0,
+     "t": null,
+     "shrunk_pct": -0.18
+    },
+    "x_d1": {
+     "n": 1,
+     "avg_pct": 3.907,
+     "win_pct": 100.0,
+     "t": null,
+     "shrunk_pct": 0.126
+    },
+    "x_d5": {
+     "n": 0,
+     "avg_pct": null,
+     "win_pct": null,
+     "t": null,
+     "shrunk_pct": null
+    },
+    "avg_cost_pct": 0.273,
+    "enough": false
    }
   ],
   "mood": [
    {
     "mood": "market up over 5 days",
-    "events": 154,
-    "avg_x_d1_pct": -1.053
+    "events": 1963,
+    "avg_x_d1_pct": 37.539
    },
    {
     "mood": "market down over 5 days",
@@ -2779,170 +3619,680 @@
   ]
  },
  "research": {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "age_days": 0.9,
   "stale": false,
-  "headline": "RESEARCH: no idea has passed yet (106 tested project-wide). Last round 18 tested, best reverse_split_short.",
+  "headline": "RESEARCH: 7 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE)",
   "counts": {
    "historic_ideas": 68,
    "historic_variants": 26694,
-   "external_ideas": 20,
-   "external_variants": 152,
-   "loop_ideas": 18,
-   "loop_variants": 356
+   "external_ideas": 89,
+   "external_variants": 872,
+   "loop_ideas": 141,
+   "loop_variants": 1926
   },
   "last_round": [
    {
-    "family": "gap_fail_short",
+    "family": "despac_short",
     "tier": "main",
     "verdict": "FAIL",
-    "oos_trades": 491,
-    "oos_net": -0.007889852159025584,
-    "failed_at": "pass mark (+0.5%/trade net)"
+    "oos_trades": 0,
+    "oos_net": null,
+    "failed_at": "walk-forward (too few trades to choose settings)"
    },
    {
-    "family": "gap_fail_short",
+    "family": "despac_short",
     "tier": "small",
     "verdict": "FAIL",
-    "oos_trades": 204,
-    "oos_net": -0.013230967596689914,
+    "oos_trades": 8,
+    "oos_net": -0.0845825310889016,
     "failed_at": "pass mark (+0.5%/trade net)"
    },
    {
-    "family": "gap_hold_long",
+    "family": "default_short",
     "tier": "main",
     "verdict": "FAIL",
-    "oos_trades": 141,
-    "oos_net": 0.03127782914504095,
+    "oos_trades": 56,
+    "oos_net": -0.007670159645109144,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "default_short",
+    "tier": "small",
+    "verdict": "FAIL",
+    "oos_trades": 15,
+    "oos_net": 0.004892389787629747,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "new_boss_turnaround_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "oos_trades": 60,
+    "oos_net": 0.08822217200947605,
     "failed_at": "too few out-of-sample trades"
    },
    {
-    "family": "gap_hold_long",
+    "family": "new_boss_turnaround_long",
     "tier": "small",
     "verdict": "FAIL",
-    "oos_trades": 892,
-    "oos_net": -0.0030464448021957284,
-    "failed_at": "pass mark (+0.5%/trade net)"
-   },
-   {
-    "family": "gap_down_reclaim_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "oos_trades": 259,
-    "oos_net": -0.006847669036924227,
-    "failed_at": "pass mark (+0.5%/trade net)"
-   },
-   {
-    "family": "gap_down_reclaim_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "oos_trades": 383,
-    "oos_net": -0.016789921383559888,
-    "failed_at": "pass mark (+0.5%/trade net)"
-   },
-   {
-    "family": "crash_drift_short",
-    "tier": "main",
-    "verdict": "FAIL",
-    "oos_trades": 1508,
-    "oos_net": -0.0136100713489243,
-    "failed_at": "pass mark (+0.5%/trade net)"
-   },
-   {
-    "family": "crash_drift_short",
-    "tier": "small",
-    "verdict": "FAIL",
-    "oos_trades": 728,
-    "oos_net": 0.005196371323796057,
-    "failed_at": "could be luck (deflated Sharpe)"
-   },
-   {
-    "family": "deadcat_short",
-    "tier": "main",
-    "verdict": "FAIL",
-    "oos_trades": 395,
-    "oos_net": -0.006139265823215314,
-    "failed_at": "pass mark (+0.5%/trade net)"
-   },
-   {
-    "family": "deadcat_short",
-    "tier": "small",
-    "verdict": "FAIL",
-    "oos_trades": 199,
-    "oos_net": 0.04131462392797308,
+    "oos_trades": 63,
+    "oos_net": 0.03297439676262556,
     "failed_at": "too few out-of-sample trades"
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "oos_trades": 9506,
-    "oos_net": 0.002415367478993382,
-    "failed_at": "pass mark (+0.5%/trade net)"
-   },
-   {
-    "family": "washout_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "oos_trades": 7283,
-    "oos_net": -0.014515547270043191,
-    "failed_at": "pass mark (+0.5%/trade net)"
-   },
-   {
-    "family": "reverse_split_short",
-    "tier": "main",
-    "verdict": "FAIL",
-    "oos_trades": 11,
-    "oos_net": 0.05977748493296568,
-    "failed_at": "too few out-of-sample trades"
-   },
-   {
-    "family": "reverse_split_short",
-    "tier": "small",
-    "verdict": "FAIL",
-    "oos_trades": 140,
-    "oos_net": 0.08307418913064706,
-    "failed_at": "too few out-of-sample trades"
-   },
-   {
-    "family": "forward_split_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "oos_trades": 83,
-    "oos_net": 0.008664931778518166,
-    "failed_at": "too few out-of-sample trades"
-   },
-   {
-    "family": "forward_split_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "oos_trades": 5,
-    "oos_net": -0.15875024931634213,
-    "failed_at": "pass mark (+0.5%/trade net)"
-   },
-   {
-    "family": "lockup_short",
-    "tier": "main",
-    "verdict": "FAIL",
-    "oos_trades": 148,
-    "oos_net": 0.02057587850718977,
-    "failed_at": "too few out-of-sample trades"
-   },
-   {
-    "family": "lockup_short",
-    "tier": "small",
-    "verdict": "FAIL",
-    "oos_trades": 249,
-    "oos_net": -0.009887252261287878,
-    "failed_at": "pass mark (+0.5%/trade net)"
    }
   ],
-  "proposals": [],
+  "proposals": [
+   {
+    "family": "smallcap_fade_short_book",
+    "tier": "small",
+    "verdict": "PROPOSE",
+    "idea": "One pooled book of fade shorts (reverse-split day, dead-cat bounce, pre-market volume gap fade), with an optional mania guard that stops new shorts while big movers keep running. Counted as one idea. Needs a margin account and borrow.",
+    "picks": {
+     "2021": {
+      "ext": 1.0,
+      "guard": null,
+      "hold": 5
+     },
+     "2022": {
+      "ext": 1.0,
+      "guard": null,
+      "hold": 5
+     },
+     "2023": {
+      "ext": 1.0,
+      "guard": null,
+      "hold": 5
+     },
+     "2024": {
+      "ext": 1.0,
+      "guard": null,
+      "hold": 5
+     },
+     "2025": {
+      "ext": 1.0,
+      "guard": null,
+      "hold": 5
+     }
+    },
+    "oos_trades": 535,
+    "oos_net": 0.05955202460679927,
+    "random_net": -0.01520218842823541,
+    "dsr": 0.9999770751797924,
+    "account": {
+     "per_year": 1.7024555018818504,
+     "per_week": 0.019302405371697695,
+     "worst_fall": -0.6912606421691959,
+     "taken": 349
+    },
+    "holdout": {
+     "params": {
+      "ext": 1.0,
+      "guard": null,
+      "hold": 5
+     },
+     "trades": 191,
+     "net": 0.008794008884084997,
+     "from": "2025-12-01",
+     "to": "2026-12-04"
+    },
+    "by_year": {
+     "2021": [
+      136,
+      0.08043858253575997
+     ],
+     "2022": [
+      90,
+      0.07578631329311826
+     ],
+     "2023": [
+      66,
+      0.0676574703602725
+     ],
+     "2024": [
+      102,
+      0.05214254704693214
+     ],
+     "2025": [
+      141,
+      0.030609821991691835
+     ]
+    },
+    "status": "awaiting James"
+   },
+   {
+    "family": "strategy_switch_book",
+    "tier": "main",
+    "verdict": "PROPOSE",
+    "idea": "James 6 Dec: a bot that picks the strategy that suits the market now. 24 already-tested long and short strategies; each is switched on only in the market conditions (VIX band, S&P trend, small-cap movers temperature) where it paid in EARLIER years (band averages shrunk toward the strategy's own average), at most 3 trades a day, best expected first. One idea; shorts need margin.",
+    "picks": {
+     "2021": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "2022": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "2023": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "2024": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "2025": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     }
+    },
+    "oos_trades": 2612,
+    "oos_net": 0.022721018862595567,
+    "random_net": -0.003422302093890741,
+    "dsr": 0.9531931314461397,
+    "account": {
+     "per_year": 0.2327328935709183,
+     "per_week": 0.004031828528007209,
+     "worst_fall": -0.7029567740579313,
+     "taken": 231
+    },
+    "holdout": {
+     "params": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "trades": 577,
+     "net": 0.04019094230461181,
+     "from": "2025-12-01",
+     "to": "2026-12-04"
+    },
+    "by_year": {
+     "2021": [
+      530,
+      0.00776061423176699
+     ],
+     "2022": [
+      511,
+      0.005021421213672718
+     ],
+     "2023": [
+      441,
+      0.03712101170768539
+     ],
+     "2024": [
+      547,
+      0.03580706217816593
+     ],
+     "2025": [
+      583,
+      0.028664494530926815
+     ]
+    },
+    "status": "awaiting James"
+   },
+   {
+    "family": "strategy_switch_v2",
+    "tier": "main",
+    "verdict": "PROPOSE",
+    "idea": "James 6 Dec: optimise the switcher. Same 24-strategy pool; changes, each for a stated reason: (1) confidence, a strategy is on in a market condition only if a cautious estimate (shrunk average minus one standard error) is positive, and trades are ranked by it; (2) optional stock-level condition (the stock's own volatility vs normal); (3) a strategy with a losing record on earlier years is off everywhere. Max 3 trades a day. One idea; shorts need margin.",
+    "picks": {
+     "2021": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "2022": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "2023": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "2024": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "2025": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     }
+    },
+    "oos_trades": 2474,
+    "oos_net": 0.022779243525966716,
+    "random_net": -0.004624076752163014,
+    "dsr": 0.9595043940296137,
+    "account": {
+     "per_year": 0.3075986905205297,
+     "per_week": 0.005170869082219642,
+     "worst_fall": -0.6696917896510588,
+     "taken": 234
+    },
+    "holdout": {
+     "params": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "trades": 554,
+     "net": 0.043678816872967,
+     "from": "2025-12-01",
+     "to": "2026-12-04"
+    },
+    "by_year": {
+     "2021": [
+      491,
+      0.01032252217923901
+     ],
+     "2022": [
+      437,
+      0.0022627172314822522
+     ],
+     "2023": [
+      416,
+      0.039117185877286784
+     ],
+     "2024": [
+      547,
+      0.03580706217816593
+     ],
+     "2025": [
+      583,
+      0.02476753057747768
+     ]
+    },
+    "status": "awaiting James"
+   },
+   {
+    "family": "strategy_switch_book",
+    "tier": "small",
+    "verdict": "PROPOSE",
+    "idea": "James 6 Dec: a bot that picks the strategy that suits the market now. 24 already-tested long and short strategies; each is switched on only in the market conditions (VIX band, S&P trend, small-cap movers temperature) where it paid in EARLIER years (band averages shrunk toward the strategy's own average), at most 3 trades a day, best expected first. One idea; shorts need margin.",
+    "picks": {
+     "2021": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "2022": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "2023": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "2024": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "2025": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     }
+    },
+    "oos_trades": 2612,
+    "oos_net": 0.022721018862595567,
+    "random_net": -0.003211671389873008,
+    "dsr": 0.9525803522572651,
+    "account": {
+     "per_year": 0.2327328935709183,
+     "per_week": 0.004031828528007209,
+     "worst_fall": -0.7029567740579313,
+     "taken": 231
+    },
+    "holdout": {
+     "params": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3
+     },
+     "trades": 577,
+     "net": 0.04019094230461181,
+     "from": "2025-12-01",
+     "to": "2026-12-04"
+    },
+    "by_year": {
+     "2021": [
+      530,
+      0.00776061423176699
+     ],
+     "2022": [
+      511,
+      0.005021421213672718
+     ],
+     "2023": [
+      441,
+      0.03712101170768539
+     ],
+     "2024": [
+      547,
+      0.03580706217816593
+     ],
+     "2025": [
+      583,
+      0.028664494530926815
+     ]
+    },
+    "status": "awaiting James"
+   },
+   {
+    "family": "strategy_switch_v2",
+    "tier": "small",
+    "verdict": "PROPOSE",
+    "idea": "James 6 Dec: optimise the switcher. Same 24-strategy pool; changes, each for a stated reason: (1) confidence, a strategy is on in a market condition only if a cautious estimate (shrunk average minus one standard error) is positive, and trades are ranked by it; (2) optional stock-level condition (the stock's own volatility vs normal); (3) a strategy with a losing record on earlier years is off everywhere. Max 3 trades a day. One idea; shorts need margin.",
+    "picks": {
+     "2021": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "2022": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "2023": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "2024": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "2025": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     }
+    },
+    "oos_trades": 2474,
+    "oos_net": 0.022779243525966716,
+    "random_net": -0.0043888777647693306,
+    "dsr": 0.958958898338051,
+    "account": {
+     "per_year": 0.3075986905205297,
+     "per_week": 0.005170869082219642,
+     "worst_fall": -0.6696917896510588,
+     "taken": 234
+    },
+    "holdout": {
+     "params": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "score": "mean",
+      "gate": true,
+      "max_day": 3
+     },
+     "trades": 554,
+     "net": 0.043678816872967,
+     "from": "2025-12-01",
+     "to": "2026-12-04"
+    },
+    "by_year": {
+     "2021": [
+      491,
+      0.01032252217923901
+     ],
+     "2022": [
+      437,
+      0.0022627172314822522
+     ],
+     "2023": [
+      416,
+      0.039117185877286784
+     ],
+     "2024": [
+      547,
+      0.03580706217816593
+     ],
+     "2025": [
+      583,
+      0.02476753057747768
+     ]
+    },
+    "status": "awaiting James"
+   },
+   {
+    "family": "strategy_switch_v5",
+    "tier": "main",
+    "verdict": "PROPOSE",
+    "idea": "James 6 Dec 17:00: 'does it take market conditions into account when selling?' v1 uses conditions only to open trades; each then runs its fixed hold. v5 = v1 plus a condition-aware exit, stated before the run: close an open trade at the close of the first later day whose market condition (VIX band, S&P trend, movers) switches its strategy off, either always ('all') or only if the trade is losing then ('losing'). Reason: a strategy that only pays in some conditions should not be held through the ones where it loses. Max 3 trades a day. One idea; shorts need margin.",
+    "picks": {
+     "2021": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "exit_off": "losing"
+     },
+     "2022": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "exit_off": "losing"
+     },
+     "2023": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "exit_off": "losing"
+     },
+     "2024": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "exit_off": "losing"
+     },
+     "2025": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "exit_off": "losing"
+     }
+    },
+    "oos_trades": 2612,
+    "oos_net": 0.023214970227214585,
+    "random_net": -0.003211671389873008,
+    "dsr": 0.9845419576367372,
+    "account": {
+     "per_year": 0.3738965169420694,
+     "per_week": 0.006127366666734968,
+     "worst_fall": -0.7269211345781715,
+     "taken": 288
+    },
+    "holdout": {
+     "params": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "exit_off": "losing"
+     },
+     "trades": 577,
+     "net": 0.0303805587311553,
+     "from": "2025-12-01",
+     "to": "2026-12-04"
+    },
+    "by_year": {
+     "2021": [
+      530,
+      0.006617251772507846
+     ],
+     "2022": [
+      511,
+      0.014734959418835288
+     ],
+     "2023": [
+      441,
+      0.03020966461241615
+     ],
+     "2024": [
+      547,
+      0.032443687804959535
+     ],
+     "2025": [
+      583,
+      0.031786681316710315
+     ]
+    },
+    "status": "awaiting James"
+   },
+   {
+    "family": "strategy_switch_v7",
+    "tier": "main",
+    "verdict": "PROPOSE",
+    "idea": "James 6 Dec 17:48: compare the signal price with a live price at the open, work out the opportunity again and let a different stock take the slot. v7 = v1 with every candidate's expected net adjusted by its move from the signal close to the open (in the trade's direction, times 0.5 or 1), then re-ranked; best 3 that still clear the bar are taken. Both directions stated before the run: 'minus' (a gap in the trade's favour has used up edge) and 'plus' (it confirms the trade). History uses the opening print. One idea.",
+    "picks": {
+     "2021": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "open_rank": "minus",
+      "open_w": 0.5
+     },
+     "2022": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "open_rank": "minus",
+      "open_w": 0.5
+     },
+     "2023": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "open_rank": "minus",
+      "open_w": 0.5
+     },
+     "2024": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "open_rank": "minus",
+      "open_w": 0.5
+     },
+     "2025": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "open_rank": "minus",
+      "open_w": 0.5
+     }
+    },
+    "oos_trades": 2253,
+    "oos_net": 0.023945854990692916,
+    "random_net": -0.0032744200006987493,
+    "dsr": 0.9546973270558547,
+    "account": {
+     "per_year": 0.049621674523493864,
+     "per_week": 0.0009317759349685151,
+     "worst_fall": -0.7442660618847448,
+     "taken": 220
+    },
+    "holdout": {
+     "params": {
+      "thr": 0.005,
+      "layers": "vix+spy_trend+movers",
+      "max_day": 3,
+      "open_rank": "minus",
+      "open_w": 0.5
+     },
+     "trades": 558,
+     "net": 0.03810419271061349,
+     "from": "2025-12-01",
+     "to": "2026-12-04"
+    },
+    "by_year": {
+     "2021": [
+      472,
+      0.015712890453898135
+     ],
+     "2022": [
+      468,
+      -0.0024241687129611745
+     ],
+     "2023": [
+      323,
+      0.049819750521413096
+     ],
+     "2024": [
+      447,
+      0.035545287033228526
+     ],
+     "2025": [
+      543,
+      0.028890451630179486
+     ]
+    },
+    "status": "awaiting James"
+   }
+  ],
   "forward_watch": [
+   {
+    "idea": "buyback_shrink_long",
+    "tier": "small",
+    "backtest_net_pct": 1.55,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
+    "idea": "crash_odds_short",
+    "tier": "main",
+    "backtest_net_pct": 8.35,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
    {
     "idea": "deadcat_short",
     "tier": "small",
     "backtest_net_pct": 4.13,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
+    "idea": "ext_volume_gap_fade_short",
+    "tier": "small",
+    "backtest_net_pct": 5.84,
     "closed_trades": 0,
     "net_pct": null,
     "signals_today": 0
@@ -2956,22 +4306,2635 @@
     "signals_today": 0
    },
    {
+    "idea": "lottery_short",
+    "tier": "small",
+    "backtest_net_pct": 2.42,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
     "idea": "reverse_split_short",
     "tier": "small",
     "backtest_net_pct": 8.31,
     "closed_trades": 0,
     "net_pct": null,
     "signals_today": 0
+   },
+   {
+    "idea": "smallcap_fade_short_book",
+    "tier": "small",
+    "backtest_net_pct": 5.96,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
+    "idea": "strategy_switch_book",
+    "tier": "main",
+    "backtest_net_pct": 2.27,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
+    "idea": "strategy_switch_book",
+    "tier": "small",
+    "backtest_net_pct": 2.27,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
+    "idea": "strategy_switch_v2",
+    "tier": "main",
+    "backtest_net_pct": 2.28,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
+    "idea": "strategy_switch_v2",
+    "tier": "small",
+    "backtest_net_pct": 2.28,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
+    "idea": "strategy_switch_v5",
+    "tier": "main",
+    "backtest_net_pct": 2.32,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
+   },
+   {
+    "idea": "strategy_switch_v7",
+    "tier": "main",
+    "backtest_net_pct": 2.39,
+    "closed_trades": 0,
+    "net_pct": null,
+    "signals_today": 0
    }
   ]
  },
+ "shadow_strategies": {
+  "as_of": "2026-12-07",
+  "error": null,
+  "strategies": [
+   {
+    "strategy": "news_insider_buy_long",
+    "family": "news_insider_buy_long",
+    "tier": "main",
+    "side": "buy",
+    "needs": [
+     "live_sec_feed"
+    ],
+    "status": "waiting",
+    "waiting_for": "waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+    "error": null,
+    "params": {
+     "min_value": 100000.0,
+     "min_filings": 1,
+     "officer": 0,
+     "hold": 20
+    },
+    "backtest_net_pct": 1.06,
+    "since": null,
+    "setups": 0,
+    "open": [],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": []
+   },
+   {
+    "strategy": "news_insider_buy_dip_long",
+    "family": "news_insider_buy_dip_long",
+    "tier": "main",
+    "side": "buy",
+    "needs": [
+     "live_sec_feed"
+    ],
+    "status": "waiting",
+    "waiting_for": "waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+    "error": null,
+    "params": {
+     "drop": 0.3,
+     "hold": 10,
+     "stop": 0.15
+    },
+    "backtest_net_pct": 1.59,
+    "since": null,
+    "setups": 0,
+    "open": [],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": []
+   },
+   {
+    "strategy": "buyback_shrink_long",
+    "family": "buyback_shrink_long",
+    "tier": "small",
+    "side": "buy",
+    "needs": [
+     "live_sec_feed"
+    ],
+    "status": "waiting",
+    "waiting_for": "waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+    "error": null,
+    "params": {
+     "shrink": 0.03,
+     "k": 30,
+     "hold": 40,
+     "stop": null
+    },
+    "backtest_net_pct": null,
+    "since": null,
+    "setups": 0,
+    "open": [],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": []
+   },
+   {
+    "strategy": "gap_hold_long",
+    "family": "gap_hold_long",
+    "tier": "main",
+    "side": "buy",
+    "needs": [],
+    "status": "running",
+    "waiting_for": null,
+    "error": null,
+    "params": {
+     "g": 0.2,
+     "hold": 20,
+     "stop": 0.1
+    },
+    "backtest_net_pct": 3.13,
+    "since": null,
+    "setups": 0,
+    "open": [],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": []
+   },
+   {
+    "strategy": "reverse_split_short",
+    "family": "reverse_split_short",
+    "tier": "small",
+    "side": "short",
+    "needs": [
+     "margin"
+    ],
+    "status": "running",
+    "waiting_for": null,
+    "error": null,
+    "params": {
+     "f": 2,
+     "hold": 5,
+     "stop": null
+    },
+    "backtest_net_pct": 8.31,
+    "since": "2026-12-07",
+    "setups": 1,
+    "open": [
+     "VIVS"
+    ],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": [
+     "VIVS"
+    ]
+   },
+   {
+    "strategy": "news_8k_dilution_short",
+    "family": "news_8k_dilution_short",
+    "tier": "small",
+    "side": "short",
+    "needs": [
+     "margin",
+     "live_sec_feed"
+    ],
+    "status": "waiting",
+    "waiting_for": "waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)",
+    "error": null,
+    "params": {
+     "max_ret": 0.0,
+     "hold": 20,
+     "stop": null
+    },
+    "backtest_net_pct": 6.12,
+    "since": null,
+    "setups": 0,
+    "open": [],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": []
+   },
+   {
+    "strategy": "ext_volume_gap_fade_short",
+    "family": "ext_volume_gap_fade_short",
+    "tier": "small",
+    "side": "short",
+    "needs": [
+     "margin",
+     "extended_hours_data"
+    ],
+    "status": "waiting",
+    "waiting_for": "ext_volume_gap_fade_short uses its own simulator and data, which the nightly step can't run yet",
+    "error": null,
+    "params": {
+     "entry": "open",
+     "ext": 1.0,
+     "gap": 0.1,
+     "max_shares": null,
+     "hold": 3,
+     "stop": null
+    },
+    "backtest_net_pct": null,
+    "since": null,
+    "setups": 0,
+    "open": [],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": []
+   },
+   {
+    "strategy": "deadcat_short",
+    "family": "deadcat_short",
+    "tier": "small",
+    "side": "short",
+    "needs": [
+     "margin"
+    ],
+    "status": "running",
+    "waiting_for": null,
+    "error": null,
+    "params": {
+     "d": 0.2,
+     "bounce": 0.2,
+     "hold": 10,
+     "stop": null
+    },
+    "backtest_net_pct": 4.13,
+    "since": null,
+    "setups": 0,
+    "open": [],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": []
+   },
+   {
+    "strategy": "smallcap_fade_short_book",
+    "family": "smallcap_fade_short_book",
+    "tier": "small",
+    "side": "short",
+    "needs": [
+     "margin",
+     "extended_hours_data"
+    ],
+    "status": "waiting",
+    "waiting_for": "smallcap_fade_short_book uses its own simulator and data, which the nightly step can't run yet",
+    "error": null,
+    "params": {
+     "ext": 1.0,
+     "guard": null,
+     "hold": 5
+    },
+    "backtest_net_pct": 5.96,
+    "since": null,
+    "setups": 0,
+    "open": [],
+    "closed": 0,
+    "net_pct": null,
+    "wins": 0,
+    "today": []
+   }
+  ],
+  "running": 3,
+  "waiting": 6,
+  "new_tonight": {
+   "reverse_split_short": [
+    "VIVS"
+   ]
+  }
+ },
+ "daily_review": {
+  "weekly": {
+   "week": [
+    "2026-11-30",
+    "2026-12-04"
+   ],
+   "index_returns": {
+    "SPY": -0.0003295120715641753,
+    "QQQ": 0.005253510747415646,
+    "IWM": 0.0073413170141929385,
+    "DIA": -7.881903948148139e-05,
+    "VIXY": -0.0870982297014613,
+    "TLT": -0.005435390100052007,
+    "GLD": 0.037410316967582125,
+    "IBIT": -0.18635561900615982
+   },
+   "breadth": 0.5820271682340648,
+   "up_movers": 458,
+   "down_movers": 209,
+   "by_tag": [
+    {
+     "tag": "no news",
+     "movers": 333,
+     "avg day move": 0.24045608943577138,
+     "closed near high": 0.6816816816816816,
+     "next day long net (o2c)": 0.002039949098612837,
+     "next day close-to-close": 0.0011993106329927473,
+     "n with next day": 314,
+     "up by Fri": 0.35435435435435436
+    },
+    {
+     "tag": "filing/other news",
+     "movers": 37,
+     "avg day move": 0.34701955494882686,
+     "closed near high": 0.7027027027027027,
+     "next day long net (o2c)": 0.04800956161889311,
+     "next day close-to-close": 0.05202744443324841,
+     "n with next day": 33,
+     "up by Fri": 0.3783783783783784
+    },
+    {
+     "tag": "contract/deal",
+     "movers": 18,
+     "avg day move": 0.18706200158458122,
+     "closed near high": 0.6666666666666666,
+     "next day long net (o2c)": 0.04128475347803029,
+     "next day close-to-close": 0.045247480335277326,
+     "n with next day": 17,
+     "up by Fri": 0.4444444444444444
+    },
+    {
+     "tag": "earnings",
+     "movers": 14,
+     "avg day move": 0.23199651763355858,
+     "closed near high": 0.42857142857142855,
+     "next day long net (o2c)": 0.032472001411904816,
+     "next day close-to-close": 0.03109852268144659,
+     "n with next day": 9,
+     "up by Fri": 0.21428571428571427
+    },
+    {
+     "tag": "analyst",
+     "movers": 13,
+     "avg day move": 0.16040540058892003,
+     "closed near high": 0.5384615384615384,
+     "next day long net (o2c)": 0.005488320502909894,
+     "next day close-to-close": 0.005039124052627368,
+     "n with next day": 11,
+     "up by Fri": 0.3076923076923077
+    },
+    {
+     "tag": "fda/clinical",
+     "movers": 12,
+     "avg day move": 0.44431648023360504,
+     "closed near high": 0.5833333333333334,
+     "next day long net (o2c)": 0.0626383685600559,
+     "next day close-to-close": 0.06698144969549157,
+     "n with next day": 10,
+     "up by Fri": 0.5
+    },
+    {
+     "tag": "offering",
+     "movers": 9,
+     "avg day move": 0.3136775565158689,
+     "closed near high": 0.6666666666666666,
+     "next day long net (o2c)": -0.009883476178552439,
+     "next day close-to-close": -0.05727191577282659,
+     "n with next day": 6,
+     "up by Fri": 0.1111111111111111
+    },
+    {
+     "tag": "ai/tech theme",
+     "movers": 8,
+     "avg day move": 0.16031531179035627,
+     "closed near high": 0.75,
+     "next day long net (o2c)": 0.033968699219739835,
+     "next day close-to-close": 0.0326933114486878,
+     "n with next day": 8,
+     "up by Fri": 0.625
+    },
+    {
+     "tag": "crypto/treasury",
+     "movers": 5,
+     "avg day move": 0.2283434538960032,
+     "closed near high": 0.6,
+     "next day long net (o2c)": 0.10338842271895246,
+     "next day close-to-close": 0.1041538580236315,
+     "n with next day": 5,
+     "up by Fri": 0.6
+    },
+    {
+     "tag": "m&a",
+     "movers": 4,
+     "avg day move": 0.17287257489440244,
+     "closed near high": 0.25,
+     "next day long net (o2c)": 0.011901096129827426,
+     "next day close-to-close": 0.014873456621005032,
+     "n with next day": 3,
+     "up by Fri": 0.0
+    },
+    {
+     "tag": "guidance",
+     "movers": 2,
+     "avg day move": 0.12424686443781052,
+     "closed near high": 1.0,
+     "next day long net (o2c)": 0.018115036331495155,
+     "next day close-to-close": 0.03860740295181708,
+     "n with next day": 1,
+     "up by Fri": 0.0
+    },
+    {
+     "tag": "buyback/dividend",
+     "movers": 1,
+     "avg day move": 2.093712431931023,
+     "closed near high": 0.0,
+     "next day long net (o2c)": -0.010863069989973327,
+     "next day close-to-close": -0.07766990815637698,
+     "n with next day": 1,
+     "up by Fri": 0.0
+    },
+    {
+     "tag": "insider/stake",
+     "movers": 1,
+     "avg day move": 0.12245894074148134,
+     "closed near high": 1.0,
+     "next day long net (o2c)": -0.05131296696111241,
+     "next day close-to-close": -0.11493249563443841,
+     "n with next day": 1,
+     "up by Fri": 0.0
+    },
+    {
+     "tag": "listing/compliance",
+     "movers": 1,
+     "avg day move": 0.1570681030200456,
+     "closed near high": 0.0,
+     "next day long net (o2c)": NaN,
+     "next day close-to-close": NaN,
+     "n with next day": 0,
+     "up by Fri": NaN
+    }
+   ],
+   "by_ext": [
+    {
+     "ext_b": "no data",
+     "movers": 295,
+     "avg day move": 0.3014849190832607,
+     "closed near high": 0.6305084745762712,
+     "next day long net (o2c)": 0.008948089340140198,
+     "next day close-to-close": 0.007202927352666697,
+     "n with next day": 267,
+     "up by Fri": 0.3220338983050847,
+     "history next day long net": -0.009141554454631835,
+     "history n": 38547
+    },
+    {
+     "ext_b": "5-20%",
+     "movers": 58,
+     "avg day move": 0.14738384544317557,
+     "closed near high": 0.7586206896551724,
+     "next day long net (o2c)": 0.01339872680187048,
+     "next day close-to-close": 0.0181220359840608,
+     "n with next day": 53,
+     "up by Fri": 0.43103448275862066,
+     "history next day long net": -0.007372720444104504,
+     "history n": 18955
+    },
+    {
+     "ext_b": "20-50%",
+     "movers": 51,
+     "avg day move": 0.14774676135631468,
+     "closed near high": 0.6862745098039216,
+     "next day long net (o2c)": 0.017411713446584442,
+     "next day close-to-close": 0.007642437556840274,
+     "n with next day": 50,
+     "up by Fri": 0.4117647058823529,
+     "history next day long net": -0.007490089963964552,
+     "history n": 9705
+    },
+    {
+     "ext_b": "<5%",
+     "movers": 29,
+     "avg day move": 0.18432551574348058,
+     "closed near high": 0.8620689655172413,
+     "next day long net (o2c)": -0.004146726805912457,
+     "next day close-to-close": 0.01665261269395561,
+     "n with next day": 28,
+     "up by Fri": 0.4482758620689655,
+     "history next day long net": -0.007300965799502022,
+     "history n": 5136
+    },
+    {
+     "ext_b": "50%+",
+     "movers": 25,
+     "avg day move": 0.20549835546649478,
+     "closed near high": 0.56,
+     "next day long net (o2c)": 0.03680890596786408,
+     "next day close-to-close": 0.02214728804419937,
+     "n with next day": 21,
+     "up by Fri": 0.32,
+     "history next day long net": -0.004471557346169694,
+     "history n": 3777
+    }
+   ],
+   "by_shape": [
+    {
+     "shape": "intraday run",
+     "movers": 327,
+     "avg day move": 0.18997839868307043,
+     "closed near high": 0.7706422018348624,
+     "next day long net (o2c)": 0.005481459186625779,
+     "next day close-to-close": 0.008040653061364911,
+     "n with next day": 298,
+     "up by Fri": 0.37003058103975534,
+     "history next day long net": -0.008256082722810915,
+     "history n": 49317
+    },
+    {
+     "shape": "gap & go",
+     "movers": 111,
+     "avg day move": 0.4354684117257636,
+     "closed near high": 0.46846846846846846,
+     "next day long net (o2c)": 0.023808511208170794,
+     "next day close-to-close": 0.013371097174429872,
+     "n with next day": 107,
+     "up by Fri": 0.3153153153153153,
+     "history next day long net": -0.007573924592975519,
+     "history n": 22426
+    },
+    {
+     "shape": "gap & fade",
+     "movers": 20,
+     "avg day move": 0.252218388336882,
+     "closed near high": 0.0,
+     "next day long net (o2c)": 0.031839370322616474,
+     "next day close-to-close": 0.026451113040532,
+     "n with next day": 14,
+     "up by Fri": 0.3,
+     "history next day long net": -0.009638909426721647,
+     "history n": 4377
+    }
+   ],
+   "crawler_share": 0.08294930875576037,
+   "crawler_lead_median_min": -4.438433333333333,
+   "theme_words": [
+    "commissioning",
+    "endpoint",
+    "threat",
+    "proceeds",
+    "resumes",
+    "surge",
+    "high-conviction",
+    "shield",
+    "btig",
+    "transportation",
+    "cryptography",
+    "fitzgerald",
+    "post-quantum",
+    "after",
+    "encryption"
+   ],
+   "no_news_share": 0.7270742358078602
+  },
+  "nightly": {
+   "date": "2026-12-04",
+   "new_signals": 7,
+   "closed_today": 0,
+   "open": 0,
+   "near_miss_signals": [],
+   "live_closed_trades_total": 0
+  },
+  "weekly_age_days": 0.0,
+  "nightly_age_days": 0.0,
+  "weekly_stale": false,
+  "nightly_stale": false,
+  "ideas_sent_to_research": 4
+ },
+ "switcher": {
+  "signal_date": "2026-12-07",
+  "research_as_of": "2026-12-04",
+  "conditions": {
+   "vix": "20-30",
+   "spy_trend": "down",
+   "movers": "hot"
+  },
+  "cell": "20-30|down|hot",
+  "stale_conditions": true,
+  "max_new": 3,
+  "picks": [],
+  "skipped": [],
+  "parts": [
+   {
+    "strategy": "squeeze_short_live_rule",
+    "tier": "small",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "The live paper squeeze short, unchanged (close 3x its 10-day low on $5m+, $3+, short after 3 days with no new high, stop just above the peak capped at +50%, cover day 10, 100%/yr borrow), re-refereed with 2021 in the test years. Needs a margin account.",
+    "on": true,
+    "expected_net_pct": 9.39,
+    "past_trades": 2,
+    "settings": {
+     "hold": 10
+    },
+    "sizing": {
+     "conf_past_trades": 2,
+     "conf_spread_pct": 33.55,
+     "conf_lower_bound_pct": 3.46,
+     "stake_gain_pct": 10.0,
+     "stake_floor_pct": 5.0,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "reverse_split_short",
+    "tier": "main",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows).",
+    "on": true,
+    "expected_net_pct": 8.25,
+    "past_trades": 1,
+    "settings": {
+     "f": 2,
+     "hold": 20,
+     "stop": 0.3
+    },
+    "sizing": {
+     "conf_past_trades": 1,
+     "conf_spread_pct": 29.11,
+     "conf_lower_bound_pct": 3.02,
+     "stake_gain_pct": 10.0,
+     "stake_floor_pct": 5.0,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "first_new_high_long",
+    "tier": "main",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only.",
+    "on": true,
+    "expected_net_pct": 5.79,
+    "past_trades": 4,
+    "settings": {
+     "vr": 2.5,
+     "gap_days": 126,
+     "hold": 40,
+     "stop": 0.1
+    },
+    "sizing": {
+     "conf_past_trades": 4,
+     "conf_spread_pct": 17.8,
+     "conf_lower_bound_pct": 2.74,
+     "stake_gain_pct": 10.0,
+     "stake_floor_pct": 5.0,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "crash_odds_short",
+    "tier": "main",
+    "side": "short",
+    "wired": "not wired",
+    "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
+    "candidates": [],
+    "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.",
+    "on": true,
+    "expected_net_pct": 5.48,
+    "past_trades": 7,
+    "settings": {
+     "min_odds": 0.05,
+     "hold": 10,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 7,
+     "conf_spread_pct": 28.73,
+     "conf_lower_bound_pct": 0.75,
+     "stake_gain_pct": 10.0,
+     "stake_floor_pct": 5.0,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "ext_volume_gap_fade_short",
+    "tier": "small",
+    "side": "short",
+    "wired": "not wired",
+    "why": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
+    "candidates": [],
+    "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow.",
+    "on": true,
+    "expected_net_pct": 3.59,
+    "past_trades": 3,
+    "settings": {
+     "entry": "open",
+     "ext": 1.0,
+     "gap": 0.1,
+     "max_shares": null,
+     "hold": 3,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 3,
+     "conf_spread_pct": 23.47,
+     "conf_lower_bound_pct": -0.5,
+     "stake_gain_pct": 8.97,
+     "stake_floor_pct": 5.0,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "crash_odds_short",
+    "tier": "small",
+    "side": "short",
+    "wired": "not wired",
+    "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
+    "candidates": [],
+    "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.",
+    "on": true,
+    "expected_net_pct": 3.42,
+    "past_trades": 8,
+    "settings": {
+     "min_odds": 0.05,
+     "hold": 10,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 8,
+     "conf_spread_pct": 31.78,
+     "conf_lower_bound_pct": -1.73,
+     "stake_gain_pct": 8.55,
+     "stake_floor_pct": 5.0,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "extension_short",
+    "tier": "main",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account.",
+    "on": true,
+    "expected_net_pct": 2.77,
+    "past_trades": 4,
+    "settings": {
+     "jump": 0.25,
+     "run": 1.0,
+     "hold": 1,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 4,
+     "conf_spread_pct": 28.32,
+     "conf_lower_bound_pct": -2.09,
+     "stake_gain_pct": 6.92,
+     "stake_floor_pct": 5.0,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "deadcat_short",
+    "tier": "small",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Short the first bounce after a crash day (relief rally fades).",
+    "on": true,
+    "expected_net_pct": 2.15,
+    "past_trades": 20,
+    "settings": {
+     "d": 0.2,
+     "bounce": 0.2,
+     "hold": 10,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 20,
+     "conf_spread_pct": 16.98,
+     "conf_lower_bound_pct": -0.25,
+     "stake_gain_pct": 5.38,
+     "stake_floor_pct": 5.38,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "gap_hold_long",
+    "tier": "main",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap).",
+    "on": true,
+    "expected_net_pct": 1.92,
+    "past_trades": 17,
+    "settings": {
+     "g": 0.2,
+     "hold": 20,
+     "stop": 0.1
+    },
+    "sizing": {
+     "conf_past_trades": 17,
+     "conf_spread_pct": 18.52,
+     "conf_lower_bound_pct": -0.78,
+     "stake_gain_pct": 4.8,
+     "stake_floor_pct": 4.8,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "new_low_capitulation_long",
+    "tier": "small",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only.",
+    "on": true,
+    "expected_net_pct": 1.24,
+    "past_trades": 34,
+    "settings": {
+     "d": 0.05,
+     "vr": 2,
+     "hold": 20,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 34,
+     "conf_spread_pct": 20.9,
+     "conf_lower_bound_pct": -1.37,
+     "stake_gain_pct": 3.11,
+     "stake_floor_pct": 3.11,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "ext_volume_gap_fade_short",
+    "tier": "main",
+    "side": "short",
+    "wired": "not wired",
+    "why": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
+    "candidates": [],
+    "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow.",
+    "on": false,
+    "expected_net_pct": 0.18,
+    "past_trades": 6,
+    "settings": {
+     "entry": "open",
+     "ext": 0.5,
+     "gap": 0.1,
+     "max_shares": null,
+     "hold": 1,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 6,
+     "conf_spread_pct": 13.03,
+     "conf_lower_bound_pct": -1.99,
+     "stake_gain_pct": 2.5,
+     "stake_floor_pct": 2.5,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "reverse_split_short",
+    "tier": "small",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [
+     "VIVS"
+    ],
+    "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows).",
+    "on": false,
+    "expected_net_pct": -0.08,
+    "past_trades": 5,
+    "settings": {
+     "f": 2,
+     "hold": 5,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 5,
+     "conf_spread_pct": 25.29,
+     "conf_lower_bound_pct": -4.36,
+     "stake_gain_pct": 2.5,
+     "stake_floor_pct": 2.5,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "first_new_high_long",
+    "tier": "small",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only.",
+    "on": false,
+    "expected_net_pct": -0.31,
+    "past_trades": 6,
+    "settings": {
+     "vr": 2.5,
+     "gap_days": 126,
+     "hold": 60,
+     "stop": 0.1
+    },
+    "sizing": {
+     "conf_past_trades": 6,
+     "conf_spread_pct": 26.18,
+     "conf_lower_bound_pct": -4.68,
+     "stake_gain_pct": 2.5,
+     "stake_floor_pct": 2.5,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "new_low_capitulation_long",
+    "tier": "main",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [
+     "BHF",
+     "BKV"
+    ],
+    "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only.",
+    "on": false,
+    "expected_net_pct": -0.41,
+    "past_trades": 11,
+    "settings": {
+     "d": 0.05,
+     "vr": 4,
+     "hold": 10,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 11,
+     "conf_spread_pct": 13.65,
+     "conf_lower_bound_pct": -2.55,
+     "stake_gain_pct": 2.5,
+     "stake_floor_pct": 2.5,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "gap_hold_long",
+    "tier": "small",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap).",
+    "on": false,
+    "expected_net_pct": -0.72,
+    "past_trades": 35,
+    "settings": {
+     "g": 0.1,
+     "hold": 20,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 35,
+     "conf_spread_pct": 17.64,
+     "conf_lower_bound_pct": -2.91,
+     "stake_gain_pct": 2.5,
+     "stake_floor_pct": 2.5,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "deadcat_short",
+    "tier": "main",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Short the first bounce after a crash day (relief rally fades).",
+    "on": false,
+    "expected_net_pct": -0.8,
+    "past_trades": 21,
+    "settings": {
+     "d": 0.2,
+     "bounce": 0.1,
+     "hold": 10,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 21,
+     "conf_spread_pct": 19.07,
+     "conf_lower_bound_pct": -3.47,
+     "stake_gain_pct": 2.5,
+     "stake_floor_pct": 2.5,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "extension_short",
+    "tier": "small",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account.",
+    "on": false,
+    "expected_net_pct": -0.8,
+    "past_trades": 20,
+    "settings": {
+     "jump": 0.15,
+     "run": 1.0,
+     "hold": 5,
+     "stop": null
+    },
+    "sizing": {
+     "conf_past_trades": 20,
+     "conf_spread_pct": 34.0,
+     "conf_lower_bound_pct": -5.61,
+     "stake_gain_pct": 2.5,
+     "stake_floor_pct": 2.5,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "insider_buyback_book_long",
+    "tier": "main",
+    "side": "long",
+    "wired": "not wired",
+    "why": "needs a live SEC insider filings feed",
+    "candidates": [],
+    "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
+    "on": false,
+    "expected_net_pct": -2.87,
+    "past_trades": 88,
+    "settings": {
+     "hold": 20
+    },
+    "sizing": {
+     "conf_past_trades": 88,
+     "conf_spread_pct": 16.76,
+     "conf_lower_bound_pct": -4.42,
+     "stake_gain_pct": 2.5,
+     "stake_floor_pct": 2.5,
+     "conf_source": "research"
+    },
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "lottery_short",
+    "tier": "main",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.",
+    "on": false,
+    "expected_net_pct": null,
+    "past_trades": 0,
+    "settings": {
+     "k": 10,
+     "hold": 10,
+     "stop": null
+    },
+    "sizing": null,
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "lottery_short",
+    "tier": "small",
+    "side": "short",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.",
+    "on": false,
+    "expected_net_pct": null,
+    "past_trades": 0,
+    "settings": {
+     "k": 10,
+     "hold": 20,
+     "stop": null
+    },
+    "sizing": null,
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "tax_loss_rebound_long",
+    "tier": "main",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only.",
+    "on": false,
+    "expected_net_pct": null,
+    "past_trades": 0,
+    "settings": {
+     "fall": 0.4,
+     "days_before": 5,
+     "hold": 10
+    },
+    "sizing": null,
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "tax_loss_rebound_long",
+    "tier": "small",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only.",
+    "on": false,
+    "expected_net_pct": null,
+    "past_trades": 0,
+    "settings": {
+     "fall": 0.4,
+     "days_before": 1,
+     "hold": 10
+    },
+    "sizing": null,
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "buyback_shrink_long",
+    "tier": "main",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
+    "on": false,
+    "expected_net_pct": null,
+    "past_trades": 0,
+    "settings": {
+     "shrink": 0.03,
+     "k": 10,
+     "hold": 40,
+     "stop": null
+    },
+    "sizing": null,
+    "near": null,
+    "near_wide": false
+   },
+   {
+    "strategy": "buyback_shrink_long",
+    "tier": "small",
+    "side": "long",
+    "wired": "bot",
+    "why": null,
+    "candidates": [],
+    "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
+    "on": false,
+    "expected_net_pct": null,
+    "past_trades": 0,
+    "settings": {
+     "shrink": 0.03,
+     "k": 30,
+     "hold": 40,
+     "stop": null
+    },
+    "sizing": null,
+    "near": null,
+    "near_wide": false
+   }
+  ],
+  "agreement": null,
+  "finalized": false,
+  "finalized_at": null,
+  "entry_date": null,
+  "book": [
+   {
+    "symbol": "ABX",
+    "side": "short",
+    "part": "deadcat_short",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 2.05,
+    "hold": 10,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-24",
+    "entry": 6.172,
+    "last": 6.11,
+    "open_pct": 1.0,
+    "sessions_held": 9,
+    "sessions_left": 1
+   },
+   {
+    "symbol": "CUE",
+    "side": "short",
+    "part": "crash_odds_short",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 1.38,
+    "hold": 10,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-24",
+    "entry": 5.7,
+    "last": 7.75,
+    "open_pct": -35.96,
+    "sessions_held": 9,
+    "sessions_left": 1
+   },
+   {
+    "symbol": "FIGS",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 2.08,
+    "hold": 40,
+    "stop_pct": 10.0,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-10-13",
+    "entry": 17.8,
+    "last": 22.0,
+    "open_pct": 23.6,
+    "sessions_held": 39,
+    "sessions_left": 1
+   },
+   {
+    "symbol": "KRNT",
+    "side": "short",
+    "part": "deadcat_short",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 2.05,
+    "hold": 10,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-24",
+    "entry": 15.08,
+    "last": 14.51,
+    "open_pct": 3.78,
+    "sessions_held": 9,
+    "sessions_left": 1
+   },
+   {
+    "symbol": "CHSN",
+    "side": "short",
+    "part": "reverse_split_short",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 7.46,
+    "hold": 5,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-12-04",
+    "entry": 4.23,
+    "last": 5.08,
+    "open_pct": -20.09,
+    "sessions_held": 2,
+    "sessions_left": 3
+   },
+   {
+    "symbol": "SA",
+    "side": "short",
+    "part": "deadcat_short",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 2.05,
+    "hold": 10,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-30",
+    "entry": 21.04,
+    "last": 23.51,
+    "open_pct": -11.74,
+    "sessions_held": 6,
+    "sessions_left": 4,
+    "flag": "held long and short at once by two different strategies"
+   },
+   {
+    "symbol": "OMH",
+    "side": "short",
+    "part": "crash_odds_short",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 9.35,
+    "hold": 10,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-12-02",
+    "entry": 10.04,
+    "last": 2.35,
+    "open_pct": 76.59,
+    "sessions_held": 4,
+    "sessions_left": 6
+   },
+   {
+    "symbol": "HAS",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 2.29,
+    "hold": 40,
+    "stop_pct": 10.0,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-10-21",
+    "entry": 109.62,
+    "last": 114.04,
+    "open_pct": 4.03,
+    "sessions_held": 33,
+    "sessions_left": 7
+   },
+   {
+    "symbol": "BBAR",
+    "side": "buy",
+    "part": "new_low_capitulation_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 3.01,
+    "hold": 20,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-20",
+    "entry": 8.92,
+    "last": 8.54,
+    "open_pct": -4.26,
+    "sessions_held": 11,
+    "sessions_left": 9
+   },
+   {
+    "symbol": "BNAI",
+    "side": "short",
+    "part": "crash_odds_short",
+    "tier": "small",
+    "source": "research",
+    "expected_net_pct": 3.42,
+    "hold": 10,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-12-07",
+    "entry": 12.53,
+    "last": 14.13,
+    "open_pct": -12.77,
+    "sessions_held": 1,
+    "sessions_left": 9
+   },
+   {
+    "symbol": "ELE",
+    "side": "buy",
+    "part": "new_low_capitulation_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 3.01,
+    "hold": 20,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-20",
+    "entry": 12.105,
+    "last": 14.5,
+    "open_pct": 19.79,
+    "sessions_held": 11,
+    "sessions_left": 9
+   },
+   {
+    "symbol": "SA",
+    "side": "buy",
+    "part": "new_low_capitulation_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 3.01,
+    "hold": 20,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-20",
+    "entry": 17.63,
+    "last": 23.51,
+    "open_pct": 33.35,
+    "sessions_held": 11,
+    "sessions_left": 9,
+    "flag": "held long and short at once by two different strategies"
+   },
+   {
+    "symbol": "SLGL",
+    "side": "short",
+    "part": "squeeze_short_live_rule",
+    "tier": "small",
+    "source": "bot",
+    "expected_net_pct": 9.39,
+    "hold": 10,
+    "stop_pct": 38.8,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-12-07",
+    "entry": 210.51,
+    "last": 213.56,
+    "open_pct": -1.45,
+    "sessions_held": 1,
+    "sessions_left": 9
+   },
+   {
+    "symbol": "WCN",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 2.29,
+    "hold": 40,
+    "stop_pct": 10.0,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-10-23",
+    "entry": 184.15,
+    "last": 180.51,
+    "open_pct": -1.98,
+    "sessions_held": 31,
+    "sessions_left": 9
+   },
+   {
+    "symbol": "IPX",
+    "side": "buy",
+    "part": "new_low_capitulation_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 8.13,
+    "hold": 20,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-23",
+    "entry": 11.55,
+    "last": 11.75,
+    "open_pct": 1.73,
+    "sessions_held": 10,
+    "sessions_left": 10
+   },
+   {
+    "symbol": "MSBT",
+    "side": "buy",
+    "part": "new_low_capitulation_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 8.13,
+    "hold": 20,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-23",
+    "entry": 18.39,
+    "last": 13.67,
+    "open_pct": -25.67,
+    "sessions_held": 10,
+    "sessions_left": 10
+   },
+   {
+    "symbol": "FLXS",
+    "side": "buy",
+    "part": "buyback_shrink_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 3.43,
+    "hold": 40,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-02",
+    "entry": 73.8,
+    "last": 64.68,
+    "open_pct": -12.36,
+    "sessions_held": 25,
+    "sessions_left": 15
+   },
+   {
+    "symbol": "MD",
+    "side": "buy",
+    "part": "buyback_shrink_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 3.43,
+    "hold": 40,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-02",
+    "entry": 30.11,
+    "last": 30.01,
+    "open_pct": -0.33,
+    "sessions_held": 25,
+    "sessions_left": 15
+   },
+   {
+    "symbol": "NOMD",
+    "side": "buy",
+    "part": "buyback_shrink_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 3.43,
+    "hold": 40,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-02",
+    "entry": 11.93,
+    "last": 12.37,
+    "open_pct": 3.69,
+    "sessions_held": 25,
+    "sessions_left": 15
+   },
+   {
+    "symbol": "SMMT",
+    "side": "buy",
+    "part": "gap_hold_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 4.13,
+    "hold": 20,
+    "stop_pct": 10.0,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-12-01",
+    "entry": 19.99,
+    "last": 28.49,
+    "open_pct": 42.52,
+    "sessions_held": 5,
+    "sessions_left": 15
+   },
+   {
+    "symbol": "DD",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 3.83,
+    "hold": 40,
+    "stop_pct": 10.0,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-04",
+    "entry": 154.65,
+    "last": 157.46,
+    "open_pct": 1.82,
+    "sessions_held": 23,
+    "sessions_left": 17
+   },
+   {
+    "symbol": "DEO",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 3.83,
+    "hold": 40,
+    "stop_pct": 10.0,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-06",
+    "entry": 98.19,
+    "last": 105.75,
+    "open_pct": 7.7,
+    "sessions_held": 21,
+    "sessions_left": 19
+   },
+   {
+    "symbol": "SNY",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 6.28,
+    "hold": 40,
+    "stop_pct": 10.0,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-25",
+    "entry": 53.635,
+    "last": 53.92,
+    "open_pct": 0.53,
+    "sessions_held": 8,
+    "sessions_left": 32
+   },
+   {
+    "symbol": "CARS",
+    "side": "buy",
+    "part": "insider_buyback_book_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 3.04,
+    "hold": 40,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-12-01",
+    "entry": 12.78,
+    "last": 12.98,
+    "open_pct": 1.56,
+    "sessions_held": 5,
+    "sessions_left": 35
+   },
+   {
+    "symbol": "YEXT",
+    "side": "buy",
+    "part": "insider_buyback_book_long",
+    "tier": "main",
+    "source": "start",
+    "expected_net_pct": 3.04,
+    "hold": 40,
+    "stop_pct": null,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-12-01",
+    "entry": 7.64,
+    "last": 7.73,
+    "open_pct": 1.18,
+    "sessions_held": 5,
+    "sessions_left": 35
+   },
+   {
+    "symbol": "JJSF",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "small",
+    "source": "start",
+    "expected_net_pct": 6.51,
+    "hold": 60,
+    "stop_pct": 10.0,
+    "account": false,
+    "stake_gbp": null,
+    "start_open_pct": null,
+    "account10": false,
+    "stake10_gbp": null,
+    "entry_date": "2026-11-19",
+    "entry": 99.2,
+    "last": 92.75,
+    "open_pct": -6.5,
+    "sessions_held": 12,
+    "sessions_left": 48
+   }
+  ],
+  "book_as_of": "2026-12-07",
+  "record": {
+   "since": "2026-10-12",
+   "setups": 29,
+   "started_with": 27,
+   "new_picks": 2,
+   "new_closed": 0,
+   "new_net_pct": null,
+   "open": 26,
+   "closed": 3,
+   "net_pct": 13.18,
+   "wins": 3,
+   "by_part": [
+    {
+     "name": "crash_odds_short",
+     "closed": 1,
+     "net_pct": 15.23,
+     "wins": 1
+    },
+    {
+     "name": "ext_volume_gap_fade_short",
+     "closed": 1,
+     "net_pct": 15.14,
+     "wins": 1
+    },
+    {
+     "name": "gap_hold_long",
+     "closed": 1,
+     "net_pct": 9.18,
+     "wins": 1
+    }
+   ],
+   "by_side": [
+    {
+     "name": "buy",
+     "closed": 1,
+     "net_pct": 9.18,
+     "wins": 1
+    },
+    {
+     "name": "short",
+     "closed": 2,
+     "net_pct": 15.19,
+     "wins": 2
+    }
+   ],
+   "new_shorts_by_borrow": [
+    {
+     "borrowable": "yes",
+     "picks": 2,
+     "closed": 0,
+     "net_pct": null
+    }
+   ],
+   "recent": [
+    {
+     "signal_date": "2026-12-02",
+     "rank": null,
+     "symbol": "ARQQ",
+     "side": "short",
+     "part": "ext_volume_gap_fade_short",
+     "tier": "small",
+     "expected_net_pct": 4.37,
+     "status": "closed",
+     "entry_date": "2026-12-03",
+     "days": 3.0,
+     "net_pct": 15.139,
+     "easy_to_borrow": null,
+     "source": "start"
+    },
+    {
+     "signal_date": "2026-11-20",
+     "rank": null,
+     "symbol": "AAOI",
+     "side": "short",
+     "part": "crash_odds_short",
+     "tier": "main",
+     "expected_net_pct": 8.99,
+     "status": "closed",
+     "entry_date": "2026-11-23",
+     "days": 10.0,
+     "net_pct": 15.235,
+     "easy_to_borrow": null,
+     "source": "start"
+    },
+    {
+     "signal_date": "2026-11-06",
+     "rank": null,
+     "symbol": "FROG",
+     "side": "buy",
+     "part": "gap_hold_long",
+     "tier": "main",
+     "expected_net_pct": 4.13,
+     "status": "closed",
+     "entry_date": "2026-11-09",
+     "days": 20.0,
+     "net_pct": 9.177,
+     "easy_to_borrow": null,
+     "source": "start"
+    }
+   ]
+  },
+  "account": {
+   "value_gbp": 2000.0,
+   "paid_in_gbp": 2000,
+   "start_value_gbp": 2000,
+   "since_start_gbp": 0.0,
+   "open": 0,
+   "max_open": 5,
+   "stake_pct": 5,
+   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+   "carried_in": 0,
+   "closed": 0,
+   "closed_new": 0,
+   "passed_over": [
+    {
+     "signal_date": "2026-12-04",
+     "symbol": "BNAI",
+     "side": "short",
+     "part": "crash_odds_short",
+     "tier": "small",
+     "why": "borrow fee too high: IBKR charges 737% a year, about 28.3% over the hold, more than the expected +3.4%"
+    },
+    {
+     "signal_date": "2026-12-04",
+     "symbol": "SLGL",
+     "side": "short",
+     "part": "squeeze_short_live_rule",
+     "tier": "small",
+     "why": "one share ($216) costs more than the stake ($127); shorts can't be part shares"
+    }
+   ]
+  },
+  "account10": {
+   "value_gbp": 2000.0,
+   "paid_in_gbp": 2000,
+   "start_value_gbp": 2000,
+   "since_start_gbp": 0.0,
+   "open": 0,
+   "max_open": 10,
+   "stake_pct": 5,
+   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+   "carried_in": 0,
+   "closed": 0,
+   "closed_new": 0,
+   "passed_over": [
+    {
+     "signal_date": "2026-12-04",
+     "symbol": "BNAI",
+     "side": "short",
+     "part": "crash_odds_short",
+     "tier": "small",
+     "why": "borrow fee too high: IBKR charges 737% a year, about 28.3% over the hold, more than the expected +3.4%"
+    },
+    {
+     "signal_date": "2026-12-04",
+     "symbol": "SLGL",
+     "side": "short",
+     "part": "squeeze_short_live_rule",
+     "tier": "small",
+     "why": "one share ($216) costs more than the stake ($127); shorts can't be part shares"
+    }
+   ]
+  },
+  "start": {
+   "as_of": "2026-12-04",
+   "note": "The record starts from the positions the switcher would already have held at the 4 Dec 2026 close (marked start). Picks made live are counted separately. The account starts at \u00a32,000; positions it carries in count from that close."
+  },
+  "updated": "2026-12-07T21:23:44.489762+00:00",
+  "note": null,
+  "opportunities": [],
+  "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule",
+  "benchmark": {
+   "waiting": null,
+   "account": {
+    "value_gbp": 1987.23,
+    "paid_in_gbp": 2000,
+    "start_value_gbp": 2000,
+    "since_start_gbp": -12.77,
+    "open": 1,
+    "max_open": 5,
+    "stake_pct": 5,
+    "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+    "carried_in": 0,
+    "closed": 0,
+    "closed_new": 0,
+    "passed_over": []
+   },
+   "signals": 1,
+   "open": [
+    {
+     "symbol": "BNAI",
+     "side": "short",
+     "part": "crash_odds_short",
+     "tier": "small",
+     "source": "benchmark",
+     "expected_net_pct": null,
+     "hold": 5,
+     "stop_pct": null,
+     "account": true,
+     "stake_gbp": 100.0,
+     "start_open_pct": null,
+     "account10": false,
+     "stake10_gbp": null,
+     "entry_date": "2026-12-07",
+     "entry": 12.53,
+     "last": 14.13,
+     "open_pct": -12.77,
+     "sessions_held": 1,
+     "sessions_left": 4,
+     "acct_pct": -12.77
+    }
+   ]
+  },
+  "finalized_late": null,
+  "borrow_as_of": "2026-12-07",
+  "borrow_live_as_of": null,
+  "history": {
+   "trades_taken": 397,
+   "skipped_slots_full": 1742,
+   "skipped_stock_already_held": 9
+  }
+ },
+ "news_tracker": {
+  "as_of": "2026-12-07",
+  "events": 192008,
+  "since": "2026-04-29",
+  "types": [
+   {
+    "tag": "filing/other news",
+    "events": 74908,
+    "stocks": 6637,
+    "since": "2026-04-29",
+    "n_gap": 54726,
+    "x_gap_mean": 0.027,
+    "x_gap_median": -0.02,
+    "gap_up_share": 0.49,
+    "n_day": 73141,
+    "x_day_mean": -0.06,
+    "x_day_median": -0.11,
+    "day_up_share": 0.478,
+    "n_d1": 72228,
+    "x_d1_mean": -0.063,
+    "x_d1_median": -0.11,
+    "d1_up_share": 0.478,
+    "n_d5": 70005,
+    "x_d5_mean": -0.545,
+    "x_d5_median": -0.49,
+    "d5_up_share": 0.46
+   },
+   {
+    "tag": "earnings",
+    "events": 25128,
+    "stocks": 5562,
+    "since": "2026-04-29",
+    "n_gap": 21171,
+    "x_gap_mean": -0.034,
+    "x_gap_median": -0.02,
+    "gap_up_share": 0.491,
+    "n_day": 24664,
+    "x_day_mean": -0.117,
+    "x_day_median": -0.18,
+    "day_up_share": 0.476,
+    "n_d1": 24603,
+    "x_d1_mean": -0.095,
+    "x_d1_median": -0.13,
+    "d1_up_share": 0.479,
+    "n_d5": 24278,
+    "x_d5_mean": -0.636,
+    "x_d5_median": -0.64,
+    "d5_up_share": 0.454
+   },
+   {
+    "tag": "contract/deal",
+    "events": 19699,
+    "stocks": 3808,
+    "since": "2026-04-29",
+    "n_gap": 13141,
+    "x_gap_mean": 0.217,
+    "x_gap_median": 0.0,
+    "gap_up_share": 0.498,
+    "n_day": 19353,
+    "x_day_mean": 0.078,
+    "x_day_median": -0.08,
+    "day_up_share": 0.482,
+    "n_d1": 19211,
+    "x_d1_mean": -0.131,
+    "x_d1_median": -0.16,
+    "d1_up_share": 0.469,
+    "n_d5": 18734,
+    "x_d5_mean": -0.673,
+    "x_d5_median": -0.57,
+    "d5_up_share": 0.456
+   },
+   {
+    "tag": "m&a",
+    "events": 8195,
+    "stocks": 2716,
+    "since": "2026-04-29",
+    "n_gap": 5940,
+    "x_gap_mean": 0.256,
+    "x_gap_median": -0.02,
+    "gap_up_share": 0.493,
+    "n_day": 7959,
+    "x_day_mean": -0.031,
+    "x_day_median": -0.11,
+    "day_up_share": 0.478,
+    "n_d1": 7853,
+    "x_d1_mean": -0.234,
+    "x_d1_median": -0.14,
+    "d1_up_share": 0.473,
+    "n_d5": 7605,
+    "x_d5_mean": -1.077,
+    "x_d5_median": -0.55,
+    "d5_up_share": 0.45
+   },
+   {
+    "tag": "analyst up",
+    "events": 7954,
+    "stocks": 2630,
+    "since": "2026-04-29",
+    "n_gap": 5276,
+    "x_gap_mean": 0.666,
+    "x_gap_median": 0.331,
+    "gap_up_share": 0.605,
+    "n_day": 7883,
+    "x_day_mean": 0.657,
+    "x_day_median": 0.32,
+    "day_up_share": 0.555,
+    "n_d1": 7830,
+    "x_d1_mean": -0.034,
+    "x_d1_median": -0.11,
+    "d1_up_share": 0.478,
+    "n_d5": 7654,
+    "x_d5_mean": -0.252,
+    "x_d5_median": -0.4,
+    "d5_up_share": 0.476
+   },
+   {
+    "tag": "ai/tech theme",
+    "events": 7106,
+    "stocks": 1617,
+    "since": "2026-04-29",
+    "n_gap": 5022,
+    "x_gap_mean": 0.201,
+    "x_gap_median": -0.05,
+    "gap_up_share": 0.481,
+    "n_day": 7037,
+    "x_day_mean": -0.065,
+    "x_day_median": -0.13,
+    "day_up_share": 0.477,
+    "n_d1": 6982,
+    "x_d1_mean": -0.17,
+    "x_d1_median": -0.215,
+    "d1_up_share": 0.462,
+    "n_d5": 6801,
+    "x_d5_mean": -0.976,
+    "x_d5_median": -0.76,
+    "d5_up_share": 0.447
+   },
+   {
+    "tag": "guidance up",
+    "events": 5486,
+    "stocks": 1943,
+    "since": "2026-04-29",
+    "n_gap": 3388,
+    "x_gap_mean": 0.308,
+    "x_gap_median": 0.08,
+    "gap_up_share": 0.525,
+    "n_day": 5419,
+    "x_day_mean": 0.381,
+    "x_day_median": 0.06,
+    "day_up_share": 0.512,
+    "n_d1": 5382,
+    "x_d1_mean": -0.078,
+    "x_d1_median": -0.12,
+    "d1_up_share": 0.475,
+    "n_d5": 5292,
+    "x_d5_mean": -0.214,
+    "x_d5_median": -0.115,
+    "d5_up_share": 0.492
+   },
+   {
+    "tag": "fda/clinical",
+    "events": 5458,
+    "stocks": 1707,
+    "since": "2026-04-29",
+    "n_gap": 4265,
+    "x_gap_mean": 0.065,
+    "x_gap_median": 0.04,
+    "gap_up_share": 0.512,
+    "n_day": 5386,
+    "x_day_mean": -0.246,
+    "x_day_median": -0.25,
+    "day_up_share": 0.466,
+    "n_d1": 5324,
+    "x_d1_mean": -0.214,
+    "x_d1_median": -0.267,
+    "d1_up_share": 0.457,
+    "n_d5": 5184,
+    "x_d5_mean": -0.917,
+    "x_d5_median": -0.745,
+    "d5_up_share": 0.451
+   },
+   {
+    "tag": "offering",
+    "events": 3845,
+    "stocks": 1901,
+    "since": "2026-04-29",
+    "n_gap": 3061,
+    "x_gap_mean": -1.071,
+    "x_gap_median": -0.22,
+    "gap_up_share": 0.43,
+    "n_day": 3685,
+    "x_day_mean": -1.347,
+    "x_day_median": -0.4,
+    "day_up_share": 0.431,
+    "n_d1": 3610,
+    "x_d1_mean": -0.52,
+    "x_d1_median": -0.19,
+    "d1_up_share": 0.46,
+    "n_d5": 3504,
+    "x_d5_mean": -1.671,
+    "x_d5_median": -0.98,
+    "d5_up_share": 0.432
+   },
+   {
+    "tag": "buyback/dividend",
+    "events": 3626,
+    "stocks": 1652,
+    "since": "2026-04-29",
+    "n_gap": 2619,
+    "x_gap_mean": 0.312,
+    "x_gap_median": 0.1,
+    "gap_up_share": 0.538,
+    "n_day": 3488,
+    "x_day_mean": 0.266,
+    "x_day_median": 0.06,
+    "day_up_share": 0.514,
+    "n_d1": 3449,
+    "x_d1_mean": -0.021,
+    "x_d1_median": -0.07,
+    "d1_up_share": 0.485,
+    "n_d5": 3345,
+    "x_d5_mean": -0.313,
+    "x_d5_median": -0.44,
+    "d5_up_share": 0.46
+   },
+   {
+    "tag": "legal",
+    "events": 3589,
+    "stocks": 1220,
+    "since": "2026-04-29",
+    "n_gap": 2692,
+    "x_gap_mean": -0.15,
+    "x_gap_median": -0.134,
+    "gap_up_share": 0.442,
+    "n_day": 3576,
+    "x_day_mean": -0.188,
+    "x_day_median": -0.17,
+    "day_up_share": 0.471,
+    "n_d1": 3505,
+    "x_d1_mean": 0.057,
+    "x_d1_median": -0.09,
+    "d1_up_share": 0.485,
+    "n_d5": 3416,
+    "x_d5_mean": -0.018,
+    "x_d5_median": -0.23,
+    "d5_up_share": 0.482
+   },
+   {
+    "tag": "analyst down",
+    "events": 3456,
+    "stocks": 1633,
+    "since": "2026-04-29",
+    "n_gap": 2295,
+    "x_gap_mean": -0.821,
+    "x_gap_median": -0.355,
+    "gap_up_share": 0.39,
+    "n_day": 3382,
+    "x_day_mean": -0.799,
+    "x_day_median": -0.56,
+    "day_up_share": 0.412,
+    "n_d1": 3354,
+    "x_d1_mean": -0.053,
+    "x_d1_median": -0.1,
+    "d1_up_share": 0.476,
+    "n_d5": 3248,
+    "x_d5_mean": 0.131,
+    "x_d5_median": 0.12,
+    "d5_up_share": 0.509
+   },
+   {
+    "tag": "insider/stake",
+    "events": 2296,
+    "stocks": 1428,
+    "since": "2026-04-29",
+    "n_gap": 1741,
+    "x_gap_mean": 0.196,
+    "x_gap_median": -0.06,
+    "gap_up_share": 0.477,
+    "n_day": 2260,
+    "x_day_mean": 0.367,
+    "x_day_median": 0.1,
+    "day_up_share": 0.525,
+    "n_d1": 2176,
+    "x_d1_mean": -0.153,
+    "x_d1_median": -0.26,
+    "d1_up_share": 0.449,
+    "n_d5": 2110,
+    "x_d5_mean": -1.07,
+    "x_d5_median": -1.25,
+    "d5_up_share": 0.397
+   },
+   {
+    "tag": "reverse split",
+    "events": 1733,
+    "stocks": 609,
+    "since": "2026-04-29",
+    "n_gap": 1687,
+    "x_gap_mean": -0.904,
+    "x_gap_median": -0.41,
+    "gap_up_share": 0.42,
+    "n_day": 1731,
+    "x_day_mean": -1.399,
+    "x_day_median": -0.96,
+    "day_up_share": 0.412,
+    "n_d1": 1714,
+    "x_d1_mean": -0.729,
+    "x_d1_median": -0.725,
+    "d1_up_share": 0.434,
+    "n_d5": 1701,
+    "x_d5_mean": -3.35,
+    "x_d5_median": -3.47,
+    "d5_up_share": 0.367
+   },
+   {
+    "tag": "crypto/treasury",
+    "events": 842,
+    "stocks": 262,
+    "since": "2026-04-29",
+    "n_gap": 646,
+    "x_gap_mean": 0.152,
+    "x_gap_median": -0.16,
+    "gap_up_share": 0.458,
+    "n_day": 836,
+    "x_day_mean": -0.074,
+    "x_day_median": -0.4,
+    "day_up_share": 0.45,
+    "n_d1": 812,
+    "x_d1_mean": -0.002,
+    "x_d1_median": -0.31,
+    "d1_up_share": 0.457,
+    "n_d5": 787,
+    "x_d5_mean": -1.727,
+    "x_d5_median": -1.52,
+    "d5_up_share": 0.403
+   },
+   {
+    "tag": "listing/compliance",
+    "events": 455,
+    "stocks": 330,
+    "since": "2026-04-29",
+    "n_gap": 411,
+    "x_gap_mean": -0.034,
+    "x_gap_median": -0.57,
+    "gap_up_share": 0.414,
+    "n_day": 439,
+    "x_day_mean": -1.845,
+    "x_day_median": -1.53,
+    "day_up_share": 0.355,
+    "n_d1": 415,
+    "x_d1_mean": -0.77,
+    "x_d1_median": -0.79,
+    "d1_up_share": 0.422,
+    "n_d5": 396,
+    "x_d5_mean": -3.1,
+    "x_d5_median": -2.605,
+    "d5_up_share": 0.414
+   },
+   {
+    "tag": "guidance down",
+    "events": 133,
+    "stocks": 114,
+    "since": "2026-04-29",
+    "n_gap": 95,
+    "x_gap_mean": -1.171,
+    "x_gap_median": -0.11,
+    "gap_up_share": 0.463,
+    "n_day": 128,
+    "x_day_mean": -1.429,
+    "x_day_median": -0.17,
+    "day_up_share": 0.469,
+    "n_d1": 128,
+    "x_d1_mean": -0.047,
+    "x_d1_median": 0.045,
+    "d1_up_share": 0.523,
+    "n_d5": 123,
+    "x_d5_mean": -0.2,
+    "x_d5_median": -0.2,
+    "d5_up_share": 0.48
+   }
+  ],
+  "standouts": [
+   {
+    "months": 8,
+    "months_same_sign": 8,
+    "months_vs_tag_same_sign": 7,
+    "tag": "ai/tech theme",
+    "trait": "price",
+    "band": "under $5",
+    "measure": "x_d5",
+    "events": 1312,
+    "mean": -4.691,
+    "median": -4.51,
+    "shrunk": -4.595,
+    "tag_mean": -0.976,
+    "prior_weight": 34.6,
+    "lift": -3.619,
+    "enough": true,
+    "band_mean": -2.782,
+    "lift_vs_band": -1.813
+   },
+   {
+    "months": 8,
+    "months_same_sign": 8,
+    "months_vs_tag_same_sign": 8,
+    "tag": "offering",
+    "trait": "size",
+    "band": "under $300m",
+    "measure": "x_d5",
+    "events": 871,
+    "mean": -5.051,
+    "median": -4.09,
+    "shrunk": -4.937,
+    "tag_mean": -1.535,
+    "prior_weight": 29.2,
+    "lift": -3.403,
+    "enough": true,
+    "band_mean": -2.66,
+    "lift_vs_band": -2.277
+   },
+   {
+    "months": 8,
+    "months_same_sign": 8,
+    "months_vs_tag_same_sign": 7,
+    "tag": "ai/tech theme",
+    "trait": "size",
+    "band": "under $300m",
+    "measure": "x_d5",
+    "events": 1121,
+    "mean": -4.331,
+    "median": -3.83,
+    "shrunk": -4.21,
+    "tag_mean": -0.886,
+    "prior_weight": 41.0,
+    "lift": -3.324,
+    "enough": true,
+    "band_mean": -2.66,
+    "lift_vs_band": -1.55
+   },
+   {
+    "months": 7,
+    "months_same_sign": 7,
+    "months_vs_tag_same_sign": 6,
+    "tag": "ai/tech theme",
+    "trait": "own_history",
+    "band": "big movers before (5%+)",
+    "measure": "x_d5",
+    "events": 722,
+    "mean": -4.473,
+    "median": -4.355,
+    "shrunk": -4.246,
+    "tag_mean": -0.976,
+    "prior_weight": 50.1,
+    "lift": -3.271,
+    "enough": true,
+    "band_mean": -2.077,
+    "lift_vs_band": -2.169
+   },
+   {
+    "months": 8,
+    "months_same_sign": 8,
+    "months_vs_tag_same_sign": 8,
+    "tag": "ai/tech theme",
+    "trait": "traded_value",
+    "band": "under $3m/day",
+    "measure": "x_d5",
+    "events": 1306,
+    "mean": -4.31,
+    "median": -3.13,
+    "shrunk": -4.187,
+    "tag_mean": -0.976,
+    "prior_weight": 50.0,
+    "lift": -3.211,
+    "enough": true,
+    "band_mean": -2.23,
+    "lift_vs_band": -1.957
+   },
+   {
+    "months": 8,
+    "months_same_sign": 8,
+    "months_vs_tag_same_sign": 8,
+    "tag": "offering",
+    "trait": "price",
+    "band": "under $5",
+    "measure": "x_d5",
+    "events": 906,
+    "mean": -5.017,
+    "median": -4.64,
+    "shrunk": -4.878,
+    "tag_mean": -1.671,
+    "prior_weight": 39.5,
+    "lift": -3.207,
+    "enough": true,
+    "band_mean": -2.782,
+    "lift_vs_band": -2.096
+   },
+   {
+    "months": 7,
+    "months_same_sign": 7,
+    "months_vs_tag_same_sign": 6,
+    "tag": "offering",
+    "trait": "own_history",
+    "band": "big movers before (5%+)",
+    "measure": "x_d5",
+    "events": 455,
+    "mean": -5.094,
+    "median": -4.05,
+    "shrunk": -4.782,
+    "tag_mean": -1.671,
+    "prior_weight": 45.7,
+    "lift": -3.111,
+    "enough": true,
+    "band_mean": -2.077,
+    "lift_vs_band": -2.705
+   },
+   {
+    "months": 8,
+    "months_same_sign": 7,
+    "months_vs_tag_same_sign": 6,
+    "tag": "contract/deal",
+    "trait": "price",
+    "band": "under $5",
+    "measure": "x_d5",
+    "events": 2861,
+    "mean": -3.338,
+    "median": -3.41,
+    "shrunk": -3.277,
+    "tag_mean": -0.673,
+    "prior_weight": 66.9,
+    "lift": -2.604,
+    "enough": true,
+    "band_mean": -2.782,
+    "lift_vs_band": -0.495
+   },
+   {
+    "months": 8,
+    "months_same_sign": 7,
+    "months_vs_tag_same_sign": 7,
+    "tag": "contract/deal",
+    "trait": "size",
+    "band": "under $300m",
+    "measure": "x_d5",
+    "events": 2589,
+    "mean": -3.402,
+    "median": -3.44,
+    "shrunk": -3.331,
+    "tag_mean": -0.786,
+    "prior_weight": 72.5,
+    "lift": -2.545,
+    "enough": true,
+    "band_mean": -2.66,
+    "lift_vs_band": -0.671
+   },
+   {
+    "months": 8,
+    "months_same_sign": 8,
+    "months_vs_tag_same_sign": 8,
+    "tag": "offering",
+    "trait": "traded_value",
+    "band": "under $3m/day",
+    "measure": "x_d5",
+    "events": 1142,
+    "mean": -4.329,
+    "median": -2.97,
+    "shrunk": -4.222,
+    "tag_mean": -1.699,
+    "prior_weight": 48.4,
+    "lift": -2.523,
+    "enough": true,
+    "band_mean": -2.23,
+    "lift_vs_band": -1.992
+   }
+  ],
+  "sent_to_research": []
+ },
  "headlines": [
-  "GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 1 week(s). Too early to judge (1 of 8 weeks).",
+  "GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 2 week(s). Too early to judge (2 of 8 weeks).",
+  "PLUMBING: 1 of 25 passes did not run",
   "Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).",
-  "Signal ledger: 1 reclaim signal(s) recorded today, 3 in all.",
+  "Signal ledger: 0 reclaim signal(s) recorded today, 3 in all.",
   "Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).",
   "No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).",
-  "RESEARCH: no idea has passed yet (106 tested project-wide). Last round 18 tested, best reverse_split_short."
+  "PIPELINE: News feed needs a look: crawler has not run for 34 minutes; crawler paused itself at its daily database limit; sec-feed is stale",
+  "RESEARCH: 7 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE)",
+  "RESEARCH PROPOSAL (awaiting James): smallcap_fade_short_book small, +5.96%/trade on 535 test trades",
+  "RESEARCH PROPOSAL (awaiting James): strategy_switch_book main, +2.27%/trade on 2612 test trades",
+  "RESEARCH PROPOSAL (awaiting James): strategy_switch_v2 main, +2.28%/trade on 2474 test trades",
+  "RESEARCH PROPOSAL (awaiting James): strategy_switch_book small, +2.27%/trade on 2612 test trades",
+  "RESEARCH PROPOSAL (awaiting James): strategy_switch_v2 small, +2.28%/trade on 2474 test trades",
+  "RESEARCH PROPOSAL (awaiting James): strategy_switch_v5 main, +2.32%/trade on 2612 test trades",
+  "RESEARCH PROPOSAL (awaiting James): strategy_switch_v7 main, +2.39%/trade on 2253 test trades",
+  "SHADOW: new setups tonight (records only, not traded): reverse_split_short VIVS",
+  "SWITCHER (records only): conditions VIX 20-30, S&P trend down, movers hot; 10 of 24 strategies on; no new picks.",
+  "SWITCHER account: \u00a32,000 on \u00a32,000 paid in (+0 since the forward test began on 4 Dec), 0 of 5 slots in use; full record 26 open, 3 closed at +13.18% a trade.",
+  "SWITCHER 10-slot account (recorded only): \u00a32,000 (+0 since 4 Dec), 0 of 10 slots in use, against \u00a32,000 for the 5-slot account.",
+  "WEEKLY PATTERNS: week ['2026-11-30', '2026-12-04']; indexes SPY -0.000329512, QQQ 0.00525351, IWM 0.00734132; moves with no news 73%",
+  "NEWS TRACKER (descriptive): biggest differences within a news type: ai/tech theme, price under $5: -4.6% d5 vs -1.0% for the type (1312 events); offering, size under $300m: -4.9% d5 vs -1.5% for the type (871 events); ai/tech theme, size under $300m: -4.2% d5 vs -0.9% for the type (1121 events)"
  ],
  "proposals": []
 }
