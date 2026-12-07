@@ -72,6 +72,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | catalyst_8k_long@small | 1 | 0.5 |
 | delisting_notice_short@main | 0 | 0.6 |
 | delisting_notice_short@small | 3 | 0.6 |
+| earn_second_leg_long@main | 7 | 4.0 |
+| earn_second_leg_long@small | 4 | 1.6 |
+| bear_rally_fade_short@main | 0 | 0.5 |
+| bear_rally_fade_short@small | 3 | 0.4 |
 | washout_leaders_bull_long@main | 20 | 0.4 |
 | washout_leaders_bull_long@small | 20 | 0.4 |
 | lev_etf_trend_dip_long@main | 0 | 5.6 |
@@ -107,7 +111,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
   - RESEARCH: no idea has passed yet (106 tested project-wide). Last round 18 tested, best reverse_split_short.
-- Crawler news, 2026-12-02, 2026-12-03, 2026-12-04: news 489, other news 278, volatility pause 228, sec-8k 189, insider sell 181, legal 144, sec-6k 114, mover 25% 79, mover 10% 59, dividend 35, offering 29, 13D stake 28
+- Crawler news, 2026-12-05, 2026-12-06, 2026-12-07: news 493, insider sell 275, other news 191, legal 176, sec-8k 76, 8-K 5.02 64, 8-K 8.01 63, 8-K 7.01 61, insider buy 57, sec-6k 56, volatility pause 52, mover 10% 49
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)

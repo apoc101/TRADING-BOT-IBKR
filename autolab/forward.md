@@ -13,6 +13,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | reverse_split_short * | small | 2026-12-04 | +8.31% | 0 | n/a | 0 | - | - |
 | accumulation_breakout_long | main | 2026-12-05 | +0.38% | 0 | n/a | 0 | - | - |
 | accumulation_breakout_long | small | 2026-12-05 | -0.49% | 0 | n/a | 0 | - | - |
+| bear_rally_fade_short | main | 2026-12-07 | -0.61% | 0 | n/a | 0 | - | - |
+| bear_rally_fade_short | small | 2026-12-07 | -1.21% | 0 | n/a | 0 | - | - |
 | buyback_shrink_long | main | 2026-12-05 | -0.33% | 0 | n/a | 0 | - | - |
 | catalyst_8k_long | main | 2026-12-06 | -2.62% | 0 | n/a | 0 | - | - |
 | catalyst_8k_long | small | 2026-12-06 | +0.30% | 0 | n/a | 0 | - | - |
@@ -36,6 +38,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | dtc_short | small | 2026-12-06 | -1.74% | 0 | n/a | 0 | - | - |
 | earn_gapdown_rebound_long | main | 2026-12-06 | -0.74% | 0 | n/a | 0 | - | - |
 | earn_gapdown_rebound_long | small | 2026-12-06 | -1.13% | 0 | n/a | 0 | - | - |
+| earn_second_leg_long | main | 2026-12-07 | -1.96% | 0 | n/a | 0 | - | - |
+| earn_second_leg_long | small | 2026-12-07 | +0.26% | 0 | n/a | 0 | - | - |
 | exec_exit_short | main | 2026-12-06 | -1.86% | 0 | n/a | 0 | - | - |
 | exec_exit_short | small | 2026-12-06 | -1.45% | 0 | n/a | 0 | - | - |
 | ext_volume_gap_fade_short | main | 2026-12-05 | +1.72% | 0 | n/a | 0 | - | - |
