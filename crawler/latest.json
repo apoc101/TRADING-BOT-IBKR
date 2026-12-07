@@ -1,43 +1,43 @@
 {
- "fetched_at": "2026-12-04T21:41:56.117797+00:00",
+ "fetched_at": "2026-12-07T14:02:14.769417+00:00",
  "configured": true,
  "health": {
   "ok": true,
   "reasons": [],
-  "generated_at": "2026-12-04T21:41:56.267Z",
-  "last_tick_at": "2026-12-04T21:41:26.264Z",
+  "generated_at": "2026-12-07T14:02:14.922Z",
+  "last_tick_at": "2026-12-07T14:01:26.352Z",
   "session_open": true,
   "paused": false,
   "collectors": [
    {
     "name": "sec-feed",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:34:26.288Z",
-    "age_minutes": 7,
+    "last_ok_at": "2026-12-07T13:59:26.318Z",
+    "age_minutes": 3,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-prnewswire",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:40:26.301Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-07T13:56:26.324Z",
+    "age_minutes": 6,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-businesswire",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:32:26.380Z",
-    "age_minutes": 9,
+    "last_ok_at": "2026-12-07T13:58:26.328Z",
+    "age_minutes": 4,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "movers",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:31:26.347Z",
-    "age_minutes": 10,
+    "last_ok_at": "2026-12-07T13:50:26.326Z",
+    "age_minutes": 12,
     "max_age_minutes": 30,
     "last_error": null
    }
@@ -46,40 +46,80 @@
    {
     "name": "calendar-earnings",
     "status": "ok",
-    "last_ok_at": "2026-12-04T11:30:26.303Z",
-    "age_minutes": 611,
+    "last_ok_at": "2026-12-07T13:00:26.290Z",
+    "age_minutes": 62,
     "max_age_minutes": 2880,
     "last_error": null
    },
    {
     "name": "prices",
     "status": "ok",
-    "last_ok_at": "2026-12-03T23:18:26.322Z",
-    "age_minutes": 1343,
+    "last_ok_at": "2026-12-07T13:54:26.299Z",
+    "age_minutes": 8,
     "max_age_minutes": 5760,
     "last_error": null
    },
    {
     "name": "signal-outcomes",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:30:26.341Z",
-    "age_minutes": 11,
+    "last_ok_at": "2026-12-07T14:00:26.304Z",
+    "age_minutes": 2,
     "max_age_minutes": 5760,
     "last_error": null
    },
    {
     "name": "daily-outcomes",
     "status": "ok",
-    "last_ok_at": "2026-12-04T00:30:26.305Z",
-    "age_minutes": 1271,
+    "last_ok_at": "2026-12-07T00:30:26.241Z",
+    "age_minutes": 812,
     "max_age_minutes": 5760,
     "last_error": null
    },
    {
     "name": "sec-float",
     "status": "ok",
-    "last_ok_at": "2026-12-04T14:00:26.222Z",
-    "age_minutes": 462,
+    "last_ok_at": "2026-12-07T13:39:26.255Z",
+    "age_minutes": 23,
+    "max_age_minutes": 5760,
+    "last_error": null
+   },
+   {
+    "name": "gov-fda-adcomm",
+    "status": "ok",
+    "last_ok_at": "2026-12-07T12:30:26.236Z",
+    "age_minutes": 92,
+    "max_age_minutes": 5760,
+    "last_error": null
+   },
+   {
+    "name": "gov-fda-approvals",
+    "status": "ok",
+    "last_ok_at": "2026-12-06T16:30:26.319Z",
+    "age_minutes": 1292,
+    "max_age_minutes": 5760,
+    "last_error": null
+   },
+   {
+    "name": "gov-ctgov",
+    "status": "ok",
+    "last_ok_at": "2026-12-06T14:30:26.314Z",
+    "age_minutes": 1412,
+    "max_age_minutes": 5760,
+    "last_error": null
+   },
+   {
+    "name": "gov-dod-contracts",
+    "status": "off",
+    "last_ok_at": null,
+    "age_minutes": null,
+    "max_age_minutes": 5760,
+    "last_error": "war.gov refused the 2026-12-04 announcement page (HTTP 403, Access Denied); the SAM.gov route (gov-sam-awards) still works with a key"
+   },
+   {
+    "name": "gov-sam-awards",
+    "status": "ok",
+    "last_ok_at": "2026-12-07T12:00:26.355Z",
+    "age_minutes": 122,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -87,672 +127,163 @@
     "name": "news-globenewswire",
     "status": "off",
     "last_ok_at": "2026-12-04T00:40:26.320Z",
-    "age_minutes": 1261,
+    "age_minutes": 5122,
     "max_age_minutes": 90,
     "last_error": "No globenewswire.xml in apoc101/news-relay yet: run the \"News relay\" workflow there under Actions"
    },
    {
     "name": "news-stocktitan",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:37:26.337Z",
-    "age_minutes": 4,
+    "last_ok_at": "2026-12-07T13:55:26.290Z",
+    "age_minutes": 7,
     "max_age_minutes": 90,
     "last_error": null
    },
    {
     "name": "news-newsfile",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:35:26.338Z",
-    "age_minutes": 6,
+    "last_ok_at": "2026-12-07T13:52:26.322Z",
+    "age_minutes": 10,
     "max_age_minutes": 90,
     "last_error": null
    },
    {
     "name": "news-benzinga",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:36:26.319Z",
-    "age_minutes": 5,
+    "last_ok_at": "2026-12-07T13:53:26.225Z",
+    "age_minutes": 9,
     "max_age_minutes": 30,
     "last_error": null
    },
    {
     "name": "halts",
     "status": "ok",
-    "last_ok_at": "2026-12-04T21:41:26.264Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-07T13:47:26.338Z",
+    "age_minutes": 15,
     "max_age_minutes": 30,
+    "last_error": null
+   },
+   {
+    "name": "borrow",
+    "status": "ok",
+    "last_ok_at": "2026-12-07T13:36:26.396Z",
+    "age_minutes": 26,
+    "max_age_minutes": 180,
+    "last_error": null
+   },
+   {
+    "name": "delayed-watch",
+    "status": "ok",
+    "last_ok_at": "2026-12-07T13:49:26.334Z",
+    "age_minutes": 13,
+    "max_age_minutes": 30,
+    "last_error": null
+   },
+   {
+    "name": "sec-profiles",
+    "status": "ok",
+    "last_ok_at": "2026-12-07T13:57:26.395Z",
+    "age_minutes": 5,
+    "max_age_minutes": 5760,
     "last_error": null
    }
   ],
   "earnings_dates_ok": true
  },
  "market": {
-  "generated_at": "2026-12-04T21:41:57.347Z",
-  "date": "2026-12-04",
+  "generated_at": "2026-12-07T14:02:19.843Z",
+  "date": "2026-12-07",
   "regime": "risk-on",
   "indexes": [
    {
     "symbol": "SPY",
     "bars": 20,
-    "as_of": "2026-12-03",
-    "close": 738.33,
-    "change_1d": -0.0007,
-    "change_5d": 0.0302,
-    "vs_average": 0.0055
+    "as_of": "2026-12-04",
+    "close": 728.08,
+    "change_1d": -0.0139,
+    "change_5d": -0.0003,
+    "vs_average": -0.0081
    },
    {
     "symbol": "QQQ",
     "bars": 20,
-    "as_of": "2026-12-03",
-    "close": 670.9,
-    "change_1d": 0.007,
-    "change_5d": 0.0583,
-    "vs_average": 0.0175
+    "as_of": "2026-12-04",
+    "close": 654.41,
+    "change_1d": -0.0246,
+    "change_5d": 0.0053,
+    "vs_average": -0.008
    },
    {
     "symbol": "IWM",
     "bars": 20,
-    "as_of": "2026-12-03",
-    "close": 276.43,
-    "change_1d": -0.0019,
-    "change_5d": 0.0281,
-    "vs_average": 0.013
+    "as_of": "2026-12-04",
+    "close": 275.8,
+    "change_1d": -0.0023,
+    "change_5d": 0.0073,
+    "vs_average": 0.0098
    }
   ],
   "movers_today": {
    "source": "top-50 gainers list",
-   "listed": 84,
-   "up_10": 84,
-   "up_25": 57,
-   "up_50": 18,
-   "up_100": 11,
-   "low_float": 23
+   "listed": 0,
+   "up_10": 0,
+   "up_25": 0,
+   "up_50": 0,
+   "up_100": 0,
+   "low_float": 0
   }
  },
  "themes": {
-  "date": "2026-12-04",
-  "generated_at": "2026-12-04T21:41:57.440Z",
-  "movers": 84,
-  "hot": [
-   "biotech",
-   "ai",
-   "quantum"
-  ],
-  "themes": [
-   {
-    "theme": "biotech",
-    "movers": 12,
-    "hot": true,
-    "avg_percent_change": 26.9,
-    "low_float": 5,
-    "tickers": [
-     {
-      "ticker": "SXTC",
-      "percent_change": 58,
-      "low_float": false
-     },
-     {
-      "ticker": "MIRA",
-      "percent_change": 30,
-      "low_float": false
-     },
-     {
-      "ticker": "PASW",
-      "percent_change": 30,
-      "low_float": false
-     },
-     {
-      "ticker": "BDRX",
-      "percent_change": 28,
-      "low_float": false
-     },
-     {
-      "ticker": "CTY",
-      "percent_change": 26,
-      "low_float": false
-     },
-     {
-      "ticker": "SKYE",
-      "percent_change": 26,
-      "low_float": true
-     },
-     {
-      "ticker": "ALVO",
-      "percent_change": 25,
-      "low_float": false
-     },
-     {
-      "ticker": "VRCA",
-      "percent_change": 25,
-      "low_float": true
-     },
-     {
-      "ticker": "TCRT",
-      "percent_change": 23,
-      "low_float": true
-     },
-     {
-      "ticker": "AVZO",
-      "percent_change": 21,
-      "low_float": true
-     },
-     {
-      "ticker": "HCWB",
-      "percent_change": 18,
-      "low_float": true
-     },
-     {
-      "ticker": "BYAH",
-      "percent_change": 13,
-      "low_float": false
-     }
-    ]
-   },
-   {
-    "theme": "ai",
-    "movers": 4,
-    "hot": true,
-    "avg_percent_change": 29,
-    "low_float": 1,
-    "tickers": [
-     {
-      "ticker": "FOFO",
-      "percent_change": 44,
-      "low_float": false
-     },
-     {
-      "ticker": "DPU",
-      "percent_change": 31,
-      "low_float": false
-     },
-     {
-      "ticker": "HCAI",
-      "percent_change": 23,
-      "low_float": false
-     },
-     {
-      "ticker": "BFRG",
-      "percent_change": 18,
-      "low_float": true
-     }
-    ]
-   },
-   {
-    "theme": "quantum",
-    "movers": 3,
-    "hot": true,
-    "avg_percent_change": 65.7,
-    "low_float": 0,
-    "tickers": [
-     {
-      "ticker": "QXL",
-      "percent_change": 109,
-      "low_float": false
-     },
-     {
-      "ticker": "WQEY",
-      "percent_change": 49,
-      "low_float": false
-     },
-     {
-      "ticker": "ARQQ",
-      "percent_change": 39,
-      "low_float": false
-     }
-    ]
-   },
-   {
-    "theme": "solar-clean-energy",
-    "movers": 1,
-    "hot": false,
-    "avg_percent_change": 123,
-    "low_float": 0,
-    "tickers": [
-     {
-      "ticker": "FGL",
-      "percent_change": 123,
-      "low_float": false
-     }
-    ]
-   },
-   {
-    "theme": "space-defense",
-    "movers": 1,
-    "hot": false,
-    "avg_percent_change": 102,
-    "low_float": 1,
-    "tickers": [
-     {
-      "ticker": "POLA",
-      "percent_change": 102,
-      "low_float": true
-     }
-    ]
-   },
-   {
-    "theme": "nuclear-uranium",
-    "movers": 1,
-    "hot": false,
-    "avg_percent_change": 34,
-    "low_float": 0,
-    "tickers": [
-     {
-      "ticker": "FNUC",
-      "percent_change": 34,
-      "low_float": false
-     }
-    ]
-   },
-   {
-    "theme": "metals-mining",
-    "movers": 1,
-    "hot": false,
-    "avg_percent_change": 14,
-    "low_float": 0,
-    "tickers": [
-     {
-      "ticker": "ATCX",
-      "percent_change": 14,
-      "low_float": false
-     }
-    ]
-   },
-   {
-    "theme": "other",
-    "movers": 61,
-    "hot": false,
-    "avg_percent_change": 50.8,
-    "low_float": 16,
-    "tickers": [
-     {
-      "ticker": "INV",
-      "percent_change": 440,
-      "low_float": false
-     },
-     {
-      "ticker": "EVRL",
-      "percent_change": 246,
-      "low_float": false
-     },
-     {
-      "ticker": "GOVX",
-      "percent_change": 171,
-      "low_float": true
-     },
-     {
-      "ticker": "AUID",
-      "percent_change": 160,
-      "low_float": true
-     },
-     {
-      "ticker": "CCTG",
-      "percent_change": 146,
-      "low_float": false
-     },
-     {
-      "ticker": "EHGO",
-      "percent_change": 107,
-      "low_float": false
-     },
-     {
-      "ticker": "GSIW",
-      "percent_change": 101,
-      "low_float": false
-     },
-     {
-      "ticker": "JAGX",
-      "percent_change": 101,
-      "low_float": false
-     },
-     {
-      "ticker": "PLAG",
-      "percent_change": 80,
-      "low_float": true
-     },
-     {
-      "ticker": "ABTS",
-      "percent_change": 60,
-      "low_float": false
-     },
-     {
-      "ticker": "LICN",
-      "percent_change": 59,
-      "low_float": false
-     },
-     {
-      "ticker": "NCI",
-      "percent_change": 59,
-      "low_float": false
-     },
-     {
-      "ticker": "QCLS",
-      "percent_change": 59,
-      "low_float": true
-     },
-     {
-      "ticker": "SPWR",
-      "percent_change": 59,
-      "low_float": false
-     },
-     {
-      "ticker": "ELPW",
-      "percent_change": 48,
-      "low_float": false
-     },
-     {
-      "ticker": "LINK",
-      "percent_change": 45,
-      "low_float": true
-     },
-     {
-      "ticker": "SGLY",
-      "percent_change": 45,
-      "low_float": true
-     },
-     {
-      "ticker": "CHPT",
-      "percent_change": 44,
-      "low_float": false
-     },
-     {
-      "ticker": "CYAB",
-      "percent_change": 43,
-      "low_float": false
-     },
-     {
-      "ticker": "EDBL",
-      "percent_change": 42,
-      "low_float": true
-     },
-     {
-      "ticker": "SLGB",
-      "percent_change": 38,
-      "low_float": false
-     },
-     {
-      "ticker": "GP",
-      "percent_change": 37,
-      "low_float": false
-     },
-     {
-      "ticker": "MVST",
-      "percent_change": 34,
-      "low_float": false
-     },
-     {
-      "ticker": "SMX",
-      "percent_change": 34,
-      "low_float": false
-     },
-     {
-      "ticker": "VAI",
-      "percent_change": 34,
-      "low_float": false
-     },
-     {
-      "ticker": "DAVI",
-      "percent_change": 32,
-      "low_float": false
-     },
-     {
-      "ticker": "TMS",
-      "percent_change": 31,
-      "low_float": false
-     },
-     {
-      "ticker": "GRAN",
-      "percent_change": 29,
-      "low_float": false
-     },
-     {
-      "ticker": "PSNY",
-      "percent_change": 29,
-      "low_float": false
-     },
-     {
-      "ticker": "BYND",
-      "percent_change": 28,
-      "low_float": true
-     },
-     {
-      "ticker": "BZFD",
-      "percent_change": 28,
-      "low_float": false
-     },
-     {
-      "ticker": "FSP",
-      "percent_change": 28,
-      "low_float": false
-     },
-     {
-      "ticker": "OXBR",
-      "percent_change": 28,
-      "low_float": true
-     },
-     {
-      "ticker": "BNAI",
-      "percent_change": 27,
-      "low_float": true
-     },
-     {
-      "ticker": "OFAL",
-      "percent_change": 27,
-      "low_float": false
-     },
-     {
-      "ticker": "CIGL",
-      "percent_change": 26,
-      "low_float": false
-     },
-     {
-      "ticker": "UZX",
-      "percent_change": 26,
-      "low_float": false
-     },
-     {
-      "ticker": "AMST",
-      "percent_change": 25,
-      "low_float": true
-     },
-     {
-      "ticker": "ATRC",
-      "percent_change": 25,
-      "low_float": false
-     },
-     {
-      "ticker": "HIHO",
-      "percent_change": 25,
-      "low_float": false
-     },
-     {
-      "ticker": "OPTH",
-      "percent_change": 25,
-      "low_float": false
-     },
-     {
-      "ticker": "FCDH",
-      "percent_change": 24,
-      "low_float": false
-     },
-     {
-      "ticker": "CHOW",
-      "percent_change": 23,
-      "low_float": false
-     },
-     {
-      "ticker": "DWSN",
-      "percent_change": 22,
-      "low_float": false
-     },
-     {
-      "ticker": "MNY",
-      "percent_change": 22,
-      "low_float": false
-     },
-     {
-      "ticker": "TGL",
-      "percent_change": 22,
-      "low_float": true
-     },
-     {
-      "ticker": "CAN",
-      "percent_change": 21,
-      "low_float": false
-     },
-     {
-      "ticker": "CODX",
-      "percent_change": 21,
-      "low_float": true
-     },
-     {
-      "ticker": "GIBO",
-      "percent_change": 21,
-      "low_float": false
-     },
-     {
-      "ticker": "SWRD",
-      "percent_change": 21,
-      "low_float": false
-     },
-     {
-      "ticker": "DOCU",
-      "percent_change": 19,
-      "low_float": false
-     },
-     {
-      "ticker": "EXYN",
-      "percent_change": 19,
-      "low_float": true
-     },
-     {
-      "ticker": "S",
-      "percent_change": 18,
-      "low_float": false
-     },
-     {
-      "ticker": "PD",
-      "percent_change": 17,
-      "low_float": false
-     },
-     {
-      "ticker": "CABO",
-      "percent_change": 16,
-      "low_float": true
-     },
-     {
-      "ticker": "EZGO",
-      "percent_change": 16,
-      "low_float": false
-     },
-     {
-      "ticker": "AMSS",
-      "percent_change": 15,
-      "low_float": true
-     },
-     {
-      "ticker": "GEG",
-      "percent_change": 13,
-      "low_float": false
-     },
-     {
-      "ticker": "GPRO",
-      "percent_change": 13,
-      "low_float": false
-     },
-     {
-      "ticker": "CMCM",
-      "percent_change": 12,
-      "low_float": false
-     },
-     {
-      "ticker": "SLBT",
-      "percent_change": 12,
-      "low_float": false
-     }
-    ]
-   }
-  ]
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T14:02:19.952Z",
+  "movers": 0,
+  "hot": [],
+  "themes": []
  },
  "watchlist": {
-  "date": "2026-12-04",
-  "generated_at": "2026-12-04T21:41:57.635Z",
-  "count": 50,
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T14:02:20.021Z",
+  "count": 27,
   "items": [
    {
     "rank": 1,
-    "ticker": "AVZO",
-    "score": 7,
-    "shares": 5383937,
+    "ticker": "RENX",
+    "score": 5,
+    "shares": 3501979,
     "bucket": "under 10M",
     "catalysts": [
      {
-      "label": "clinical-trial",
-      "title": "Avenzo Therapeutics Announces Preliminary Results from Partner VelaVigo\u2019s Phase 1 China-Based Study of VBC103 (AVZO-103), a Potential First-in-Class Nectin-4/TROP2 Bispecific ADC, Presented at ESMO Asia Congress 2026",
-      "url": "https://www.stocktitan.net/news/AVZO/avenzo-therapeutics-announces-preliminary-results-from-partner-vela-yw5zbwx7qah2.html",
-      "strength": 3,
-      "weight": 3,
+      "label": "contract-award",
+      "title": "RenX's New Land Clearing Division Wins $325,000 Contract; Work Starts This Month",
+      "url": "https://www.stocktitan.net/news/RENX/ren-x-s-new-land-clearing-division-wins-325-000-contract-work-starts-uyswt3mtuis0.html",
+      "strength": 2,
+      "weight": 2,
       "trust": "medium",
       "confirmed": false
      }
     ],
-    "move": 21.03,
+    "move": null,
     "attention": 0,
     "flags": [],
     "parts": {
-     "catalyst": 3,
+     "catalyst": 2,
      "float": 3,
-     "move": 1,
+     "move": 0,
      "attention": 0,
      "dilution": 0
     }
    },
    {
     "rank": 2,
-    "ticker": "POLA",
-    "score": 6,
-    "shares": 8243654,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 101.73,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 3,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 3,
-    "ticker": "QCLS",
-    "score": 6,
-    "shares": 8619201,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 58.71,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 3,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 4,
-    "ticker": "PW",
+    "ticker": "CELZ",
     "score": 5,
-    "shares": 367120,
+    "shares": 7597557,
     "bucket": "under 10M",
     "catalysts": [
      {
       "label": "13D stake",
-      "title": "PW filed SCHEDULE 13D/A (Bradley & Daytona Railway & Land Co. LLC)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1532619/000200513826000014/0002005138-26-000014-index.htm",
+      "title": "CELZ filed SCHEDULE 13D/A (Warbington Timothy)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1187953/000147793226007431/0001477932-26-007431-index.htm",
       "strength": 2,
       "weight": 2,
       "trust": "high",
@@ -765,6 +296,62 @@
     "parts": {
      "catalyst": 2,
      "float": 3,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 3,
+    "ticker": "AGM",
+    "score": 5,
+    "shares": 10857305,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "merger-acquisition",
+      "title": "Farmer Mac Announces Results of Tender Offer for Certain FARM Certificates",
+      "url": "https://www.stocktitan.net/news/AGM/farmer-mac-announces-results-of-tender-offer-for-certain-farm-iy6qnl5gbd96.html",
+      "strength": 3,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3,
+     "float": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 4,
+    "ticker": "TNXP",
+    "score": 5,
+    "shares": 19431516,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "fda",
+      "title": "Tonix Pharmaceuticals Announces Alignment with FDA on Design of Adaptive Phase 2 TRAIL Field Study of TNX-4800, a Human, anti-OspA Monoclonal Antibody, to Prevent Lyme Disease in the U.S.",
+      "url": "https://www.stocktitan.net/news/TNXP/tonix-pharmaceuticals-announces-alignment-with-fda-on-design-of-gbid9kuzoczs.html",
+      "strength": 3,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3,
+     "float": 2,
      "move": 0,
      "attention": 0,
      "dilution": 0
@@ -772,299 +359,52 @@
    },
    {
     "rank": 5,
-    "ticker": "EDBL",
+    "ticker": "BLSM",
     "score": 5,
-    "shares": 504135,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 41.95,
+    "shares": 31784909,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "clinical-trial",
+      "title": "BlossomHill Therapeutics Presents Encore Data from the Ongoing Phase 1/2 SOLARA Trial of OMNI-EGFR\u2122 Inhibitor BH-30643 in Patients with EGFR C797S-Positive NSCLC at the IASLC/ASCO 2026 North American Conference on Lung Cancer",
+      "url": "https://www.stocktitan.net/news/BLSM/blossom-hill-therapeutics-presents-encore-data-from-the-ongoing-k4qvhz8cngfw.html",
+      "strength": 3.5,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": true
+     },
+     {
+      "label": "8-K 5.02",
+      "title": "BLSM 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839970/000119312526488908/0001193125-26-488908-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
     "attention": 0,
     "flags": [],
     "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 2,
+     "catalyst": 4,
+     "float": 1,
+     "move": 0,
      "attention": 0,
      "dilution": 0
     }
    },
    {
     "rank": 6,
-    "ticker": "SKYE",
-    "score": 5,
-    "shares": 4423469,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 25.81,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 7,
-    "ticker": "SGLY",
-    "score": 5,
-    "shares": 5599867,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 44.62,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 8,
-    "ticker": "IDAI",
-    "score": 5,
-    "shares": 5684927,
-    "bucket": "under 10M",
-    "catalysts": [
-     {
-      "label": "partnership",
-      "title": "Trust Stamp announces a strategic partnership with Merqury Cybersecurity to offer hardware-based Quantum-Key technologies as well as jointly developing software-based post-quantum encryption technologies",
-      "url": "https://www.stocktitan.net/news/IDAI/trust-stamp-announces-a-strategic-partnership-with-merqury-rb82n8vx9h66.html",
-      "strength": 2,
-      "weight": 2,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 2,
-     "float": 3,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 9,
-    "ticker": "AMST",
-    "score": 5,
-    "shares": 6549851,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 25,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 10,
-    "ticker": "HHS",
-    "score": 5,
-    "shares": 7454240,
-    "bucket": "under 10M",
-    "catalysts": [
-     {
-      "label": "13D stake",
-      "title": "HHS filed SCHEDULE 13D/A (Radoff Bradley Louis)",
-      "url": "https://www.sec.gov/Archives/edgar/data/45919/000092189526003309/0000921895-26-003309-index.htm",
-      "strength": 2,
-      "weight": 2,
-      "trust": "high",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 2,
-     "float": 3,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 11,
-    "ticker": "BNAI",
-    "score": 5,
-    "shares": 7654882,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 26.96,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 12,
-    "ticker": "OXBR",
-    "score": 5,
-    "shares": 8178577,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 28.45,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 13,
     "ticker": "BFC",
-    "score": 5,
+    "score": 4.5,
     "shares": 11045182,
     "bucket": "10-20M",
     "catalysts": [
      {
-      "label": "merger-acquisition",
-      "title": "Bank First Corporation Announces Completion of Acquisition of PSB Holdings, Inc.",
-      "url": "https://www.stocktitan.net/news/BFC/bank-first-corporation-announces-completion-of-acquisition-of-psb-f4640qtvo9ef.html",
-      "strength": 3,
-      "weight": 3,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 3,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 14,
-    "ticker": "BSBK",
-    "score": 5,
-    "shares": 12757803,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "merger-acquisition",
-      "title": "Bogota Savings Bank and GSL Savings Bank Announce Receipt of Regulatory Approvals and Targeted Closing Date of Pending Merger",
-      "url": "https://www.stocktitan.net/news/BSBK/bogota-savings-bank-and-gsl-savings-bank-announce-receipt-of-ukt3tu3lxqoq.html",
-      "strength": 3,
-      "weight": 3,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 3,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 15,
-    "ticker": "PLAG",
-    "score": 5,
-    "shares": 14266722,
-    "bucket": "10-20M",
-    "catalysts": [],
-    "move": 80.08,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 2,
-     "move": 3,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 16,
-    "ticker": "ULBI",
-    "score": 5,
-    "shares": 16668049,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "tender offer",
-      "title": "ULBI filed SC TO-T/A (EnerSys)",
-      "url": "https://www.sec.gov/Archives/edgar/data/875657/000119312526487689/0001193125-26-487689-index.htm",
-      "strength": 3,
-      "weight": 3,
-      "trust": "high",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 3,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 17,
-    "ticker": "AUID",
-    "score": 5,
-    "shares": 16720339,
-    "bucket": "10-20M",
-    "catalysts": [],
-    "move": 160.42,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 2,
-     "move": 3,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 18,
-    "ticker": "DLHC",
-    "score": 4.5,
-    "shares": 14493035,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "8-K 1.01",
-      "title": "DLHC 8-K Item 1.01: Entry into a Material Definitive Agreement",
-      "url": "https://www.sec.gov/Archives/edgar/data/785557/000162828026077131/0001628280-26-077131-index.htm",
+      "label": "8-K 2.01",
+      "title": "BFC 8-K Item 2.01: Completion of Acquisition or Disposition of Assets",
+      "url": "https://www.sec.gov/Archives/edgar/data/1746109/000110465926135015/0001104659-26-135015-index.htm",
       "strength": 2,
       "weight": 2,
       "trust": "high",
@@ -1072,8 +412,8 @@
      },
      {
       "label": "8-K 8.01",
-      "title": "DLHC 8-K Item 8.01: Other Events",
-      "url": "https://www.sec.gov/Archives/edgar/data/785557/000162828026077131/0001628280-26-077131-index.htm",
+      "title": "BFC 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/1746109/000110465926135015/0001104659-26-135015-index.htm",
       "strength": 1,
       "weight": 1,
       "trust": "high",
@@ -1092,16 +432,53 @@
     }
    },
    {
-    "rank": 19,
-    "ticker": "WTG",
-    "score": 4,
-    "shares": 1708575,
-    "bucket": "under 10M",
+    "rank": 7,
+    "ticker": "LIEN",
+    "score": 4.5,
+    "shares": 22820590,
+    "bucket": "20-50M",
     "catalysts": [
      {
+      "label": "merger-acquisition",
+      "title": "Chicago Atlantic BDC, Inc. Announces Extension of Senior Secured Revolving Credit Facility and Obtains Consent to Proposed Merger with Chicago Atlantic Real Estate Finance, Inc.",
+      "url": "https://www.stocktitan.net/news/LIEN/chicago-atlantic-bdc-inc-announces-extension-of-senior-secured-wtafx5vcjnzl.html",
+      "strength": 3.5,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": true
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3.5,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 8,
+    "ticker": "BOLD",
+    "score": 4.5,
+    "shares": 23611406,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "merger-acquisition",
+      "title": "Boundless Bio Stockholders Approve Proposed Merger with Serapha Bio and All Related Proposals",
+      "url": "https://www.stocktitan.net/news/BOLD/boundless-bio-stockholders-approve-proposed-merger-with-serapha-bio-lz20y9sd9qzk.html",
+      "strength": 3,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": false
+     },
+     {
       "label": "8-K 8.01",
-      "title": "WTG 8-K Item 8.01: Other Events",
-      "url": "https://www.sec.gov/Archives/edgar/data/2053927/000182912626013105/0001829126-26-013105-index.htm",
+      "title": "BOLD 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/1782303/000119312526488904/0001193125-26-488904-index.htm",
       "strength": 1,
       "weight": 1,
       "trust": "high",
@@ -1111,6 +488,325 @@
     "move": null,
     "attention": 0,
     "flags": [],
+    "parts": {
+     "catalyst": 3.5,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 9,
+    "ticker": "KITT",
+    "score": 4,
+    "shares": 2643176,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "8-K 5.02",
+      "title": "KITT 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+      "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982026000180/0001849820-26-000180-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 3,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 10,
+    "ticker": "CABO",
+    "score": 4,
+    "shares": 5680440,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "8-K 8.01",
+      "title": "CABO 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001319/0000950157-26-001319-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 3,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 11,
+    "ticker": "LNZA",
+    "score": 4,
+    "shares": 13089197,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "13D stake",
+      "title": "LNZA filed SCHEDULE 13D (SITEGROUND CAPITAL LTD)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1843724/000153949726003190/0001539497-26-003190-index.htm",
+      "strength": 2,
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 2,
+     "float": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 12,
+    "ticker": "NTRP",
+    "score": 4,
+    "shares": 15229900,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "insider buy",
+      "title": "NTRP  Jiang David T bought 384,666 shares at about $1.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/788611/000149315226055505/0001493152-26-055505-index.htm",
+      "strength": 2,
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 2,
+     "float": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 13,
+    "ticker": "VIRC",
+    "score": 4,
+    "shares": 15763815,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "earnings",
+      "title": "Virco Reports Third Quarter Financial Results",
+      "url": "https://www.stocktitan.net/news/VIRC/virco-reports-third-quarter-financial-0jhv30ha7yzh.html",
+      "strength": 2,
+      "weight": 2,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 2,
+     "float": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 14,
+    "ticker": "RH",
+    "score": 4,
+    "shares": 18933159,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "13D stake",
+      "title": "RH filed SCHEDULE 13D/A (FRIEDMAN GARY G)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1528849/000110465926134954/0001104659-26-134954-index.htm",
+      "strength": 2,
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 2,
+     "float": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 15,
+    "ticker": "QXL",
+    "score": 4,
+    "shares": 22125921,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "guidance",
+      "title": "Quantum X Labs Builds on NSA Encryption Guidance with Launch of New Quantum Cybersecurity Solution for Verifying the Integrity of Cryptographic Keys",
+      "url": "https://www.stocktitan.net/news/QXL/quantum-x-labs-builds-on-nsa-encryption-guidance-with-launch-of-new-f2f56mvwdn80.html",
+      "strength": 2,
+      "weight": 2,
+      "trust": "medium",
+      "confirmed": false
+     },
+     {
+      "label": "guidance",
+      "title": "Gix Internet: Quantum X Labs Builds on NSA Encryption Guidance with Launch of New Quantum Cybersecurity Solution for Verifying the Integrity of Cryptographic Keys",
+      "url": "https://www.stocktitan.net/news/GIXI/gix-internet-quantum-x-labs-builds-on-nsa-encryption-guidance-with-2doo974009ng.html",
+      "strength": 2,
+      "weight": 2,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 16,
+    "ticker": "REFI",
+    "score": 4,
+    "shares": 25621819,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "merger-acquisition",
+      "title": "Chicago Atlantic BDC, Inc. Announces Extension of Senior Secured Revolving Credit Facility and Obtains Consent to Proposed Merger with Chicago Atlantic Real Estate Finance, Inc.",
+      "url": "https://www.stocktitan.net/news/LIEN/chicago-atlantic-bdc-inc-announces-extension-of-senior-secured-wtafx5vcjnzl.html",
+      "strength": 3,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 17,
+    "ticker": "HROW",
+    "score": 4,
+    "shares": 37533160,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "clinical-trial",
+      "title": "Harrow Announces Completion of Enrollment in Clinical Study of TRIESENCE\u00ae in Cataract Surgery",
+      "url": "https://www.stocktitan.net/news/HROW/harrow-announces-completion-of-enrollment-in-clinical-study-of-n9kixx6ktz62.html",
+      "strength": 3,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 18,
+    "ticker": "GIC",
+    "score": 4,
+    "shares": 38199823,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "merger-acquisition",
+      "title": "KO\u00c7 HOLDING SIGNS AGREEMENT TO ACQUIRE A MAJORITY STAKE IN G\u00dcNTNER GROUP",
+      "url": "https://www.prnewswire.com/news-releases/koc-holding-signs-agreement-to-acquire-a-majority-stake-in-guntner-group-302959015.html",
+      "strength": 3,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 3,
+     "float": 1,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 19,
+    "ticker": "AFJK",
+    "score": 4,
+    "shares": 3166332,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "8-K 5.02",
+      "title": "AFJK 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+      "url": "https://www.sec.gov/Archives/edgar/data/1979005/000149315226055515/0001493152-26-055515-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [
+     "listing notice (30d)"
+    ],
     "parts": {
      "catalyst": 1,
      "float": 3,
@@ -1121,18 +817,18 @@
    },
    {
     "rank": 20,
-    "ticker": "APUS",
-    "score": 4,
-    "shares": 1847626,
-    "bucket": "under 10M",
+    "ticker": "BIVI",
+    "score": 3,
+    "shares": 10724724,
+    "bucket": "10-20M",
     "catalysts": [
      {
-      "label": "8-K 8.01",
-      "title": "APUS 8-K Item 8.01: Other Events",
-      "url": "https://www.sec.gov/Archives/edgar/data/1894525/000121390026126524/0001213900-26-126524-index.htm",
+      "label": "buyback",
+      "title": "BioVie Authorizes Stock Repurchase Program",
+      "url": "https://www.stocktitan.net/news/BIVI/bio-vie-authorizes-stock-repurchase-15zsyor970pv.html",
       "strength": 1,
       "weight": 1,
-      "trust": "high",
+      "trust": "medium",
       "confirmed": false
      }
     ],
@@ -1141,7 +837,7 @@
     "flags": [],
     "parts": {
      "catalyst": 1,
-     "float": 3,
+     "float": 2,
      "move": 0,
      "attention": 0,
      "dilution": 0
@@ -1149,18 +845,18 @@
    },
    {
     "rank": 21,
-    "ticker": "LFWD",
-    "score": 4,
-    "shares": 2838715,
-    "bucket": "under 10M",
+    "ticker": "KOP",
+    "score": 3,
+    "shares": 18796413,
+    "bucket": "10-20M",
     "catalysts": [
      {
-      "label": "8-K 5.02",
-      "title": "LFWD 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-      "url": "https://www.sec.gov/Archives/edgar/data/1607962/000117891326005483/0001178913-26-005483-index.htm",
+      "label": "buyback",
+      "title": "Koppers Announces New $100 Million Share Repurchase Program",
+      "url": "https://www.stocktitan.net/news/KOP/koppers-announces-new-100-million-share-repurchase-c64i5n2zvm7u.html",
       "strength": 1,
       "weight": 1,
-      "trust": "high",
+      "trust": "medium",
       "confirmed": false
      }
     ],
@@ -1169,7 +865,7 @@
     "flags": [],
     "parts": {
      "catalyst": 1,
-     "float": 3,
+     "float": 2,
      "move": 0,
      "attention": 0,
      "dilution": 0
@@ -1177,617 +873,71 @@
    },
    {
     "rank": 22,
-    "ticker": "HCWB",
-    "score": 4,
-    "shares": 3139938,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 17.75,
+    "ticker": "PTIV",
+    "score": 3,
+    "shares": 25271197,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "news halt",
+      "title": "PTIV halted 08:06:50.879 ET: news pending (T1)",
+      "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+      "strength": 2,
+      "weight": 2,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
     "attention": 0,
     "flags": [],
     "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 1,
+     "catalyst": 2,
+     "float": 1,
+     "move": 0,
      "attention": 0,
      "dilution": 0
     }
    },
    {
     "rank": 23,
-    "ticker": "TCRT",
-    "score": 4,
-    "shares": 4208359,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 22.92,
+    "ticker": "MEI",
+    "score": 3,
+    "shares": 35645053,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "earnings",
+      "title": "Methode Electronics Announces Second Quarter Fiscal 2027 Results Conference Call",
+      "url": "https://www.stocktitan.net/news/MEI/methode-electronics-announces-second-quarter-fiscal-2027-results-vff979ys29pc.html",
+      "strength": 2,
+      "weight": 2,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
     "attention": 0,
     "flags": [],
     "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 1,
+     "catalyst": 2,
+     "float": 1,
+     "move": 0,
      "attention": 0,
      "dilution": 0
     }
    },
    {
     "rank": 24,
-    "ticker": "TGL",
-    "score": 4,
-    "shares": 5159897,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 21.73,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 1,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 25,
-    "ticker": "CABO",
-    "score": 4,
-    "shares": 5680440,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 15.54,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 1,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 26,
-    "ticker": "EXYN",
-    "score": 4,
-    "shares": 7953957,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 19.13,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 1,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 27,
-    "ticker": "BBW",
-    "score": 4,
-    "shares": 12319335,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "earnings",
-      "title": "Build-A-Bear Workshop Investigation Notice: Levi & Korsinsky Notifies Investors of Pending Investigation Into Build-A-Bear Workshop, Inc. (BBW)",
-      "url": "https://www.prnewswire.com/news-releases/build-a-bear-workshop-investigation-notice-levi--korsinsky-notifies-investors-of-pending-investigation-into-build-a-bear-workshop-inc-bbw-302958079.html",
-      "strength": 2,
-      "weight": 2,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 2,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 28,
-    "ticker": "PED",
-    "score": 4,
-    "shares": 13282934,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "insider buy",
-      "title": "PED COO, Interim CEO and President DUKES REAGAN TUCK bought 2,000 shares at about $9.45",
-      "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495426010351/0001654954-26-010351-index.htm",
-      "strength": 2,
-      "weight": 2,
-      "trust": "high",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 2,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 29,
-    "ticker": "LINK",
-    "score": 4,
-    "shares": 15753409,
-    "bucket": "10-20M",
-    "catalysts": [],
-    "move": 44.62,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 2,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 30,
-    "ticker": "VRCA",
-    "score": 4,
-    "shares": 17178786,
-    "bucket": "10-20M",
-    "catalysts": [],
-    "move": 25,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 2,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 31,
-    "ticker": "CPS",
-    "score": 4,
-    "shares": 17771463,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "contract-award",
-      "title": "Cooper Standard Wins Gold Anthem Award for Advancing Workplace Inclusion",
-      "url": "https://www.stocktitan.net/news/CPS/cooper-standard-wins-gold-anthem-award-for-advancing-workplace-77pa1sfggiu0.html",
-      "strength": 2,
-      "weight": 2,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 2,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 32,
-    "ticker": "IA",
-    "score": 4,
-    "shares": 17899173,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "earnings",
-      "title": "Innovative Aerosystems Announces Fourth Quarter and Full-Year 2026 Results Conference Call and Webcast Date",
-      "url": "https://www.stocktitan.net/news/IA/innovative-aerosystems-announces-fourth-quarter-and-full-year-2026-2q7tijsizygb.html",
-      "strength": 2,
-      "weight": 2,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 2,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 33,
-    "ticker": "BYND",
-    "score": 4,
-    "shares": 18755734,
-    "bucket": "10-20M",
-    "catalysts": [],
-    "move": 27.69,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 2,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 34,
-    "ticker": "QXL",
-    "score": 4,
-    "shares": 22125921,
-    "bucket": "20-50M",
-    "catalysts": [],
-    "move": 108.5,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 1,
-     "move": 3,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 35,
-    "ticker": "ANIX",
-    "score": 4,
-    "shares": 34763802,
-    "bucket": "20-50M",
-    "catalysts": [
-     {
-      "label": "clinical-trial",
-      "title": "Anixa Biosciences Interview with Breast Cancer Vaccine Clinical Trial Patients to Air Nationally on the RedChip Small Stocks, Big Money\u2122 Show on CNBC and Bloomberg TV",
-      "url": "https://www.stocktitan.net/news/ANIX/anixa-biosciences-interview-with-breast-cancer-vaccine-clinical-lj942u588u0z.html",
-      "strength": 3,
-      "weight": 3,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 3,
-     "float": 1,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 36,
-    "ticker": "ENS",
-    "score": 4,
-    "shares": 35586729,
-    "bucket": "20-50M",
-    "catalysts": [
-     {
-      "label": "merger-acquisition",
-      "title": "EnerSys Announces Extension of Tender Offer to Acquire Ultralife",
-      "url": "https://www.stocktitan.net/news/ENS/ener-sys-announces-extension-of-tender-offer-to-acquire-m4x45yg4fgnl.html",
-      "strength": 3,
-      "weight": 3,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 3,
-     "float": 1,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 37,
-    "ticker": "CNNE",
-    "score": 4,
-    "shares": 39227478,
-    "bucket": "20-50M",
-    "catalysts": [
-     {
-      "label": "merger-acquisition",
-      "title": "Cannae Holdings, Inc. Has Entered into a Definitive Agreement to Sell 99 Restaurants",
-      "url": "https://www.stocktitan.net/news/CNNE/cannae-holdings-inc-has-entered-into-a-definitive-agreement-to-sell-ethdncr61gu9.html",
-      "strength": 3,
-      "weight": 3,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 3,
-     "float": 1,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 38,
-    "ticker": "TCI",
-    "score": 4,
-    "shares": 8639316,
-    "bucket": "under 10M",
-    "catalysts": [
-     {
-      "label": "8-K 1.01",
-      "title": "TCI 8-K Item 1.01: Entry into a Material Definitive Agreement",
-      "url": "https://www.sec.gov/Archives/edgar/data/733590/000162828026077125/0001628280-26-077125-index.htm",
-      "strength": 2,
-      "weight": 2,
-      "trust": "high",
-      "confirmed": false
-     },
-     {
-      "label": "8-K 2.01",
-      "title": "TCI 8-K Item 2.01: Completion of Acquisition or Disposition of Assets",
-      "url": "https://www.sec.gov/Archives/edgar/data/733590/000162828026077125/0001628280-26-077125-index.htm",
-      "strength": 2,
-      "weight": 2,
-      "trust": "high",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [
-     "unregistered share sale"
-    ],
-    "parts": {
-     "catalyst": 3,
-     "float": 3,
-     "move": 0,
-     "attention": 0,
-     "dilution": -2
-    }
-   },
-   {
-    "rank": 39,
-    "ticker": "GOVX",
-    "score": 4,
-    "shares": 544453,
-    "bucket": "under 10M",
-    "catalysts": [],
-    "move": 170.98,
-    "attention": 0,
-    "flags": [
-     "offering",
-     "volatility pause"
-    ],
-    "parts": {
-     "catalyst": 0,
-     "float": 3,
-     "move": 3,
-     "attention": 0,
-     "dilution": -2
-    }
-   },
-   {
-    "rank": 40,
-    "ticker": "AMSS",
-    "score": 3,
-    "shares": 12152149,
-    "bucket": "10-20M",
-    "catalysts": [],
-    "move": 15.33,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 2,
-     "move": 1,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 41,
-    "ticker": "ALG",
-    "score": 3,
-    "shares": 12164936,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "8-K 8.01",
-      "title": "ALG 8-K Item 8.01: Other Events",
-      "url": "https://www.sec.gov/Archives/edgar/data/897077/000089707726000114/0000897077-26-000114-index.htm",
-      "strength": 1,
-      "weight": 1,
-      "trust": "high",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 1,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 42,
-    "ticker": "BFRG",
-    "score": 3,
-    "shares": 18693280,
-    "bucket": "10-20M",
-    "catalysts": [],
-    "move": 17.99,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 2,
-     "move": 1,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 43,
-    "ticker": "ENSC",
-    "score": 3,
-    "shares": 19456794,
-    "bucket": "10-20M",
-    "catalysts": [
-     {
-      "label": "8-K 8.01",
-      "title": "ENSC 8-K Item 8.01: Other Events",
-      "url": "https://www.sec.gov/Archives/edgar/data/1716947/000149315226055285/0001493152-26-055285-index.htm",
-      "strength": 1,
-      "weight": 1,
-      "trust": "high",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 1,
-     "float": 2,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 44,
-    "ticker": "VAI",
-    "score": 3,
-    "shares": 20041684,
-    "bucket": "20-50M",
-    "catalysts": [],
-    "move": 34.38,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 1,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 45,
-    "ticker": "IBCP",
-    "score": 3,
-    "shares": 22078490,
-    "bucket": "20-50M",
-    "catalysts": [
-     {
-      "label": "insider buy",
-      "title": "IBCP Executive Vice President Mohr Gavin A. bought 1,000 shares at about $33.93",
-      "url": "https://www.sec.gov/Archives/edgar/data/39311/000182401126000005/0001824011-26-000005-index.htm",
-      "strength": 2,
-      "weight": 2,
-      "trust": "high",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 2,
-     "float": 1,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 46,
-    "ticker": "LEE",
-    "score": 3,
-    "shares": 22292044,
-    "bucket": "20-50M",
-    "catalysts": [
-     {
-      "label": "insider buy",
-      "title": "LEE director, 10% owner Hoffmann David Henry bought 30,087 shares at about $7.09",
-      "url": "https://www.sec.gov/Archives/edgar/data/58361/000118301026000074/0001183010-26-000074-index.htm",
-      "strength": 2,
-      "weight": 2,
-      "trust": "high",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 2,
-     "float": 1,
-     "move": 0,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 47,
-    "ticker": "CHPT",
-    "score": 3,
-    "shares": 29736013,
-    "bucket": "20-50M",
-    "catalysts": [],
-    "move": 43.95,
-    "attention": 0,
-    "flags": [],
-    "parts": {
-     "catalyst": 0,
-     "float": 1,
-     "move": 2,
-     "attention": 0,
-     "dilution": 0
-    }
-   },
-   {
-    "rank": 48,
     "ticker": "BURU",
     "score": 3,
     "shares": 37550842,
     "bucket": "20-50M",
     "catalysts": [
      {
-      "label": "guidance",
-      "title": "NUBURU Chairman to Stockholders: 2027 Revenue Guidance and Defense & Security Business Plan Expected Before December 29 Annual Meeting",
-      "url": "https://www.stocktitan.net/news/BURU/nuburu-chairman-to-stockholders-2027-revenue-guidance-and-defense-o4od03d5bmrg.html",
+      "label": "contract-award",
+      "title": "NUBURU DEFENSE Expands Into the Middle East as Tekne Wins Gulf Counter-Drone Order Worth Approximately US$3.5 Million",
+      "url": "https://www.stocktitan.net/news/BURU/nuburu-defense-expands-into-the-middle-east-as-tekne-wins-gulf-7mqk7y9s9ji1.html",
       "strength": 2,
       "weight": 2,
       "trust": "medium",
@@ -1806,37 +956,87 @@
     }
    },
    {
-    "rank": 49,
-    "ticker": "CYAB",
+    "rank": 25,
+    "ticker": "AZIO",
     "score": 3,
-    "shares": 38399374,
-    "bucket": "20-50M",
-    "catalysts": [],
-    "move": 42.57,
+    "shares": 18668377,
+    "bucket": "10-20M",
+    "catalysts": [
+     {
+      "label": "8-K 8.01",
+      "title": "AZIO 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/1563568/000143774926038976/0001437749-26-038976-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
     "attention": 0,
-    "flags": [],
+    "flags": [
+     "listing notice"
+    ],
     "parts": {
-     "catalyst": 0,
-     "float": 1,
-     "move": 2,
+     "catalyst": 1,
+     "float": 2,
+     "move": 0,
      "attention": 0,
      "dilution": 0
     }
    },
    {
-    "rank": 50,
-    "ticker": "MIRA",
-    "score": 3,
-    "shares": 42022087,
+    "rank": 26,
+    "ticker": "EMPD",
+    "score": 2,
+    "shares": 27749492,
     "bucket": "20-50M",
-    "catalysts": [],
-    "move": 30.24,
+    "catalysts": [
+     {
+      "label": "buyback",
+      "title": "Empery Digital Provides Balance Sheet and Share Repurchase Update",
+      "url": "https://www.stocktitan.net/news/CHRN/empery-digital-provides-balance-sheet-and-share-repurchase-0oc05ms56qpx.html",
+      "strength": 1,
+      "weight": 1,
+      "trust": "medium",
+      "confirmed": false
+     }
+    ],
+    "move": null,
     "attention": 0,
     "flags": [],
     "parts": {
-     "catalyst": 0,
+     "catalyst": 1,
      "float": 1,
-     "move": 2,
+     "move": 0,
+     "attention": 0,
+     "dilution": 0
+    }
+   },
+   {
+    "rank": 27,
+    "ticker": "CHAD",
+    "score": 2,
+    "shares": 40053477,
+    "bucket": "20-50M",
+    "catalysts": [
+     {
+      "label": "8-K 8.01",
+      "title": "CHAD 8-K Item 8.01: Other Events",
+      "url": "https://www.sec.gov/Archives/edgar/data/1805526/000180552626000199/0001805526-26-000199-index.htm",
+      "strength": 1,
+      "weight": 1,
+      "trust": "high",
+      "confirmed": false
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [],
+    "parts": {
+     "catalyst": 1,
+     "float": 1,
+     "move": 0,
      "attention": 0,
      "dilution": 0
     }
@@ -1845,73 +1045,172 @@
  },
  "outcomes": {
   "days": 30,
-  "generated_at": "2026-12-04T19:02:23.007Z",
+  "generated_at": "2026-12-07T14:02:20.151Z",
   "note": "Returns are fractions (0.05 = 5%). by_label and by_trust: the hour after each signal, stocks with 50M shares or fewer. daily_by_label and daily_by_trust: close-to-close, every size.",
   "by_label": [
    {
     "label": "other news",
-    "signals": 43,
-    "traded": 23,
-    "avg_ret_15": -0.001,
-    "avg_ret_60": 0.0004,
-    "avg_max_up": 0.0625,
-    "avg_max_down": -0.037,
-    "win_rate_60": 0.565,
-    "hit_10pct_rate": 0.13
-   },
-   {
-    "label": "mover 25%",
-    "signals": 20,
-    "traded": 20,
-    "avg_ret_15": 0.0045,
-    "avg_ret_60": 0.0798,
-    "avg_max_up": 0.1555,
-    "avg_max_down": -0.0493,
-    "win_rate_60": 0.7,
-    "hit_10pct_rate": 0.4
-   },
-   {
-    "label": "mover 10%",
-    "signals": 18,
-    "traded": 18,
-    "avg_ret_15": -0.0169,
-    "avg_ret_60": 0.0424,
-    "avg_max_up": 0.139,
-    "avg_max_down": -0.0833,
-    "win_rate_60": 0.278,
-    "hit_10pct_rate": 0.278
+    "signals": 63,
+    "traded": 31,
+    "avg_ret_15": -0.0061,
+    "avg_ret_60": -0.002,
+    "avg_max_up": 0.0572,
+    "avg_max_down": -0.0367,
+    "win_rate_60": 0.516,
+    "hit_10pct_rate": 0.129
    },
    {
     "label": "legal",
-    "signals": 12,
-    "traded": 7,
-    "avg_ret_15": 0.0025,
-    "avg_ret_60": -0.0029,
-    "avg_max_up": 0.0106,
-    "avg_max_down": -0.0119,
-    "win_rate_60": 0.571,
+    "signals": 33,
+    "traded": 18,
+    "avg_ret_15": 0.0007,
+    "avg_ret_60": -0.0086,
+    "avg_max_up": 0.0047,
+    "avg_max_down": -0.0128,
+    "win_rate_60": 0.278,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "insider buy",
+    "signals": 31,
+    "traded": 5,
+    "avg_ret_15": -0.0065,
+    "avg_ret_60": 0.0011,
+    "avg_max_up": 0.0334,
+    "avg_max_down": -0.0193,
+    "win_rate_60": 0.6,
     "hit_10pct_rate": 0
    },
    {
     "label": "8-K 8.01",
-    "signals": 10,
-    "traded": 5,
-    "avg_ret_15": -0.0023,
-    "avg_ret_60": -0.0029,
-    "avg_max_up": 0.0179,
-    "avg_max_down": -0.0166,
-    "win_rate_60": 0.4,
+    "signals": 27,
+    "traded": 10,
+    "avg_ret_15": -0.0042,
+    "avg_ret_60": -0.005,
+    "avg_max_up": 0.0159,
+    "avg_max_down": -0.0248,
+    "win_rate_60": 0.3,
     "hit_10pct_rate": 0
    },
    {
+    "label": "mover 25%",
+    "signals": 24,
+    "traded": 24,
+    "avg_ret_15": 0.0063,
+    "avg_ret_60": 0.0693,
+    "avg_max_up": 0.1402,
+    "avg_max_down": -0.0481,
+    "win_rate_60": 0.667,
+    "hit_10pct_rate": 0.375
+   },
+   {
+    "label": "mover 10%",
+    "signals": 22,
+    "traded": 22,
+    "avg_ret_15": -0.009,
+    "avg_ret_60": 0.0332,
+    "avg_max_up": 0.1221,
+    "avg_max_down": -0.075,
+    "win_rate_60": 0.318,
+    "hit_10pct_rate": 0.227
+   },
+   {
+    "label": "8-K 7.01",
+    "signals": 22,
+    "traded": 13,
+    "avg_ret_15": -0.0128,
+    "avg_ret_60": -0.0192,
+    "avg_max_up": 0.014,
+    "avg_max_down": -0.0337,
+    "win_rate_60": 0.462,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 5.02",
+    "signals": 22,
+    "traded": 4,
+    "avg_ret_15": 0.0003,
+    "avg_ret_60": 0.0125,
+    "avg_max_up": 0.0284,
+    "avg_max_down": -0.0146,
+    "win_rate_60": 0.5,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 1.01",
+    "signals": 21,
+    "traded": 7,
+    "avg_ret_15": -0.0012,
+    "avg_ret_60": 0.0091,
+    "avg_max_up": 0.0152,
+    "avg_max_down": -0.0117,
+    "win_rate_60": 0.286,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "listing notice",
+    "signals": 19,
+    "traded": 5,
+    "avg_ret_15": 0.0089,
+    "avg_ret_60": -0.031,
+    "avg_max_up": 0.0322,
+    "avg_max_down": -0.0519,
+    "win_rate_60": 0.2,
+    "hit_10pct_rate": 0.2
+   },
+   {
     "label": "small insider buy",
-    "signals": 9,
+    "signals": 14,
     "traded": 5,
     "avg_ret_15": 0.0002,
     "avg_ret_60": 0.0027,
     "avg_max_up": 0.0065,
     "avg_max_down": -0.01,
     "win_rate_60": 0.4,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "offering",
+    "signals": 14,
+    "traded": 10,
+    "avg_ret_15": -0.0416,
+    "avg_ret_60": -0.0475,
+    "avg_max_up": 0.044,
+    "avg_max_down": -0.1018,
+    "win_rate_60": 0.5,
+    "hit_10pct_rate": 0.1
+   },
+   {
+    "label": "unregistered share sale",
+    "signals": 11,
+    "traded": 6,
+    "avg_ret_15": -0.0753,
+    "avg_ret_60": -0.0547,
+    "avg_max_up": 0.0152,
+    "avg_max_down": -0.086,
+    "win_rate_60": 0.167,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 5.07",
+    "signals": 10,
+    "traded": 1,
+    "avg_ret_15": 0,
+    "avg_ret_60": 0,
+    "avg_max_up": 0,
+    "avg_max_down": 0,
+    "win_rate_60": 0,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "13D stake",
+    "signals": 10,
+    "traded": 2,
+    "avg_ret_15": 0.0011,
+    "avg_ret_60": -0.0031,
+    "avg_max_up": 0.0014,
+    "avg_max_down": -0.0034,
+    "win_rate_60": 0.5,
     "hit_10pct_rate": 0
    },
    {
@@ -1926,19 +1225,8 @@
     "hit_10pct_rate": 0.778
    },
    {
-    "label": "8-K 7.01",
-    "signals": 9,
-    "traded": 7,
-    "avg_ret_15": -0.0027,
-    "avg_ret_60": 0.0016,
-    "avg_max_up": 0.0136,
-    "avg_max_down": -0.0165,
-    "win_rate_60": 0.429,
-    "hit_10pct_rate": 0
-   },
-   {
     "label": "investor-event",
-    "signals": 8,
+    "signals": 9,
     "traded": 4,
     "avg_ret_15": -0.0015,
     "avg_ret_60": 0.0047,
@@ -1948,36 +1236,36 @@
     "hit_10pct_rate": 0
    },
    {
-    "label": "insider buy",
+    "label": "merger-acquisition",
     "signals": 8,
     "traded": 2,
-    "avg_ret_15": -0.0086,
-    "avg_ret_60": 0.0115,
-    "avg_max_up": 0.0122,
-    "avg_max_down": -0.0097,
+    "avg_ret_15": -0.002,
+    "avg_ret_60": -0.0006,
+    "avg_max_up": 0.0034,
+    "avg_max_down": -0.0039,
     "win_rate_60": 0.5,
     "hit_10pct_rate": 0
    },
    {
-    "label": "8-K 5.02",
-    "signals": 7,
-    "traded": 2,
-    "avg_ret_15": 0,
-    "avg_ret_60": -0.0211,
-    "avg_max_up": 0.0107,
-    "avg_max_down": -0.0221,
-    "win_rate_60": 0,
+    "label": "dividend",
+    "signals": 8,
+    "traded": 5,
+    "avg_ret_15": -0.0051,
+    "avg_ret_60": -0.0143,
+    "avg_max_up": 0.0013,
+    "avg_max_down": -0.0156,
+    "win_rate_60": 0.2,
     "hit_10pct_rate": 0
    },
    {
-    "label": "8-K 1.01",
-    "signals": 7,
-    "traded": 4,
-    "avg_ret_15": -0.006,
-    "avg_ret_60": -0.0099,
-    "avg_max_up": 0,
-    "avg_max_down": -0.0169,
-    "win_rate_60": 0,
+    "label": "charter change (reverse split?)",
+    "signals": 8,
+    "traded": 3,
+    "avg_ret_15": -0.0037,
+    "avg_ret_60": -0.0321,
+    "avg_max_up": 0.0063,
+    "avg_max_down": -0.0636,
+    "win_rate_60": 0.333,
     "hit_10pct_rate": 0
    },
    {
@@ -1992,70 +1280,48 @@
     "hit_10pct_rate": 0.5
    },
    {
-    "label": "merger-acquisition",
-    "signals": 6,
-    "traded": 1,
-    "avg_ret_15": -0.0058,
-    "avg_ret_60": -0.0058,
-    "avg_max_up": 0,
-    "avg_max_down": -0.0071,
-    "win_rate_60": 0,
-    "hit_10pct_rate": 0
-   },
-   {
-    "label": "13D stake",
+    "label": "8-K 2.03",
     "signals": 6,
     "traded": 1,
     "avg_ret_15": 0,
-    "avg_ret_60": 0.0006,
-    "avg_max_up": 0.0006,
+    "avg_ret_60": 0,
+    "avg_max_up": 0,
     "avg_max_down": 0,
-    "win_rate_60": 1,
+    "win_rate_60": 0,
     "hit_10pct_rate": 0
    },
    {
-    "label": "dividend",
+    "label": "8-K 3.03",
     "signals": 5,
     "traded": 4,
-    "avg_ret_15": -0.0064,
-    "avg_ret_60": -0.0185,
-    "avg_max_up": 0.0009,
-    "avg_max_down": -0.0196,
-    "win_rate_60": 0,
+    "avg_ret_15": -0.0008,
+    "avg_ret_60": -0.0221,
+    "avg_max_up": 0.0067,
+    "avg_max_down": -0.0477,
+    "win_rate_60": 0.5,
     "hit_10pct_rate": 0
    },
    {
-    "label": "unregistered share sale",
-    "signals": 4,
-    "traded": 2,
-    "avg_ret_15": -0.012,
-    "avg_ret_60": -0.0141,
-    "avg_max_up": 0,
-    "avg_max_down": -0.0282,
-    "win_rate_60": 0,
-    "hit_10pct_rate": 0
-   },
-   {
-    "label": "offering",
+    "label": "shelf/registration",
     "signals": 4,
     "traded": 4,
-    "avg_ret_15": 0.0277,
-    "avg_ret_60": 0.0334,
-    "avg_max_up": 0.0988,
-    "avg_max_down": -0.0161,
-    "win_rate_60": 1,
-    "hit_10pct_rate": 0.25
+    "avg_ret_15": -0.0033,
+    "avg_ret_60": -0.004,
+    "avg_max_up": 0.031,
+    "avg_max_down": -0.02,
+    "win_rate_60": 0.5,
+    "hit_10pct_rate": 0
    },
    {
-    "label": "listing notice",
+    "label": "buyback",
     "signals": 4,
-    "traded": 2,
-    "avg_ret_15": 0.0144,
-    "avg_ret_60": -0.0837,
-    "avg_max_up": 0.0727,
-    "avg_max_down": -0.0891,
-    "win_rate_60": 0,
-    "hit_10pct_rate": 0.5
+    "traded": 0,
+    "avg_ret_15": null,
+    "avg_ret_60": null,
+    "avg_max_up": null,
+    "avg_max_down": null,
+    "win_rate_60": null,
+    "hit_10pct_rate": null
    },
    {
     "label": "8-K 2.02",
@@ -2066,6 +1332,17 @@
     "avg_max_up": 0.002,
     "avg_max_down": -0.004,
     "win_rate_60": 0.5,
+    "hit_10pct_rate": 0
+   },
+   {
+    "label": "8-K 2.01",
+    "signals": 4,
+    "traded": 1,
+    "avg_ret_15": 0.0156,
+    "avg_ret_60": 0.0121,
+    "avg_max_up": 0.0156,
+    "avg_max_down": -0.0003,
+    "win_rate_60": 1,
     "hit_10pct_rate": 0
    },
    {
@@ -2091,15 +1368,15 @@
     "hit_10pct_rate": 0
    },
    {
-    "label": "buyback",
+    "label": "earnings",
     "signals": 3,
-    "traded": 0,
-    "avg_ret_15": null,
-    "avg_ret_60": null,
-    "avg_max_up": null,
-    "avg_max_down": null,
-    "win_rate_60": null,
-    "hit_10pct_rate": null
+    "traded": 3,
+    "avg_ret_15": 0.0035,
+    "avg_ret_60": 0.0024,
+    "avg_max_up": 0.0184,
+    "avg_max_down": -0.0075,
+    "win_rate_60": 0.667,
+    "hit_10pct_rate": 0
    },
    {
     "label": "tender offer",
@@ -2124,13 +1401,13 @@
     "hit_10pct_rate": 0
    },
    {
-    "label": "earnings",
+    "label": "earnings-date",
     "signals": 2,
-    "traded": 2,
-    "avg_ret_15": 0.0086,
-    "avg_ret_60": 0.0112,
-    "avg_max_up": 0.0268,
-    "avg_max_down": -0.0019,
+    "traded": 1,
+    "avg_ret_15": 0.0043,
+    "avg_ret_60": 0.0043,
+    "avg_max_up": 0.0043,
+    "avg_max_down": -0.0003,
     "win_rate_60": 1,
     "hit_10pct_rate": 0
    },
@@ -2146,35 +1423,13 @@
     "hit_10pct_rate": 0
    },
    {
-    "label": "8-K 5.07",
+    "label": "8-K 1.02",
     "signals": 2,
-    "traded": 0,
-    "avg_ret_15": null,
-    "avg_ret_60": null,
-    "avg_max_up": null,
-    "avg_max_down": null,
-    "win_rate_60": null,
-    "hit_10pct_rate": null
-   },
-   {
-    "label": "8-K 2.01",
-    "signals": 2,
-    "traded": 0,
-    "avg_ret_15": null,
-    "avg_ret_60": null,
-    "avg_max_up": null,
-    "avg_max_down": null,
-    "win_rate_60": null,
-    "hit_10pct_rate": null
-   },
-   {
-    "label": "shelf/registration",
-    "signals": 1,
     "traded": 1,
     "avg_ret_15": 0,
-    "avg_ret_60": -0.0163,
+    "avg_ret_60": -0.0089,
     "avg_max_up": 0,
-    "avg_max_down": -0.0163,
+    "avg_max_down": -0.0089,
     "win_rate_60": 0,
     "hit_10pct_rate": 0
    },
@@ -2212,17 +1467,6 @@
     "hit_10pct_rate": 0
    },
    {
-    "label": "earnings-date",
-    "signals": 1,
-    "traded": 1,
-    "avg_ret_15": 0.0043,
-    "avg_ret_60": 0.0043,
-    "avg_max_up": 0.0043,
-    "avg_max_down": -0.0003,
-    "win_rate_60": 1,
-    "hit_10pct_rate": 0
-   },
-   {
     "label": "contract-award",
     "signals": 1,
     "traded": 1,
@@ -2234,29 +1478,18 @@
     "hit_10pct_rate": 0
    },
    {
-    "label": "charter change (reverse split?)",
+    "label": "8-K 2.05",
     "signals": 1,
     "traded": 1,
-    "avg_ret_15": -0.0108,
-    "avg_ret_60": -0.0215,
-    "avg_max_up": 0.0108,
-    "avg_max_down": -0.043,
-    "win_rate_60": 0,
+    "avg_ret_15": -0.0305,
+    "avg_ret_60": 0.0615,
+    "avg_max_up": 0.0615,
+    "avg_max_down": -0.0308,
+    "win_rate_60": 1,
     "hit_10pct_rate": 0
    },
    {
-    "label": "8-K 3.03",
-    "signals": 1,
-    "traded": 1,
-    "avg_ret_15": -0.0108,
-    "avg_ret_60": -0.0215,
-    "avg_max_up": 0.0108,
-    "avg_max_down": -0.043,
-    "win_rate_60": 0,
-    "hit_10pct_rate": 0
-   },
-   {
-    "label": "8-K 2.03",
+    "label": "8-K 2.04",
     "signals": 1,
     "traded": 0,
     "avg_ret_15": null,
@@ -2265,47 +1498,348 @@
     "avg_max_down": null,
     "win_rate_60": null,
     "hit_10pct_rate": null
-   },
-   {
-    "label": "8-K 1.02",
-    "signals": 1,
-    "traded": 1,
-    "avg_ret_15": 0,
-    "avg_ret_60": -0.0089,
-    "avg_max_up": 0,
-    "avg_max_down": -0.0089,
-    "win_rate_60": 0,
-    "hit_10pct_rate": 0
    }
   ],
-  "daily_by_label": [],
+  "daily_by_label": [
+   {
+    "label": "other news",
+    "size": "large",
+    "signals": 15,
+    "avg_ret_day": 0.0464,
+    "avg_ret_next": -0.0201,
+    "avg_ret_2d": 0.0243,
+    "win_rate_day": 0.733,
+    "win_rate_next": 0.4
+   },
+   {
+    "label": "other news",
+    "size": "small",
+    "signals": 5,
+    "avg_ret_day": 0.0291,
+    "avg_ret_next": -0.0244,
+    "avg_ret_2d": 0.0072,
+    "win_rate_day": 0.6,
+    "win_rate_next": 0.2
+   },
+   {
+    "label": "other news",
+    "size": "unknown",
+    "signals": 5,
+    "avg_ret_day": -0.0023,
+    "avg_ret_next": 0.0199,
+    "avg_ret_2d": 0.0176,
+    "win_rate_day": 0.6,
+    "win_rate_next": 1
+   },
+   {
+    "label": "legal",
+    "size": "unknown",
+    "signals": 4,
+    "avg_ret_day": -0.0106,
+    "avg_ret_next": -0.0411,
+    "avg_ret_2d": -0.0508,
+    "win_rate_day": 0.5,
+    "win_rate_next": 0
+   },
+   {
+    "label": "mover 25%",
+    "size": "small",
+    "signals": 4,
+    "avg_ret_day": 0.3242,
+    "avg_ret_next": 0.004,
+    "avg_ret_2d": 0.3297,
+    "win_rate_day": 1,
+    "win_rate_next": 0.25
+   },
+   {
+    "label": "mover 25%",
+    "size": "unknown",
+    "signals": 4,
+    "avg_ret_day": 0.3802,
+    "avg_ret_next": -0.1665,
+    "avg_ret_2d": 0.1496,
+    "win_rate_day": 1,
+    "win_rate_next": 0
+   },
+   {
+    "label": "partnership",
+    "size": "large",
+    "signals": 4,
+    "avg_ret_day": 0.0019,
+    "avg_ret_next": -0.0097,
+    "avg_ret_2d": -0.0081,
+    "win_rate_day": 0.5,
+    "win_rate_next": 0.5
+   },
+   {
+    "label": "sec-6k",
+    "size": "unknown",
+    "signals": 4,
+    "avg_ret_day": -0.0006,
+    "avg_ret_next": -0.0037,
+    "avg_ret_2d": -0.0044,
+    "win_rate_day": 0.25,
+    "win_rate_next": 0.5
+   },
+   {
+    "label": "mover 50%",
+    "size": "small",
+    "signals": 3,
+    "avg_ret_day": 0.807,
+    "avg_ret_next": -0.1329,
+    "avg_ret_2d": 0.5907,
+    "win_rate_day": 1,
+    "win_rate_next": 0
+   },
+   {
+    "label": "earnings",
+    "size": "unknown",
+    "signals": 2,
+    "avg_ret_day": -0.1555,
+    "avg_ret_next": -0.034,
+    "avg_ret_2d": -0.1812,
+    "win_rate_day": 0,
+    "win_rate_next": 0.5
+   },
+   {
+    "label": "insider sell",
+    "size": "large",
+    "signals": 2,
+    "avg_ret_day": 0.0089,
+    "avg_ret_next": -0.0079,
+    "avg_ret_2d": 0.0006,
+    "win_rate_day": 0.5,
+    "win_rate_next": 0.5
+   },
+   {
+    "label": "mover 100%",
+    "size": "small",
+    "signals": 2,
+    "avg_ret_day": 3.0035,
+    "avg_ret_next": -0.2977,
+    "avg_ret_2d": 1.4941,
+    "win_rate_day": 1,
+    "win_rate_next": 0
+   },
+   {
+    "label": "mover 100%",
+    "size": "unknown",
+    "signals": 2,
+    "avg_ret_day": 1.343,
+    "avg_ret_next": 0.3183,
+    "avg_ret_2d": 2.0501,
+    "win_rate_day": 1,
+    "win_rate_next": 0.5
+   },
+   {
+    "label": "buyback",
+    "size": "large",
+    "signals": 1,
+    "avg_ret_day": 0.0525,
+    "avg_ret_next": -0.0496,
+    "avg_ret_2d": 0.0004,
+    "win_rate_day": 1,
+    "win_rate_next": 0
+   },
+   {
+    "label": "earnings",
+    "size": "small",
+    "signals": 1,
+    "avg_ret_day": -0.3601,
+    "avg_ret_next": 0.2027,
+    "avg_ret_2d": -0.2304,
+    "win_rate_day": 0,
+    "win_rate_next": 1
+   },
+   {
+    "label": "insider buy",
+    "size": "large",
+    "signals": 1,
+    "avg_ret_day": -0.0121,
+    "avg_ret_next": -0.004,
+    "avg_ret_2d": -0.0161,
+    "win_rate_day": 0,
+    "win_rate_next": 0
+   },
+   {
+    "label": "insider sell",
+    "size": "small",
+    "signals": 1,
+    "avg_ret_day": -0.0261,
+    "avg_ret_next": -0.0051,
+    "avg_ret_2d": -0.031,
+    "win_rate_day": 0,
+    "win_rate_next": 0
+   },
+   {
+    "label": "legal",
+    "size": "large",
+    "signals": 1,
+    "avg_ret_day": 0.035,
+    "avg_ret_next": -0.0851,
+    "avg_ret_2d": -0.053,
+    "win_rate_day": 1,
+    "win_rate_next": 0
+   },
+   {
+    "label": "listing notice",
+    "size": "small",
+    "signals": 1,
+    "avg_ret_day": -0.0675,
+    "avg_ret_next": -0.0332,
+    "avg_ret_2d": -0.0984,
+    "win_rate_day": 0,
+    "win_rate_next": 0
+   },
+   {
+    "label": "mover 50%",
+    "size": "unknown",
+    "signals": 1,
+    "avg_ret_day": 1.4595,
+    "avg_ret_next": -0.013,
+    "avg_ret_2d": 1.4276,
+    "win_rate_day": 1,
+    "win_rate_next": 0
+   },
+   {
+    "label": "offering",
+    "size": "large",
+    "signals": 1,
+    "avg_ret_day": 0.0012,
+    "avg_ret_next": 0.025,
+    "avg_ret_2d": 0.0262,
+    "win_rate_day": 1,
+    "win_rate_next": 1
+   },
+   {
+    "label": "sec-8k",
+    "size": "small",
+    "signals": 1,
+    "avg_ret_day": -0.0675,
+    "avg_ret_next": -0.0332,
+    "avg_ret_2d": -0.0984,
+    "win_rate_day": 0,
+    "win_rate_next": 0
+   },
+   {
+    "label": "shelf/registration",
+    "size": "small",
+    "signals": 1,
+    "avg_ret_day": -0.0569,
+    "avg_ret_next": -0.007,
+    "avg_ret_2d": -0.0635,
+    "win_rate_day": 0,
+    "win_rate_next": 0
+   },
+   {
+    "label": "small insider buy",
+    "size": "small",
+    "signals": 1,
+    "avg_ret_day": -0.0058,
+    "avg_ret_next": -0.0088,
+    "avg_ret_2d": -0.0146,
+    "win_rate_day": 0,
+    "win_rate_next": 0
+   },
+   {
+    "label": "tender offer",
+    "size": "small",
+    "signals": 1,
+    "avg_ret_day": 0,
+    "avg_ret_next": 0.0037,
+    "avg_ret_2d": 0.0037,
+    "win_rate_day": 0,
+    "win_rate_next": 1
+   }
+  ],
   "by_trust": [
    {
     "trust": "high",
-    "signals": 132,
-    "traded": 91,
-    "avg_ret_15": 0.0066,
-    "avg_ret_60": 0.0455,
-    "avg_max_up": 0.1105,
-    "avg_max_down": -0.0449,
-    "win_rate_60": 0.418,
-    "hit_10pct_rate": 0.253
+    "signals": 290,
+    "traded": 141,
+    "avg_ret_15": 0.0009,
+    "avg_ret_60": 0.025,
+    "avg_max_up": 0.0804,
+    "avg_max_down": -0.0436,
+    "win_rate_60": 0.44,
+    "hit_10pct_rate": 0.17
    },
    {
     "trust": "medium",
-    "signals": 98,
-    "traded": 54,
-    "avg_ret_15": -0.002,
-    "avg_ret_60": -0.0071,
-    "avg_max_up": 0.0415,
-    "avg_max_down": -0.0331,
-    "win_rate_60": 0.481,
-    "hit_10pct_rate": 0.093
+    "signals": 153,
+    "traded": 79,
+    "avg_ret_15": -0.0098,
+    "avg_ret_60": -0.013,
+    "avg_max_up": 0.0334,
+    "avg_max_down": -0.0378,
+    "win_rate_60": 0.405,
+    "hit_10pct_rate": 0.076
    }
   ],
-  "daily_by_trust": []
+  "daily_by_trust": [
+   {
+    "trust": "medium",
+    "size": "large",
+    "signals": 22,
+    "avg_ret_day": 0.036,
+    "avg_ret_next": -0.0204,
+    "avg_ret_2d": 0.0139,
+    "win_rate_day": 0.727,
+    "win_rate_next": 0.409
+   },
+   {
+    "trust": "high",
+    "size": "small",
+    "signals": 15,
+    "avg_ret_day": 0.6334,
+    "avg_ret_next": -0.0708,
+    "avg_ret_2d": 0.3851,
+    "win_rate_day": 0.6,
+    "win_rate_next": 0.133
+   },
+   {
+    "trust": "high",
+    "size": "unknown",
+    "signals": 11,
+    "avg_ret_day": 0.5149,
+    "avg_ret_next": -0.0052,
+    "avg_ret_2d": 0.5553,
+    "win_rate_day": 0.727,
+    "win_rate_next": 0.273
+   },
+   {
+    "trust": "medium",
+    "size": "unknown",
+    "signals": 11,
+    "avg_ret_day": -0.0332,
+    "avg_ret_next": -0.0121,
+    "avg_ret_2d": -0.0434,
+    "win_rate_day": 0.455,
+    "win_rate_next": 0.545
+   },
+   {
+    "trust": "medium",
+    "size": "small",
+    "signals": 6,
+    "avg_ret_day": -0.0358,
+    "avg_ret_next": 0.0134,
+    "avg_ret_2d": -0.0324,
+    "win_rate_day": 0.5,
+    "win_rate_next": 0.333
+   },
+   {
+    "trust": "high",
+    "size": "large",
+    "signals": 3,
+    "avg_ret_day": 0.0019,
+    "avg_ret_next": -0.0066,
+    "avg_ret_2d": -0.0049,
+    "win_rate_day": 0.333,
+    "win_rate_next": 0.333
+   }
+  ]
  },
- "outcomes_at": "2026-12-04T19:02:21.095524+00:00",
+ "outcomes_at": "2026-12-07T14:02:14.769417+00:00",
  "earnings": {
   "complete": true,
   "items": [
@@ -2316,7 +1850,9 @@
     "source": "calendar-earnings",
     "title": "AZO earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "bmo",
+    "confirmed": false
    },
    {
     "ticker": "CASY",
@@ -2325,7 +1861,9 @@
     "source": "calendar-earnings",
     "title": "CASY earnings (period ending 2026-10-31)",
     "first_seen_at": "2026-12-03T21:44:25.098Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
    },
    {
     "ticker": "LULU",
@@ -2334,7 +1872,9 @@
     "source": "calendar-earnings",
     "title": "LULU earnings (period ending 2026-10-31)",
     "first_seen_at": "2026-12-03T21:44:25.098Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
    },
    {
     "ticker": "ADBE",
@@ -2343,7 +1883,9 @@
     "source": "calendar-earnings",
     "title": "ADBE earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-03T21:44:25.098Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
    },
    {
     "ticker": "AVGO",
@@ -2352,7 +1894,9 @@
     "source": "calendar-earnings",
     "title": "AVGO earnings (period ending 2026-10-31)",
     "first_seen_at": "2026-12-03T21:44:25.098Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
    },
    {
     "ticker": "CIEN",
@@ -2361,7 +1905,9 @@
     "source": "calendar-earnings",
     "title": "CIEN earnings (period ending 2026-10-31)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "bmo",
+    "confirmed": false
    },
    {
     "ticker": "COST",
@@ -2370,7 +1916,42 @@
     "source": "calendar-earnings",
     "title": "COST earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-03T21:44:25.098Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
+   },
+   {
+    "ticker": "LEN",
+    "date": "2026-12-15",
+    "time_of_day": "unknown",
+    "source": "calendar-earnings",
+    "title": "LEN earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-05T11:30:26.219Z",
+    "last_seen_at": "2026-12-05T11:30:26.219Z",
+    "when": "unknown",
+    "confirmed": false
+   },
+   {
+    "ticker": "JBL",
+    "date": "2026-12-16",
+    "time_of_day": "unknown",
+    "source": "calendar-earnings",
+    "title": "JBL earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-05T11:30:26.219Z",
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "unknown",
+    "confirmed": false
+   },
+   {
+    "ticker": "LEN",
+    "date": "2026-12-16",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "LEN earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-06T11:30:26.247Z",
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
    },
    {
     "ticker": "ACN",
@@ -2379,7 +1960,9 @@
     "source": "calendar-earnings",
     "title": "ACN earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "bmo",
+    "confirmed": false
    },
    {
     "ticker": "CTAS",
@@ -2388,7 +1971,31 @@
     "source": "calendar-earnings",
     "title": "CTAS earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-03T21:44:25.098Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "unknown",
+    "confirmed": false
+   },
+   {
+    "ticker": "FDS",
+    "date": "2026-12-17",
+    "time_of_day": "bmo",
+    "source": "calendar-earnings",
+    "title": "FDS earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-05T11:30:26.219Z",
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "bmo",
+    "confirmed": false
+   },
+   {
+    "ticker": "GIS",
+    "date": "2026-12-17",
+    "time_of_day": "bmo",
+    "source": "calendar-earnings",
+    "title": "GIS earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-05T11:30:26.219Z",
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "bmo",
+    "confirmed": false
    },
    {
     "ticker": "CCL",
@@ -2397,7 +2004,9 @@
     "source": "calendar-earnings",
     "title": "CCL earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "unknown",
+    "confirmed": false
    },
    {
     "ticker": "DRI",
@@ -2406,7 +2015,9 @@
     "source": "calendar-earnings",
     "title": "DRI earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "bmo",
+    "confirmed": false
    },
    {
     "ticker": "SNPS",
@@ -2415,7 +2026,20 @@
     "source": "calendar-earnings",
     "title": "SNPS earnings (period ending 2026-10-31)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
+   },
+   {
+    "ticker": "ORCL",
+    "date": "2026-12-14",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "ORCL earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-05T11:30:26.219Z",
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
    },
    {
     "ticker": "NDSN",
@@ -2424,7 +2048,9 @@
     "source": "calendar-earnings",
     "title": "NDSN earnings (period ending 2026-10-31)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
    },
    {
     "ticker": "MU",
@@ -2433,7 +2059,20 @@
     "source": "calendar-earnings",
     "title": "MU earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
+   },
+   {
+    "ticker": "NKE",
+    "date": "2026-12-17",
+    "time_of_day": "amc",
+    "source": "calendar-earnings",
+    "title": "NKE earnings (period ending 2026-11-30)",
+    "first_seen_at": "2026-12-05T11:30:26.219Z",
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "amc",
+    "confirmed": false
    },
    {
     "ticker": "PAYX",
@@ -2442,14 +2081,1590 @@
     "source": "calendar-earnings",
     "title": "PAYX earnings (period ending 2026-11-30)",
     "first_seen_at": "2026-12-04T11:30:26.303Z",
-    "last_seen_at": "2026-12-04T11:30:26.303Z"
+    "last_seen_at": "2026-12-07T13:00:26.290Z",
+    "when": "unknown",
+    "confirmed": false
    }
   ],
   "days": 14,
-  "calendar_last_ok_at": "2026-12-04T11:30:26.303Z"
+  "calendar_last_ok_at": "2026-12-07T13:00:26.290Z"
  },
- "earnings_at": "2026-12-04T19:02:21.095524+00:00",
- "new_signals": 195,
+ "earnings_at": "2026-12-07T14:02:14.769417+00:00",
+ "corporate_actions": {
+  "generated_at": "2026-12-07T14:02:20.528Z",
+  "days_ahead": 30,
+  "days_back": 14,
+  "count": 76,
+  "items": [
+   {
+    "ticker": "OCS",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T13:52:00.000Z",
+    "title": "Oculis Announces Sale of $50 Million of Shares to TCGX Through its At-the-Market (ATM) Facility",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/OCS/oculis-announces-sale-of-50-million-of-shares-to-tcgx-through-its-at-6x39rod5xc8x.html"
+   },
+   {
+    "ticker": "CABR",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T13:00:34.000Z",
+    "title": "CABR 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2020737/000149315226055516/0001493152-26-055516-index.htm"
+   },
+   {
+    "ticker": "CRWV",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T13:37:00.000Z",
+    "title": "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/CRWV/core-weave-announces-the-pricing-of-a-3-0-billion-equity-zw6pqeb3mwlk.html"
+   },
+   {
+    "ticker": "MWH",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T13:22:00.000Z",
+    "title": "SOLV Energy Announces Launch of Public Offering of Class A Common Stock",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/MWH/solv-energy-announces-launch-of-public-offering-of-class-a-common-fbe89dg92vzp.html"
+   },
+   {
+    "ticker": "CABR",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T13:00:00.000Z",
+    "title": "Caring Brands Inc. (Nasdaq: CABR) Regains Compliance with Nasdaq Stockholders\u2019 Equity Requirement and Receives Approval for Continued Listing",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/CABR/caring-brands-inc-nasdaq-cabr-regains-compliance-with-nasdaq-ia2mquk1ubn5.html"
+   },
+   {
+    "ticker": "CTOR",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T13:00:00.000Z",
+    "title": "Citius Oncology Announces $7.0 Million in Concurrent Registered Direct Offering Priced At-The-Market Under Nasdaq Rules and Amended Credit Facility",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/CTOR/citius-oncology-announces-7-0-million-in-concurrent-registered-v5tkc9y6mpzq.html"
+   },
+   {
+    "ticker": "ARXS",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T12:45:00.000Z",
+    "title": "Arxis Launches Public Offering",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/ARXS/arxis-launches-public-2p9cg26rqp2u.html"
+   },
+   {
+    "ticker": "AZIO",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T12:00:12.000Z",
+    "title": "AZIO 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1563568/000143774926038976/0001437749-26-038976-index.htm"
+   },
+   {
+    "ticker": "CRL",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T12:01:00.000Z",
+    "title": "Charles River Laboratories Announces Proposed Convertible Senior Notes Offering",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/CRL/charles-river-laboratories-announces-proposed-convertible-senior-cx9j3qh13mhr.html"
+   },
+   {
+    "ticker": "BKV",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T12:05:00.000Z",
+    "title": "BKV Corporation Announces Launch of Public Offering of Common Stock",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/BKV/bkv-corporation-announces-launch-of-public-offering-of-common-dzx8yaavj0tj.html"
+   },
+   {
+    "ticker": "GDDY",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T11:43:00.000Z",
+    "title": "GoDaddy Announces Proposed Convertible Senior Notes Offering",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/GDDY/go-daddy-announces-proposed-convertible-senior-notes-2kqdb6lxn0qz.html"
+   },
+   {
+    "ticker": "CAPN",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T11:05:21.000Z",
+    "title": "CAPN 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2024203/000149315226055485/0001493152-26-055485-index.htm"
+   },
+   {
+    "ticker": "BRAG",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T11:00:00.000Z",
+    "title": "Bragg Gaming Group Publishes Shareholder Q&A on Nasdaq Delisting",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/BRAG/bragg-gaming-group-publishes-shareholder-q-a-on-nasdaq-you3tkq0rwrn.html"
+   },
+   {
+    "ticker": "FRVO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T09:00:00.000Z",
+    "title": "Kaplan Fox Reminds Investors of a Securities Class Action Against Fervo Energy Company (FRVO) - Deadline is January 19, 2027",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327462/Kaplan-Fox-Reminds-Investors-of-a-Securities-Class-Action-Against-Fervo-Energy-Company-FRVO-Deadline-is-January-19-2027"
+   },
+   {
+    "ticker": "GOF",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T01:13:00.000Z",
+    "title": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Guggenheim Strategic Opportunities Fund Investors to Secure Counsel Before Important Deadline in Securities Class Action - GOF",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327444/ROSEN-SKILLED-INVESTOR-COUNSEL-Encourages-Guggenheim-Strategic-Opportunities-Fund-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-GOF"
+   },
+   {
+    "ticker": "CVM",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-06T23:56:00.000Z",
+    "title": "CEL-SCI Announces Pricing of Public Offering",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/CVM/cel-sci-announces-pricing-of-public-ybzb8mhuyovt.html"
+   },
+   {
+    "ticker": "FRVO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-06T18:24:00.000Z",
+    "title": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages Fervo Energy Company Investors to Secure Counsel Before Important Deadline in Securities Class Action - FRVO",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327261/ROSEN-TOP-RANKED-GLOBAL-COUNSEL-Encourages-Fervo-Energy-Company-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-FRVO"
+   },
+   {
+    "ticker": "GOF",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-06T18:00:00.000Z",
+    "title": "INVESTOR ALERT: Guggenheim Strategic Opportunities Fund (GOF) Investors with Substantial Losses May Seek to Lead the Guggenheim Class Action Lawsuit - RGRD Law",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327387/INVESTOR-ALERT-Guggenheim-Strategic-Opportunities-Fund-GOF-Investors-with-Substantial-Losses-May-Seek-to-Lead-the-Guggenheim-Class-Action-Lawsuit-RGRD-Law"
+   },
+   {
+    "ticker": "SHPH",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:00.000Z",
+    "title": "Shuttle Pharmaceuticals Holdings, Inc. Announces Receipt of Nasdaq Noncompliance Letter",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/SHPH/shuttle-pharmaceuticals-holdings-inc-announces-receipt-of-nasdaq-pqh302186bes.html"
+   },
+   {
+    "ticker": "GOF",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-06T13:42:00.000Z",
+    "title": "GOF DEADLINE ALERT: Faruqi & Faruqi, LLP Reminds Guggenheim Strategic Opportunities Fund (GOF) Investors of Securities Class Action Lawsuit Deadline on January 25, 2027",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327333/GOF-DEADLINE-ALERT-Faruqi-Faruqi-LLP-Reminds-Guggenheim-Strategic-Opportunities-Fund-GOF-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-25-2027"
+   },
+   {
+    "ticker": "MAGH",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-06T12:58:00.000Z",
+    "title": "MAGH DEADLINE ALERT: Faruqi & Faruqi, LLP Reminds Magnitude International Limited (MAGH) Investors of Securities Class Action Lawsuit Deadline on February 2, 2027",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327379/MAGH-DEADLINE-ALERT-Faruqi-Faruqi-LLP-Reminds-Magnitude-International-Limited-MAGH-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-February-2-2027"
+   },
+   {
+    "ticker": "FRVO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-06T11:53:00.000Z",
+    "title": "FRVO DEADLINE ALERT: Faruqi & Faruqi, LLP Reminds Fervo Energy (FRVO) Investors of Securities Class Action Lawsuit Deadline on January 19, 2027",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327326/FRVO-DEADLINE-ALERT-Faruqi-Faruqi-LLP-Reminds-Fervo-Energy-FRVO-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-19-2027"
+   },
+   {
+    "ticker": "INV",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T22:24:51.000Z",
+    "title": "INV 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2001557/000200155726000211/0002001557-26-000211-index.htm"
+   },
+   {
+    "ticker": "SKYX",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T22:15:21.000Z",
+    "title": "SKYX 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1598981/000149315226055451/0001493152-26-055451-index.htm"
+   },
+   {
+    "ticker": "GOF",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-06T01:13:00.000Z",
+    "title": "ROSEN, RECOGNIZED INVESTOR RIGHTS COUNSEL, Encourages Guggenheim Strategic Opportunities Fund Investors to Secure Counsel Before Important Deadline in Securities Class Action - GOF",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327406/ROSEN-RECOGNIZED-INVESTOR-RIGHTS-COUNSEL-Encourages-Guggenheim-Strategic-Opportunities-Fund-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-GOF"
+   },
+   {
+    "ticker": "AIRE",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T22:00:23.000Z",
+    "title": "AIRE 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1859199/000121390026126938/0001213900-26-126938-index.htm"
+   },
+   {
+    "ticker": "FLL",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:51:47.000Z",
+    "title": "FLL 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/891482/000089148226000053/0000891482-26-000053-index.htm"
+   },
+   {
+    "ticker": "WKSP",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:42:19.000Z",
+    "title": "WKSP 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926038945/0001437749-26-038945-index.htm"
+   },
+   {
+    "ticker": "NMTC",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:45:23.000Z",
+    "title": "NMTC 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1500198/000121390026126922/0001213900-26-126922-index.htm"
+   },
+   {
+    "ticker": "GROV",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:32:55.000Z",
+    "title": "GROV 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1841761/000184176126000131/0001841761-26-000131-index.htm"
+   },
+   {
+    "ticker": "SHPH",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:30.000Z",
+    "title": "SHPH 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1757499/000149315226055421/0001493152-26-055421-index.htm"
+   },
+   {
+    "ticker": "BCDA",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:17.000Z",
+    "title": "BCDA 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/925741/000143774926038937/0001437749-26-038937-index.htm"
+   },
+   {
+    "ticker": "FFAI",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:39.000Z",
+    "title": "FFAI 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1805521/000121390026126904/0001213900-26-126904-index.htm"
+   },
+   {
+    "ticker": "WETH",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:19.000Z",
+    "title": "WETH 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1826660/000121390026126901/0001213900-26-126901-index.htm"
+   },
+   {
+    "ticker": "FTCI",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:14.000Z",
+    "title": "FTCI 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1828161/000119312526488410/0001193125-26-488410-index.htm"
+   },
+   {
+    "ticker": "GUTS",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:14.000Z",
+    "title": "GUTS 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1572616/000119312526488409/0001193125-26-488409-index.htm"
+   },
+   {
+    "ticker": "FRVO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-05T18:23:00.000Z",
+    "title": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Fervo Energy Company Investors to Secure Counsel Before Important Deadline in Securities Class Action - FRVO",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327260/ROSEN-TRUSTED-INVESTOR-COUNSEL-Encourages-Fervo-Energy-Company-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-FRVO"
+   },
+   {
+    "ticker": "CNTY",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:15:39.000Z",
+    "title": "CNTY 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/911147/000091114726000061/0000911147-26-000061-index.htm"
+   },
+   {
+    "ticker": "FTHM",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:05:35.000Z",
+    "title": "FTHM 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1753162/000143774926038929/0001437749-26-038929-index.htm"
+   },
+   {
+    "ticker": "ASPC",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:05:19.000Z",
+    "title": "ASPC 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1890361/000121390026126874/0001213900-26-126874-index.htm"
+   },
+   {
+    "ticker": "EFTY",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T13:00:23.000Z",
+    "title": "EFTY 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2058349/000121390026126662/0001213900-26-126662-index.htm"
+   },
+   {
+    "ticker": "QNTM",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-05T01:44:00.000Z",
+    "title": "Quantum BioPharma Announces Private Placement of Secured Convertible Debenture Units for Gross Proceeds of up to US$3 Million and Closing of Initial Tranche",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/QNTM/quantum-bio-pharma-announces-private-placement-of-secured-8i6bkwkhm2dm.html"
+   },
+   {
+    "ticker": "WQEY",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T22:45:00.000Z",
+    "title": "WISeQey Announces At-the-Market Offering Agreement for up to US$17 Million",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/WQEY/wi-se-qey-announces-at-the-market-offering-agreement-for-up-to-us-17-wfk6rqyusrgo.html"
+   },
+   {
+    "ticker": "GLDG",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T22:20:00.000Z",
+    "title": "GoldMining Announces Renewed At-the-Market Equity Program",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/GLDG/gold-mining-announces-renewed-at-the-market-equity-t5jvesza69ms.html"
+   },
+   {
+    "ticker": "BRAG",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T22:02:00.000Z",
+    "title": "Bragg Gaming Group Announces Intention to Voluntarily Delist its Common Shares from Nasdaq Global Select Market",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/BRAG/bragg-gaming-group-announces-intention-to-voluntarily-delist-its-i66rmup6ym2x.html"
+   },
+   {
+    "ticker": "NYXH",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:00.000Z",
+    "title": "Nyxoah Receives NASDAQ Notification Regarding Minimum Bid Price Deficiency",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/NYXH/nyxoah-receives-nasdaq-notification-regarding-minimum-bid-price-ubrt7fpd4z19.html"
+   },
+   {
+    "ticker": "FFAI",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:00.000Z",
+    "title": "Faraday Future Receives Nasdaq Delisting Determination; Intends to Request Hearing as It Stays Focused on Advancing Its Three Strategic Pillars",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/FFAI/faraday-future-receives-nasdaq-delisting-determination-intends-to-wgccduy9eur0.html"
+   },
+   {
+    "ticker": "SHPH",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:30:00.000Z",
+    "title": "Shuttle Pharmaceuticals Holdings, Inc. Announces Receipt of Nasdaq Noncompliance Letter",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327365/Shuttle-Pharmaceuticals-Holdings-Inc.-Announces-Receipt-of-Nasdaq-Noncompliance-Letter"
+   },
+   {
+    "ticker": "CBIO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T21:01:00.000Z",
+    "title": "Crescent Biopharma Announces Closing of $287.5 Million Public Offering of Ordinary Shares, Including Full Exercise of Underwriters\u2019 Option to Purchase Additional Shares",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/CBIO/crescent-biopharma-announces-closing-of-287-5-million-public-goiimpc41xoj.html"
+   },
+   {
+    "ticker": "GOVX",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T20:49:00.000Z",
+    "title": "GeoVax Announces Pricing of Upsized $5.92 Million Underwritten Public Offering",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327374/GeoVax-Announces-Pricing-of-Upsized-5.92-Million-Underwritten-Public-Offering"
+   },
+   {
+    "ticker": "FRVO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T18:22:00.000Z",
+    "title": "ROSEN, NATIONAL TRIAL COUNSEL, Encourages Fervo Energy Company Investors to Secure Counsel Before Important Deadline in Securities Class Action - FRVO",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327259/ROSEN-NATIONAL-TRIAL-COUNSEL-Encourages-Fervo-Energy-Company-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-FRVO"
+   },
+   {
+    "ticker": "BFLR",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T22:15:12.000Z",
+    "title": "BFLR 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1602409/000149315226055288/0001493152-26-055288-index.htm"
+   },
+   {
+    "ticker": "FRVO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T17:00:00.000Z",
+    "title": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Fervo Energy Company (FRVO) - Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/325572/SHAREHOLDER-ALERT-Bronstein-Gewirtz-Grossman-LLC-Announces-Class-Action-Against-Fervo-Energy-Company-FRVO-Investors-Who-Suffered-Losses-Are-Encouraged-to-Contact-the-Firm"
+   },
+   {
+    "ticker": "VHUB",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T22:00:16.000Z",
+    "title": "VHUB 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1972234/000121390026126506/0001213900-26-126506-index.htm"
+   },
+   {
+    "ticker": "RETO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T14:15:00.000Z",
+    "title": "ReTo Eco-Solutions, Inc. Announces Pricing of $10 Million Registered Direct Offering",
+    "source": "press-release",
+    "source_url": "https://www.prnewswire.com/news-releases/reto-eco-solutions-inc-announces-pricing-of-10-million-registered-direct-offering-302958016.html"
+   },
+   {
+    "ticker": "AKAN",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T13:30:00.000Z",
+    "title": "Akanda Corp. Announces Pricing of $12.0 Million Underwritten Public Offering of Series A Convertible Voting Preferred Shares",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327216/Akanda-Corp.-Announces-Pricing-of-12.0-Million-Underwritten-Public-Offering-of-Series-A-Convertible-Voting-Preferred-Shares"
+   },
+   {
+    "ticker": "EFTY",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T13:00:00.000Z",
+    "title": "Etoiles Capital Group Co., Ltd. Announces Receipt of Delisting Notice from Nasdaq",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/EFTY/etoiles-capital-group-co-ltd-announces-receipt-of-delisting-notice-pdz0gvyu23kk.html"
+   },
+   {
+    "ticker": "OFAL",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T13:00:00.000Z",
+    "title": "OFA Group Regains Compliance with Nasdaq Minimum Bid Price Requirement",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/OFAL/ofa-group-regains-compliance-with-nasdaq-minimum-bid-price-93i2vel9jc49.html"
+   },
+   {
+    "ticker": "GUER",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T13:00:00.000Z",
+    "title": "Guerrilla RF Announces Pricing of Public Offering of Common Stock",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/GUER/guerrilla-rf-announces-pricing-of-public-offering-of-common-3491j33zbieo.html"
+   },
+   {
+    "ticker": "ZCMD",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T13:00:00.000Z",
+    "title": "Zhongchao Inc. Announces Pricing of $3 Million Registered Offering",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/ZCMD/zhongchao-inc-announces-pricing-of-3-million-registered-ueypirjmfqzb.html"
+   },
+   {
+    "ticker": "BV",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T11:47:00.000Z",
+    "title": "BrightView Announces Pricing of Secondary Offering and Share Repurchase",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/BV/bright-view-announces-pricing-of-secondary-offering-and-share-nulx1wsaagc1.html"
+   },
+   {
+    "ticker": "DFSCW",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T11:29:00.000Z",
+    "title": "DEFSEC Technologies Regains Compliance with Nasdaq Minimum Bid Price Requirement",
+    "source": "press-release",
+    "source_url": "https://www.prnewswire.com/news-releases/defsec-technologies-regains-compliance-with-nasdaq-minimum-bid-price-requirement-302957438.html"
+   },
+   {
+    "ticker": "DFSC",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T11:29:00.000Z",
+    "title": "DEFSEC Technologies Regains Compliance with Nasdaq Minimum Bid Price Requirement",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/DFSC/defsec-technologies-regains-compliance-with-nasdaq-minimum-bid-price-56a70ovtt7if.html"
+   },
+   {
+    "ticker": "FRVO",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T10:20:00.000Z",
+    "title": "Kaplan Fox Encourages Fervo Energy Company (FRVO) Investors to Contact the Firm Before the Deadline on January 19, 2027 for a Leadership Role",
+    "source": "press-release",
+    "source_url": "https://www.newsfilecorp.com/release/327176/Kaplan-Fox-Encourages-Fervo-Energy-Company-FRVO-Investors-to-Contact-the-Firm-Before-the-Deadline-on-January-19-2027-for-a-Leadership-Role"
+   },
+   {
+    "ticker": "GPMT",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T21:32:17.000Z",
+    "title": "GPMT 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1703644/000170364426000046/0001703644-26-000046-index.htm"
+   },
+   {
+    "ticker": "GLXG",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T03:42:00.000Z",
+    "title": "Receipt of Nasdaq Notification Regarding Minimum Bid Price Deficiency",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/GLXG/receipt-of-nasdaq-notification-regarding-minimum-bid-price-mj912mu9813i.html"
+   },
+   {
+    "ticker": "INGM",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T02:11:00.000Z",
+    "title": "Ingram Micro Holding Corporation Announces Pricing of Secondary Offering of Common Stock by its Principal Stockholder and a Concurrent Stock Repurchase",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/INGM/ingram-micro-holding-corporation-announces-pricing-of-secondary-61ggkh9edd0w.html"
+   },
+   {
+    "ticker": "BCTX",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-04T01:20:00.000Z",
+    "title": "BriaCell Therapeutics Announces Pricing of Public Offering",
+    "source": "press-release",
+    "source_url": "https://www.stocktitan.net/news/BCTX/bria-cell-therapeutics-announces-pricing-of-public-lokc1x583ndy.html"
+   },
+   {
+    "ticker": "FACT",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T21:15:16.000Z",
+    "title": "FACT 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2028935/000121390026126467/0001213900-26-126467-index.htm"
+   },
+   {
+    "ticker": "COPL",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T22:00:00.000Z",
+    "title": "Copley Acquisition Corp Announces Second Extension of Deadline to Complete Initial Business Combination",
+    "source": "press-release",
+    "source_url": "https://www.globenewswire.com/news-release/2026/12/03/3415306/0/en/copley-acquisition-corp-announces-second-extension-of-deadline-to-complete-initial-business-combination.html"
+   },
+   {
+    "ticker": "AFJK",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T21:05:15.000Z",
+    "title": "AFJK 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1979005/000149315226055253/0001493152-26-055253-index.htm"
+   },
+   {
+    "ticker": "BMEA",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T19:10:42.000Z",
+    "title": "BMEA 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "source": "sec-8k",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1840439/000119312526486680/0001193125-26-486680-index.htm"
+   },
+   {
+    "ticker": "LABT",
+    "action": "delisting_notice",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T16:30:00.000Z",
+    "title": "Lakewood-Amedex Biotherapeutics Announces 1-for-17.5 Reverse Stock Split to Regain Compliance with Nasdaq Minimum Bid Price Requirement",
+    "source": "press-release",
+    "source_url": "https://www.prnewswire.com/news-releases/lakewood-amedex-biotherapeutics-announces-1-for-17-5-reverse-stock-split-to-regain-compliance-with-nasdaq-minimum-bid-price-requirement-302957050.html"
+   },
+   {
+    "ticker": "ATEN",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T12:50:00.000Z",
+    "title": "A10 Networks Announces Pricing of $152.5 Million Offering of Common Stock",
+    "source": "press-release",
+    "source_url": "http://www.businesswire.com/news/home/20261203279321/en/A10-Networks-Announces-Pricing-of-152.5-Million-Offering-of-Common-Stock/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0"
+   },
+   {
+    "ticker": "REF",
+    "action": "offering",
+    "effective_date": null,
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-03T04:53:00.000Z",
+    "title": "Reformation Announces Pricing of Upsized Secondary Offering of Shares of Common Stock",
+    "source": "press-release",
+    "source_url": "https://www.prnewswire.com/news-releases/reformation-announces-pricing-of-upsized-secondary-offering-of-shares-of-common-stock-302956288.html"
+   },
+   {
+    "ticker": "TSGB",
+    "action": "ticker_change",
+    "effective_date": "2026-12-07",
+    "ratio": null,
+    "factor": null,
+    "announced_at": "2026-12-07T12:39:26.241Z",
+    "title": "TGL now trades as TSGB (Treasure Global Inc. - Common Stock)",
+    "source": "nasdaqtrader",
+    "source_url": null,
+    "old_ticker": "TGL"
+   }
+  ]
+ },
+ "corporate_actions_at": "2026-12-07T14:02:14.769417+00:00",
+ "borrow_changes": {
+  "generated_at": "2026-12-07T14:02:20.675Z",
+  "since": "2026-12-06T14:02:20.675Z",
+  "count": 60,
+  "items": [
+   {
+    "id": 5537,
+    "symbol": "BIS",
+    "kind": "delisted",
+    "at": "2026-12-07T00:51:07Z",
+    "title": "BIS: gone from IBKR's shortable list",
+    "old_fee": 18.7765,
+    "new_fee": null,
+    "old_available": 1000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T00:51:26.220Z"
+   },
+   {
+    "id": 5538,
+    "symbol": "BITX",
+    "kind": "delisted",
+    "at": "2026-12-07T00:51:07Z",
+    "title": "BITX: gone from IBKR's shortable list",
+    "old_fee": 7.5208,
+    "new_fee": null,
+    "old_available": 10000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T00:51:26.220Z"
+   },
+   {
+    "id": 5539,
+    "symbol": "FSCC",
+    "kind": "delisted",
+    "at": "2026-12-07T00:51:07Z",
+    "title": "FSCC: gone from IBKR's shortable list",
+    "old_fee": 35.0043,
+    "new_fee": null,
+    "old_available": 14,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T00:51:26.220Z"
+   },
+   {
+    "id": 5540,
+    "symbol": "FSML",
+    "kind": "delisted",
+    "at": "2026-12-07T00:51:07Z",
+    "title": "FSML: gone from IBKR's shortable list",
+    "old_fee": 84.6659,
+    "new_fee": null,
+    "old_available": 8,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T00:51:26.220Z"
+   },
+   {
+    "id": 5541,
+    "symbol": "LCAP",
+    "kind": "delisted",
+    "at": "2026-12-07T00:51:07Z",
+    "title": "LCAP: gone from IBKR's shortable list",
+    "old_fee": 0.9529,
+    "new_fee": null,
+    "old_available": 52,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T00:51:26.220Z"
+   },
+   {
+    "id": 5542,
+    "symbol": "MSTU",
+    "kind": "delisted",
+    "at": "2026-12-07T00:51:07Z",
+    "title": "MSTU: gone from IBKR's shortable list",
+    "old_fee": 13.7616,
+    "new_fee": null,
+    "old_available": 15000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T00:51:26.220Z"
+   },
+   {
+    "id": 5592,
+    "symbol": "CPRJ",
+    "kind": "delisted",
+    "at": "2026-12-07T02:28:33Z",
+    "title": "CPRJ: gone from IBKR's shortable list",
+    "old_fee": 6.9085,
+    "new_fee": null,
+    "old_available": 99,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T02:30:26.224Z"
+   },
+   {
+    "id": 5593,
+    "symbol": "KSTR",
+    "kind": "delisted",
+    "at": "2026-12-07T02:28:33Z",
+    "title": "KSTR: gone from IBKR's shortable list",
+    "old_fee": 6.4409,
+    "new_fee": null,
+    "old_available": 300,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T02:30:26.224Z"
+   },
+   {
+    "id": 5594,
+    "symbol": "QYLG",
+    "kind": "delisted",
+    "at": "2026-12-07T02:28:33Z",
+    "title": "QYLG: gone from IBKR's shortable list",
+    "old_fee": 5.7195,
+    "new_fee": null,
+    "old_available": 10000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T02:30:26.224Z"
+   },
+   {
+    "id": 5595,
+    "symbol": "RBNE",
+    "kind": "delisted",
+    "at": "2026-12-07T02:28:33Z",
+    "title": "RBNE: gone from IBKR's shortable list",
+    "old_fee": 71.8029,
+    "new_fee": null,
+    "old_available": 4000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T02:30:26.224Z"
+   },
+   {
+    "id": 5596,
+    "symbol": "TOLL",
+    "kind": "delisted",
+    "at": "2026-12-07T02:28:33Z",
+    "title": "TOLL: gone from IBKR's shortable list",
+    "old_fee": 15.4332,
+    "new_fee": null,
+    "old_available": 30,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T02:30:26.224Z"
+   },
+   {
+    "id": 5656,
+    "symbol": "AADX",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "AADX: gone from IBKR's shortable list",
+    "old_fee": 0.962,
+    "new_fee": null,
+    "old_available": 40000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5657,
+    "symbol": "ADBT",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "ADBT: gone from IBKR's shortable list",
+    "old_fee": 11.0487,
+    "new_fee": null,
+    "old_available": 450000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5658,
+    "symbol": "AGLT",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "AGLT: gone from IBKR's shortable list",
+    "old_fee": 69.793,
+    "new_fee": null,
+    "old_available": 30000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5659,
+    "symbol": "ASHR",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "ASHR: gone from IBKR's shortable list",
+    "old_fee": 12.7024,
+    "new_fee": null,
+    "old_available": 100000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5660,
+    "symbol": "AXTQ",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "AXTQ: gone from IBKR's shortable list",
+    "old_fee": 11.4305,
+    "new_fee": null,
+    "old_available": 5000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5661,
+    "symbol": "AZI",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "AZI: gone from IBKR's shortable list",
+    "old_fee": 98.1009,
+    "new_fee": null,
+    "old_available": 20000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5662,
+    "symbol": "CBRG",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "CBRG: gone from IBKR's shortable list",
+    "old_fee": 12.8532,
+    "new_fee": null,
+    "old_available": 45000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5663,
+    "symbol": "COZX",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "COZX: gone from IBKR's shortable list",
+    "old_fee": 12.2428,
+    "new_fee": null,
+    "old_available": 500,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5664,
+    "symbol": "CVLG",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "CVLG: gone from IBKR's shortable list",
+    "old_fee": 1.2195,
+    "new_fee": null,
+    "old_available": 250000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5665,
+    "symbol": "CVR",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "CVR: gone from IBKR's shortable list",
+    "old_fee": 0.4956,
+    "new_fee": null,
+    "old_available": 10000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5666,
+    "symbol": "CYH",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "CYH: gone from IBKR's shortable list",
+    "old_fee": 0.3375,
+    "new_fee": null,
+    "old_available": 4800000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5667,
+    "symbol": "EBIT",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "EBIT: gone from IBKR's shortable list",
+    "old_fee": 4.067,
+    "new_fee": null,
+    "old_available": 500,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5668,
+    "symbol": "EDGH",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "EDGH: gone from IBKR's shortable list",
+    "old_fee": 59.1178,
+    "new_fee": null,
+    "old_available": 800,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5669,
+    "symbol": "EFG",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "EFG: gone from IBKR's shortable list",
+    "old_fee": 3.2551,
+    "new_fee": null,
+    "old_available": 10000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5670,
+    "symbol": "EHGO",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "EHGO: gone from IBKR's shortable list",
+    "old_fee": 75.3345,
+    "new_fee": null,
+    "old_available": 700,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5671,
+    "symbol": "ETHD",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "ETHD: gone from IBKR's shortable list",
+    "old_fee": 35.5325,
+    "new_fee": null,
+    "old_available": 1000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5672,
+    "symbol": "FCEX",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "FCEX: gone from IBKR's shortable list",
+    "old_fee": 10.6069,
+    "new_fee": null,
+    "old_available": 100,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5673,
+    "symbol": "FMB",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "FMB: gone from IBKR's shortable list",
+    "old_fee": 6.7892,
+    "new_fee": null,
+    "old_available": 45000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5674,
+    "symbol": "FSML",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "FSML: gone from IBKR's shortable list",
+    "old_fee": 84.6659,
+    "new_fee": null,
+    "old_available": 7,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5675,
+    "symbol": "GLWG",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "GLWG: gone from IBKR's shortable list",
+    "old_fee": 5.8675,
+    "new_fee": null,
+    "old_available": 8000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5676,
+    "symbol": "GOVX",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "GOVX: gone from IBKR's shortable list",
+    "old_fee": 255.47,
+    "new_fee": null,
+    "old_available": 15000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5677,
+    "symbol": "HCRB",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "HCRB: gone from IBKR's shortable list",
+    "old_fee": 367.787,
+    "new_fee": null,
+    "old_available": 1000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5678,
+    "symbol": "HQ",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "HQ: gone from IBKR's shortable list",
+    "old_fee": 102.9485,
+    "new_fee": null,
+    "old_available": 35000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5679,
+    "symbol": "HSAI",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "HSAI: gone from IBKR's shortable list",
+    "old_fee": 9.6362,
+    "new_fee": null,
+    "old_available": 10000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5680,
+    "symbol": "JMIA",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "JMIA: gone from IBKR's shortable list",
+    "old_fee": 14.3325,
+    "new_fee": null,
+    "old_available": 85000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5681,
+    "symbol": "LIMN",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "LIMN: gone from IBKR's shortable list",
+    "old_fee": 44.8594,
+    "new_fee": null,
+    "old_available": 15000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5682,
+    "symbol": "LITU",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "LITU: gone from IBKR's shortable list",
+    "old_fee": 19.8583,
+    "new_fee": null,
+    "old_available": 2000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5683,
+    "symbol": "MUU",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "MUU: gone from IBKR's shortable list",
+    "old_fee": 11.6111,
+    "new_fee": null,
+    "old_available": 10000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5684,
+    "symbol": "NAVI",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "NAVI: gone from IBKR's shortable list",
+    "old_fee": 36.1275,
+    "new_fee": null,
+    "old_available": 700000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5685,
+    "symbol": "NBIC",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "NBIC: gone from IBKR's shortable list",
+    "old_fee": 40.8043,
+    "new_fee": null,
+    "old_available": 500,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5686,
+    "symbol": "NVOX",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "NVOX: gone from IBKR's shortable list",
+    "old_fee": 6.3621,
+    "new_fee": null,
+    "old_available": 80000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5687,
+    "symbol": "OAKI",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "OAKI: gone from IBKR's shortable list",
+    "old_fee": 2.9845,
+    "new_fee": null,
+    "old_available": 4000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5688,
+    "symbol": "ORCU",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "ORCU: gone from IBKR's shortable list",
+    "old_fee": 5.7387,
+    "new_fee": null,
+    "old_available": 20000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5689,
+    "symbol": "PFSA",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "PFSA: gone from IBKR's shortable list",
+    "old_fee": 65.2136,
+    "new_fee": null,
+    "old_available": 4000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5690,
+    "symbol": "QVMS",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "QVMS: gone from IBKR's shortable list",
+    "old_fee": 11.9187,
+    "new_fee": null,
+    "old_available": 50,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5691,
+    "symbol": "RDDC",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "RDDC: gone from IBKR's shortable list",
+    "old_fee": 16.3804,
+    "new_fee": null,
+    "old_available": 1000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5692,
+    "symbol": "RIOX",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "RIOX: gone from IBKR's shortable list",
+    "old_fee": 32.5675,
+    "new_fee": null,
+    "old_available": 20000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5693,
+    "symbol": "RMBC",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "RMBC: gone from IBKR's shortable list",
+    "old_fee": 18.4101,
+    "new_fee": null,
+    "old_available": 1000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5694,
+    "symbol": "SMRX",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "SMRX: gone from IBKR's shortable list",
+    "old_fee": 16.5157,
+    "new_fee": null,
+    "old_available": 1000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5695,
+    "symbol": "SNOU",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "SNOU: gone from IBKR's shortable list",
+    "old_fee": 6.9308,
+    "new_fee": null,
+    "old_available": 600,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5696,
+    "symbol": "SPCH",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "SPCH: gone from IBKR's shortable list",
+    "old_fee": 13.5634,
+    "new_fee": null,
+    "old_available": 65000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5697,
+    "symbol": "STXL",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "STXL: gone from IBKR's shortable list",
+    "old_fee": 8.5458,
+    "new_fee": null,
+    "old_available": 1000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5698,
+    "symbol": "TAOP",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "TAOP: gone from IBKR's shortable list",
+    "old_fee": 21.955,
+    "new_fee": null,
+    "old_available": 100000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5699,
+    "symbol": "TSLZ",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "TSLZ: gone from IBKR's shortable list",
+    "old_fee": 11.9086,
+    "new_fee": null,
+    "old_available": 25000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5700,
+    "symbol": "UNHG",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "UNHG: gone from IBKR's shortable list",
+    "old_fee": 7.5948,
+    "new_fee": null,
+    "old_available": 15000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5701,
+    "symbol": "USEA",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "USEA: gone from IBKR's shortable list",
+    "old_fee": 12.8788,
+    "new_fee": null,
+    "old_available": 6000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5702,
+    "symbol": "VFS",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "VFS: gone from IBKR's shortable list",
+    "old_fee": 29.9418,
+    "new_fee": null,
+    "old_available": 30000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5703,
+    "symbol": "WCPB",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "WCPB: gone from IBKR's shortable list",
+    "old_fee": 10.156,
+    "new_fee": null,
+    "old_available": 500,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   },
+   {
+    "id": 5704,
+    "symbol": "ZCMD",
+    "kind": "delisted",
+    "at": "2026-12-07T09:09:33Z",
+    "title": "ZCMD: gone from IBKR's shortable list",
+    "old_fee": 61.069,
+    "new_fee": null,
+    "old_available": 50000,
+    "new_available": 0,
+    "first_seen_at": "2026-12-07T09:21:26.252Z"
+   }
+  ]
+ },
+ "borrow_changes_at": "2026-12-07T14:02:14.769417+00:00",
+ "new_signals": 1979,
  "backfilled": 0,
  "errors": [],
  "shape_problems": [],

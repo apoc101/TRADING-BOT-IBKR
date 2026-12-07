@@ -21,25 +21,33 @@
    },
    "close": 216.19,
    "dollar_vol_m": 2.73,
-   "easy_to_borrow": null,
+   "easy_to_borrow": false,
    "expected_net_pct": 9.39,
-   "sizing": {
-    "conf_past_trades": 2,
-    "conf_spread_pct": 33.55,
-    "conf_lower_bound_pct": 3.46,
-    "stake_gain_pct": 10.0,
-    "stake_floor_pct": 5.0,
-    "conf_source": "research"
-   },
    "borrow_flat_per_year": 1.0,
    "source": "bot",
    "rank": 1,
+   "shortable": false,
    "ibkr_available": 100000,
    "ibkr_fee_pct": 9.0039,
    "borrowable": true,
    "borrow_source": "crawler",
    "borrow_as_of": "2026-12-07T09:09:33Z",
-   "borrow_warning": null
+   "conf_past_trades": 2,
+   "conf_spread_pct": 33.55,
+   "conf_lower_bound_pct": 3.46,
+   "stake_gain_pct": 10.0,
+   "stake_floor_pct": 5.0,
+   "conf_source": "research",
+   "stake_gain_gbp": 200.0,
+   "stake_floor_gbp": 100.0,
+   "stake_flat_gbp": 100.0,
+   "account": false,
+   "stake_gbp": null,
+   "account_why": "one share ($216) costs more than the stake ($127); shorts can't be part shares",
+   "account10": false,
+   "stake10_gbp": null,
+   "account10_why": "one share ($216) costs more than the stake ($127); shorts can't be part shares",
+   "borrow_per_year": 1.0
   },
   {
    "strategy": "crash_odds_short",
@@ -51,25 +59,33 @@
     "hold": 10,
     "stop": null
    },
-   "easy_to_borrow": null,
+   "easy_to_borrow": false,
    "expected_net_pct": 3.42,
-   "sizing": {
-    "conf_past_trades": 8,
-    "conf_spread_pct": 31.78,
-    "conf_lower_bound_pct": -1.73,
-    "stake_gain_pct": 8.55,
-    "stake_floor_pct": 5.0,
-    "conf_source": "research"
-   },
    "borrow_flat_per_year": 0.5,
    "source": "research",
    "rank": 2,
+   "shortable": false,
    "ibkr_available": 1000,
    "ibkr_fee_pct": 736.8844,
    "borrowable": true,
    "borrow_source": "crawler",
    "borrow_as_of": "2026-12-07T09:09:33Z",
-   "borrow_warning": "borrow fee too high: IBKR charges 737% a year, about 28.3% over the hold, more than the expected +3.4%"
+   "conf_past_trades": 8,
+   "conf_spread_pct": 31.78,
+   "conf_lower_bound_pct": -1.73,
+   "stake_gain_pct": 8.55,
+   "stake_floor_pct": 5.0,
+   "conf_source": "research",
+   "stake_gain_gbp": 171.0,
+   "stake_floor_gbp": 100.0,
+   "stake_flat_gbp": 100.0,
+   "account": false,
+   "stake_gbp": null,
+   "account_why": "borrow fee too high: IBKR charges 737% a year, about 28.3% over the hold, more than the expected +3.4%",
+   "account10": false,
+   "stake10_gbp": null,
+   "account10_why": "borrow fee too high: IBKR charges 737% a year, about 28.3% over the hold, more than the expected +3.4%",
+   "borrow_per_year": 0.5
   }
  ],
  "skipped": [],
@@ -764,29 +780,27 @@
   }
  ],
  "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule",
- "finalized": false,
- "book_as_of": "2026-12-04",
- "account": {
-  "value_gbp": 2000.0,
-  "paid_in_gbp": 2000,
-  "start_value_gbp": 2000,
-  "since_start_gbp": 0.0,
-  "open": 0,
-  "max_open": 5,
-  "stake_pct": 5,
-  "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
-  "carried_in": 0,
-  "closed": 0,
-  "closed_new": 0,
-  "passed_over": []
+ "benchmark": {
+  "waiting": null,
+  "account": {
+   "value_gbp": 2000.0,
+   "paid_in_gbp": 2000,
+   "start_value_gbp": 2000,
+   "since_start_gbp": 0.0,
+   "open": 0,
+   "max_open": 5,
+   "stake_pct": 5,
+   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+   "carried_in": 0,
+   "closed": 0,
+   "closed_new": 0,
+   "passed_over": []
+  },
+  "signals": 0
  },
- "start": {
-  "as_of": "2026-12-04",
-  "note": "The record starts from the positions the switcher would already have held at the 4 Dec 2026 close (marked start). Picks made live are counted separately. The account starts at \u00a32,000; positions it carries in count from that close."
- },
- "note_records_only": "Records only. Nothing is traded; shorts would need a margin account and borrow.",
- "borrow_as_of": "2026-12-05",
- "borrow_live_as_of": "2026-12-07T09:09:33Z",
+ "finalized": true,
+ "finalized_at": "2026-12-07 09:02",
+ "entry_date": "2026-12-07",
  "book": [
   {
    "symbol": "AAOI",
@@ -1356,42 +1370,96 @@
    "open_pct": -6.02,
    "sessions_held": 11,
    "sessions_left": 49
+  },
+  {
+   "symbol": "SLGL",
+   "side": "short",
+   "part": "squeeze_short_live_rule",
+   "tier": "small",
+   "source": "bot",
+   "expected_net_pct": 9.39,
+   "hold": 10,
+   "entry_date": "2026-12-07",
+   "note": "entered at today's open",
+   "account": false,
+   "stake_gbp": null,
+   "account10": false,
+   "stake10_gbp": null
+  },
+  {
+   "symbol": "BNAI",
+   "side": "short",
+   "part": "crash_odds_short",
+   "tier": "small",
+   "source": "research",
+   "expected_net_pct": 3.42,
+   "hold": 10,
+   "entry_date": "2026-12-07",
+   "note": "entered at today's open",
+   "account": false,
+   "stake_gbp": null,
+   "account10": false,
+   "stake10_gbp": null
   }
  ],
- "benchmark": {
-  "waiting": null,
-  "account": {
-   "value_gbp": 2000.0,
-   "paid_in_gbp": 2000,
-   "start_value_gbp": 2000,
-   "since_start_gbp": 0.0,
-   "open": 0,
-   "max_open": 5,
-   "stake_pct": 5,
-   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
-   "carried_in": 0,
-   "closed": 0,
-   "closed_new": 0,
-   "passed_over": []
-  },
-  "signals": 0
- },
- "updated": "2026-12-07T10:43:16.341460+00:00",
+ "book_as_of": "2026-12-04",
+ "borrow_as_of": "2026-12-05",
+ "borrow_live_as_of": "2026-12-07T09:09:33Z",
+ "finalized_late": false,
+ "updated": "2026-12-07T09:02:21.116341-05:00",
  "record": {
   "since": "2026-10-12",
-  "setups": 27,
+  "setups": 29,
   "started_with": 27,
-  "new_picks": 0,
+  "new_picks": 2,
   "new_closed": 0,
   "new_net_pct": null,
-  "open": 27,
+  "open": 29,
   "closed": 0,
   "net_pct": null,
   "wins": 0,
   "by_part": [],
   "by_side": [],
-  "new_shorts_by_borrow": [],
+  "new_shorts_by_borrow": [
+   {
+    "borrowable": "yes",
+    "picks": 2,
+    "closed": 0,
+    "net_pct": null
+   }
+  ],
   "recent": []
+ },
+ "account": {
+  "value_gbp": 2000.0,
+  "paid_in_gbp": 2000,
+  "start_value_gbp": 2000,
+  "since_start_gbp": 0.0,
+  "open": 0,
+  "max_open": 5,
+  "stake_pct": 5,
+  "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+  "carried_in": 0,
+  "closed": 0,
+  "closed_new": 0,
+  "passed_over": [
+   {
+    "signal_date": "2026-12-04",
+    "symbol": "BNAI",
+    "side": "short",
+    "part": "crash_odds_short",
+    "tier": "small",
+    "why": "borrow fee too high: IBKR charges 737% a year, about 28.3% over the hold, more than the expected +3.4%"
+   },
+   {
+    "signal_date": "2026-12-04",
+    "symbol": "SLGL",
+    "side": "short",
+    "part": "squeeze_short_live_rule",
+    "tier": "small",
+    "why": "one share ($216) costs more than the stake ($127); shorts can't be part shares"
+   }
+  ]
  },
  "account10": {
   "value_gbp": 2000.0,
@@ -1405,6 +1473,28 @@
   "carried_in": 0,
   "closed": 0,
   "closed_new": 0,
-  "passed_over": []
- }
+  "passed_over": [
+   {
+    "signal_date": "2026-12-04",
+    "symbol": "BNAI",
+    "side": "short",
+    "part": "crash_odds_short",
+    "tier": "small",
+    "why": "borrow fee too high: IBKR charges 737% a year, about 28.3% over the hold, more than the expected +3.4%"
+   },
+   {
+    "signal_date": "2026-12-04",
+    "symbol": "SLGL",
+    "side": "short",
+    "part": "squeeze_short_live_rule",
+    "tier": "small",
+    "why": "one share ($216) costs more than the stake ($127); shorts can't be part shares"
+   }
+  ]
+ },
+ "start": {
+  "as_of": "2026-12-04",
+  "note": "The record starts from the positions the switcher would already have held at the 4 Dec 2026 close (marked start). Picks made live are counted separately. The account starts at \u00a32,000; positions it carries in count from that close."
+ },
+ "note_records_only": "Records only. Nothing is traded; shorts would need a margin account and borrow."
 }
