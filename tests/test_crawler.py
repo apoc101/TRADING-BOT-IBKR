@@ -185,7 +185,8 @@ def test_roundups_and_name_matches_are_counted_apart_and_halts_are_flagged(tmp_p
     assert [news.weak(x) for x in (a, b, c)] == [None, "roundup", "name match"]
 
 
-def test_pass_stores_corporate_actions_and_borrow_changes_once(tmp_path):
+def test_pass_stores_corporate_actions_and_borrow_changes_once(tmp_path, monkeypatch):
+    monkeypatch.setenv("CRAWLER_CORPORATE_ACTIONS", "1")
     http = FakeHttp([])
     snap = one_pass(tmp_path, crawler(http), NOW)
     assert not snap["errors"] and snap["corporate_actions"]["items"][0]["action"] == "reverse_split"
@@ -193,7 +194,14 @@ def test_pass_stores_corporate_actions_and_borrow_changes_once(tmp_path):
     one_pass(tmp_path, crawler(http), NOW + pd.Timedelta(hours=2))            # the same change comes back: stored once
     lines = (tmp_path / "crawler" / "borrow_changes.jsonl").read_text().splitlines()
     assert len(lines) == 1 and json.loads(lines[0])["symbol"] == "DEAR"
-    assert sum(1 for p, _ in http.calls if p == "/api/bot/corporate-actions") == 1      # every 3 hours, not every pass
+    assert sum(1 for p, _ in http.calls if p == "/api/bot/corporate-actions") == 1      # once a day, not every pass
+
+
+def test_corporate_actions_off_by_default(tmp_path, monkeypatch):
+    monkeypatch.delenv("CRAWLER_CORPORATE_ACTIONS", raising=False)
+    http = FakeHttp([])
+    snap = one_pass(tmp_path, crawler(http), NOW)
+    assert not snap["errors"] and not any(p == "/api/bot/corporate-actions" for p, _ in http.calls)
 
 
 def test_borrow_lookup_keeps_to_the_contract():
