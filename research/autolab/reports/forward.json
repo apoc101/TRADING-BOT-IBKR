@@ -1136,6 +1136,76 @@
   "as_of": "2026-12-04"
  },
  {
+  "family": "intraday_condition_entry_long",
+  "tier": "main",
+  "params": {
+   "thr": 0.02,
+   "hold": 5
+  },
+  "since": "2026-12-06",
+  "backtest_net": -0.00081336563395925,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "intraday_condition_entry_long",
+  "tier": "small",
+  "params": {
+   "thr": 0.02,
+   "hold": 10
+  },
+  "since": "2026-12-06",
+  "backtest_net": -0.011352683501855212,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "intraday_gap_entry_long",
+  "tier": "main",
+  "params": {
+   "g": 0.05,
+   "at": "12:00",
+   "hold": 10
+  },
+  "since": "2026-12-06",
+  "backtest_net": -0.0023446415822199846,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "intraday_gap_entry_long",
+  "tier": "small",
+  "params": {
+   "g": 0.1,
+   "at": "14:00",
+   "hold": 5
+  },
+  "since": "2026-12-06",
+  "backtest_net": -0.0032106661021318,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
   "family": "ipo_base_breakout_long",
   "tier": "main",
   "params": {
@@ -1904,6 +1974,25 @@
   },
   "since": "2026-12-06",
   "backtest_net": 0.01720723446750809,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-04"
+ },
+ {
+  "family": "strategy_switch_v9",
+  "tier": "main",
+  "params": {
+   "thr": 0.005,
+   "layers": "vix+spy_trend+movers",
+   "max_day": 3,
+   "short_stop": 1.0
+  },
+  "since": "2026-12-07",
+  "backtest_net": 0.016164656182708168,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,

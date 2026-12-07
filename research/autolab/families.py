@@ -979,7 +979,8 @@ class SwitchBook(Family):
                              hold_block=p.get("hold_block", False), exit_off=p.get("exit_off", "none"),
                              open_chk=p.get("open_chk", "none"), open_x=p.get("open_x", 0.05),
                              open_rank=p.get("open_rank", "none"), open_w=p.get("open_w", 1.0),
-                             take=p.get("take", "none"), take_m=p.get("take_m", 2.0))
+                             take=p.get("take", "none"), take_m=p.get("take_m", 2.0),
+                             short_stop=p.get("short_stop", 0.0))
         df = df[df["entry_date"] >= (lo or DATA_START)]
         if hi is not None:
             df = df[df["entry_date"] < hi]
@@ -1552,6 +1553,13 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v9", "Tail protection for shorts (plan told to James 6 Dec 23:19; stakes can now reach "
+               "10%, and the worst shorts on history lost 140-260%). v9 = v1 plus a resting buy-stop on every short at "
+               "50% or 100% above the entry price, filled at the stop or at the open if the stock gaps through it. "
+               "Stated before the run. Reason: caps the squeeze tail; risk: stops out shorts that would have come back. "
+               "One idea; shorts need margin.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3], "short_stop": [0.5, 1.0]},
+               None, (), added="2026-12-07"),
     SwitchBook("strategy_switch_v8", "James 6 Dec 18:04: is there a benefit to cutting a long hold early when it far "
                "exceeds the expected return? v8 = v1 plus a profit-take, stated before the run: close at the first "
                "close where the gain is 2x or 3x the trade's expected net ('fixed'), or once that is reached trail "

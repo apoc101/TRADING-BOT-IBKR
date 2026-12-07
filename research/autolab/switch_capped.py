@@ -24,7 +24,7 @@ RULE = "GBP 2,000 on 1 Jan 2023 + GBP 250 a month, {f:.0%} of equity a position,
 
 
 def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=250.0, fx=1.27, size=None,
-            end=None) -> dict:
+            end=None, lev=1.0) -> dict:
     """size: optional array (aligned with book rows) of stake fractions replacing frac per trade. end: stop the
     run at this date (open positions marked at that close)."""
     from engine import TRADE_USD, fees_pct
@@ -43,6 +43,7 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
         by.setdefault(int(e), []).append(k)
     cash, paid, lastm, pos, taken, full, same = gbp, gbp, None, [], 0, 0, 0
     peak, peak_net, worst = gbp, 0.0, 0.0
+    used, nday, nslot = 0.0, 0, 0
     for d in range(t0, T):
         m = (mkt.dates[d].year, mkt.dates[d].month)
         if lastm is not None and m != lastm:
@@ -54,7 +55,8 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
             if any(tr.sym[k] == tr.sym[j] for _, _, j in pos):
                 same += 1; continue
             stake = tr["_size"][k] * (cash + sum(s for _, s, _ in pos))
-            if stake < 20 or stake > cash:
+            eq = cash + sum(s for _, s, _ in pos)
+            if stake < 20 or sum(s for _, s, _ in pos) + stake > lev * eq:      # lev 1 = no borrowing
                 continue
             cash -= stake; pos.append((int(xi[k]), stake, k)); taken += 1
         keep = []
@@ -69,6 +71,7 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
         for _, s, k in pos:
             r = tr.side[k] * (mkt.c[d, ni[k]] / mkt.o[ei[k], ni[k]] - 1)
             mk += s * (1 + (r if np.isfinite(r) else 0.0))
+        used += sum(s for _, s, _ in pos) / max(mk, 1e-9); nday += 1; nslot += len(pos)
         peak_net = max(peak_net, mk - paid); peak = max(peak, mk)
         worst = min(worst, mk / peak - 1)
     rows, val = [], cash
@@ -80,7 +83,8 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
                          sessions_left=int(ei[k] + hold[k] - T), stake_gbp=round(s),
                          open_pnl_pct=round(float(r) * 100, 1), expect=round(float(tr.expect[k]), 3)))
     return {"as_of": str(mkt.dates[-1].date()), "account": RULE.format(f=frac, s=slots), "slots": slots,
-            "stake_frac": frac, "value_gbp": round(val), "paid_in_gbp": round(paid), "trades_taken": taken, "worst_fall": round(worst, 3),
+            "stake_frac": frac, "value_gbp": round(val), "paid_in_gbp": round(paid), "trades_taken": taken, "worst_fall": round(worst, 3), "days": nday,
+            "avg_capital_in_use": round(used / max(nday, 1), 3), "avg_slots_used": round(nslot / max(nday, 1), 2),
             "skipped_slots_full": full, "skipped_stock_already_held": same, "free_slots": slots - len(rows),
             "positions": rows}
 

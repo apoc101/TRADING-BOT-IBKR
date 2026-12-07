@@ -126,6 +126,31 @@ def _take(b: pd.DataFrame, max_day: int, hold_block: bool) -> pd.DataFrame:
     return b[keep]
 
 
+def _short_stop(mkt, test: pd.DataFrame, stop: float) -> pd.DataFrame:
+    """Version 9, catastrophe stop for shorts: a buy-stop resting `stop` above the entry price (1.0 = the stock has
+    doubled). Filled at the stop price, or at the open if the stock gaps through it. Costs kept as charged."""
+    o, h = mkt.o, mkt.h
+    test = test.copy()
+    net, gross, days = test["net"].to_numpy().copy(), test["gross"].to_numpy().copy(), test["days"].to_numpy().copy()
+    ti = test["ti"].to_numpy().astype(int); ni = test["ni"].to_numpy().astype(int); side = test["side"].to_numpy()
+    for j in np.flatnonzero(side < 0):
+        e = ti[j] + 1; last = e + int(np.ceil(days[j])) - 1
+        if e >= mkt.T or not np.isfinite(o[e, ni[j]]) or o[e, ni[j]] <= 0:
+            continue
+        sp = o[e, ni[j]] * (1 + stop)
+        for dd in range(e, min(last, mkt.T - 1) + 1):
+            hi = h[dd, ni[j]]
+            if not np.isfinite(hi) or hi < sp:
+                continue
+            px = max(o[dd, ni[j]], sp) if dd > e else sp
+            g = -(px / o[e, ni[j]] - 1)
+            if g < gross[j]:
+                net[j] = g - (gross[j] - net[j]); gross[j] = g; days[j] = dd - e + 1
+            break
+    test["net"], test["gross"], test["days"] = net, gross, days
+    return test
+
+
 def _take_profit(mkt, test: pd.DataFrame, mode: str, m: float) -> pd.DataFrame:
     """Version 8. "fixed": close at the first close where the open gain is at least m x the trade's expected net.
     "trail": once that level has been reached, close at the first close that has given back a quarter of the best
@@ -186,7 +211,7 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
          gate: bool = False, refit: str = "year", mom_days: int = 0, mom_min: int = 20, n_min: int = 0,
          hold_block: bool = False, exit_off: str = "none", open_chk: str = "none",
          open_x: float = 0.05, open_rank: str = "none", open_w: float = 1.0,
-         take: str = "none", take_m: float = 2.0) -> pd.DataFrame:
+         take: str = "none", take_m: float = 2.0, short_stop: float = 0.0) -> pd.DataFrame:
     """score "mean": shrunk band average must clear thr. score "lcb" (version 2): a cautious estimate, the shrunk
     average minus one standard error (part's own trade spread / sqrt(n + k)), must be above zero; trades are ranked
     by it. gate: a part with a losing record on earlier years is off everywhere.
@@ -244,6 +269,8 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
         if score == "perday":     # version 3: capital efficiency, expected net per day the slot is tied up
             test = test.assign(expect=test["expect"] / test["hold"].clip(lower=1))
             test = test[test["expect"] > thr]
+        if short_stop and len(test):
+            test = _short_stop(mkt, test, short_stop)
         if take != "none" and len(test):
             test = _take_profit(mkt, test, take, take_m)
         if exit_off != "none" and len(test):
