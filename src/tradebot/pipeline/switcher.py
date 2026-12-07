@@ -54,9 +54,11 @@ COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expe
         "conf_past_trades", "conf_spread_pct", "conf_lower_bound_pct", "stake_gain_pct", "stake_gain_gbp",
         "stake_floor_pct", "stake_floor_gbp", "conf_source", "open_move_pct", "open_spread_pct",
         # stake_gbp is what the account put on (James, 6 Dec 2026: the evidence-floor stake); the flat 5% beside it
-        "stake_flat_gbp"]
+        "stake_flat_gbp",
+        # the 10-slot account recorded beside the 5-slot one (James, 7 Dec 2026): same picks and rules, 10 open at most
+        "account10", "stake10_gbp", "fee_extra10_pct", "account10_why"]
 TEXT_COLS = ("signal_date", "borrow_source", "borrow_as_of", "symbol", "side", "part", "tier", "params", "cell", "source", "status", "entry_date", "scored_on",
-             "account_why", "substitute_for", "conf_source")
+             "account_why", "substitute_for", "conf_source", "account10_why")
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
     "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
@@ -644,6 +646,12 @@ def _apply_start(led: pd.DataFrame) -> pd.DataFrame:
 BENCH_FILE = "benchmark_setups.csv"
 
 
+def _flags(led: pd.DataFrame) -> pd.DataFrame:
+    """Keep the 10-slot account's flag as True / False / blank however pandas stored it."""
+    led["account10"] = led["account10"].map(lambda v: None if pd.isna(v) else _is_acct(v)).astype(object)
+    return led
+
+
 def _ledger(state: Path, name: str = "switch_setups.csv") -> pd.DataFrame:
     f = Path(state) / "shadow" / name
     if name == BENCH_FILE and not f.exists():                  # the benchmark account starts empty, like the switcher's
@@ -651,7 +659,7 @@ def _ledger(state: Path, name: str = "switch_setups.csv") -> pd.DataFrame:
     if f.exists():
         led = pd.read_csv(f, dtype={"symbol": str, "signal_date": str, "entry_date": str, "scored_on": str, "status": str,
                                     "source": str, "part": str, "tier": str, "side": str})
-        return _apply_start(led.reindex(columns=COLS).astype({c: object for c in TEXT_COLS}))
+        return _apply_start(_flags(led.reindex(columns=COLS).astype({c: object for c in TEXT_COLS})))
     return starting_book()
 
 
@@ -699,7 +707,8 @@ def score(mkt, led: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
                "expected_net_pct": None if pd.isna(r["expected_net_pct"]) else float(r["expected_net_pct"]),
                "hold": rule.hold, "stop_pct": None if not rule.stop else round(100 * rule.stop, 1),
                "account": _is_acct(r.get("account")), "stake_gbp": None if pd.isna(r.get("stake_gbp")) else float(r["stake_gbp"]),
-               "start_open_pct": None if pd.isna(r.get("start_open_pct")) else float(r["start_open_pct"])}
+               "start_open_pct": None if pd.isna(r.get("start_open_pct")) else float(r["start_open_pct"]),
+               "account10": _is_acct(r.get("account10")), "stake10_gbp": None if pd.isna(r.get("stake10_gbp")) else float(r["stake10_gbp"])}
         if seen < 1:
             book.append({**row, "entry_date": None, "note": "enters at the next open"})
             continue
@@ -720,13 +729,15 @@ def score(mkt, led: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
         if seen >= rule.hold or int(t["days"]) < seen or hit_today:   # holding period over, or stopped out
             led.loc[i, ["status", "entry_date", "days", "gross_pct", "net_pct", "scored_on"]] = [
                 "closed", entry_date, int(t["days"]), round(100 * t["gross"], 3), round(100 * t["net"], 3), today]
-            stake = pd.to_numeric(r.get("stake_gbp"), errors="coerce")
-            if _is_acct(r.get("account")) and pd.notna(stake) and stake > 0:
+            for key in ("", "10"):
+                stake = pd.to_numeric(r.get(f"stake{key}_gbp"), errors="coerce")
+                if not (_is_acct(r.get(f"account{key}")) and pd.notna(stake) and stake > 0):
+                    continue
                 # net_pct uses the research trade size ($500). The account's real stake is smaller, and IBKR's
                 # $0.35 minimum per order then costs more: charge the difference to the account.
                 raw = float(mkt.rc[ti, n]) if np.isfinite(mkt.rc[ti, n]) and mkt.rc[ti, n] > 0 else float(mkt.o[ti + 1, n])
                 usd = float(stake) * float(_start_account().get("usd_per_gbp", 1.27))
-                led.loc[i, "fee_extra_pct"] = round(100 * float(fees_pct(np.array([raw]), usd)[0] - fees_pct(np.array([raw]))[0]), 3)
+                led.loc[i, f"fee_extra{key}_pct"] = round(100 * float(fees_pct(np.array([raw]), usd)[0] - fees_pct(np.array([raw]))[0]), 3)
             continue
         led.loc[i, "entry_date"] = entry_date
         book.append({**row, "entry_date": entry_date, "entry": round(float(mkt.o[ti + 1, n]), 4), "last": round(float(mkt.c[-1, n]), 4),
@@ -749,7 +760,7 @@ def _tri(v) -> str:
 
 
 def _is_acct(v) -> bool:
-    return str(v).strip().lower() == "true"
+    return str(v).strip().lower() in ("true", "1", "1.0")      # a flag column that was all blank is stored as 1.0 / 0.0
 
 
 def _start_account() -> dict:
@@ -775,42 +786,51 @@ def _sync_book(book: list[dict], led: pd.DataFrame) -> list[dict]:
             b.pop("acct_pct", None)
             if on and b.get("open_pct") is not None:
                 b["acct_pct"] = round(_acct_pct(b["side"], b["open_pct"], b["start_open_pct"]), 2)
+            b["account10"] = _is_acct(r.get("account10"))
+            b["stake10_gbp"] = float(r["stake10_gbp"]) if b["account10"] and pd.notna(r.get("stake10_gbp")) else None
         out.append(b)
     return out
 
 
-def account(led: pd.DataFrame, book: list[dict], today) -> dict | None:
+def account(led: pd.DataFrame, book: list[dict], today, key: str = "") -> dict | None:
     """The capped account that runs beside the full record. James, 6 Dec 2026: it starts at £2,000 at the 4 Dec close,
     with £250 added at the start of each month from January 2027; 2.5-10% of the account per position (the evidence-floor
     stake; flat 5% before 7 Dec 2026 and for the benchmark), at most 5 open.
-    In pounds; currency moves are ignored, as in the research sim."""
+    In pounds; currency moves are ignored, as in the research sim.
+
+    `key="10"` is the 10-slot account recorded beside it (James, 7 Dec 2026): the same start, deposits, picks, stake
+    rule, skips and fees, but up to `account.wide.max_open` positions (ledger columns account10, stake10_gbp...)."""
     a = _start_account()
-    if not a:
+    if key:
+        a = {**a, **a["wide"]} if isinstance(a.get("wide"), dict) else {}
+    flag, stake_col, fee_col = f"account{key}", f"stake{key}_gbp", f"fee_extra{key}_pct"
+    if not a or flag not in led:
         return None
-    mine = led[led["account"].map(_is_acct).astype(bool)]
+    mine = led[led[flag].map(_is_acct).astype(bool)]
     closed = mine[mine["status"] == "closed"]
     realised = 0.0
     for _, r in closed.iterrows():
-        stake = pd.to_numeric(r["stake_gbp"], errors="coerce")
+        stake = pd.to_numeric(r[stake_col], errors="coerce")
         gross, net = pd.to_numeric(r["gross_pct"], errors="coerce"), pd.to_numeric(r["net_pct"], errors="coerce")
         if pd.isna(stake) or pd.isna(net):
             continue
         counted = _acct_pct(r["side"], gross, r.get("start_open_pct"))
-        extra = pd.to_numeric(r.get("fee_extra_pct"), errors="coerce")                          # fees at the account's real stake
+        extra = pd.to_numeric(r.get(fee_col), errors="coerce")                          # fees at the account's real stake
         realised += stake * ((net if counted is None else counted - (gross - net)) - (0.0 if pd.isna(extra) else extra)) / 100
-    held = [b for b in book if b.get("account")]
-    marks = sum((b.get("acct_pct", b.get("open_pct")) or 0.0) / 100 * (b.get("stake_gbp") or 0.0) for b in held)
+    held = [b for b in book if b.get(flag)]
+    marks = sum((b.get("acct_pct", b.get("open_pct")) or 0.0) / 100 * (b.get(stake_col) or 0.0) for b in held)
     start, t = pd.Timestamp("2026-12-04"), pd.Timestamp(today)
     months = max((t.year - start.year) * 12 + t.month - start.month, 0)         # first deposit January 2027, then monthly
     deposits = months * a.get("monthly_deposit_gbp", 0)
-    other = led[(led["source"] != "start") & ~led["account"].map(_is_acct).astype(bool)]
+    other = led[(led["source"] != "start") & ~led[flag].map(_is_acct).astype(bool)]
+    why_col = f"account{key}_why"
     return {"value_gbp": round(a["value_gbp"] + deposits + realised + marks, 2), "paid_in_gbp": round(a["paid_in_gbp"] + deposits, 2),
             "start_value_gbp": a["value_gbp"], "since_start_gbp": round(realised + marks, 2),
             "open": len(held), "max_open": a.get("max_open", 5), "stake_pct": a.get("stake_pct", 5), "rule": a.get("rule"),
             "carried_in": int((mine["source"] == "start").sum()),
             "closed": int(len(closed)), "closed_new": int((closed["source"] != "start").sum()),
             "passed_over": [{"signal_date": r["signal_date"], "symbol": r["symbol"], "side": r["side"], "part": r["part"], "tier": r["tier"],
-                             "why": r.get("account_why") if isinstance(r.get("account_why"), str) else None}
+                             "why": r.get(why_col) if isinstance(r.get(why_col), str) else None}
                             for r in other.tail(15).iloc[::-1].to_dict("records")]}
 
 
@@ -850,6 +870,7 @@ def record(led: pd.DataFrame) -> dict:
 def _write(state: Path, sel: dict, led: pd.DataFrame, now: pd.Timestamp, **extra) -> dict:
     out = {**sel, **extra, "updated": now.isoformat(), "record": record(led),
            "account": account(led, extra.get("book") or [], now.tz_convert(NY).date()),
+           "account10": account(led, extra.get("book") or [], now.tz_convert(NY).date(), "10"),
            "start": {"as_of": "2026-12-04", "note": "The record starts from the positions the switcher would already have held "
                                                     "at the 4 Dec 2026 close (marked start). Picks made live are counted separately. "
                                                     "The account starts at £2,000; positions it carries in count from that close."},
@@ -861,7 +882,7 @@ def _write(state: Path, sel: dict, led: pd.DataFrame, now: pd.Timestamp, **extra
 
 
 EQUITY_COLS = ["date", "value_gbp", "paid_in_gbp", "since_start_gbp", "open", "closed", "all_open", "all_closed", "all_net_pct",
-               "benchmark_gbp"]
+               "benchmark_gbp", "value10_gbp", "open10", "closed10"]
 
 
 def _equity(state: Path, day: str, out: dict) -> dict:
@@ -874,7 +895,9 @@ def _equity(state: Path, day: str, out: dict) -> dict:
     row = {"date": day, "value_gbp": a["value_gbp"], "paid_in_gbp": a["paid_in_gbp"], "since_start_gbp": a["since_start_gbp"],
            "open": a["open"], "closed": a["closed"], "all_open": r.get("open"), "all_closed": r.get("closed"), "all_net_pct": r.get("net_pct"),
            "benchmark_gbp": ((out.get("benchmark") or {}).get("account") or {}).get("value_gbp")
-           if not (out.get("benchmark") or {}).get("waiting") else None}
+           if not (out.get("benchmark") or {}).get("waiting") else None,
+           **{f"{k}10": (out.get("account10") or {}).get(v) for k, v in (("value", "value_gbp"), ("open", "open"), ("closed", "closed"))}}
+    row["value10_gbp"] = row.pop("value10")
     try:
         old = pd.read_csv(f, dtype={"date": str}) if f.exists() else pd.DataFrame(columns=EQUITY_COLS)
         old = old[old["date"] != day]
@@ -1112,11 +1135,37 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
     spare, subs = list(sel.pop("spare", [])), []
     past = {(x.get("strategy"), x.get("tier")): x.get("past_trades") for x in sel.get("parts") or []}
     by_evidence = _start_account().get("stake_rule", "evidence_floor") == "evidence_floor"
+    acct10 = account(led, book, today, "10")                    # recorded beside the main account; never changes it
+    held10 = set(led.loc[(led["status"] == "open") & led["account10"].map(_is_acct).astype(bool), "symbol"])
+    BORROW_WHY = ("IBKR", "one share", "borrow fee")
 
-    def consider(c, sub_for=None) -> bool:
-        """Record one pick. A substitute is only recorded if the account can take it."""
+    def take(c, a, held_, key, allowed=True) -> None:
+        """Whether account `key` ("" = 5 slots, "10" = 10 slots) takes this pick, and at what stake."""
+        flag, stake_col, why = f"account{key}", f"stake{key}_gbp", f"account{key}_why"
+        c[flag], c[stake_col] = False, None
+        if not a:
+            return
+        pct_ = c.get("stake_floor_pct") if by_evidence and c.get("stake_floor_pct") is not None else a["stake_pct"]
+        stake = round(a["value_gbp"] * pct_ / 100, 2)
+        stake_usd = stake * float(_start_account().get("usd_per_gbp", 1.27))
+        if not allowed:
+            c[why] = "a stand-in for a pick this account did not skip"
+        elif need_borrow and c["side"] == "short" and c.get("borrowable") is False:
+            c[why] = "IBKR's lending list shows no shares to borrow"
+        elif skip_dear and c["side"] == "short" and fee_too_dear(c):
+            c[why] = fee_too_dear(c)
+        elif c["side"] == "short" and c.get("close") and float(c["close"]) > stake_usd:
+            # a short can't be a fraction of a share at IBKR: one share already costs more than the stake
+            c[why] = f"one share (${float(c['close']):,.0f}) costs more than the stake (${stake_usd:,.0f}); shorts can't be part shares"
+        elif len(held_) < a["max_open"] and c["symbol"] not in held_:
+            held_.add(c["symbol"])
+            c[flag], c[stake_col] = True, stake
+        else:
+            c[why] = "already holds this stock" if c["symbol"] in held_ else f"all {a['max_open']} slots are full"
+
+    def consider(c, sub_for=None, sub_ok=(True, True)) -> bool:
+        """Record one pick. A substitute is only recorded if an account that skipped the original can take it."""
         p = c.get("settings") or {}
-        c["account"], c["stake_gbp"] = False, None              # the capped account: a free slot and not already in the stock
         if c["side"] == "short":                                # borrow evidence at the moment the pick is fixed
             ev = borrow_evidence(c["symbol"], table, alp)
             if ev.get("easy_to_borrow") is None:
@@ -1128,27 +1177,20 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
             c[f"stake_{k}_gbp"] = None if not acct or sz[f"stake_{k}_pct"] is None else round(acct["value_gbp"] * sz[f"stake_{k}_pct"] / 100, 2)
         # James, 6 Dec 2026: the account stakes by expected gain with the 20-trade floor; flat 5% and no-floor are logged beside it
         c["stake_flat_gbp"] = round(acct["value_gbp"] * acct["stake_pct"] / 100, 2) if acct else None
-        stake = (c["stake_floor_gbp"] if by_evidence and c.get("stake_floor_gbp") is not None else c["stake_flat_gbp"]) if acct else None
-        stake_usd = (stake or 0.0) * float(_start_account().get("usd_per_gbp", 1.27))
-        if acct and need_borrow and c["side"] == "short" and c.get("borrowable") is False:
-            c["account_why"] = "IBKR's lending list shows no shares to borrow"
-        elif acct and skip_dear and c["side"] == "short" and fee_too_dear(c):
-            c["account_why"] = fee_too_dear(c)
-        elif acct and c["side"] == "short" and c.get("close") and float(c["close"]) > stake_usd:
-            # a short can't be a fraction of a share at IBKR: one share already costs more than the 5% stake
-            c["account_why"] = f"one share (${float(c['close']):,.0f}) costs more than the stake (${stake_usd:,.0f}); shorts can't be part shares"
-        elif acct and len(held) < acct["max_open"] and c["symbol"] not in held:
-            held.add(c["symbol"])
-            c["account"], c["stake_gbp"] = True, stake
-        elif acct:
-            c["account_why"] = "already holds this stock" if c["symbol"] in held else f"all {acct['max_open']} slots are full"
+        snap = (set(held), set(held10))
+        take(c, acct, held, "", sub_ok[0])
+        take(c, acct10, held10, "10", sub_ok[1])
         if sub_for is not None:
-            if not c["account"]:
-                return False                                # a stand-in the account can't take either: try the next
+            if not (c["account"] or c["account10"]):
+                held.clear(), held.update(snap[0]), held10.clear(), held10.update(snap[1])
+                for k in ("account_why", "account10_why"):
+                    c.pop(k, None)
+                return False                                # a stand-in neither account can take: try the next
             c["substitute_for"] = sub_for
         book.append({"symbol": c["symbol"], "side": c["side"], "part": c["strategy"], "tier": c["tier"], "source": c["source"],
                      "expected_net_pct": c["expected_net_pct"], "hold": p.get("hold"), "entry_date": str(today),
-                     "note": "entered at today's open", "account": c["account"], "stake_gbp": c["stake_gbp"]})
+                     "note": "entered at today's open", "account": c["account"], "stake_gbp": c["stake_gbp"],
+                     "account10": c["account10"], "stake10_gbp": c["stake10_gbp"]})
         if c["side"] == "short":
             c["borrow_per_year"] = c.get("borrow_flat_per_year") or None     # the nightly step raises it to the IBKR fee if dearer
             if c.get("easy_to_borrow") is None:
@@ -1168,6 +1210,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
                                           **{k: c.get(k) for k in SIZING_COLS},
                                           "stake_gain_gbp": c.get("stake_gain_gbp"), "stake_floor_gbp": c.get("stake_floor_gbp"),
                                           "stake_flat_gbp": c.get("stake_flat_gbp"),
+                                          "account10": c["account10"], "stake10_gbp": c["stake10_gbp"], "account10_why": c.get("account10_why"),
                                           "needs": ["margin"] if c["side"] == "short" else []}))
         rows.append({"signal_date": sig_day, "rank": c["rank"], "symbol": c["symbol"], "side": c["side"], "part": part,
                      "tier": c["tier"], "params": json.dumps(p), "expected_net_pct": c["expected_net_pct"], "cell": sel["cell"],
@@ -1180,16 +1223,19 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
                      **{k: c.get(k) for k in SIZING_COLS},
                      "stake_gain_gbp": c.get("stake_gain_gbp"), "stake_floor_gbp": c.get("stake_floor_gbp"),
                      "stake_flat_gbp": c.get("stake_flat_gbp"),
+                     "account10": c["account10"], "stake10_gbp": c["stake10_gbp"], "account10_why": c.get("account10_why"),
                      "borrow_source": c.get("borrow_source"), "borrow_as_of": c.get("borrow_as_of")})
         return True
 
     for c in list(sel["picks"]):
         consider(c)
-        if (c.get("account_why") or "").startswith(("IBKR", "one share", "borrow fee")) and acct:
-            while spare:                                        # the next spare signal the account can take stands in
+        skipped = ((c.get("account_why") or "").startswith(BORROW_WHY) and bool(acct),
+                   (c.get("account10_why") or "").startswith(BORROW_WHY) and bool(acct10))
+        if any(skipped):
+            while spare:                                        # the next spare signal an account can take stands in
                 n = spare.pop(0)
                 n["rank"] = len(sel["picks"]) + len(subs) + 1
-                if consider(n, sub_for=c["symbol"]):
+                if consider(n, sub_for=c["symbol"], sub_ok=skipped):
                     subs.append(n)
                     break
     sel["picks"] += subs
@@ -1201,7 +1247,7 @@ def finalize(state: Path, now: pd.Timestamp, alp=None, late: bool = False, live=
         day_dir.mkdir(parents=True, exist_ok=True)
         setups.record(day_dir, recs, now.tz_convert(NY))
     if rows:
-        led = pd.concat([led, pd.DataFrame(rows)], ignore_index=True)
+        led = _flags(pd.concat([led, pd.DataFrame(rows)], ignore_index=True))
         (state / "shadow").mkdir(parents=True, exist_ok=True)
         led.reindex(columns=COLS).to_csv(state / "shadow" / "switch_setups.csv", index=False)
     bench = prev.get("benchmark")

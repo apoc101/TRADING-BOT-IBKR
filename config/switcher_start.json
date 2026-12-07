@@ -371,6 +371,10 @@
   "carry_in": false,
   "require_borrow": true,
   "stake_rule": "evidence_floor",
+  "wide": {
+   "max_open": 10,
+   "note": "James, 7 Dec 2026 10:21 UK: record a 10-slot account beside the 5-slot one. Same start (GBP 2,000 at the 4 Dec close, empty, GBP 250 a month from January 2027), same picks (3 new a day at most), same stake rule, same borrow and share-price skips, same fees at the real stake; only the number of open positions differs. Records only. The 5-slot account stays the main one."
+  },
   "stake_rule_note": "James, 6 Dec 2026 23:19 UK: the forward-test account stakes by expected gain with the 20-trade floor: 5% x expected / 2% of the account's value, kept between 2.5% and 10%, and never over 5% when the strategy has fewer than 20 past trades in today's conditions (5% if that count is unknown). The flat 5% stake and the no-floor stake are logged beside it so all three can be compared. Set to \"flat\" to go back to stake_pct. It replaces the earlier high/normal rule, which did no better on history than a flat stake of the same average size.",
   "require_borrow_decision": "James, 6 Dec 2026 21:20 UK: for now the account skips a short that IBKR's public lending list shows no shares for, and flags that it was skipped. The all-signals record still keeps the pick, flagged. Unknown (list not read, or stock outside the nightly list) is not skipped. Set to false to take every pick.",
   "carry_in_decision": "James, 6 Dec 2026 16:57 UK: start the account EMPTY. It opens with no positions and takes live picks from Monday 7 Dec (up to 3 a day until 5 are open). The 27-position full record is unchanged. The five stake_gbp positions below are kept only as a record of the other option.",

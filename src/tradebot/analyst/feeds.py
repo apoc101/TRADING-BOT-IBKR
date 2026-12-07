@@ -225,7 +225,7 @@ def switcher_review(state: Path) -> dict | None:
     if not s or not isinstance(s, dict):
         return None
     keep = ("signal_date", "research_as_of", "conditions", "cell", "stale_conditions", "max_new", "picks", "skipped", "parts",
-            "agreement", "finalized", "finalized_at", "entry_date", "book", "book_as_of", "record", "account", "start", "updated", "note", "opportunities", "near_rule",
+            "agreement", "finalized", "finalized_at", "entry_date", "book", "book_as_of", "record", "account", "account10", "start", "updated", "note", "opportunities", "near_rule",
             "benchmark", "finalized_late", "borrow_as_of", "borrow_live_as_of")
     out = {k: s.get(k) for k in keep}
     hist = _load(Path(state) / "autolab" / "switch_account.json")          # the research loop's backtested account, for context
@@ -251,6 +251,10 @@ def switcher_headlines(r: dict | None) -> list[str]:
         out.append(f"SWITCHER account: £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in ({since:+,} since the "
                    f"forward test began on 4 Dec), {a['open']} of {a['max_open']} slots in use; full record {rec.get('open', 0)} open, "
                    f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade.")
+    w = r.get("account10")
+    if a and w:
+        out.append(f"SWITCHER 10-slot account (recorded only): £{w['value_gbp']:,.0f} ({round(w['since_start_gbp']) + 0:+,} since 4 Dec), "
+                   f"{w['open']} of {w['max_open']} slots in use, against £{a['value_gbp']:,.0f} for the 5-slot account.")
     ag = r.get("agreement")
     if ag and ag["same"] < ag["parts_checked"]:
         out.append(f"SWITCHER: the bot's signals differ from the research loop's on {ag['parts_checked'] - ag['same']} of "
@@ -269,8 +273,12 @@ def switcher_report_lines(r: dict | None) -> list[str]:
          + (" (older research table)" if r.get("stale_conditions") else "") + ".", ""]
     if a:
         since = round(a["since_start_gbp"]) + 0
-        L += [f"Account (started at £2,000 on 4 Dec; 5% a position, 5 open at most): £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in, "
-              f"{since:+,} since 4 Dec, {a['open']} of {a['max_open']} slots in use.", ""]
+        L += [f"Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result, 5 open at most): £{a['value_gbp']:,.0f} on "
+              f"£{a['paid_in_gbp']:,.0f} paid in, {since:+,} since 4 Dec, {a['open']} of {a['max_open']} slots in use.", ""]
+        w = r.get("account10")
+        if w:
+            L += [f"10-slot account (recorded only; same start, picks, stakes and skips, up to {w['max_open']} open): £{w['value_gbp']:,.0f}, "
+                  f"{round(w['since_start_gbp']) + 0:+,} since 4 Dec, {w['open']} of {w['max_open']} slots in use, {w['closed']} closed.", ""]
     L += [f"Full record (every pick, no cap): started with {rec.get('started_with', 0)} positions; {rec.get('open', 0)} open, "
           f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade ({rec.get('wins', 0)} wins); "
           f"picks made live: {rec.get('new_picks', 0)}, closed {rec.get('new_closed', 0)} at {_f(rec.get('new_net_pct'))}.", ""]
