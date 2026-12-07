@@ -999,6 +999,16 @@ def s_new_boss_turnaround(mkt, tier, fall):
     return ev & (_with(r60) <= -fall) & tier_mask(mkt, tier)
 
 
+def s_leader_shock(mkt, tier, d):
+    """A stock that closed within 10% of its 1-year high yesterday falls `d`+ today with NO 8-K known today or
+    yesterday (a shock without company news): buy the next open."""
+    c = mkt.df["close"]
+    near = (c >= 0.9 * c.rolling(252, min_periods=200).max()).shift(1).fillna(False).to_numpy(bool)
+    ev = filings_8k(mkt, r".")
+    ev2 = ev | np.vstack([np.zeros((1, mkt.N), bool), ev[:-1]])
+    return tier_mask(mkt, tier) & near & (_with(day_ret(mkt)) <= -d) & ~ev2
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1056,6 +1066,56 @@ class IntradayGapEntry(Family):
                                "gross": gross, "net": net, "days": days})
             return df[np.isfinite(df["net"]) & (df["gross"].abs() < 3)].sort_values("entry_date").reset_index(drop=True)
         return _memo(mkt, ("intraday_gap_entry", tier, p["g"], p["at"], p["hold"]), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier, p)
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        return random_benchmark(mkt, grp, self.rule(tier, p), tier_mask(mkt, tier), draws)
+
+
+class IntradayGapFade(Family):
+    """From James's Alphanume repo (7 Dec, Premarket Trading): short the morning's gappers into the open and cover
+    the same afternoon, so there is no overnight borrow. Rebuilt on our 5-minute history of each day's 60 biggest
+    opening gappers (intraday.py, 2017 on) with a fixed rule instead of their paid model: the stock opens `g`+
+    above the prior close and was in the tier the day before; short at the open of the first 5-minute bar, cover
+    at the close of the bar ending at `cover` New York time. No stop (as in their bot). Costs: IBKR Tiered at the
+    raw price, the tier's spread on both sides, and a 1% locate fee per trade (their bot skips locates above 5%)."""
+    TIMES = {"12:00": 29, "14:00": 53}
+    LOCATE = 0.01
+
+    def rule(self, tier, p):
+        return Rule(side=-1, hold=1, stop=None, target=None, slip=SLIP[tier], borrow=0.0)
+
+    def _pool(self, mkt, tier, p):
+        def build():
+            import intraday
+            from engine import fees_pct
+            cands = intraday.candidates(mkt)
+            bars = intraday.load_bars(mkt, cands)
+            t = cands["ti"].to_numpy(); n = cands["ni"].to_numpy()
+            pc = mkt.df["rclose"].shift(1).to_numpy("float64")[t, n]
+            o_raw = bars[:, 0, 0]
+            g = o_raw / pc - 1
+            k = self.TIMES[p["cover"]]
+            last = bars[:, k, 3]
+            for j in np.flatnonzero(~np.isfinite(last)):                    # no print in that bar: last earlier close
+                col = bars[j, :k + 1, 3]; ok = np.flatnonzero(np.isfinite(col))
+                last[j] = col[ok[-1]] if len(ok) else np.nan
+            prev_tier = tier_mask(mkt, tier)[np.maximum(t - 1, 0), n]
+            ok = prev_tier & (g >= p["g"]) & np.isfinite(last) & np.isfinite(o_raw) & (o_raw >= 2)
+            t, n, last, o_raw = t[ok], n[ok], last[ok], o_raw[ok]
+            gross = -(last / o_raw - 1)
+            net = gross - fees_pct(o_raw) - 2 * SLIP[tier] - self.LOCATE
+            df = pd.DataFrame({"ti": t - 1, "ni": n, "entry_date": mkt.dates[t], "sym": mkt.cols[n],
+                               "gross": gross, "net": net, "days": 1.0})
+            return df[np.isfinite(df["net"])].sort_values("entry_date").reset_index(drop=True)
+        return _memo(mkt, ("intraday_gap_fade", tier, p["g"], p["cover"]), build)
 
     def trades(self, mkt, tier, p, lo, hi):
         df = self._pool(mkt, tier, p)
@@ -1683,6 +1743,19 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    IntradayGapFade("premarket_gap_fade_intraday_short", "From James's Alphanume repo (7 Dec, Premarket Trading), rebuilt "
+                    "on our 5-minute gapper history with a fixed rule: short a stock that opens 20% or 40%+ above the "
+                    "prior close at the open, cover at 12:00 or 14:00 New York the same day. Reason: pre-market spikes "
+                    "in small caps are sold once the regular session opens; risk: no stop, one runaway day can cost "
+                    "most of an account (their own backtest has a +1,369% day); day trades are limited on a margin "
+                    "account under $25k. 1% locate fee assumed.",
+                    -1, {"g": [0.2, 0.4], "cover": ["12:00", "14:00"], "hold": [1]}, None, (), added="2026-12-07"),
+    Family("leader_shock_long", "Fresh idea for the 2%/week gap. A stock within 10% of its 1-year high falls 10% or 15%+ "
+           "in a day with no 8-K filed that day or the day before: buy the next open, hold 5 or 10 days. Reason: a "
+           "shock without company news in a strong stock is usually flow or sympathy selling and part comes back; "
+           "risk: the news arrives later. Long-only.",
+           1, {"d": [0.10, 0.15], "hold": [5, 10], "stop": [None]},
+           s_leader_shock, ("d",), added="2026-12-07"),
     Family("despac_short", "From James's Alphanume repo (7 Dec, Event-Driven: De-SPACs), rebuilt on our SEC 8-K store. "
            "Short a stock when its de-SPAC completes (8-K item 5.06), at the next open or 5 sessions later; hold 5, 20 "
            "or 60 days. Reason: redemptions, PIPE and lock-up selling reprice an adversely selected listing; risk: "
