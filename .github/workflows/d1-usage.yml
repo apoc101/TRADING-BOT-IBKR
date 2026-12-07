@@ -1,0 +1,70 @@
+# Which Cloudflare D1 database and which queries use the account's free daily allowance
+# (5 million rows read, 100,000 written). Read-only: lists the databases and asks Cloudflare's
+# query insights for the heaviest queries. Uses the same CLOUDFLARE_API_TOKEN as the dashboard deploy;
+# if that token lacks D1 or Account Analytics read, the report says so.
+name: D1 usage report
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/d1-usage.yml", ".d1-usage-trigger"]
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask Cloudflare
+        run: |
+          mkdir -p d1-usage
+          out=d1-usage/report.md
+          {
+            echo "# D1 usage report $(date -u +%FT%TZ)"
+            echo
+            echo "## Databases"
+            echo '```'
+            npx --yes wrangler@4 d1 list --json 2>&1 | tail -c 20000
+            echo '```'
+          } > "$out"
+          for db in $(npx --yes wrangler@4 d1 list --json 2>/dev/null | python3 -c "import json,sys;[print(d['name']) for d in json.load(sys.stdin)]" || true); do
+            for period in 1d; do
+              for sort in reads; do
+                {
+                  echo
+                  echo "## $db: top queries by total $sort, last $period"
+                  echo '```'
+                  npx --yes wrangler@4 d1 insights "$db" --timePeriod "$period" --sort-type sum --sort-by "$sort" --limit 25 --json 2>&1 | tail -c 60000
+                  echo '```'
+                } >> "$out"
+              done
+            done
+          done
+          # Per-database totals today from the GraphQL analytics API.
+          today=$(date -u +%F)
+          q='{"query":"query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){d1AnalyticsAdaptiveGroups(limit:50,filter:{date_geq:$d}){sum{readQueries writeQueries rowsRead rowsWritten} dimensions{databaseId date}}}}}","variables":{"a":"'"$CLOUDFLARE_ACCOUNT_ID"'","d":"'"$today"'"}}'
+          {
+            echo
+            echo "## Totals today by database (GraphQL)"
+            echo '```'
+            curl -s https://api.cloudflare.com/client/v4/graphql -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "$q" | head -c 20000
+            echo
+            echo '```'
+          } >> "$out"
+          # Never print the token or account id.
+          sed -i "s/$CLOUDFLARE_ACCOUNT_ID/<account>/g" "$out"
+          cat "$out" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the report on this branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "d1-usage-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add d1-usage/report.md
+          git commit -m "D1 usage report" && git push origin HEAD:${GITHUB_REF_NAME} || true
