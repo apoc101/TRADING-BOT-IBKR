@@ -178,17 +178,24 @@ def scan(state: Path, now: pd.Timestamp, alp, sw: dict | None, excluded=(), forc
 
 
 def compare(state: Path, sw: dict | None) -> dict | None:
-    """Tonight: the bot's list for today against the research loop's, when it publishes one for the same day
+    """Nightly: the bot's logged list against the research loop's for the same entry day, whenever that arrives
     (`ext_signals` in autolab/switch_today.json: {"entry_date": ..., "small": [...], "main": [...]}). Appends to
     shadow/switch_extfade_check.csv and returns the comparison; None while there is nothing to compare."""
     state = Path(state)
+    theirs = (sw or {}).get("ext_signals")
+    if not isinstance(theirs, dict) or not theirs.get("entry_date"):
+        return None
+    # the research list for a day arrives a night or more after the bot's, so the bot's side comes from its daily log
     try:
-        mine = json.loads((state / "shadow" / "switch_extfade.json").read_text())
+        log = pd.read_csv(state / "shadow" / "switch_extfade_log.csv", dtype=str).fillna("")
     except (OSError, ValueError):
         return None
-    theirs = (sw or {}).get("ext_signals")
-    if not isinstance(theirs, dict) or theirs.get("entry_date") != mine.get("for_session"):
+    row = log[log["date"] == str(theirs["entry_date"])]
+    if row.empty:
         return None
+    row = row.iloc[-1]
+    mine = {"for_session": row["date"],
+            "signals": [{"symbol": x, "tier": t} for t in TIERS for x in str(row.get(f"{t}_signals", "")).split()]}
     f = state / "shadow" / "switch_extfade_check.csv"
     done = set(pd.read_csv(f, dtype=str)["date"]) if f.exists() and f.stat().st_size else set()
     rows, res = [], {"date": mine["for_session"], "tiers": {}}
