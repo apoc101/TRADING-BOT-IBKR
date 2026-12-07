@@ -1,6 +1,6 @@
 # Post-day analysis, 2026-12-07
 
-Written 07 Dec 2026 21:26 UK.
+Written 07 Dec 2026 21:29 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -60,7 +60,7 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 | Setup and decision (reclaim) | 0 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | no fills recorded yet |
-| Overseer | 25 of 29 checks clear; 1 warning(s) |
+| Overseer | 26 of 30 checks clear; 1 warning(s) |
 
 - Overseer warn: The news crawler reports itself unhealthy
 
