@@ -28,6 +28,7 @@ strategy:
 premarket:                     # James, 5 Dec 2026: scanner starts 30 minutes before the open (2:00 PM UK in winter)
   minutes_before_open: 35      # passes this close to the open record gappers, news and earnings; they never trade
   gapper_pct: 3.0              # counted as a gapper at +/-3% from last night's close
+  late_pick_minutes: 45        # if no pre-market pass fixed the switcher's picks, a pass this soon after the open still does (flagged late)
 
 orders:
   trade_size_usd: 500          # ~390 GBP, inside the agreed 300-500 GBP

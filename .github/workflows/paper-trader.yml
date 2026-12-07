@@ -55,6 +55,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
         run: python -m tradebot.paper.run --state paper-log
 
       - name: Short-after-squeeze paper test (morning scan, shorts, random matches)
@@ -99,5 +100,14 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -q -m "Paper log $(date -u '+%Y-%m-%d %H:%M') UTC"
-            git push -q origin paper-log
+            # the research loop and the nightly jobs push to this branch too (different files): if one got in first,
+            # replay this pass on top and retry, or the pass's records (and the switcher's picks) would be lost.
+            # Both this job and the nightly ones rewrite dashboard/data.json: keep this run's copy on that one file.
+            for i in 1 2 3 4; do
+              git push -q origin paper-log && break
+              git pull -q --rebase origin paper-log || {
+                git checkout --theirs dashboard/data.json && git add dashboard/data.json && GIT_EDITOR=true git rebase --continue
+              }
+              [ "$i" = 4 ] && { echo "could not save the log after 4 tries"; exit 1; }
+            done
           fi

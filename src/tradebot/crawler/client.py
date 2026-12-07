@@ -28,6 +28,10 @@ EXPECTED = {
     "outcomes": ["by_label", "daily_by_label"],
     "earnings": ["complete", "items"],
     "ticker": ["tradability", "spike_history", "warnings_30d"],
+    "borrow": ["as_of", "age_minutes", "items"],
+    "borrow_item": ["symbol", "listed", "fee_pct_year", "available_shares"],
+    "borrow_changes": ["since", "items"],
+    "corporate_actions": ["items"],
 }
 
 
@@ -134,3 +138,21 @@ class Crawler:
 
     def ticker(self, symbol: str) -> dict:
         return self.get(f"/api/bot/ticker/{symbol.upper()}")
+
+    def borrow(self, symbols: list[str], chunk: int = 200) -> dict:
+        """IBKR's public lending list for these stocks, as the crawler last copied it (about hourly).
+        Raises CrawlerError when the copy is over six hours old (HTTP 503) or the answer is not as documented."""
+        out: dict = {"items": []}
+        for i in range(0, len(symbols), chunk):
+            page = self.get("/api/bot/borrow", symbols=",".join(symbols[i:i + chunk]))
+            if missing("borrow", page) or not isinstance(page["items"], list):
+                raise CrawlerError("/api/bot/borrow: " + (", ".join(missing("borrow", page)) or "items is not a list"))
+            out.update({k: page.get(k) for k in ("as_of", "age_minutes", "ibkr_file_time")})
+            out["items"] += [x for x in page["items"] if isinstance(x, dict)]
+        return out
+
+    def borrow_changes(self, since: str | None = None) -> dict:
+        return self.get("/api/bot/borrow/changes", since=since)
+
+    def corporate_actions(self, days: int = 30, back: int = 14) -> dict:
+        return self.get("/api/bot/corporate-actions", days=days, back=back)

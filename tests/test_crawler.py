@@ -60,6 +60,22 @@ class FakeHttp:
             want = params["symbols"].split(",")
             items = [dict(ticker=t, date=d, time_of_day="amc", source="x") for t, d in (("AAPL", "2026-12-08"), ("TJX", "2026-12-04")) if t in want]
             return Resp(dict(complete=self.earnings_ok, items=items, count=len(items)))
+        if path == "/api/bot/borrow":
+            if getattr(self, "borrow_status", 200) != 200:
+                return Resp({}, self.borrow_status)
+            rows = getattr(self, "borrow_rows", {"LEND": (12.5, 40000), "DEAR": (737.0, 3000), "BRK.B": (0.25, 10000000)})
+            items = [dict(symbol=t, listed=t in rows, fee_pct_year=rows[t][0] if t in rows else None, rebate_pct_year=None,
+                          available_shares=rows[t][1] if t in rows else None, available_over_cap=False) for t in params["symbols"].split(",")]
+            return Resp(dict(as_of="2026-12-07T13:20:00Z", age_minutes=getattr(self, "borrow_age", 41), ibkr_file_time="2026.12.07 08:15:02",
+                             count=len(items), items=items))
+        if path == "/api/bot/borrow/changes":
+            return Resp(dict(since="2026-12-02T16:00:00Z", count=1, items=[
+                dict(id=9, symbol="DEAR", kind="fee-over-50", at="2026-12-03T15:00:00Z", title="t", old_fee=40, new_fee=80,
+                     old_available=100, new_available=100)]))
+        if path == "/api/bot/corporate-actions":
+            return Resp(dict(days_ahead=30, days_back=14, count=1, items=[
+                dict(ticker="ABCD", action="reverse_split", effective_date="2026-12-10", ratio="1-for-20", factor=20,
+                     announced_at="2026-12-01T12:00:00Z", title="t", source="wire", source_url=None)]))
         return Resp({}, 404)
 
 
@@ -167,3 +183,26 @@ def test_roundups_and_name_matches_are_counted_apart_and_halts_are_flagged(tmp_p
     assert (t["n_24h"], t["n_7d"], t["weak_24h"]) == (2, 2, 2) and t["labels"] == ["earnings", "halt"]
     assert t["halted_24h"] and t["news_halt"] and t["confirmed"] and t["latest"] == "AAPL headline 4"
     assert [news.weak(x) for x in (a, b, c)] == [None, "roundup", "name match"]
+
+
+def test_pass_stores_corporate_actions_and_borrow_changes_once(tmp_path):
+    http = FakeHttp([])
+    snap = one_pass(tmp_path, crawler(http), NOW)
+    assert not snap["errors"] and snap["corporate_actions"]["items"][0]["action"] == "reverse_split"
+    assert snap["borrow_changes"]["items"][0]["kind"] == "fee-over-50"
+    one_pass(tmp_path, crawler(http), NOW + pd.Timedelta(hours=2))            # the same change comes back: stored once
+    lines = (tmp_path / "crawler" / "borrow_changes.jsonl").read_text().splitlines()
+    assert len(lines) == 1 and json.loads(lines[0])["symbol"] == "DEAR"
+    assert sum(1 for p, _ in http.calls if p == "/api/bot/corporate-actions") == 1      # every 3 hours, not every pass
+
+
+def test_borrow_lookup_keeps_to_the_contract():
+    b = crawler(FakeHttp([])).borrow(["LEND", "NOPE"])
+    assert b["age_minutes"] == 41 and [x["listed"] for x in b["items"]] == [True, False]
+    http = FakeHttp([])
+    http.borrow_status = 503                                                   # the crawler's copy is over six hours old
+    try:
+        crawler(http).borrow(["LEND"])
+        raise AssertionError("a stale copy must not be served")
+    except CrawlerError as e:
+        assert "503" in str(e)

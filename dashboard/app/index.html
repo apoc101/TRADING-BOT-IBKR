@@ -210,12 +210,13 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     scanner: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     trades: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>',
     scoring: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+    switcher: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h11M4 17h7"/><path d="M15 4l3 3-3 3"/><path d="M11 14l3 3-3 3"/><path d="M18 17h2"/></svg>',
     shorts: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>',
     news: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>',
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
-  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
-  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all" };
+  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["switcher", "Strategy switcher", "Switcher"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
+  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
 
   // ---------- loading ----------
@@ -224,7 +225,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     try {
       const r = await fetch("api/data", { credentials: "same-origin", cache: "no-store" });
       if (r.status === 401) return showLogin();
-      if (r.status === 404) { $("#main").innerHTML = `<h1>Bot desk</h1><div class="banner sample">No data yet. The desk fills in after the bot's next run (every 15 minutes in US market hours, 2:31 to 9:01 PM UK).</div>`; return; }
+      if (r.status === 404) { $("#main").innerHTML = `<h1>Bot desk</h1><div class="banner sample">No data yet. The desk fills in after the bot's next run (every 15 minutes in US market hours, 2:01 to 9:01 PM UK).</div>`; return; }
       if (!r.ok) throw new Error("HTTP " + r.status);
       data = await r.json(); render();
     } catch (e) {
@@ -435,6 +436,36 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     </section>`;
   }
 
+  // The strategy switcher leads the desk (James, 6 Dec 2026): its account and today's picks sit at the top of the Overview.
+    // Borrow figures on a short pick: IBKR's fee and shares with the data's source and age; the tested flat rate only as a fallback.
+    const swBorrowAge = (p) => {
+      if (!p.borrow_as_of) return "";
+      const live = p.borrow_source === "crawler", t = new Date(p.borrow_as_of);
+      if (!live || isNaN(t)) return `nightly list, ${day(String(p.borrow_as_of).slice(0, 10), { day: "numeric", month: "short" })}`;
+      const mins = Math.max(0, Math.round((Date.now() - t.getTime()) / 60000));
+      return `hourly feed, ${t.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" })} UK${q0(mins)}`;
+    };
+    const q0 = (mins) => mins < 90 ? ` (${mins} min ago)` : mins < 2880 ? ` (${Math.round(mins / 60)} h ago)` : ` (${Math.round(mins / 1440)} days ago)`;
+    const swBorrow = (p, q) => {
+      const hold = (p.settings || {}).hold || 5, fee = p.ibkr_fee_pct, age = swBorrowAge(p);
+      const cost = fee != null ? fee * hold * 1.4 / 365 : null;
+      const assumed = p.borrow_flat_per_year ? `${Math.round(p.borrow_flat_per_year * 100)}%/yr` : null;
+      if (p.borrowable === true) return `<br><small class="${fee != null && fee > 50 ? "down" : "up"}">IBKR: ${fee != null ? Number(fee).toFixed(1) + "%/yr" : "fee not shown"} · ${Number(p.ibkr_available).toLocaleString("en-GB")} shares</small>${cost != null ? `<br><small class="muted">about ${cost.toFixed(1)}% over the hold${assumed ? " · tests assumed " + assumed : ""}</small>` : ""}${age ? `<br><small class="muted">${age}</small>` : ""}${p.account == null && p.borrow_warning ? `<br><small class="warn">Account would skip: ${esc(p.borrow_warning)}</small>` : ""}`;
+      if (p.borrowable === false) return `<br><small class="down">IBKR: no shares to lend</small>${age ? `<br><small class="muted">${age}</small>` : ""}`;
+      return `${assumed ? ` <small class="muted">${assumed} assumed</small>` : ""}<br><small class="muted">IBKR: not known${q.finalized ? "" : " yet"}</small>`;
+    };
+  function swCard(d) {
+    const q = d.switcher; if (!q || !q.account) return "";
+    const a = q.account, picks = q.picks || [], gain = a.since_start_gbp ?? 0;
+    const gbp = (v) => (v < 0 ? "-" : "") + "£" + Math.abs(Math.round(v)).toLocaleString("en-GB");
+    const dm = (x) => x ? day(x, { day: "numeric", month: "short" }) : "–";
+    const nice = (n) => { const t = String(n || "").replace(/_(long|short)$/, "").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const line = (p) => `<b>${esc(p.symbol)}</b> ${p.side === "short" ? "short" : "long"} <small class="muted">${esc(nice(p.strategy))}, expected ${pct(p.expected_net_pct)}</small> ${p.account == null ? "" : p.account ? `<small class="up">taken${p.stake_gbp ? " · " + gbp(p.stake_gbp) : ""}</small>` : `<small class="warn">skipped: ${esc(p.account_why || "no free slot")}</small>`}`;
+    return `<section class="card"><div class="ch"><h2>Strategy switcher <small class="muted">leads · records only</small></h2><span><a href="#switcher">open the switcher page</a></span></div>
+      <p style="margin:0 0 8px"><b style="font-size:22px">${gbp(a.value_gbp)}</b> <span class="${cls(gain)}">${gain > 0 ? "+" : ""}${gbp(gain)} since 4 Dec</span> <small class="muted">· ${gbp(a.paid_in_gbp)} paid in · ${a.open} of ${a.max_open} slots in use</small></p>
+      <p style="margin:0"><small class="muted">${q.finalized ? `Picks entered at the open on ${dm(q.entry_date)}` : "Next picks, fixed at 2:01 PM UK on the next trading day"}:</small> ${picks.length ? picks.map(line).join(" &nbsp;·&nbsp; ") : `<span class="muted">none</span>`}</p></section>`;
+  }
+
   function overview(d) {
     const a = d.sleeves.reclaim70, b = d.sleeves.random, pos = (d.positions || []).filter((p) => p.sleeve === "reclaim70"), rpos = (d.positions || []).filter((p) => p.sleeve !== "reclaim70");
     const gap = a.return_pct - (b?.return_pct ?? 0), sc = d.scores, out = outcomes(d);
@@ -447,6 +478,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       <div class="card kpi"><span class="lbl">Open risk</span><b>${money(a.open_risk)}</b><small>to stop on ${a.open} position${a.open === 1 ? "" : "s"}</small></div>
       <div class="card kpi"><span class="lbl">Vs random benchmark</span><b class="botc">${(gap > 0 ? "+" : gap < 0 ? "-" : "") + Math.abs(gap).toFixed(2)} pts</b><small>bot ${pct(a.return_pct)} · random ${pct(b?.return_pct)}</small></div>
     </section>
+    ${swCard(d)}
     ${goLive(d)}
     ${lv ? oppCard(d, lv, 8) : ""}
     <div class="cols">
@@ -509,7 +541,70 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       <span class="note">From 30 minutes before the open. Pre-market prices are thin and 15 minutes delayed (consolidated) or IEX only; the bot does not trade until the open, and live scores start after the first 15-minute bar.</span></section>`;
   }
 
+  // how long a switcher strategy holds a trade and where it gives up (settings come from the research loop's table)
+  const swHold = (set) => { const h = set?.hold; if (h == null) return `<span class="muted">–</span>`;
+    const wk = h >= 5 ? ` <small class="muted">about ${h % 5 === 0 ? h / 5 : (h / 5).toFixed(1)} week${h === 5 ? "" : "s"}</small>` : "";
+    return `${h} trading day${h === 1 ? "" : "s"}${wk}<br><small class="muted">${set.stop ? `or sooner at a ${Math.round(set.stop * 100)}% loss` : "no stop"}</small>`; };
+  const swSet = (q, name, t) => (q.parts || []).find((x) => x.strategy === name && x.tier === t)?.settings;
+  // ---------- Scanner: the strategy switcher leads, the VWAP reclaim list sits behind it (James, 6 Dec 2026) ----------
+  const scanTabs = (d) => `<div class="chips" role="group" aria-label="Which scanner"><button class="chip" type="button" data-set="sct:switcher" aria-pressed="${ui.sct !== "vwap"}">Strategy switcher${d.switcher?.opportunities ? " " + d.switcher.opportunities.length : ""}</button><button class="chip" type="button" data-set="sct:vwap" aria-pressed="${ui.sct === "vwap"}">VWAP reclaim${liveScan(d) ? " " + liveScan(d).live_qualifying : ""}</button></div>`;
   function scanner(d) {
+    return ui.sct === "vwap" ? scannerVwap(d).replace("</header>", "</header>" + scanTabs(d)) : scannerSwitcher(d);
+  }
+  function scannerSwitcher(d) {
+    const q = d.switcher, sub = "Stocks the strategy switcher is lining up · records only, nothing is traded";
+    if (!q) return header("Scanner", sub, d) + scanTabs(d) + `<div class="banner sample">No switcher data yet. Its first run is after the next US close.</div>` + premarketCard(d);
+    const c = q.conditions || {}, parts = (q.parts || []).filter((p) => p.on), ops = q.opportunities || [], picks = q.picks || [];
+    const dm = (x) => x ? day(x, { day: "numeric", month: "short" }) : "–";
+    const nice = (n) => cap(String(n || "").replace(/_(long|short)$/, "").replace(/_/g, " "));
+    const side = (x) => x === "short" ? `<span class="down">Short</span>` : `<span class="up">Long</span>`;
+    const tier = (t) => t === "main" ? "larger stocks" : t === "small" ? "smaller stocks" : esc(t || "");
+    const LOOKS = { squeeze_short_live_rule: "A stock that tripled in 10 days, shorted after 3 days with no new high. Held 10 days.",
+      reverse_split_short: "Short on the day a reverse split takes effect. Distressed companies tend to keep falling and issue more shares.",
+      first_new_high_long: "Buy the first close at a 1-year high after 6 to 12 months without one, on heavy volume.",
+      crash_odds_short: "Each day, short the one in-play stock ($5+) the crash model rates most likely to drop 15% the next day.",
+      ext_volume_gap_fade_short: "Short a stock gapping up 10%+ before the open on extreme out-of-hours volume. The frenzy tends to fade over 1 to 5 days.",
+      extension_short: "Short the next open after a 15%+ day on double volume in a stock already up 50%+ in 20 days.",
+      deadcat_short: "Short the first bounce after a crash day. Relief rallies tend to fade.",
+      gap_hold_long: "Buy a big gap up that closes strong on 3 times normal volume.",
+      new_low_capitulation_long: "Buy the next open after a close at a 1-year low on a 5 to 10%+ drop with 2 to 4 times normal volume.",
+      lottery_short: "Each month, short the stocks with the biggest one-day jump in the past month.",
+      tax_loss_rebound_long: "Buy the year's big losers in the last days of December, when tax-loss selling ends.",
+      buyback_shrink_long: "Buy companies whose share count is shrinking through buybacks.",
+      insider_buyback_book_long: "Buy where insiders and the company itself are buying shares." };
+    const acct = (o) => { const p = picks.find((x) => x.symbol === o.symbol); return !p || p.account == null ? "" : p.account ? " The paper account takes it." : ` The paper account passes: ${esc(p.account_why || "no free slot")}.`; };
+    const stage = (o) => o.stage === "pick" ? [`<span class="up" style="font-weight:600">Signal · pick ${o.rank}</span>`, (q.finalized ? `Entered at the open on ${dm(q.entry_date)}.` : `Enters at the next open if it is still in the top ${q.max_new ?? 3} when picks are fixed at 2:01 PM UK.`) + acct(o)]
+      : o.stage === "signal" ? [`<span class="botc" style="font-weight:600">Signal · over the limit</span>`, `A real signal, but ${q.max_new ?? 3} with a higher expected result came first.`]
+      : [`<span class="warn" style="font-weight:600">Close</span>`, "Would have signalled at the last close with one threshold 25% looser. Watch list only."];
+    const n = (k) => ops.filter((o) => o.stage === k).length;
+    const sig = (p) => (p.candidates || []).length, wide = parts.filter((p) => p.near_wide).length;
+    const src = (p) => p.wired === "bot" || p.wired === "research" ? "" : ` <small class="warn" title="${esc(p.why || "")}">${p.wired === "error" ? "failed tonight" : "not linked yet"}</small>`;
+    const nf = q.news_feeds || [], capTxt = (v) => v == null ? "–" : v >= 1e9 ? "$" + (v / 1e9).toFixed(1) + "bn" : "$" + Math.round(v / 1e6) + "m";
+    const feedsCard = !("news_feeds" in q) ? "" : `<section class="card" aria-label="News feeding the strategies"><div class="ch"><h2>News feeding the strategies</h2><span>from the news crawler · last 7 days · not signals</span></div>
+      ${nf.length ? `<div class="tw"><table><thead><tr><th>Seen</th><th>Stock</th><th>What</th><th>Feeds</th><th>Company size</th><th>Headline</th></tr></thead><tbody>${nf.map((x) =>
+        `<tr><td class="num muted">${dm(String(x.at || "").slice(0, 10))}</td><td class="s">${esc(x.s)}</td><td>${esc(x.kind)}${x.value ? ` <small class="muted">$${Math.round(x.value).toLocaleString("en-GB")}</small>` : ""}</td><td>${x.part ? `${esc(nice(x.part))} ${x.on ? `<small class="up">on</small>` : `<small class="muted">off</small>`}` : `<span class="muted">context</span>`}</td><td class="num">${capTxt(x.cap)}</td><td style="white-space:normal;min-width:220px">${typeof x.url === "string" && /^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title || "–")}</a>` : esc(x.title || "–")}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">No reverse-split announcements or insider buys in the news feed this week.</p>`}
+      <span class="note">The crawler's news matched to the strategy it feeds. These are early notice only: the strategy's own test decides whether a signal follows. ${[...new Map(nf.map((x) => [x.kind, x.next])).entries()].map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" ")}</span></section>`;
+    return header("Scanner", `${sub} · signals from the ${dm(q.signal_date)} close`, d) + scanTabs(d) + `
+    <section class="kpis" aria-label="Switcher scan">
+      <div class="card kpi"><span class="lbl">Signals</span><b>${n("pick") + n("signal")}</b><small>${n("pick")} pick${n("pick") === 1 ? "" : "s"} · at most ${q.max_new ?? 3} a day</small></div>
+      <div class="card kpi"><span class="lbl">Close to a signal</span><b>${n("near")}</b><small>one threshold 25% looser</small></div>
+      <div class="card kpi"><span class="lbl">Strategies on</span><b>${parts.length} of ${(q.parts || []).length}</b><small><a href="#switcher">see the switcher page</a></small></div>
+      <div class="card kpi"><span class="lbl">Conditions</span><b style="font-size:20px">VIX ${esc(c.vix ?? "–")}</b><small>S&amp;P trend ${esc(c.spy_trend ?? "–")} · movers ${esc(c.movers ?? "–")}${q.stale_conditions ? ` <span class="warn">older research table</span>` : ""}</small></div>
+    </section>
+    <section class="card" aria-label="Switcher opportunities"><div class="ch"><h2>Opportunities</h2><span>${n("pick")} pick${n("pick") === 1 ? "" : "s"} · ${n("signal")} more signal${n("signal") === 1 ? "" : "s"} · ${n("near")} close${q.live_prices ? " · prices up to 15 min old" : ""}</span></div>
+      ${ops.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Side</th><th>Strategy</th><th>Stage</th><th>Expected</th><th>Holds for</th><th>Signal close</th><th>Now</th><th>Since</th><th>What happens next</th></tr></thead><tbody>${ops.map((o) => { const [lab, txt] = stage(o);
+        return `<tr><td class="s">${esc(o.symbol)}${newsChip(o)}</td><td>${side(o.side)}</td><td>${esc(nice(o.strategy))} <small class="muted">${tier(o.tier)}</small></td><td>${lab}</td><td class="num ${cls(o.expected_net_pct)}">${pct(o.expected_net_pct)}</td><td style="white-space:nowrap">${swHold(swSet(q, o.strategy, o.tier))}</td><td class="num">${o.close != null ? "$" + Number(o.close).toFixed(2) : "–"}</td><td class="num">${o.now != null ? "$" + Number(o.now).toFixed(2) : "–"}</td><td class="num ${cls(o.move_pct)}">${o.move_pct != null ? pct(o.move_pct, 1) : "–"}</td><td style="white-space:normal;min-width:220px">${txt}</td></tr>`; }).join("")}</tbody></table></div>`
+        : `<p class="empty">${q.note ? esc(q.note) : "No strategy that is switched on has a signal or a near miss from the last close."}</p>`}
+      <span class="note">Signals are worked out once a day from the close, so this list changes each evening (about 9:45 PM UK) and picks are fixed at 2:01 PM UK the next day. "Expected" is the strategy's average net result per trade in earlier years when conditions looked like today's. "Holds for" is the strategy's fixed holding period, counted in trading days from the entry: the position is closed at the end of it, or sooner if it has a stop and the loss reaches it. "Close" names come from the research loop's watch list: they are not signals and the looser thresholds are untested.</span></section>
+    <section class="card"><div class="ch"><h2>What each switched-on strategy is looking for</h2><span>${parts.length} on in today's conditions</span></div>
+      ${parts.length ? `<div class="tw"><table><thead><tr><th>Strategy</th><th>Side</th><th>Looks for</th><th>Holds for</th><th>Expected</th><th>Signals</th><th>Close</th></tr></thead><tbody>${parts.map((p) =>
+        `<tr><td>${esc(nice(p.strategy))} <small class="muted">${tier(p.tier)}</small>${src(p)}</td><td>${side(String(p.side || "").startsWith("short") ? "short" : "buy")}</td><td style="white-space:normal;min-width:260px">${esc(LOOKS[p.strategy] || p.idea || "–")}</td><td style="white-space:nowrap">${swHold(p.settings)}</td><td class="num ${cls(p.expected_net_pct)}">${pct(p.expected_net_pct)}</td><td class="num">${p.wired === "bot" || p.wired === "research" ? sig(p) : "–"}</td><td class="num">${p.near_wide ? `<span class="muted" title="The looser test matched nearly every stock, so it says nothing">too wide</span>` : p.near ? p.near.length : "–"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No strategy is switched on in today's conditions.</p>`}
+      <span class="note">"Not linked yet" strategies are switched on but the bot cannot produce their signals yet, so they add nothing here.${wide ? ` ${wide} watch list${wide === 1 ? " was" : "s were"} left out because the looser test matched nearly every stock.` : ""} The pre-market gappers below feed the gap-fade strategy once it is linked.</span></section>
+    ${feedsCard}
+    ${premarketCard(d)}`;
+  }
+  function scannerVwap(d) {
     const lv = liveScan(d);
     if (lv) return scannerLive(d, lv);
     const sc = d.scores, out = outcomes(d);
@@ -552,7 +647,66 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
         : `<p class="empty">No closed trades yet. The 10-year test made about 20 trades a year, so expect one or two a month.</p>`}</section>`;
   }
 
+  // ---------- Scoring: how the strategy switcher scores and ranks picks; the VWAP reclaim score sits behind it ----------
+  const scoreTabs = () => `<div class="chips" role="group" aria-label="Which scoring"><button class="chip" type="button" data-set="sgt:switcher" aria-pressed="${ui.sgt !== "vwap"}">Strategy switcher</button><button class="chip" type="button" data-set="sgt:vwap" aria-pressed="${ui.sgt === "vwap"}">VWAP reclaim</button></div>`;
   function scoring(d) {
+    return ui.sgt === "vwap" ? scoringVwap(d).replace("</header>", "</header>" + scoreTabs()) : scoringSwitcher(d);
+  }
+  function scoringSwitcher(d) {
+    const q = d.switcher, sub = "The strategy switcher scores a stock by the strategy that picked it: what that strategy has made per trade in conditions like today's";
+    if (!q) return header("How picks are scored", sub, d) + scoreTabs() + `<div class="banner sample">No switcher data yet. Its first run is after the next US close.</div>`;
+    const c = q.conditions || {}, parts = q.parts || [], a = q.account, maxNew = q.max_new ?? 3, BAR = 0.5, THIN = 30;
+    const onN = parts.filter((x) => x.on).length, thin = parts.filter((x) => x.on && x.past_trades != null && x.past_trades < THIN).length;
+    const dm = (x) => x ? day(x, { day: "numeric", month: "short" }) : "–";
+    const nice = (n) => cap(String(n || "").replace(/_(long|short)$/, "").replace(/_/g, " "));
+    const side = (x) => String(x || "").startsWith("short") ? `<span class="down">Short</span>` : `<span class="up">Long</span>`;
+    const tier = (t) => t === "main" ? "larger stocks" : t === "small" ? "smaller stocks" : esc(t || "");
+    const stake = a ? Math.round(a.value_gbp * a.stake_pct / 100) : null;
+    const steps = [
+      ["Read the market", `Each evening three conditions are read from the close: the VIX level (now ${esc(c.vix ?? "–")}), the S&P 500 trend (now ${esc(c.spy_trend ?? "–")}) and how hot the market's big movers are (now ${esc(c.movers ?? "–")}).`],
+      ["Score each strategy", `Every strategy gets an expected result per trade for those conditions. It is the strategy's average net result, after fees, spread and borrow, in earlier years when conditions looked the same. Where there were few such trades the figure is pulled towards the strategy's overall average, so a handful of lucky trades cannot carry it.`],
+      ["Switch strategies on or off", `A strategy is on only when its expected result is above +${BAR}% a trade. Today ${onN} of ${parts.length} are on.`],
+      ["Find the signals", `Each strategy that is on checks every stock against its own rule at the close. A stock that passes is a signal, and its score is its strategy's expected result. Stocks picked by the same strategy share the same score.`],
+      ["Rank and pick", `Signals are ranked by score, highest first, one per stock, and never TJX. The top ${maxNew} are fixed as picks at 2:01 PM UK and entered at the US open.`],
+      ["Hold and exit", `Each pick is held for its strategy's fixed holding period, or closed sooner if the strategy has a stop and the loss reaches it. Nothing else closes it.`],
+    ];
+    return header("How picks are scored", sub, d) + scoreTabs() + `
+    <section class="kpis" aria-label="The bar">
+      <div class="card kpi"><span class="lbl">Bar to switch on</span><b class="botc">+${BAR}%</b><small>expected net result per trade</small></div>
+      <div class="card kpi"><span class="lbl">Strategies on</span><b>${onN} of ${parts.length}</b><small>table from the ${dm(q.research_as_of || q.signal_date)} close${q.stale_conditions ? ` · <span class="warn">older table</span>` : ""}</small></div>
+      <div class="card kpi"><span class="lbl">Picks a day</span><b>up to ${maxNew}</b><small>best expected result first</small></div>
+      <div class="card kpi"><span class="lbl">Conditions</span><b style="font-size:20px">VIX ${esc(c.vix ?? "–")}</b><small>S&amp;P trend ${esc(c.spy_trend ?? "–")} · movers ${esc(c.movers ?? "–")}</small></div>
+    </section>
+    <div class="banner sample">Records only. The switcher is being forward-tested from 7 Dec: it places no orders, and the shorts would need a margin account and shares to borrow.</div>
+    <div class="cols">
+      <div class="stack">
+        <section class="card"><div class="ch"><h2>How a pick gets its score</h2><span>${steps.length} steps, once a day</span></div>
+          ${steps.map(([h, t], i) => `<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding-top:14px;border-top:1px solid var(--line-2)">
+            <b class="num botc" style="font-size:15px">${i + 1}</b><h2 style="font-size:15px">${esc(h)}</h2>
+            <span></span><span style="font-size:14px">${t}</span></div>`).join("")}</section>
+      </div>
+      <div class="stack">
+        <section class="card"><div class="ch"><h2>The paper account</h2><span>how picks are sized and charged</span></div>
+          <div class="log">
+            <div><span class="ic up">✓</span><p>${a ? `Assumed to be a margin account of £${Math.round(a.paid_in_gbp).toLocaleString("en-GB")}, started empty at the 4 Dec close, with £250 added on the first trading day of each month from January.` : "The account is not set up."}</p></div>
+            <div><span class="ic up">✓</span><p>${a ? `${a.stake_pct}% of the account per position${stake ? `, about £${stake} now` : ""}, and ${a.max_open} open at most. When all slots are full it passes over new picks.` : ""}</p></div>
+            <div><span class="ic up">✓</span><p>IBKR Tiered fees are charged at the real stake. The $0.35 minimum per order costs about 0.6% a round trip at £100, against 0.17% at the $500 the tests assumed, so small stakes weigh on results until the account grows.</p></div>
+            <div><span class="ic up">✓</span><p>Shorts are charged a borrow fee for every day held: the dearer of the tested flat rate and IBKR's published fee for that stock.</p></div>
+          </div><a href="#switcher" style="font-size:14px">See the account and its positions</a></section>
+        <section class="card"><div class="ch"><h2>What the score does not use yet</h2></div>
+          <div class="log">
+            <div><span class="ic warn">•</span><p>The stock itself. Two stocks picked by the same strategy score the same, and are listed in alphabetical order.</p></div>
+            <div><span class="ic warn">•</span><p>The live price. Each pass logs how far every candidate has moved since its signal close and how that would re-rank the list. It is recorded for testing and does not change the picks.</p></div>
+            <div><span class="ic warn">•</span><p>News. The crawler's reverse-split announcements and insider buys are shown on the Scanner as early notice only.</p></div>
+          </div><a href="#scanner" style="font-size:14px">See today's candidates on the Scanner</a></section>
+      </div>
+    </div>
+    <section class="card"><div class="ch"><h2>Today's score for each strategy</h2><span>${onN} on · ${parts.length - onN} off${thin ? ` · ${thin} on with fewer than ${THIN} past trades` : ""}</span></div>
+      <div class="tw"><table><thead><tr><th>Strategy</th><th>Side</th><th>Now</th><th>Score: expected a trade</th><th>Past trades in these conditions</th><th>Holds for</th></tr></thead><tbody>${parts.map((x) =>
+        `<tr><td>${esc(nice(x.strategy))} <small class="muted">${tier(x.tier)}</small></td><td>${side(x.side)}</td><td>${x.on ? `<span class="up" style="font-weight:600">On</span>` : `<span class="muted">Off</span>`}</td><td class="num ${cls(x.expected_net_pct)}">${x.expected_net_pct != null ? pct(x.expected_net_pct) : `<span class="muted">no history here</span>`}</td><td class="num">${x.past_trades ?? "–"}${x.on && x.past_trades != null && x.past_trades < THIN ? ` <small class="warn">thin</small>` : ""}</td><td style="white-space:nowrap">${swHold(x.settings)}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">None.</td></tr>`}</tbody></table></div>
+      <span class="note">"Thin" marks a strategy that is on with fewer than ${THIN} past trades in today's conditions: its score leans mostly on its overall average. The scores come from tests on earlier years and are not a forecast. The forward test exists to see whether they hold up.</span></section>`;
+  }
+  function scoringVwap(d) {
     const sg = d.scoring;
     if (!sg || !sg.checks?.length) return header("How stocks are scored", "The description appears after the bot's next run.", d) + (sg?.error ? `<div class="banner bad">${esc(sg.error)}</div>` : sg?.note ? `<div class="banner sample">${esc(sg.note)}</div>` : "");
     const live = sg.score_source === "live", lv = liveScan(d), total = sg.total || 100;
@@ -637,6 +791,63 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
         <section class="card"><div class="ch"><h2>All runs today</h2><span>times UK</span></div>${runLog(d, 40)}</section>
       </div>
     </div>`;
+  }
+
+  // ---------- strategy switcher: the research loop's switcher, forward-tested (records only) ----------
+  function switcher(d) {
+    const q = d.switcher;
+    const sub = "A pool of tested strategies, each switched on only in conditions where it paid before · records only, nothing is traded";
+    if (!q) return header("Strategy switcher", sub, d) + `<div class="banner sample">No data yet. The first run is after the next US close; picks are fixed at 2:01 PM UK the following day.</div>`;
+    const c = q.conditions || {}, a = q.account, r = q.record || {}, parts = q.parts || [], picks = q.picks || [], book = q.book || [];
+    const gbp = (v, sign = false) => { if (v == null) return "–"; const n = Math.round(v); return (sign && n > 0 ? "+" : n < 0 ? "-" : "") + "£" + Math.abs(n).toLocaleString("en-GB"); };
+    const dm = (x) => x ? day(x, { day: "numeric", month: "short" }) : "–";
+    const nice = (n) => cap(String(n || "").replace(/_(long|short)$/, "").replace(/_/g, " "));
+    const side = (x) => x === "short" ? `<span class="down">Short</span>` : `<span class="up">Long</span>`;
+    const tier = (t) => t === "main" ? "larger stocks" : t === "small" ? "smaller stocks" : esc(t || "");
+    const bk = ui.swb === "all" ? "all" : "account", shown = book.filter((b) => bk === "all" || b.account);
+    const res = (b) => bk === "account" ? (b.acct_now_pct ?? b.acct_pct ?? b.now_pct ?? b.open_pct) : (b.now_pct ?? b.open_pct);   // the account counts carried-in positions from the 4 Dec close
+    const pk = ui.swp === "all" ? "all" : "on", plist = parts.filter((p) => pk === "all" || p.on);
+    const onN = parts.filter((p) => p.on).length;
+    const src = (p) => p.wired === "bot" ? `<span class="muted">bot</span>` : p.wired === "research" ? `<span class="muted">research loop</span>` : `<span class="warn" title="${esc(p.why || "")}">${p.wired === "error" ? "failed tonight" : "not linked yet"}</span>`;
+    const when = q.finalized ? `Entered at the open on ${dm(q.entry_date)}` : `For the next open · fixed at 2:01 PM UK`;
+    const stale = q.stale_conditions ? ` <small class="warn">older research table</small>` : "";
+    return header("Strategy switcher", sub, d) + `
+    <section class="kpis" aria-label="Strategy switcher">
+      <div class="card kpi"><span class="lbl">Account, 5 slots</span><b>${a ? gbp(a.value_gbp) : "–"}</b><small>${a ? `${gbp(a.paid_in_gbp)} paid in · <span class="${cls(Math.round(a.since_start_gbp))}">${gbp(a.since_start_gbp, true)}</span> since 4 Dec` : "not set up"}</small></div>
+      <div class="card kpi"><span class="lbl">Slots in use</span><b>${a ? `${a.open} of ${a.max_open}` : "–"}</b><small>${a ? `${a.stake_pct}% of the account each` : ""}${a?.passed_over?.length ? ` · ${a.passed_over.length} pick${a.passed_over.length === 1 ? "" : "s"} passed over` : ""}</small></div>
+      <div class="card kpi"><span class="lbl">Conditions</span><b style="font-size:20px">VIX ${esc(c.vix ?? "–")}</b><small>S&amp;P trend ${esc(c.spy_trend ?? "–")} · movers ${esc(c.movers ?? "–")}${stale}</small></div>
+      <div class="card kpi"><span class="lbl">Strategies on</span><b>${onN} of ${parts.length}</b><small>all signals: ${r.open ?? 0} open · ${r.closed ?? 0} closed${r.net_pct != null ? " at " + pct(r.net_pct) : ""}</small></div>
+    </section>
+    <section class="card"><div class="ch"><h2>${q.finalized ? "Today's picks" : "Next picks"}</h2><span>${when} · signals from the ${dm(q.signal_date)} close · at most ${q.max_new ?? 3} a day</span></div>
+      ${picks.length ? `<div class="tw"><table><thead><tr><th>Rank</th><th>Stock</th><th>Side</th><th>Strategy</th><th>Expected</th><th>Holds for</th><th>Account</th><th>Borrow</th></tr></thead><tbody>${picks.map((p) =>
+        `<tr><td class="num">${p.rank}</td><td class="s">${esc(p.symbol)}${p.substitute_for ? `<br><small class="muted">stands in for ${esc(p.substitute_for)}</small>` : ""}</td><td>${side(p.side)}</td><td>${esc(nice(p.strategy))} <small class="muted">${tier(p.tier)}</small></td><td class="num ${cls(p.expected_net_pct)}">${pct(p.expected_net_pct)}</td><td style="white-space:nowrap">${swHold(p.settings || swSet(q, p.strategy, p.tier))}</td><td style="white-space:normal">${p.account == null ? `<span class="muted">decided at 2:01 PM UK</span>` : p.account ? `<span class="up">Taken${p.stake_gbp ? " · " + gbp(p.stake_gbp) : ""}</span>${p.stake_gain_gbp ? `<br><small class="muted" title="The stake is sized by the strategy's expected result, between 2.5% and 10% of the account, and never over 5% with fewer than 20 past trades in today's conditions. The flat 5% stake and the stake without that limit are recorded beside it for comparison.${p.conf_lower_bound_pct == null ? "" : " Cautious estimate of this strategy's result today: " + pct(p.conf_lower_bound_pct) + "."}">for comparison: ${gbp(p.stake_flat_gbp)} flat, ${gbp(p.stake_gain_gbp)} without the trade-count limit</small>` : ""}` : `<span class="warn">Skipped: ${esc(p.account_why || "no free slot")}</span>`}</td><td style="white-space:normal">${p.side !== "short" ? `<span class="muted">–</span>` : `<span class="warn">Needs margin</span>${p.easy_to_borrow === true ? ` <small class="up">easy to borrow</small>` : p.easy_to_borrow === false ? ` <small class="down">hard to borrow</small>` : ""}${swBorrow(p, q)}${p.shortable === false ? ` <small class="down">· Alpaca: not shortable</small>` : ""}`}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">${q.note ? esc(q.note) : "No strategy that is switched on has a signal."}</p>`}
+      ${(q.skipped || []).length ? `<span class="note">Left out by the rulebook: ${q.skipped.map((x) => `${esc(x.symbol)} (${esc(x.why)})`).join(", ")}.</span>` : ""}
+      ${q.finalized_late ? `<span class="note">Today's picks were fixed late, just after the open, because no pre-market pass ran. Same inputs; entries are still scored at the official open.</span>` : ""}
+      ${(a?.passed_over || []).some((x) => x.why) ? `<span class="note">Picks the account skipped: ${a.passed_over.filter((x) => x.why).slice(0, 8).map((x) => `${esc(x.symbol)} ${dm(x.signal_date)} (${esc(x.why)})`).join(", ")}. They stay in the all-signals record.</span>` : ""}
+      ${q.agreement ? `<span class="note">Cross-check: the bot's own signals match the research loop's on ${q.agreement.same} of ${q.agreement.parts_checked} strategies.</span>` : ""}</section>
+    ${(() => { const b = q.benchmark; if (!b) return ""; const ba = b.account;
+      return `<section class="card"><div class="ch"><h2>Against the benchmark</h2><span>crash-odds short base rule · same £2,000 start, same slots, same borrow rule</span></div>
+        ${b.waiting ? `<p class="empty">${esc(String(b.waiting).replace(/`/g, ""))}</p>` : `<div class="tw"><table><thead><tr><th>Account</th><th>Value</th><th>Since 4 Dec</th><th>Open</th><th>Closed</th></tr></thead><tbody>
+          <tr><td>Strategy switcher</td><td class="num">${gbp(a?.value_gbp)}</td><td class="num ${cls(a?.since_start_gbp)}">${gbp(a?.since_start_gbp, true)}</td><td class="num">${a?.open ?? "–"}</td><td class="num">${a?.closed ?? "–"}</td></tr>
+          <tr><td>Benchmark rule</td><td class="num">${gbp(ba?.value_gbp)}</td><td class="num ${cls(ba?.since_start_gbp)}">${gbp(ba?.since_start_gbp, true)}</td><td class="num">${ba?.open ?? "–"}</td><td class="num">${ba?.closed ?? "–"}</td></tr></tbody></table></div>`}
+        <span class="note">The £36,800 benchmark is what this rule made from £2,000 in January 2023 plus £250 a month up to 4 Dec 2026. Here it runs forward from the same day and the same £2,000 as the switcher, so the two can be compared directly.</span></section>`; })()}
+    <section class="card"><div class="ch"><h2>Positions</h2><span>${q.live_prices ? "prices up to 15 min old" : `marked at the ${dm(q.book_as_of)} close`} · before costs</span></div>
+      <div class="chips" role="group" aria-label="Which positions"><button class="chip" type="button" data-set="swb:account" aria-pressed="${bk === "account"}">Account ${book.filter((b) => b.account).length}</button><button class="chip" type="button" data-set="swb:all" aria-pressed="${bk === "all"}">All signals ${book.length}</button></div>
+      ${shown.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Side</th><th>Strategy</th><th>Entered</th><th>Entry</th><th>${q.live_prices ? "Now" : "Last close"}</th><th>${bk === "account" ? "Result for the account" : "Open result"}</th><th>Stake</th><th>Days left</th></tr></thead><tbody>${shown.map((b) =>
+        `<tr><td class="s">${esc(b.symbol)}${newsChip(b)}${b.source === "start" ? ` <small class="muted" title="Held before the forward test began on 4 Dec">start</small>` : ""}${b.flag ? ` <small class="warn" title="${esc(b.flag)}">both ways</small>` : ""}</td><td>${side(b.side)}</td><td>${esc(nice(b.part))} <small class="muted">${tier(b.tier)}</small></td><td class="num">${dm(b.entry_date)}</td><td class="num">${b.entry != null ? "$" + b.entry : "–"}</td><td class="num">${(b.now ?? b.last) != null ? "$" + (b.now ?? b.last) : "–"}</td><td class="num ${cls(res(b))}">${res(b) != null ? pct(res(b), 1) : `<span class="muted">${esc(b.note || "–")}</span>`}</td><td class="num">${b.stake_gbp ? gbp(b.stake_gbp) : "–"}</td><td class="num">${b.sessions_left ?? (b.hold ?? "–")}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">No open positions.</p>`}
+      <span class="note">"Account" is a paper account that starts with £2,000 at the 4 Dec close, with £250 added on the first trading day of each month from January: 2.5% to 10% a position by the strategy's expected result (5% at most with fewer than 20 past trades in today's conditions), 5 open at most, so it passes over picks when full. ${a?.carried_in ? "" : "It started with no positions and takes picks from 7 Dec. "}${a?.carried_in ? `Its ${a.carried_in} starting positions were carried in at 5% each, valued at the 4 Dec close, so their result counts from that close and not from their entry. ` : ""}Closed account results include IBKR fees at the account's real stake: the $0.35 minimum per order costs about 0.6% a round trip at £100, against 0.17% at the size the tests assumed. "All signals" is every pick with no cap; it started from the positions the switcher would already have held. Starting positions are marked "start". Each position closes at the close of its last holding day. Shorts would need a margin account and shares to borrow.${q.history?.trades_taken ? ` In the backtest since 2023 the account took ${q.history.trades_taken.toLocaleString("en-GB")} signals and passed over ${(q.history.skipped_slots_full || 0).toLocaleString("en-GB")} because its slots were full, so the two records will differ.` : ""}</span></section>
+    <section class="card"><div class="ch"><h2>Strategies</h2><span>on when the expected result in today's conditions is above +0.5% · table from the research loop${q.research_as_of ? ", " + dm(q.research_as_of) + " close" : ""}</span></div>
+      <div class="chips" role="group" aria-label="Which strategies"><button class="chip" type="button" data-set="swp:on" aria-pressed="${pk === "on"}">On ${onN}</button><button class="chip" type="button" data-set="swp:all" aria-pressed="${pk === "all"}">All ${parts.length}</button></div>
+      <div class="tw"><table><thead><tr><th>Strategy</th><th>Stocks</th><th>Side</th><th>Now</th><th>Expected</th><th>Holds for</th><th>Past trades here</th><th>Signals</th><th>Computed by</th></tr></thead><tbody>${plist.map((p) =>
+        `<tr><td>${esc(nice(p.strategy))}</td><td class="muted">${tier(p.tier)}</td><td>${side(p.side === "long" ? "buy" : p.side)}</td><td>${p.on ? `<span class="up" style="font-weight:600">On</span>` : `<span class="muted">Off</span>`}</td><td class="num ${cls(p.expected_net_pct)}">${pct(p.expected_net_pct)}</td><td style="white-space:nowrap">${swHold(p.settings)}</td><td class="num">${p.past_trades ?? "–"}</td><td class="s" style="white-space:normal">${esc((p.candidates || []).join(", ") || "–")}</td><td>${src(p)}</td></tr>`).join("") || `<tr><td colspan="9" class="muted">None.</td></tr>`}</tbody></table></div>
+      <span class="note">Expected is the strategy's average net result per trade in earlier years when conditions looked like today's, pulled towards its overall average when there were few such trades. "Not linked yet" strategies can be switched on but the bot cannot yet produce their signals, so they add no picks.</span></section>
+    <section class="card"><div class="ch"><h2>Record</h2><span>after IBKR fees, spread and borrow · ${r.new_picks ?? 0} pick${r.new_picks === 1 ? "" : "s"} made live so far</span></div>
+      ${(r.recent || []).some((t) => t.status === "closed") ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Side</th><th>Strategy</th><th>Entered</th><th>Days</th><th>Expected</th><th>Net</th></tr></thead><tbody>${r.recent.filter((t) => t.status === "closed").map((t) =>
+        `<tr><td class="s">${esc(t.symbol)}${t.source === "start" ? ` <small class="muted">start</small>` : ""}</td><td>${side(t.side)}</td><td>${esc(nice(t.part))} <small class="muted">${tier(t.tier)}</small></td><td class="num">${dm(t.entry_date)}</td><td class="num">${t.days ?? "–"}</td><td class="num">${pct(t.expected_net_pct)}</td><td class="num ${cls(t.net_pct)}">${pct(t.net_pct)}</td></tr>`).join("")}</tbody></table></div>
+        ${(r.by_part || []).length ? `<span class="note">By strategy: ${r.by_part.map((x) => `${esc(nice(x.name))} ${x.closed} at ${pct(x.net_pct)}`).join(" · ")}.</span>` : ""}`
+        : `<p class="empty">Nothing has closed yet. Each position is scored on the evening its holding period ends.</p>`}</section>`;
   }
 
   // ---------- squeeze shorts: the short-after-squeeze paper test ----------
@@ -752,7 +963,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     $("#nav").innerHTML = VIEWS.map((x) => link(x, false)).join("");
     $("#tabs").innerHTML = VIEWS.map((x) => link(x, true)).join("");
     if (!d) return;
-    const body = { overview, scanner, trades, shorts, news, scoring, safety }[v](d);
+    const body = { overview, scanner, trades, switcher, shorts, news, scoring, safety }[v](d);
     const hs = d.overseer?.halt;
     const halt = hs?.halted ? `<div class="banner bad"><h2>New trades are switched off</h2><span>${esc(hs.reason || "No reason given")}. Switched off by ${esc(hs.by || "unknown")}${hs.at ? ", " + dhm(hs.at) : ""}. Open trades keep their stops and timed exits. <a href="#safety">Switch trading back on under Safety.</a></span></div>` : "";
     $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + halt + body;

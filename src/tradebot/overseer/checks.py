@@ -148,6 +148,17 @@ def check_scores(exists: bool, minutes_since_open: float) -> list[Finding]:
     return [Finding("scores", "warn", "Today's scores file is missing; the trader has nothing to trade on")]
 
 
+def check_switcher(for_session: str | None, today: str, fixed: bool, minutes_since_open: float, after: float = 50) -> list[Finding]:
+    """The strategy switcher's forward test: were today's picks fixed? Never halts (it places no orders)."""
+    if minutes_since_open < after or fixed:
+        return []
+    if for_session != today:
+        return [Finding("switcher_candidates", "alert", f"Strategy switcher: last night's step made no candidates for today "
+                        f"(latest are for {for_session or 'no session'}), so today has no picks. Run \"Strategy switcher (run now)\" tonight.")]
+    return [Finding("switcher_picks", "alert", "Strategy switcher: today's picks were not fixed (no pass ran between 2:01 PM UK "
+                    "and 45 minutes after the open). Today has no picks; nothing is filled in later.")]
+
+
 def overall(findings: list[Finding]) -> str:
     if any(f.level == "alert" for f in findings):
         return "alert"

@@ -518,6 +518,24 @@ class Trader:
         mins = (nxt - self.now).total_seconds() / 60
         if nxt.normalize().tz_localize(None) != self.today or not 0 < mins <= pm.get("minutes_before_open", 35):
             return False
+        try:                                                     # strategy switcher forward test: fix today's picks (records only)
+            from tradebot.pipeline import switcher
+            sw = switcher.finalize(self.state, self.now, self.alp)
+            if sw is not None:
+                self.log("switcher", signal_date=sw.get("signal_date"), stale_conditions=sw.get("stale_conditions"),
+                         picks=[f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']})" for p in sw.get("picks", [])])
+        except Exception as e:                                   # noqa: BLE001 - records only; never stops the pass
+            self.log("error", note=f"strategy switcher picks failed: {type(e).__name__}: {e}")
+        self.switcher_recheck("premarket")                       # the candidates against pre-market prices (records only)
+        try:                                                     # pre-market gap fade list, from 09:15 New York (records only)
+            from tradebot.pipeline import extfade, switcher
+            ef = extfade.scan(self.state, self.now, self.alp, switcher.read_switch(self.state),
+                              self.rules["universe"]["excluded_symbols"])
+            if ef is not None:
+                self.log("extfade", universe=ef["universe"], active=ef["active_out_of_hours"],
+                         signals=[f"{r['symbol']} {r['tier']} gap {100 * r['pm_gap']:+.0f}% vol {r['ext_ratio']:.1f}x" for r in ef["signals"]][:15])
+        except Exception as e:                                   # noqa: BLE001 - records only; never stops the pass
+            self.log("error", note=f"pre-market gap fade scan failed: {type(e).__name__}: {e}")
         sc = scores.load_or_compute(self.alp, self.rules, self.today, self.day_dir / "scores.csv")
         sc["eligible"] = sc["eligible"].astype(str) == "True"
         syms = sorted(sc.index[sc["eligible"]])
@@ -571,6 +589,17 @@ class Trader:
                 self.log("error", note="market closed with positions still recorded", positions=[p["symbol"] for p in self.st["positions"]])
                 self.save()
             return
+        if 0 <= self.minute < self.cfg.get("premarket", {}).get("late_pick_minutes", 45):
+            # no pre-market pass fixed the switcher's picks (GitHub was late or down): fix them now, flagged late.
+            # Same inputs as 09:00 (last night's candidates); the entry is still scored at the official open.
+            try:
+                from tradebot.pipeline import switcher
+                sw = switcher.finalize(self.state, self.now, self.alp, late=True)
+                if sw is not None:
+                    self.log("switcher", late=True, signal_date=sw.get("signal_date"),
+                             picks=[f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']})" for p in sw.get("picks", [])])
+            except Exception as e:                               # noqa: BLE001 - records only; never stops the pass
+                self.log("error", note=f"strategy switcher late picks failed: {type(e).__name__}: {e}")
         sc = scores.load_or_compute(self.alp, self.rules, self.today, self.day_dir / "scores.csv")
         sc["eligible"] = sc["eligible"].astype(str) == "True"
         syms = sorted(set(sc.index[sc["eligible"]]) | {p["symbol"] for p in self.st["positions"]})
@@ -590,9 +619,26 @@ class Trader:
                 self.scan(bars, sc, lv)
             except Exception as e:  # noqa: BLE001 - the scan is for display; it must never stop the state being saved
                 self.log("error", note=f"scan failed: {type(e).__name__}: {e}")
+        self.switcher_recheck("open" if self.last_done < 0 else "scan")
         self.log("pass", bar=self.last_done, open=len(self.st["positions"]))
         self.save()
         self.summary()
+
+    def switcher_recheck(self, phase: str) -> None:
+        """Strategy switcher forward test: log today's candidates against the live price (records only, no orders)."""
+        try:
+            from tradebot.crawler import news as cn
+            from tradebot.pipeline import switcher
+            halts = {}
+            for sig in cn.read_signals(self.state / "crawler", self.now.tz_convert("UTC"), 1):
+                if sig.get("type") == "trading-halt" and sig.get("ticker") and str(sig.get("first_seen_at", ""))[:10] == str(self.today.date()):
+                    halts[sig["ticker"]] = sig["first_seen_at"]
+            rows = switcher.recheck(self.state, self.now, self.alp, phase, self.last_done, halts)
+            if rows:
+                self.log("switcher_recheck", phase=phase, candidates=len(rows),
+                         moved=[f"{r['symbol']} {r['move_pct']:+.1f}%" for r in rows if r.get("move_pct") is not None][:10])
+        except Exception as e:                                   # noqa: BLE001 - records only; never stops the pass
+            self.log("error", note=f"strategy switcher re-check failed: {type(e).__name__}: {e}")
 
 
 def main() -> int:

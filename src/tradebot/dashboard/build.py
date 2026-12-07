@@ -379,7 +379,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         bot=dict(last_pass_at=last_pass and last_pass["at"], last_bar=last_pass and last_pass.get("bar"),
                  last_error=last_error, runs=runs,
                  actions_url=(f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/paper-trader.yml"
-                              if live and os.environ.get("GITHUB_REPOSITORY") else None), schedule="every 15 minutes, 14:31 to 21:01 UK (US market hours)"),
+                              if live and os.environ.get("GITHUB_REPOSITORY") else None), schedule="every 15 minutes, 14:01 to 21:01 UK (pre-market scan from 14:01, trading from the 14:30 open)"),
         rules=dict(strategy="VWAP reclaim, evening score 70+", drop_pct=cfg["strategy"]["drop_below_vwap_pct"],
                    target_pct=tp_pct, ratchet_step_pct=cfg["strategy"]["ratchet_step_pct"], stop_pct=cfg["strategy"]["stop_pct"],
                    trade_size_usd=cfg["orders"]["trade_size_usd"],
@@ -395,6 +395,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         execution=read_execution(state),
         research=read_research(state),
         shadow_strategies=read_feed(state, "shadow_review"),
+        switcher=switcher_block(state, live, now, rules["universe"]["excluded_symbols"]),
         daily_review=read_feed(state, "daily_review"),
         news_tracker=read_feed(state, "news_tracker_review"),
         squeeze=squeeze_block(state, now, live),
@@ -540,6 +541,45 @@ def read_research(state: Path) -> dict | None:
         return research.review(state)
     except Exception:  # noqa: BLE001 - the dashboard must never break on this
         return None
+
+
+def switcher_block(state: Path, live: bool = True, now: pd.Timestamp | None = None, excluded=()) -> dict | None:
+    """The strategy switcher's forward test, with the open book marked to the latest prices in market hours."""
+    r = read_feed(state, "switcher_review")
+    if not r:
+        return None
+    try:
+        book = r.get("book") or []
+        px = latest_prices(sorted({b["symbol"] for b in book})) if live and book else {}
+        for b in book:
+            p, e = px.get(b["symbol"]), b.get("entry")
+            if p and e:                                         # entry is on today's price basis (adjusted), so they compare
+                b["now"] = round(float(p), 4)
+                b["now_pct"] = round((p / e - 1) * (-100 if b.get("side") == "short" else 100), 2)
+                if b.get("last") and abs(p / b["last"] - 1) > 0.3 and not b.get("flag"):
+                    b["flag"] = "large move since the last close; check for a split before trusting the live result"
+                if b.get("account"):                            # what the account counts: from the 4 Dec close if carried in
+                    from tradebot.pipeline import switcher
+                    b["acct_now_pct"] = round(switcher._acct_pct(b.get("side"), b["now_pct"], b.get("start_open_pct")), 2)
+        r["live_prices"] = bool(px)
+        opps = r.get("opportunities") or []
+        ox = latest_prices(sorted({o["symbol"] for o in opps})) if live and opps else {}
+        for o in opps:                                          # the Scanner: how far each has moved since the signal close
+            p, c = ox.get(o["symbol"]), o.get("close")
+            if p:
+                o["now"] = round(float(p), 4)
+                if c:
+                    o["move_pct"] = round((p / c - 1) * 100, 2)
+        if (state / "crawler" / "days").exists():               # crawler news that feeds the switcher (display only)
+            from tradebot.pipeline import switch_news
+            utc = (now or pd.Timestamp.now(tz="UTC")).tz_convert("UTC")
+            switch_news.tag(opps, state / "crawler", utc)
+            switch_news.tag(book, state / "crawler", utc)
+            r["news_feeds"] = switch_news.feeds(state / "crawler", utc, r.get("parts"), excluded,
+                                                held={x["symbol"] for x in opps + book})
+    except Exception:  # noqa: BLE001 - the dashboard must never break on this
+        pass
+    return clean(r)
 
 
 def read_feed(state: Path, name: str) -> dict | None:
