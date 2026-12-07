@@ -1,46 +1,50 @@
 {
- "fetched_at": "2026-12-07T20:32:14.822261+00:00",
+ "fetched_at": "2026-12-07T20:47:21.811521+00:00",
  "configured": true,
  "health": {
   "ok": false,
   "reasons": [
-   "crawler has not run for 12 minutes",
-   "crawler paused itself at its daily database limit"
+   "crawler has not run for 27 minutes",
+   "crawler paused itself at its daily database limit",
+   "sec-feed is stale",
+   "news-prnewswire is stale",
+   "news-businesswire is stale",
+   "movers is stale"
   ],
-  "generated_at": "2026-12-07T20:32:15.049Z",
+  "generated_at": "2026-12-07T20:47:21.972Z",
   "last_tick_at": "2026-12-07T20:20:26.208Z",
   "session_open": true,
   "paused": true,
   "collectors": [
    {
     "name": "sec-feed",
-    "status": "ok",
+    "status": "stale",
     "last_ok_at": "2026-12-07T20:19:26.296Z",
-    "age_minutes": 13,
+    "age_minutes": 28,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-prnewswire",
-    "status": "ok",
+    "status": "stale",
     "last_ok_at": "2026-12-07T20:17:26.216Z",
-    "age_minutes": 15,
+    "age_minutes": 30,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-businesswire",
-    "status": "ok",
+    "status": "stale",
     "last_ok_at": "2026-12-07T20:18:26.314Z",
-    "age_minutes": 14,
+    "age_minutes": 29,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "movers",
-    "status": "ok",
+    "status": "stale",
     "last_ok_at": "2026-12-07T20:13:26.360Z",
-    "age_minutes": 19,
+    "age_minutes": 34,
     "max_age_minutes": 30,
     "last_error": null
    }
@@ -50,7 +54,7 @@
     "name": "calendar-earnings",
     "status": "ok",
     "last_ok_at": "2026-12-07T13:00:26.290Z",
-    "age_minutes": 452,
+    "age_minutes": 467,
     "max_age_minutes": 2880,
     "last_error": null
    },
@@ -58,7 +62,7 @@
     "name": "prices",
     "status": "ok",
     "last_ok_at": "2026-12-07T16:03:26.243Z",
-    "age_minutes": 269,
+    "age_minutes": 284,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -66,7 +70,7 @@
     "name": "signal-outcomes",
     "status": "ok",
     "last_ok_at": "2026-12-07T18:36:26.312Z",
-    "age_minutes": 116,
+    "age_minutes": 131,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -74,7 +78,7 @@
     "name": "daily-outcomes",
     "status": "ok",
     "last_ok_at": "2026-12-07T00:30:26.241Z",
-    "age_minutes": 1202,
+    "age_minutes": 1217,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -82,7 +86,7 @@
     "name": "sec-float",
     "status": "ok",
     "last_ok_at": "2026-12-07T15:00:26.346Z",
-    "age_minutes": 332,
+    "age_minutes": 347,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -90,7 +94,7 @@
     "name": "gov-fda-adcomm",
     "status": "ok",
     "last_ok_at": "2026-12-07T12:30:26.236Z",
-    "age_minutes": 482,
+    "age_minutes": 497,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -98,7 +102,7 @@
     "name": "gov-fda-approvals",
     "status": "ok",
     "last_ok_at": "2026-12-07T16:42:26.255Z",
-    "age_minutes": 230,
+    "age_minutes": 245,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -106,7 +110,7 @@
     "name": "gov-ctgov",
     "status": "ok",
     "last_ok_at": "2026-12-07T14:57:26.275Z",
-    "age_minutes": 335,
+    "age_minutes": 350,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -122,7 +126,7 @@
     "name": "gov-sam-awards",
     "status": "ok",
     "last_ok_at": "2026-12-07T12:00:26.355Z",
-    "age_minutes": 512,
+    "age_minutes": 527,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -130,7 +134,7 @@
     "name": "news-globenewswire",
     "status": "off",
     "last_ok_at": "2026-12-04T00:40:26.320Z",
-    "age_minutes": 5512,
+    "age_minutes": 5527,
     "max_age_minutes": 90,
     "last_error": "No globenewswire.xml in apoc101/news-relay yet: run the \"News relay\" workflow there under Actions"
    },
@@ -138,7 +142,7 @@
     "name": "news-stocktitan",
     "status": "ok",
     "last_ok_at": "2026-12-07T20:16:26.327Z",
-    "age_minutes": 16,
+    "age_minutes": 31,
     "max_age_minutes": 90,
     "last_error": null
    },
@@ -146,15 +150,15 @@
     "name": "news-newsfile",
     "status": "ok",
     "last_ok_at": "2026-12-07T20:14:26.349Z",
-    "age_minutes": 18,
+    "age_minutes": 33,
     "max_age_minutes": 90,
     "last_error": null
    },
    {
     "name": "news-benzinga",
-    "status": "ok",
+    "status": "stale",
     "last_ok_at": "2026-12-07T20:15:26.335Z",
-    "age_minutes": 17,
+    "age_minutes": 32,
     "max_age_minutes": 30,
     "last_error": null
    },
@@ -162,7 +166,7 @@
     "name": "halts",
     "status": "ok",
     "last_ok_at": "2026-12-07T20:20:26.208Z",
-    "age_minutes": 12,
+    "age_minutes": 27,
     "max_age_minutes": 30,
     "last_error": null
    },
@@ -170,15 +174,15 @@
     "name": "borrow",
     "status": "ok",
     "last_ok_at": "2026-12-07T18:33:26.224Z",
-    "age_minutes": 119,
+    "age_minutes": 134,
     "max_age_minutes": 180,
     "last_error": null
    },
    {
     "name": "delayed-watch",
-    "status": "ok",
+    "status": "stale",
     "last_ok_at": "2026-12-07T20:12:26.364Z",
-    "age_minutes": 20,
+    "age_minutes": 35,
     "max_age_minutes": 30,
     "last_error": null
    },
@@ -186,7 +190,7 @@
     "name": "sec-profiles",
     "status": "ok",
     "last_ok_at": "2026-12-07T18:30:26.303Z",
-    "age_minutes": 122,
+    "age_minutes": 137,
     "max_age_minutes": 5760,
     "last_error": null
    }
@@ -194,7 +198,7 @@
   "earnings_dates_ok": true
  },
  "market": {
-  "generated_at": "2026-12-07T20:32:15.574Z",
+  "generated_at": "2026-12-07T20:47:22.368Z",
   "date": "2026-12-07",
   "regime": "risk-on",
   "indexes": [
@@ -238,7 +242,7 @@
  },
  "themes": {
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T20:32:15.685Z",
+  "generated_at": "2026-12-07T20:47:22.476Z",
   "movers": 78,
   "hot": [
    "biotech",
@@ -693,7 +697,7 @@
  },
  "watchlist": {
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T20:32:15.817Z",
+  "generated_at": "2026-12-07T20:47:22.626Z",
   "count": 50,
   "items": [
    {
@@ -3954,8 +3958,8 @@
  },
  "corporate_actions_at": "2026-12-07T17:02:23.391083+00:00",
  "borrow_changes": {
-  "generated_at": "2026-12-07T19:34:49.067Z",
-  "since": "2026-12-06T19:34:49.067Z",
+  "generated_at": "2026-12-07T20:47:22.913Z",
+  "since": "2026-12-06T20:47:22.913Z",
   "count": 334,
   "items": [
    {
@@ -7968,8 +7972,8 @@
    }
   ]
  },
- "borrow_changes_at": "2026-12-07T19:34:47.761474+00:00",
- "new_signals": 7,
+ "borrow_changes_at": "2026-12-07T20:47:21.811521+00:00",
+ "new_signals": 0,
  "backfilled": 0,
  "errors": [],
  "shape_problems": [],
