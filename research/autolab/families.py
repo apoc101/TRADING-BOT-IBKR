@@ -1553,6 +1553,15 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v11", "New condition layers for the switch table (plan told to James 6 Dec 23:19; "
+               "lesson from v4-v10: add information, not timing rules). v11 = v1 with ONE more layer in each market "
+               "condition, stated before the run: the stock's own recent volatility against its normal (calm, normal, "
+               "hot), whether big movers are following through (fading, running), or the stock's short interest (low, "
+               "mid, high); or the S&P's own volatility in place of the trend. Walk-forward picks one each year. "
+               "Reason: a part may pay only in hot stocks or crowded shorts; risk: thinner cells, noisier table. One idea.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers+stock_vol", "vix+spy_trend+movers+follow",
+                                              "vix+spy_trend+movers+si", "vix+movers+spy_vol"], "max_day": [3]},
+               None, (), added="2026-12-07"),
     SwitchBook("strategy_switch_v10", "Real borrow in the switcher (plan told to James 6 Dec 23:19; Monday's first "
                "pick BNAI cannot be borrowed). v10 = v1 with every short dropped if its estimated borrow fee (model on "
                "IBKR fees, data known that day) is above 30% or 100% a year; the next-best candidate takes the slot. "

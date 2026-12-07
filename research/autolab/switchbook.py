@@ -224,6 +224,12 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
     switches its strategy off (conditions are known before that day's open); "losing" does so only if the trade is
     under water at that close. Stops and earlier exits still apply; costs are kept as charged for the full hold."""
     df = pool(mkt)
+    if "si" in layers and "si" not in df:
+        # version 11 layer: the stock's own short interest (FINRA, as published before the signal day's close) as a
+        # share of its shares: low under 5%, mid 5-15%, high 15%+, "" when unknown (ETFs, no report, before 2018)
+        from families import short_interest_panel
+        q = short_interest_panel(mkt)["si_pct"][df["ti"].to_numpy().astype(int), df["ni"].to_numpy().astype(int)]
+        df = df.assign(si=np.select([q < 0.05, q < 0.15, q >= 0.15], ["low", "mid", "high"], default=""))
     df = df.assign(cell=df[list(layers)].astype(str).agg("|".join, axis=1))
     last = mkt.dates[-1]
     if refit == "month":

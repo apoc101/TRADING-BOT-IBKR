@@ -100,6 +100,7 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | strategy_switch_book | main | 2026-12-06 | +2.27% | 0 | n/a | 0 | - | - |
 | strategy_switch_book | small | 2026-12-06 | +2.27% | 0 | n/a | 0 | - | - |
 | strategy_switch_v10 | main | 2026-12-07 | +2.20% | 0 | n/a | 0 | - | - |
+| strategy_switch_v11 | main | 2026-12-07 | +2.31% | 0 | n/a | 0 | - | - |
 | strategy_switch_v2 | main | 2026-12-06 | +2.28% | 0 | n/a | 0 | - | - |
 | strategy_switch_v2 | small | 2026-12-06 | +2.28% | 0 | n/a | 0 | - | - |
 | strategy_switch_v3 | main | 2026-12-06 | +2.73% | 0 | n/a | 0 | - | - |
