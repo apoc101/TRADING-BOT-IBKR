@@ -947,6 +947,34 @@ def s_leader_pullback(mkt, tier, gain, k):
     return _top_k(g, np.flatnonzero(cand.any(1)), cand, k)
 
 
+def s_earn_second_leg(mkt, tier, gap, window):
+    """A results 8-K (item 2.02) day closed `gap`+ up; 5 to `window` sessions later the stock closes above that
+    day's high for the first time since: buy the second leg of the earnings move."""
+    ev = filings_8k(mkt, r"2\.02")
+    pc = prev_close(mkt)
+    big = ev & (np.nan_to_num(mkt.c / pc - 1) >= gap)
+    out = np.zeros((mkt.T, mkt.N), bool)
+    ts, ns = np.nonzero(big)
+    for t, n in zip(ts, ns):
+        hi = mkt.h[t, n]
+        seg = mkt.c[t + 1:t + 1 + window, n]
+        above = np.flatnonzero(seg > hi)
+        if len(above) and above[0] >= 4:                 # first close above the high, at least 5 sessions later
+            out[t + 1 + above[0], n] = True
+    return out & tier_mask(mkt, tier)
+
+
+def s_bear_rally_fade(mkt, tier, jump):
+    """While the S&P 500 ETF is below its 200-day average: a stock jumps `jump`+ on the day on 2x volume but still
+    closes below its own falling 200-day average. Short the bear-market rally."""
+    spy = mkt.df["close"]["SPY"]
+    bear = (spy < spy.rolling(200, min_periods=150).mean()).to_numpy(bool)
+    c = mkt.df["close"]
+    ma = c.rolling(200, min_periods=150).mean()
+    weak = ((c < ma) & (ma < ma.shift(20))).to_numpy(bool)
+    return tier_mask(mkt, tier) & bear[:, None] & weak & (_with(day_ret(mkt)) >= jump) & (_with(vol_ratio(mkt)) >= 2)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1631,6 +1659,18 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    Family("earn_second_leg_long", "Fresh idea for the 2%/week gap (post-earnings drift, entered on confirmation). A "
+           "stock closed 8% or 15%+ up on its results day (8-K item 2.02); when it first closes above that day's high, "
+           "5 to 20 or 40 sessions later, buy and hold 20 or 40 days. Reason: good-news drift resumes once the "
+           "post-earnings pause breaks upward; risk: the breakout is late and crowded. Long-only.",
+           1, {"gap": [0.08, 0.15], "window": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_earn_second_leg, ("gap", "window"), added="2026-12-07"),
+    Family("bear_rally_fade_short", "Fresh idea, a conditional short stated before the run: only while the S&P is below "
+           "its 200-day average, short a stock that jumps 8% or 15%+ on 2x volume yet closes below its own falling "
+           "200-day average; hold 5 or 10 days. Reason: bear-market rallies in broken stocks are sold; risk: short "
+           "squeezes at market lows. Needs a margin account.",
+           -1, {"jump": [0.08, 0.15], "hold": [5, 10], "stop": [None]},
+           s_bear_rally_fade, ("jump",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-07"),
     Family("washout_leaders_bull_long", "Conditional version of washout_leaders_long, stated before the run and counted "
            "as a new trial (told to James 7 Dec 10:15): the same rebound trigger (S&P back above its 20-day average "
            "after a 7% or 10%+ fall) but ONLY while the S&P is above its 200-day average; buy the 20 or 50 best 6-month "

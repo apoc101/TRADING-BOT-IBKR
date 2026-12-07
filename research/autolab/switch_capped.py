@@ -24,12 +24,14 @@ RULE = "GBP 2,000 on 1 Jan 2023 + GBP 250 a month, {f:.0%} of equity a position,
 
 
 def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=250.0, fx=1.27, size=None,
-            end=None, lev=1.0) -> dict:
+            end=None, lev=1.0, whole_short=False, skip=None) -> dict:
     """size: optional array (aligned with book rows) of stake fractions replacing frac per trade. end: stop the
-    run at this date (open positions marked at that close)."""
+    run at this date (open positions marked at that close). whole_short: skip a short whose one share costs more
+    than the stake (shorts cannot be part shares; the live account's rule). skip: optional bool array aligned with
+    book rows; True rows are never taken (e.g. borrow too dear). Skipped rows leave the slot for the next pick."""
     from engine import TRADE_USD, fees_pct
     T, t0 = mkt.T, mkt.idx(start)
-    book = book.assign(_size=frac if size is None else size)
+    book = book.assign(_size=frac if size is None else size, _skip=False if skip is None else skip)
     if end is not None:
         T = mkt.idx(end)
         book = book[book.ti + 1 < T]
@@ -42,6 +44,8 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
     for k, e in enumerate(ei):
         by.setdefault(int(e), []).append(k)
     cash, paid, lastm, pos, taken, full, same = gbp, gbp, None, [], 0, 0, 0
+    no_fit, barred = 0, 0
+    px_in = mkt.rc[ti, ni] * np.nan_to_num(mkt.o[np.minimum(ei, mkt.T - 1), ni] / mkt.c[ti, ni], nan=1.0)   # raw entry price
     peak, peak_net, worst = gbp, 0.0, 0.0
     used, nday, nslot = 0.0, 0, 0
     for d in range(t0, T):
@@ -58,6 +62,10 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
             eq = cash + sum(s for _, s, _ in pos)
             if stake < 20 or sum(s for _, s, _ in pos) + stake > lev * eq:      # lev 1 = no borrowing
                 continue
+            if tr["_skip"][k]:
+                barred += 1; continue
+            if whole_short and tr.side[k] < 0 and px_in[k] > stake * fx:
+                no_fit += 1; continue
             cash -= stake; pos.append((int(xi[k]), stake, k)); taken += 1
         keep = []
         for x, s, k in pos:
@@ -85,7 +93,8 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
     return {"as_of": str(mkt.dates[-1].date()), "account": RULE.format(f=frac, s=slots), "slots": slots,
             "stake_frac": frac, "value_gbp": round(val), "paid_in_gbp": round(paid), "trades_taken": taken, "worst_fall": round(worst, 3), "days": nday,
             "avg_capital_in_use": round(used / max(nday, 1), 3), "avg_slots_used": round(nslot / max(nday, 1), 2),
-            "skipped_slots_full": full, "skipped_stock_already_held": same, "free_slots": slots - len(rows),
+            "skipped_slots_full": full, "skipped_stock_already_held": same,
+            "skipped_share_above_stake": no_fit, "skipped_barred": barred, "free_slots": slots - len(rows),
             "positions": rows}
 
 
