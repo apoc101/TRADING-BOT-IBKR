@@ -33,3 +33,7 @@ Big movers (+15% on 2x volume) where Alpaca news, an SEC 8-K or a manual check f
 - Analyst actions (JPM upgrade of RSI, Stifel initiation of TCRT): the crawler doesn't collect rating changes.
 - Competitor or partner news that moves another ticker (ATRC on Edwards news, RGTI on a leveraged-ETF launch): needs a link from one company's news to its peers.
 - Corporate actions (reverse splits, warrant exchanges, special committees): HXHX, TMS, OPTH.
+| 2026-12-07 | NTRB | +26% | Nutriband Highlights Strategic Relevance of AVERSA Buprenorphine Amid Proposed U.S. Legislation | Alpaca news |
+| 2026-12-07 | SWRD | +28% | Stewards, Inc. Files Notice of Exempt Offering to Raise $22 Million | Alpaca news |
+| 2026-12-07 | WVVI | +17% | President and Director James W. Bernau Purchases Common Stock (insider buy) | Alpaca news |
+| 2026-12-07 | XTND | +33% | XTEND AI Robotics Launches XOS Command Tactical AI Device | Alpaca news |
