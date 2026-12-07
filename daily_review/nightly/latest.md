@@ -75,3 +75,12 @@ Not scored here (intraday ideas, scored by the loop's own forward log): crash_od
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+
+- **Near miss signal: reverse_split_short (small) on VIVS.** VivoSim Labs announced a 1-for-20 reverse split on 3 Dec (Alpaca news). The split is the catalyst and there was no other headline today, which is the setup the idea wants. The pipeline's shadow step recorded the same signal, so the two agree.
+- **Borrow: not available.** Alpaca marks VIVS not shortable and hard to borrow, and VIVS is not in tonight's IBKR borrowable list (5,698 names). The trade is recorded as a paper result only. This is the first live data point on the open question for this idea: its best backtest names are tiny, and tiny names after a reverse split are often unborrowable.
+- **Market backdrop:** second down day running (SPY -1.0%, QQQ -1.6%, IWM -1.6%, VIXY +5.3%), after Friday's reversal in small-cap movers. Long dip ideas fired widely (washout_long 9, new_low_capitulation_long 2), which is what they do in a falling market and is why they failed the random-stock test.
+- **News on the other signals:** the same takeover headline (Samsung in talks to acquire MOD) set off three ideas on MOD at once, two shorts and one long. A takeover bid pins the price near the offer, so none of those rules suits it. BHF (merger terminated) and BKV (share offering) each triggered both a short and a long dip idea. These are worth excluding by catalyst type once the news tracker has enough history.
+- **Drift:** no closed live trades yet for any idea, so nothing to compare with backtests.
+- Not scored tonight: the ideas that need their own simulators (crash-odds shorts, extended-hours fades, the short book), which the research loop's forward log covers, and dtc_short (its short-interest data file is not in this checkout).
