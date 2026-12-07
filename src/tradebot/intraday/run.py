@@ -33,7 +33,11 @@ def main() -> int:
     eng.pause = a.pause
     if a.backfill and a.days:
         from .clock import NY, rule_session
-        d, days = pd.Timestamp(a.date) if a.date else pd.Timestamp.now(tz=NY).tz_localize(None).normalize() - pd.Timedelta(days=1), []
+        now, days = eng.now, []
+        d = pd.Timestamp(a.date) if a.date else now.tz_convert(NY).tz_localize(None).normalize()
+        today = rule_session(d.strftime("%Y-%m-%d"))
+        if not a.date and today and now < today[1] + pd.Timedelta(minutes=20):      # today's session is not finished yet
+            d -= pd.Timedelta(days=1)
         while len(days) < a.days:
             if rule_session(d.strftime("%Y-%m-%d")):
                 days.append(d.strftime("%Y-%m-%d"))

@@ -12,7 +12,7 @@ on:
         description: "How many finished sessions to rebuild, counting back from the date below (0 = just do whatever is due now)"
         default: "0"
       date:
-        description: "Last New York date to rebuild (YYYY-MM-DD). Blank = yesterday."
+        description: "Last New York date to rebuild (YYYY-MM-DD). Blank = the latest finished session."
         required: false
       force:
         description: "Rebuild days that are already recorded (type yes)"
