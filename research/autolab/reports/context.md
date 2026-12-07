@@ -72,6 +72,12 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | catalyst_8k_long@small | 1 | 0.5 |
 | delisting_notice_short@main | 0 | 0.6 |
 | delisting_notice_short@small | 3 | 0.6 |
+| lev_etf_panic_long@main | 0 | 0.5 |
+| lev_etf_panic_long@small | 0 | 0.1 |
+| washout_leaders_long@main | 20 | 0.8 |
+| washout_leaders_long@small | 20 | 0.8 |
+| si_breakout_long@main | 3 | 10.6 |
+| si_breakout_long@small | 1 | 4.6 |
 | earn_gapdown_rebound_long@main | 13 | 22.7 |
 | earn_gapdown_rebound_long@small | 2 | 10.1 |
 | restatement_short@main | 0 | 0.2 |

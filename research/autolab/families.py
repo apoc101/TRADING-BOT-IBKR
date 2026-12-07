@@ -869,6 +869,48 @@ def s_delisting_notice(mkt, tier):
     return filings_8k(mkt, r"3\.01") & tier_mask(mkt, tier)
 
 
+LEV_LONG_ETFS = ("TQQQ", "UPRO", "SPXL", "SOXL", "TECL", "TNA", "FAS", "LABU", "UDOW", "FNGU", "NAIL", "DPST", "CURE",
+                 "WEBL", "BULZ", "DFEN", "RETL", "MIDU", "URTY", "DUSL", "HIBL", "TPOR", "UTSL", "PILL", "WANT", "DRN")
+
+
+def s_lev_etf_panic(mkt, tier, fall, days):
+    """A 3x long US-equity ETF (fixed list) has fallen `fall`+ over `days` sessions and closes today off its low
+    (close in the top half of the day's range): buy the forced-selling flush. Funds are outside the stock tiers,
+    so the tier is rebuilt from price and money traded."""
+    dv = mkt.dollar_vol.to_numpy("float64")
+    liq = (dv >= 20e6) if tier == "main" else ((dv >= 3e6) & (dv < 20e6))
+    is_lev = np.isin(mkt.cols, LEV_LONG_ETFS)
+    c = mkt.df["close"]
+    r = (c / c.shift(days) - 1).to_numpy("float64")
+    return liq & is_lev[None, :] & (mkt.df["rclose"].to_numpy("float64") >= 5) & (_with(r) <= -fall) \
+        & (_with(range_pos(mkt)) >= 0.5)
+
+
+def s_washout_leaders(mkt, tier, dd, k):
+    """Market trigger: the S&P 500 ETF closes back above its 20-day average for the first time since a fall of
+    `dd`+ from its 1-year high (the low was within the last 40 sessions). That day buy the k tier stocks with the
+    best 6-month gain: the leaders of the last advance tend to lead the rebound."""
+    spy = mkt.df["close"]["SPY"]
+    ma = spy.rolling(20, min_periods=15).mean()
+    draw = spy / spy.rolling(252, min_periods=120).max() - 1
+    deep = draw.rolling(40, min_periods=1).min() <= -dd
+    above = spy > ma
+    since = (~above).shift(1).rolling(5, min_periods=5).sum() == 5          # 5 closes below before today
+    trig = (above & since & deep).to_numpy(bool)
+    c = mkt.df["close"]
+    rs = (c / c.shift(126) - 1).to_numpy("float64")
+    return _top_k(rs, np.flatnonzero(trig), tier_mask(mkt, tier), k)
+
+
+def s_si_breakout(mkt, tier, min_si, vr):
+    """A crowded short breaks out: published short interest is `min_si`+ of the shares, and the stock closes above
+    its prior 60-day high on `vr`x volume. Shorts are under water and have to buy."""
+    sp = short_interest_panel(mkt)
+    known = np.vstack([np.full((1, mkt.N), np.nan), sp["si_pct"][:-1]])
+    hi60 = roll(mkt, "high", 60, "max", shift=1)
+    return tier_mask(mkt, tier) & (np.nan_to_num(known) >= min_si) & (mkt.c > hi60) & (_with(vol_ratio(mkt)) >= vr)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1553,6 +1595,24 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    Family("lev_etf_panic_long", "Fresh idea for the 2%/week gap (James 6 Dec 23:54: more high-% longs; rulebook allows "
+           "3x ETFs). Buy a 3x long US-equity ETF (fixed list of 26) after it has fallen 15% or 25%+ in 3 or 5 sessions "
+           "and closes off its low; hold 3 or 5 days. Reason: forced de-leveraging flushes rebound; risk: 3x funds keep "
+           "falling in a real bear market. Long-only, no borrow, cash account.",
+           1, {"fall": [0.15, 0.25], "days": [3, 5], "hold": [3, 5], "stop": [None]},
+           s_lev_etf_panic, ("fall", "days"), added="2026-12-07"),
+    Family("washout_leaders_long", "Fresh idea for the 2%/week gap. When the S&P 500 closes back above its 20-day "
+           "average for the first time after a 7% or 10%+ fall from its high, buy the 20 or 50 stocks with the best "
+           "6-month gain; hold 20 or 40 days. Reason: leaders lead rebounds (momentum works best after the panic ends); "
+           "risk: few trigger days, false restarts in bear markets. Long-only.",
+           1, {"dd": [0.07, 0.10], "k": [20, 50], "hold": [20, 40], "stop": [None]},
+           s_washout_leaders, ("dd", "k"), added="2026-12-07"),
+    Family("si_breakout_long", "Fresh idea for the 2%/week gap, using the short-interest data. A crowded short (10% or "
+           "20%+ of shares short, as last published) closes above its prior 60-day high on 2x or 3x volume: buy and "
+           "hold 5 or 10 days. Reason: shorts under water are forced to cover; risk: breakouts in heavily shorted "
+           "stocks are often faded. Long-only.",
+           1, {"min_si": [0.10, 0.20], "vr": [2.0, 3.0], "hold": [5, 10], "stop": [None]},
+           s_si_breakout, ("min_si", "vr"), added="2026-12-07"),
     SwitchBook("strategy_switch_v11", "New condition layers for the switch table (plan told to James 6 Dec 23:19; "
                "lesson from v4-v10: add information, not timing rules). v11 = v1 with ONE more layer in each market "
                "condition, stated before the run: the stock's own recent volatility against its normal (calm, normal, "

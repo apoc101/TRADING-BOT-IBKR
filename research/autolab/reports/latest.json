@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 119,
-  "loop_variants": 1778
+  "loop_ideas": 125,
+  "loop_variants": 1826
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,12 +20,52 @@
  },
  "round": [
   {
-   "family": "strategy_switch_v11",
+   "family": "lev_etf_panic_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 2294,
-   "oos_net": 0.023076238811942457,
-   "failed_at": "could be luck (deflated Sharpe)"
+   "oos_trades": 94,
+   "oos_net": 0.007679062325122319,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "lev_etf_panic_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 85,
+   "oos_net": 0.0017001508680586487,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "washout_leaders_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 346,
+   "oos_net": 0.018956493461364715,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "washout_leaders_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 366,
+   "oos_net": 0.1247189388777732,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "si_breakout_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 603,
+   "oos_net": 0.0064899132937439,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "si_breakout_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 303,
+   "oos_net": -0.0061812878544059155,
+   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": [
