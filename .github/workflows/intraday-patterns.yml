@@ -2,7 +2,7 @@
 # The engine normally runs inside the 15-minute trading passes and the post-day analysis, at no extra job cost.
 # Use this to seed the knowledge base with past sessions, or to rebuild a day that was missed.
 # Run it OUTSIDE US market hours: it shares the Alpaca request limit and the trading log with the bots.
-# About 15 seconds per session rebuilt. Research records only; it never trades.
+# About 45 seconds per session rebuilt; the log is saved even if the run is cut short, and a re-run skips the days already done. Research records only; it never trades.
 name: Intraday patterns (run now)
 
 on:
@@ -28,7 +28,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -55,13 +55,14 @@ jobs:
         run: |
           set -o pipefail
           if [ "${DAYS:-0}" -gt 0 ]; then
-            python -m tradebot.intraday.run --state paper-log --backfill --days "$DAYS" ${DAY:+--date "$DAY"} ${FORCE:+--force} --pause 0.2 | tee -a "$GITHUB_STEP_SUMMARY"
+            python -m tradebot.intraday.run --state paper-log --backfill --days "$DAYS" ${DAY:+--date "$DAY"} ${FORCE:+--force} --pause 0.1 | tee -a "$GITHUB_STEP_SUMMARY"
           else
             python -m tradebot.intraday.run --state paper-log --force | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           cat paper-log/intraday_patterns/knowledge.md >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Save
+        if: always()
         run: |
           cd paper-log
           git config user.name "intraday-patterns"
