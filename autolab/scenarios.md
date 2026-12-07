@@ -10,6 +10,7 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 - strategy_switch_v7 (main, PROPOSE): vix 20-30 +1.13% (818), spy_trend down +1.00% (500), spy_vol stormy +1.39% (316), movers hot +1.48% (621)
 - new_low_capitulation_long (small, FAIL): vix 20-30 +1.92% (540), spy_trend down +4.53% (689), spy_vol stormy +5.11% (438), movers hot +0.95% (221)
 - strategy_switch_v5 (main, PROPOSE): vix 20-30 +0.93% (879), spy_trend down +1.59% (535), spy_vol stormy +2.46% (337), movers hot +1.78% (666)
+- strategy_switch_v10 (main, FAIL): vix 20-30 +0.81% (862), spy_trend down +1.05% (531), spy_vol stormy +1.75% (330), movers hot +1.48% (656)
 - strategy_switch_v4 (main, FAIL): vix 20-30 +0.75% (945), spy_trend down +1.44% (505), spy_vol stormy +1.89% (334), movers hot +0.95% (745)
 - strategy_switch_book (main, PROPOSE): vix 20-30 +0.73% (879), spy_trend down +1.11% (535), spy_vol stormy +1.74% (337), movers hot +1.63% (666)
 - strategy_switch_book (small, PROPOSE): vix 20-30 +0.73% (879), spy_trend down +1.11% (535), spy_vol stormy +1.74% (337), movers hot +1.63% (666)
@@ -284,6 +285,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: +2.96% (1589) · 20-30: +0.73% (879) · 30+: +4.05% (144) |
 | S&P trend | up: +2.57% (2077) · down: +1.11% (535) |
 | S&P volatility vs normal | quiet: +2.70% (943) · normal: +2.10% (1332) · stormy: +1.74% (337) |
+
+### strategy_switch_v10 (main): FAIL, +2.20% over 2558 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +2.24% (479) · normal: +2.63% (987) · hot: +1.44% (1034) |
+| 20%+ movers (group heat) | cold: +1.20% (759) · normal: +3.27% (1143) · hot: +1.48% (656) |
+| Movers following through | fading: +2.91% (1297) · running: +1.47% (1261) |
+| VIX | <20: +2.80% (1552) · 20-30: +0.81% (862) · 30+: +4.05% (144) |
+| S&P trend | up: +2.50% (2027) · down: +1.05% (531) |
+| S&P volatility vs normal | quiet: +2.26% (921) · normal: +2.27% (1307) · stormy: +1.75% (330) |
 
 ### strategy_switch_v6 (main): FAIL, +2.19% over 2436 trades
 
