@@ -52,6 +52,15 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m tradebot.overseer.run --state paper-log --end-of-day
 
+      - name: Hourly intraday pattern engine, last window and the close revisits (research records only)
+        if: ${{ always() && !inputs.date }}
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python -m tradebot.intraday.run --state paper-log
+
       - name: News lab (measure what prices did after each crawler signal; report-only)
         if: ${{ !inputs.date }}
         continue-on-error: true
