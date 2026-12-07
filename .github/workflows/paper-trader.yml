@@ -67,6 +67,17 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python -m tradebot.squeeze.run --state paper-log
 
+      - name: Hourly intraday pattern engine (research records only, docs/intraday-patterns.md)
+        # Returns at once, with no data request, until an hourly window is finished AND visible on the 15-minute-delayed
+        # feed (first at 10:45 New York = 15:45 UK). About 5 seconds when it has work. Never trades.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python -m tradebot.intraday.run --state paper-log
+
       - name: Overseer (checks the whole model; may switch new trades off, never changes a rule)
         if: always()
         continue-on-error: true
