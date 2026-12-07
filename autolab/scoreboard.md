@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 276 ideas and about 29,344 settings tested (119 ideas / 1778 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 282 ideas and about 29,392 settings tested (125 ideas / 1826 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -123,3 +123,9 @@ Project-wide count: 276 ideas and about 29,344 settings tested (119 ideas / 1778
 | strategy_switch_v9 | main | FAIL | 2612 | +1.62% | -0.35% | 0.53 | +0.23% | could be luck (deflated Sharpe) |
 | strategy_switch_v10 | main | FAIL | 2558 | +2.20% | -0.28% | 0.95 | +0.46% | could be luck (deflated Sharpe) |
 | strategy_switch_v11 | main | FAIL | 2294 | +2.31% | -0.26% | 0.82 | +0.25% | could be luck (deflated Sharpe) |
+| lev_etf_panic_long | main | FAIL | 94 | +0.77% | +0.43% | 0.00 | -0.14% | too few out-of-sample trades |
+| lev_etf_panic_long | small | FAIL | 85 | +0.17% | - | nan | -0.07% | pass mark (+0.5%/trade net) |
+| washout_leaders_long | main | FAIL | 346 | +1.90% | +0.39% | 0.03 | +0.14% | not steady across years |
+| washout_leaders_long | small | FAIL | 366 | +12.47% | +0.50% | 0.01 | -0.02% | not steady across years |
+| si_breakout_long | main | FAIL | 603 | +0.65% | +0.39% | 0.01 | -0.11% | not steady across years |
+| si_breakout_long | small | FAIL | 303 | -0.62% | - | nan | -0.23% | pass mark (+0.5%/trade net) |
