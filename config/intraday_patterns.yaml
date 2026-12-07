@@ -28,7 +28,9 @@ knowledge:
   clip_pct: 50                      # forward moves are capped at +/-50% in averages
   established: {rows: 100, days: 10, t: 2.0}
   investigate: {rows: 20, t: 1.5}
-  handoff: {rows: 60, days: 8, t: 2.0, net_pct: 0.5}   # when a pattern is sent to the research loop as a strategy idea
+  # When a pattern is sent to the research loop as a strategy idea. About 440 pattern x time-of-day x horizon cells are
+  # watched at once, so t of 2 would pass ten or so by luck alone; t of 3 on 15+ days keeps that to under one.
+  handoff: {rows: 100, days: 15, t: 3.0, net_pct: 0.5}
 
 delivery:
   ack_alarm_hours: 24               # flag it when the research loop has not read a submission for this long
