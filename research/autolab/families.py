@@ -911,6 +911,42 @@ def s_si_breakout(mkt, tier, min_si, vr):
     return tier_mask(mkt, tier) & (np.nan_to_num(known) >= min_si) & (mkt.c > hi60) & (_with(vol_ratio(mkt)) >= vr)
 
 
+def s_washout_leaders_up(mkt, tier, dd, k):
+    """washout_leaders with the trigger allowed only while the S&P 500 ETF is above its 200-day average (a pullback
+    inside a bull market, not a bear-market rally)."""
+    spy = mkt.df["close"]["SPY"]
+    up = (spy > spy.rolling(200, min_periods=150).mean()).to_numpy(bool)
+    return s_washout_leaders(mkt, tier, dd, k) & up[:, None]
+
+
+def s_lev_etf_trend_dip(mkt, tier, off, downs):
+    """A 3x long US-equity ETF in an uptrend (close above its 200-day average) has closed lower `downs` days running
+    and sits `off`+ below its 10-day high: buy the dip in the trend."""
+    dv = mkt.dollar_vol.to_numpy("float64")
+    liq = (dv >= 20e6) if tier == "main" else ((dv >= 3e6) & (dv < 20e6))
+    is_lev = np.isin(mkt.cols, LEV_LONG_ETFS)
+    c = mkt.df["close"]
+    up = (c > c.rolling(200, min_periods=150).mean()).to_numpy(bool)
+    down = (c < c.shift(1)).rolling(downs, min_periods=downs).sum().to_numpy("float64") == downs
+    hi10 = roll(mkt, "high", 10, "max")
+    return liq & is_lev[None, :] & up & down & (_with(mkt.c / hi10 - 1) <= -off) \
+        & (mkt.df["rclose"].to_numpy("float64") >= 5)
+
+
+def s_leader_pullback(mkt, tier, gain, k):
+    """A big winner (up `gain`+ over 6 months, measured 10 days ago) has pulled back 15%+ from its 60-day high and
+    today closes back above its rising 50-day average after closing below it yesterday. Buy the k biggest winners."""
+    c = mkt.df["close"]
+    ma = c.rolling(50, min_periods=40).mean()
+    rising = (ma > ma.shift(10)).to_numpy(bool)
+    cross = ((c > ma) & (c.shift(1) <= ma.shift(1))).to_numpy(bool)
+    g = (c.shift(10) / c.shift(136) - 1).to_numpy("float64")
+    hi60 = roll(mkt, "high", 60, "max")
+    low10 = roll(mkt, "low", 10, "min")
+    cand = tier_mask(mkt, tier) & rising & cross & (_with(g) >= gain) & (_with(low10 / hi60 - 1) <= -0.15)
+    return _top_k(g, np.flatnonzero(cand.any(1)), cand, k)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1595,6 +1631,23 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    Family("washout_leaders_bull_long", "Conditional version of washout_leaders_long, stated before the run and counted "
+           "as a new trial (told to James 7 Dec 10:15): the same rebound trigger (S&P back above its 20-day average "
+           "after a 7% or 10%+ fall) but ONLY while the S&P is above its 200-day average; buy the 20 or 50 best 6-month "
+           "gainers, hold 20 or 40 days. Reason: the idea lost only on bear-market false restarts in 2022. Long-only.",
+           1, {"dd": [0.07, 0.10], "k": [20, 50], "hold": [20, 40], "stop": [None]},
+           s_washout_leaders_up, ("dd", "k"), added="2026-12-07"),
+    Family("lev_etf_trend_dip_long", "Fresh idea for the 2%/week gap. A 3x long US-equity ETF above its 200-day average "
+           "closes lower 2 or 3 days running and is 8% or 15%+ below its 10-day high: buy, hold 3 or 5 days. Reason: "
+           "dips inside an uptrend are bought, and 3x funds triple the bounce; risk: the dip is the start of a trend "
+           "break. Long-only, no borrow, cash account.",
+           1, {"off": [0.08, 0.15], "downs": [2, 3], "hold": [3, 5], "stop": [None]},
+           s_lev_etf_trend_dip, ("off", "downs"), added="2026-12-07"),
+    Family("leader_pullback_long", "Fresh idea for the 2%/week gap. A big winner (up 50% or 100%+ in 6 months) pulls back "
+           "15%+ from its high and closes back above its rising 50-day average: buy the top 3 or 10 that day, hold 10 "
+           "or 20 days. Reason: institutions add to leaders at the 50-day line; risk: failed leaders fall hard. Long-only.",
+           1, {"gain": [0.5, 1.0], "k": [3, 10], "hold": [10, 20], "stop": [None]},
+           s_leader_pullback, ("gain", "k"), added="2026-12-07"),
     Family("lev_etf_panic_long", "Fresh idea for the 2%/week gap (James 6 Dec 23:54: more high-% longs; rulebook allows "
            "3x ETFs). Buy a 3x long US-equity ETF (fixed list of 26) after it has fallen 15% or 25%+ in 3 or 5 sessions "
            "and closes off its low; hold 3 or 5 days. Reason: forced de-leveraging flushes rebound; risk: 3x funds keep "

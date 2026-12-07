@@ -1,118 +1,118 @@
 # Research loop round, 2026-12-07
 
-Project-wide count: 282 ideas and about 29,392 settings tested (125 ideas / 1826 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 288 ideas and about 29,440 settings tested (131 ideas / 1874 settings by this loop, 89 / 872 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| lev_etf_panic_long | main | FAIL | 94 | +0.77% | +0.43% | 0.00 | -0.14% | too few out-of-sample trades |
-| lev_etf_panic_long | small | FAIL | 85 | +0.17% | - | nan | -0.07% | pass mark (+0.5%/trade net) |
-| washout_leaders_long | main | FAIL | 346 | +1.90% | +0.39% | 0.03 | +0.14% | not steady across years |
-| washout_leaders_long | small | FAIL | 366 | +12.47% | +0.50% | 0.01 | -0.02% | not steady across years |
-| si_breakout_long | main | FAIL | 603 | +0.65% | +0.39% | 0.01 | -0.11% | not steady across years |
-| si_breakout_long | small | FAIL | 303 | -0.62% | - | nan | -0.23% | pass mark (+0.5%/trade net) |
+| washout_leaders_bull_long | main | FAIL | 289 | +8.15% | +3.48% | 0.00 | +0.22% | too few out-of-sample trades |
+| washout_leaders_bull_long | small | FAIL | 302 | +5.06% | +3.34% | 0.00 | +0.09% | not steady across years |
+| lev_etf_trend_dip_long | main | FAIL | 102 | +4.30% | +1.07% | 0.09 | +0.28% | too few out-of-sample trades |
+| lev_etf_trend_dip_long | small | FAIL | 148 | +1.60% | -0.07% | 0.03 | +0.13% | too few out-of-sample trades |
+| leader_pullback_long | main | FAIL | 1114 | -0.91% | - | nan | +0.06% | pass mark (+0.5%/trade net) |
+| leader_pullback_long | small | FAIL | 850 | -0.08% | - | nan | +0.04% | pass mark (+0.5%/trade net) |
 
 ## Detail
 
-### lev_etf_panic_long (main): FAIL
-Fresh idea for the 2%/week gap (James 6 Dec 23:54: more high-% longs; rulebook allows 3x ETFs). Buy a 3x long US-equity ETF (fixed list of 26) after it has fallen 15% or 25%+ in 3 or 5 sessions and closes off its low; hold 3 or 5 days. Reason: forced de-leveraging flushes rebound; risk: 3x funds keep falling in a real bear market. Long-only, no borrow, cash account.
+### washout_leaders_bull_long (main): FAIL
+Conditional version of washout_leaders_long, stated before the run and counted as a new trial (told to James 7 Dec 10:15): the same rebound trigger (S&P back above its 20-day average after a 7% or 10%+ fall) but ONLY while the S&P is above its 200-day average; buy the 20 or 50 best 6-month gainers, hold 20 or 40 days. Reason: the idea lost only on bear-market false restarts in 2022. Long-only.
 
-By test year (trades, net/trade): 2021: 8 / +2.27%, 2022: 31 / -0.15%, 2023: 2 / -3.25%, 2024: 19 / +2.52%, 2025: 34 / +0.51%
-3-slot ~£1k account: -6.9%/yr, -0.14%/week, worst fall -54%, 69 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +7.72% (3*) · normal: -3.32% (52) · hot: +6.35% (34) |
-| 20%+ movers (group heat) | cold: +3.66% (35) · normal: -1.33% (50) · hot: +1.17% (9*) |
-| Movers following through | fading: -0.12% (72) · running: +3.67% (22*) |
-| VIX | <20: -6.45% (22*) · 20-30: -0.08% (41) · 30+: +7.02% (31) |
-| S&P trend | up: -0.65% (51) · down: +2.46% (43) |
-| S&P volatility vs normal | quiet: -0.12% (6*) · normal: -2.66% (38) · stormy: +3.48% (50) |
-
-### lev_etf_panic_long (small): FAIL
-Fresh idea for the 2%/week gap (James 6 Dec 23:54: more high-% longs; rulebook allows 3x ETFs). Buy a 3x long US-equity ETF (fixed list of 26) after it has fallen 15% or 25%+ in 3 or 5 sessions and closes off its low; hold 3 or 5 days. Reason: forced de-leveraging flushes rebound; risk: 3x funds keep falling in a real bear market. Long-only, no borrow, cash account.
-
-By test year (trades, net/trade): 2022: 54 / +1.10%, 2023: 9 / -3.50%, 2024: 6 / +5.60%, 2025: 16 / -2.96%
-3-slot ~£1k account: -3.7%/yr, -0.07%/week, worst fall -22%, 65 trades taken.
+By test year (trades, net/trade): 2022: 50 / +6.91%, 2023: 118 / +6.40%, 2024: 71 / +12.00%, 2025: 50 / +8.03%
+3-slot ~£1k account: +12.2%/yr, +0.22%/week, worst fall -11%, 15 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +1.58% (8*) · normal: -0.37% (46) · hot: +0.54% (30) |
-| 20%+ movers (group heat) | cold: +0.49% (48) · normal: -0.42% (33) · hot: +1.18% (4*) |
-| Movers following through | fading: +1.72% (69) · running: -6.53% (16*) |
-| VIX | <20: -2.78% (7*) · 20-30: -1.01% (51) · 30+: +3.17% (27*) |
-| S&P trend | up: -0.98% (24*) · down: +0.62% (61) |
-| S&P volatility vs normal | quiet: -3.59% (7*) · normal: -1.32% (39) · stormy: +2.34% (39) |
+| Stock's own volatility | calm: +7.02% (83) · normal: +7.03% (174) · hot: +17.16% (32) |
+| 20%+ movers (group heat) | cold: +4.96% (150) · normal: +11.11% (89) · hot: +12.42% (50) |
+| Movers following through | fading: +9.20% (100) · running: +7.58% (189) |
+| VIX | <20: +10.10% (189) · 20-30: +4.45% (100) · 30+: n/a (0) |
+| S&P trend | up: +8.15% (289) · down: n/a (0) |
+| S&P volatility vs normal | quiet: n/a (0) · normal: +7.09% (139) · stormy: +9.12% (150) |
 
-### washout_leaders_long (main): FAIL
-Fresh idea for the 2%/week gap. When the S&P 500 closes back above its 20-day average for the first time after a 7% or 10%+ fall from its high, buy the 20 or 50 stocks with the best 6-month gain; hold 20 or 40 days. Reason: leaders lead rebounds (momentum works best after the panic ends); risk: few trigger days, false restarts in bear markets. Long-only.
+### washout_leaders_bull_long (small): FAIL
+Conditional version of washout_leaders_long, stated before the run and counted as a new trial (told to James 7 Dec 10:15): the same rebound trigger (S&P back above its 20-day average after a 7% or 10%+ fall) but ONLY while the S&P is above its 200-day average; buy the 20 or 50 best 6-month gainers, hold 20 or 40 days. Reason: the idea lost only on bear-market false restarts in 2022. Long-only.
 
-By test year (trades, net/trade): 2022: 223 / -2.83%, 2023: 66 / +9.64%, 2024: 28 / +11.94%, 2025: 29 / +10.87%
-3-slot ~£1k account: +7.4%/yr, +0.14%/week, worst fall -32%, 24 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +2.01% (113) · normal: +0.73% (212) · hot: +13.03% (21*) |
-| 20%+ movers (group heat) | cold: +3.21% (189) · normal: -0.26% (114) · hot: +1.81% (43) |
-| Movers following through | fading: +5.68% (89) · running: +0.59% (257) |
-| VIX | <20: +11.98% (74) · 20-30: -0.72% (246) · 30+: -2.12% (26*) |
-| S&P trend | up: +11.83% (144) · down: -5.19% (202) |
-| S&P volatility vs normal | quiet: n/a (0) · normal: +1.34% (150) · stormy: +2.32% (196) |
-
-### washout_leaders_long (small): FAIL
-Fresh idea for the 2%/week gap. When the S&P 500 closes back above its 20-day average for the first time after a 7% or 10%+ fall from its high, buy the 20 or 50 stocks with the best 6-month gain; hold 20 or 40 days. Reason: leaders lead rebounds (momentum works best after the panic ends); risk: few trigger days, false restarts in bear markets. Long-only.
-
-By test year (trades, net/trade): 2022: 229 / -1.97%, 2023: 72 / +9.80%, 2024: 33 / +9.20%, 2025: 32 / +125.19%
-3-slot ~£1k account: -0.8%/yr, -0.02%/week, worst fall -38%, 24 trades taken.
+By test year (trades, net/trade): 2022: 50 / +4.82%, 2023: 124 / +6.51%, 2024: 78 / +6.93%, 2025: 50 / -1.23%
+3-slot ~£1k account: +4.5%/yr, +0.09%/week, worst fall -19%, 15 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +7.08% (115) · normal: +18.25% (203) · hot: +0.96% (48) |
-| 20%+ movers (group heat) | cold: +26.50% (191) · normal: -1.82% (123) · hot: -5.25% (52) |
-| Movers following through | fading: +48.35% (91) · running: +0.60% (275) |
-| VIX | <20: +7.12% (85) · 20-30: +15.09% (256) · 30+: +3.82% (25*) |
-| S&P trend | up: +11.48% (155) · down: +13.20% (211) |
-| S&P volatility vs normal | quiet: n/a (0) · normal: +3.71% (160) · stormy: +19.28% (206) |
+| Stock's own volatility | calm: +6.99% (116) · normal: +4.11% (156) · hot: +2.49% (30) |
+| 20%+ movers (group heat) | cold: +3.26% (150) · normal: +6.63% (102) · hot: +7.24% (50) |
+| Movers following through | fading: +5.75% (100) · running: +4.71% (202) |
+| VIX | <20: +6.20% (202) · 20-30: +2.76% (100) · 30+: n/a (0) |
+| S&P trend | up: +5.06% (302) · down: n/a (0) |
+| S&P volatility vs normal | quiet: n/a (0) · normal: +6.49% (152) · stormy: +3.61% (150) |
 
-### si_breakout_long (main): FAIL
-Fresh idea for the 2%/week gap, using the short-interest data. A crowded short (10% or 20%+ of shares short, as last published) closes above its prior 60-day high on 2x or 3x volume: buy and hold 5 or 10 days. Reason: shorts under water are forced to cover; risk: breakouts in heavily shorted stocks are often faded. Long-only.
+### lev_etf_trend_dip_long (main): FAIL
+Fresh idea for the 2%/week gap. A 3x long US-equity ETF above its 200-day average closes lower 2 or 3 days running and is 8% or 15%+ below its 10-day high: buy, hold 3 or 5 days. Reason: dips inside an uptrend are bought, and 3x funds triple the bounce; risk: the dip is the start of a trend break. Long-only, no borrow, cash account.
 
-By test year (trades, net/trade): 2021: 189 / +2.55%, 2022: 38 / -2.04%, 2023: 80 / +1.22%, 2024: 130 / +1.84%, 2025: 166 / -2.11%
-3-slot ~£1k account: -5.3%/yr, -0.11%/week, worst fall -68%, 227 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +1.99% (86) · normal: -0.57% (268) · hot: +1.83% (245) |
-| 20%+ movers (group heat) | cold: +5.87% (75) · normal: -0.91% (259) · hot: +0.70% (269) |
-| Movers following through | fading: -0.86% (261) · running: +1.80% (342) |
-| VIX | <20: -0.70% (418) · 20-30: +4.55% (170) · 30+: -5.89% (15*) |
-| S&P trend | up: +0.71% (563) · down: -0.23% (40) |
-| S&P volatility vs normal | quiet: +2.24% (312) · normal: -0.32% (261) · stormy: -7.43% (30) |
-
-### si_breakout_long (small): FAIL
-Fresh idea for the 2%/week gap, using the short-interest data. A crowded short (10% or 20%+ of shares short, as last published) closes above its prior 60-day high on 2x or 3x volume: buy and hold 5 or 10 days. Reason: shorts under water are forced to cover; risk: breakouts in heavily shorted stocks are often faded. Long-only.
-
-By test year (trades, net/trade): 2021: 60 / -3.99%, 2022: 24 / -1.54%, 2023: 64 / +1.62%, 2024: 68 / +0.77%, 2025: 87 / -0.77%
-3-slot ~£1k account: -11.5%/yr, -0.23%/week, worst fall -58%, 220 trades taken.
+By test year (trades, net/trade): 2021: 39 / +8.83%, 2022: 8 / -4.92%, 2023: 6 / -1.28%, 2024: 40 / +4.13%, 2025: 9 / -2.62%
+3-slot ~£1k account: +15.6%/yr, +0.28%/week, worst fall -11%, 81 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: -2.49% (36) · normal: -1.22% (121) · hot: +0.34% (146) |
-| 20%+ movers (group heat) | cold: +2.76% (39) · normal: +0.61% (144) · hot: -3.19% (120) |
-| Movers following through | fading: +1.89% (136) · running: -2.66% (167) |
-| VIX | <20: -0.73% (218) · 20-30: +1.17% (71) · 30+: -7.95% (14*) |
-| S&P trend | up: -0.64% (278) · down: -0.37% (25*) |
-| S&P volatility vs normal | quiet: -0.13% (161) · normal: -1.47% (129) · stormy: +1.77% (13*) |
+| Stock's own volatility | calm: +7.02% (27*) · normal: +2.93% (66) · hot: +6.21% (9*) |
+| 20%+ movers (group heat) | cold: +3.14% (33) · normal: +3.10% (52) · hot: +10.23% (17*) |
+| Movers following through | fading: +5.55% (78) · running: +0.26% (24*) |
+| VIX | <20: +1.33% (49) · 20-30: +6.30% (43) · 30+: +10.29% (10*) |
+| S&P trend | up: +4.28% (101) · down: +6.66% (1*) |
+| S&P volatility vs normal | quiet: +7.23% (28*) · normal: +2.19% (64) · stormy: +9.64% (10*) |
+
+### lev_etf_trend_dip_long (small): FAIL
+Fresh idea for the 2%/week gap. A 3x long US-equity ETF above its 200-day average closes lower 2 or 3 days running and is 8% or 15%+ below its 10-day high: buy, hold 3 or 5 days. Reason: dips inside an uptrend are bought, and 3x funds triple the bounce; risk: the dip is the start of a trend break. Long-only, no borrow, cash account.
+
+By test year (trades, net/trade): 2021: 71 / +2.69%, 2022: 9 / -4.29%, 2023: 21 / +0.91%, 2024: 36 / +1.45%, 2025: 11 / +1.14%
+3-slot ~£1k account: +7.0%/yr, +0.13%/week, worst fall -18%, 124 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +1.87% (59) · normal: +1.28% (87) · hot: +7.14% (2*) |
+| 20%+ movers (group heat) | cold: +1.94% (46) · normal: +0.92% (75) · hot: +2.89% (27*) |
+| Movers following through | fading: +2.01% (101) · running: +0.72% (47) |
+| VIX | <20: -0.06% (81) · 20-30: +4.08% (63) · 30+: -4.01% (4*) |
+| S&P trend | up: +1.68% (143) · down: -0.82% (5*) |
+| S&P volatility vs normal | quiet: +1.77% (71) · normal: +0.86% (70) · stormy: +7.26% (7*) |
+
+### leader_pullback_long (main): FAIL
+Fresh idea for the 2%/week gap. A big winner (up 50% or 100%+ in 6 months) pulls back 15%+ from its high and closes back above its rising 50-day average: buy the top 3 or 10 that day, hold 10 or 20 days. Reason: institutions add to leaders at the 50-day line; risk: failed leaders fall hard. Long-only.
+
+By test year (trades, net/trade): 2021: 483 / -2.73%, 2022: 96 / +1.33%, 2023: 115 / +3.87%, 2024: 196 / +1.03%, 2025: 224 / -2.10%
+3-slot ~£1k account: +3.0%/yr, +0.06%/week, worst fall -55%, 165 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +0.95% (354) · normal: -1.64% (632) · hot: -2.49% (128) |
+| 20%+ movers (group heat) | cold: +0.47% (235) · normal: -1.71% (526) · hot: -0.65% (353) |
+| Movers following through | fading: -2.61% (649) · running: +1.47% (465) |
+| VIX | <20: -1.01% (722) · 20-30: -2.60% (343) · 30+: +12.42% (49) |
+| S&P trend | up: -1.01% (993) · down: -0.07% (121) |
+| S&P volatility vs normal | quiet: -1.06% (514) · normal: -0.14% (505) · stormy: -4.21% (95) |
+
+### leader_pullback_long (small): FAIL
+Fresh idea for the 2%/week gap. A big winner (up 50% or 100%+ in 6 months) pulls back 15%+ from its high and closes back above its rising 50-day average: buy the top 3 or 10 that day, hold 10 or 20 days. Reason: institutions add to leaders at the 50-day line; risk: failed leaders fall hard. Long-only.
+
+By test year (trades, net/trade): 2021: 274 / +1.02%, 2022: 95 / -3.21%, 2023: 117 / -1.62%, 2024: 184 / -0.78%, 2025: 180 / +1.61%
+3-slot ~£1k account: +1.9%/yr, +0.04%/week, worst fall -75%, 168 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +1.91% (328) · normal: -1.52% (430) · hot: -0.44% (92) |
+| 20%+ movers (group heat) | cold: -0.69% (189) · normal: -2.54% (405) · hot: +4.25% (256) |
+| Movers following through | fading: -0.03% (445) · running: -0.14% (405) |
+| VIX | <20: -1.26% (561) · 20-30: +0.61% (255) · 30+: +14.07% (34) |
+| S&P trend | up: +0.01% (738) · down: -0.71% (112) |
+| S&P volatility vs normal | quiet: -0.35% (346) · normal: +0.03% (431) · stormy: +0.54% (73) |
