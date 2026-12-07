@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 125,
-  "loop_variants": 1826
+  "loop_ideas": 131,
+  "loop_variants": 1874
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,51 +20,51 @@
  },
  "round": [
   {
-   "family": "lev_etf_panic_long",
+   "family": "washout_leaders_bull_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 94,
-   "oos_net": 0.007679062325122319,
+   "oos_trades": 289,
+   "oos_net": 0.08145032279312683,
    "failed_at": "too few out-of-sample trades"
   },
   {
-   "family": "lev_etf_panic_long",
+   "family": "washout_leaders_bull_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 85,
-   "oos_net": 0.0017001508680586487,
+   "oos_trades": 302,
+   "oos_net": 0.05057035908988768,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "lev_etf_trend_dip_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 102,
+   "oos_net": 0.04303327357337433,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "lev_etf_trend_dip_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 148,
+   "oos_net": 0.015970589067103108,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "leader_pullback_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 1114,
+   "oos_net": -0.009110160662639416,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "washout_leaders_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 346,
-   "oos_net": 0.018956493461364715,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "washout_leaders_long",
+   "family": "leader_pullback_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 366,
-   "oos_net": 0.1247189388777732,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "si_breakout_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 603,
-   "oos_net": 0.0064899132937439,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "si_breakout_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 303,
-   "oos_net": -0.0061812878544059155,
+   "oos_trades": 850,
+   "oos_net": -0.0008255974177917615,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
