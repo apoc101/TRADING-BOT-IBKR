@@ -240,7 +240,7 @@ def switcher_headlines(r: dict | None) -> list[str]:
     out = []
     a, rec, c = r.get("account") or {}, r.get("record") or {}, r.get("conditions") or {}
     picks = r.get("picks") or []
-    when = f"entered at the open on {r.get('entry_date')}" if r.get("finalized") else "lined up for the next open"
+    when = f"tracked from the open on {r.get('entry_date')}" if r.get("finalized") else "lined up for the next open"
     out.append(f"SWITCHER (records only): conditions VIX {c.get('vix')}, S&P trend {c.get('spy_trend')}, movers {c.get('movers')}; "
                f"{sum(bool(p.get('on')) for p in r.get('parts') or [])} of {len(r.get('parts') or [])} strategies on; "
                + (f"{len(picks)} pick(s) {when}: " + ", ".join(f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']}"
@@ -283,7 +283,7 @@ def switcher_report_lines(r: dict | None) -> list[str]:
           f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade ({rec.get('wins', 0)} wins); "
           f"picks made live: {rec.get('new_picks', 0)}, closed {rec.get('new_closed', 0)} at {_f(rec.get('new_net_pct'))}.", ""]
     picks = r.get("picks") or []
-    L.append(("Picks entered at the open on " + str(r.get("entry_date")) if r.get("finalized") else "Picks for the next open")
+    L.append(("Picks tracked from the open on " + str(r.get("entry_date")) if r.get("finalized") else "Picks for the next open")
              + (": none." if not picks else ": " + "; ".join(
                  f"{p['symbol']} {p['side']} from {p['strategy']} {p['tier']} (expected {_f(p.get('expected_net_pct'))}"
                  + ("" if p.get("account", True) else ", not taken by the account: " + str(p.get("account_why") or "no slot")) + ")"

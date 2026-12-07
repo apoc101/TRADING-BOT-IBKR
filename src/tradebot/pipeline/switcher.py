@@ -1381,7 +1381,7 @@ def report_md(s: dict | None) -> str:
     L = ["# Strategy switcher (forward test, records only)", "",
          f"Signals from {s.get('signal_date')}. Conditions: VIX {c.get('vix')}, S&P trend {c.get('spy_trend')}, movers {c.get('movers')}"
          + (" (from an older research file)" if s.get("stale_conditions") else "") + ".", "",
-         ("Picks for the next open" if not s.get("finalized") else f"Picks entered at the open on {s.get('entry_date')}")
+         ("Picks for the next open" if not s.get("finalized") else f"Picks tracked from the open on {s.get('entry_date')}")
          + (": none." if not s.get("picks") else ":"), ""]
     for p in s.get("picks", []):
         L.append(f"{p['rank']}. {p['symbol']} ({p['side']}) from {p['strategy']} {p['tier']}, expected {f(p['expected_net_pct'])}")
