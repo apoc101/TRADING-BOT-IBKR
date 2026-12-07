@@ -230,7 +230,16 @@ James, 6 Dec 2026: for now the account skips a short that IBKR cannot lend, and 
   Every candidate, not only the picks, carries `lower_bound_pct`, `stake_gain_pct`, `stake_floor_pct` and
   `spread_pct` in `switch_intraday.csv`. `stake_gbp` is what the account actually put on. This replaces the
   earlier high / normal rule, which did no better on history than a flat stake of the same average size.
-- **Still not linked:** the extended-hours gap fade (needs a whole-market pre-market volume scan at 09:00).
+- **10-slot account, recorded only.** James, 7 Dec 2026: the research loop found the 5-slot account uses about a
+  quarter of its money and skips signals when full. A second account (`account.wide` in
+  `config/switcher_start.json`) runs beside it: the same start (£2,000 at the 4 Dec close, empty, £250 a month
+  from January 2027), picks (3 new a day at most), stake rule, borrow and share-price skips and fees at its own
+  real stake, but up to 10 open. Ledger columns `account10`, `stake10_gbp`, `fee_extra10_pct`, `account10_why`;
+  `account10` in `shadow/switch.json`; `value10_gbp`, `open10`, `closed10` in `switch_equity.csv`. A stand-in for
+  a short with no borrow is recorded when either account that skipped the original can take it. The 5-slot
+  account stays the main one.
+- **Still not linked:** the insider and buyback book (needs a live SEC insider filings feed). The pre-market gap
+  fade has its own list under cross-check and adds no picks yet (see above).
 
 ## Proof that nothing changed
 
