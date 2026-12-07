@@ -15,6 +15,7 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 - strategy_switch_book (main, PROPOSE): vix 20-30 +0.73% (879), spy_trend down +1.11% (535), spy_vol stormy +1.74% (337), movers hot +1.63% (666)
 - strategy_switch_book (small, PROPOSE): vix 20-30 +0.73% (879), spy_trend down +1.11% (535), spy_vol stormy +1.74% (337), movers hot +1.63% (666)
 - strategy_switch_v4 (small, FAIL): vix 20-30 +0.72% (844), spy_trend down +1.57% (502), spy_vol stormy +2.14% (331), movers hot +1.07% (610)
+- strategy_switch_v11 (main, FAIL): vix 20-30 +0.72% (733), spy_trend down +1.59% (435), spy_vol stormy +1.49% (294), movers hot +1.18% (558)
 - strategy_switch_v6 (main, FAIL): vix 20-30 +0.65% (807), spy_trend down +1.00% (530), spy_vol stormy +1.88% (331), movers hot +2.01% (608)
 - strategy_switch_v2 (main, PROPOSE): vix 20-30 +0.63% (795), spy_trend down +1.19% (461), spy_vol stormy +1.56% (321), movers hot +1.43% (659)
 - strategy_switch_v2 (small, PROPOSE): vix 20-30 +0.63% (795), spy_trend down +1.19% (461), spy_vol stormy +1.56% (321), movers hot +1.43% (659)
@@ -241,6 +242,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: +2.91% (1589) · 20-30: +0.93% (879) · 30+: +4.31% (144) |
 | S&P trend | up: +2.51% (2077) · down: +1.59% (535) |
 | S&P volatility vs normal | quiet: +2.34% (943) · normal: +2.28% (1332) · stormy: +2.46% (337) |
+
+### strategy_switch_v11 (main): FAIL, +2.31% over 2294 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +3.85% (353) · normal: +2.33% (812) · hot: +1.60% (1068) |
+| 20%+ movers (group heat) | cold: +1.90% (591) · normal: +3.07% (1145) · hot: +1.18% (558) |
+| Movers following through | fading: +2.42% (1201) · running: +2.18% (1093) |
+| VIX | <20: +2.95% (1437) · 20-30: +0.72% (733) · 30+: +4.26% (124) |
+| S&P trend | up: +2.48% (1859) · down: +1.59% (435) |
+| S&P volatility vs normal | quiet: +2.59% (798) · normal: +2.32% (1202) · stormy: +1.49% (294) |
 
 ### strategy_switch_v2 (main): PROPOSE, +2.28% over 2474 trades
 
