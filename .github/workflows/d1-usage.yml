@@ -22,45 +22,34 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - name: Ask Cloudflare
+      - name: Ask Cloudflare (GraphQL analytics, read-only)
         run: |
           mkdir -p d1-usage
           out=d1-usage/report.md
+          since=$(date -u -d '3 days ago' +%F)
+          today=$(date -u +%F)
+          gql() {
+            python3 -c "import json,sys;print(json.dumps({'query':sys.argv[1],'variables':{'a':sys.argv[2],'d':sys.argv[3],'t':sys.argv[4]}}))" "$1" "$CLOUDFLARE_ACCOUNT_ID" "$since" "$today" \
+              | curl -s https://api.cloudflare.com/client/v4/graphql -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data @- | head -c 120000
+            echo
+          }
           {
             echo "# D1 usage report $(date -u +%FT%TZ)"
-            echo
-            echo "## Databases"
+            echo; echo "## Totals by database and day"; echo '```'
+            gql 'query($a:String!,$d:Date!,$t:Date!){viewer{accounts(filter:{accountTag:$a}){d1AnalyticsAdaptiveGroups(limit:50,filter:{date_geq:$d},orderBy:[date_ASC]){sum{readQueries writeQueries rowsRead rowsWritten} dimensions{databaseId date}}}}}'
             echo '```'
-            npx --yes wrangler@4 d1 list --json 2>&1 | tail -c 20000
+            echo; echo "## Today by hour (UTC)"; echo '```'
+            gql 'query($a:String!,$d:Date!,$t:Date!){viewer{accounts(filter:{accountTag:$a}){d1AnalyticsAdaptiveGroups(limit:100,filter:{date_geq:$t},orderBy:[datetimeHour_ASC]){sum{readQueries rowsRead} dimensions{datetimeHour}}}}}'
+            echo '```'
+            echo; echo "## Heaviest queries today (rows read)"; echo '```'
+            gql 'query($a:String!,$d:Date!,$t:Date!){viewer{accounts(filter:{accountTag:$a}){d1QueriesAdaptiveGroups(limit:40,filter:{date_geq:$t},orderBy:[sum_rowsRead_DESC]){count sum{rowsRead rowsWritten queryDurationMs} dimensions{query}}}}}'
+            echo '```'
+            echo; echo "## Heaviest queries over 3 days (rows read)"; echo '```'
+            gql 'query($a:String!,$d:Date!,$t:Date!){viewer{accounts(filter:{accountTag:$a}){d1QueriesAdaptiveGroups(limit:25,filter:{date_geq:$d},orderBy:[sum_rowsRead_DESC]){count sum{rowsRead} dimensions{query date}}}}}'
             echo '```'
           } > "$out"
-          for db in $(npx --yes wrangler@4 d1 list --json 2>/dev/null | python3 -c "import json,sys;[print(d['name']) for d in json.load(sys.stdin)]" || true); do
-            for period in 1d; do
-              for sort in reads; do
-                {
-                  echo
-                  echo "## $db: top queries by total $sort, last $period"
-                  echo '```'
-                  npx --yes wrangler@4 d1 insights "$db" --timePeriod "$period" --sort-type sum --sort-by "$sort" --limit 25 --json 2>&1 | tail -c 60000
-                  echo '```'
-                } >> "$out"
-              done
-            done
-          done
-          # Per-database totals today from the GraphQL analytics API.
-          today=$(date -u +%F)
-          q='{"query":"query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){d1AnalyticsAdaptiveGroups(limit:50,filter:{date_geq:$d}){sum{readQueries writeQueries rowsRead rowsWritten} dimensions{databaseId date}}}}}","variables":{"a":"'"$CLOUDFLARE_ACCOUNT_ID"'","d":"'"$today"'"}}'
-          {
-            echo
-            echo "## Totals today by database (GraphQL)"
-            echo '```'
-            curl -s https://api.cloudflare.com/client/v4/graphql -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "$q" | head -c 20000
-            echo
-            echo '```'
-          } >> "$out"
-          # Never print the token or account id.
           sed -i "s/$CLOUDFLARE_ACCOUNT_ID/<account>/g" "$out"
-          cat "$out" >> "$GITHUB_STEP_SUMMARY"
+          head -c 60000 "$out" >> "$GITHUB_STEP_SUMMARY"
       - name: Save the report on this branch
         if: github.ref != 'refs/heads/main'
         run: |
