@@ -211,7 +211,8 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
          gate: bool = False, refit: str = "year", mom_days: int = 0, mom_min: int = 20, n_min: int = 0,
          hold_block: bool = False, exit_off: str = "none", open_chk: str = "none",
          open_x: float = 0.05, open_rank: str = "none", open_w: float = 1.0,
-         take: str = "none", take_m: float = 2.0, short_stop: float = 0.0) -> pd.DataFrame:
+         take: str = "none", take_m: float = 2.0, short_stop: float = 0.0,
+         max_fee: float = 0.0) -> pd.DataFrame:
     """score "mean": shrunk band average must clear thr. score "lcb" (version 2): a cautious estimate, the shrunk
     average minus one standard error (part's own trade spread / sqrt(n + k)), must be above zero; trades are ranked
     by it. gate: a part with a losing record on earlier years is off everywhere.
@@ -277,6 +278,15 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
             test = _exit_off(mkt, test, on, layers, exit_off)
         chosen.append(test)
     b = pd.concat(chosen, ignore_index=True) if chosen else df.iloc[:0]
+    if max_fee and len(b):
+        # version 10: a short whose estimated borrow fee (borrow_est, from data known that day) is above max_fee % a
+        # year is dropped before ranking, so the next-best candidate can take its place
+        import borrow_est
+        sh = (b["side"] < 0).to_numpy()
+        fee = np.zeros(len(b))
+        fee[sh] = np.nan_to_num(borrow_est.estimate(mkt, b["ti"].to_numpy().astype(int)[sh], b["ni"].to_numpy().astype(int)[sh]), nan=0.0)
+        borrow_est.release()
+        b = b[fee <= max_fee]
     if open_rank != "none" and len(b):
         # version 7, re-rank at the open: every candidate's expected net is adjusted by the move from the signal
         # close to the open, in the trade's direction, times open_w. "minus": a gap in the trade's favour has used

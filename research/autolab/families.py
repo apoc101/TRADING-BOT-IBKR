@@ -980,7 +980,7 @@ class SwitchBook(Family):
                              open_chk=p.get("open_chk", "none"), open_x=p.get("open_x", 0.05),
                              open_rank=p.get("open_rank", "none"), open_w=p.get("open_w", 1.0),
                              take=p.get("take", "none"), take_m=p.get("take_m", 2.0),
-                             short_stop=p.get("short_stop", 0.0))
+                             short_stop=p.get("short_stop", 0.0), max_fee=p.get("max_fee", 0.0))
         df = df[df["entry_date"] >= (lo or DATA_START)]
         if hi is not None:
             df = df[df["entry_date"] < hi]
@@ -1553,6 +1553,12 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    SwitchBook("strategy_switch_v10", "Real borrow in the switcher (plan told to James 6 Dec 23:19; Monday's first "
+               "pick BNAI cannot be borrowed). v10 = v1 with every short dropped if its estimated borrow fee (model on "
+               "IBKR fees, data known that day) is above 30% or 100% a year; the next-best candidate takes the slot. "
+               "Stated before the run. Asks how much of the switcher survives on shorts a broker would lend. One idea.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3], "max_fee": [30.0, 100.0]},
+               None, (), added="2026-12-07"),
     SwitchBook("strategy_switch_v9", "Tail protection for shorts (plan told to James 6 Dec 23:19; stakes can now reach "
                "10%, and the worst shorts on history lost 140-260%). v9 = v1 plus a resting buy-stop on every short at "
                "50% or 100% above the entry price, filled at the stop or at the open if the stock gaps through it. "

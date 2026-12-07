@@ -21,8 +21,11 @@ def stakes(b, mult=1.0, cap=0.10):
     return np.minimum(np.where(n >= 20, c, np.minimum(c, 0.05)) * mult, cap)
 
 
+START = sys.argv[1] if len(sys.argv) > 1 else "2023-01-01"
+
+
 def run(name, b, **kw):
-    a = sc.account(mkt, b, start="2023-01-01", end=END, dep=0, **kw)
+    a = sc.account(mkt, b, start=START, end=END, dep=0, **kw)
     wk = (a["value_gbp"] / kw.get("gbp", 2000.0)) ** (5 / a["days"]) - 1
     r = {"per_week": round(wk * 100, 2), "fall": a["worst_fall"], "capital_in_use": a["avg_capital_in_use"],
          "slots_used": a["avg_slots_used"], "taken": a["trades_taken"], "skipped_full": a["skipped_slots_full"]}
@@ -45,4 +48,4 @@ run("20 slots, 10 a day, margin 1.5x", b10, size=stakes(b10), slots=20, lev=1.5)
 run("40 slots, 10 a day, stakes x2, margin 2x", b10, size=stakes(b10, 2, 0.20), slots=40, lev=2.0)
 for g in (10000.0, 50000.0):
     run(f"BASE at GBP {g:,.0f} (fee drag)", b3, size=stakes(b3), gbp=g)
-(HERE / "reports" / "switch_levers.json").write_text(json.dumps(out, indent=1, default=float))
+(HERE / "reports" / f"switch_levers_{START[:4]}.json").write_text(json.dumps(out, indent=1, default=float))
