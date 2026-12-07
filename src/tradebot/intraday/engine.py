@@ -408,20 +408,18 @@ class Engine:
             tr["bucket"] = [bucket(widx[w]) for w in tr["window"]]
             for (b, bk), x in list(tr.groupby(["band", "bucket"])) + [((b, "all"), x) for b, x in tr.groupby("band")]:
                 n = x["n"].sum()
-                mean = x["sum_next"].sum() / n
-                sd = math.sqrt(max(x["sumsq_next"].sum() / n - mean ** 2, 0))
+                mean, t = self._by_day(x, "sum_next")
                 kb["bands_next_hour"].append({"band": b, "time_of_day": bk, "stocks": int(n), "days": int(x["date"].nunique()),
-                                              "next_hour_mean_pct": _pct(mean), "t": _r(mean / (sd / math.sqrt(n)), 2) if sd > 0 and n > 1 else None,
+                                              "next_hour_mean_pct": _pct(mean), "t_by_day": _r(t, 2),
                                               "next_up_5_pct": _pct(x["n_up5"].sum() / n, 1), "next_down_5_pct": _pct(x["n_dn5"].sum() / n, 1)})
         # whole market: where a stock stood part-way through the hour -> how the hour ended
         ea = self._table("early")
         if len(ea):
             for (m, eb), x in ea.groupby(["minute", "early_band"]):
                 n = x["n"].sum()
-                mean = x["sum_rest"].sum() / n
-                sd = math.sqrt(max(x["sumsq_rest"].sum() / n - mean ** 2, 0))
+                mean, t = self._by_day(x, "sum_rest")
                 kb["early_signals"].append({"after_minutes": int(m), "move_so_far": eb, "stocks": int(n), "days": int(x["date"].nunique()),
-                                            "rest_of_hour_mean_pct": _pct(mean), "t": _r(mean / (sd / math.sqrt(n)), 2) if sd > 0 and n > 1 else None,
+                                            "rest_of_hour_mean_pct": _pct(mean), "t_by_day": _r(t, 2),
                                             "ended_15_plus_same_way_pct": _pct(x["n_end_15"].sum() / n, 1),
                                             "gave_back_half_pct": _pct(x["n_faded"].sum() / n, 1)})
         # what set the next hour's big movers apart beforehand (case-control: differences, not hit rates)
@@ -432,10 +430,11 @@ class Engine:
                     continue
                 for ftr in COMPARE:
                     a, b = case[ftr].dropna(), ctl[ftr].dropna()
-                    if len(a) < 5 or b.std() == 0:
+                    spread = (b.quantile(0.75) - b.quantile(0.25)) / 1.349        # robust: a few 100x volume prints must not set the scale
+                    if len(a) < 5 or spread <= 0:
                         continue
                     kb["precursors"].append({"group": side, "feature": ftr, "cases": len(a), "case_median": _r(a.median()),
-                                             "control_median": _r(b.median()), "gap_in_sd": _r((a.mean() - b.mean()) / b.std(), 2)})
+                                             "control_median": _r(b.median()), "gap_in_sd": _r((a.median() - b.median()) / spread, 2)})
             # movers against the control bands, in the hour they moved
             for bnd, x in live.groupby("band"):
                 kb["mover_profile"].append({"band": bnd, "rows": len(x), **{f: _r(x[f].median()) for f in COMPARE},
@@ -444,6 +443,15 @@ class Engine:
                                             "top_tags": [t for t, _ in pd.Series(";".join(x["tags"]).split(";")).value_counts().head(5).items() if t]})
         kb["patterns"].sort(key=lambda r: (-(abs(r["t_by_day"]) if r["t_by_day"] is not None else 0), -r["rows"]))
         return kb
+
+    @staticmethod
+    def _by_day(x: pd.DataFrame, col: str) -> tuple[float, float | None]:
+        """Mean over all stocks, and a t-statistic that treats each DAY as one observation (stocks on one day move together)."""
+        n = x["n"].sum()
+        d = x.groupby("date")[[col, "n"]].sum()
+        daily = d[col] / d["n"]
+        t = daily.mean() / (daily.std(ddof=1) / math.sqrt(len(daily))) if len(daily) >= 3 and daily.std(ddof=1) > 0 else None
+        return x[col].sum() / n, t
 
     def _status(self, r: dict, today: str) -> str:
         k = self.cfg["knowledge"]
@@ -693,16 +701,16 @@ def knowledge_md(kb: dict) -> str:
     for r in kb["patterns"][:80]:
         L.append(f"| {r['pattern']} | {r['time_of_day']} | {r['horizon']} | {r['rows']} | {r['days']} | {r['mean_pct']} | {r['vs_same_band_pct']} | "
                  f"{r['t_by_day']} | {r['followed_through_pct']} | {r['net_in_direction_pct']} | {r['status']} |")
-    L += ["", "## Whole market: after an hour in each band, the next hour", "", "| Band | Time of day | Stocks | Days | Next hour mean % | t | Up 5%+ % | Down 5%+ % |",
+    L += ["", "## Whole market: after an hour in each band, the next hour", "", "| Band | Time of day | Stocks | Days | Next hour mean % | t by day | Up 5%+ % | Down 5%+ % |",
           "|---|---|---|---|---|---|---|---|"]
     for r in sorted(kb["bands_next_hour"], key=lambda r: (r["time_of_day"], r["band"])):
-        L.append(f"| {r['band']} | {r['time_of_day']} | {r['stocks']} | {r['days']} | {r['next_hour_mean_pct']} | {r['t']} | {r['next_up_5_pct']} | {r['next_down_5_pct']} |")
+        L.append(f"| {r['band']} | {r['time_of_day']} | {r['stocks']} | {r['days']} | {r['next_hour_mean_pct']} | {r['t_by_day']} | {r['next_up_5_pct']} | {r['next_down_5_pct']} |")
     L += ["", "## Whole market: where a stock stood part-way through the hour, and how the hour ended", "",
-          "| After (min) | Move so far | Stocks | Days | Rest of hour mean % | t | Ended 15%+ same way % | Gave back half % |", "|---|---|---|---|---|---|---|---|"]
+          "| After (min) | Move so far | Stocks | Days | Rest of hour mean % | t by day | Ended 15%+ same way % | Gave back half % |", "|---|---|---|---|---|---|---|---|"]
     for r in sorted(kb["early_signals"], key=lambda r: (r["after_minutes"], r["move_so_far"])):
-        L.append(f"| {r['after_minutes']} | {r['move_so_far']} | {r['stocks']} | {r['days']} | {r['rest_of_hour_mean_pct']} | {r['t']} | "
+        L.append(f"| {r['after_minutes']} | {r['move_so_far']} | {r['stocks']} | {r['days']} | {r['rest_of_hour_mean_pct']} | {r['t_by_day']} | "
                  f"{r['ended_15_plus_same_way_pct']} | {r['gave_back_half_pct']} |")
-    L += ["", "## Before a 10%+ next-hour move, against the control group (largest gaps first)", "",
+    L += ["", "## Before a 10%+ next-hour move, against the control group (largest gaps first; gap = medians apart, in control-group spreads)", "",
           "| Group | Feature | Cases | Case median | Control median | Gap (sd) |", "|---|---|---|---|---|---|"]
     for r in sorted(kb["precursors"], key=lambda r: -abs(r["gap_in_sd"]))[:24]:
         L.append(f"| {r['group']} | {r['feature']} | {r['cases']} | {r['case_median']} | {r['control_median']} | {r['gap_in_sd']} |")

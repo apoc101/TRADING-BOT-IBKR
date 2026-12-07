@@ -77,8 +77,10 @@ pattern**, significance judged by day (rows from one day move together), how oft
 and the result in the pattern's direction after an estimated 0.45% round trip. Each pattern is labelled:
 
 - **new today**, **tracking** (too little evidence), **needs further investigation**, **established**, or
-- **strategy candidate**: 60+ rows on 8+ days, t of 2+, more than +0.5% net in its direction and better
-  than same-size movers. Only then is an idea written for the research loop.
+- **strategy candidate**: 100+ rows on 15+ days, t of 3+ (by day), more than +0.5% net in its direction and
+  better than same-size movers. Only then is an idea written for the research loop. The bar is high because
+  about 440 pattern, time-of-day and horizon combinations are watched at once: at t of 2, ten or so would
+  pass by luck alone.
 
 ## Hand-off to the research loop, every hour
 

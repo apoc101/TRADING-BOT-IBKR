@@ -215,14 +215,17 @@ def test_unread_submissions_raise_an_alert_and_are_never_dropped(tmp_path):
 
 def test_a_strong_pattern_becomes_one_backlog_idea(tmp_path):
     e = engine(tmp_path, FakeAlpaca(), "10:46")
-    row = {"pattern": "vwap_reclaim", "direction": "bullish", "time_of_day": "early", "horizon": "1h", "rows": 80, "days": 12, "stocks": 60,
-           "mean_pct": 1.4, "median_pct": 0.9, "vs_same_band_pct": 0.8, "t_by_day": 2.6, "control_mean_pct": 0.0, "followed_through_pct": 58.0,
+    row = {"pattern": "vwap_reclaim", "direction": "bullish", "time_of_day": "early", "horizon": "1h", "rows": 180, "days": 16, "stocks": 120,
+           "mean_pct": 1.4, "median_pct": 0.9, "vs_same_band_pct": 0.8, "t_by_day": 3.4, "control_mean_pct": 0.0, "followed_through_pct": 58.0,
            "net_in_direction_pct": 0.95, "best_median_pct": 2.1, "worst_median_pct": -1.2, "first_seen": "2026-11-01"}
     row["status"] = e._status(row, DAY)
     assert row["status"].startswith("strategy candidate")
     weak = dict(row, pattern="bull_flag", net_in_direction_pct=0.2)
-    weak["status"] = e._status(weak, DAY)
-    kb = {"patterns": [row, weak]}
+    lucky = dict(row, pattern="double_top", direction="bearish", vs_same_band_pct=-0.8, t_by_day=-2.4)      # t of 2: not enough when 440 cells are watched
+    for r in (weak, lucky):
+        r["status"] = e._status(r, DAY)
+        assert not r["status"].startswith("strategy")
+    kb = {"patterns": [row, weak, lucky]}
     new = e.ideas(kb, DAY)
     assert [x["id"] for x in new] == ["H-vwap_reclaim-early-1h"] and new[0]["status"] == "queued for autolab gates" and new[0]["side"] == "long"
     assert e.ideas(kb, DAY) == []                                                            # never sent twice
