@@ -1,0 +1,37 @@
+# Hourly intraday pattern engine (docs/intraday-patterns.md). Research only: nothing here trades.
+# Every number is a starting point; changing one changes what is recorded from then on, not the past.
+
+schedule:
+  window_minutes: 60           # hourly windows from the open; the last one is the final half hour
+  data_delay_minutes: 15       # Alpaca's free consolidated feed hides the latest 15 minutes
+  margin_seconds: 30
+
+universe:
+  exchanges: [NYSE, NASDAQ, AMEX]   # common stocks; funds, warrants, units, SPAC shells and preferreds are dropped by name
+  exclude: [TJX]                    # James works at TJX: never traded, never studied
+  min_price: 1.0                    # at the start and end of the window
+  min_dollar_volume: 250000         # traded in a 60-minute window (scaled for shorter spans)
+  min_trades: 100                   # prints in a 60-minute window (scaled)
+
+bands: [0.05, 0.10, 0.15]           # |move| in the window: 0-5%, 5-10%, 10-15%, 15%+ (up and down kept apart)
+
+sample:
+  keep_all_from: 0.10               # every stock that moved 10%+ is recorded
+  mid_band_per_side: 60             # random sample of the 5-10% band, per direction, per window
+  controls: 80                      # random sample of the 0-5% band per window (the control group)
+  precursor_from: 0.10              # a 10%+ mover's state one window EARLIER is also recorded (what it looked like before)
+  seed: 7
+
+knowledge:
+  history_days: 250
+  est_round_trip_cost_pct: 0.45     # IBKR Tiered on a ~$500 trade plus small-cap spread; only for the "after costs" column
+  clip_pct: 50                      # forward moves are capped at +/-50% in averages
+  established: {rows: 100, days: 10, t: 2.0}
+  investigate: {rows: 20, t: 1.5}
+  # When a pattern is sent to the research loop as a strategy idea. About 440 pattern x time-of-day x horizon cells are
+  # watched at once, so t of 2 would pass ten or so by luck alone; t of 3 on 15+ days keeps that to under one.
+  handoff: {rows: 100, days: 15, t: 3.0, net_pct: 0.5}
+
+delivery:
+  ack_alarm_hours: 24               # flag it when the research loop has not read a submission for this long
+  keep_days: 30

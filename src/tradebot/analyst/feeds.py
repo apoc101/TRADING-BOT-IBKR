@@ -225,7 +225,7 @@ def switcher_review(state: Path) -> dict | None:
     if not s or not isinstance(s, dict):
         return None
     keep = ("signal_date", "research_as_of", "conditions", "cell", "stale_conditions", "max_new", "picks", "skipped", "parts",
-            "agreement", "finalized", "finalized_at", "entry_date", "book", "book_as_of", "record", "account", "start", "updated", "note", "opportunities", "near_rule",
+            "agreement", "finalized", "finalized_at", "entry_date", "book", "book_as_of", "record", "account", "account10", "start", "updated", "note", "opportunities", "near_rule",
             "benchmark", "finalized_late", "borrow_as_of", "borrow_live_as_of")
     out = {k: s.get(k) for k in keep}
     hist = _load(Path(state) / "autolab" / "switch_account.json")          # the research loop's backtested account, for context
@@ -240,7 +240,7 @@ def switcher_headlines(r: dict | None) -> list[str]:
     out = []
     a, rec, c = r.get("account") or {}, r.get("record") or {}, r.get("conditions") or {}
     picks = r.get("picks") or []
-    when = f"entered at the open on {r.get('entry_date')}" if r.get("finalized") else "lined up for the next open"
+    when = f"tracked from the open on {r.get('entry_date')}" if r.get("finalized") else "lined up for the next open"
     out.append(f"SWITCHER (records only): conditions VIX {c.get('vix')}, S&P trend {c.get('spy_trend')}, movers {c.get('movers')}; "
                f"{sum(bool(p.get('on')) for p in r.get('parts') or [])} of {len(r.get('parts') or [])} strategies on; "
                + (f"{len(picks)} pick(s) {when}: " + ", ".join(f"{p['symbol']} {p['side']} ({p['strategy']} {p['tier']}"
@@ -251,6 +251,10 @@ def switcher_headlines(r: dict | None) -> list[str]:
         out.append(f"SWITCHER account: £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in ({since:+,} since the "
                    f"forward test began on 4 Dec), {a['open']} of {a['max_open']} slots in use; full record {rec.get('open', 0)} open, "
                    f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade.")
+    w = r.get("account10")
+    if a and w:
+        out.append(f"SWITCHER 10-slot account (recorded only): £{w['value_gbp']:,.0f} ({round(w['since_start_gbp']) + 0:+,} since 4 Dec), "
+                   f"{w['open']} of {w['max_open']} slots in use, against £{a['value_gbp']:,.0f} for the 5-slot account.")
     ag = r.get("agreement")
     if ag and ag["same"] < ag["parts_checked"]:
         out.append(f"SWITCHER: the bot's signals differ from the research loop's on {ag['parts_checked'] - ag['same']} of "
@@ -269,13 +273,17 @@ def switcher_report_lines(r: dict | None) -> list[str]:
          + (" (older research table)" if r.get("stale_conditions") else "") + ".", ""]
     if a:
         since = round(a["since_start_gbp"]) + 0
-        L += [f"Account (started at £2,000 on 4 Dec; 5% a position, 5 open at most): £{a['value_gbp']:,.0f} on £{a['paid_in_gbp']:,.0f} paid in, "
-              f"{since:+,} since 4 Dec, {a['open']} of {a['max_open']} slots in use.", ""]
+        L += [f"Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result, 5 open at most): £{a['value_gbp']:,.0f} on "
+              f"£{a['paid_in_gbp']:,.0f} paid in, {since:+,} since 4 Dec, {a['open']} of {a['max_open']} slots in use.", ""]
+        w = r.get("account10")
+        if w:
+            L += [f"10-slot account (recorded only; same start, picks, stakes and skips, up to {w['max_open']} open): £{w['value_gbp']:,.0f}, "
+                  f"{round(w['since_start_gbp']) + 0:+,} since 4 Dec, {w['open']} of {w['max_open']} slots in use, {w['closed']} closed.", ""]
     L += [f"Full record (every pick, no cap): started with {rec.get('started_with', 0)} positions; {rec.get('open', 0)} open, "
           f"{rec.get('closed', 0)} closed at {_f(rec.get('net_pct'))} a trade ({rec.get('wins', 0)} wins); "
           f"picks made live: {rec.get('new_picks', 0)}, closed {rec.get('new_closed', 0)} at {_f(rec.get('new_net_pct'))}.", ""]
     picks = r.get("picks") or []
-    L.append(("Picks entered at the open on " + str(r.get("entry_date")) if r.get("finalized") else "Picks for the next open")
+    L.append(("Picks tracked from the open on " + str(r.get("entry_date")) if r.get("finalized") else "Picks for the next open")
              + (": none." if not picks else ": " + "; ".join(
                  f"{p['symbol']} {p['side']} from {p['strategy']} {p['tier']} (expected {_f(p.get('expected_net_pct'))}"
                  + ("" if p.get("account", True) else ", not taken by the account: " + str(p.get("account_why") or "no slot")) + ")"

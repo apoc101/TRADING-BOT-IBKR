@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -29,7 +30,7 @@ from tradebot.crawler.client import Crawler, CrawlerError, missing
 NY = "America/New_York"
 OUTCOMES_EVERY_H = 6
 EARNINGS_EVERY_H = 3
-ACTIONS_EVERY_H = 3
+ACTIONS_EVERY_H = 24        # once a day, and only with CRAWLER_CORPORATE_ACTIONS=1 (see one_pass)
 BORROW_CHANGES_EVERY_H = 1
 BACKFILL_DAYS = 30          # one-off: history from before the bot's first read (the crawler allows 30 days)
 BACKFILL_PAGES = 15         # per pass, so a long history spreads over a few passes
@@ -172,8 +173,11 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
         grab("earnings", lambda: cr.earnings(syms), "earnings")
         if not any("earnings" in e for e in snap["errors"]):
             snap["earnings_at"] = now.isoformat()
-    # added by the crawler on 6 Dec 2026; stored for the reviewer and research, used by no rule
-    if due("corporate_actions_at", ACTIONS_EVERY_H):
+    # added by the crawler on 6 Dec 2026; stored for the reviewer and research, used by no rule.
+    # Off by default since 7 Dec 2026: one call read up to ~770,000 rows of the crawler's free D1 allowance
+    # (5 million a day, shared by the whole crawler) through its ticker-change join. Switch back on with
+    # CRAWLER_CORPORATE_ACTIONS=1 once the crawler has made that query cheap.
+    if os.environ.get("CRAWLER_CORPORATE_ACTIONS") == "1" and due("corporate_actions_at", ACTIONS_EVERY_H):
         grab("corporate_actions", cr.corporate_actions, "corporate_actions")
         if not any("corporate-actions" in e for e in snap["errors"]):
             snap["corporate_actions_at"] = now.isoformat()

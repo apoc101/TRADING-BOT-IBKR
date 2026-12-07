@@ -80,3 +80,25 @@ any time at weekends): the paper bots share the Alpaca key and its 200-requests-
 - James's current target to beat on history: GBP 36,800, the movers lab's crash short on GBP 2,000 from 1 Jan 2023 plus GBP 250 on the first trading day of each month (GBP 13,750 paid in) to 4 Dec 2026, 5% of equity a position, max 5 open, Tiered, per-stock borrow. Its last year is already-seen data; at end Nov 2025 it stood at GBP 15,694 on GBP 10,500 paid in.
 - For every PROPOSE, WATCH or near miss, run `python research/autolab/deposit_sim.py <family>` (same schedule, test years only so the holdout stays shut) and quote the end-Nov-2025 value next to GBP 15,694. It does not change any verdict. Results go to reports/deposit_sim.json.
 - Note: the gate's own account check (3 slots, a third each) is far harsher than 5% stakes; quote both.
+
+## Added 7 Dec 2026: hourly intraday pattern engine (James's spec, thread "Build the hourly intraday pattern engine")
+
+The engine (`src/tradebot/intraday`, docs/intraday-patterns.md) analyses every finished trading hour and files its
+findings on branch `paper-log`, folder `intraday_patterns/`, once an hour. It proposes nothing itself. Each round:
+
+1. Read `intraday_patterns/queue.json`: `pending` lists the hourly submissions not yet read
+   (`days/<date>/hourly/<HHMM>.json`, with a `.md` beside each). Read them, newest `latest.md` first, then
+   `knowledge.md` (per-pattern results by time of day, band tables, early-warning table, precursor table).
+2. Merge new lines of `intraday_patterns/autolab_inbox.jsonl` (ids `H-...`) into `ledger/idea_backlog.jsonl` and set
+   their `status` when tested, as for the W- and N- inboxes. You may also raise your own ideas from the tables
+   (for example a band or early-signal cell that keeps repeating); log them in the backlog with the source.
+3. Acknowledge: write `reports/intraday_ack.json` as `{"read_through": "<id of the last submission read>", "at": "<UTC time>"}`
+   (ids look like `2026-12-07T1030`). `publish.py` pushes it; the engine then drops those from its queue. Until
+   then they are kept and re-listed, and flagged after 24 hours.
+4. Evidence rules: everything in that folder is live observation on 15-minute-delayed bars with no spread or
+   fill model, and many patterns are watched at once. Nothing counts until it is rebuilt on intraday history
+   (`intraday.py`, the gapper 5-minute cache; download more only outside US hours) and passes the gates. The
+   knowledge base starts 30 Oct 2026, INSIDE the locked holdout: never judge an H- idea on those days; rebuild it
+   on 2017-Nov 2025 or mark it `forward-only`.
+5. Do not re-run failed work under a new name: smart-money/ICT patterns, EMA retests, stocks-in-play ORB, VWAP dips
+   and end-of-day reversal are in FAILED_ALREADY.md. An H- idea that is one of these with a new label is a duplicate.

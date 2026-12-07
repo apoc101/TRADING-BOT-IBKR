@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from tradebot.analyst import feeds
 from tradebot.pipeline import registry, setups, shadow, switcher
 from test_shadow import _panel
 
@@ -786,3 +787,32 @@ def test_benchmark_pays_the_real_borrow_fee_when_ibkr_shows_one(tmp_path, monkey
     assert switcher.bench_finalize(tmp_path, sw, "2026-12-04", pd.Timestamp("2026-12-07").date(), table) == 1
     row = pd.read_csv(tmp_path / "shadow" / "benchmark_setups.csv").iloc[0]
     assert row["borrow_per_year"] == 7.37 and row["borrow_source"] == "crawler" and bool(row["account"]) is True
+
+
+def test_ten_slot_account_is_recorded_beside_the_main_one_and_never_changes_it(tmp_path, monkeypatch):
+    # one slot against two, to fill the main account at once: LEND goes to both, UNKNOWN only to the wider one
+    f = _short_day(tmp_path, monkeypatch, True, TABLE, {"max_open": 1, "wide": {"max_open": 2}})
+    by = {p["symbol"]: p for p in f["picks"]}
+    assert by["LEND"]["account"] is True and by["LEND"]["account10"] is True and by["LEND"]["stake10_gbp"] == by["LEND"]["stake_gbp"] == 200.0
+    assert by["UNKNOWN"]["account"] is False and "slots are full" in by["UNKNOWN"]["account_why"]
+    assert by["UNKNOWN"]["account10"] is True and by["UNKNOWN"]["stake10_gbp"] == 200.0
+    assert by["NOLEND"]["account10"] is False and "no shares" in by["NOLEND"]["account10_why"]      # the same borrow skip
+    assert f["account"]["open"] == 1 and f["account"]["max_open"] == 1
+    assert f["account10"]["open"] == 2 and f["account10"]["max_open"] == 2 and f["account10"]["value_gbp"] == 2000.0
+    assert [x["symbol"] for x in f["account10"]["passed_over"]] == ["NOLEND"]
+    led = pd.read_csv(tmp_path / "shadow" / "switch_setups.csv").set_index("symbol")
+    assert str(led.loc["UNKNOWN", "account10"]) == "True" and str(led.loc["UNKNOWN", "account"]) == "False"
+    again = switcher._ledger(tmp_path)                                                   # survives a reload
+    assert switcher.account(again, f["book"], "2026-12-07", "10")["open"] == 2
+    r = feeds.switcher_review(tmp_path)
+    assert any("10-slot account" in x for x in feeds.switcher_headlines(r)) and any("10-slot account" in x for x in feeds.switcher_report_lines(r))
+
+
+def test_without_the_wide_setting_there_is_no_second_account(tmp_path, monkeypatch):
+    d = json.loads(switcher.START_FILE.read_text())
+    d["account"].pop("wide")
+    f0 = tmp_path / "s.json"
+    f0.write_text(json.dumps(d))
+    monkeypatch.setattr(switcher, "START_FILE", f0)
+    assert switcher.account(pd.DataFrame(columns=switcher.COLS), [], "2026-12-07", "10") is None
+    assert switcher.account(pd.DataFrame(columns=switcher.COLS), [], "2026-12-07")["max_open"] == 5

@@ -217,6 +217,8 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
   };
   const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["switcher", "Strategy switcher", "Switcher"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
   let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
+  // Has the US market opened on the switcher's entry day? Before 09:30 New York there is no open price yet.
+  const swOpened = (q) => !!q?.entry_date && new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }).slice(0, 16) >= `${q.entry_date} 09:30`;
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
 
   // ---------- loading ----------
@@ -463,7 +465,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     const line = (p) => `<b>${esc(p.symbol)}</b> ${p.side === "short" ? "short" : "long"} <small class="muted">${esc(nice(p.strategy))}, expected ${pct(p.expected_net_pct)}</small> ${p.account == null ? "" : p.account ? `<small class="up">taken${p.stake_gbp ? " · " + gbp(p.stake_gbp) : ""}</small>` : `<small class="warn">skipped: ${esc(p.account_why || "no free slot")}</small>`}`;
     return `<section class="card"><div class="ch"><h2>Strategy switcher <small class="muted">leads · records only</small></h2><span><a href="#switcher">open the switcher page</a></span></div>
       <p style="margin:0 0 8px"><b style="font-size:22px">${gbp(a.value_gbp)}</b> <span class="${cls(gain)}">${gain > 0 ? "+" : ""}${gbp(gain)} since 4 Dec</span> <small class="muted">· ${gbp(a.paid_in_gbp)} paid in · ${a.open} of ${a.max_open} slots in use</small></p>
-      <p style="margin:0"><small class="muted">${q.finalized ? `Picks entered at the open on ${dm(q.entry_date)}` : "Next picks, fixed at 2:01 PM UK on the next trading day"}:</small> ${picks.length ? picks.map(line).join(" &nbsp;·&nbsp; ") : `<span class="muted">none</span>`}</p></section>`;
+      <p style="margin:0"><small class="muted">${q.finalized ? `Picks ${swOpened(q) ? "tracked" : "to be tracked"} from the open on ${dm(q.entry_date)} (no orders)` : "Next picks, fixed at 2:01 PM UK on the next trading day"}:</small> ${picks.length ? picks.map(line).join(" &nbsp;·&nbsp; ") : `<span class="muted">none</span>`}</p></section>`;
   }
 
   function overview(d) {
@@ -573,7 +575,11 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       buyback_shrink_long: "Buy companies whose share count is shrinking through buybacks.",
       insider_buyback_book_long: "Buy where insiders and the company itself are buying shares." };
     const acct = (o) => { const p = picks.find((x) => x.symbol === o.symbol); return !p || p.account == null ? "" : p.account ? " The paper account takes it." : ` The paper account passes: ${esc(p.account_why || "no free slot")}.`; };
-    const stage = (o) => o.stage === "pick" ? [`<span class="up" style="font-weight:600">Signal · pick ${o.rank}</span>`, (q.finalized ? `Entered at the open on ${dm(q.entry_date)}.` : `Enters at the next open if it is still in the top ${q.max_new ?? 3} when picks are fixed at 2:01 PM UK.`) + acct(o)]
+    // "Entered" only for a position the paper account takes; any other pick is a signal that is tracked, not a trade
+    const fixed = (o) => { const p = picks.find((x) => x.symbol === o.symbol), was = swOpened(q);
+      return p && p.account ? `${was ? "Entered" : "Will be entered"} in the paper account at the open on ${dm(q.entry_date)} (a record, no order is placed).`
+        : `${was ? "Signal tracked" : "Signal will be tracked"} from the ${dm(q.entry_date)} open (no trade).${acct(o)}`; };
+    const stage = (o) => o.stage === "pick" ? [`<span class="up" style="font-weight:600">Signal · pick ${o.rank}</span>`, q.finalized ? fixed(o) : `Tracked from the next open if it is still in the top ${q.max_new ?? 3} when picks are fixed at 2:01 PM UK.` + acct(o)]
       : o.stage === "signal" ? [`<span class="botc" style="font-weight:600">Signal · over the limit</span>`, `A real signal, but ${q.max_new ?? 3} with a higher expected result came first.`]
       : [`<span class="warn" style="font-weight:600">Close</span>`, "Would have signalled at the last close with one threshold 25% looser. Watch list only."];
     const n = (k) => ops.filter((o) => o.stage === k).length;
@@ -809,12 +815,12 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     const pk = ui.swp === "all" ? "all" : "on", plist = parts.filter((p) => pk === "all" || p.on);
     const onN = parts.filter((p) => p.on).length;
     const src = (p) => p.wired === "bot" ? `<span class="muted">bot</span>` : p.wired === "research" ? `<span class="muted">research loop</span>` : `<span class="warn" title="${esc(p.why || "")}">${p.wired === "error" ? "failed tonight" : "not linked yet"}</span>`;
-    const when = q.finalized ? `Entered at the open on ${dm(q.entry_date)}` : `For the next open · fixed at 2:01 PM UK`;
+    const when = q.finalized ? `${swOpened(q) ? "Tracked" : "To be tracked"} from the open on ${dm(q.entry_date)} · no orders` : `For the next open · fixed at 2:01 PM UK`;
     const stale = q.stale_conditions ? ` <small class="warn">older research table</small>` : "";
     return header("Strategy switcher", sub, d) + `
     <section class="kpis" aria-label="Strategy switcher">
       <div class="card kpi"><span class="lbl">Account, 5 slots</span><b>${a ? gbp(a.value_gbp) : "–"}</b><small>${a ? `${gbp(a.paid_in_gbp)} paid in · <span class="${cls(Math.round(a.since_start_gbp))}">${gbp(a.since_start_gbp, true)}</span> since 4 Dec` : "not set up"}</small></div>
-      <div class="card kpi"><span class="lbl">Slots in use</span><b>${a ? `${a.open} of ${a.max_open}` : "–"}</b><small>${a ? `${a.stake_pct}% of the account each` : ""}${a?.passed_over?.length ? ` · ${a.passed_over.length} pick${a.passed_over.length === 1 ? "" : "s"} passed over` : ""}</small></div>
+      <div class="card kpi"><span class="lbl">Slots in use</span><b>${a ? `${a.open} of ${a.max_open}` : "–"}</b><small>${a ? "2.5% to 10% of the account each" : ""}${a?.passed_over?.length ? ` · ${a.passed_over.length} pick${a.passed_over.length === 1 ? "" : "s"} passed over` : ""}</small></div>
       <div class="card kpi"><span class="lbl">Conditions</span><b style="font-size:20px">VIX ${esc(c.vix ?? "–")}</b><small>S&amp;P trend ${esc(c.spy_trend ?? "–")} · movers ${esc(c.movers ?? "–")}${stale}</small></div>
       <div class="card kpi"><span class="lbl">Strategies on</span><b>${onN} of ${parts.length}</b><small>all signals: ${r.open ?? 0} open · ${r.closed ?? 0} closed${r.net_pct != null ? " at " + pct(r.net_pct) : ""}</small></div>
     </section>
@@ -826,6 +832,13 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       ${q.finalized_late ? `<span class="note">Today's picks were fixed late, just after the open, because no pre-market pass ran. Same inputs; entries are still scored at the official open.</span>` : ""}
       ${(a?.passed_over || []).some((x) => x.why) ? `<span class="note">Picks the account skipped: ${a.passed_over.filter((x) => x.why).slice(0, 8).map((x) => `${esc(x.symbol)} ${dm(x.signal_date)} (${esc(x.why)})`).join(", ")}. They stay in the all-signals record.</span>` : ""}
       ${q.agreement ? `<span class="note">Cross-check: the bot's own signals match the research loop's on ${q.agreement.same} of ${q.agreement.parts_checked} strategies.</span>` : ""}</section>
+    ${(() => { const w = q.account10; if (!w || !a) return ""; const extra = book.filter((b) => b.account10 && !b.account);
+      const res = (b) => b.now_pct ?? b.open_pct;
+      return `<section class="card"><div class="ch"><h2>10-slot account</h2><span>recorded only · same start, picks, stakes and skips · up to ${w.max_open} open</span></div>
+        <div class="tw"><table><thead><tr><th>Account</th><th>Value</th><th>Since 4 Dec</th><th>Open</th><th>Closed</th></tr></thead><tbody>
+          <tr><td>5 slots (the main account)</td><td class="num">${gbp(a.value_gbp)}</td><td class="num ${cls(a.since_start_gbp)}">${gbp(a.since_start_gbp, true)}</td><td class="num">${a.open} of ${a.max_open}</td><td class="num">${a.closed ?? "–"}</td></tr>
+          <tr><td>10 slots</td><td class="num">${gbp(w.value_gbp)}</td><td class="num ${cls(w.since_start_gbp)}">${gbp(w.since_start_gbp, true)}</td><td class="num">${w.open} of ${w.max_open}</td><td class="num">${w.closed ?? "–"}</td></tr></tbody></table></div>
+        <span class="note">${extra.length ? `Held only by the 10-slot account: ${extra.map((b) => `${esc(b.symbol)} ${b.side === "short" ? "short" : "long"} ${gbp(b.stake10_gbp)}${res(b) == null ? "" : " (" + pct(res(b)) + ")"}`).join(", ")}.` : "So far it holds the same positions as the 5-slot account. The two only differ once the 5-slot account is full."} On history the 5-slot account left most of its money unused and skipped signals when full; this records what 10 slots would do. The 5-slot account stays the main one.</span></section>`; })()}
     ${(() => { const b = q.benchmark; if (!b) return ""; const ba = b.account;
       return `<section class="card"><div class="ch"><h2>Against the benchmark</h2><span>crash-odds short base rule · same £2,000 start, same slots, same borrow rule</span></div>
         ${b.waiting ? `<p class="empty">${esc(String(b.waiting).replace(/`/g, ""))}</p>` : `<div class="tw"><table><thead><tr><th>Account</th><th>Value</th><th>Since 4 Dec</th><th>Open</th><th>Closed</th></tr></thead><tbody>

@@ -17,7 +17,8 @@ from controls import HERE
 REPO = HERE.parents[1]
 FILES = ("latest.json", "scoreboard.md", "proposals.md", "forward.md", "forward.json", "context.md", "context.json",
          "scenarios.json", "scenarios.md", "extended_hours_study.md", "deposit_sim.json", "switch_today.json",
-         "switch_account.json")
+         "switch_account.json",
+         "intraday_ack.json")     # the receipt for the hourly intraday pattern engine (docs/intraday-patterns.md)
 
 
 def _run(*args, cwd):
