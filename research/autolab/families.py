@@ -975,6 +975,30 @@ def s_bear_rally_fade(mkt, tier, jump):
     return tier_mask(mkt, tier) & bear[:, None] & weak & (_with(day_ret(mkt)) >= jump) & (_with(vol_ratio(mkt)) >= 2)
 
 
+def s_despac(mkt, tier, wait):
+    """A de-SPAC completes (8-K item 5.06, change in shell company status). Short `wait` sessions after the filing
+    became known (0 = the next open): redemptions, unlocks and PIPE selling weigh on the new listing."""
+    ev = filings_8k(mkt, r"5\.06")
+    if wait:
+        ev = np.vstack([np.zeros((wait, mkt.N), bool), ev[:-wait]])
+    return ev & tier_mask(mkt, tier)
+
+
+def s_default(mkt, tier, items):
+    """A default or distress filing known by today's close: 8-K item 2.04 (an event that accelerates a debt), and
+    with items "2.04|1.03" also bankruptcy or receivership. Short the next open."""
+    return filings_8k(mkt, items.replace(".", r"\.")) & tier_mask(mkt, tier)
+
+
+def s_new_boss_turnaround(mkt, tier, fall):
+    """An officer or director change filed WITH exhibits (8-K item 5.02 plus 9.01: a packaged appointment, usually
+    with a press release) at a stock down `fall`+ over the last 60 sessions: buy the turnaround hire."""
+    ev = filings_8k(mkt, r"5\.02.*9\.01")
+    c = mkt.df["close"]
+    r60 = (c / c.shift(60) - 1).to_numpy("float64")
+    return ev & (_with(r60) <= -fall) & tier_mask(mkt, tier)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1659,6 +1683,24 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    Family("despac_short", "From James's Alphanume repo (7 Dec, Event-Driven: De-SPACs), rebuilt on our SEC 8-K store. "
+           "Short a stock when its de-SPAC completes (8-K item 5.06), at the next open or 5 sessions later; hold 5, 20 "
+           "or 60 days. Reason: redemptions, PIPE and lock-up selling reprice an adversely selected listing; risk: "
+           "tiny floats after redemptions squeeze, and borrow is scarce. Needs a margin account.",
+           -1, {"wait": [0, 5], "hold": [5, 20, 60], "stop": [None]},
+           s_despac, ("wait",), borrow={"main": 0.10, "small": 0.30}, added="2026-12-07"),
+    Family("default_short", "From James's Alphanume repo (7 Dec, Event-Driven: corporate defaults), rebuilt on our SEC "
+           "8-K store. Short the next open after a debt-acceleration filing (8-K item 2.04), or that plus bankruptcy "
+           "filings (1.03); hold 5 or 20 days. Reason: distress keeps repricing; risk: dead-cat squeezes, halts and "
+           "scarce borrow. Needs a margin account.",
+           -1, {"items": ["2.04", "2.04|1.03"], "hold": [5, 20], "stop": [None]},
+           s_default, ("items",), borrow={"main": 0.10, "small": 0.30}, added="2026-12-07"),
+    Family("new_boss_turnaround_long", "Fresh idea for the 2%/week gap. A packaged officer appointment (8-K item 5.02 "
+           "with exhibits) at a stock down 30% or 50%+ over 60 sessions: buy and hold 20 or 40 days. Reason: boards "
+           "replace management at the low and a credible hire resets expectations; risk: the change confirms deeper "
+           "trouble. Long-only.",
+           1, {"fall": [0.30, 0.50], "hold": [20, 40], "stop": [None]},
+           s_new_boss_turnaround, ("fall",), added="2026-12-07"),
     Family("earn_second_leg_long", "Fresh idea for the 2%/week gap (post-earnings drift, entered on confirmation). A "
            "stock closed 8% or 15%+ up on its results day (8-K item 2.02); when it first closes above that day's high, "
            "5 to 20 or 40 sessions later, buy and hold 20 or 40 days. Reason: good-news drift resumes once the "

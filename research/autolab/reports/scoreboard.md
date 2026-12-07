@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 292 ideas and about 29,464 settings tested (135 ideas / 1898 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 298 ideas and about 29,492 settings tested (141 ideas / 1926 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -139,3 +139,9 @@ Project-wide count: 292 ideas and about 29,464 settings tested (135 ideas / 1898
 | earn_second_leg_long | small | FAIL | 278 | +0.26% | - | nan | +0.16% | pass mark (+0.5%/trade net) |
 | bear_rally_fade_short | main | FAIL | 419 | -0.61% | - | nan | -0.49% | pass mark (+0.5%/trade net) |
 | bear_rally_fade_short | small | FAIL | 293 | -1.21% | - | nan | -0.29% | pass mark (+0.5%/trade net) |
+| despac_short | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| despac_short | small | FAIL | 8 | -8.46% | - | nan | -0.13% | pass mark (+0.5%/trade net) |
+| default_short | main | FAIL | 56 | -0.77% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| default_short | small | FAIL | 15 | +0.49% | - | nan | +0.01% | pass mark (+0.5%/trade net) |
+| new_boss_turnaround_long | main | FAIL | 60 | +8.82% | +1.89% | 0.07 | +0.50% | too few out-of-sample trades |
+| new_boss_turnaround_long | small | FAIL | 63 | +3.30% | +0.94% | 0.09 | +0.18% | too few out-of-sample trades |
