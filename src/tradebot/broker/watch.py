@@ -6,7 +6,8 @@ service on the server reads the account and pushes a snapshot to the dashboard W
 
 * within about ``WATCH_POLL_S`` seconds (default 10) of any change to positions, open orders, today's fills or the
   bot's own decisions (``<state>/days/<date>/events.jsonl``), and
-* a heartbeat with fresh prices and P&L every ``WATCH_HEARTBEAT_S`` seconds (180 in US hours, 1,800 otherwise).
+* a heartbeat with fresh prices and P&L every ``WATCH_HEARTBEAT_S`` seconds (180 in US hours, 600 while the order-flow
+  recorder runs (04:00-20:00 New York), 1,800 otherwise). The recorder's heartbeat rides along (``recorder``).
 
 That keeps Cloudflare KV well under its free 1,000 writes a day (about 150-300 on a trading day).
 
@@ -149,11 +150,46 @@ def bot_part(state: Path, now: datetime) -> dict:
     return out
 
 
-def snapshot(ib, account: str, state: Path, now: datetime | None = None) -> dict:
+def recorder_part(root: Path | None, now: datetime) -> dict | None:
+    """The order-flow recorder's heartbeat (``<root>/status.json``) plus server upkeep flags, slimmed for the page.
+
+    James (8 Dec 2026) wants to check the server from his phone, never from his PC.
+    """
+    if root is None or not (root / "status.json").exists():
+        return None
+    try:
+        st = json.loads((root / "status.json").read_text())
+    except (OSError, ValueError):
+        return {"error": "status.json unreadable"}
+    try:
+        age = (now - datetime.fromisoformat(st["time"])).total_seconds()
+    except (KeyError, TypeError, ValueError):
+        age = None
+    out = {k: st.get(k) for k in ("time", "state", "day", "connected", "delayed", "streaming", "hot",
+                                  "last_tick_age_s", "competing_session", "rows")}
+    out["status_age_s"] = round(age) if age is not None else None
+    out["errors"] = [str(e)[:160] for e in (st.get("errors") or [])[-3:]]
+    out["no_data"] = len(st.get("no_data") or [])
+    srv = root.parent / "deploy_state"
+    try:
+        out["code"] = (srv / "deployed").read_text().strip()[:7]
+    except OSError:
+        out["code"] = None
+    out["reboot_required"] = Path("/var/run/reboot-required").exists()
+    try:
+        out["backfill"] = json.loads((root / "history" / "status.json").read_text())
+    except (OSError, ValueError):
+        out["backfill"] = None
+    rep = sorted((root / "reports").glob("*.md")) if (root / "reports").exists() else []
+    out["last_report"] = rep[-1].stem if rep else None
+    return out
+
+
+def snapshot(ib, account: str, state: Path, now: datetime | None = None, recorder_root: Path | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     return {"at": now.isoformat(timespec="seconds"), "connected": ib.isConnected(), "account": account_part(ib, account),
             "positions": positions_part(ib, account), "orders": orders_part(ib), "fills": fills_part(ib),
-            "bot": bot_part(state, now), "us_hours": us_hours(now)}
+            "bot": bot_part(state, now), "us_hours": us_hours(now), "recorder": recorder_part(recorder_root, now)}
 
 
 def material(snap: dict) -> str:
@@ -162,7 +198,10 @@ def material(snap: dict) -> str:
            "ord": [(o["id"], o["status"], o["filled"], o["limit"], o["stop"]) for o in snap["orders"]],
            "fills": [f["exec_id"] for f in snap["fills"]], "ev": snap["bot"]["events_total"],
            "bot": [(p["symbol"], p["qty"], p["stop_price"]) for p in snap["bot"]["positions"]],
-           "conn": snap["connected"]}
+           "conn": snap["connected"],
+           # recorder trouble is news too: a competing IBKR login, a dropped connection, a stopped stream
+           "rec": [(r.get("state"), r.get("connected"), r.get("competing_session"),
+                    (r.get("last_tick_age_s") or 0) > 300) for r in [snap.get("recorder") or {}]]}
     return hashlib.sha256(json.dumps(key, default=str).encode()).hexdigest()
 
 
@@ -195,6 +234,7 @@ def main() -> int:
     url, token = os.environ.get("DASHBOARD_URL", ""), os.environ.get("IBKR_PUSH_TOKEN", "")
     state = Path(os.environ.get("PAPER_LOG_DIR", "/srv/tradebot/paper-log")) / "ibkr"
     poll = float(os.environ.get("WATCH_POLL_S", "10"))
+    rec_root = Path(os.environ.get("ORDERFLOW_ROOT", "/srv/tradebot/orderflow"))
     if not url or not token:
         print("DASHBOARD_URL or IBKR_PUSH_TOKEN not set; nothing to push to", file=sys.stderr)
         return 2
@@ -210,9 +250,10 @@ def main() -> int:
                 ib.reqAllOpenOrders()
                 last_sync = time.time()
             now = datetime.now(timezone.utc)
-            snap = snapshot(ib, account, state, now)
+            snap = snapshot(ib, account, state, now, rec_root)
             key = material(snap)
-            beat = 180 if snap["us_hours"] else float(os.environ.get("WATCH_HEARTBEAT_S", "1800"))
+            rec_on = (snap.get("recorder") or {}).get("state") == "recording"
+            beat = 180 if snap["us_hours"] else 600 if rec_on else float(os.environ.get("WATCH_HEARTBEAT_S", "1800"))
             if key != last_key or time.time() - last_push >= beat:
                 status = push(url, token, snap)
                 print(f"{now:%H:%M:%S} pushed ({'change' if key != last_key else 'heartbeat'}) HTTP {status}", flush=True)

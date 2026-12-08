@@ -1123,6 +1123,29 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
       <details style="margin-top:8px"><summary class="muted" style="font-size:13px;cursor:pointer">Crawler collectors</summary><div class="log">${(q.health?.collectors || []).map((c) => `<div><span style="flex:none;width:140px">${esc(c.name)}</span><span class="${c.status === "ok" ? "up" : c.status === "idle" ? "muted" : "down"}" style="flex:none;width:110px;font-weight:600">${esc(c.status)}</span><p>${c.age != null ? c.age + " min ago" : ""}</p></div>`).join("") || `<p class="empty">None reported.</p>`}${(q.health?.supporting || []).map((c) => `<div><span style="flex:none;width:140px">${esc(c.name)}</span><span class="${c.status === "ok" ? "up" : c.status === "off" ? "muted" : "warn"}" style="flex:none;width:110px;font-weight:600">${esc(c.status)}</span><p>${esc(c.error || "feeds some fields only")}</p></div>`).join("")}</div></details></section>`;
   }
 
+  // Order-flow recorder heartbeat, carried by the same push (James, 8 Dec: check the server from the phone, never the PC).
+  function recorderCard(r) {
+    if (!r) return `<section class="card"><div class="ch"><h2>Order-flow recorder</h2><span>records only</span></div><p class="empty">No recorder heartbeat in this push yet.</p></section>`;
+    const n = (v) => v == null ? "–" : Number(v).toLocaleString("en-GB");
+    const rows = r.rows || {}, rec = r.state === "recording", tick = r.last_tick_age_s;
+    const bad = r.competing_session || (rec && (!r.connected || tick == null || tick > 300)) || (r.status_age_s ?? 0) > 900;
+    const label = r.competing_session ? "Blocked by another IBKR login" : !rec ? (r.state || "idle") : bad ? "No data" : "Recording";
+    const why = r.competing_session ? "IBKR is sending the market data to another session on your live username. Log into the IBKR website with it and click Log out; the recorder picks the data up again within about 5 minutes."
+      : (r.status_age_s ?? 0) > 900 ? `The recorder hasn't written a heartbeat for ${Math.round(r.status_age_s / 60)} min: it may be stopped.`
+      : rec && bad ? "Connected but no ticks for over 5 minutes." : "";
+    const bf = r.backfill;
+    return `<section class="card"><div class="ch"><h2>Order-flow recorder</h2><span class="pill ${bad ? "bad" : rec ? "ok" : ""}">${esc(cap(label))}</span></div>
+      ${why ? `<div class="banner bad">${esc(why)}</div>` : ""}
+      <section class="kpis" aria-label="Recorder numbers">
+        <div class="card kpi"><span class="lbl">Names streaming</span><b>${n(r.streaming)}</b><small>${r.delayed ? "delayed data" : "real-time"}${r.no_data ? " · " + r.no_data + " without data" : ""}</small></div>
+        <div class="card kpi"><span class="lbl">Last tick</span><b>${tick == null ? "–" : tick < 90 ? tick + " s" : Math.round(tick / 60) + " min"}</b><small>ago · session 4 AM-8 PM New York</small></div>
+        <div class="card kpi"><span class="lbl">Rows today</span><b>${n(rows.l1)}</b><small>quotes L1 · ${n(rows.trades)} trades · ${n(rows.depth)} book</small></div>
+        <div class="card kpi"><span class="lbl">Hot names</span><b style="font-size:1rem">${esc((r.hot || []).join(", ") || "–")}</b><small>tick-by-tick + Level 2</small></div>
+      </section>
+      <p class="muted" style="margin:.5rem 0 0">${r.last_report ? `Latest tape report: ${esc(r.last_report)}. ` : ""}${bf ? `History backfill: ${n(bf.finished)} name-days done${bf.remaining ? ", " + n(bf.remaining) + " queued" : ""}. ` : ""}Server code ${esc(r.code || "–")}${r.reboot_required ? " · OS restart pending (weekend)" : ""}.${(r.errors || []).length ? `<br><small>Last warnings: ${(r.errors || []).map(esc).join(" · ")}</small>` : ""}</p>
+    </section>`;
+  }
+
   function ibkr(d) {
     const sub = "The IBKR paper account as the server sees it · updates within about 10 seconds of any order, fill or bot decision";
     if (!ib) return header("IBKR paper", sub, d) + `<div class="banner sample">${ibErr ? "Could not load the live view (" + esc(ibErr) + ")." : "Nothing pushed yet. The server's watcher sends the first snapshot once it is installed and running."}</div>`;
@@ -1154,6 +1177,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
         ${(ib.fills || []).length ? `<div class="tw"><table><thead><tr><th>Time</th><th>Stock</th><th>Side</th><th>Shares</th><th>Price</th><th>Fee</th></tr></thead><tbody>${ib.fills.map((f) =>
           `<tr><td class="num muted">${hm(f.time)}</td><td class="s">${esc(f.symbol)}</td><td class="${f.side === "buy" ? "up" : "down"}">${esc(f.side)}</td><td class="num">${f.qty}</td><td class="num">${usd(f.price)}</td><td class="num">${f.commission != null ? usd(f.commission) : "–"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No fills today.</p>`}</section>
     </div>
+    ${recorderCard(ib.recorder)}
     <section class="card"><div class="ch"><h2>What the bot decided</h2><span>${lp ? `last pass ${esc(lp.time || "")} New York` : "no pass yet today"} · newest first · ${b.events_total || 0} today</span></div>
       ${(b.events || []).length ? `<div class="log">${b.events.map((e) => `<div><span style="flex:none;width:80px" class="muted">${esc(e.time || "")}</span><span style="flex:none;width:120px;font-weight:600" class="${["entry"].includes(e.kind) ? "up" : ["exit"].includes(e.kind) ? "botc" : ["error", "reject", "unresolved"].includes(e.kind) ? "down" : "muted"}">${esc(e.kind)}</span><p>${evTxt(e)}</p></div>`).join("")}</div>` : `<p class="empty">No decisions yet today. Passes run every 15 minutes from 2:01 to 9:01 PM UK.</p>`}
       <span class="note">Times in this list are New York. Read-only view: the page can't place or cancel orders. To stop new trades use Safety.</span></section>`;
