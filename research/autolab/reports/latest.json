@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 163,
-  "loop_variants": 2002
+  "loop_ideas": 167,
+  "loop_variants": 2014
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,35 +20,35 @@
  },
  "round": [
   {
-   "family": "impairment_short",
+   "family": "registration_spike_short",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 98,
-   "oos_net": -0.02664150022271681,
+   "oos_trades": 110,
+   "oos_net": 0.10312153935536882,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "registration_spike_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 125,
+   "oos_net": 0.016521626846431946,
+   "failed_at": "too few out-of-sample trades"
+  },
+  {
+   "family": "activist_13d_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 307,
+   "oos_net": -0.04062128796603959,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "impairment_short",
+   "family": "activist_13d_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 28,
-   "oos_net": -0.032213994733384974,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "short_capitulation_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 2029,
-   "oos_net": 0.013061680981232988,
-   "failed_at": "does not beat random stocks"
-  },
-  {
-   "family": "short_capitulation_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 2547,
-   "oos_net": 0.0016380047431887482,
+   "oos_trades": 347,
+   "oos_net": -0.014407793677221184,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
