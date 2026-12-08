@@ -1047,6 +1047,24 @@ def s_auditor_change(mkt, tier):
     return filings_8k(mkt, r"4\.01") & tier_mask(mkt, tier)
 
 
+def s_impairment(mkt, tier):
+    """8-K item 2.06 (material impairment: the company writes down an asset) known by today's close: short the
+    next open."""
+    return filings_8k(mkt, r"2\.06") & tier_mask(mkt, tier)
+
+
+def s_short_capitulation(mkt, tier, jump, fall):
+    """Off-exchange short-sale share of volume over the last 5 days at least `jump` above its own 60-day norm while
+    the stock has fallen `fall`+ over 10 sessions: buy the next open (late shorts piling into a washed-out stock)."""
+    r5, r60 = short_ratio_panel(mkt)
+    c = mkt.df["close"]
+    r10 = (c / c.shift(10) - 1).to_numpy("float64")
+    ab = (r5 - r60).astype("float64")
+    with np.errstate(invalid="ignore"):
+        m = (ab >= jump) & (r10 <= -fall)
+    return m & tier_mask(mkt, tier)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -1946,6 +1964,18 @@ FAMILIES = [
            "leaders; risk: they fall hard when the market breaks again. Long-only.",
            1, {"k": [5, 20], "hold": [20, 40], "stop": [None]},
            s_bear_market_leader, ("k",), added="2026-12-08"),
+    Family("impairment_short", "Fresh idea from the SEC 8-K store. Short the next open after a material impairment "
+           "filing (8-K item 2.06: the company writes down goodwill or an asset); hold 20 or 60 days. Reason: "
+           "write-downs admit a failed deal or business and are often followed by more bad news; risk: the price "
+           "already knew. Needs a margin account.",
+           -1, {"hold": [20, 60], "stop": [None]},
+           s_impairment, (), borrow={"main": 0.03, "small": 0.10}, added="2026-12-08"),
+    Family("short_capitulation_long", "Fresh idea from FINRA short volume. Buy a stock that has fallen 15% or 25% in 10 "
+           "sessions while its 5-day short-sale share of volume is 10 or 20 points above its 60-day norm; hold 5 or 10 "
+           "days. Reason: late short sellers piling into a washed-out stock mark the low and must buy back; risk: "
+           "shorts are often right. Long-only.",
+           1, {"jump": [0.10, 0.20], "fall": [0.15, 0.25], "hold": [5, 10], "stop": [None]},
+           s_short_capitulation, ("jump", "fall"), added="2026-12-08"),
     Family("auditor_change_short", "Fresh idea from the SEC 8-K store. Short the next open after an auditor change (8-K "
            "item 4.01); hold 20 or 60 days. Reason: auditor exits often come before restatements or going-concern "
            "doubts; risk: most changes are routine fee rotations. Needs a margin account.",
