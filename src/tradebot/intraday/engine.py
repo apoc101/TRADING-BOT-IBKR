@@ -643,7 +643,9 @@ class Engine:
         return q
 
     # ------------------------------------------------------------------ entry point
-    def run(self, day: str | None = None, backfill: bool = False, force: bool = False) -> dict:
+    def run(self, day: str | None = None, backfill: bool = False, force: bool = False, light: bool = False) -> dict:
+        """`light` (multi-day rebuilds): record the day but leave the knowledge base alone; the caller rebuilds it
+        once at the end with `refresh()`. Rebuilding it after each of 25 days made the seeding run too slow."""
         st = self._json("status.json", {})
         today = self.now.tz_convert(NY).strftime("%Y-%m-%d")
         if day is None and not force and st.get("next_due") and self.now < pd.Timestamp(st["next_due"]):
@@ -659,8 +661,9 @@ class Engine:
                 summary["did"].append(f"{d}: market closed")
                 continue
             if res.get("new_obs") is not None:
-                kb = self.knowledge(d)
-                new_ideas = [] if backfill and not res["finished"] else self.ideas(kb, d)
+                kb = self.knowledge(d) if not light else {"updated": self.now.isoformat(), "days": 0, "rows": 0, "patterns": [],
+                                                          "bands_next_hour": [], "early_signals": [], "precursors": [], "mover_profile": []}
+                new_ideas = [] if light or (backfill and not res["finished"]) else self.ideas(kb, d)
                 subs = []
                 for w in res["wins"]:
                     if w.key in res["due"] and w.idx in res["scans"]:
@@ -674,8 +677,9 @@ class Engine:
                     self._put(f"days/{d}/hourly/{subs[-1]['id'][-4:]}.json", subs[-1])
                     self._put("latest.json", subs[-1])
                     self._put("latest.md", self.markdown(subs[-1]))
-                self._put("knowledge.json", kb)
-                self._put("knowledge.md", knowledge_md(kb))
+                if not light:
+                    self._put("knowledge.json", kb)
+                    self._put("knowledge.md", knowledge_md(kb))
                 summary["did"].append(f"{d}: windows {res['due'] or '-'}, {sum(len(v) for v in res['new_obs'].values())} rows, "
                                       f"{len(res['revisited'])} revisits, {len(new_ideas)} ideas")
             missing = [w.key for w in res["wins"] if not (self.day_dir(d) / "hourly" / f"{w.key}.json").exists()]
@@ -690,6 +694,15 @@ class Engine:
                                       "last": summary["did"], "queue_alert": self._json("queue.json", {}).get("alert")})
         summary["requests"] = self.requests
         return summary
+
+
+def refresh(eng: Engine, today: str) -> list[dict]:
+    """Rebuild the knowledge base from everything recorded, and send any idea that now clears the bar."""
+    kb = eng.knowledge(today)
+    new = eng.ideas(kb, today)
+    eng._put("knowledge.json", kb)
+    eng._put("knowledge.md", knowledge_md(kb))
+    return new
 
 
 def knowledge_md(kb: dict) -> str:

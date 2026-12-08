@@ -266,6 +266,14 @@ and it passes on both the old and the new code.
 - **Borrow-fee skip.** The account passes on a short when IBKR's fee above the flat rate the tests assumed, over the
   hold (calendar days), is at least the expected gain (`account.skip_if_borrow_costs_more_than_edge`). The pick stays in
   the all-signals record with the reason, and the next spare signal may stand in, as for a stock with no shares.
+- **Crawler handover, 8 Dec 2026.** `corporate_actions` is read again, about three times a day (it was paused on
+  7 Dec while the crawler fixed a heavy query; `CRAWLER_CORPORATE_ACTIONS=0` switches it off), and never while the
+  crawler's health says it has paused itself. `config/news_gaps.json` lists windows in which the crawler was not
+  collecting (first entry: 7 Dec 2026 20:20 to 22:59 UTC, marked "pending backfill" while the crawler project
+  tries to refill it; set its status to "backfilled" once re-checked and it stops counting); `news.in_gap(ts)` tells a backtest or review that a
+  quiet period there is missing data, and the list is copied to `crawler/latest.json` as `incomplete_windows`.
+  `seen_delay` in the same file gives, per day, how long after publication the crawler first saw wire releases
+  (count, median, 90th percentile, share within 5 minutes), to confirm the faster polling from 7 Dec 23:00 UTC.
 - **Crawler fields stored, used by no rule.** `crawler/latest.json` gains `corporate_actions` (every 3 hours) and
   `borrow_changes` (hourly; also appended once each to `crawler/borrow_changes.jsonl`). The crawler smoke test checks the
   three new endpoints against `worker/BOT_API.md`.

@@ -10,6 +10,7 @@ event) plus a small grid of settings. Rules for adding one:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import weakref
 from functools import lru_cache
 from itertools import product
 from typing import Callable
@@ -51,10 +52,19 @@ class Family:
 
 # ---------- shared building blocks (cached per Market) ----------
 _cache: dict = {}
+_owner: dict = {}           # id(mkt) -> weak reference to the Market those entries were computed for
 
 
 def _memo(mkt, key, fn):
-    k = (id(mkt), key)
+    # Python reuses an object's id once it is freed, so the id alone can point at arrays computed for an earlier
+    # Market (another panel, another length). Entries are only trusted while their own Market is still alive.
+    i = id(mkt)
+    ref = _owner.get(i)
+    if ref is None or ref() is not mkt:
+        for k in [k for k in _cache if k[0] == i]:
+            del _cache[k]
+        _owner[i] = weakref.ref(mkt)
+    k = (i, key)
     if k not in _cache:
         _cache[k] = fn()
     return _cache[k]
@@ -65,6 +75,7 @@ def clear_cache(keep_borrow: bool = False):
     keep_borrow keeps the borrow model's panel features (~1 GB float32), which take minutes to rebuild."""
     import gc
     _cache.clear()
+    _owner.clear()
     if not keep_borrow:
         try:
             import borrow_est

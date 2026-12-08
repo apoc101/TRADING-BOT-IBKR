@@ -46,7 +46,10 @@ def main() -> int:
             if (eng.day_dir(day) / "hourly").exists() and not a.force:
                 print("intraday patterns:", day, "already recorded, skipped")
                 continue
-            print("intraday patterns:", eng.run(day=day, backfill=True), flush=True)
+            print("intraday patterns:", eng.run(day=day, backfill=True, light=True), flush=True)
+        from .engine import refresh
+        new = refresh(eng, now.tz_convert(NY).strftime("%Y-%m-%d"))
+        print("intraday patterns: knowledge base rebuilt;", len(new), "ideas sent", flush=True)
         return 0
     out = eng.run(day=a.date, backfill=a.backfill, force=a.force)
     print("intraday patterns:", out)
