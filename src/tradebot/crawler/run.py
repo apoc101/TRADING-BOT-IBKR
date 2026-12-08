@@ -25,12 +25,13 @@ from pathlib import Path
 import pandas as pd
 
 from tradebot.config import load_rulebook
+from tradebot.crawler import news
 from tradebot.crawler.client import Crawler, CrawlerError, missing
 
 NY = "America/New_York"
 OUTCOMES_EVERY_H = 6
 EARNINGS_EVERY_H = 3
-ACTIONS_EVERY_H = 24        # once a day, and only with CRAWLER_CORPORATE_ACTIONS=1 (see one_pass)
+ACTIONS_EVERY_H = 8         # about three calls a day; CRAWLER_CORPORATE_ACTIONS=0 switches it off (see one_pass)
 BORROW_CHANGES_EVERY_H = 1
 BACKFILL_DAYS = 30          # one-off: history from before the bot's first read (the crawler allows 30 days)
 BACKFILL_PAGES = 15         # per pass, so a long history spreads over a few passes
@@ -174,10 +175,12 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
         if not any("earnings" in e for e in snap["errors"]):
             snap["earnings_at"] = now.isoformat()
     # added by the crawler on 6 Dec 2026; stored for the reviewer and research, used by no rule.
-    # Off by default since 7 Dec 2026: one call read up to ~770,000 rows of the crawler's free D1 allowance
-    # (5 million a day, shared by the whole crawler) through its ticker-change join. Switch back on with
-    # CRAWLER_CORPORATE_ACTIONS=1 once the crawler has made that query cheap.
-    if os.environ.get("CRAWLER_CORPORATE_ACTIONS") == "1" and due("corporate_actions_at", ACTIONS_EVERY_H):
+    # Paused on 7 Dec 2026 (one call read up to ~770,000 rows of the crawler's database allowance) and back on from
+    # 8 Dec: the crawler fixed that query (its PR 58) and asked for a few calls a day, since splits and listing
+    # notices change slowly. CRAWLER_CORPORATE_ACTIONS=0 switches it off again. Never while the crawler says it
+    # has paused itself: the answer would be stale and the call would only add load.
+    paused = bool((snap["health"] or {}).get("paused"))
+    if os.environ.get("CRAWLER_CORPORATE_ACTIONS", "1") != "0" and not paused and due("corporate_actions_at", ACTIONS_EVERY_H):
         grab("corporate_actions", cr.corporate_actions, "corporate_actions")
         if not any("corporate-actions" in e for e in snap["errors"]):
             snap["corporate_actions_at"] = now.isoformat()
@@ -187,6 +190,11 @@ def one_pass(state: Path, cr: Crawler, now: pd.Timestamp | None = None, excluded
             snap["borrow_changes_at"] = now.isoformat()
             _keep_changes(root, snap["borrow_changes"])
     snap["shape_problems"] = sorted(probs)
+    snap["incomplete_windows"] = news.gaps()                   # when the crawler was not collecting (config/news_gaps.json)
+    try:
+        snap["seen_delay"] = news.delay_summary(root, now)     # how fast wire releases reach the crawler, by day
+    except Exception as e:  # noqa: BLE001 - a summary must never stop the reader
+        snap["errors"].append(f"seen_delay: {type(e).__name__}: {e}")
     (root / "latest.json").write_text(json.dumps(snap, indent=1))
     return snap
 
@@ -233,6 +241,16 @@ def smoke(cr: Crawler, symbol: str = "AAPL") -> int:
                 "earnings": lambda b: f"complete={b.get('complete')}, {len(b.get('items') or [])} dates"}[kind](body)
         print(f"{kind}: {'OK' if not miss else 'MISSING ' + ', '.join(miss)} ({size})")
         bad += bool(miss)
+    try:                                                       # crawler handover 8 Dec 2026: how fresh are wire releases?
+        since = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=1)).isoformat()
+        sg = cr.get("/api/bot/signals", since=since, limit=200).get("signals") or []
+        d = sorted(float(x["seen_delay_minutes"]) for x in sg if str(x.get("source") or "").startswith(news.LIVE_PREFIX)
+                   and isinstance(x.get("seen_delay_minutes"), (int, float)) and 0 <= x["seen_delay_minutes"] <= 1440)
+        print(f"seen delay, wire releases in the last hour: {len(d)} releases" + (f", median {d[len(d) // 2]:.0f} min, "
+              f"longest {d[-1]:.0f} min" if d else "") + f" ({len(sg)} signals of all kinds)")
+        print(f"health: paused={h.get('paused')} last_tick_at={h.get('last_tick_at')} earnings_dates_ok={h.get('earnings_dates_ok')}")
+    except CrawlerError as e:
+        print(f"seen delay: not measured ({e})")
     print("Smoke test passed: the feed matches BOT_API.md." if not bad else
           f"Smoke test: {bad} endpoint(s) differ from BOT_API.md. Report this to the crawler project.")
     return 1 if bad else 0

@@ -1,0 +1,11 @@
+{
+ "note": "Windows in which the news crawler was not collecting, so stored news is incomplete. Backtests and reviews that use crawler signals should treat these as missing data, not as quiet markets. Times are UTC. status: \"incomplete\", \"pending backfill\" (the crawler project is trying to refill it; still treated as incomplete) or \"backfilled\" (refilled and re-checked: no longer treated as a gap).",
+ "windows": [
+  {
+   "start": "2026-12-07T20:20:00Z",
+   "end": "2026-12-07T22:59:00Z",
+   "status": "pending backfill",
+   "why": "The crawler paused its collectors at its daily database limit (crawler handover, 8 Dec 2026). It caught up afterwards on what each source still listed, but feeds that keep only their latest 25 to 100 items may have dropped releases from this window. James, 8 Dec 2026 01:52 UK: he is going to try to backfill this window on the crawler side; re-check it once he confirms."
+  }
+ ]
+}
