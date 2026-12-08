@@ -45,7 +45,7 @@ def from_premarket(body: dict, min_price: float = 1.0) -> list[tuple[str, float,
     out = []
     for r in (body or {}).get("gaps") or []:
         s = _sym(r.get("symbol"))
-        px = r.get("price_0900") or 0
+        px = r.get("price_0900") or r.get("price_0800") or 0
         if not s or px < min_price or str(r.get("security_type") or "").upper() in ("ETF", "ETN", "FUND"):
             continue
         dv = float(r.get("pm_dollar_volume") or 0)
@@ -201,12 +201,19 @@ def crawler_sources(cr, day: str, since_iso: str, min_price: float = 1.0) -> tup
     if cr is None or not cr.configured:
         info["errors"].append("CRAWLER_BOT_TOKEN not set")
         return src, info
-    try:
-        pm = cr.get("/api/bot/premarket", date=day)
-        src["gap"] = from_premarket(pm, min_price)
-        info["premarket_complete"] = pm.get("complete")
-    except CrawlerError as e:
-        info["errors"].append(str(e))
+    # 09:00 NY list (complete ~09:35) when ready, else the earlier 08:00 list (complete ~08:35); only complete lists
+    for snap in ("0900", "0800"):
+        try:
+            pm = cr.get("/api/bot/premarket", date=day, snapshot=snap)
+        except CrawlerError as e:
+            info["errors"].append(str(e))
+            continue
+        info[f"premarket_{snap}_complete"] = pm.get("complete")
+        if pm.get("complete") is True:
+            src["gap"] = from_premarket(pm, min_price)
+            info["premarket_complete"] = True
+            info["premarket_snapshot"] = snap
+            break
     try:
         sigs, _, _ = cr.signals(None, since=since_iso, max_pages=20)
         src["news"] = from_signals(sigs, min_price)
@@ -220,13 +227,25 @@ def crawler_sources(cr, day: str, since_iso: str, min_price: float = 1.0) -> tup
     return src, info
 
 
-def crawler_halts(cr, day: str, symbols=None) -> list[dict]:
+def crawler_halts(cr, after: int | None = None, since: str | None = None, max_pages: int = 5) -> tuple[list[dict], int | None]:
+    """Halts new or newly resumed since the cursor (`after`), or since an ISO time on the first call.
+
+    Returns (items, next_after). A halt comes back again when its resumption arrives, so callers key on `id`.
+    On failure returns ([], after) so the cursor is kept.
+    """
     from tradebot.crawler.client import CrawlerError
     if cr is None or not cr.configured:
-        return []
-    try:
-        body = cr.get("/api/bot/halts", date=day, symbols=",".join(symbols) if symbols else None)
-    except CrawlerError:
-        return []
-    rows = body.get("halts") if isinstance(body, dict) else body
-    return [h for h in rows or [] if isinstance(h, dict)]
+        return [], after
+    out: list[dict] = []
+    for _ in range(max_pages):
+        try:
+            body = cr.get("/api/bot/halts", after=after, since=since if after is None else None)
+        except CrawlerError:
+            break
+        if not isinstance(body, dict):
+            break
+        out += [h for h in body.get("halts") or [] if isinstance(h, dict)]
+        after = body.get("next_after", after)
+        if not body.get("more"):
+            break
+    return out, after
