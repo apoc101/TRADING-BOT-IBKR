@@ -102,6 +102,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | insider_sell_cluster_short@small | 0 | 0.0 |
 | bear_market_leader_long@main | 9 | 1.6 |
 | bear_market_leader_long@small | 5 | 1.2 |
+| registration_spike_short@main | 2 | 1.6 |
+| registration_spike_short@small | 2 | 1.1 |
+| activist_13d_long@main | 2 | 1.7 |
+| activist_13d_long@small | 4 | 1.6 |
 | impairment_short@main | 0 | 0.5 |
 | impairment_short@small | 0 | 0.1 |
 | short_capitulation_long@main | 2 | 29.4 |
@@ -133,7 +137,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
   - PIPELINE: Overseer alert: Only 0 of 26 passes ran today (0%)
-- Crawler news, 2026-12-06, 2026-12-07, 2026-12-08: news 1481, other news 451, legal 219, volatility pause 193, sec-8k 183, mover 10% 155, insider sell 128, sec-6k 125, 8-K 7.01 92, mover 25% 83, offering 65, product-launch 60
+- Crawler news, 2026-12-06, 2026-12-07, 2026-12-08: news 1502, other news 455, legal 227, volatility pause 199, sec-8k 183, mover 10% 158, insider sell 129, sec-6k 125, 8-K 7.01 92, mover 25% 84, offering 68, product-launch 61
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)

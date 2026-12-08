@@ -13,6 +13,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | reverse_split_short * | small | 2026-12-04 | +8.31% | 0 | n/a | 0 | - | - |
 | accumulation_breakout_long | main | 2026-12-05 | +0.38% | 0 | n/a | 0 | - | - |
 | accumulation_breakout_long | small | 2026-12-05 | -0.49% | 0 | n/a | 0 | - | - |
+| activist_13d_long | main | 2026-12-08 | -4.06% | 0 | n/a | 0 | - | - |
+| activist_13d_long | small | 2026-12-08 | -1.44% | 0 | n/a | 0 | - | - |
 | auditor_change_short | main | 2026-12-08 | +2.46% | 0 | n/a | 0 | - | - |
 | auditor_change_short | small | 2026-12-08 | -1.49% | 0 | n/a | 0 | - | - |
 | bear_market_leader_long | main | 2026-12-08 | -1.56% | 0 | n/a | 0 | - | - |
@@ -107,6 +109,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | premarket_gap_fade_intraday_short | main | 2026-12-07 | +1.37% | 1 | +4.18% | 1 | - | - |
 | premarket_gap_fade_intraday_short | small | 2026-12-07 | +0.93% | 0 | n/a | 0 | - | - |
 | rare_events_long_book | main | 2026-12-08 | +4.01% | 0 | n/a | 0 | - | - |
+| registration_spike_short | main | 2026-12-08 | +10.31% | 0 | n/a | 0 | - | - |
+| registration_spike_short | small | 2026-12-08 | +1.65% | 0 | n/a | 0 | - | - |
 | restatement_short | main | 2026-12-06 | +1.97% | 0 | n/a | 0 | - | - |
 | restatement_short | small | 2026-12-06 | -3.99% | 0 | n/a | 0 | - | - |
 | restructure_turnaround_long | main | 2026-12-08 | +4.36% | 0 | n/a | 0 | - | - |
