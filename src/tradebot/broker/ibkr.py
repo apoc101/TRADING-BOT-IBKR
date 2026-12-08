@@ -193,11 +193,13 @@ class IBKR:
 
     def _find(self, order_id: str):
         oid = int(order_id)
+        # The id is the permId when TWS assigned one in time, else this client's orderId (paper TWS can be slow to
+        # hand out permIds). permIds are ~1e9 and orderIds start near 1, so the two can't be confused.
         for t in self.ib.trades():
-            if t.order.permId == oid or (not t.order.permId and t.order.orderId == oid):
+            if oid in (t.order.permId, t.order.orderId) and (t.order.clientId in (0, self.client_id) or t.order.permId == oid):
                 return t
         for t in self.ib.reqCompletedOrders(apiOnly=True):
-            if t.order.permId == oid:
+            if oid in (t.order.permId, t.order.orderId) and (t.order.clientId in (0, self.client_id) or t.order.permId == oid):
                 return t
         return None
 
