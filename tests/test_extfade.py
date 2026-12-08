@@ -114,3 +114,8 @@ def test_compare_with_the_research_list_only_for_the_same_day(tmp_path):
     chk = pd.read_csv(tmp_path / "shadow" / "switch_extfade_check.csv")
     assert len(chk) == 2 and chk.loc[chk["tier"] == "main", "research_only"].iloc[0] == "XTRA"
     assert extfade.agreement(tmp_path) == {"days": 1, "days_same": 0, "last": "2026-12-07"}
+    # the research list for the 7th can arrive after the bot has already made the list for the 8th
+    (tmp_path / "shadow" / "switch_extfade_check.csv").unlink()
+    (tmp_path / "shadow" / "switch_extfade.json").write_text(json.dumps({"for_session": "2026-12-08", "signals": []}))
+    late = extfade.compare(tmp_path, {**SW, "ext_signals": {"entry_date": "2026-12-07", "small": ["FADE"], "main": ["MAIN", "TJX"]}})   # no exclusions in this fixture
+    assert late["date"] == "2026-12-07" and late["tiers"]["small"]["same"] and late["tiers"]["main"]["same"]
