@@ -138,6 +138,8 @@ class Recorder:
         sym = getattr(contract, "symbol", None) if contract is not None else None
         if code in (2104, 2106, 2107, 2108, 2158, 2119, 2100, 2150, 2188):   # farm status / harmless notices
             return
+        if code == 162 and "scanner subscription cancelled" in str(msg).lower():
+            return                     # IBKR's normal reply when a one-off scanner request ends
         e = {"t": round(self.clock()), "code": code, "symbol": sym, "msg": str(msg)[:200]}
         self.errors = (self.errors + [e])[-30:]
         if code in NOT_SUBSCRIBED and sym:

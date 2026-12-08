@@ -257,6 +257,8 @@ def test_recorder_day(tmp_path, monkeypatch):
     assert any(e[2] == "ibkr_halted" for e in rec.store.buf["events"])
 
     # a data-permission error marks the name and it leaves the hot set at the next re-rank
+    rec.on_error(-1, 162, "Historical Market Data Service error message:API scanner subscription cancelled: 5")
+    assert not any(e["code"] == 162 for e in rec.errors)
     rec.on_error(1, 10092, "Deep market data is not supported", rec.contracts["SCN"])
     assert "SCN" in rec.no_data
     t[0] += 3600
