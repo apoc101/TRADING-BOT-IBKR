@@ -96,6 +96,16 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | washout_leaders_long@small | 20 | 0.8 |
 | si_breakout_long@main | 4 | 10.6 |
 | si_breakout_long@small | 1 | 4.6 |
+| turn_of_month_momentum_long@main | 10 | 2.6 |
+| turn_of_month_momentum_long@small | 10 | 2.6 |
+| insider_sell_cluster_short@main | 0 | 0.0 |
+| insider_sell_cluster_short@small | 0 | 0.0 |
+| bear_market_leader_long@main | 9 | 1.6 |
+| bear_market_leader_long@small | 5 | 1.2 |
+| auditor_change_short@main | 0 | 1.0 |
+| auditor_change_short@small | 0 | 0.7 |
+| restructure_turnaround_long@main | 0 | 0.5 |
+| restructure_turnaround_long@small | 0 | 0.1 |
 | earn_gapdown_rebound_long@main | 13 | 22.6 |
 | earn_gapdown_rebound_long@small | 2 | 10.1 |
 | restatement_short@main | 0 | 0.2 |
@@ -112,14 +122,14 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0
 - squeeze: 0 trades, 0 closed, net $0
-- Nightly reviewer (2026-12-07): go-live gate too early to judge (2 of 8 weeks); 0 proposals.
+- Nightly reviewer (2026-12-08): go-live gate too early to judge (2 of 8 weeks); 0 proposals.
   - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 2 week(s). Too early to judge (2 of 8 weeks).
-  - PLUMBING: 1 of 25 passes did not run
   - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
   - Signal ledger: 0 reclaim signal(s) recorded today, 3 in all.
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
-- Crawler news, 2026-12-05, 2026-12-06, 2026-12-07: news 855, insider sell 343, other news 268, legal 249, volatility pause 166, sec-8k 103, insider buy 88, 8-K 8.01 73, 8-K 7.01 73, 8-K 5.02 73, sec-6k 72, mover 10% 65
+  - PIPELINE: Overseer alert: Only 0 of 26 passes ran today (0%)
+- Crawler news, 2026-12-06, 2026-12-07, 2026-12-08: news 715, other news 258, legal 197, volatility pause 166, insider sell 118, sec-8k 103, sec-6k 72, mover 10% 65, mover 25% 52, insider buy 50, 8-K 7.01 48, offering 46
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)
