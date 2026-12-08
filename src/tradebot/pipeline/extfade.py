@@ -167,7 +167,11 @@ def scan(state: Path, now: pd.Timestamp, alp, sw: dict | None, excluded=(), forc
     out = {"for_session": today, "signal_date": prev_day, "made": now.isoformat(), "status": "cross-check: adds no picks yet",
            "settings": {t: v["settings"] for t, v in cfg.items()}, "on": {t: v["on"] for t, v in cfg.items()},
            "universe": len(stocks), "active_out_of_hours": int(len(F)), "signals": sorted(sig, key=key),
-           "near": sorted(near, key=key)[:25]}
+           "near": sorted(near, key=key)[:25],
+           # every universe stock 10%+ up before 09:00, for the nightly check against the crawler's whole-market list
+           "gappers": sorted(({"symbol": r["symbol"], "tier": r["tier"], "pm_gap": r["pm_gap"], "pm_px": r["pm_px"]}
+                              for r in F.to_dict("records") if r.get("pm_gap") is not None
+                              and np.isfinite(r["pm_gap"]) and r["pm_gap"] >= GAPPER), key=lambda r: (-r["pm_gap"], r["symbol"]))}
     out_f.write_text(json.dumps(out, indent=1, default=str))
     log = state / "shadow" / "switch_extfade_log.csv"
     line = pd.DataFrame([{"date": today, "at": now.tz_convert(NY).strftime("%H:%M"), "universe": len(stocks),
@@ -210,6 +214,59 @@ def compare(state: Path, sw: dict | None) -> dict | None:
     if rows and mine["for_session"] not in done:
         pd.DataFrame(rows).to_csv(f, mode="a", index=False, header=not f.exists() or f.stat().st_size == 0)
     return res if rows else None
+
+
+GAPPER = 0.10                   # the crawler's whole-market list starts at 10% up at 09:00
+CRAWLER_FILE = "switch_extfade_crawler.csv"
+
+
+def crawler_check(state: Path, crawler, tol: float = 0.02) -> dict | None:
+    """After the close: the bot's 09:00 gappers (stocks 10%+ up in its own scan, `gappers` in switch_extfade.json)
+    against the crawler's whole-market 09:00 list (/api/bot/premarket) for the same day, limited to the stocks the
+    scan covered. Both read the last trade before 09:00 against the previous close, so they should agree; a stock
+    within `tol` of the 10% line on either side is counted as a borderline, not a miss. Appends one row a day to
+    shadow/switch_extfade_crawler.csv. Records only; None when there is nothing to compare yet."""
+    state = Path(state)
+    try:
+        mine = json.loads((state / "shadow" / "switch_extfade.json").read_text())
+        u = json.loads((state / "shadow" / "switch_extfade_universe.json").read_text())
+    except (OSError, ValueError):
+        return None
+    day = mine.get("for_session")
+    if not day or not isinstance(mine.get("gappers"), list) or u.get("signal_date") != mine.get("signal_date"):
+        return None                                             # an old scan, or the universe was already moved on
+    f = state / "shadow" / CRAWLER_FILE
+    if f.exists() and f.stat().st_size and day in set(pd.read_csv(f, dtype=str)["date"]):
+        return None
+    if crawler is None or not getattr(crawler, "configured", False):
+        return None
+    body = crawler.get("/api/bot/premarket", date=day)
+    if not isinstance(body, dict) or body.get("complete") is not True or not isinstance(body.get("gaps"), list):
+        return None                                             # not finished (or not recorded): try again tomorrow night
+    covered = set(u.get("stocks") or {})
+    ours = {r["symbol"]: float(r["pm_gap"]) for r in mine["gappers"]}
+    theirs = {}
+    for r in body["gaps"]:
+        sym = str(r.get("symbol") or "").upper()
+        try:
+            g = float(r.get("gap"))
+        except (TypeError, ValueError):
+            continue
+        if sym in covered and np.isfinite(g):
+            theirs[sym] = g
+    a, b = set(ours), {x for x, g in theirs.items() if g >= GAPPER}
+    near_line = lambda x, g: abs(g - GAPPER) <= tol  # noqa: E731
+    bot_only = sorted(x for x in a - b if not near_line(x, ours[x]))
+    crawler_only = sorted(x for x in b - a if not near_line(x, theirs[x]))
+    both = sorted(a & b)
+    diffs = [abs(ours[x] - theirs[x]) for x in both]
+    row = {"date": day, "covered": len(covered), "bot": len(a), "crawler": len(b), "both": len(both),
+           "bot_only": " ".join(bot_only), "crawler_only": " ".join(crawler_only),
+           "borderline": len((a ^ b)) - len(bot_only) - len(crawler_only),
+           "median_gap_diff_pct": round(100 * float(np.median(diffs)), 2) if diffs else None,
+           "same": not bot_only and not crawler_only}
+    pd.DataFrame([row]).to_csv(f, mode="a", index=False, header=not f.exists() or f.stat().st_size == 0)
+    return row
 
 
 def agreement(state: Path) -> dict | None:

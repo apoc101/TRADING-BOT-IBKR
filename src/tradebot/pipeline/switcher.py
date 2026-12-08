@@ -1006,6 +1006,11 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
         bench = {"waiting": f"benchmark account failed tonight: {type(e).__name__}: {e}", "account": None, "signals": 0}
     try:                                                       # the pre-market gap fade: tomorrow's universe, today's cross-check
         from tradebot.pipeline import extfade
+        try:                                                    # today's scan against the crawler's 09:00 list, before
+            from tradebot.crawler.client import Crawler        # the universe moves on to tomorrow's
+            extfade.crawler_check(state, Crawler())
+        except Exception as e:  # noqa: BLE001
+            print(f"pre-market gap fade: crawler check skipped ({type(e).__name__}: {e})")
         extfade.save_universe(state, mkt)
         extfade.compare(state, sw)
     except Exception as e:  # noqa: BLE001 - records only; must not stop the switcher's own step
