@@ -160,6 +160,10 @@ class IBKR:
         if side not in ("buy", "sell"):
             raise IBKRRefused(f"side {side!r}")
         if side == "sell" and qty > self.held(symbol) + 1e-9:
+            end = time.time() + 5                   # a buy that just filled can take a moment to show as a position
+            while qty > self.held(symbol) + 1e-9 and time.time() < end:
+                self.ib.sleep(0.5)
+        if side == "sell" and qty > self.held(symbol) + 1e-9:
             raise IBKRRefused(f"sell {qty:g} {symbol} but hold {self.held(symbol):g}: no short sales in a Cash account")
         if price is not None and qty * price > self.max_order_usd:
             raise IBKRRefused(f"order worth ${qty * price:,.0f} is over the ${self.max_order_usd:,.0f} cap")
@@ -193,11 +197,13 @@ class IBKR:
 
     def _find(self, order_id: str):
         oid = int(order_id)
+        # The id is the permId when TWS assigned one in time, else this client's orderId (paper TWS can be slow to
+        # hand out permIds). permIds are ~1e9 and orderIds start near 1, so the two can't be confused.
         for t in self.ib.trades():
-            if t.order.permId == oid or (not t.order.permId and t.order.orderId == oid):
+            if oid in (t.order.permId, t.order.orderId) and (t.order.clientId in (0, self.client_id) or t.order.permId == oid):
                 return t
         for t in self.ib.reqCompletedOrders(apiOnly=True):
-            if t.order.permId == oid:
+            if oid in (t.order.permId, t.order.orderId) and (t.order.clientId in (0, self.client_id) or t.order.permId == oid):
                 return t
         return None
 

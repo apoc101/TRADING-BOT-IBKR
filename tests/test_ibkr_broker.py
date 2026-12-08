@@ -58,7 +58,7 @@ class FakeIB:
             if t.order is o:
                 return t
         self.next_perm += 1
-        o.permId, o.orderId = self.next_perm, self.next_perm - 900
+        o.permId, o.orderId, o.clientId = self.next_perm, self.next_perm - 900, 31
         t = FakeTrade(c, o)
         self.placed.append(t)
         return t
@@ -163,3 +163,15 @@ def test_hybrid_routes_orders_to_ibkr_and_data_to_alpaca():
     h = B.Hybrid(data, b)
     assert h.latest(["F"]) == ("alpaca", ["F"])
     assert h.submit(symbol="F", qty=1, side="buy", type="limit", limit_price=10)["broker"] == "ibkr"
+
+
+def test_order_found_by_order_id_after_perm_id_arrives():
+    b, ib = make()
+    o = b.submit(symbol="F", qty=1, side="buy", type="limit", limit_price=5)
+    t = ib.placed[0]
+    by_order_id = str(t.order.orderId)
+    assert b.order(by_order_id)["status"] == "new"           # the id a slow paper TWS hands back
+    t.order.clientId = 99                                    # another client's order with the same orderId is not ours
+    with pytest.raises(B.IBKRError):
+        b.order(by_order_id)
+    assert b.order(o["id"])["status"] == "new"               # permId still finds it

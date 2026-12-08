@@ -1,0 +1,16 @@
+# IB Gateway (PAPER) with IBC for unattended login and a daily restart. Image: github.com/gnzsnz/ib-gateway-docker
+# Host networking: the Gateway's API listens on the server's own 127.0.0.1:4002 (paper), so the bot (client 31) and
+# the order-flow recorder (client 41) connect as local clients. The firewall (ufw, set up by setup.sh) blocks every
+# incoming port except SSH, so nothing here is reachable from the internet.
+services:
+  ib-gateway:
+    image: ghcr.io/gnzsnz/ib-gateway:stable
+    restart: always
+    network_mode: host
+    env_file: /srv/tradebot/gateway.env      # TWS_USERID / TWS_PASSWORD of the PAPER login (mode 600)
+    environment:
+      TRADING_MODE: paper                    # never live
+      READ_ONLY_API: "no"                    # the bot places paper orders; the adapter refuses non-paper accounts
+      AUTO_RESTART_TIME: "11:50 PM"          # daily restart outside 04:00-20:00 New York
+      TWOFA_TIMEOUT_ACTION: restart
+      TIME_ZONE: America/New_York
