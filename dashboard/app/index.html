@@ -213,10 +213,11 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     switcher: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h11M4 17h7"/><path d="M15 4l3 3-3 3"/><path d="M11 14l3 3-3 3"/><path d="M18 17h2"/></svg>',
     shorts: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>',
     news: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>',
+    ibkr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0"/></svg>',
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
-  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["switcher", "Strategy switcher", "Switcher"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
-  let data = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
+  const VIEWS = [["overview", "Overview", "Home"], ["scanner", "Scanner", "Scanner"], ["trades", "Performance", "Trades"], ["switcher", "Strategy switcher", "Switcher"], ["shorts", "Squeeze shorts", "Shorts"], ["ibkr", "IBKR paper", "IBKR"], ["news", "News", "News"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
+  let data = null, ib = null, ibErr = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
   // Has the US market opened on the switcher's entry day? Before 09:30 New York there is no open price yet.
   const swOpened = (q) => !!q?.entry_date && new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }).slice(0, 16) >= `${q.entry_date} 09:30`;
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
@@ -234,6 +235,16 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       if (data) render("Could not reach the server just now (" + e.message + "). Showing the last data loaded.");
       else $("#main").innerHTML = `<h1>Bot desk</h1><div class="banner bad">Could not load the data: ${esc(e.message)}. Check your connection, then reload.</div>`;
     }
+  }
+  // IBKR paper live view: pushed by the server's watcher within ~10 s of any order, fill or decision (docs/ibkr.md).
+  async function loadIbkr() {
+    if (window.DASH_DATA) { ib = window.DASH_DATA.ibkr_live || null; if (view() === "ibkr" && data) render(); return; }
+    try {
+      const r = await fetch("api/ibkr", { credentials: "same-origin", cache: "no-store" });
+      if (r.status === 401) return showLogin();
+      ib = r.status === 404 ? null : r.ok ? await r.json() : ib; ibErr = r.ok || r.status === 404 ? null : "HTTP " + r.status;
+    } catch (e) { ibErr = e.message; }
+    if (view() === "ibkr" && data) render();
   }
   function showLogin() {
     $("#nav").innerHTML = ""; $("#tabs").innerHTML = "";
@@ -969,6 +980,42 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
       <details style="margin-top:8px"><summary class="muted" style="font-size:13px;cursor:pointer">Crawler collectors</summary><div class="log">${(q.health?.collectors || []).map((c) => `<div><span style="flex:none;width:140px">${esc(c.name)}</span><span class="${c.status === "ok" ? "up" : c.status === "idle" ? "muted" : "down"}" style="flex:none;width:110px;font-weight:600">${esc(c.status)}</span><p>${c.age != null ? c.age + " min ago" : ""}</p></div>`).join("") || `<p class="empty">None reported.</p>`}${(q.health?.supporting || []).map((c) => `<div><span style="flex:none;width:140px">${esc(c.name)}</span><span class="${c.status === "ok" ? "up" : c.status === "off" ? "muted" : "warn"}" style="flex:none;width:110px;font-weight:600">${esc(c.status)}</span><p>${esc(c.error || "feeds some fields only")}</p></div>`).join("")}</div></details></section>`;
   }
 
+  function ibkr(d) {
+    const sub = "The IBKR paper account as the server sees it · updates within about 10 seconds of any order, fill or bot decision";
+    if (!ib) return header("IBKR paper", sub, d) + `<div class="banner sample">${ibErr ? "Could not load the live view (" + esc(ibErr) + ")." : "Nothing pushed yet. The server's watcher sends the first snapshot once it is installed and running."}</div>`;
+    const age = (Date.now() - new Date(ib.at)) / 1000, a = ib.account || {}, b = ib.bot || {};
+    const stale = age > (ib.us_hours ? 600 : 3600);
+    const ago = age < 90 ? Math.round(age) + " s ago" : age < 5400 ? Math.round(age / 60) + " min ago" : dhm(ib.at);
+    const cur = a.currency || "";
+    const m = (v, sign) => v == null ? "–" : (sign && v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const usd = (v) => v == null ? "–" : "$" + v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const stopOf = Object.fromEntries((b.positions || []).map((p) => [p.symbol, p]));
+    const lp = b.last_pass;
+    const evTxt = (e) => esc([e.sleeve, e.symbol].filter(Boolean).join(" ")) + " " + esc(e.why || e.note || e.status || e.reason || (e.kind === "pass" ? `bar ${e.bar ?? "–"}, ${e.open ?? 0} open` : e.picks || ""));
+    return header("IBKR paper", sub, d, `<span class="pill ${stale || !ib.connected ? "bad" : "ok"}">${ib.connected ? "Live" : "Gateway offline"} <small>${ago}</small></span>`) + `
+    ${stale ? `<div class="banner bad">No update from the server for ${ago.replace(" ago", "")}. The watcher or the Gateway may be down (it restarts itself each night around 4:50 AM UK and needs a fresh IBKR login about once a week).</div>` : ""}
+    <section class="kpis" aria-label="Key numbers">
+      <div class="card kpi"><span class="lbl">Account value</span><b>${m(a.net_liquidation)}</b><small>${esc(cur)} · paper ${esc((a.id || "").slice(0, 2))}…${esc((a.id || "").slice(-2))}</small></div>
+      <div class="card kpi"><span class="lbl">Cash</span><b>${m(a.cash)}</b><small>${esc(cur)}</small></div>
+      <div class="card kpi"><span class="lbl">Open P&amp;L</span><b class="${cls(a.unrealized_pnl)}">${m(a.unrealized_pnl, true)}</b><small>${esc(cur)} · on open positions</small></div>
+      <div class="card kpi"><span class="lbl">Closed P&amp;L today</span><b class="${cls(a.realized_pnl)}">${m(a.realized_pnl, true)}</b><small>${esc(cur)} · fees included</small></div>
+    </section>
+    <section class="card"><div class="ch"><h2>Positions</h2><span>${(ib.positions || []).length} open · stops are the bot's own</span></div>
+      ${(ib.positions || []).length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Shares</th><th>Avg cost</th><th>Price</th><th>Value</th><th>Open P&amp;L</th><th>Bot stop</th></tr></thead><tbody>${ib.positions.map((p) =>
+        `<tr><td class="s">${esc(p.symbol)}</td><td class="num">${p.qty}</td><td class="num">${usd(p.avg_cost)}</td><td class="num">${usd(p.price)}</td><td class="num">${usd(p.value)}</td><td class="num ${cls(p.unrealized_pnl)}">${money(p.unrealized_pnl, true)}</td><td class="num">${stopOf[p.symbol]?.stop_price != null ? usd(stopOf[p.symbol].stop_price) : "–"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No positions.</p>`}</section>
+    <div class="cols">
+      <section class="card"><div class="ch"><h2>Open orders</h2><span>${(ib.orders || []).length}</span></div>
+        ${(ib.orders || []).length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Side</th><th>Shares</th><th>Type</th><th>Price</th><th>Status</th></tr></thead><tbody>${ib.orders.map((o) =>
+          `<tr><td class="s">${esc(o.symbol)}</td><td class="${o.side === "buy" ? "up" : "down"}">${esc(o.side)}</td><td class="num">${o.filled ? o.filled + " of " : ""}${o.qty}</td><td>${esc(o.type)}</td><td class="num">${o.limit ? usd(o.limit) : o.stop ? "stop " + usd(o.stop) : "–"}</td><td>${esc(o.status)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No open orders.</p>`}</section>
+      <section class="card"><div class="ch"><h2>Fills today</h2><span>times UK</span></div>
+        ${(ib.fills || []).length ? `<div class="tw"><table><thead><tr><th>Time</th><th>Stock</th><th>Side</th><th>Shares</th><th>Price</th><th>Fee</th></tr></thead><tbody>${ib.fills.map((f) =>
+          `<tr><td class="num muted">${hm(f.time)}</td><td class="s">${esc(f.symbol)}</td><td class="${f.side === "buy" ? "up" : "down"}">${esc(f.side)}</td><td class="num">${f.qty}</td><td class="num">${usd(f.price)}</td><td class="num">${f.commission != null ? usd(f.commission) : "–"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No fills today.</p>`}</section>
+    </div>
+    <section class="card"><div class="ch"><h2>What the bot decided</h2><span>${lp ? `last pass ${esc(lp.time || "")} New York` : "no pass yet today"} · newest first · ${b.events_total || 0} today</span></div>
+      ${(b.events || []).length ? `<div class="log">${b.events.map((e) => `<div><span style="flex:none;width:80px" class="muted">${esc(e.time || "")}</span><span style="flex:none;width:120px;font-weight:600" class="${["entry"].includes(e.kind) ? "up" : ["exit"].includes(e.kind) ? "botc" : ["error", "reject", "unresolved"].includes(e.kind) ? "down" : "muted"}">${esc(e.kind)}</span><p>${evTxt(e)}</p></div>`).join("")}</div>` : `<p class="empty">No decisions yet today. Passes run every 15 minutes from 2:01 to 9:01 PM UK.</p>`}
+      <span class="note">Times in this list are New York. Read-only view: the page can't place or cancel orders. To stop new trades use Safety.</span></section>`;
+  }
+
   // ---------- render ----------
   function render(warning) {
     const v = view(), d = data;
@@ -976,7 +1023,7 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     $("#nav").innerHTML = VIEWS.map((x) => link(x, false)).join("");
     $("#tabs").innerHTML = VIEWS.map((x) => link(x, true)).join("");
     if (!d) return;
-    const body = { overview, scanner, trades, switcher, shorts, news, scoring, safety }[v](d);
+    const body = { overview, scanner, trades, switcher, shorts, ibkr, news, scoring, safety }[v](d);
     const hs = d.overseer?.halt;
     const halt = hs?.halted ? `<div class="banner bad"><h2>New trades are switched off</h2><span>${esc(hs.reason || "No reason given")}. Switched off by ${esc(hs.by || "unknown")}${hs.at ? ", " + dhm(hs.at) : ""}. Open trades keep their stops and timed exits. <a href="#safety">Switch trading back on under Safety.</a></span></div>` : "";
     $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + halt + body;
@@ -993,10 +1040,11 @@ td.s { font-weight: 600; } td.s small { font-size: 12px; color: var(--ink-3); fo
     document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, val] = b.dataset.set.split(":"); ui[k] = val; store.set("ui", JSON.stringify(ui)); render(); }));
   }
   try { ui = { ...ui, ...JSON.parse(store.get("ui") || "{}") }; } catch {}
-  addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+  addEventListener("hashchange", () => { render(); scrollTo(0, 0); if (view() === "ibkr") loadIbkr(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-  render(); load();
+  render(); load(); loadIbkr();
   setInterval(() => { if (!document.hidden) load(); }, 60000);
+  setInterval(() => { if (!document.hidden && view() === "ibkr") loadIbkr(); }, 10000);
   if ("serviceWorker" in navigator && !window.DASH_DATA && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>

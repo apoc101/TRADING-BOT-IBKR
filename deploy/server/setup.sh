@@ -102,4 +102,6 @@ if [ -f "$ROOT/bot/deploy/recorder/install.sh" ]; then
   echo "== extra: order-flow recorder (deploy/recorder)"
   bash "$ROOT/bot/deploy/recorder/install.sh" || echo "recorder install failed; see above"
 fi
+echo "== extra: live IBKR paper view for the dashboard (read-only watcher, client 51)"
+bash "$ROOT/bot/deploy/server/install_watch.sh" || echo "watcher install failed; see above"
 echo "Done. Gateway: systemctl status ibgateway | Passes: journalctl -u tradebot-ibkr -n 50 | Log: branch paper-log, folder ibkr/"

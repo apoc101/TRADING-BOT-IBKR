@@ -26,6 +26,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
       GH_ACTIONS_TOKEN: ${{ secrets.GH_ACTIONS_TOKEN }}
+      IBKR_PUSH_TOKEN: ${{ secrets.IBKR_PUSH_TOKEN }}
     steps:
       - name: Check the three secrets are set
         id: check
@@ -73,6 +74,12 @@ jobs:
             printf '%s' "$GH_ACTIONS_TOKEN" | npx --yes wrangler@4 secret put GH_ACTIONS_TOKEN
           else
             echo "GH_ACTIONS_TOKEN not set: the 15-minute paper trader cron will not start runs" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          # token the IBKR server's watcher uses to push the live paper account view (docs/ibkr.md)
+          if [ -n "$IBKR_PUSH_TOKEN" ]; then
+            printf '%s' "$IBKR_PUSH_TOKEN" | npx --yes wrangler@4 secret put IBKR_PUSH_TOKEN
+          else
+            echo "IBKR_PUSH_TOKEN not set: the IBKR paper page stays empty" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           URL=$(grep -o 'https://[a-zA-Z0-9.-]*workers.dev' deploy.log | head -1)
           echo "Dashboard deployed: $URL" >> "$GITHUB_STEP_SUMMARY"
