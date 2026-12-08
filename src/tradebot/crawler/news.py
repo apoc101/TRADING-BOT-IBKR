@@ -46,9 +46,11 @@ LIVE_PREFIX = "news-"       # the wire sources: the cleanest measure of how fast
 
 
 def gaps() -> list[dict]:
-    """Windows in which the crawler was not collecting (config/news_gaps.json): [{start, end, why}], times UTC."""
+    """Windows in which stored news is incomplete (config/news_gaps.json): [{start, end, status, why}], times UTC.
+    A window marked "pending backfill" still counts; one marked "backfilled" has been refilled and is left out."""
     try:
-        return [w for w in json.loads(GAPS_FILE.read_text()).get("windows") or [] if w.get("start") and w.get("end")]
+        return [w for w in json.loads(GAPS_FILE.read_text()).get("windows") or []
+                if w.get("start") and w.get("end") and w.get("status") != "backfilled"]
     except (OSError, ValueError):
         return []
 

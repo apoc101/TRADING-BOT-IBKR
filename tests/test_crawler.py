@@ -208,6 +208,7 @@ def test_corporate_actions_can_be_switched_off(tmp_path, monkeypatch):
 
 def test_incomplete_news_window_and_delay_summary(tmp_path):
     assert news.in_gap("2026-12-07T21:00:00Z") and news.in_gap("2026-12-07 16:30", [{"start": "2026-12-07T16:00:00Z", "end": "2026-12-07T17:00:00Z"}])
+    assert news.gaps()[0]["status"] == "pending backfill"                       # still a gap until the refill is checked
     assert not news.in_gap("2026-12-07T20:00:00Z") and not news.in_gap("2026-12-07T23:05:00Z") and not news.in_gap(None)
     d = tmp_path / "crawler" / "days" / "2026-12-07"
     d.mkdir(parents=True)
