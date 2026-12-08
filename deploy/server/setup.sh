@@ -60,8 +60,14 @@ if [ ! -f "$ROOT/.env" ]; then
   read -r -p "Alpaca paper API key id: " A_ID
   read -r -s -p "Alpaca paper API secret: " A_SECRET; echo
   read -r -s -p "News crawler bot token (Enter to skip): " C_TOKEN; echo
+  echo "Cloudflare R2 for the order-flow recorder's backups (Enter to skip each):"
+  read -r -p "  R2 account id: " R2_ACC
+  read -r -p "  R2 access key id: " R2_KEY
+  read -r -s -p "  R2 secret access key: " R2_SECRET; echo
   sed -e "s|^APCA_API_KEY_ID=.*|APCA_API_KEY_ID=$A_ID|" -e "s|^APCA_API_SECRET_KEY=.*|APCA_API_SECRET_KEY=$A_SECRET|" \
-      -e "s|^CRAWLER_BOT_TOKEN=.*|CRAWLER_BOT_TOKEN=$C_TOKEN|" "$ROOT/bot/deploy/server/env.example" > "$ROOT/.env"
+      -e "s|^CRAWLER_BOT_TOKEN=.*|CRAWLER_BOT_TOKEN=$C_TOKEN|" -e "s|^R2_ACCOUNT_ID=.*|R2_ACCOUNT_ID=$R2_ACC|" \
+      -e "s|^R2_ACCESS_KEY_ID=.*|R2_ACCESS_KEY_ID=$R2_KEY|" -e "s|^R2_SECRET_ACCESS_KEY=.*|R2_SECRET_ACCESS_KEY=$R2_SECRET|" \
+      "$ROOT/bot/deploy/server/env.example" > "$ROOT/.env"
   chown tradebot:tradebot "$ROOT/.env"; chmod 600 "$ROOT/.env"
 fi
 if [ ! -f "$ROOT/gateway.env" ]; then
@@ -92,4 +98,8 @@ echo "== 7/7 15-minute IBKR paper pass"
 systemctl enable --now tradebot-ibkr.timer
 systemctl list-timers tradebot-ibkr.timer --no-pager
 echo
+if [ -f "$ROOT/bot/deploy/recorder/install.sh" ]; then
+  echo "== extra: order-flow recorder (deploy/recorder)"
+  bash "$ROOT/bot/deploy/recorder/install.sh" || echo "recorder install failed; see above"
+fi
 echo "Done. Gateway: systemctl status ibgateway | Passes: journalctl -u tradebot-ibkr -n 50 | Log: branch paper-log, folder ibkr/"
