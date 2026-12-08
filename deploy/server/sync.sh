@@ -52,7 +52,13 @@ fi
 
 # ---- 2. report -------------------------------------------------------------------------------------------------
 [ -d "$LOG/.git" ] || exit 0
-asbot git -C "$LOG" pull -q --rebase origin paper-log || asbot git -C "$LOG" rebase --abort 2>/dev/null
+# explicit refspec + rebase onto the tracking ref: "git pull --rebase" can fail with "Cannot rebase onto multiple
+# branches" when FETCH_HEAD holds several refs
+logsync() {
+  asbot git -C "$LOG" fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" \
+    && asbot git -C "$LOG" rebase -q origin/paper-log || { asbot git -C "$LOG" rebase --abort 2>/dev/null; return 1; }
+}
+logsync || echo "log sync failed"
 D=$LOG/server
 asbot mkdir -p "$D/reports"
 {
@@ -91,8 +97,8 @@ asbot git add server
 if ! asbot git diff --cached --quiet; then
   asbot git commit -q -m "server status $(date -u +%FT%H:%MZ)"
   for i in 1 2 3 4; do
-    asbot git push -q origin paper-log && break
-    asbot git pull -q --rebase origin paper-log || { asbot git rebase --abort; sleep $((i * 5)); }
+    asbot git push -q origin HEAD:paper-log && break
+    logsync || sleep $((i * 5))
   done
 fi
 exit 0
