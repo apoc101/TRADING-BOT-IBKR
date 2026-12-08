@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-08",
- "headline": "RESEARCH: 7 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE)",
+ "headline": "RESEARCH: 8 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 146,
-  "loop_variants": 1943
+  "loop_ideas": 147,
+  "loop_variants": 1944
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,12 +20,12 @@
  },
  "round": [
   {
-   "family": "rare_events_long_book",
+   "family": "strategy_switch_v12",
    "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 1161,
-   "oos_net": 0.04009628189359796,
-   "failed_at": "could be luck (deflated Sharpe)"
+   "verdict": "PROPOSE",
+   "oos_trades": 2742,
+   "oos_net": 0.023388228807568974,
+   "failed_at": null
   }
  ],
  "proposals": [
@@ -600,6 +600,88 @@
     "2025": [
      543,
      0.028890451630179486
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v12",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "The 'more high-% longs' lever for the 2%/week gap (James 6 Dec 23:54), stated before the run: v12 = v1 with the 9 rare-event long parts of rare_events_long_book added to its pool (33 parts), switched on and ranked by the same table, still at most 3 new trades a day. Reason: the account sits three-quarters idle and the pool is short of longs; risk: thin new parts add noise to the table, and they were picked knowing their test results. One idea.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    }
+   },
+   "oos_trades": 2742,
+   "oos_net": 0.023388228807568974,
+   "random_net": -0.0024531760451209743,
+   "dsr": 0.9702946594149922,
+   "account": {
+    "per_year": 0.31304947352341106,
+    "per_week": 0.005251283647400351,
+    "worst_fall": -0.6900724040527098,
+    "taken": 220
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "trades": 629,
+    "net": 0.03111620631199499,
+    "from": "2025-12-01",
+    "to": "2026-12-07"
+   },
+   "by_year": {
+    "2021": [
+     561,
+     0.013089142460199765
+    ],
+    "2022": [
+     532,
+     -0.0064406609750992765
+    ],
+    "2023": [
+     470,
+     0.04275469632846999
+    ],
+    "2024": [
+     582,
+     0.044510388224926575
+    ],
+    "2025": [
+     597,
+     0.02380936832101627
     ]
    }
   }

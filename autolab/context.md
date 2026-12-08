@@ -119,7 +119,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Signal ledger: 0 reclaim signal(s) recorded today, 3 in all.
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
-- Crawler news, 2026-12-05, 2026-12-06, 2026-12-07: news 602, insider sell 295, legal 220, other news 212, volatility pause 158, sec-8k 87, 8-K 8.01 70, insider buy 68, 8-K 7.01 68, 8-K 5.02 68, sec-6k 67, mover 10% 65
+- Crawler news, 2026-12-05, 2026-12-06, 2026-12-07: news 855, insider sell 343, other news 268, legal 249, volatility pause 166, sec-8k 103, insider buy 88, 8-K 8.01 73, 8-K 7.01 73, 8-K 5.02 73, sec-6k 72, mover 10% 65
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)
