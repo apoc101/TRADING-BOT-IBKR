@@ -52,12 +52,14 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    earlier week (name the week), and keep a short "## Running patterns" list: patterns seen in 2+ weeks,
    with the weeks and pooled numbers. A pattern that holds across weeks goes to the inbox with that
    evidence; one that reversed gets its inbox line's note updated in the report, not re-proposed.
-3c. Show the BAR TO BEAT at the top of the report (James, 5 Dec 2026, "at this moment in time"; check project
-   memory for a newer figure first): £36,800 on historical data = £2,000 on 1 Jan 2023 plus £250 on the
-   first trading day of each month (£13,750 paid in) to 4 Dec 2026, from the movers lab's crash-odds short
-   (top-1 walk-forward crash odds 3%+, $5+, $3m+/day, next open, 5-day hold, 5% of equity per short, IBKR
-   Tiered, estimated borrow; £36,825, worst fall 26%; the last year is already-seen data; needs margin).
-   Say for each new strategy design whether it could plausibly beat that bar and what would have to be true.
+3c. Show the BAR TO BEAT at the top of the report (check project memory and the movers lab for a newer figure
+   first). Current bar (movers lab, 8 Dec 2026, on real IBKR borrow fees downloaded 8 Dec): about £18,400 on
+   historical data = £2,000 on 1 Jan 2023 plus £250 on the first trading day of each month (£13,750 paid in)
+   to 4 Dec 2026, from the crash-odds short (top-1 walk-forward crash odds 3%+, $5+, $3m+/day, next open,
+   5-day hold, 5% of equity per short, IBKR Tiered); worst fall 26%; the last year is already-seen data; needs
+   margin. It replaces the 5 Dec figure of £36,800, which used estimated borrow (real fees on these picks are
+   about 2.5x the estimate). Say for each new strategy design whether it could plausibly beat the bar and
+   what would have to be true.
 4. DESIGN STRATEGIES (James, 5 Dec: the weekly bot must look for and create strategies from what it sees).
    Turn each promising pattern into a testable rule: entry trigger known at the close (or pre-market),
    universe, side, hold, exit, data needed, why it should work, and which existing idea it might duplicate.
