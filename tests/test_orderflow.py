@@ -123,6 +123,10 @@ def test_backup_uploads_and_prunes(tmp_path):
     assert rep["days"]["2026-11-01"].get("pruned") and not (tmp_path / "2026-11-01").exists()
     assert (tmp_path / "2026-12-07" / "events.parquet").exists()
     assert "orderflow/2026-12-07/events.parquet" in s3.objs
+    # today's day is backed up once its session has ended (summary.json written)
+    (tmp_path / "2026-12-08" / "summary.json").write_text("{}")
+    rep = backup.run(tmp_path, "2026-12-08", retention_days=21, s3=s3, bucket="b")
+    assert "2026-12-08" in rep["days"] and "orderflow/2026-12-08/summary.json" in s3.objs
     # without R2 nothing is deleted
     rep = backup.run(tmp_path, "2026-12-30", retention_days=1, s3=None)
     assert (tmp_path / "2026-12-07").exists() and rep["r2"] is False
@@ -257,6 +261,8 @@ def test_recorder_day(tmp_path, monkeypatch):
     assert any(e[2] == "ibkr_halted" for e in rec.store.buf["events"])
 
     # a data-permission error marks the name and it leaves the hot set at the next re-rank
+    rec.on_error(-1, 162, "Historical Market Data Service error message:API scanner subscription cancelled: 5")
+    assert not any(e["code"] == 162 for e in rec.errors)
     rec.on_error(1, 10092, "Deep market data is not supported", rec.contracts["SCN"])
     assert "SCN" in rec.no_data
     t[0] += 3600
