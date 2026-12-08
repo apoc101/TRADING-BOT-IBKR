@@ -61,7 +61,7 @@ def pool(mkt, parts=None, tag: str = "switch_pool") -> pd.DataFrame:
     """All parts' trades 2017 to date, each year on that year's walk-forward settings (2025's in the holdout).
     parts/tag: another list of (family, tier) parts pooled the same way under its own cache name (rare-events book)."""
     parts = PARTS if parts is None else parts
-    key = (id(mkt), tag)
+    key = (id(mkt), tag, mkt.T, mkt.N, str(mkt.dates[-1]))    # id alone can be reused by a later, different panel
     if key in _POOL:
         return _POOL[key]
     from families import BY_NAME, clear_cache
@@ -214,7 +214,7 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
          hold_block: bool = False, exit_off: str = "none", open_chk: str = "none",
          open_x: float = 0.05, open_rank: str = "none", open_w: float = 1.0,
          take: str = "none", take_m: float = 2.0, short_stop: float = 0.0,
-         max_fee: float = 0.0) -> pd.DataFrame:
+         max_fee: float = 0.0, extra: str = "none") -> pd.DataFrame:
     """score "mean": shrunk band average must clear thr. score "lcb" (version 2): a cautious estimate, the shrunk
     average minus one standard error (part's own trade spread / sqrt(n + k)), must be above zero; trades are ranked
     by it. gate: a part with a losing record on earlier years is off everywhere.
@@ -226,6 +226,12 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
     switches its strategy off (conditions are known before that day's open); "losing" does so only if the trade is
     under water at that close. Stops and earlier exits still apply; costs are kept as charged for the full hold."""
     df = pool(mkt)
+    if extra == "rare_longs":
+        # version 12: the 9 rare-event long parts (families.RareLongBook.PARTS) join the pool, on their own
+        # walk-forward settings, and are switched and ranked by the same table as every other part
+        from families import RareLongBook
+        df = pd.concat([df, pool(mkt, parts=RareLongBook.PARTS, tag="rare_long_pool")], ignore_index=True)
+        df = df.sort_values("entry_date").reset_index(drop=True)
     if "si" in layers and "si" not in df:
         # version 11 layer: the stock's own short interest (FINRA, as published before the signal day's close) as a
         # share of its shares: low under 5%, mid 5-15%, high 15%+, "" when unknown (ETFs, no report, before 2018)

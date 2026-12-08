@@ -2,7 +2,7 @@
 
 Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands that were fixed in advance (see scenarios.py). Reporting only: a band that looks good here is a lead, not a rule. A rule that says "only trade when X" has to be stated first and pass the gates as its own idea. * = under 30 trades, too thin to read.
 
-**Scenario now** (as of 2026-12-07): VIX 20-30 (21.67), S&P trend down, S&P volatility stormy, 20%+ movers normal (3.6/day).
+**Scenario now** (as of 2026-12-07): VIX 20-30 (23.26), S&P trend down, S&P volatility stormy, 20%+ movers normal (3.6/day).
 
 ## Ideas that cleared +0.5%/trade in every one of today's market bands (100+ trades each)
 
@@ -309,6 +309,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: +3.13% (1292) · 20-30: +1.13% (818) · 30+: +3.00% (143) |
 | S&P trend | up: +2.79% (1753) · down: +1.00% (500) |
 | S&P volatility vs normal | quiet: +2.83% (793) · normal: +2.37% (1144) · stormy: +1.39% (316) |
+
+### strategy_switch_v12 (main): PROPOSE, +2.34% over 2742 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +2.79% (502) · normal: +2.66% (1054) · hot: +1.41% (1121) |
+| 20%+ movers (group heat) | cold: +1.67% (821) · normal: +3.20% (1250) · hot: +1.55% (671) |
+| Movers following through | fading: +2.89% (1405) · running: +1.76% (1337) |
+| VIX | <20: +3.17% (1674) · 20-30: +0.77% (915) · 30+: +2.68% (153) |
+| S&P trend | up: +2.80% (2188) · down: +0.53% (554) |
+| S&P volatility vs normal | quiet: +2.83% (990) · normal: +2.48% (1401) · stormy: +0.39% (351) |
 
 ### strategy_switch_v5 (main): PROPOSE, +2.32% over 2612 trades
 

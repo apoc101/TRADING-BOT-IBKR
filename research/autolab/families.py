@@ -1181,7 +1181,8 @@ class SwitchBook(Family):
                              open_chk=p.get("open_chk", "none"), open_x=p.get("open_x", 0.05),
                              open_rank=p.get("open_rank", "none"), open_w=p.get("open_w", 1.0),
                              take=p.get("take", "none"), take_m=p.get("take_m", 2.0),
-                             short_stop=p.get("short_stop", 0.0), max_fee=p.get("max_fee", 0.0))
+                             short_stop=p.get("short_stop", 0.0), max_fee=p.get("max_fee", 0.0),
+                             extra=p.get("extra", "none"))
         df = df[df["entry_date"] >= (lo or DATA_START)]
         if hi is not None:
             df = df[df["entry_date"] < hi]
@@ -1865,6 +1866,13 @@ FAMILIES = [
            "stocks are often faded. Long-only.",
            1, {"min_si": [0.10, 0.20], "vr": [2.0, 3.0], "hold": [5, 10], "stop": [None]},
            s_si_breakout, ("min_si", "vr"), added="2026-12-07"),
+    SwitchBook("strategy_switch_v12", "The 'more high-% longs' lever for the 2%/week gap (James 6 Dec 23:54), stated "
+               "before the run: v12 = v1 with the 9 rare-event long parts of rare_events_long_book added to its pool "
+               "(33 parts), switched on and ranked by the same table, still at most 3 new trades a day. Reason: the "
+               "account sits three-quarters idle and the pool is short of longs; risk: thin new parts add noise to the "
+               "table, and they were picked knowing their test results. One idea.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3], "extra": ["rare_longs"]},
+               None, (), added="2026-12-08"),
     SwitchBook("strategy_switch_v11", "New condition layers for the switch table (plan told to James 6 Dec 23:19; "
                "lesson from v4-v10: add information, not timing rules). v11 = v1 with ONE more layer in each market "
                "condition, stated before the run: the stock's own recent volatility against its normal (calm, normal, "
