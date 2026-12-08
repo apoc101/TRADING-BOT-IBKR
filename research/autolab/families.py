@@ -1047,6 +1047,41 @@ def s_auditor_change(mkt, tier):
     return filings_8k(mkt, r"4\.01") & tier_mask(mkt, tier)
 
 
+def s_insider_sell_cluster(mkt, tier, n, window):
+    """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
+    risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
+    def build():
+        d = _sec_dir()
+        ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "filings", "plan_10b5_1"])
+        ins = ins[(ins.side == "sell") & ins.plan_10b5_1.isna()]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        F = np.zeros((mkt.T, mkt.N), dtype="float32")
+        np.add.at(F, (ti[keep], ins.ticker[keep].map(col).to_numpy()), ins.filings[keep].to_numpy("float32"))
+        return F
+    F = _memo(mkt, "insider_sell_filings", build)
+    roll = pd.DataFrame(F).rolling(window, min_periods=1).sum().to_numpy()
+    prev = np.vstack([np.zeros((1, mkt.N)), roll[:-1]])
+    c = mkt.df["close"]
+    r60 = (c / c.shift(60) - 1).to_numpy("float64")
+    return tier_mask(mkt, tier) & (roll >= n) & (prev < n) & (F > 0) & (_with(r60) >= 0.3)
+
+
+def s_turn_of_month_momentum(mkt, tier, k):
+    """On the second-to-last trading day of each month, buy the k tier stocks with the best 6-month gain that also
+    closed within 5% of their 20-day high (fresh inflows at the turn of the month go to the leaders)."""
+    d = pd.Series(mkt.dates)
+    last = (d.dt.month != d.shift(-1).dt.month).to_numpy()
+    rows = np.flatnonzero(np.roll(last, -1) & ~last)
+    c = mkt.df["close"]
+    rs = (c / c.shift(126) - 1).to_numpy("float64")
+    near = (c >= 0.95 * c.rolling(20, min_periods=15).max()).to_numpy(bool)
+    return _top_k(rs, rows, tier_mask(mkt, tier) & near, k)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1893,6 +1928,18 @@ FAMILIES = [
            "stocks are often faded. Long-only.",
            1, {"min_si": [0.10, 0.20], "vr": [2.0, 3.0], "hold": [5, 10], "stop": [None]},
            s_si_breakout, ("min_si", "vr"), added="2026-12-07"),
+    Family("turn_of_month_momentum_long", "Fresh idea for the 2%/week gap. On the second-to-last trading day of each "
+           "month, buy the 10 or 30 stocks with the best 6-month gain that sit within 5% of their 20-day high; hold "
+           "5 or 20 days. Reason: month-start inflows go to the leaders; risk: momentum crashes. Long-only, cash "
+           "account.",
+           1, {"k": [10, 30], "hold": [5, 20], "stop": [None]},
+           s_turn_of_month_momentum, ("k",), added="2026-12-08"),
+    Family("insider_sell_cluster_short", "Fresh idea, mirror of insider_cluster_long (which failed): 3 or 5 open-market "
+           "insider sale filings (not 10b5-1 plans) within 10 sessions at a stock up 30%+ over 60 sessions; short the "
+           "next session, hold 10 or 20 days. Reason: insiders cashing in after a run; risk: routine diversification "
+           "selling. Insider data ends 31 Mar 2026. Needs a margin account.",
+           -1, {"n": [3, 5], "window": [10], "hold": [10, 20], "stop": [None]},
+           s_insider_sell_cluster, ("n", "window"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-08"),
     Family("bear_market_leader_long", "Fresh idea for the 2%/week gap (the market is in a downtrend now). While the S&P "
            "is below its 200-day average, buy the 5 or 20 strongest stocks that close at a new 1-year high on 1.5x "
            "volume; hold 20 or 40 days. Reason: stocks that make highs while the market falls are the next "
