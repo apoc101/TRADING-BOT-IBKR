@@ -101,6 +101,7 @@ class Recorder:
         self.vol_mark: dict[str, float] = {}
         self.halted: dict[str, float] = {}
         self.seen_halts: set[str] = set()
+        self.halt_after: int | None = None
         self.sig_after: int | None = None
         self.scanner_rows: list[tuple[str, int, str]] = []
         self.news_extra: list[tuple[str, float, str]] = []
@@ -227,7 +228,8 @@ class Recorder:
         self.watch(add)
         self.store.event(ns(), None, "watchlist", str(len(self.tickers)),
                          {"added": add, "dropped": drop, "sources": {k: len(v) for k, v in src.items()},
-                          "crawler_errors": info.get("errors"), "premarket_complete": info.get("premarket_complete")})
+                          "crawler_errors": info.get("errors"), "premarket_complete": info.get("premarket_complete"),
+                          "premarket_snapshot": info.get("premarket_snapshot")})
         self.write_watchlist(ranked)
 
     def qualify(self, symbols: list[str]) -> list[str]:
@@ -326,15 +328,28 @@ class Recorder:
         from tradebot.crawler.client import CrawlerError
         if self.cr is None or not self.cr.configured:
             return
-        for hlt in wl.crawler_halts(self.cr, self.day):
+        since = None
+        if self.halt_after is None:
+            since = pd.Timestamp(f"{self.day} {self.cfg['session']['start']}", tz=NY).tz_convert("UTC").isoformat()
+        items, self.halt_after = wl.crawler_halts(self.cr, self.halt_after, since)
+        for hlt in items:
             sym = wl._sym(hlt.get("ticker"))
+            hid = hlt.get("id")
             for kind, at in (("halt", hlt.get("halted_at")), ("resume", hlt.get("resumed_at"))):
-                key = f"{kind}|{sym}|{at}"
-                if sym and at and key not in self.seen_halts:
-                    self.seen_halts.add(key)
-                    self.store.event(ns(pd.Timestamp(at).to_pydatetime()), sym, kind, hlt.get("halt_code"),
-                                     {"reason": hlt.get("reason"), "news_halt": hlt.get("news_halt"),
-                                      "seen_delay_minutes": hlt.get("seen_delay_minutes"), "watched": sym in self.tickers})
+                key = f"{kind}|{hid if hid is not None else sym}|{at if hid is None else ''}"
+                if not sym or not at or key in self.seen_halts:
+                    continue
+                self.seen_halts.add(key)
+                try:
+                    ts = ns(pd.Timestamp(at).to_pydatetime())
+                except (ValueError, TypeError):
+                    ts = ns()
+                self.store.event(ts, sym, kind, hlt.get("halt_code"),
+                                 {"halt_id": hid, "resume_id": hlt.get("resume_id"), "reason": hlt.get("reason"),
+                                  "news_halt": hlt.get("news_halt"), "halt_time_et": hlt.get("halt_time_et"),
+                                  "resume_time_et": hlt.get("resume_time_et"), "first_seen_at": hlt.get("first_seen_at"),
+                                  "resume_seen_at": hlt.get("resume_seen_at"),
+                                  "seen_delay_minutes": hlt.get("seen_delay_minutes"), "watched": sym in self.tickers})
         if self.sig_after is None:
             return
         try:
@@ -402,6 +417,7 @@ class Recorder:
         self.news_extra, self.scanner_rows, self.vol_mark, self.halted = [], [], {}, {}
         self.seen_halts.clear()
         self.sig_after = None
+        self.halt_after = None
 
     def run_session(self, day: str, end_s: float) -> None:
         cfg = self.cfg

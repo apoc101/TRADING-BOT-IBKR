@@ -277,3 +277,57 @@ def test_recorder_day(tmp_path, monkeypatch):
     assert rec.tickers == {} and (tmp_path / "2026-12-08" / "l1.parquet").exists()
     summary = json.loads((tmp_path / "2026-12-08" / "summary.json").read_text())
     assert summary["rows"]["depth"] == 1 and summary["delayed"] is True
+
+
+class FakeCrawler:
+    configured = True
+
+    def __init__(self):
+        self.calls = []
+        self.pm = {"0900": {"complete": False, "gaps": []},
+                   "0800": {"complete": True, "partial": True, "gaps": [
+                       {"symbol": "EARLY", "price_0800": 4.0, "gap": 0.3, "pm_dollar_volume": 3e6}]}}
+        self.halt_pages = [
+            {"halts": [{"id": 10, "ticker": "HLT", "halt_code": "T1", "halted_at": "2026-12-08T14:39:57.280Z",
+                        "resumed_at": None}], "next_after": 10, "more": False},
+            {"halts": [{"id": 10, "ticker": "HLT", "halt_code": "T1", "halted_at": "2026-12-08T14:39:57.280Z",
+                        "resumed_at": "2026-12-08T15:10:00.000Z", "resume_id": 12}], "next_after": 12, "more": False},
+        ]
+
+    def get(self, path, **p):
+        self.calls.append((path, p))
+        if path == "/api/bot/premarket":
+            return self.pm[p["snapshot"]]
+        if path == "/api/bot/halts":
+            return self.halt_pages.pop(0) if self.halt_pages else {"halts": [], "next_after": p.get("after"), "more": False}
+        return {"items": []}
+
+    def signals(self, after, **k):
+        return [], after, False
+
+    def watchlist(self, day):
+        return {"items": []}
+
+
+def test_crawler_premarket_snapshots_and_incremental_halts(tmp_path):
+    cr = FakeCrawler()
+    src, info = wl.crawler_sources(cr, "2026-12-09", "2026-12-08T00:00:00Z")
+    assert [g[0] for g in src["gap"]] == ["EARLY"] and info["premarket_snapshot"] == "0800"
+    cr.pm["0900"] = {"complete": True, "partial": False, "gaps": [
+        {"symbol": "LATE", "price_0900": 5.0, "gap": 0.5, "pm_dollar_volume": 9e6}]}
+    src, info = wl.crawler_sources(cr, "2026-12-09", "2026-12-08T00:00:00Z")
+    assert [g[0] for g in src["gap"]] == ["LATE"] and info["premarket_snapshot"] == "0900"
+
+    rec = Recorder(FakeIB(), tmp_path, load_config(), crawler=cr, port=4002)
+    rec.day = "2026-12-08"
+    rec.store = Store(tmp_path, rec.day)
+    rec.poll_crawler()                        # first call: since= start of session
+    rec.poll_crawler()                        # then after=; the same halt returns with its resume
+    rec.poll_crawler()                        # nothing new: no duplicate events
+    halts = [c for c in cr.calls if c[0] == "/api/bot/halts"]
+    assert "since" in halts[0][1] and halts[0][1]["since"].startswith("2026-12-08T09:00")
+    assert halts[1][1]["after"] == 10 and halts[2][1]["after"] == 12
+    ev = [(e[2], e[1]) for e in rec.store.buf["events"]]
+    assert ev == [("halt", "HLT"), ("resume", "HLT")]
+    want = int(datetime(2026, 12, 8, 14, 39, 57, 280000, tzinfo=timezone.utc).timestamp() * 1e9)
+    assert abs(rec.store.buf["events"][0][0] - want) < 1000                # millisecond halt time kept

@@ -21,7 +21,7 @@ Each US trading day, 04:00-20:00 New York (pre-market and after-hours included):
 | `trades` | Every trade (tick-by-tick "AllLast"): exchange time, price, size, venue, conditions | hottest 3 |
 | `quotes` | Every top-of-book change (tick-by-tick "BidAsk") | hottest 2 |
 | `depth` | Level 2 book changes, 20 levels a side, by venue/market maker (SMART depth) | hottest 3 |
-| `events` | Watchlist adds/drops and why, hot set changes, halts and resumes (crawler + IBKR), every crawler signal id, connection and data errors | all |
+| `events` | Watchlist adds/drops and why, hot set changes, halts and resumes (crawler, incremental every 2 minutes, millisecond halt times, keyed on the halt id; plus IBKR's own halted flag), every crawler signal id, connection and data errors | all |
 
 The 3/5 limits are IBKR's defaults at 100 market data lines: 3 Level 2 books and 5 tick-by-tick streams.
 Quote Booster packs raise them later if needed.
@@ -31,7 +31,7 @@ Quote Booster packs raise them later if needed.
 Built at 04:00 and rebuilt every 15 minutes (`src/tradebot/orderflow/watchlist.py`). Sources, strongest first;
 a name in several sources adds their weights:
 
-1. **gap**: crawler `/api/bot/premarket` gappers (whole market, 10%+ at 09:00 NY), joins at ~09:35 NY
+1. **gap**: crawler `/api/bot/premarket` gappers (whole market, 10%+): the 08:00 NY list from ~08:35 NY, replaced by the 09:00 list from ~09:35 NY (complete lists only)
 2. **scanner**: IBKR's own scanner (top % gainers, hot by volume, top losers), live from 04:00
 3. **switcher**: today's switcher candidates (paper-log `shadow/switch_candidates.json`, read from the bot's checkout at `/srv/tradebot/paper-log`)
 4. **news**: crawler signals for a ticker in the last 20 hours (roundups and repeats left out); new signals
