@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 302 ideas and about 29,508 settings tested (145 ideas / 1942 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 303 ideas and about 29,509 settings tested (146 ideas / 1943 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -149,3 +149,4 @@ Project-wide count: 302 ideas and about 29,508 settings tested (145 ideas / 1942
 | premarket_gap_fade_intraday_short | small | FAIL | 132 | +0.93% | -0.54% | 0.00 | -0.00% | too few out-of-sample trades |
 | leader_shock_long | main | FAIL | 783 | -0.27% | - | nan | -0.66% | pass mark (+0.5%/trade net) |
 | leader_shock_long | small | FAIL | 339 | -1.96% | - | nan | -0.85% | pass mark (+0.5%/trade net) |
+| rare_events_long_book | main | FAIL | 1161 | +4.01% | +1.57% | 0.71 | +0.42% | could be luck (deflated Sharpe) |

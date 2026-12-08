@@ -57,19 +57,21 @@ def _norm(mkt, df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def pool(mkt) -> pd.DataFrame:
-    """All parts' trades 2017 to date, each year on that year's walk-forward settings (2025's in the holdout)."""
-    key = id(mkt)
+def pool(mkt, parts=None, tag: str = "switch_pool") -> pd.DataFrame:
+    """All parts' trades 2017 to date, each year on that year's walk-forward settings (2025's in the holdout).
+    parts/tag: another list of (family, tier) parts pooled the same way under its own cache name (rare-events book)."""
+    parts = PARTS if parts is None else parts
+    key = (id(mkt), tag)
     if key in _POOL:
         return _POOL[key]
     from families import BY_NAME, clear_cache
     from data import CACHE
-    disk = CACHE / f"switch_pool-{mkt.dates[-1].date()}-{len(PARTS)}-v2.pkl"     # 15 minutes to rebuild otherwise
+    disk = CACHE / f"{tag}-{mkt.dates[-1].date()}-{len(parts)}-v2.pkl"     # 15 minutes to rebuild otherwise
     if disk.exists():
         _POOL[key] = _norm(mkt, pd.read_pickle(disk))
         return _POOL[key]
     out = []
-    for name, tier in PARTS:
+    for name, tier in parts:
         fam, picks = BY_NAME.get(name), _picks(name, tier)
         if fam is None or not picks:
             continue

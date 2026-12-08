@@ -1181,6 +1181,32 @@ class SwitchBook(Family):
         return switchbook.random_for(mkt, grp, draws)
 
 
+class RareLongBook(Family):
+    """One pooled book of rare-event longs, counted as ONE idea. Parts chosen by a rule stated before the run:
+    every long family in the ledger that cleared the +0.5% pass mark and stopped ONLY at "too few trades". Each
+    part trades on its own walk-forward settings for the year (switchbook.pool with these parts), so nothing is
+    re-tuned here. No switching, no cap on trades a day."""
+    PARTS = (("gap_hold_long", "main"), ("forward_split_long", "main"), ("russell_climbers_long", "main"),
+             ("lev_etf_panic_long", "main"), ("washout_leaders_bull_long", "main"),
+             ("lev_etf_trend_dip_long", "main"), ("lev_etf_trend_dip_long", "small"),
+             ("new_boss_turnaround_long", "main"), ("new_boss_turnaround_long", "small"))
+
+    def rule(self, tier, p):
+        return Rule(side=1, hold=20, stop=None, target=None, slip=SLIP[tier], borrow=0.0)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        import switchbook
+        df = switchbook.pool(mkt, parts=self.PARTS, tag="rare_long_pool")
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        import switchbook
+        return switchbook.random_for(mkt, grp, draws)
+
+
 class FadeBook(Family):
     """One pooled book of small-cap fade shorts, counted as ONE idea: reverse-split day, dead-cat bounce and the
     extended-hours volume gap fade, each at the settings its own walk-forward chose. Optional mania guard:
@@ -1743,6 +1769,13 @@ FAMILIES = [
                        "years only. Buy at the first check whose predicted net (after costs) is 1% or 2%+, at most 3 a "
                        "day; hold 5 or 10 sessions. Long-only.",
                        1, {"thr": [0.01, 0.02], "hold": [5, 10]}, None, (), added="2026-12-06"),
+    RareLongBook("rare_events_long_book", "Told to James 7 Dec 22:25: today's best results were rare, event-timed longs, "
+                 "each too thin to pass alone; pool them as one book, as the fade shorts were. Parts by a rule fixed "
+                 "before the run: every long idea in the ledger that cleared the pass mark and failed only on trade "
+                 "count (20% gap-and-hold, forward split, Russell climbers, 3x ETF panic dip, 3x ETF trend dip, "
+                 "rebound leaders in an uptrend, turnaround hire), each on its own walk-forward settings. Risk: the "
+                 "parts were picked knowing their test results, so the pooled average flatters; long-only, no borrow.",
+                 1, {"parts": ["all"]}, None, (), added="2026-12-08"),
     IntradayGapFade("premarket_gap_fade_intraday_short", "From James's Alphanume repo (7 Dec, Premarket Trading), rebuilt "
                     "on our 5-minute gapper history with a fixed rule: short a stock that opens 20% or 40%+ above the "
                     "prior close at the open, cover at 12:00 or 14:00 New York the same day. Reason: pre-market spikes "

@@ -10,6 +10,7 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 - strategy_switch_v7 (main, PROPOSE): vix 20-30 +1.13% (818), spy_trend down +1.00% (500), spy_vol stormy +1.39% (316), movers normal +3.15% (996)
 - strategy_switch_v5 (main, PROPOSE): vix 20-30 +0.93% (879), spy_trend down +1.59% (535), spy_vol stormy +2.46% (337), movers normal +3.08% (1174)
 - new_low_capitulation_long (small, FAIL): vix 20-30 +1.92% (540), spy_trend down +4.53% (689), spy_vol stormy +5.11% (438), movers normal +0.90% (745)
+- rare_events_long_book (main, FAIL): vix 20-30 +2.70% (414), spy_trend down +0.84% (176), spy_vol stormy +3.65% (326), movers normal +4.05% (515)
 - strategy_switch_v10 (main, FAIL): vix 20-30 +0.81% (862), spy_trend down +1.05% (531), spy_vol stormy +1.75% (330), movers normal +3.27% (1143)
 - strategy_switch_v4 (main, FAIL): vix 20-30 +0.75% (945), spy_trend down +1.44% (505), spy_vol stormy +1.89% (334), movers normal +2.69% (1221)
 - strategy_switch_book (main, PROPOSE): vix 20-30 +0.73% (879), spy_trend down +1.11% (535), spy_vol stormy +1.74% (337), movers normal +3.23% (1174)
@@ -209,6 +210,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: +4.39% (131) · 20-30: +3.08% (58) · 30+: +6.79% (10*) |
 | S&P trend | up: +3.91% (147) · down: +4.74% (52) |
 | S&P volatility vs normal | quiet: +3.33% (56) · normal: +5.79% (114) · stormy: -0.82% (29*) |
+
+### rare_events_long_book (main): FAIL, +4.01% over 1161 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +5.21% (324) · normal: +2.19% (556) · hot: +6.55% (271) |
+| 20%+ movers (group heat) | cold: +2.51% (375) · normal: +4.05% (515) · hot: +6.00% (271) |
+| Movers following through | fading: +5.08% (587) · running: +2.91% (574) |
+| VIX | <20: +4.61% (676) · 20-30: +2.70% (414) · 30+: +5.96% (71) |
+| S&P trend | up: +4.58% (985) · down: +0.84% (176) |
+| S&P volatility vs normal | quiet: +2.39% (238) · normal: +4.85% (597) · stormy: +3.65% (326) |
 
 ### crash_odds_short (small): FAIL, +3.91% over 437 trades
 
