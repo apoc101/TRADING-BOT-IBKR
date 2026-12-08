@@ -18,6 +18,14 @@ export default {
       if (!body) return json({ error: "no data yet" }, 404);
       return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
     }
+    // IBKR paper live view (docs/ibkr.md): the server's watcher pushes a snapshot on every order, fill or decision.
+    if (url.pathname === "/api/ibkr" && req.method === "POST") return ibkrPush(req, env);
+    if (url.pathname === "/api/ibkr" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      const body = await env.DATA.get("ibkr");
+      if (!body) return json({ error: "no data yet" }, 404);
+      return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
+    }
     // The kill switch (docs/overseer.md): starts the "Bot control" workflow, which writes the halt file every bot reads.
     if (url.pathname === "/api/control" && req.method === "POST") {
       if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
@@ -64,6 +72,18 @@ async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   }
   const d = await gh("/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" } });
   console.log(`dispatch ${workflow} (${cron}): HTTP ${d.status}${d.ok ? "" : " " + (await d.text()).slice(0, 200)}`);
+}
+
+// The server (tradebot.broker.watch) sends "Authorization: Bearer <IBKR_PUSH_TOKEN>". Same token is a Worker secret.
+async function ibkrPush(req, env) {
+  if (!env.IBKR_PUSH_TOKEN) return json({ error: "IBKR_PUSH_TOKEN not set" }, 503);
+  const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
+  if (!m || !same(await hmac("push", m[1]), await hmac("push", env.IBKR_PUSH_TOKEN))) return json({ error: "bad token" }, 403);
+  const body = await req.text();
+  if (body.length > 400000) return json({ error: "too big" }, 413);
+  try { JSON.parse(body); } catch { return json({ error: "not JSON" }, 400); }
+  await env.DATA.put("ibkr", body);      // free plan: 1,000 writes a day; the watcher sends ~150-300 on a trading day
+  return json({ ok: true });
 }
 
 async function control(req, env) {
