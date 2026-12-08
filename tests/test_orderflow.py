@@ -268,6 +268,8 @@ def test_recorder_day(tmp_path, monkeypatch):
     t[0] += 3600
     rec.rerank()
     assert "SCN" not in rec.hot_order
+    rec.rebuild()
+    assert "SCN" in rec.tickers           # still streaming Level 1: only the hot set excludes it
     rec.status("recording")
     assert json.loads((tmp_path / "status.json").read_text())["streaming"] == 6
 

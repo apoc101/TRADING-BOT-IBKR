@@ -106,7 +106,7 @@ class Recorder:
         self.news_extra: list[tuple[str, float, str]] = []
         self.errors: list[dict] = []
         self.no_data: set[str] = set()
-        self.timers: dict[str, float] = {}
+        self.timers: dict[str, float] = {"retry_denied": clock()}
         self.last_tick = 0.0
         self._wired = False
 
@@ -213,7 +213,7 @@ class Recorder:
         src, info = self.sources()
         # names already streaming get a small bonus so the list doesn't churn on noise
         src["streaming"] = [(s, 0.0, "streaming") for s in self.tickers if s not in self.cfg["core"]]
-        never = set(self.cfg["excluded"]) | self.no_data
+        never = set(self.cfg["excluded"])     # a data-permission message only keeps a name out of the hot set
         ranked = wl.rank(src, self.cfg["lines"], self.cfg["core"], never)
         want = {e.symbol: e for e in ranked}
         for s in list(self.hot):        # hot names stay streaming
@@ -397,7 +397,7 @@ class Recorder:
                  "delayed": self.delayed}, indent=1))
         self.status("idle")
         self.store, self.day = None, None
-        self.timers.clear()
+        self.timers = {"retry_denied": self.clock()}
         self.no_data.clear()
         self.news_extra, self.scanner_rows, self.vol_mark, self.halted = [], [], {}, {}
         self.seen_halts.clear()
@@ -424,6 +424,8 @@ class Recorder:
                     self.rebuild()
                 if self.due("rerank", cfg["hot"]["rerank_minutes"] * 60):
                     self.rerank()
+                if self.due("retry_denied", 3600):
+                    self.no_data.clear()       # retry names refused data: subscriptions can switch on mid-day
                 if self.due("crawler", 120):    # the crawler itself refreshes halts about every 2 minutes
                     self.poll_crawler()
                 if self.due("flush", cfg["flush_seconds"]):
