@@ -21,7 +21,7 @@ class FakeIB:
                                                              orderType="STP", lmtPrice=1.7976931348623157e308, auxPrice=11.2, tif="DAY", orderRef="stop"),
                           orderStatus=NS(status="PreSubmitted", filled=0.0))]
         self.fl = [NS(contract=NS(symbol="F"), execution=NS(time=NOW, side="BOT", shares=10.0, price=11.8, clientId=31, permId=98,
-                                                            orderId=7, execId="e1"), commissionReport=NS(commission=0.35))]
+                                                            orderId=7, execId="e1"), commissionReport=NS(commissionAndFees=0.35))]
 
     def connect(self, host, port, clientId, readonly, timeout):
         assert readonly is True

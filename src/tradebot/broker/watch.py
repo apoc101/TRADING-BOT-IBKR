@@ -85,6 +85,14 @@ def orders_part(ib) -> list[dict]:
     return sorted(out, key=lambda r: (r["symbol"], str(r["id"])))
 
 
+def _fee(c):
+    """ib_async 3.x renamed CommissionReport.commission to commissionAndFees (the old name warns, and goes in v4)."""
+    if c is None:
+        return None
+    v = getattr(c, "commissionAndFees", None)
+    return v if v is not None else getattr(c, "commission", None)
+
+
 def fills_part(ib) -> list[dict]:
     out = []
     for f in ib.fills():
@@ -93,7 +101,7 @@ def fills_part(ib) -> list[dict]:
         out.append({"time": when.astimezone(timezone.utc).isoformat() if when else str(e.time),
                     "symbol": f.contract.symbol, "side": "buy" if e.side == "BOT" else "sell",
                     "qty": _f(e.shares), "price": _f(e.price), "client": e.clientId, "order": e.permId or e.orderId,
-                    "commission": _f(getattr(c, "commission", None)), "exec_id": e.execId})
+                    "commission": _f(_fee(c)), "exec_id": e.execId})
     today = datetime.now(NY).date().isoformat()
     out = [x for x in out if x["time"][:10] >= today or not x["time"][:4].isdigit()]
     return sorted(out, key=lambda r: r["time"], reverse=True)
