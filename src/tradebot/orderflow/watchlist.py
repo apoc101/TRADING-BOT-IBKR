@@ -1,0 +1,232 @@
+"""Which names the recorder streams, and which few get tick-by-tick and Level 2.
+
+Sources, strongest first (a name in several sources adds their weights):
+
+* ``gap``      crawler /api/bot/premarket gappers (whole market, 10%+ at 09:00 NY, complete ~09:35 NY)
+* ``scanner``  IBKR's own scanner (top % gainers / hot by volume / losers), live from 04:00 NY
+* ``switcher`` the strategy switcher's candidates for today (paper-log shadow/switch_candidates.json)
+* ``news``     crawler signals for a ticker in the last ``news_hours`` (roundups and repeats left out)
+* ``crawler``  the crawler's ranked low-float catalyst watchlist
+
+Within a source, names are ordered by that source's own measure (pre-market dollar volume, scanner rank, signal
+weight, watchlist score). The pure functions here take plain dicts so they can be tested without IBKR or the web.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import math
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import requests
+
+WEIGHTS = {"gap": 3.0, "scanner": 2.5, "switcher": 2.5, "news": 2.0, "crawler": 1.5, "streaming": 1.0}
+
+
+@dataclass
+class Entry:
+    symbol: str
+    score: float = 0.0
+    reasons: list[str] = field(default_factory=list)
+    core: bool = False
+
+
+def _sym(x) -> str | None:
+    if not isinstance(x, str):
+        return None
+    s = x.strip().upper().replace(".", " ").replace("/", " ")
+    return s if s and len(s) <= 8 and all(c.isalnum() or c == " " for c in s) else None
+
+
+def from_premarket(body: dict, min_price: float = 1.0) -> list[tuple[str, float, str]]:
+    """(symbol, measure, note) for each pre-market gapper, ranked by pre-market dollar volume."""
+    out = []
+    for r in (body or {}).get("gaps") or []:
+        s = _sym(r.get("symbol"))
+        px = r.get("price_0900") or 0
+        if not s or px < min_price or str(r.get("security_type") or "").upper() in ("ETF", "ETN", "FUND"):
+            continue
+        dv = float(r.get("pm_dollar_volume") or 0)
+        out.append((s, dv, f"gap {100 * float(r.get('gap') or 0):+.0f}% pm ${dv / 1e6:.1f}m"))
+    return sorted(out, key=lambda t: -t[1])
+
+
+def from_switcher(cands: dict | None, day: str) -> list[tuple[str, float, str]]:
+    """Switcher candidates for `day` (its `for_session`), plus names near a close it is watching."""
+    if not cands or cands.get("for_session") != day:
+        return []
+    out, seen = [], set()
+    for c in cands.get("candidates") or []:
+        s = _sym(c.get("symbol"))
+        if s and s not in seen:
+            seen.add(s)
+            out.append((s, float(c.get("dollar_vol_m") or 0), f"switcher {c.get('strategy')} {c.get('side')}"))
+    for s in (cands.get("near_close") or {}):
+        s = _sym(s)
+        if s and s not in seen:
+            seen.add(s)
+            out.append((s, 0.0, "switcher near close"))
+    return out
+
+
+def from_signals(signals: list[dict], min_price: float = 1.0) -> list[tuple[str, float, str]]:
+    """News names: best weight per ticker; roundups, repeats and penny stocks left out."""
+    best: dict[str, tuple[float, str]] = {}
+    for g in signals or []:
+        s = _sym(g.get("ticker"))
+        if not s or g.get("label") == "news roundup" or g.get("repeat"):
+            continue
+        if (g.get("data") or {}).get("roundup"):
+            continue
+        lc = g.get("last_close")
+        if lc is not None and lc < min_price:
+            continue
+        w = float(g.get("weight") or 0.5)
+        if s not in best or w > best[s][0]:
+            best[s] = (w, f"news {g.get('label')} #{g.get('id')}")
+    return sorted(((s, w, n) for s, (w, n) in best.items()), key=lambda t: -t[1])
+
+
+def from_crawler_watchlist(body: dict) -> list[tuple[str, float, str]]:
+    out = []
+    for it in (body or {}).get("items") or []:
+        s = _sym(it.get("ticker") or it.get("symbol"))
+        if s:
+            out.append((s, float(it.get("score") or 0), f"crawler watchlist #{it.get('rank')}"))
+    return sorted(out, key=lambda t: -t[1])
+
+
+def from_scanner(rows: list[tuple[str, int, str]]) -> list[tuple[str, float, str]]:
+    """IBKR scanner rows as (symbol, rank 0 = best, scan code)."""
+    best: dict[str, tuple[float, str]] = {}
+    for sym, rank, code in rows or []:
+        s = _sym(sym)
+        if s:
+            m = 100.0 - rank
+            if s not in best or m > best[s][0]:
+                best[s] = (m, f"scanner {code} #{rank + 1}")
+    return sorted(((s, m, n) for s, (m, n) in best.items()), key=lambda t: -t[1])
+
+
+def rank(sources: dict[str, list[tuple[str, float, str]]], cap: int, core=(), excluded=()) -> list[Entry]:
+    """Combine sources into one ranked list of at most `cap` names. Core names always come first."""
+    excluded = {e.upper() for e in excluded}
+    entries: dict[str, Entry] = {}
+    for c in core:
+        if c.upper() not in excluded:
+            entries[c.upper()] = Entry(c.upper(), 1e9, ["core"], True)
+    for src, rows in sources.items():
+        w = WEIGHTS.get(src, 1.0)
+        n = max(len(rows), 1)
+        for i, (s, _m, note) in enumerate(rows):
+            if s in excluded:
+                continue
+            e = entries.setdefault(s, Entry(s))
+            if e.core:
+                continue
+            # source weight plus up to +1 for the top of that source's own ranking
+            e.score += w + (1.0 - i / n)
+            e.reasons.append(note)
+    out = sorted(entries.values(), key=lambda e: (-e.score, e.symbol))
+    return out[:cap]
+
+
+def hot_score(dollar_vol_window: float, move_pct: float) -> float:
+    """Live activity of a name over the last re-rank window: dollar volume, boosted by how far it has moved."""
+    if dollar_vol_window <= 0:
+        return 0.0
+    return math.log10(1 + dollar_vol_window) * (1 + min(abs(move_pct), 100) / 10)
+
+
+def pick_hot(scores: dict[str, float], current: dict[str, float], slots: int, now: float,
+             min_hold_s: float, switch_ratio: float, never=()) -> list[str]:
+    """Choose `slots` hot names with hysteresis.
+
+    `current` maps each hot name to the time it got its slot. An incumbent younger than `min_hold_s` keeps its slot;
+    otherwise a challenger replaces the weakest incumbent only with `switch_ratio` times its score.
+    """
+    never = set(never)
+    keep = [s for s in current if s not in never]
+    ranked = [s for s, v in sorted(scores.items(), key=lambda kv: -kv[1]) if v > 0 and s not in never]
+    for s in ranked:
+        if len(keep) < slots and s not in keep:
+            keep.append(s)
+    keep = keep[:slots] if len(keep) > slots else keep
+    for s in ranked:
+        if s in keep:
+            continue
+        movable = [k for k in keep if now - current.get(k, now) >= min_hold_s or k not in current]
+        if not movable:
+            break
+        weakest = min(movable, key=lambda k: scores.get(k, 0.0))
+        if scores[s] > switch_ratio * max(scores.get(weakest, 0.0), 1e-9):
+            keep[keep.index(weakest)] = s
+        else:
+            break
+    return keep
+
+
+# --- fetching ------------------------------------------------------------------------------------------------
+
+def read_switcher(paper_log: str | None = None, token: str | None = None,
+                  repo: str = "apoc101/trading-bot-ibkr", timeout: float = 20) -> dict | None:
+    """The switcher's candidates: a local paper-log checkout if given, else GitHub's contents API (read token)."""
+    rel = "shadow/switch_candidates.json"
+    if paper_log and (Path(paper_log) / rel).exists():
+        try:
+            return json.loads((Path(paper_log) / rel).read_text())
+        except (OSError, ValueError):
+            return None
+    token = token if token is not None else os.environ.get("GITHUB_TOKEN", "")
+    if not token:
+        return None
+    try:
+        r = requests.get(f"https://api.github.com/repos/{repo}/contents/{rel}", params={"ref": "paper-log"},
+                         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+                         timeout=timeout)
+        if r.status_code != 200:
+            return None
+        return json.loads(base64.b64decode(r.json()["content"]))
+    except (requests.RequestException, ValueError, KeyError):
+        return None
+
+
+def crawler_sources(cr, day: str, since_iso: str, min_price: float = 1.0) -> tuple[dict, dict]:
+    """Fetch the crawler's three sources. Returns (sources, info). Failures leave a source empty and are noted."""
+    from tradebot.crawler.client import CrawlerError
+    src: dict[str, list] = {}
+    info: dict = {"errors": []}
+    if cr is None or not cr.configured:
+        info["errors"].append("CRAWLER_BOT_TOKEN not set")
+        return src, info
+    try:
+        pm = cr.get("/api/bot/premarket", date=day)
+        src["gap"] = from_premarket(pm, min_price)
+        info["premarket_complete"] = pm.get("complete")
+    except CrawlerError as e:
+        info["errors"].append(str(e))
+    try:
+        sigs, _, _ = cr.signals(None, since=since_iso, max_pages=20)
+        src["news"] = from_signals(sigs, min_price)
+        info["signals"] = [{"id": s.get("id"), "ticker": s.get("ticker"), "label": s.get("label")} for s in sigs]
+    except CrawlerError as e:
+        info["errors"].append(str(e))
+    try:
+        src["crawler"] = from_crawler_watchlist(cr.watchlist(day))
+    except CrawlerError as e:
+        info["errors"].append(str(e))
+    return src, info
+
+
+def crawler_halts(cr, day: str, symbols=None) -> list[dict]:
+    from tradebot.crawler.client import CrawlerError
+    if cr is None or not cr.configured:
+        return []
+    try:
+        body = cr.get("/api/bot/halts", date=day, symbols=",".join(symbols) if symbols else None)
+    except CrawlerError:
+        return []
+    rows = body.get("halts") if isinstance(body, dict) else body
+    return [h for h in rows or [] if isinstance(h, dict)]

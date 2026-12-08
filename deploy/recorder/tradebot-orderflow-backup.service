@@ -1,0 +1,11 @@
+[Unit]
+Description=Order-flow nightly compaction + backup to Cloudflare R2
+
+[Service]
+Type=oneshot
+User=tradebot
+WorkingDirectory=/srv/tradebot/bot
+EnvironmentFile=/srv/tradebot/.env
+Environment=ORDERFLOW_ROOT=/srv/tradebot/orderflow
+ExecStart=/srv/tradebot/bot/.venv/bin/python -m tradebot.orderflow.run backup
+Nice=10

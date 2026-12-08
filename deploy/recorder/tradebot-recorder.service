@@ -1,0 +1,23 @@
+# Order-flow recorder: records market data from IB Gateway (paper, read-only, client id 41). Never places orders.
+# Runs alongside ibgateway.service from deploy/server/ (thread "Connect the bot to IBKR").
+[Unit]
+Description=Trading bot order-flow recorder (records only)
+After=network-online.target ibgateway.service
+Requires=ibgateway.service
+
+[Service]
+User=tradebot
+WorkingDirectory=/srv/tradebot/bot
+EnvironmentFile=/srv/tradebot/.env
+Environment=ORDERFLOW_ROOT=/srv/tradebot/orderflow
+Environment=ORDERFLOW_PORT=4002
+Environment=ORDERFLOW_CLIENT_ID=41
+ExecStart=/srv/tradebot/bot/.venv/bin/python -m tradebot.orderflow.run record
+Restart=always
+RestartSec=30
+# keep the box responsive for Gateway if the recorder misbehaves
+MemoryMax=2G
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
