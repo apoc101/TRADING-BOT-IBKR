@@ -7,6 +7,9 @@ Stored once on the branch research-data under finra/ and topped up nightly by th
                                avg_daily_volume, days_to_cover
   iborrowdesk.csv.gz           IBKR borrow history per symbol (one-off backfill): symbol, date, fee, rebate, available
   ibkr_borrow_<YYYY-MM>.csv.gz IBKR's own borrow file, one row per symbol per night: date, sym, feerate, rebaterate, available
+  ibkr_fee_history.csv.gz      IBKR's historical FEE_RATE daily bars for ~1,260 short candidates, Dec 2021 on (pulled from
+                               TWS 8 Dec 2026, research/movers/ibkr_borrow_pull.py): date, symbol, fee, fee_high, fee_low
+                               (% a year; no shares-available column). The nightly IBKR files take over from 7 Dec 2026.
 
     from tradebot.data import shortdata
     fees = shortdata.borrow()            # date, symbol, fee (% a year), available (shares)
@@ -85,6 +88,9 @@ def borrow(refresh: bool = True) -> pd.DataFrame:
     hist = _read("iborrowdesk.csv.gz", refresh=False)
     if hist is not None:
         parts.append(hist[["date", "symbol", "fee", "available"]])
+    fh = _read("ibkr_fee_history.csv.gz", refresh=False)
+    if fh is not None:   # real IBKR fee history (no availability); nightly files below win on the same day
+        parts.append(fh.assign(available=float("nan"))[["date", "symbol", "fee", "available"]])
     for n in _files():
         if n.startswith("ibkr_borrow_"):
             x = _read(n, refresh=refresh)
