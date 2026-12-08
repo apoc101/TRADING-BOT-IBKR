@@ -33,7 +33,7 @@ a name in several sources adds their weights:
 
 1. **gap**: crawler `/api/bot/premarket` gappers (whole market, 10%+ at 09:00 NY), joins at ~09:35 NY
 2. **scanner**: IBKR's own scanner (top % gainers, hot by volume, top losers), live from 04:00
-3. **switcher**: today's switcher candidates (paper-log `shadow/switch_candidates.json`)
+3. **switcher**: today's switcher candidates (paper-log `shadow/switch_candidates.json`, read from the bot's checkout at `/srv/tradebot/paper-log`)
 4. **news**: crawler signals for a ticker in the last 20 hours (roundups and repeats left out); new signals
    during the day join at the next rebuild
 5. **crawler**: the crawler's ranked catalyst watchlist

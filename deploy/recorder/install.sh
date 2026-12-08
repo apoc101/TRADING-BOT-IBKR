@@ -8,7 +8,7 @@ systemctl list-unit-files ibgateway.service >/dev/null || { echo "ibgateway.serv
 sudo -u tradebot "$BOT/.venv/bin/pip" install -q -e "$BOT[orderflow]"
 install -d -o tradebot -g tradebot -m 750 /srv/tradebot/orderflow
 touch /srv/tradebot/.env && chmod 600 /srv/tradebot/.env && chown tradebot:tradebot /srv/tradebot/.env
-for k in CRAWLER_BOT_TOKEN GITHUB_TOKEN R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET; do
+for k in CRAWLER_BOT_TOKEN R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET; do
   grep -q "^$k=" /srv/tradebot/.env || echo "note: $k is not set in /srv/tradebot/.env (see deploy/recorder/env.example)"
 done
 install -m 644 "$BOT"/deploy/recorder/tradebot-recorder.service /etc/systemd/system/

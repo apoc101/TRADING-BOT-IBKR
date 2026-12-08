@@ -12,6 +12,7 @@ EnvironmentFile=/srv/tradebot/.env
 Environment=ORDERFLOW_ROOT=/srv/tradebot/orderflow
 Environment=ORDERFLOW_PORT=4002
 Environment=ORDERFLOW_CLIENT_ID=41
+Environment=PAPER_LOG_DIR=/srv/tradebot/paper-log
 ExecStart=/srv/tradebot/bot/.venv/bin/python -m tradebot.orderflow.run record
 Restart=always
 RestartSec=30
