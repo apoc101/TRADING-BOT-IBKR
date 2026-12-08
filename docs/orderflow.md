@@ -17,13 +17,13 @@ Each US trading day, 04:00-20:00 New York (pre-market and after-hours included):
 
 | Stream | What | Who |
 | --- | --- | --- |
-| `l1` | Bid, ask, sizes, last, volume, high/low, halted flag, shortable shares, about every 250 ms | up to 95 names |
+| `l1` | Bid, ask, sizes, last, volume, high/low, halted flag, shortable shares, about every 250 ms | up to 85 names (15 lines left for the bot) |
 | `trades` | Every trade (tick-by-tick "AllLast"): exchange time, price, size, venue, conditions | hottest 3 |
 | `quotes` | Every top-of-book change (tick-by-tick "BidAsk") | hottest 2 |
 | `depth` | Level 2 book changes, 20 levels a side, by venue/market maker (SMART depth) | hottest 3 |
 | `events` | Watchlist adds/drops and why, hot set changes, halts and resumes (crawler + IBKR), every crawler signal id, connection and data errors | all |
 
-The 3/5/95 limits are IBKR's defaults at 100 market data lines: 3 Level 2 books and 5 tick-by-tick streams.
+The 3/5 limits are IBKR's defaults at 100 market data lines: 3 Level 2 books and 5 tick-by-tick streams.
 Quote Booster packs raise them later if needed.
 
 ## Watchlist
