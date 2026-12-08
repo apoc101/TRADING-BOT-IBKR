@@ -1065,6 +1065,75 @@ def s_short_capitulation(mkt, tier, jump, fall):
     return m & tier_mask(mkt, tier)
 
 
+_HOLDER_NAME = (r"BANK|BANCORP|JPMORGAN|GOLDMAN|MORGAN STANLEY|CITIGROUP|WELLS FARGO|BLACKROCK|VANGUARD|STATE STREET|"
+                r"FIDELITY|INVESCO|SCHWAB|BARCLAYS|UBS|CREDIT SUISSE|DEUTSCHE|NOMURA|HSBC|ROYAL BANK|TORONTO-DOMINION|"
+                r"CAPITAL MANAGEMENT|ASSET MANAGEMENT|ADVISORS|ADVISERS|PARTNERS|FUND|HOLDINGS L\.?P|INVESTMENT")
+
+
+def _cik_ticker_obs():
+    """Point-in-time (cik, ticker, date) observations from our own SEC store (8-K filings, insider filings, old
+    tickers), so filings by companies that later changed ticker or delisted still map to the ticker they had."""
+    d = _sec_dir()
+    k = pd.read_csv(d / "sec_8k.csv.gz", usecols=["cik", "ticker", "filing_date"]).rename(columns={"filing_date": "date"})
+    i = pd.read_csv(d / "insider.csv.gz", usecols=["cik", "ticker", "filing_date"]).rename(columns={"filing_date": "date"})
+    o = pd.read_csv(d / "tickers_old.csv.gz").rename(columns={"last_seen": "date"})
+    obs = pd.concat([k, i, o], ignore_index=True).dropna()
+    obs["cik"] = pd.to_numeric(obs.cik, errors="coerce")
+    obs["date"] = pd.to_datetime(obs.date, errors="coerce")
+    return obs.dropna().drop_duplicates().sort_values("date")
+
+
+def sec_forms(mkt, pattern, subject_only=True, drop_holder_names=False):
+    """[T, N] bool from the crawler project's SEC form history (news-relay sec-history, 2015 on; one row per filing
+    and entity). A filing matching `pattern` counts on the session AFTER its filed_date (the index has no time, so
+    a filing made after the close is never used early). Rows map to tickers by cik through our own point-in-time
+    observations (nearest within 2 years), falling back to SEC's current ticker; not by current ticker alone, which
+    would drop delisted companies."""
+    def f():
+        import glob, os
+        fs = sorted(glob.glob(os.path.expanduser("~/.cache/autolab/sec_forms/forms-*.csv.gz")))
+        if not fs:
+            raise FileNotFoundError("SEC form history not downloaded (news-relay sec-history)")
+        x = pd.concat([pd.read_csv(p, usecols=["filed_date", "form", "cik", "ticker", "company", "n_entities",
+                                               "subject_guess"]) for p in fs], ignore_index=True)
+        x = x[x.form.astype(str).str.fullmatch(pattern)]
+        if subject_only:
+            x = x[x.subject_guess == 1]
+        if drop_holder_names:
+            x = x[~x.company.astype(str).str.upper().str.contains(_HOLDER_NAME, regex=True)]
+        x = x.assign(date=pd.to_datetime(x.filed_date), cik=pd.to_numeric(x.cik, errors="coerce")).dropna(subset=["cik"])
+        x = x.sort_values("date")
+        obs = _cik_ticker_obs()
+        m = pd.merge_asof(x, obs.rename(columns={"ticker": "pit"}), on="date", by="cik", direction="nearest",
+                          tolerance=pd.Timedelta(days=730))
+        m["sym"] = m.pit.where(m.pit.notna(), m.ticker)
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        m = m[m.sym.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, m.date.values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        out = np.zeros((mkt.T, mkt.N), bool)
+        out[ti[keep], m.sym[keep].map(col).to_numpy()] = True
+        return out
+    return _memo(mkt, ("secforms", pattern, subject_only, drop_holder_names), f)
+
+
+def s_registration_spike(mkt, tier, runup):
+    """A share registration or equity prospectus (S-1, S-3, F-1, F-3 originals, 424B3/4/5; not 424B2 bank notes)
+    known the session after filing, at a stock up `runup`+ over the 20 sessions to that day: short the next open
+    (companies sell stock into spikes and the new supply caps the run)."""
+    ev = sec_forms(mkt, r"S-1|S-3|F-1|F-3|424B[345]")
+    c = mkt.c
+    r20 = np.full_like(c, np.nan); r20[20:] = c[20:] / c[:-20] - 1
+    return ev & (np.nan_to_num(r20) >= runup) & tier_mask(mkt, tier)
+
+
+def s_activist_13d(mkt, tier):
+    """A new Schedule 13D (an investor crossing 5% with intent to influence; amendments excluded) on this company,
+    known the session after filing: buy the next open."""
+    return sec_forms(mkt, r"SC 13D|SCHEDULE 13D", drop_holder_names=True) & tier_mask(mkt, tier)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -1964,6 +2033,19 @@ FAMILIES = [
            "leaders; risk: they fall hard when the market breaks again. Long-only.",
            1, {"k": [5, 20], "hold": [20, 40], "stop": [None]},
            s_bear_market_leader, ("k",), added="2026-12-08"),
+    Family("registration_spike_short", "First test on the crawler project's SEC form history (2015 on, matched by "
+           "company id). Short the next open after a share registration or equity prospectus (S-1, S-3, F-1, F-3, "
+           "424B3/4/5; bank-note 424B2 excluded) at a stock up 50% or 100% over 20 sessions; hold 10 or 20 days. "
+           "Reason: companies sell new stock into spikes; risk: shelf filings are routine and squeezes run on. Needs "
+           "a margin account.",
+           -1, {"runup": [0.5, 1.0], "hold": [10, 20], "stop": [None]},
+           s_registration_spike, ("runup",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-08"),
+    Family("activist_13d_long", "Crawler project's SEC form history. Buy the next open after a new Schedule 13D (an "
+           "investor crossing 5% with intent to push for change; amendments excluded; banks and fund managers named "
+           "as the subject dropped); hold 20 or 60 days. Reason: activists force buybacks, sales and board changes; "
+           "risk: the filing day already prices it. Long-only.",
+           1, {"hold": [20, 60], "stop": [None]},
+           s_activist_13d, (), added="2026-12-08"),
     Family("impairment_short", "Fresh idea from the SEC 8-K store. Short the next open after a material impairment "
            "filing (8-K item 2.06: the company writes down goodwill or an asset); hold 20 or 60 days. Reason: "
            "write-downs admit a failed deal or business and are often followed by more bad news; risk: the price "
