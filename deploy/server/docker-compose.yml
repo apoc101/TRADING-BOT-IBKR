@@ -13,4 +13,5 @@ services:
       READ_ONLY_API: "no"                    # the bot places paper orders; the adapter refuses non-paper accounts
       AUTO_RESTART_TIME: "11:50 PM"          # daily restart outside 04:00-20:00 New York
       TWOFA_TIMEOUT_ACTION: restart
+      EXISTING_SESSION_DETECTED_ACTION: primary   # the server always takes the paper session (8 Dec: a PC TWS login blocked it)
       TIME_ZONE: America/New_York
