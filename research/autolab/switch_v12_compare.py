@@ -11,7 +11,7 @@ from controls import HOLDOUT_START
 import switchbook as sb, switch_capped as sc
 mkt = Market(build_panel(7.0), funds()); END = str(HOLDOUT_START.date()); L = ("vix", "spy_trend", "movers")
 out = {}
-for name, kw in (("v1", {}), ("v12", {"extra": "rare_longs"})):
+for name, kw in (("v1", {}), ("v12", {"extra": "rare_longs"}), ("v13", {"extra": "new_boss"})):
     b = sb.book(mkt, 0.005, L, 3, **kw)
     e = b["expect"].to_numpy(); n = np.nan_to_num(b["cell_n"].to_numpy())
     c = np.clip(0.05 * e / 0.02, 0.025, 0.10); size = np.where(n >= 20, c, np.minimum(c, 0.05))
@@ -19,7 +19,7 @@ for name, kw in (("v1", {}), ("v12", {"extra": "rare_longs"})):
     lg = t[t.side > 0]; sh = t[t.side < 0]
     out[name] = {"trades": len(t), "net": round(float(t.net.mean()), 4), "longs": [len(lg), round(float(lg.net.mean()), 4)],
                  "shorts": [len(sh), round(float(sh.net.mean()), 4)]}
-    if name == "v12":
+    if name != "v1":
         new = t[t.part.isin([f"{a}|{b_}" for a, b_ in __import__("families").RareLongBook.PARTS])]
         out[name]["new_parts_taken"] = new.groupby("part").net.agg(["size", "mean"]).round(3).to_dict("index")
     for start in ("2023-01-01", "2021-01-01"):

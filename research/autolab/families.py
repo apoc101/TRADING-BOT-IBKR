@@ -1020,6 +1020,15 @@ def s_leader_shock(mkt, tier, d):
     return tier_mask(mkt, tier) & near & (_with(day_ret(mkt)) <= -d) & ~ev2
 
 
+def s_restructure_turnaround(mkt, tier, fall):
+    """A restructuring filing (8-K item 2.05, costs of an exit or disposal plan: layoffs, closures) at a stock
+    down `fall`+ over the last 60 sessions: buy the cost-cutting turn."""
+    ev = filings_8k(mkt, r"2\.05")
+    c = mkt.df["close"]
+    r60 = (c / c.shift(60) - 1).to_numpy("float64")
+    return ev & (_with(r60) <= -fall) & tier_mask(mkt, tier)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1866,6 +1875,18 @@ FAMILIES = [
            "stocks are often faded. Long-only.",
            1, {"min_si": [0.10, 0.20], "vr": [2.0, 3.0], "hold": [5, 10], "stop": [None]},
            s_si_breakout, ("min_si", "vr"), added="2026-12-07"),
+    SwitchBook("strategy_switch_v13", "Follow-up to v12, stated before the run and counted as a new trial: v13 = v1 with "
+               "ONLY the turnaround-hire part (new_boss_turnaround_long, main and small) added to the pool. Reason: it "
+               "was the one new part that paid inside v12 (+4 to +7% a trade); risk: that choice was made after "
+               "seeing v12's results, so the test years flatter it and the holdout has already been used by v12.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3], "extra": ["new_boss"]},
+               None, (), added="2026-12-08"),
+    Family("restructure_turnaround_long", "Fresh idea, sibling of the turnaround hire. A restructuring filing (8-K item "
+           "2.05: layoffs, closures, exit costs) at a stock down 20% or 40%+ over 60 sessions: buy and hold 20 or 40 "
+           "days. Reason: cost cuts at a depressed price reset the earnings path; risk: restructurings often come "
+           "before worse news. Long-only.",
+           1, {"fall": [0.20, 0.40], "hold": [20, 40], "stop": [None]},
+           s_restructure_turnaround, ("fall",), added="2026-12-08"),
     SwitchBook("strategy_switch_v12", "The 'more high-% longs' lever for the 2%/week gap (James 6 Dec 23:54), stated "
                "before the run: v12 = v1 with the 9 rare-event long parts of rare_events_long_book added to its pool "
                "(33 parts), switched on and ranked by the same table, still at most 3 new trades a day. Reason: the "

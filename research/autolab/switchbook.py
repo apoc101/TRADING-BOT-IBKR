@@ -226,6 +226,11 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
     switches its strategy off (conditions are known before that day's open); "losing" does so only if the trade is
     under water at that close. Stops and earlier exits still apply; costs are kept as charged for the full hold."""
     df = pool(mkt)
+    if extra == "new_boss":
+        # version 13: only the turnaround-hire part (main and small) joins the pool
+        nb = (("new_boss_turnaround_long", "main"), ("new_boss_turnaround_long", "small"))
+        df = pd.concat([df, pool(mkt, parts=nb, tag="new_boss_pool")], ignore_index=True)
+        df = df.sort_values("entry_date").reset_index(drop=True)
     if extra == "rare_longs":
         # version 12: the 9 rare-event long parts (families.RareLongBook.PARTS) join the pool, on their own
         # walk-forward settings, and are switched and ranked by the same table as every other part
