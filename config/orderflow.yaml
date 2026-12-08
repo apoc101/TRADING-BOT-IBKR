@@ -1,6 +1,6 @@
 # Order-flow recorder settings (docs/orderflow.md). Records only: the recorder never places orders.
 # IBKR limits at the default 100 market data lines: 100 Level 1 lines, 5 tick-by-tick, 3 Level 2 (depth).
-lines: 95                 # Level 1 names streamed at once (5 kept spare)
+lines: 85                 # Level 1 names streamed at once (15 of the 100 lines kept for the bot and other clients)
 core: [SPY, QQQ, IWM]     # always streamed, for market context
 excluded: [TJX]
 min_price: 1.0
