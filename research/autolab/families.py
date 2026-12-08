@@ -1029,6 +1029,24 @@ def s_restructure_turnaround(mkt, tier, fall):
     return ev & (_with(r60) <= -fall) & tier_mask(mkt, tier)
 
 
+def s_bear_market_leader(mkt, tier, k):
+    """While the S&P 500 ETF is below its 200-day average, a stock closes at a new 1-year high on 1.5x volume:
+    buy the k strongest such stocks that day (by 6-month gain). Leaders that make highs in a falling market."""
+    spy = mkt.df["close"]["SPY"]
+    bear = (spy < spy.rolling(200, min_periods=150).mean()).to_numpy(bool)
+    c = mkt.df["close"]
+    hi = (c >= c.rolling(252, min_periods=200).max()).to_numpy(bool)
+    rs = (c / c.shift(126) - 1).to_numpy("float64")
+    cand = tier_mask(mkt, tier) & bear[:, None] & hi & (_with(vol_ratio(mkt)) >= 1.5)
+    return _top_k(rs, np.flatnonzero(cand.any(1)), cand, k)
+
+
+def s_auditor_change(mkt, tier):
+    """8-K item 4.01 (change in the company's certifying accountant) known by today's close: short the next open.
+    Auditor exits often come before restatements, going-concern doubts or delisting."""
+    return filings_8k(mkt, r"4\.01") & tier_mask(mkt, tier)
+
+
 def s_rsplit_weak_mkt(mkt, tier, f):
     """News tracker idea N-reverse_split-spy_trend: a reverse split takes effect while SPY closes below its
     20-day average (weak tape: distressed issuers get no bid)."""
@@ -1875,6 +1893,17 @@ FAMILIES = [
            "stocks are often faded. Long-only.",
            1, {"min_si": [0.10, 0.20], "vr": [2.0, 3.0], "hold": [5, 10], "stop": [None]},
            s_si_breakout, ("min_si", "vr"), added="2026-12-07"),
+    Family("bear_market_leader_long", "Fresh idea for the 2%/week gap (the market is in a downtrend now). While the S&P "
+           "is below its 200-day average, buy the 5 or 20 strongest stocks that close at a new 1-year high on 1.5x "
+           "volume; hold 20 or 40 days. Reason: stocks that make highs while the market falls are the next "
+           "leaders; risk: they fall hard when the market breaks again. Long-only.",
+           1, {"k": [5, 20], "hold": [20, 40], "stop": [None]},
+           s_bear_market_leader, ("k",), added="2026-12-08"),
+    Family("auditor_change_short", "Fresh idea from the SEC 8-K store. Short the next open after an auditor change (8-K "
+           "item 4.01); hold 20 or 60 days. Reason: auditor exits often come before restatements or going-concern "
+           "doubts; risk: most changes are routine fee rotations. Needs a margin account.",
+           -1, {"hold": [20, 60], "stop": [None]},
+           s_auditor_change, (), borrow={"main": 0.03, "small": 0.10}, added="2026-12-08"),
     SwitchBook("strategy_switch_v13", "Follow-up to v12, stated before the run and counted as a new trial: v13 = v1 with "
                "ONLY the turnaround-hire part (new_boss_turnaround_long, main and small) added to the pool. Reason: it "
                "was the one new part that paid inside v12 (+4 to +7% a trade); risk: that choice was made after "
