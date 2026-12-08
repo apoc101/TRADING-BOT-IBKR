@@ -19,7 +19,7 @@ FEEDS = (
     dict(match=("reverse split",), part="reverse_split_short", side="short", kind="Reverse split announced",
          next="The short signal comes on the day the split takes effect, if the stock is $3+ and trades $1m+ a day."),
     dict(match=("insider buy",), part="insider_buyback_book_long", side="buy", kind="Insider bought $10,000+",
-         next="Feeds the insiders-and-buybacks book once that strategy is linked. Not a signal yet."),
+         next="Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company."),
     dict(match=("offering", "unregistered share sale"), part=None, side=None, kind="Share sale",
          next="New shares being sold. Supports a short already lined up, and is a caution on a long."),
 )

@@ -100,7 +100,8 @@ read, so a correction to which positions the account carries in takes effect on 
 What the bot computes itself: the 18 price-based strategies (the first live check matched the research loop on 18 of
 18). Crash-odds shorts come from the research loop's `signals`, used only when its table is for the same session.
 Not linked yet, so they can be ON but add no picks: the squeeze short (needs the squeeze bot's entries), the
-extended-hours gap fade (needs a pre-market volume scan) and the insider and buyback book (needs a live SEC feed).
+extended-hours gap fade (needs a pre-market volume scan). The insider and buyback book runs its two insider-buy
+parts from the crawler's live Form 4 feed (see "Insiders book" below); its buyback part waits for share counts.
 
 Borrow for shorts is charged at the dearer of the research loop's flat yearly rate, the strategy's own rate and the
 latest IBKR fee from the shared short-side data. Every short is marked as needing a margin account.
@@ -238,8 +239,16 @@ James, 6 Dec 2026: for now the account skips a short that IBKR cannot lend, and 
   `account10` in `shadow/switch.json`; `value10_gbp`, `open10`, `closed10` in `switch_equity.csv`. A stand-in for
   a short with no borrow is recorded when either account that skipped the original can take it. The 5-slot
   account stays the main one.
-- **Still not linked:** the insider and buyback book (needs a live SEC insider filings feed). The pre-market gap
-  fade has its own list under cross-check and adds no picks yet (see above).
+- **Insiders book (`pipeline/insiderbook.py`, 9 Dec 2026):** the research loop's `insider_buyback_book_long` now
+  gets picks from the crawler insider filings the bot stores under `crawler/days/`. Open-market buys (Form 4 code
+  P) count on the first session on or after their New York filing date. A signal needs a buy filed today, $100k+
+  of buys filed in the last 10 sessions, the main size tier and a market value of $1bn+ (SEC share count x today's
+  close, as research measures it; else the crawler's figure). After a 30%+ fall over 20 sessions it is the dip
+  version (hold 10, 15% stop), otherwise the plain one (hold 20). These are the settings each part's walk-forward
+  chose for 2024 and 2025. Buys filed after the evening step count one session late. The buyback part (share count
+  down 3%+ a year) still waits for live share counts. Buys that missed only on size are listed under `bot_near`.
+- **Still not linked:** the buyback part of the insiders book. The pre-market gap fade has its own list under
+  cross-check and adds no picks yet (see above).
 
 ## Proof that nothing changed
 

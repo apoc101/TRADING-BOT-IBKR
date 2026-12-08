@@ -117,7 +117,10 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
-        run: python -m tradebot.pipeline.switcher --state paper-log > /dev/null
+        run: |
+          # SEC share counts, for the insiders book's $1bn+ check (the tracker step below reads the same file)
+          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
+          python -m tradebot.pipeline.switcher --state paper-log > /dev/null
 
       - name: News-type tracker (how stocks move after each kind of news; descriptive, records only)
         if: ${{ !inputs.date }}
