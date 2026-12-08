@@ -97,3 +97,11 @@ Prices from IBKR UK's market data page, non-professional, per month:
   $25 a month more and isn't planned). Most hot small caps are Nasdaq-listed.
 - **A live login elsewhere takes the data.** While the paper Gateway records, a live TWS or IBKR Mobile session
   that pulls market data cuts the paper feed (error 10197, logged in `status.json`).
+
+### Competing sessions (error 10197)
+
+IBKR gives market data to one session per username. While TWS (live or paper) or IBKR Mobile is open on James's
+username, the server's paper Gateway gets no data (`status.json`: `"competing_session": true`, rows stop). Use
+Client Portal in a browser instead during US hours. The recorder heals itself: after 5 minutes with no Level 1
+update from any name it cancels and re-requests every stream (an `events` row `resubscribe`), every 2 minutes
+until data flows again.
