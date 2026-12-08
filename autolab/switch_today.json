@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-07",
+ "as_of": "2026-12-08",
  "conditions": {
   "vix": "20-30",
   "spy_trend": "down",
@@ -76,14 +76,14 @@
    "near": null,
    "borrow_flat_per_year": 0.15,
    "on": true,
-   "expected_net": 0.071,
+   "expected_net": 0.0638,
    "past_trades_in_these_conditions": 12,
-   "own_average": 0.0624,
+   "own_average": 0.0544,
    "confidence": {
-    "expected_net": 0.071,
+    "expected_net": 0.0638,
     "past_trades": 12,
-    "spread": 0.2872,
-    "lower_bound": 0.0267,
+    "spread": 0.2819,
+    "lower_bound": 0.0203,
     "stake_expected_gain": 0.1,
     "stake_with_evidence_floor": 0.05,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -103,13 +103,13 @@
    "near": [],
    "borrow_flat_per_year": 0.0,
    "on": true,
-   "expected_net": 0.0395,
+   "expected_net": 0.0394,
    "past_trades_in_these_conditions": 134,
-   "own_average": 0.0166,
+   "own_average": 0.0165,
    "confidence": {
-    "expected_net": 0.0395,
+    "expected_net": 0.0394,
     "past_trades": 134,
-    "spread": 0.2094,
+    "spread": 0.2093,
     "lower_bound": 0.0231,
     "stake_expected_gain": 0.0986,
     "stake_with_evidence_floor": 0.0986,
@@ -154,9 +154,8 @@
    },
    "signals": [],
    "near": [
-    "DBVT",
-    "GOOS",
-    "XIFR"
+    "FRNM",
+    "MLYS"
    ],
    "borrow_flat_per_year": 0.0,
    "on": true,
@@ -183,7 +182,7 @@
     "stop": null
    },
    "signals": [
-    "VIVS"
+    "RC"
    ],
    "near": [],
    "borrow_flat_per_year": 0.6,
@@ -229,32 +228,6 @@
    }
   },
   {
-   "strategy": "crash_odds_short",
-   "tier": "small",
-   "side": "short",
-   "settings": {
-    "min_odds": 0.05,
-    "hold": 10,
-    "stop": null
-   },
-   "signals": null,
-   "near": null,
-   "borrow_flat_per_year": 0.5,
-   "on": true,
-   "expected_net": 0.0215,
-   "past_trades_in_these_conditions": 42,
-   "own_average": 0.0577,
-   "confidence": {
-    "expected_net": 0.0215,
-    "past_trades": 42,
-    "spread": 0.3184,
-    "lower_bound": -0.016,
-    "stake_expected_gain": 0.0537,
-    "stake_with_evidence_floor": 0.0537,
-    "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
-   }
-  },
-  {
    "strategy": "extension_short",
    "tier": "main",
    "side": "short",
@@ -265,9 +238,7 @@
     "stop": null
    },
    "signals": [],
-   "near": [
-    "MOD"
-   ],
+   "near": [],
    "borrow_flat_per_year": 0.1,
    "on": true,
    "expected_net": 0.0202,
@@ -280,6 +251,32 @@
     "lower_bound": -0.0284,
     "stake_expected_gain": 0.0505,
     "stake_with_evidence_floor": 0.05,
+    "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
+   }
+  },
+  {
+   "strategy": "crash_odds_short",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "min_odds": 0.05,
+    "hold": 10,
+    "stop": null
+   },
+   "signals": null,
+   "near": null,
+   "borrow_flat_per_year": 0.5,
+   "on": true,
+   "expected_net": 0.0175,
+   "past_trades_in_these_conditions": 42,
+   "own_average": 0.0516,
+   "confidence": {
+    "expected_net": 0.0175,
+    "past_trades": 42,
+    "spread": 0.3167,
+    "lower_bound": -0.0199,
+    "stake_expected_gain": 0.0437,
+    "stake_with_evidence_floor": 0.0437,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
    }
   },
@@ -429,8 +426,7 @@
     "stop": null
    },
    "signals": [
-    "BHF",
-    "BKV"
+    "COGT"
    ],
    "near": [],
    "borrow_flat_per_year": 0.0,
@@ -485,7 +481,9 @@
     "hold": 60,
     "stop": 0.1
    },
-   "signals": [],
+   "signals": [
+    "CRTO"
+   ],
    "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
@@ -495,7 +493,7 @@
    "confidence": {
     "expected_net": -0.0057,
     "past_trades": 28,
-    "spread": 0.261,
+    "spread": 0.2609,
     "lower_bound": -0.0399,
     "stake_expected_gain": 0.025,
     "stake_with_evidence_floor": 0.025,
@@ -513,7 +511,9 @@
     "stop": null
    },
    "signals": [],
-   "near": [],
+   "near": [
+    "DXCM"
+   ],
    "borrow_flat_per_year": 0.03,
    "on": false,
    "expected_net": -0.0071,
