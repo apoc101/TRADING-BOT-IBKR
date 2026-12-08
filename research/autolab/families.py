@@ -1191,6 +1191,18 @@ def s_deregistration(mkt, tier):
     return sec_forms(mkt, r"15-12G|15-12B|25") & tier_mask(mkt, tier)
 
 
+def s_offering_withdrawn(mkt, tier):
+    """The company withdraws a registration (Form RW: a planned share sale called off), known the session after
+    filing: buy the next open (expected new supply is removed)."""
+    return sec_forms(mkt, r"RW") & tier_mask(mkt, tier)
+
+
+def s_stock_deal_acquirer(mkt, tier):
+    """The company files an S-4 or F-4 (original, not amendments): it is issuing shares to pay for an acquisition.
+    Short the next open (merger arbitrage funds short the acquirer, and stock-paid deals tend to disappoint)."""
+    return sec_forms(mkt, r"S-4|F-4") & tier_mask(mkt, tier)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -2090,6 +2102,18 @@ FAMILIES = [
            "leaders; risk: they fall hard when the market breaks again. Long-only.",
            1, {"k": [5, 20], "hold": [20, 40], "stop": [None]},
            s_bear_market_leader, ("k",), added="2026-12-08"),
+    Family("offering_withdrawn_long", "Crawler project's SEC form history. Buy the next open after the company "
+           "withdraws a share registration (Form RW: a planned offering called off); hold 10 or 20 days. Reason: the "
+           "new supply that hung over the stock is gone; risk: withdrawals also follow failed deals and weak demand. "
+           "Long-only.",
+           1, {"hold": [10, 20], "stop": [None]},
+           s_offering_withdrawn, (), added="2026-12-08"),
+    Family("stock_deal_acquirer_short", "Crawler project's SEC form history. Short the next open after the company "
+           "files an S-4/F-4 to issue shares for an acquisition; hold 20 or 60 days. Reason: merger-arbitrage funds "
+           "short the acquirer and stock-paid deals tend to lag; risk: most acquirers are large and steady. Needs a "
+           "margin account.",
+           -1, {"hold": [20, 60], "stop": [None]},
+           s_stock_deal_acquirer, (), borrow={"main": 0.03, "small": 0.10}, added="2026-12-08"),
     Family("passive_13g_long", "Crawler project's SEC form history. Buy the next open after a new Schedule 13G (a "
            "passive investor crossing 5%; amendments excluded; banks and fund managers named as the subject dropped); "
            "hold 20 or 60 days. Reason: a new large holder has done the homework and keeps buying; risk: 13Gs are "
