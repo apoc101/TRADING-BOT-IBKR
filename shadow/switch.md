@@ -1,12 +1,12 @@
 # Strategy switcher (forward test, records only)
 
-Signals from 2026-12-07. Conditions: VIX 20-30, S&P trend down, movers normal.
+Signals from 2026-12-08. Conditions: VIX 20-30, S&P trend down, movers normal (from an older research file).
 
 Picks for the next open:
 
-1. VIVS (short) from reverse_split_short small, expected +3.03%
+1. RC (short) from reverse_split_short small, expected +3.03%
 
-Record (started on 2026-12-04 with 27 positions already held): 3 closed at +13.18% a trade, 26 open; picks made live: 2, closed 0 at -.
+Record (started on 2026-12-04 with 27 positions already held): 8 closed at +13.18% a trade, 22 open; picks made live: 3, closed 0 at -.
 
 | Strategy | Tier | Side | On | Expected | Source | Candidates |
 |---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Record (started on 2026-12-04 with 27 positions already held): 3 closed at +13.1
 | buyback_shrink_long | small | long | ON | +3.95% | bot | - |
 | gap_hold_long | small | long | ON | +3.74% | bot | - |
 | new_low_capitulation_long | small | long | ON | +3.40% | bot | - |
-| reverse_split_short | small | short | ON | +3.03% | bot | VIVS |
+| reverse_split_short | small | short | ON | +3.03% | bot | RC |
 | deadcat_short | small | short | ON | +2.34% | bot | - |
 | crash_odds_short | small | short | ON | +2.15% | not wired (needs the crash-odds model; taken from the research loop's own signals when they are for the same day) | - |
 | extension_short | main | short | ON | +2.02% | bot | - |
@@ -25,9 +25,9 @@ Record (started on 2026-12-04 with 27 positions already held): 3 closed at +13.1
 | insider_buyback_book_long | main | long | ON | +0.87% | not wired (needs a live SEC insider filings feed) | - |
 | gap_hold_long | main | long | off | +0.04% | bot | - |
 | ext_volume_gap_fade_short | main | short | off | -0.07% | not wired (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)) | - |
-| new_low_capitulation_long | main | long | off | -0.44% | bot | BHF, BKV |
+| new_low_capitulation_long | main | long | off | -0.44% | bot | COGT |
 | buyback_shrink_long | main | long | off | -0.46% | bot | - |
-| first_new_high_long | small | long | off | -0.57% | bot | - |
+| first_new_high_long | small | long | off | -0.57% | bot | CRTO |
 | deadcat_short | main | short | off | -0.71% | bot | - |
 | lottery_short | small | short | off | -1.77% | bot | - |
 | extension_short | small | short | off | -1.87% | bot | - |
