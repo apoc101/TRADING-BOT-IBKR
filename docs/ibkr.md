@@ -1,7 +1,7 @@
 # Connecting the bot to IBKR (paper)
 
-Status, 8 Dec 2026: the connection is tested on James's PC (TWS, paper login, read-only). The order adapter
-is built. Paper order tests come next, then a small always-on cloud server with IB Gateway.
+Status, 8 Dec 2026: connection and paper orders tested on James's PC (TWS, paper login). Server setup is in
+`deploy/server/` and waits for James to rent the server.
 
 ## Why it doesn't run on GitHub
 
@@ -38,9 +38,20 @@ Exit: Never lock, Auto restart. IBKR asks for a fresh login with IBKR Mobile app
 `IBKR_HOST` (127.0.0.1), `IBKR_PORT` (7497 TWS paper, 4002 Gateway paper), `IBKR_CLIENT_ID` (31).
 Client ids in use: 11 research borrow download, 21 connection test, 31 the bot.
 
-## Hosting plan
+## The always-on server (deploy/server/)
 
-James's PC is for setup and short tests only. Continuous IBKR paper trading moves to a ~£4-5/month cloud
-server (4 GB) running IB Gateway with IBC for unattended restarts, as soon as the paper order tests pass.
-Cloudflare stays the 15-minute timer and dashboard host. Cloudflare Containers were considered and rejected
-(~$25-30/month always-on, and restarts wipe the disk).
+James's PC is for setup and short tests only (paper order test passed there on 8 Dec). Continuous IBKR paper
+trading runs on one small cloud server, shared with the order-flow recorder (deploy/recorder/, client 41):
+OVHcloud VPS-2, UK, 4 vCores / 8 GB, about £7.55 a month (Hetzner's CX plans were out of stock). Cloudflare
+Containers were rejected (~$25-30/month always-on, restarts wipe the disk).
+
+- `setup.sh` (Ubuntu 24.04, as root, safe to re-run): ufw (SSH only), Docker, user `tradebot`, a GitHub deploy key
+  with write access (for the paper-log branch), the code in /srv/tradebot/bot with a venv, the log in
+  /srv/tradebot/paper-log, secrets in /srv/tradebot/.env and /srv/tradebot/gateway.env (paper login, mode 600),
+  then it starts the Gateway, checks the connection read-only and enables the timer.
+- `docker-compose.yml` + `ibgateway.service`: IB Gateway paper with IBC (image gnzsnz/ib-gateway, host network,
+  API on 127.0.0.1:4002), daily restart 23:50 New York.
+- `tradebot-ibkr.timer` + `.service` + `run_pass.sh`: every 15 minutes in US hours, pull code and log, run
+  `python -m tradebot.paper.run --state /srv/tradebot/paper-log/ibkr --broker ibkr`, push the log. The IBKR run
+  keeps its own state in paper-log `ibkr/`, so it never touches the Alpaca trader's files.
+- IBKR still wants a fresh login roughly weekly; a paper login normally has no 2FA prompt.

@@ -1,0 +1,15 @@
+[Unit]
+Description=IB Gateway (paper) in Docker, with IBC
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/tradebot/bot/deploy/server
+ExecStart=/usr/bin/docker compose -p ibgateway up --remove-orphans
+ExecStop=/usr/bin/docker compose -p ibgateway down
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -160,6 +160,10 @@ class IBKR:
         if side not in ("buy", "sell"):
             raise IBKRRefused(f"side {side!r}")
         if side == "sell" and qty > self.held(symbol) + 1e-9:
+            end = time.time() + 5                   # a buy that just filled can take a moment to show as a position
+            while qty > self.held(symbol) + 1e-9 and time.time() < end:
+                self.ib.sleep(0.5)
+        if side == "sell" and qty > self.held(symbol) + 1e-9:
             raise IBKRRefused(f"sell {qty:g} {symbol} but hold {self.held(symbol):g}: no short sales in a Cash account")
         if price is not None and qty * price > self.max_order_usd:
             raise IBKRRefused(f"order worth ${qty * price:,.0f} is over the ${self.max_order_usd:,.0f} cap")
