@@ -3,7 +3,8 @@
 set -euo pipefail
 BOT=/srv/tradebot/bot
 LOG=/srv/tradebot/paper-log
-cd "$BOT" && git pull -q --ff-only origin main || echo "code pull failed; using the current checkout"
+# the server never edits code: always match GitHub main exactly
+cd "$BOT" && { git fetch -q origin main && git reset -q --hard origin/main; } || echo "code update failed; using the current checkout"
 cd "$LOG" && git pull -q --rebase origin paper-log || { git rebase --abort 2>/dev/null || true; echo "log pull failed"; }
 mkdir -p "$LOG/ibkr"
 cd "$BOT"
