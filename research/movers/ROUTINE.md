@@ -21,7 +21,8 @@ Each night:
 2b. Run `python -I research/movers/crash_short_forward.py` (added 5 Dec). It appends the day's top 5 crash-prone
    shorts by the frozen score AND by crash odds, with their odds, to `movers-research/crash_forward.jsonl`, and
    fills the 5/10-day short results once the bars exist. This is the clean forward test of "crash odds track
-   profit" (rank-1 picks under 3% crash odds lost in 2022-25). Records only.
+   profit" (rank-1 picks under 3% crash odds lost in 2022-25). Records only. Since 8 Dec each row also gets the real
+   IBKR fee and shares available on the decision day (fee_ibkr, avail_ibkr) and net5/net10_realfee once due.
 3. Judgement step, at most ~10 names a night, biggest first, from "Top unexplained" in `latest.md`:
    - Look for what the script can't see: EDGAR filings for that day and the day before (8-K, 8-K12B,
      S-1/424B resale, 13D/G, Form 4; WebFetch can read sec.gov, bash can't), the company's IR page and

@@ -121,7 +121,8 @@ def news_flags(u):
 
 
 def main():
-    base = pd.read_parquet(OUT / "crash_base.parquet")
+    from crash_short_base import realign
+    base = realign(pd.read_parquet(OUT / "crash_base.parquet"))
     names = [c for c in base.columns[4:4 + 64]]
     feats = names + EXTRA
     pd.set_option("display.width", 260, "display.max_colwidth", 80)

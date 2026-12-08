@@ -84,12 +84,17 @@ def fee_model(u):
     dates, cols = p["close"].index, np.array(p["close"].columns)
     S = shares_matrix(dates, cols)
     pf = panel_features(p, S)
-    t = len(dates) - 1
-    df = pd.DataFrame({k: v[t] for k, v in pf.items()})
-    df["symbol"], df["date"], df["shares"] = cols, dates[t], S[t]
-    df = df[np.isfinite(df.log_price)]
-    df = attach_short_data(df)
+    # FINRA short volume is published after the close, so the newest panel day can have none (8 Dec fix):
+    # fit on the latest day, within the last 5, whose short-volume input is mostly filled.
+    for t in range(len(dates) - 1, len(dates) - 6, -1):
+        df = pd.DataFrame({k: v[t] for k, v in pf.items()})
+        df["symbol"], df["date"], df["shares"] = cols, dates[t], S[t]
+        df = df[np.isfinite(df.log_price)]
+        df = attach_short_data(df)
+        if df.short_ratio5.notna().mean() > 0.5:
+            break
     fees = shortdata.borrow(refresh=False)
+    fees = fees[fees.date <= dates[t]]
     f = fees[fees.date == fees.date.max()][["symbol", "fee"]]
     tr = df.merge(f, on="symbol").dropna(subset=["fee"])
     X, y = tr[FEE_FEATS].to_numpy("float32"), np.log1p(tr.fee.clip(0, 2000).to_numpy())
@@ -171,7 +176,8 @@ def run_acct(Bk, picks, hold):
 
 def main():
     pd.set_option("display.width", 250, "display.max_colwidth", 80)
-    base = pd.read_parquet(OUT / "crash_base.parquet")
+    from crash_short_base import realign
+    base = realign(pd.read_parquet(OUT / "crash_base.parquet"))
     u = base[(base.dv20 >= DV_MIN) & (base.raw_close >= FLOOR) & (base.symbol != "TJX") & (base.date >= "2019-01-01")].copy()
     rc = u.raw_close.values
     u["band"] = np.where(u.dv20 >= 20e6, 2, 1)

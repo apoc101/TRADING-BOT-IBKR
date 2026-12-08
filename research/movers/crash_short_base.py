@@ -120,3 +120,13 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def realign(df: pd.DataFrame) -> pd.DataFrame:
+    """crash_base.parquet stores panel positions (t, n) from the day it was built. The shared panel gains new
+    listings and days, which shift them, so re-map t and n by date and symbol against today's panel (8 Dec fix)."""
+    p = __import__("autolab.data", fromlist=["load_shared"]).load_shared(30)
+    df = df.copy()
+    df["t"] = p["close"].index.get_indexer(pd.to_datetime(df.date))
+    df["n"] = pd.Index(p["close"].columns).get_indexer(df.symbol)
+    return df[(df.t >= 0) & (df.n >= 0)].copy()
