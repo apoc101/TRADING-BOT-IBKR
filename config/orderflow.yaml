@@ -22,3 +22,14 @@ session:                  # New York time; extended hours included
   end: "20:00"
 flush_seconds: 60         # buffered rows are written to part files this often
 retention_days: 21        # local days kept after a successful backup (R2 keeps everything)
+# Overnight historical ticks for past movers (backfill.py): read-only, own client id, 20:45-03:30 New York
+history:
+  client_id: 61
+  per_day: 5              # top names per date by dollar volume from config/orderflow_movers.csv
+  since: "2025-01-01"
+  trades: ["09:30", "10:30"]
+  quotes: ["09:30", "10:00"]
+  max_requests: 60        # per stream per name-day (1,000 ticks each)
+  gap_seconds: 12         # 50 historical requests per 10 minutes (IBKR allows 60)
+  stop: "03:30"
+  movers: config/orderflow_movers.csv

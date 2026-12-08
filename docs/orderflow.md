@@ -105,3 +105,44 @@ username, the server's paper Gateway gets no data (`status.json`: `"competing_se
 Client Portal in a browser instead during US hours. The recorder heals itself: after 5 minutes with no Level 1
 update from any name it cancels and re-requests every stream (an `events` row `resubscribe`), every 2 minutes
 until data flows again.
+
+## Research outputs (features, tape report, backfill)
+
+All research only; nothing here places orders.
+
+- **Features** (`src/tradebot/orderflow/features.py`): one row per symbol per minute in `<day>/features.parquet`.
+  Level 1: mid, spread (bps), top-of-book size imbalance, volume. Tick-by-tick trades: prints, volume, buyer- vs
+  seller-initiated volume (quote rule, then tick rule), trade imbalance, VWAP, average size, block share (prints of
+  $10k+), tape speed and busiest second. Tick-by-tick quotes: order-flow imbalance (Cont, Kukanov and Stoikov 2014).
+  Level 2: book rebuilt from IBKR's insert/update/delete messages; top-5 bid/ask size, imbalance over 5 and 10 levels.
+  Labels: this minute's return and the next 1, 5 and 15 minutes (log, from the mid).
+- **Tape report** (`report.py`): `<day>/tape_report.md` + `.json`, copy in `/srv/tradebot/orderflow/reports/`.
+  Per hot name: move, prints, buyer share, spread, busiest second, book imbalance, strongest pressure bursts and what
+  followed, and a 5-minute table. Across hot names: how each signal lined up with the next 5 minutes (rank
+  correlation, top vs bottom fifth). One day is an anecdote; the research loop pools days.
+- Both are made by the nightly backup (20:30 New York) before upload, or by hand:
+  `python -m tradebot.orderflow.run analyse [--day YYYY-MM-DD]`.
+- **Historical ticks backfill** (`backfill.py`, timer `tradebot-orderflow-backfill`, Mon-Fri 20:45 New York, stops
+  03:30): IBKR `reqHistoricalTicks` trades (09:30-10:30) and quotes (09:30-10:00) for the top 5 movers a day by
+  dollar volume from `config/orderflow_movers.csv` (Jan 2025 on, |move| 25%+ or gap 20%+, $1+, $5m+ traded; 2,421
+  name-days), newest first. Read-only, client id 61, 12 s between requests (50 per 10 min, IBKR allows 60), so it
+  never competes with the recorder. No Level 2 history exists at IBKR. Files: `history/<date>/trades/part-<SYM>.parquet`
+  and `quotes/`, progress in `history/progress.json`; uploaded to R2 under `history/`. A name whose median print is
+  more than 35% from the daily close is skipped as a reused ticker or split mismatch. Features work on these days too:
+  `run analyse --day history/<date>`.
+
+## No PC needed (tradebot-sync)
+
+`deploy/server/sync.sh` runs every 10 minutes (`tradebot-sync.timer`, as root):
+
+1. **Deploy:** when GitHub `main` moves, the server matches it, reinstalls Python packages if `pyproject.toml`
+   changed, installs changed systemd units, restarts the dashboard watcher if broker code changed, and restarts the
+   recorder for orderflow/crawler code, but only after 20:05 New York (never mid-session). IB Gateway is never
+   restarted automatically; a compose change is flagged as `gateway_change_pending`. So merging a PR on GitHub (phone
+   is fine) is a deploy.
+2. **Report:** a snapshot goes to branch `paper-log`, folder `server/`: `status.json` (services, code version, pending
+   restarts, reboot flag, disk), `orderflow_status.json` (recorder heartbeat), `orderflow_backup.json`,
+   `orderflow_watchlist.json`, `orderflow_last_summary.json`, `backfill_status.json`, `reports/<day>.md` (tape
+   reports), `recent_warnings.txt` (last 15 min of recorder/Gateway warnings) and `deploys.txt`.
+
+One-time install (the last step that needs the PC): `sudo bash /srv/tradebot/bot/deploy/server/install_sync.sh`.

@@ -5,6 +5,8 @@
   python -m tradebot.orderflow.run watchlist         print today's watchlist from the crawler + switcher (no IBKR)
   python -m tradebot.orderflow.run backup            compact finished days, upload to R2, prune old local days
   python -m tradebot.orderflow.run check [SYMBOL]    connect, stream SYMBOL for 20 s, report what data came back
+  python -m tradebot.orderflow.run analyse [--day D] features.parquet + tape report for a day (default: latest)
+  python -m tradebot.orderflow.run backfill [--limit N]  overnight IBKR historical ticks for past movers (client 61)
 
 Settings (environment): IBKR_HOST (127.0.0.1), ORDERFLOW_PORT (4002 = Gateway paper), ORDERFLOW_CLIENT_ID (41),
 ORDERFLOW_ROOT (/srv/tradebot/orderflow), ORDERFLOW_DELAYED=1 (use free delayed data until subscriptions are on),
@@ -67,9 +69,32 @@ def cmd_check(cfg, symbol: str) -> int:
     return 0
 
 
+def cmd_analyse(root: str, day: str | None) -> int:
+    from pathlib import Path
+    from tradebot.orderflow.backup import analyse, days
+    from tradebot.orderflow.store import compact
+    if day:
+        d = Path(root) / day
+    else:
+        done = [p for p in days(Path(root)) if (p / "summary.json").exists()]
+        if not done:
+            print("no finished day yet")
+            return 1
+        d = done[-1]
+    if (d / "summary.json").exists():
+        compact(d)
+    out = analyse(Path(root), d)
+    print(json.dumps(out, indent=1, default=str))
+    if (d / "tape_report.md").exists():
+        print(f"report: {d / 'tape_report.md'}")
+    return 0 if "error" not in out else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["record", "watchlist", "backup", "check"])
+    ap.add_argument("cmd", choices=["record", "watchlist", "backup", "check", "analyse", "backfill"])
+    ap.add_argument("--day", default=None, help="analyse: YYYY-MM-DD, or history/YYYY-MM-DD for a backfilled day")
+    ap.add_argument("--limit", type=int, default=None, help="backfill: at most N name-days (testing)")
     ap.add_argument("symbol", nargs="?", default="AAPL")
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--config", default=None)
@@ -84,6 +109,12 @@ def main(argv=None) -> int:
         rep = run(a.root, ny_now().strftime("%Y-%m-%d"), cfg["retention_days"])
         print(json.dumps(rep, indent=1))
         return 0 if all(d.get("verified", True) for d in rep["days"].values()) else 1
+    if a.cmd == "analyse":
+        return cmd_analyse(a.root, a.day)
+    if a.cmd == "backfill":
+        from tradebot.orderflow.backfill import main as backfill
+        print(json.dumps(backfill(a.root, cfg.get("history"), a.limit), indent=1))
+        return 0
     if a.cmd == "check":
         return cmd_check(cfg, a.symbol.upper())
     from ib_async import IB

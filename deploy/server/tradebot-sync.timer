@@ -1,0 +1,10 @@
+[Unit]
+Description=Every 10 minutes: server upkeep (deploy + status to GitHub)
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

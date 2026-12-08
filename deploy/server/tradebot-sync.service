@@ -1,0 +1,9 @@
+[Unit]
+Description=Trading server upkeep: deploy GitHub main, push a status snapshot to paper-log/server (no PC needed)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/srv/tradebot/bot/deploy/server/sync.sh
+TimeoutStartSec=8min
+Nice=10

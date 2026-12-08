@@ -1,0 +1,9 @@
+[Unit]
+Description=Overnight historical ticks backfill (20:45 New York, after the session and before the backup)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 20:45:00 America/New_York
+Persistent=false
+
+[Install]
+WantedBy=timers.target

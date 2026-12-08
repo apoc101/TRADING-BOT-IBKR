@@ -1,0 +1,188 @@
+"""Feature pipeline, tape report and historical-ticks backfill for the order-flow recorder (no IBKR needed)."""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+
+import numpy as np
+import pandas as pd
+import pytest
+
+pytest.importorskip("pyarrow")
+
+from tradebot.orderflow import backfill as B
+from tradebot.orderflow import features as F
+from tradebot.orderflow import report as R
+from tradebot.orderflow.store import Store
+
+T0 = int(datetime(2026, 12, 9, 14, 30, tzinfo=timezone.utc).timestamp() * 1e9)
+S = 1_000_000_000
+
+
+def synth_day(root, day="2026-12-09", minutes=40, seed=1):
+    """A day where buying pressure in a minute is followed by a rise: imbalance should line up with fwd moves."""
+    rng = np.random.default_rng(seed)
+    st = Store(root, day)
+    px = 10.0
+    for m in range(minutes):
+        push = 1 if (m // 5) % 2 == 0 else -1           # 5 minutes of buying, then 5 of selling
+        for k in range(30):
+            t = T0 + m * 60 * S + k * 2 * S
+            bid, ask = round(px - 0.01, 2), round(px + 0.01, 2)
+            st.add("l1", (t, "ABC", bid, 500.0, ask, 300.0 if push > 0 else 700.0, px, 100.0, 1e5 + m * 3000 + k * 100,
+                          px, px, 9.5, 0.0, 1e6, 1))
+            st.add("quotes", (t // S * S, t, "ABC", bid, ask, 500.0, 300.0 if push > 0 else 700.0))
+            # 2 prints: at the ask when buying, at the bid when selling
+            for j in range(2):
+                p = ask if (push > 0) ^ (rng.random() < 0.2) else bid
+                st.add("trades", (t // S * S, t + 1000 + j, "ABC", p, float(rng.integers(100, 2000)), "NSDQ", None,
+                                  False, False))
+            px = round(px + 0.005 * push, 3)
+            # Level 2: rebuild a 3-level book each 2 s (insert on first pass, then update)
+            for side in (0, 1):
+                for pos in range(3):
+                    op = 0 if (m == 0 and k == 0) else 1
+                    pr = ask + 0.01 * pos if side == 0 else bid - 0.01 * pos
+                    size = (200 if side == 0 else 400) if push > 0 else (400 if side == 0 else 200)
+                    st.add("depth", (t + 5000, "ABC", pos, "NSDQ", op, side, pr, float(size)))
+    st.add("l1", (T0, "XYZ", 5.0, 100.0, 5.02, 100.0, 5.01, 10.0, 1000.0, 5.0, 5.0, 5.0, 0.0, None, 1))
+    st.flush()
+    return st.day_dir
+
+
+def test_features_build_and_validate(tmp_path):
+    d = synth_day(tmp_path)
+    f = F.build(d)
+    abc = f[f.symbol == "ABC"].sort_values("bar")
+    assert len(abc) == 40
+    assert {"trade_imb", "ofi_norm", "depth_imb5", "spread_bps", "fwd_5", "speed", "vwap"} <= set(f.columns)
+    # first minute is a buying minute: most volume at the ask, book heavier on the bid, positive imbalance
+    first = abc.iloc[0]
+    assert first.trade_imb > 0.3 and first.depth_imb5 > 0 and first.n_trades == 60
+    assert 5 < first.spread_bps < 25
+    # buying minutes move up next: fwd_1 of a buying minute is positive
+    assert abc.iloc[1].fwd_1 > 0
+    assert F.validate(f) == []
+    out = F.write(d)
+    assert out["with_trades"] == 1 and out["with_depth"] == 1 and (d / "features.parquet").exists()
+
+
+def test_sign_trades_quote_and_tick_rule():
+    tr = pd.DataFrame({"ts": [1, 2, 3, 4], "recv_ts": [10, 20, 30, 40], "symbol": ["A"] * 4,
+                       "price": [10.02, 10.00, 10.01, 10.01], "size": [1.0] * 4})
+    bbo = pd.DataFrame({"t": [5], "symbol": ["A"], "bid": [10.00], "ask": [10.02], "bid_size": [1.0], "ask_size": [1.0]})
+    s = F.sign_trades(tr, bbo)["side"].tolist()
+    assert s[:2] == [1, -1]          # at the ask = buy, at the bid = sell
+    assert s[2] == 1                 # at the mid after a down-tick? 10.00 -> 10.01 is an up-tick: buy
+    assert s[3] == 1                 # same price again: carries the last tick direction
+
+
+def test_book_rebuild_insert_update_delete():
+    d = pd.DataFrame({"ts": [1, 2, 3, 4], "symbol": ["A"] * 4, "position": [0, 0, 1, 0], "mm": [None] * 4,
+                      "op": [0, 0, 1, 2], "side": [1, 1, 1, 1], "price": [10.0, 10.01, 10.0, 0], "size": [100.0, 50, 300, 0]})
+    snap = F.book_snapshots(d, 10)
+    # insert 10.00x100, insert 10.01x50 above it, update row 1 (10.00) to 300, delete row 0 -> only 10.00x300 left
+    assert snap.iloc[-1].bid_depth5 == 300 and snap.iloc[-1].book_levels == 1
+
+
+def test_tape_report(tmp_path):
+    d = synth_day(tmp_path)
+    out = R.write(d, tmp_path)
+    assert out["hot"] == ["ABC"] and out["problems"] == []
+    md = (d / "tape_report.md").read_text()
+    assert "## ABC" in md and "trade_imb" in md
+    assert (tmp_path / "reports" / f"{d.name}.md").exists()
+    rep = json.loads((d / "tape_report.json").read_text())
+    assert any(r["signal"] == "trade_imb" for r in rep["signals"])
+    f = pd.read_parquet(d / "features.parquet") if (d / "features.parquet").exists() else F.build(d)
+    ti = next(r for r in R.signal_table(f, "fwd_1") if r["signal"] == "trade_imb")
+    assert ti["rank_corr"] > 0      # in the synthetic day, buying pressure precedes the next minute's rise
+
+
+def test_backup_runs_analysis(tmp_path):
+    from tradebot.orderflow.backup import run
+    d = synth_day(tmp_path, day="2026-12-09")
+    (d / "summary.json").write_text("{}")
+    rep = run(tmp_path, "2026-12-10", 21, s3=None)
+    assert rep["days"]["2026-12-09"]["analysis"]["hot"] == ["ABC"]
+    assert (d / "features.parquet").exists() and (d / "tape_report.md").exists()
+
+
+# ---- backfill --------------------------------------------------------------------------------------------------
+class FakeHistIB:
+    def __init__(self, per_second=3, accounts=("DU1",)):
+        self.per_second, self.accounts, self.calls, self.connected = per_second, list(accounts), [], False
+
+    def connect(self, host, port, clientId, readonly, timeout):
+        assert readonly and clientId == 61
+        self.connected = True
+
+    def isConnected(self):
+        return self.connected
+
+    def disconnect(self):
+        self.connected = False
+
+    def managedAccounts(self):
+        return self.accounts
+
+    def sleep(self, s):
+        pass
+
+    def qualifyContracts(self, c):
+        return [] if c.symbol == "GONE" else [SimpleNamespace(conId=7, symbol=c.symbol)]
+
+    def reqHistoricalTicks(self, c, start, end, n, what, useRth, ignoreSize):
+        self.calls.append((what, start))
+        out, t = [], start.replace(microsecond=0)
+        stop = datetime(2026, 12, 9, 15, 30, tzinfo=timezone.utc) + timedelta(hours=1)
+        while len(out) < n and t < stop:
+            for _ in range(self.per_second):
+                if what == "TRADES":
+                    out.append(SimpleNamespace(time=t, price=10.0, size=100.0, exchange="NSDQ", specialConditions="",
+                                               tickAttribLast=SimpleNamespace(pastLimit=False, unreported=False)))
+                else:
+                    out.append(SimpleNamespace(time=t, priceBid=9.99, priceAsk=10.01, sizeBid=100.0, sizeAsk=200.0))
+            t += timedelta(seconds=1)
+        return out
+
+
+def test_backfill_pages_and_writes(tmp_path):
+    ib = FakeHistIB()
+    bf = B.Backfill(ib, tmp_path, {"max_requests": 50, "gap_seconds": 0}, clock=lambda: 0.0)
+    bf.connect()
+    q = [{"date": "2026-12-09", "symbol": "ABC", "close": "10"}, {"date": "2026-12-09", "symbol": "GONE", "close": "1"}]
+    st = bf.run(1e18, q)
+    assert st["items"] == 2
+    p = bf.progress
+    assert p["2026-12-09|GONE"]["trades"] == "unknown"
+    assert p["2026-12-09|ABC"]["trades"] == "done"
+    # 09:30-10:30 NY = 3600 s x 3 prints, no duplicates or gaps across pages
+    assert p["2026-12-09|ABC"]["n_trades"] == 3600 * 3
+    assert p["2026-12-09|ABC"]["n_quotes"] == 1800 * 3
+    f = F.build(tmp_path / "history" / "2026-12-09")
+    assert f["n_trades"].sum() == 3600 * 3 and f["mid"].notna().all()
+
+
+def test_backfill_cap_mismatch_and_live_refusal(tmp_path):
+    bf = B.Backfill(FakeHistIB(), tmp_path, {"max_requests": 2, "gap_seconds": 0}, clock=lambda: 0.0)
+    bf.connect()
+    bf.run(1e18, [{"date": "2026-12-09", "symbol": "ABC", "close": "10"}])
+    assert bf.progress["2026-12-09|ABC"]["trades"] == "partial"
+    bf.run(1e18, [{"date": "2026-12-09", "symbol": "OLD", "close": "40"}])
+    assert bf.progress["2026-12-09|OLD"]["trades"] == "mismatch"
+    with pytest.raises(RuntimeError):
+        B.Backfill(FakeHistIB(), tmp_path, port=4001).connect()
+    with pytest.raises(RuntimeError):
+        B.Backfill(FakeHistIB(accounts=("U123",)), tmp_path).connect()
+
+
+def test_queue_and_stop_time(tmp_path):
+    p = tmp_path / "m.csv"
+    p.write_text("date,symbol,ret,gap,dollar_volume,close,rank\n2026-12-08,AAA,0.3,0,1e7,5,1\n2026-12-08,BBB,0.3,0,2e7,5,6\n"
+                 "2024-12-01,CCC,0.3,0,1e7,5,1\n2026-12-01,TJX,0.3,0,9e9,5,1\n2026-12-05,DDD,0.3,0,1e7,5,2\n")
+    q = B.load_queue(p, 5, "2025-01-01", {"2026-12-05|DDD": {"final": True}})
+    assert [r["symbol"] for r in q] == ["AAA"]
+    st = B.stop_time(datetime(2026, 12, 9, 2, 0, tzinfo=timezone.utc), "03:30")   # 21:00 NY -> 03:30 NY next day
+    assert datetime.fromtimestamp(st, timezone.utc) == datetime(2026, 12, 9, 8, 30, tzinfo=timezone.utc)
