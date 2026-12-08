@@ -273,6 +273,20 @@ def test_recorder_day(tmp_path, monkeypatch):
     rec.status("recording")
     assert json.loads((tmp_path / "status.json").read_text())["streaming"] == 6
 
+    # a competing live session kills the feed: after 5 quiet minutes every stream is re-requested
+    rec.on_error(-1, 10197, "No market data during competing live session", rec.contracts["AAA"])
+    assert rec.status("recording")["competing_session"] is True
+    hot_before = list(rec.hot_order)
+    rec.last_tick = t[0]                  # last update just now
+    assert not rec.stale()
+    t[0] += 301
+    assert rec.stale()
+    n_mkt = len([c for c in ib.calls if c[0] == "mkt"])
+    rec.resubscribe()
+    assert len([c for c in ib.calls if c[0] == "mkt"]) == n_mkt + 6 and len(rec.tickers) == 6
+    assert rec.hot_order == hot_before and not rec.stale()
+    assert any(e[2] == "resubscribe" for e in rec.store.buf["events"])
+
     rec.end_day()
     assert rec.tickers == {} and (tmp_path / "2026-12-08" / "l1.parquet").exists()
     summary = json.loads((tmp_path / "2026-12-08" / "summary.json").read_text())

@@ -109,6 +109,8 @@ class Recorder:
         self.no_data: set[str] = set()
         self.timers: dict[str, float] = {"retry_denied": clock()}
         self.last_tick = 0.0
+        self.competing_since: float | None = None
+        self.subscribed_at = 0.0
         self._wired = False
 
     # --- connection ---------------------------------------------------------------------------------------
@@ -146,6 +148,8 @@ class Recorder:
         if code in NOT_SUBSCRIBED and sym:
             self.no_data.add(sym)
         if code == COMPETING:
+            if self.competing_since is None:
+                self.competing_since = self.clock()
             e["msg"] = "competing live session: a live TWS/IBKR Mobile login is using the market data"
         if self.store:
             self.store.event(ns(), sym, "ib_error", str(code), str(msg)[:300])
@@ -164,6 +168,7 @@ class Recorder:
                            _f(t.volume), _f(t.high), _f(t.low), _f(t.close), _f(t.halted), _f(t.shortableShares),
                            int(t.marketDataType or 0)))
                 self.last_tick = self.clock()
+                self.competing_since = None
                 h = _f(t.halted) or 0.0
                 if h != self.halted.get(sym, 0.0):
                     self.store.event(recv, sym, "ibkr_halted" if h else "ibkr_resumed", str(h))
@@ -254,6 +259,7 @@ class Recorder:
                 break
             self.tickers[s] = self.ib.reqMktData(self.contracts[s], "236")
             self.added_at[s] = now
+            self.subscribed_at = self.subscribed_at or now
             self.store.event(ns(), s, "watch_add", None, self.reasons.get(s))
             self.ib.sleep(0.03)          # stay well under IBKR's 50 messages a second
 
@@ -376,11 +382,41 @@ class Recorder:
                 {"symbol": e.symbol, "score": round(e.score, 3) if not e.core else None, "reasons": e.reasons}
                 for e in ranked]}, indent=1))
 
+    def stale(self, quiet_s: float = 300) -> bool:
+        """No Level 1 update from any streaming name for `quiet_s`: the feed is dead (e.g. a competing live session)."""
+        if not self.tickers:
+            return False
+        since = max(self.last_tick, self.subscribed_at)
+        return since > 0 and self.clock() - since >= quiet_s
+
+    def resubscribe(self) -> None:
+        """Cancel and re-request every stream. IBKR doesn't always resume data by itself after a competing session."""
+        syms, hot = list(self.tickers), list(self.hot_order)
+        self.store.event(ns(), None, "resubscribe", None,
+                         {"names": len(syms), "competing": self.competing_since is not None,
+                          "quiet_s": round(self.clock() - max(self.last_tick, self.subscribed_at))})
+        try:
+            self.set_hot([])
+        except Exception:
+            pass
+        for s in syms:
+            try:
+                self.ib.cancelMktData(self.contracts[s])
+            except Exception:
+                pass
+        self.tickers.clear()
+        self.ib.sleep(1)
+        self.watch(syms)
+        self.subscribed_at = self.clock()
+        if hot:
+            self.set_hot([h for h in hot if h in self.tickers])
+
     def status(self, state: str) -> dict:
         st = {"time": datetime.now(timezone.utc).isoformat(), "state": state, "day": self.day,
               "connected": bool(self.ib.isConnected()), "delayed": self.delayed, "client_id": self.client_id,
               "streaming": len(self.tickers), "hot": self.hot_order, "no_data": sorted(self.no_data)[:50],
               "last_tick_age_s": round(self.clock() - self.last_tick) if self.last_tick else None,
+              "competing_session": self.competing_since is not None,
               "rows": dict(self.store.counts) if self.store else {}, "errors": self.errors[-10:]}
         self.root.mkdir(parents=True, exist_ok=True)
         tmp = self.root / ".status.json.tmp"
@@ -412,6 +448,7 @@ class Recorder:
                  "delayed": self.delayed}, indent=1))
         self.status("idle")
         self.store, self.day = None, None
+        self.subscribed_at, self.last_tick, self.competing_since = 0.0, 0.0, None
         self.timers = {"retry_denied": self.clock()}
         self.no_data.clear()
         self.news_extra, self.scanner_rows, self.vol_mark, self.halted = [], [], {}, {}
@@ -444,6 +481,8 @@ class Recorder:
                     self.no_data.clear()       # retry names refused data: subscriptions can switch on mid-day
                 if self.due("crawler", 120):    # the crawler itself refreshes halts about every 2 minutes
                     self.poll_crawler()
+                if self.due("heal", 120) and self.stale():
+                    self.resubscribe()
                 if self.due("flush", cfg["flush_seconds"]):
                     self.store.flush()
                 if self.due("status", 30):
