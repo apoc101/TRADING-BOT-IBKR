@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-08",
- "headline": "RESEARCH: 8 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE)",
+ "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 147,
-  "loop_variants": 1944
+  "loop_ideas": 159,
+  "loop_variants": 1982
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,12 +20,36 @@
  },
  "round": [
   {
-   "family": "strategy_switch_v12",
+   "family": "turn_of_month_momentum_long",
    "tier": "main",
-   "verdict": "PROPOSE",
-   "oos_trades": 2742,
-   "oos_net": 0.023388228807568974,
-   "failed_at": null
+   "verdict": "FAIL",
+   "oos_trades": 1630,
+   "oos_net": 0.007235882428301219,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "turn_of_month_momentum_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 1642,
+   "oos_net": 0.008239216051226727,
+   "failed_at": "could be luck (deflated Sharpe)"
+  },
+  {
+   "family": "insider_sell_cluster_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 396,
+   "oos_net": 0.01966341747515623,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "insider_sell_cluster_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 153,
+   "oos_net": -0.004109122950028603,
+   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": [
@@ -682,6 +706,170 @@
     "2025": [
      597,
      0.02380936832101627
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v13",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "Follow-up to v12, stated before the run and counted as a new trial: v13 = v1 with ONLY the turnaround-hire part (new_boss_turnaround_long, main and small) added to the pool. Reason: it was the one new part that paid inside v12 (+4 to +7% a trade); risk: that choice was made after seeing v12's results, so the test years flatter it and the holdout has already been used by v12.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    }
+   },
+   "oos_trades": 2650,
+   "oos_net": 0.023493395811879567,
+   "random_net": -0.0027677371565767704,
+   "dsr": 0.9626316488873422,
+   "account": {
+    "per_year": 0.23080962387828774,
+    "per_week": 0.004001681269395485,
+    "worst_fall": -0.6900965818932014,
+    "taken": 234
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "trades": 601,
+    "net": 0.03195760127652367,
+    "from": "2025-12-01",
+    "to": "2026-12-07"
+   },
+   "by_year": {
+    "2021": [
+     545,
+     0.007989608771194062
+    ],
+    "2022": [
+     520,
+     -0.004099433405969909
+    ],
+    "2023": [
+     445,
+     0.04292799056840961
+    ],
+    "2024": [
+     551,
+     0.042564459917914306
+    ],
+    "2025": [
+     589,
+     0.02967554206209063
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v13",
+   "tier": "small",
+   "verdict": "PROPOSE",
+   "idea": "Follow-up to v12, stated before the run and counted as a new trial: v13 = v1 with ONLY the turnaround-hire part (new_boss_turnaround_long, main and small) added to the pool. Reason: it was the one new part that paid inside v12 (+4 to +7% a trade); risk: that choice was made after seeing v12's results, so the test years flatter it and the holdout has already been used by v12.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    }
+   },
+   "oos_trades": 2650,
+   "oos_net": 0.023493395811879567,
+   "random_net": -0.0027677371565767704,
+   "dsr": 0.9625513666110677,
+   "account": {
+    "per_year": 0.23080962387828774,
+    "per_week": 0.004001681269395485,
+    "worst_fall": -0.6900965818932014,
+    "taken": 234
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "trades": 601,
+    "net": 0.03195760127652367,
+    "from": "2025-12-01",
+    "to": "2026-12-07"
+   },
+   "by_year": {
+    "2021": [
+     545,
+     0.007989608771194062
+    ],
+    "2022": [
+     520,
+     -0.004099433405969909
+    ],
+    "2023": [
+     445,
+     0.04292799056840961
+    ],
+    "2024": [
+     551,
+     0.042564459917914306
+    ],
+    "2025": [
+     589,
+     0.02967554206209063
     ]
    }
   }

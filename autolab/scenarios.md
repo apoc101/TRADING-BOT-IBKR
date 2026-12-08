@@ -11,6 +11,7 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 - strategy_switch_v5 (main, PROPOSE): vix 20-30 +0.93% (879), spy_trend down +1.59% (535), spy_vol stormy +2.46% (337), movers normal +3.08% (1174)
 - new_low_capitulation_long (small, FAIL): vix 20-30 +1.92% (540), spy_trend down +4.53% (689), spy_vol stormy +5.11% (438), movers normal +0.90% (745)
 - rare_events_long_book (main, FAIL): vix 20-30 +2.70% (414), spy_trend down +0.84% (176), spy_vol stormy +3.65% (326), movers normal +4.05% (515)
+- turn_of_month_momentum_long (small, FAIL): vix 20-30 +0.82% (508), spy_trend down +2.00% (369), spy_vol stormy +1.47% (221), movers normal +0.86% (894)
 - strategy_switch_v10 (main, FAIL): vix 20-30 +0.81% (862), spy_trend down +1.05% (531), spy_vol stormy +1.75% (330), movers normal +3.27% (1143)
 - strategy_switch_v4 (main, FAIL): vix 20-30 +0.75% (945), spy_trend down +1.44% (505), spy_vol stormy +1.89% (334), movers normal +2.69% (1221)
 - strategy_switch_book (main, PROPOSE): vix 20-30 +0.73% (879), spy_trend down +1.11% (535), spy_vol stormy +1.74% (337), movers normal +3.23% (1174)
@@ -22,7 +23,20 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 - strategy_switch_v2 (small, PROPOSE): vix 20-30 +0.63% (795), spy_trend down +1.19% (461), spy_vol stormy +1.56% (321), movers normal +3.24% (1136)
 - insider_buyback_book_long (main, FAIL): vix 20-30 +0.61% (1072), spy_trend down +1.68% (808), spy_vol stormy +1.61% (558), movers normal +0.72% (1709)
 - insider_buyback_book_long (small, FAIL): vix 20-30 +0.61% (1072), spy_trend down +1.68% (808), spy_vol stormy +1.61% (558), movers normal +0.72% (1709)
+- strategy_switch_v13 (main, PROPOSE): vix 20-30 +0.57% (890), spy_trend down +0.91% (544), spy_vol stormy +1.06% (344), movers normal +3.57% (1200)
+- strategy_switch_v13 (small, PROPOSE): vix 20-30 +0.57% (890), spy_trend down +0.91% (544), spy_vol stormy +1.06% (344), movers normal +3.57% (1200)
 - strategy_switch_v8 (main, FAIL): vix 20-30 +0.52% (879), spy_trend down +0.51% (535), spy_vol stormy +1.42% (337), movers normal +2.53% (1174)
+
+### restructure_turnaround_long (small): FAIL, +13.49% over 28 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +17.07% (7*) · normal: +10.40% (14*) · hot: +16.10% (7*) |
+| 20%+ movers (group heat) | cold: +23.27% (3*) · normal: +4.96% (19*) · hot: +35.62% (6*) |
+| Movers following through | fading: +18.23% (17*) · running: +6.17% (11*) |
+| VIX | <20: +11.26% (17*) · 20-30: +16.94% (11*) · 30+: n/a (0) |
+| S&P trend | up: +17.76% (24*) · down: -12.11% (4*) |
+| S&P volatility vs normal | quiet: +6.35% (7*) · normal: +20.47% (17*) · stormy: -3.68% (4*) |
 
 ### washout_leaders_long (small): FAIL, +12.47% over 366 trades
 
@@ -178,6 +192,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | S&P trend | up: +5.15% (133) · down: +4.55% (33) |
 | S&P volatility vs normal | quiet: +7.26% (58) · normal: +3.80% (84) · stormy: +3.95% (24*) |
 
+### restructure_turnaround_long (main): FAIL, +4.36% over 47 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +9.32% (12*) · normal: +3.12% (21*) · hot: +1.95% (14*) |
+| 20%+ movers (group heat) | cold: -3.32% (13*) · normal: +8.37% (21*) · hot: +5.55% (13*) |
+| Movers following through | fading: +0.39% (29*) · running: +10.74% (18*) |
+| VIX | <20: -0.19% (34) · 20-30: +15.65% (12*) · 30+: +23.46% (1*) |
+| S&P trend | up: +1.21% (41) · down: +25.86% (6*) |
+| S&P volatility vs normal | quiet: -2.49% (14*) · normal: +6.48% (27*) · stormy: +10.78% (6*) |
+
 ### lev_etf_trend_dip_long (main): FAIL, +4.30% over 102 trades
 
 | Layer | Band: net per trade (trades) |
@@ -288,6 +313,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | S&P trend | up: +3.14% (1310) · down: +0.87% (295) |
 | S&P volatility vs normal | quiet: +3.86% (586) · normal: +2.17% (773) · stormy: +1.76% (246) |
 
+### auditor_change_short (main): FAIL, +2.46% over 164 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +0.87% (55) · normal: +3.58% (77) · hot: +2.91% (28*) |
+| 20%+ movers (group heat) | cold: +1.58% (37) · normal: +1.04% (84) · hot: +5.97% (43) |
+| Movers following through | fading: +3.45% (96) · running: +1.06% (68) |
+| VIX | <20: +3.09% (98) · 20-30: +1.74% (60) · 30+: -0.75% (6*) |
+| S&P trend | up: +2.23% (134) · down: +3.46% (30) |
+| S&P volatility vs normal | quiet: +5.44% (64) · normal: +0.50% (73) · stormy: +0.68% (27*) |
+
 ### lottery_short (small): FAIL, +2.42% over 824 trades
 
 | Layer | Band: net per trade (trades) |
@@ -309,6 +345,28 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: +3.13% (1292) · 20-30: +1.13% (818) · 30+: +3.00% (143) |
 | S&P trend | up: +2.79% (1753) · down: +1.00% (500) |
 | S&P volatility vs normal | quiet: +2.83% (793) · normal: +2.37% (1144) · stormy: +1.39% (316) |
+
+### strategy_switch_v13 (main): PROPOSE, +2.35% over 2650 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +2.98% (485) · normal: +2.44% (969) · hot: +1.51% (1133) |
+| 20%+ movers (group heat) | cold: +1.25% (784) · normal: +3.57% (1200) · hot: +1.44% (666) |
+| Movers following through | fading: +3.16% (1344) · running: +1.52% (1306) |
+| VIX | <20: +3.28% (1612) · 20-30: +0.57% (890) · 30+: +2.95% (148) |
+| S&P trend | up: +2.72% (2106) · down: +0.91% (544) |
+| S&P volatility vs normal | quiet: +2.70% (954) · normal: +2.43% (1352) · stormy: +1.06% (344) |
+
+### strategy_switch_v13 (small): PROPOSE, +2.35% over 2650 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +2.98% (485) · normal: +2.44% (969) · hot: +1.51% (1133) |
+| 20%+ movers (group heat) | cold: +1.25% (784) · normal: +3.57% (1200) · hot: +1.44% (666) |
+| Movers following through | fading: +3.16% (1344) · running: +1.52% (1306) |
+| VIX | <20: +3.28% (1612) · 20-30: +0.57% (890) · 30+: +2.95% (148) |
+| S&P trend | up: +2.72% (2106) · down: +0.91% (544) |
+| S&P volatility vs normal | quiet: +2.70% (954) · normal: +2.43% (1352) · stormy: +1.06% (344) |
 
 ### strategy_switch_v12 (main): PROPOSE, +2.34% over 2742 trades
 
@@ -441,6 +499,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: +0.41% (18*) · 20-30: -5.13% (8*) · 30+: +23.15% (4*) |
 | S&P trend | up: +0.14% (21*) · down: +6.24% (9*) |
 | S&P volatility vs normal | quiet: -5.01% (8*) · normal: -0.60% (17*) · stormy: +21.88% (5*) |
+
+### insider_sell_cluster_short (main): FAIL, +1.97% over 396 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +1.30% (166) · normal: +2.58% (173) · hot: +1.74% (52) |
+| 20%+ movers (group heat) | cold: -0.63% (85) · normal: +2.10% (164) · hot: +3.32% (147) |
+| Movers following through | fading: +1.96% (217) · running: +1.97% (179) |
+| VIX | <20: +4.69% (176) · 20-30: +0.19% (197) · 30+: -3.66% (23*) |
+| S&P trend | up: +2.32% (324) · down: +0.36% (72) |
+| S&P volatility vs normal | quiet: +2.49% (261) · normal: +2.01% (110) · stormy: -3.66% (25*) |
 
 ### washout_leaders_long (main): FAIL, +1.90% over 346 trades
 
@@ -629,6 +698,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | S&P trend | up: -0.14% (67) · down: +5.09% (16*) |
 | S&P volatility vs normal | quiet: -2.57% (28*) · normal: +1.87% (45) · stormy: +5.99% (10*) |
 
+### turn_of_month_momentum_long (small): FAIL, +0.82% over 1642 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +1.98% (795) · normal: +0.13% (719) · hot: -2.45% (128) |
+| 20%+ movers (group heat) | cold: -0.35% (468) · normal: +0.86% (894) · hot: +2.66% (280) |
+| Movers following through | fading: +0.31% (672) · running: +1.18% (970) |
+| VIX | <20: +0.36% (1077) · 20-30: +0.82% (508) · 30+: +9.66% (57) |
+| S&P trend | up: +0.48% (1273) · down: +2.00% (369) |
+| S&P volatility vs normal | quiet: +1.18% (543) · normal: +0.44% (878) · stormy: +1.47% (221) |
+
 ### lev_etf_panic_long (main): FAIL, +0.77% over 94 trades
 
 | Layer | Band: net per trade (trades) |
@@ -639,6 +719,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: -6.45% (22*) · 20-30: -0.08% (41) · 30+: +7.02% (31) |
 | S&P trend | up: -0.65% (51) · down: +2.46% (43) |
 | S&P volatility vs normal | quiet: -0.12% (6*) · normal: -2.66% (38) · stormy: +3.48% (50) |
+
+### turn_of_month_momentum_long (main): FAIL, +0.72% over 1630 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +2.35% (761) · normal: -0.74% (729) · hot: -0.46% (140) |
+| 20%+ movers (group heat) | cold: -0.82% (469) · normal: +1.18% (884) · hot: +1.87% (277) |
+| Movers following through | fading: +0.94% (664) · running: +0.57% (966) |
+| VIX | <20: +0.31% (1077) · 20-30: +1.23% (497) · 30+: +4.12% (56) |
+| S&P trend | up: +0.32% (1265) · down: +2.11% (365) |
+| S&P volatility vs normal | quiet: +0.59% (514) · normal: +0.94% (896) · stormy: +0.17% (220) |
 
 ### inplay_crash_short (small): FAIL, +0.69% over 754 trades
 
@@ -1014,6 +1105,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | S&P trend | up: -0.37% (361) · down: -0.24% (147) |
 | S&P volatility vs normal | quiet: +0.78% (143) · normal: +0.24% (275) · stormy: -3.84% (90) |
 
+### insider_sell_cluster_short (small): FAIL, -0.41% over 153 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -0.07% (68) · normal: -1.48% (70) · hot: +2.93% (14*) |
+| 20%+ movers (group heat) | cold: -1.47% (25*) · normal: +1.23% (66) · hot: -1.73% (62) |
+| Movers following through | fading: -0.24% (82) · running: -0.61% (71) |
+| VIX | <20: +2.61% (62) · 20-30: -1.83% (86) · 30+: -13.50% (5*) |
+| S&P trend | up: -0.40% (118) · down: -0.44% (35) |
+| S&P volatility vs normal | quiet: -1.18% (92) · normal: +0.43% (50) · stormy: +2.22% (11*) |
+
 ### coil_breakout_long (main): FAIL, -0.48% over 485 trades
 
 | Layer | Band: net per trade (trades) |
@@ -1178,6 +1280,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: +0.43% (344) · 20-30: -3.74% (130) · 30+: -2.96% (17*) |
 | S&P trend | up: -0.55% (466) · down: -5.24% (25*) |
 | S&P volatility vs normal | quiet: +1.01% (232) · normal: -2.22% (227) · stormy: -3.64% (32) |
+
+### bear_market_leader_long (small): FAIL, -0.79% over 383 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -2.64% (61) · normal: -0.72% (214) · hot: +0.11% (108) |
+| 20%+ movers (group heat) | cold: -0.44% (151) · normal: +0.08% (175) · hot: -4.38% (57) |
+| Movers following through | fading: -3.17% (166) · running: +1.03% (217) |
+| VIX | <20: -11.91% (18*) · 20-30: -1.46% (289) · 30+: +4.39% (76) |
+| S&P trend | up: n/a (0) · down: -0.79% (383) |
+| S&P volatility vs normal | quiet: -7.87% (9*) · normal: -2.82% (204) · stormy: +2.02% (170) |
 
 ### overnight_attention_long (small): FAIL, -0.85% over 602 trades
 
@@ -1377,6 +1490,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | S&P trend | up: -2.31% (5159) · down: +0.64% (2124) |
 | S&P volatility vs normal | quiet: -2.79% (2393) · normal: -0.62% (3501) · stormy: -1.25% (1389) |
 
+### auditor_change_short (small): FAIL, -1.49% over 257 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -8.91% (86) · normal: +1.32% (111) · hot: +4.66% (55) |
+| 20%+ movers (group heat) | cold: -1.54% (61) · normal: -1.27% (144) · hot: -2.03% (52) |
+| Movers following through | fading: -0.24% (142) · running: -3.03% (115) |
+| VIX | <20: -0.07% (162) · 20-30: -3.70% (79) · 30+: -4.98% (16*) |
+| S&P trend | up: +0.42% (204) · down: -8.82% (53) |
+| S&P volatility vs normal | quiet: +0.41% (104) · normal: -0.56% (110) · stormy: -8.45% (43) |
+
 ### dilution_short (main): FAIL, -1.53% over 469 trades
 
 | Layer | Band: net per trade (trades) |
@@ -1387,6 +1511,17 @@ Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands
 | VIX | <20: -0.25% (289) · 20-30: -3.16% (149) · 30+: -5.67% (31) |
 | S&P trend | up: -1.00% (359) · down: -3.29% (110) |
 | S&P volatility vs normal | quiet: -1.21% (151) · normal: -1.61% (253) · stormy: -2.02% (65) |
+
+### bear_market_leader_long (main): FAIL, -1.56% over 466 trades
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -3.19% (111) · normal: -0.62% (246) · hot: -2.00% (109) |
+| 20%+ movers (group heat) | cold: -1.47% (175) · normal: -2.51% (225) · hot: +1.47% (66) |
+| Movers following through | fading: -3.75% (189) · running: -0.06% (277) |
+| VIX | <20: -4.81% (27*) · 20-30: -2.63% (361) · 30+: +4.52% (78) |
+| S&P trend | up: n/a (0) · down: -1.56% (466) |
+| S&P volatility vs normal | quiet: -7.04% (10*) · normal: -1.86% (258) · stormy: -0.88% (198) |
 
 ### gap_down_reclaim_long (small): FAIL, -1.68% over 383 trades
 
