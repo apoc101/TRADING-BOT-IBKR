@@ -23,7 +23,7 @@ Descriptive only: the news history starts 29 Apr 2026, inside the research loop'
 | insider/stake | 2,296 | 1,428 | +0.20% | +0.37% | -0.15% | -1.07% | 40% |
 | reverse split | 1,733 | 609 | -0.90% | -1.40% | -0.73% | -3.35% | 37% |
 | crypto/treasury | 842 | 262 | +0.15% | -0.07% | -0.00% | -1.73% | 40% |
-| listing/compliance | 455 | 330 | -0.03% | -1.84% | -0.77% | -3.10% | 41% |
+| listing/compliance | 455 | 330 | -0.03% | -1.80% | -0.65% | -3.10% | 41% |
 | guidance down | 133 | 114 | -1.17% | -1.43% | -0.05% | -0.20% | 48% |
 
 ## Which stocks move most (cells with 30+ events, furthest from their tag's average after shrinkage)

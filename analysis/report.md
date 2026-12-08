@@ -1,6 +1,6 @@
-# Post-day analysis, 2026-12-07
+# Post-day analysis, 2026-12-08
 
-Written 07 Dec 2026 21:29 UK.
+Written 08 Dec 2026 07:16 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -14,13 +14,12 @@ Written 07 Dec 2026 21:29 UK.
 ## Verdict
 
 - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 2 week(s). Too early to judge (2 of 8 weeks).
-- PLUMBING: 1 of 25 passes did not run
 - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
 - Signal ledger: 0 reclaim signal(s) recorded today, 3 in all.
 - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
 - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
-- PIPELINE: News feed needs a look: crawler has not run for 34 minutes; crawler paused itself at its daily database limit; sec-feed is stale
-- RESEARCH: 7 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE)
+- PIPELINE: Overseer alert: Only 0 of 26 passes ran today (0%)
+- RESEARCH: 8 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE)
 - RESEARCH PROPOSAL (awaiting James): smallcap_fade_short_book small, +5.96%/trade on 535 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_book main, +2.27%/trade on 2612 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v2 main, +2.28%/trade on 2474 test trades
@@ -28,12 +27,14 @@ Written 07 Dec 2026 21:29 UK.
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v2 small, +2.28%/trade on 2474 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v5 main, +2.32%/trade on 2612 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v7 main, +2.39%/trade on 2253 test trades
-- SHADOW: new setups tonight (records only, not traded): reverse_split_short VIVS
-- SWITCHER (records only): conditions VIX 20-30, S&P trend down, movers hot; 10 of 24 strategies on; no new picks.
+- RESEARCH PROPOSAL (awaiting James): strategy_switch_v12 main, +2.34%/trade on 2742 test trades
+- SWITCHER (records only): conditions VIX 20-30, S&P trend down, movers normal; 13 of 24 strategies on; 1 pick(s) lined up for the next open: VIVS short (reverse_split_short small).
 - SWITCHER account: £2,000 on £2,000 paid in (+0 since the forward test began on 4 Dec), 0 of 5 slots in use; full record 26 open, 3 closed at +13.18% a trade.
 - SWITCHER 10-slot account (recorded only): £2,000 (+0 since 4 Dec), 0 of 10 slots in use, against £2,000 for the 5-slot account.
 - WEEKLY PATTERNS: week ['2026-11-30', '2026-12-04']; indexes SPY -0.000329512, QQQ 0.00525351, IWM 0.00734132; moves with no news 73%
+- DAILY REVIEW: 1 near-miss signal(s) on 2026-12-07: VIVS
 - NEWS TRACKER (descriptive): biggest differences within a news type: ai/tech theme, price under $5: -4.6% d5 vs -1.0% for the type (1312 events); offering, size under $300m: -4.9% d5 vs -1.5% for the type (871 events); ai/tech theme, size under $300m: -4.2% d5 vs -0.9% for the type (1121 events)
+- 2026-12-08: signals not recorded (no scores, or the day's bars are not complete)
 
 ## Scorecard (real paper trades, IBKR Tiered fees taken off)
 
@@ -46,28 +47,28 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 
 ## Plumbing
 
-- Passes run: 25 of 25; missed bars [18]
+- Passes run: 0 of 25
 - Live signals seen by the bot: 0, bought 0
 - Problems: none
 
 ## The whole pipeline
 
-- News feed needs a look: crawler has not run for 34 minutes; crawler paused itself at its daily database limit; sec-feed is stale
+- Overseer alert: Only 0 of 26 passes ran today (0%)
 
 | Bot | Today |
 |---|---|
-| Crawler | reports problems: crawler has not run for 34 minutes; crawler paused itself at its daily database limit; sec-feed is stale |
+| Crawler | healthy |
 | Setup and decision (reclaim) | 0 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | no fills recorded yet |
-| Overseer | 26 of 30 checks clear; 1 warning(s) |
+| Overseer | 0 of 1 checks clear; 1 alert(s) |
 
-- Overseer warn: The news crawler reports itself unhealthy
+- Overseer alert: Only 0 of 26 passes ran today (0%)
 
 
 ## News lab: what prices did after each kind of news
 
-4952 of 5140 stored signals measured over 3 day(s) from 2026-12-03; 1395 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+4952 of 5685 stored signals measured over 3 day(s) from 2026-12-03; 1395 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
@@ -114,9 +115,9 @@ By market mood (next day, against SPY): market up over 5 days +37.54% over 1963 
 
 ## Research loop (nightly, proposals only)
 
-RESEARCH: 7 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE)
+RESEARCH: 8 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE)
 
-Ideas tested project-wide: 298. Last publish 2026-12-07.
+Ideas tested project-wide: 304. Last publish 2026-12-08.
 
 | Proposal | Tier | Test trades | Net/trade | Status |
 |---|---|---|---|---|
@@ -127,6 +128,7 @@ Ideas tested project-wide: 298. Last publish 2026-12-07.
 | strategy_switch_v2 | small | 2474 | +2.28% | awaiting James |
 | strategy_switch_v5 | main | 2612 | +2.32% | awaiting James |
 | strategy_switch_v7 | main | 2253 | +2.39% | awaiting James |
+| strategy_switch_v12 | main | 2742 | +2.34% | awaiting James |
 
 Near misses followed on new data (records only):
 
@@ -140,21 +142,22 @@ Near misses followed on new data (records only):
 | lottery_short | small | +2.42% | 0 |  | 0 |
 | reverse_split_short | small | +8.31% | 0 |  | 0 |
 | smallcap_fade_short_book | small | +5.96% | 0 |  | 0 |
-| strategy_switch_book | main | +2.27% | 0 |  | 0 |
-| strategy_switch_book | small | +2.27% | 0 |  | 0 |
-| strategy_switch_v2 | main | +2.28% | 0 |  | 0 |
-| strategy_switch_v2 | small | +2.28% | 0 |  | 0 |
-| strategy_switch_v5 | main | +2.32% | 0 |  | 0 |
-| strategy_switch_v7 | main | +2.39% | 0 |  | 0 |
+| strategy_switch_book | main | +2.27% | 2 | -8.15% | 0 |
+| strategy_switch_book | small | +2.27% | 2 | -8.15% | 0 |
+| strategy_switch_v12 | main | +2.34% | 0 |  | 0 |
+| strategy_switch_v2 | main | +2.28% | 2 | -8.15% | 0 |
+| strategy_switch_v2 | small | +2.28% | 2 | -8.15% | 0 |
+| strategy_switch_v5 | main | +2.32% | 2 | -8.15% | 0 |
+| strategy_switch_v7 | main | +2.39% | 2 | -8.15% | 0 |
 
 ## Shadow strategies (research near misses on live data, records only)
 
-As of 2026-12-07: 3 running, 6 waiting for data or code.
+As of 2026-12-08: 3 running, 6 waiting for data or code.
 
 | Strategy | Tier | Side | Forward trades | Net/trade | Wins | Backtest | Open | New tonight |
 |---|---|---|---|---|---|---|---|---|
 | gap_hold_long | main | buy | 0 | - | 0 | +3.13% | - | - |
-| reverse_split_short | small | short | 0 | - | 0 | +8.31% | VIVS | VIVS |
+| reverse_split_short | small | short | 0 | - | 0 | +8.31% | VIVS | - |
 | deadcat_short | small | short | 0 | - | 0 | +4.13% | - | - |
 
 Waiting: news_insider_buy_long (waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)); news_insider_buy_dip_long (waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)); buyback_shrink_long (waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)); news_8k_dilution_short (waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding)); ext_volume_gap_fade_short (ext_volume_gap_fade_short uses its own simulator and data, which the nightly step can't run yet); smallcap_fade_short_book (smallcap_fade_short_book uses its own simulator and data, which the nightly step can't run yet).
@@ -175,13 +178,13 @@ Week ['2026-11-30', '2026-12-04'].
 - Moves with no news: 0.727074
 - Themes: commissioning, endpoint, threat, proceeds, resumes, surge
 
-Nightly (2026-12-04): 7 new signals, 0 closed, 0 open, 0 closed in total.
+Nightly (2026-12-07): 72 new signals, 0 closed, 0 open, 0 closed in total.
 
 Ideas sent to the research loop so far: 4.
 
 ## Strategy switcher (forward test, records only)
 
-Signals from the 2026-12-07 close. Conditions: VIX 20-30, S&P trend down, movers hot (older research table).
+Signals from the 2026-12-07 close. Conditions: VIX 20-30, S&P trend down, movers normal.
 
 Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result, 5 open at most): £2,000 on £2,000 paid in, +0 since 4 Dec, 0 of 5 slots in use.
 
@@ -189,7 +192,7 @@ Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result,
 
 Full record (every pick, no cap): started with 27 positions; 26 open, 3 closed at +13.18% a trade (3 wins); picks made live: 2, closed 0 at -.
 
-Picks for the next open: none.
+Picks for the next open: VIVS short from reverse_split_short small (expected +3.03%).
 
 | Stock | Side | Strategy | Entered | Open result | Sessions left | Account |
 |---|---|---|---|---|---|---|
@@ -220,7 +223,7 @@ Picks for the next open: none.
 | YEXT | buy | insider_buyback_book_long main | 2026-12-01 | +1.18% | 35 |  |
 | JJSF | buy | first_new_high_long small | 2026-11-19 | -6.50% | 48 |  |
 
-Not computed by the bot yet: crash_odds_short main (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short small (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)); crash_odds_short small (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short main (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)); insider_buyback_book_long main (needs a live SEC insider filings feed).
+Not computed by the bot yet: crash_odds_short main (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); crash_odds_short small (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short small (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)); insider_buyback_book_long main (needs a live SEC insider filings feed); ext_volume_gap_fade_short main (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)).
 
 Closed so far by strategy: crash_odds_short 1 at +15.23%; ext_volume_gap_fade_short 1 at +15.14%; gap_hold_long 1 at +9.18%.
 
