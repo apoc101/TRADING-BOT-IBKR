@@ -1,0 +1,271 @@
+"""Order-flow recorder: watchlist ranking, hot-set hysteresis, parquet store, recorder wiring with a fake IB."""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from types import SimpleNamespace
+
+import pytest
+
+from tradebot.orderflow import watchlist as wl
+from tradebot.orderflow.recorder import Recorder, load_config, session_window
+
+pa = pytest.importorskip("pyarrow")
+ib_async = pytest.importorskip("ib_async")
+import pyarrow.parquet as pq  # noqa: E402
+
+from tradebot.orderflow.store import Store, compact  # noqa: E402
+from tradebot.orderflow import backup  # noqa: E402
+
+
+# --- watchlist -------------------------------------------------------------------------------------------------
+
+def test_sources_and_rank():
+    pm = {"complete": True, "gaps": [
+        {"symbol": "AAA", "price_0900": 5, "gap": 0.4, "pm_dollar_volume": 9e6, "security_type": "CS"},
+        {"symbol": "BBB", "price_0900": 0.5, "gap": 1.0, "pm_dollar_volume": 2e7},           # under $1
+        {"symbol": "ETFX", "price_0900": 30, "gap": 0.2, "pm_dollar_volume": 5e7, "security_type": "ETF"},
+        {"symbol": "TJX", "price_0900": 100, "gap": 0.1, "pm_dollar_volume": 1e8}]}
+    gaps = wl.from_premarket(pm)
+    assert [g[0] for g in gaps] == ["TJX", "AAA"]
+    sigs = [{"id": 5, "ticker": "CCC", "label": "fda", "weight": 3, "last_close": 4},
+            {"id": 6, "ticker": "DDD", "label": "news roundup", "weight": 0},
+            {"id": 7, "ticker": "AAA", "label": "offering", "weight": 1, "last_close": 4},
+            {"id": 8, "ticker": "EEE", "label": "news", "repeat": True}]
+    news = wl.from_signals(sigs)
+    assert [n[0] for n in news] == ["CCC", "AAA"] and "#5" in news[0][2]
+    sw = {"for_session": "2026-12-08", "candidates": [{"symbol": "FFF", "strategy": "x", "side": "buy"}],
+          "near_close": {"GGG": 3.1}}
+    assert [s[0] for s in wl.from_switcher(sw, "2026-12-08")] == ["FFF", "GGG"]
+    assert wl.from_switcher(sw, "2026-12-09") == []
+    ranked = wl.rank({"gap": gaps, "news": news, "switcher": wl.from_switcher(sw, "2026-12-08")}, cap=5,
+                     core=["SPY"], excluded=["TJX"])
+    syms = [e.symbol for e in ranked]
+    assert syms[0] == "SPY" and "TJX" not in syms and len(syms) == 5
+    assert syms[1] == "AAA"                       # gap + news beats one source
+
+
+def test_symbol_cleaning():
+    assert wl._sym("brk.b") == "BRK B"
+    assert wl._sym("") is None and wl._sym(None) is None and wl._sym("A$B") is None
+
+
+def test_pick_hot_hysteresis():
+    now = 10_000.0
+    # empty start: top three by score
+    assert wl.pick_hot({"A": 5, "B": 4, "C": 3, "D": 1}, {}, 3, now, 600, 1.5) == ["A", "B", "C"]
+    cur = {"A": now - 60, "B": now - 60, "C": now - 60}
+    # incumbents younger than min hold keep their slots even against a strong challenger
+    assert set(wl.pick_hot({"A": 1, "B": 1, "C": 1, "D": 99}, cur, 3, now, 600, 1.5)) == {"A", "B", "C"}
+    old = {k: now - 3600 for k in cur}
+    # a challenger needs 1.5x the weakest
+    assert set(wl.pick_hot({"A": 5, "B": 4, "C": 3, "D": 4}, old, 3, now, 600, 1.5)) == {"A", "B", "C"}
+    assert set(wl.pick_hot({"A": 5, "B": 4, "C": 3, "D": 5}, old, 3, now, 600, 1.5)) == {"A", "B", "D"}
+    assert wl.hot_score(0, 50) == 0 and wl.hot_score(1e6, 50) > wl.hot_score(1e6, 5)
+
+
+def test_session_window_skips_holidays_and_weekends():
+    cfg = load_config()
+    assert session_window("2026-12-25", cfg) is None
+    assert session_window("2026-12-12", cfg) is None
+    s, e = session_window("2026-12-08", cfg)
+    assert e - s == 16 * 3600
+
+
+# --- store -----------------------------------------------------------------------------------------------------
+
+def test_store_flush_and_compact(tmp_path):
+    st = Store(tmp_path, "2026-12-08")
+    st.add("l1", (2, "AAA", 1.0, 100.0, 1.1, 200.0, 1.05, 10.0, 1000.0, 1.2, 0.9, 1.0, 0.0, None, 1))
+    st.add("l1", (1, "AAA", 1.0, 100.0, 1.1, 200.0, None, None, 900.0, 1.2, 0.9, 1.0, 0.0, 5e5, 1))
+    st.event(3, "AAA", "halt", "T1", {"reason": "news pending"})
+    with pytest.raises(ValueError):
+        st.add("depth", (1, "AAA"))
+    assert st.flush() == {"l1": 2, "events": 1}
+    st.add("l1", (0, "BBB", None, None, None, None, None, None, None, None, None, None, None, None, 3))
+    st.flush()
+    # a restart continues the part numbering instead of overwriting
+    assert Store(tmp_path, "2026-12-08")._seq == 2
+    rows = compact(tmp_path / "2026-12-08")
+    assert rows == {"l1": 3, "events": 1}
+    t = pq.read_table(tmp_path / "2026-12-08" / "l1.parquet")
+    assert t.column("ts").to_pylist() == [0, 1, 2]
+    assert not (tmp_path / "2026-12-08" / "l1").exists()
+    # parts written after a compaction are merged in on the next one
+    st2 = Store(tmp_path, "2026-12-08")
+    st2.event(9, None, "session_end")
+    st2.flush()
+    assert compact(tmp_path / "2026-12-08")["events"] == 2
+
+
+class FakeS3:
+    def __init__(self):
+        self.objs = {}
+
+    def head_object(self, Bucket, Key):
+        if Key not in self.objs:
+            raise KeyError(Key)
+        return {"ContentLength": self.objs[Key]}
+
+    def upload_file(self, path, bucket, key):
+        import os
+        self.objs[key] = os.path.getsize(path)
+
+
+def test_backup_uploads_and_prunes(tmp_path):
+    for day in ("2026-11-01", "2026-12-07", "2026-12-08"):
+        st = Store(tmp_path, day)
+        st.event(1, None, "session_start")
+        st.flush()
+    s3 = FakeS3()
+    rep = backup.run(tmp_path, "2026-12-08", retention_days=21, s3=s3, bucket="b")
+    assert "2026-12-08" not in rep["days"]                      # today is left alone
+    assert rep["days"]["2026-11-01"].get("pruned") and not (tmp_path / "2026-11-01").exists()
+    assert (tmp_path / "2026-12-07" / "events.parquet").exists()
+    assert "orderflow/2026-12-07/events.parquet" in s3.objs
+    # without R2 nothing is deleted
+    rep = backup.run(tmp_path, "2026-12-30", retention_days=1, s3=None)
+    assert (tmp_path / "2026-12-07").exists() and rep["r2"] is False
+
+
+# --- recorder with a fake IB -----------------------------------------------------------------------------------
+
+class Ev:
+    def __init__(self):
+        self.h = []
+
+    def __iadd__(self, f):
+        self.h.append(f)
+        return self
+
+    def emit(self, *a):
+        for f in self.h:
+            f(*a)
+
+
+class FakeIB:
+    def __init__(self, accounts=("DU123",)):
+        self.connected = False
+        self.accounts = list(accounts)
+        self.calls = []
+        self.pendingTickersEvent, self.errorEvent, self.disconnectedEvent = Ev(), Ev(), Ev()
+
+    def isConnected(self):
+        return self.connected
+
+    def connect(self, host, port, clientId, readonly, timeout):
+        assert readonly is True
+        self.calls.append(("connect", port, clientId))
+        self.connected = True
+
+    def disconnect(self):
+        self.connected = False
+
+    def managedAccounts(self):
+        return self.accounts
+
+    def reqMarketDataType(self, t):
+        self.calls.append(("mdt", t))
+
+    def reqScannerData(self, sub):
+        c = SimpleNamespace(symbol="SCN")
+        return [SimpleNamespace(rank=0, contractDetails=SimpleNamespace(contract=c))]
+
+    def qualifyContracts(self, *cs):
+        for c in cs:
+            c.conId = abs(hash(c.symbol)) % 10**6 + 1
+        return list(cs)
+
+    def reqMktData(self, c, ticks=""):
+        self.calls.append(("mkt", c.symbol))
+        return ib_async.Ticker(contract=c)
+
+    def cancelMktData(self, c):
+        self.calls.append(("cancel_mkt", c.symbol))
+
+    def reqMktDepth(self, c, numRows, isSmartDepth):
+        self.calls.append(("depth", c.symbol))
+
+    def cancelMktDepth(self, c, isSmartDepth):
+        self.calls.append(("cancel_depth", c.symbol))
+
+    def reqTickByTickData(self, c, kind, n, ignore):
+        self.calls.append(("tbt", c.symbol, kind))
+
+    def cancelTickByTickData(self, c, kind):
+        self.calls.append(("cancel_tbt", c.symbol, kind))
+
+    def sleep(self, s):
+        pass
+
+    # order methods must never be touched
+    def placeOrder(self, *a):
+        raise AssertionError("the recorder must never place orders")
+
+
+def test_recorder_refuses_live(tmp_path):
+    with pytest.raises(RuntimeError):
+        Recorder(FakeIB(), tmp_path, port=4001)
+    rec = Recorder(FakeIB(accounts=["U999"]), tmp_path, port=4002)
+    with pytest.raises(RuntimeError):
+        rec.connect()
+
+
+def test_recorder_day(tmp_path, monkeypatch):
+    cfg = load_config()
+    cfg["lines"] = 6
+    t = [1_000_000.0]
+    ib = FakeIB()
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, delayed=True, clock=lambda: t[0])
+    monkeypatch.setattr(wl, "read_switcher", lambda *a, **k: {
+        "for_session": "2026-12-08", "candidates": [{"symbol": s, "strategy": "x", "side": "buy"}
+                                                     for s in ("AAA", "BBB", "CCC", "DDD", "TJX")]})
+    rec.connect()
+    assert ("mdt", 3) in ib.calls
+    rec.day = "2026-12-08"
+    rec.store = Store(tmp_path, rec.day)
+    rec.rebuild()
+    assert set(rec.tickers) == {"SPY", "QQQ", "IWM", "AAA", "SCN", "BBB"}       # cap 6, core first, no TJX
+    wl_file = json.loads((tmp_path / "2026-12-08" / "watchlist.json").read_text())
+    assert {n["symbol"] for n in wl_file["names"][:3]} == {"SPY", "QQQ", "IWM"}
+
+    # live activity picks the hot names: AAA busiest, then SCN, then BBB
+    for s, vol, last, close in (("AAA", 5e5, 6.0, 4.0), ("SCN", 2e5, 3.0, 2.9), ("BBB", 1e4, 10.0, 10.0),
+                                ("SPY", 9e7, 600.0, 600.0)):
+        tk = rec.tickers[s]
+        tk.volume, tk.last, tk.close = vol, last, close
+    rec.rerank()
+    assert rec.hot_order == ["AAA", "SCN", "BBB"]
+    kinds = [c for c in ib.calls if c[0] in ("depth", "tbt")]
+    assert ("depth", "AAA") in kinds and ("tbt", "AAA", "BidAsk") in kinds and ("tbt", "BBB", "BidAsk") not in kinds
+    assert len([c for c in kinds if c[0] == "depth"]) == 3
+    assert len([c for c in kinds if c[0] == "tbt"]) == 5
+
+    # incoming data lands in the right streams
+    tk = rec.tickers["AAA"]
+    tk.ticks = [object()]
+    tk.bid, tk.ask, tk.halted = 5.9, 6.1, 1.0
+    tk.tickByTicks = [ib_async.TickByTickAllLast(1, datetime(2026, 12, 8, 15, tzinfo=timezone.utc), 6.0, 100,
+                                                 ib_async.TickAttribLast(False, True), "NSDQ", "@"),
+                      ib_async.TickByTickBidAsk(datetime(2026, 12, 8, 15, tzinfo=timezone.utc), 5.9, 6.1, 300, 200,
+                                                ib_async.TickAttribBidAsk())]
+    tk.domTicks = [ib_async.MktDepthData(datetime(2026, 12, 8, 15, tzinfo=timezone.utc), 0, "NSDQ", 0, 1, 5.9, 300)]
+    rec.on_tickers([tk])
+    assert {k: len(v) for k, v in rec.store.buf.items() if v and k != "events"} == \
+        {"l1": 1, "trades": 1, "quotes": 1, "depth": 1}
+    assert rec.store.buf["trades"][0][7] is False and rec.store.buf["trades"][0][8] is True
+    assert any(e[2] == "ibkr_halted" for e in rec.store.buf["events"])
+
+    # a data-permission error marks the name and it leaves the hot set at the next re-rank
+    rec.on_error(1, 10092, "Deep market data is not supported", rec.contracts["SCN"])
+    assert "SCN" in rec.no_data
+    t[0] += 3600
+    rec.rerank()
+    assert "SCN" not in rec.hot_order
+    rec.status("recording")
+    assert json.loads((tmp_path / "status.json").read_text())["streaming"] == 6
+
+    rec.end_day()
+    assert rec.tickers == {} and (tmp_path / "2026-12-08" / "l1.parquet").exists()
+    summary = json.loads((tmp_path / "2026-12-08" / "summary.json").read_text())
+    assert summary["rows"]["depth"] == 1 and summary["delayed"] is True
