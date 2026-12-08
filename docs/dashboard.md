@@ -51,6 +51,23 @@ is a thin wrapper around this same page (Capacitor), plus push notifications; th
 feed do not need to change. That step needs an Apple Developer account (99 USD a year) and a Mac or
 a cloud build service.
 
+## Look and themes (redesign, 8 Dec 2026)
+
+Two themes, picked by James from five mockups (https://claude.ai/artifact/Cr51pUoCaoJ42cKTa7eioc):
+**Graphite** (default: near-black, blue accent, grouped side menu) and **Terminal** (amber monospace,
+F1 to F9 function-key bar across the top). The button in the top bar switches between them; the
+choice is remembered per device. `?theme=terminal` in the address also works.
+
+- Every colour, font and size is a CSS variable at the top of `dashboard/app/index.html`;
+  `html[data-theme]` picks the theme and `html[data-nav]` the menu layout (`rail` or `top`).
+  A new theme is one variables block plus an entry in `window.THEMES`.
+- Menu groups: Desk (Overview, IBKR paper, Strategy switcher), Markets (Scanner, Squeeze shorts,
+  News), Research (Performance, Scoring), Control (Safety). Phones get a bottom tab bar.
+- Top bar: US session with next open or close, New York and UK clocks, data time, bot status and
+  IBKR link status. Under it, a scrolling tape of the switcher book (each position since entry).
+- Overview leads with the switcher account and the IBKR paper account side by side, then the VWAP
+  reclaim sleeve. The IBKR card is read from `/api/ibkr` once a minute (every 10 s on its own page).
+
 ## Working on it
 
 ```
