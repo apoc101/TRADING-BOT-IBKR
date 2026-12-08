@@ -2102,6 +2102,14 @@ FAMILIES = [
            "leaders; risk: they fall hard when the market breaks again. Long-only.",
            1, {"k": [5, 20], "hold": [20, 40], "stop": [None]},
            s_bear_market_leader, ("k",), added="2026-12-08"),
+    SwitchBook("strategy_switch_v14", "Real borrow, stated before the run and counted as a new trial: v14 = v1 with "
+               "every short trade charged IBKR's real daily borrow fee (FEE_RATE history from Dec 2021 for about 1,260 "
+               "short candidates; mean fee over the hold) instead of its part's flat rate, so the switch table learns "
+               "which parts and conditions still pay after real costs. Shorts without fee history keep the flat rate "
+               "(mostly 2017-21). Reason: on real fees v1's shorts fall from +4.8% to +1.4% a trade; risk: fee "
+               "history covers only the movers lab's candidate list.",
+               1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3], "extra": ["realfee"]},
+               None, (), added="2026-12-08"),
     Family("offering_withdrawn_long", "Crawler project's SEC form history. Buy the next open after the company "
            "withdraws a share registration (Form RW: a planned offering called off); hold 10 or 20 days. Reason: the "
            "new supply that hung over the stock is gone; risk: withdrawals also follow failed deals and weak demand. "

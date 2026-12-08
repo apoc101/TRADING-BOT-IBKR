@@ -209,6 +209,37 @@ def _exit_off(mkt, test: pd.DataFrame, on, layers: tuple, mode: str) -> pd.DataF
     return test
 
 
+REAL_FEES = "/mnt/project-files/movers-research/borrow-pull/out/combined_ibkr_fee_history.csv.gz"
+
+
+def _real_fee(df: pd.DataFrame) -> pd.DataFrame:
+    from families import BY_NAME
+    f = pd.read_csv(REAL_FEES, usecols=["symbol", "date", "fee_close"])
+    f["date"] = pd.to_datetime(f.date)
+    g = {s: d.set_index("date").fee_close.sort_index() for s, d in f.groupby("symbol")}
+    df = df.copy()
+    sh = np.flatnonzero(df["side"].to_numpy() < 0)
+    ent = pd.to_datetime(df["entry_date"]).to_numpy()
+    days = np.maximum(df["days"].to_numpy().astype(float), 1)
+    adj = np.zeros(len(df)); n_real = 0
+    for i in sh:
+        s = g.get(df["sym"].iat[i])
+        if s is None or s.index[0] > ent[i]:
+            continue
+        e0 = pd.Timestamp(ent[i]); e1 = e0 + pd.Timedelta(days=int(days[i] * 1.45) + 1)
+        w = s.loc[e0 - pd.Timedelta(days=5): e1]
+        if not len(w):
+            continue
+        name, tier = df["part"].iat[i].split("|")
+        flat = BY_NAME[name].borrow.get(tier, 0.0)
+        adj[i] = (flat - float(w.mean())) * days[i] * 1.45 / 365.0
+        n_real += 1
+    df["net"] = df["net"].to_numpy() + adj
+    print(f"real fees: {n_real} of {len(sh)} short trades re-priced, mean change {100 * adj[sh].mean():+.2f}%")
+    return df
+
+
+
 def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: str = "mean",
          gate: bool = False, refit: str = "year", mom_days: int = 0, mom_min: int = 20, n_min: int = 0,
          hold_block: bool = False, exit_off: str = "none", open_chk: str = "none",
@@ -237,6 +268,11 @@ def book(mkt, thr: float, layers: tuple, max_day: int, k: float = 30.0, score: s
         from families import RareLongBook
         df = pd.concat([df, pool(mkt, parts=RareLongBook.PARTS, tag="rare_long_pool")], ignore_index=True)
         df = df.sort_values("entry_date").reset_index(drop=True)
+    if extra == "realfee":
+        # version 14: each short trade is charged IBKR's REAL borrow fee (daily FEE_RATE history from Dec 2021, movers
+        # lab pull, ~1,260 short candidates; mean fee from entry to exit, same calendar scaling as engine.py) in place
+        # of its part's flat rate; trades without fee history keep the flat rate. The table learns on these nets.
+        df = _real_fee(df)
     if "si" in layers and "si" not in df:
         # version 11 layer: the stock's own short interest (FINRA, as published before the signal day's close) as a
         # share of its shares: low under 5%, mid 5-15%, high 15%+, "" when unknown (ETFs, no report, before 2018)

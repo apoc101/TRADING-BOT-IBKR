@@ -1,82 +1,82 @@
 # Research loop round, 2026-12-08
 
-Project-wide count: 336 ideas and about 29,612 settings tested (179 ideas / 2046 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 340 ideas and about 29,620 settings tested (183 ideas / 2054 settings by this loop, 89 / 872 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| passive_13g_long | main | FAIL | 4037 | -1.09% | - | nan | -0.08% | pass mark (+0.5%/trade net) |
-| passive_13g_long | small | FAIL | 3086 | -2.61% | - | nan | -0.70% | pass mark (+0.5%/trade net) |
-| deregistration_short | main | FAIL | 129 | -0.64% | - | nan | -0.19% | pass mark (+0.5%/trade net) |
-| deregistration_short | small | FAIL | 87 | -1.71% | - | nan | -0.39% | pass mark (+0.5%/trade net) |
+| offering_withdrawn_long | main | FAIL | 32 | -1.14% | - | nan | -0.10% | pass mark (+0.5%/trade net) |
+| offering_withdrawn_long | small | FAIL | 19 | -2.93% | - | nan | -0.12% | pass mark (+0.5%/trade net) |
+| stock_deal_acquirer_short | main | FAIL | 298 | -1.38% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
+| stock_deal_acquirer_short | small | FAIL | 186 | -3.32% | - | nan | -0.62% | pass mark (+0.5%/trade net) |
 
 ## Detail
 
-### passive_13g_long (main): FAIL
-Crawler project's SEC form history. Buy the next open after a new Schedule 13G (a passive investor crossing 5%; amendments excluded; banks and fund managers named as the subject dropped); hold 20 or 60 days. Reason: a new large holder has done the homework and keeps buying; risk: 13Gs are routine index and fund filings. Long-only.
+### offering_withdrawn_long (main): FAIL
+Crawler project's SEC form history. Buy the next open after the company withdraws a share registration (Form RW: a planned offering called off); hold 10 or 20 days. Reason: the new supply that hung over the stock is gone; risk: withdrawals also follow failed deals and weak demand. Long-only.
 
-By test year (trades, net/trade): 2021: 761 / -1.84%, 2022: 764 / -4.59%, 2023: 592 / -4.27%, 2024: 890 / +3.49%, 2025: 1030 / -0.08%
-3-slot ~£1k account: -3.9%/yr, -0.08%/week, worst fall -64%, 174 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +0.14% (1347) · normal: -1.46% (2055) · hot: -0.81% (473) |
-| 20%+ movers (group heat) | cold: -1.55% (644) · normal: -1.02% (1747) · hot: -0.99% (1646) |
-| Movers following through | fading: -0.48% (1539) · running: -1.47% (2498) |
-| VIX | <20: -0.44% (2359) · 20-30: -2.68% (1567) · 30+: +7.55% (111) |
-| S&P trend | up: -1.12% (3585) · down: -0.86% (452) |
-| S&P volatility vs normal | quiet: -2.50% (1563) · normal: +1.19% (1776) · stormy: -3.75% (698) |
-
-### passive_13g_long (small): FAIL
-Crawler project's SEC form history. Buy the next open after a new Schedule 13G (a passive investor crossing 5%; amendments excluded; banks and fund managers named as the subject dropped); hold 20 or 60 days. Reason: a new large holder has done the homework and keeps buying; risk: 13Gs are routine index and fund filings. Long-only.
-
-By test year (trades, net/trade): 2021: 682 / -1.86%, 2022: 567 / -10.07%, 2023: 539 / -5.46%, 2024: 678 / -0.83%, 2025: 620 / +3.92%
-3-slot ~£1k account: -30.7%/yr, -0.70%/week, worst fall -86%, 59 trades taken.
+By test year (trades, net/trade): 2022: 5 / -9.48%, 2023: 5 / +2.14%, 2024: 12 / +6.12%, 2025: 10 / -7.33%
+3-slot ~£1k account: -4.9%/yr, -0.10%/week, worst fall -27%, 31 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +0.09% (1133) · normal: -3.36% (1423) · hot: -4.97% (351) |
-| 20%+ movers (group heat) | cold: -3.83% (677) · normal: -5.28% (1285) · hot: +1.17% (1124) |
-| Movers following through | fading: -1.47% (1332) · running: -3.48% (1754) |
-| VIX | <20: -2.04% (1709) · 20-30: -4.48% (1229) · 30+: +6.37% (148) |
-| S&P trend | up: -2.81% (2701) · down: -1.20% (385) |
-| S&P volatility vs normal | quiet: -1.48% (1259) · normal: -2.01% (1358) · stormy: -7.38% (469) |
+| Stock's own volatility | calm: -3.23% (8*) · normal: +2.81% (21*) · hot: -23.27% (3*) |
+| 20%+ movers (group heat) | cold: -4.50% (9*) · normal: -1.19% (13*) · hot: +1.94% (10*) |
+| Movers following through | fading: -0.33% (15*) · running: -1.86% (17*) |
+| VIX | <20: +0.51% (26*) · 20-30: -3.32% (5*) · 30+: -33.36% (1*) |
+| S&P trend | up: +0.03% (29*) · down: -12.46% (3*) |
+| S&P volatility vs normal | quiet: +0.56% (9*) · normal: -0.56% (21*) · stormy: -14.94% (2*) |
 
-### deregistration_short (main): FAIL
-Crawler project's SEC form history. Short the next open after the company files to stop SEC reporting or to delist voluntarily (Form 15-12G/15-12B, issuer Form 25); hold 10 or 20 days. Reason: going dark strands holders and forces selling; risk: most are mergers closing (price pinned) and borrow is scarce. Needs a margin account.
+### offering_withdrawn_long (small): FAIL
+Crawler project's SEC form history. Buy the next open after the company withdraws a share registration (Form RW: a planned offering called off); hold 10 or 20 days. Reason: the new supply that hung over the stock is gone; risk: withdrawals also follow failed deals and weak demand. Long-only.
 
-By test year (trades, net/trade): 2021: 36 / -0.65%, 2022: 28 / -1.89%, 2023: 24 / -1.32%, 2024: 19 / +0.29%, 2025: 22 / +0.91%
-3-slot ~£1k account: -9.2%/yr, -0.19%/week, worst fall -48%, 121 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: -0.60% (42) · normal: -0.19% (68) · hot: -2.69% (18*) |
-| 20%+ movers (group heat) | cold: -4.07% (37) · normal: +1.61% (62) · hot: -1.06% (30) |
-| Movers following through | fading: -0.86% (61) · running: -0.44% (68) |
-| VIX | <20: +0.21% (78) · 20-30: -0.35% (44) · 30+: -11.99% (7*) |
-| S&P trend | up: +0.10% (104) · down: -3.70% (25*) |
-| S&P volatility vs normal | quiet: -1.09% (45) · normal: -0.68% (70) · stormy: +1.03% (14*) |
-
-### deregistration_short (small): FAIL
-Crawler project's SEC form history. Short the next open after the company files to stop SEC reporting or to delist voluntarily (Form 15-12G/15-12B, issuer Form 25); hold 10 or 20 days. Reason: going dark strands holders and forces selling; risk: most are mergers closing (price pinned) and borrow is scarce. Needs a margin account.
-
-By test year (trades, net/trade): 2021: 29 / -1.21%, 2022: 22 / -1.85%, 2023: 11 / -0.94%, 2024: 11 / -3.41%, 2025: 14 / -1.81%
-3-slot ~£1k account: -18.4%/yr, -0.39%/week, worst fall -62%, 70 trades taken.
+By test year (trades, net/trade): 2022: 3 / -25.63%, 2023: 6 / -3.69%, 2024: 6 / -0.87%, 2025: 4 / +12.15%
+3-slot ~£1k account: -6.2%/yr, -0.12%/week, worst fall -20%, 19 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: -4.50% (29*) · normal: -2.80% (43) · hot: +7.19% (14*) |
-| 20%+ movers (group heat) | cold: -6.84% (33) · normal: +1.68% (34) · hot: +0.98% (20*) |
-| Movers following through | fading: -6.18% (36) · running: +1.45% (51) |
-| VIX | <20: -1.34% (58) · 20-30: -2.63% (23*) · 30+: -1.73% (6*) |
-| S&P trend | up: -1.03% (67) · down: -3.98% (20*) |
-| S&P volatility vs normal | quiet: +2.57% (32) · normal: -2.96% (44) · stormy: -9.17% (11*) |
+| Stock's own volatility | calm: +1.17% (7*) · normal: -3.21% (10*) · hot: -15.88% (2*) |
+| 20%+ movers (group heat) | cold: -6.63% (3*) · normal: -0.48% (11*) · hot: -6.10% (5*) |
+| Movers following through | fading: -1.23% (10*) · running: -4.82% (9*) |
+| VIX | <20: +0.83% (14*) · 20-30: -4.90% (4*) · 30+: -47.76% (1*) |
+| S&P trend | up: +0.46% (15*) · down: -15.66% (4*) |
+| S&P volatility vs normal | quiet: +1.92% (9*) · normal: -5.78% (7*) · stormy: -10.84% (3*) |
+
+### stock_deal_acquirer_short (main): FAIL
+Crawler project's SEC form history. Short the next open after the company files an S-4/F-4 to issue shares for an acquisition; hold 20 or 60 days. Reason: merger-arbitrage funds short the acquirer and stock-paid deals tend to lag; risk: most acquirers are large and steady. Needs a margin account.
+
+By test year (trades, net/trade): 2021: 89 / -2.35%, 2022: 56 / -0.03%, 2023: 39 / -1.02%, 2024: 54 / -0.88%, 2025: 60 / -1.88%
+3-slot ~£1k account: -7.5%/yr, -0.15%/week, worst fall -41%, 142 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -0.56% (125) · normal: -2.30% (138) · hot: -0.62% (26*) |
+| 20%+ movers (group heat) | cold: -0.79% (75) · normal: -1.30% (137) · hot: -2.01% (86) |
+| Movers following through | fading: -0.67% (134) · running: -1.96% (164) |
+| VIX | <20: -0.93% (185) · 20-30: -1.84% (95) · 30+: -3.52% (18*) |
+| S&P trend | up: -1.40% (240) · down: -1.27% (58) |
+| S&P volatility vs normal | quiet: -1.94% (132) · normal: -1.74% (125) · stormy: +1.52% (41) |
+
+### stock_deal_acquirer_short (small): FAIL
+Crawler project's SEC form history. Short the next open after the company files an S-4/F-4 to issue shares for an acquisition; hold 20 or 60 days. Reason: merger-arbitrage funds short the acquirer and stock-paid deals tend to lag; risk: most acquirers are large and steady. Needs a margin account.
+
+By test year (trades, net/trade): 2021: 74 / -0.45%, 2022: 29 / -4.27%, 2023: 27 / -1.66%, 2024: 25 / -7.58%, 2025: 31 / -7.29%
+3-slot ~£1k account: -27.5%/yr, -0.62%/week, worst fall -81%, 93 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -2.13% (64) · normal: -6.31% (87) · hot: +4.51% (10*) |
+| 20%+ movers (group heat) | cold: -3.98% (53) · normal: -3.59% (98) · hot: -1.55% (35) |
+| Movers following through | fading: -2.40% (105) · running: -4.52% (81) |
+| VIX | <20: -2.34% (125) · 20-30: -4.79% (54) · 30+: -9.51% (7*) |
+| S&P trend | up: -2.60% (156) · down: -7.08% (30) |
+| S&P volatility vs normal | quiet: -1.29% (78) · normal: -5.23% (88) · stormy: -2.82% (20*) |
