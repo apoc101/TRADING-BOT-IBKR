@@ -1179,6 +1179,18 @@ def s_quiet_catalyst(mkt, tier, quiet):
     return ev & (prior == 0) & up & tier_mask(mkt, tier)
 
 
+def s_passive_13g(mkt, tier):
+    """A new Schedule 13G (a passive investor crossing 5%; amendments excluded; banks and fund managers named as
+    the subject dropped) on this company, known the session after filing: buy the next open."""
+    return sec_forms(mkt, r"SC 13G|SCHEDULE 13G", drop_holder_names=True) & tier_mask(mkt, tier)
+
+
+def s_deregistration(mkt, tier):
+    """The company files to stop reporting or to delist voluntarily (Form 15-12G/15-12B, or an issuer Form 25),
+    known the session after filing: short the next open (going dark strands holders without filings)."""
+    return sec_forms(mkt, r"15-12G|15-12B|25") & tier_mask(mkt, tier)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -2078,6 +2090,18 @@ FAMILIES = [
            "leaders; risk: they fall hard when the market breaks again. Long-only.",
            1, {"k": [5, 20], "hold": [20, 40], "stop": [None]},
            s_bear_market_leader, ("k",), added="2026-12-08"),
+    Family("passive_13g_long", "Crawler project's SEC form history. Buy the next open after a new Schedule 13G (a "
+           "passive investor crossing 5%; amendments excluded; banks and fund managers named as the subject dropped); "
+           "hold 20 or 60 days. Reason: a new large holder has done the homework and keeps buying; risk: 13Gs are "
+           "routine index and fund filings. Long-only.",
+           1, {"hold": [20, 60], "stop": [None]},
+           s_passive_13g, (), added="2026-12-08"),
+    Family("deregistration_short", "Crawler project's SEC form history. Short the next open after the company files "
+           "to stop SEC reporting or to delist voluntarily (Form 15-12G/15-12B, issuer Form 25); hold 10 or 20 days. "
+           "Reason: going dark strands holders and forces selling; risk: most are mergers closing (price pinned) and "
+           "borrow is scarce. Needs a margin account.",
+           -1, {"hold": [10, 20], "stop": [None]},
+           s_deregistration, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-08"),
     Family("tender_target_long", "Crawler project's SEC form history. Buy the next open after a third-party tender "
            "offer (Schedule TO-T) for the company; hold 10 or 20 days. Reason: the offer price anchors the stock and "
            "bumps or rival bids add upside; risk: deals break and the spread is thin after costs. Long-only.",
