@@ -70,6 +70,12 @@ def main():
     base = pd.read_parquet(OUT / "crash_base.parquet")
     u = base[(base.dv20 >= 3e6) & (base.raw_close >= 5) & (base.symbol != "TJX") & (base.date >= "2019-01-01")].copy()
     u["band"] = np.where(u.dv20 >= 20e6, 2, 1)
+    p = ad.load_shared(30)
+    # crash_base.parquet stores panel row/column positions from the day it was built; the shared panel grows
+    # (new listings shift columns), so re-map t and n by date and symbol every time.
+    u["t"] = p["close"].index.get_indexer(u.date)
+    u["n"] = pd.Index(p["close"].columns).get_indexer(u.symbol)
+    u = u[(u.t >= 0) & (u.n >= 0)].copy()
     u = cb.attach_short_data(u)
     m, _, _ = cb.fee_model(u)
     u["fee_est"] = np.expm1(m.predict(u[cb.FEE_FEATS].to_numpy("float32"))) / 100
@@ -77,7 +83,6 @@ def main():
     u["tc"] = tc
     for h in (5, 10):
         u[f"net{h}"] = u[f"gross{h}"] - tc - u.fee_est * h / 252
-    p = ad.load_shared(30)
     C, O, H = (p[k].to_numpy("float64") for k in ("close", "open", "high"))
     dates = p["close"].index
     nT = len(dates)
