@@ -1802,6 +1802,38 @@ class CrashOddsShort(Family):
         return random_benchmark(mkt, grp, rule, tier_mask(mkt, tier), draws)
 
 
+class CrashOddsRealFee(CrashOddsShort):
+    """B103 (movers lab lead, 8 Dec, pre-stated as one trial): the crash-odds base rule with REAL IBKR borrow. Each
+    trade pays the mean real fee over its hold where the movers lab's fee history covers the stock (Dec 2021 on);
+    otherwise the dearer of the flat rate and the estimate, as before. The day is skipped (no substitute) when the
+    pick's real fee on the signal day, the last value known at that close, is above `fee_cap` a year."""
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = super().trades(mkt, tier, {k: v for k, v in p.items() if k != "fee_cap"}, lo, hi)
+        if not len(df):
+            return df
+        import switchbook as sb
+        g = _memo(mkt, "real_fee_series", lambda: {s: d.set_index("date").fee_close.sort_index() for s, d in
+                  pd.read_csv(sb.REAL_FEES, usecols=["symbol", "date", "fee_close"], parse_dates=["date"]).groupby("symbol")})
+        sig_day = pd.DatetimeIndex(mkt.dates[np.maximum(df["ti"].to_numpy().astype(int), 0)])
+        net = df["net"].to_numpy().copy(); keep = np.ones(len(df), bool)
+        days = np.maximum(df["days"].to_numpy().astype(float), 1)
+        for i, (sym, d0, e0) in enumerate(zip(df["sym"], sig_day, pd.to_datetime(df["entry_date"]))):
+            s = g.get(sym)
+            if s is None or s.index[0] > d0:
+                continue
+            known = s.loc[:d0]
+            if len(known) and float(known.iloc[-1]) > p["fee_cap"]:
+                keep[i] = False; continue
+            w = s.loc[e0 - pd.Timedelta(days=5): e0 + pd.Timedelta(days=int(days[i] * 1.45) + 1)]
+            if len(w):
+                # net_flat = trade net after the flat borrow rate; swap that rate for the real mean fee
+                m = days[i] * 1.45 / 365.0
+                net[i] = df["net_flat"].iat[i] + self.borrow[tier] * m - float(w.mean()) * m
+        out = df.assign(net=net)[keep]
+        return out.reset_index(drop=True)
+
+
 class CrashOddsShortV2(CrashOddsShort):
     v2: bool = True
 
@@ -2110,6 +2142,14 @@ FAMILIES = [
                "history covers only the movers lab's candidate list.",
                1, {"thr": [0.005], "layers": ["vix+spy_trend+movers"], "max_day": [3], "extra": ["realfee"]},
                None, (), added="2026-12-08"),
+    CrashOddsRealFee("crash_odds_realfee_cap_short", "B103, movers lab lead pre-stated as one trial: the crash-odds "
+                     "base rule (top in-play name, $5+, odds 3%+, no re-short of an open name) charged IBKR's REAL "
+                     "daily borrow fee over the hold where history exists (Dec 2021 on), and skipping the day when the "
+                     "pick's real fee at the signal close is over 300% a year (no substitute); hold 5 or 10. The lead "
+                     "came from an 18-version grid on the same years, so the test years have been looked at. Needs a "
+                     "margin account.",
+                     -1, {"min_odds": [0.03], "fee_cap": [3.0], "hold": [5, 10], "stop": [None]}, None, (),
+                     borrow={"main": 0.15, "small": 0.50}, added="2026-12-09"),
     Family("offering_withdrawn_long", "Crawler project's SEC form history. Buy the next open after the company "
            "withdraws a share registration (Form RW: a planned offering called off); hold 10 or 20 days. Reason: the "
            "new supply that hung over the stock is gone; risk: withdrawals also follow failed deals and weak demand. "
