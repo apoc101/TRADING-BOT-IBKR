@@ -102,6 +102,14 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | insider_sell_cluster_short@small | 0 | 0.0 |
 | bear_market_leader_long@main | 9 | 1.6 |
 | bear_market_leader_long@small | 5 | 1.2 |
+| tender_target_long@main | 0 | 0.3 |
+| tender_target_long@small | 0 | 0.1 |
+| despac_close_short@main | 2 | 0.2 |
+| despac_close_short@small | 3 | 0.2 |
+| insider_big_bite_long@main | 0 | 0.0 |
+| insider_big_bite_long@small | 0 | 0.0 |
+| quiet_catalyst_long@main | 0 | 0.5 |
+| quiet_catalyst_long@small | 0 | 0.3 |
 | registration_spike_short@main | 2 | 1.6 |
 | registration_spike_short@small | 2 | 1.1 |
 | activist_13d_long@main | 2 | 1.7 |
@@ -137,7 +145,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
   - PIPELINE: Overseer alert: Only 0 of 26 passes ran today (0%)
-- Crawler news, 2026-12-06, 2026-12-07, 2026-12-08: news 1502, other news 455, legal 227, volatility pause 199, sec-8k 183, mover 10% 158, insider sell 129, sec-6k 125, 8-K 7.01 92, mover 25% 84, offering 68, product-launch 61
+- Crawler news, 2026-12-06, 2026-12-07, 2026-12-08: news 1531, other news 461, legal 227, volatility pause 200, sec-8k 183, mover 10% 161, insider sell 132, sec-6k 126, 8-K 7.01 92, mover 25% 89, offering 70, product-launch 62
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)

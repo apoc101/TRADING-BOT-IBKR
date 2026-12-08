@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 324 ideas and about 29,580 settings tested (167 ideas / 2014 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 332 ideas and about 29,604 settings tested (175 ideas / 2038 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -171,3 +171,11 @@ Project-wide count: 324 ideas and about 29,580 settings tested (167 ideas / 2014
 | registration_spike_short | small | FAIL | 125 | +1.65% | -2.29% | 0.00 | -0.32% | too few out-of-sample trades |
 | activist_13d_long | main | FAIL | 307 | -4.06% | - | nan | -0.46% | pass mark (+0.5%/trade net) |
 | activist_13d_long | small | FAIL | 347 | -1.44% | - | nan | -0.23% | pass mark (+0.5%/trade net) |
+| tender_target_long | main | FAIL | 58 | -1.00% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
+| tender_target_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| despac_close_short | main | FAIL | 14 | -0.70% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| despac_close_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| insider_big_bite_long | main | FAIL | 52 | -0.61% | - | nan | -0.43% | pass mark (+0.5%/trade net) |
+| insider_big_bite_long | small | FAIL | 84 | -1.12% | - | nan | -0.25% | pass mark (+0.5%/trade net) |
+| quiet_catalyst_long | main | FAIL | 70 | -1.07% | - | nan | +0.00% | pass mark (+0.5%/trade net) |
+| quiet_catalyst_long | small | FAIL | 66 | +0.56% | +0.43% | 0.01 | +0.00% | too few out-of-sample trades |
