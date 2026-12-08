@@ -186,7 +186,7 @@ def test_roundups_and_name_matches_are_counted_apart_and_halts_are_flagged(tmp_p
 
 
 def test_pass_stores_corporate_actions_and_borrow_changes_once(tmp_path, monkeypatch):
-    monkeypatch.setenv("CRAWLER_CORPORATE_ACTIONS", "1")
+    monkeypatch.delenv("CRAWLER_CORPORATE_ACTIONS", raising=False)            # on by default again from 8 Dec 2026
     http = FakeHttp([])
     snap = one_pass(tmp_path, crawler(http), NOW)
     assert not snap["errors"] and snap["corporate_actions"]["items"][0]["action"] == "reverse_split"
@@ -194,14 +194,30 @@ def test_pass_stores_corporate_actions_and_borrow_changes_once(tmp_path, monkeyp
     one_pass(tmp_path, crawler(http), NOW + pd.Timedelta(hours=2))            # the same change comes back: stored once
     lines = (tmp_path / "crawler" / "borrow_changes.jsonl").read_text().splitlines()
     assert len(lines) == 1 and json.loads(lines[0])["symbol"] == "DEAR"
-    assert sum(1 for p, _ in http.calls if p == "/api/bot/corporate-actions") == 1      # once a day, not every pass
+    assert sum(1 for p, _ in http.calls if p == "/api/bot/corporate-actions") == 1      # a few times a day, not every pass
+    one_pass(tmp_path, crawler(http), NOW + pd.Timedelta(hours=9))
+    assert sum(1 for p, _ in http.calls if p == "/api/bot/corporate-actions") == 2
 
 
-def test_corporate_actions_off_by_default(tmp_path, monkeypatch):
-    monkeypatch.delenv("CRAWLER_CORPORATE_ACTIONS", raising=False)
+def test_corporate_actions_can_be_switched_off(tmp_path, monkeypatch):
+    monkeypatch.setenv("CRAWLER_CORPORATE_ACTIONS", "0")
     http = FakeHttp([])
     snap = one_pass(tmp_path, crawler(http), NOW)
     assert not snap["errors"] and not any(p == "/api/bot/corporate-actions" for p, _ in http.calls)
+
+
+def test_incomplete_news_window_and_delay_summary(tmp_path):
+    assert news.in_gap("2026-12-07T21:00:00Z") and news.in_gap("2026-12-07 16:30", [{"start": "2026-12-07T16:00:00Z", "end": "2026-12-07T17:00:00Z"}])
+    assert not news.in_gap("2026-12-07T20:00:00Z") and not news.in_gap("2026-12-07T23:05:00Z") and not news.in_gap(None)
+    d = tmp_path / "crawler" / "days" / "2026-12-07"
+    d.mkdir(parents=True)
+    rows = [dict(id=i, source="news-prnewswire", first_seen_at="2026-12-07T15:00:00Z", seen_delay_minutes=m) for i, m in enumerate((2, 4, 12), 1)]
+    rows += [dict(id=9, source="sec-edgar", first_seen_at="2026-12-07T15:00:00Z", seen_delay_minutes=900),        # not a wire
+             dict(id=10, source="news-benzinga", first_seen_at="2026-12-07T15:00:00Z", seen_delay_minutes=5000),   # filled-in history
+             dict(id=11, source="news-benzinga", first_seen_at="2026-12-07T15:00:00Z", seen_delay_minutes=None)]
+    (d / "signals.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    got = news.delay_summary(tmp_path / "crawler", pd.Timestamp("2026-12-08T01:00:00Z"))
+    assert got == [{"day": "2026-12-07", "wire_releases": 3, "median_min": 4.0, "p90_min": 10.4, "within_5_min_pct": 66.7, "incomplete": True}]
 
 
 def test_borrow_lookup_keeps_to_the_contract():

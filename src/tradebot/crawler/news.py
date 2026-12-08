@@ -41,6 +41,56 @@ def read_signals(root: Path, now: pd.Timestamp, days: int = 7) -> list[dict]:
     return uniq
 
 
+GAPS_FILE = Path(__file__).resolve().parents[3] / "config" / "news_gaps.json"
+LIVE_PREFIX = "news-"       # the wire sources: the cleanest measure of how fast the crawler sees a release
+
+
+def gaps() -> list[dict]:
+    """Windows in which the crawler was not collecting (config/news_gaps.json): [{start, end, why}], times UTC."""
+    try:
+        return [w for w in json.loads(GAPS_FILE.read_text()).get("windows") or [] if w.get("start") and w.get("end")]
+    except (OSError, ValueError):
+        return []
+
+
+def in_gap(ts, windows: list[dict] | None = None) -> bool:
+    """True when `ts` falls in a window where stored news is incomplete. Use it to drop or flag a period in a
+    backtest or review: no signal there means "not collected", not "no news"."""
+    try:
+        t = pd.Timestamp(ts)
+        t = t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")
+    except (ValueError, TypeError):
+        return False
+    return any(pd.Timestamp(w["start"]) <= t <= pd.Timestamp(w["end"]) for w in (gaps() if windows is None else windows))
+
+
+def delay_summary(root: Path, now: pd.Timestamp, days: int = 12) -> list[dict]:
+    """Per New York day, how long after publication the crawler first saw wire releases (`seen_delay_minutes`):
+    count, median, 90th percentile and the share seen within 5 minutes. Records only; it shows whether a change on
+    the crawler's side (such as the faster polling from 7 Dec 2026 23:00 UTC) reached the bot."""
+    rows = []
+    for s in read_signals(root, now, days):
+        d = s.get("seen_delay_minutes")
+        if not str(s.get("source") or "").startswith(LIVE_PREFIX) or not isinstance(d, (int, float)) or d < 0 or d > 1440:
+            continue                                            # older than a day is history being filled in, not a delay
+        try:
+            rows.append((pd.Timestamp(s["first_seen_at"]).tz_convert(NY).date().isoformat(), float(d)))
+        except (KeyError, ValueError, TypeError):
+            continue
+    if not rows:
+        return []
+    df = pd.DataFrame(rows, columns=["day", "delay"])
+    win = gaps()
+    out = []
+    for day, g in df.groupby("day"):
+        t0 = pd.Timestamp(day, tz=NY)
+        out.append({"day": day, "wire_releases": int(len(g)), "median_min": round(float(g["delay"].median()), 1),
+                    "p90_min": round(float(g["delay"].quantile(0.9)), 1),
+                    "within_5_min_pct": round(100 * float((g["delay"] <= 5).mean()), 1),
+                    "incomplete": any(pd.Timestamp(w["start"]) < t0 + pd.Timedelta(days=1) and pd.Timestamp(w["end"]) >= t0 for w in win)})
+    return out
+
+
 def feed_state(root: Path, now: pd.Timestamp) -> dict:
     """Is the stored snapshot usable right now? {ok, why, age_minutes}."""
     f = root / "latest.json"
