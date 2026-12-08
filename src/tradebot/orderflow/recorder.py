@@ -8,7 +8,7 @@ Day cycle (New York time, US trading days only):
 * 04:00  build the watchlist (switcher, crawler news + watchlist, IBKR scanner); start Level 1 on up to ``lines``
 * every ``rebuild_minutes``: rebuild (crawler pre-market gappers join once ready, ~09:35), add/drop names
 * every ``rerank_minutes``: re-score live activity, move tick-by-tick and Level 2 to the hottest names
-* every minute: crawler halts and new crawler signals become ``events`` rows (signal ids kept)
+* every 2 minutes: crawler halts and new crawler signals become ``events`` rows (signal ids kept)
 * every ``flush_seconds``: buffered rows to part files; ``status.json`` every 30 s for the overseer
 * 20:00  cancel everything, flush, compact the day, disconnect until the next session
 """
@@ -424,7 +424,7 @@ class Recorder:
                     self.rebuild()
                 if self.due("rerank", cfg["hot"]["rerank_minutes"] * 60):
                     self.rerank()
-                if self.due("crawler", 60):
+                if self.due("crawler", 120):    # the crawler itself refreshes halts about every 2 minutes
                     self.poll_crawler()
                 if self.due("flush", cfg["flush_seconds"]):
                     self.store.flush()

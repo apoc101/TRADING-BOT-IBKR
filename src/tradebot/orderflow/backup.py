@@ -61,8 +61,8 @@ def run(root: Path | str, today: str, retention_days: int = 21, s3=None, bucket:
     report = {"today": today, "days": {}, "r2": bool(s3)}
     cutoff = date.fromisoformat(today) - timedelta(days=retention_days)
     for d in days(root):
-        if d.name >= today:
-            continue                   # today's session may still be running
+        if d.name > today or (d.name == today and not (d / "summary.json").exists()):
+            continue                   # today's session is still running (summary.json is written at its end)
         info = {"rows": compact(d)}
         if s3:
             info.update(upload_day(s3, bucket, d))

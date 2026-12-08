@@ -123,6 +123,10 @@ def test_backup_uploads_and_prunes(tmp_path):
     assert rep["days"]["2026-11-01"].get("pruned") and not (tmp_path / "2026-11-01").exists()
     assert (tmp_path / "2026-12-07" / "events.parquet").exists()
     assert "orderflow/2026-12-07/events.parquet" in s3.objs
+    # today's day is backed up once its session has ended (summary.json written)
+    (tmp_path / "2026-12-08" / "summary.json").write_text("{}")
+    rep = backup.run(tmp_path, "2026-12-08", retention_days=21, s3=s3, bucket="b")
+    assert "2026-12-08" in rep["days"] and "orderflow/2026-12-08/summary.json" in s3.objs
     # without R2 nothing is deleted
     rep = backup.run(tmp_path, "2026-12-30", retention_days=1, s3=None)
     assert (tmp_path / "2026-12-07").exists() and rep["r2"] is False
