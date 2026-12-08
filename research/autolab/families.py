@@ -1134,6 +1134,51 @@ def s_activist_13d(mkt, tier):
     return sec_forms(mkt, r"SC 13D|SCHEDULE 13D", drop_holder_names=True) & tier_mask(mkt, tier)
 
 
+def s_tender_target(mkt, tier):
+    """A third-party tender offer (Schedule TO-T, amendments excluded) for this company, known the session after
+    filing: buy the next open (the offer price anchors the stock; bumps and rival bids add upside)."""
+    return sec_forms(mkt, r"SC TO-T") & tier_mask(mkt, tier)
+
+
+def s_despac_close(mkt, tier):
+    """A de-SPAC closing (Form 8-K12B or 8-K12G3: a successor company takes over the SPAC's listing), known the
+    session after filing, matched by company id: short the next open."""
+    return sec_forms(mkt, r"8-K12B|8-K12G3") & tier_mask(mkt, tier)
+
+
+def s_insider_big_bite(mkt, tier, frac):
+    """Open-market insider purchases (Form 4, no 10b5-1 plans) filed on one day worth `frac`+ of the company's
+    market value (SEC shares x close): buy the session after filing."""
+    def build():
+        d = _sec_dir()
+        ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "value_usd", "plan_10b5_1"])
+        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        V = np.zeros((mkt.T, mkt.N), dtype="float64")
+        np.add.at(V, (ti[keep], ins.ticker[keep].map(col).to_numpy()), ins.value_usd[keep].fillna(0).to_numpy("float64"))
+        nf, se = _newsevents()
+        cap = se.shares_matrix(d, mkt.dates, mkt.cols) * mkt.rc
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return V / cap
+    R = _memo(mkt, "insider_buy_frac", build)
+    with np.errstate(invalid="ignore"):
+        return (np.nan_to_num(R) >= frac) & tier_mask(mkt, tier)
+
+
+def s_quiet_catalyst(mkt, tier, quiet):
+    """The first non-earnings 8-K in `quiet` sessions, on a day the stock closes up 10%+ on 3x its usual volume:
+    buy the next open (news at a stock nobody watched; the first day rarely finishes the re-rating)."""
+    ev = filings_8k(mkt, r"^(?!.*2\.02).+")
+    prior = pd.DataFrame(ev.astype("float32")).rolling(quiet, min_periods=1).sum().shift(1).fillna(0).to_numpy()
+    with np.errstate(invalid="ignore"):
+        up = (np.nan_to_num(day_ret(mkt)) >= 0.10) & (np.nan_to_num(vol_ratio(mkt)) >= 3)
+    return ev & (prior == 0) & up & tier_mask(mkt, tier)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -2033,6 +2078,29 @@ FAMILIES = [
            "leaders; risk: they fall hard when the market breaks again. Long-only.",
            1, {"k": [5, 20], "hold": [20, 40], "stop": [None]},
            s_bear_market_leader, ("k",), added="2026-12-08"),
+    Family("tender_target_long", "Crawler project's SEC form history. Buy the next open after a third-party tender "
+           "offer (Schedule TO-T) for the company; hold 10 or 20 days. Reason: the offer price anchors the stock and "
+           "bumps or rival bids add upside; risk: deals break and the spread is thin after costs. Long-only.",
+           1, {"hold": [10, 20], "stop": [None]},
+           s_tender_target, (), added="2026-12-08"),
+    Family("despac_close_short", "Crawler project's SEC form history, a new test of the de-SPAC idea that was "
+           "untestable on tickers (8 trades on 7 Dec): short the next open after a de-SPAC closing filing (8-K12B or "
+           "8-K12G3), matched by company id; hold 20 or 60 days. Reason: sponsor and PIPE shares unlock and "
+           "redemptions leave a thin float; risk: squeezes on tiny floats, costly borrow. Needs a margin account.",
+           -1, {"hold": [20, 60], "stop": [None]},
+           s_despac_close, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-08"),
+    Family("insider_big_bite_long", "Crawler insider field, rebuilt from SEC Form 4s. Buy the session after "
+           "open-market insider buying worth 0.1% or 0.5% of the company's market value in one day; hold 20 or 40 "
+           "days. Reason: a purchase that large is a costly signal; risk: tiny caps make it cheap. Long-only. Insider "
+           "data ends 31 Mar 2026.",
+           1, {"frac": [0.001, 0.005], "hold": [20, 40], "stop": [None]},
+           s_insider_big_bite, ("frac",), added="2026-12-08"),
+    Family("quiet_catalyst_long", "Crawler 'first headline in 7 days' flag, rebuilt from the SEC 8-K store. Buy the "
+           "next open after the first non-earnings 8-K in 60 or 120 sessions lands on a day the stock closes up 10%+ "
+           "on 3x volume; hold 10 or 20 days. Reason: news at an unwatched stock is re-rated over days; risk: pumps. "
+           "Long-only.",
+           1, {"quiet": [60, 120], "hold": [10, 20], "stop": [None]},
+           s_quiet_catalyst, ("quiet",), added="2026-12-08"),
     Family("registration_spike_short", "First test on the crawler project's SEC form history (2015 on, matched by "
            "company id). Short the next open after a share registration or equity prospectus (S-1, S-3, F-1, F-3, "
            "424B3/4/5; bank-note 424B2 excluded) at a stock up 50% or 100% over 20 sessions; hold 10 or 20 days. "
