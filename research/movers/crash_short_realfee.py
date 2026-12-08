@@ -25,10 +25,9 @@ def load_fees(path: str) -> pd.DataFrame:
     f = pd.read_csv(path)
     f["date"] = pd.to_datetime(f["date"].astype(str).str[:10])
     f = f.dropna(subset=["fee_close"])
-    med_aapl = f.loc[f.symbol == "AAPL", "fee_close"].median()
-    # IBKR quotes AAPL near 0.25-0.3%/yr; decide the unit from it (fraction vs percent)
-    unit = 1.0 if (np.isfinite(med_aapl) and med_aapl < 0.05) else 0.01
-    print(f"fee unit check: AAPL median {med_aapl} -> multiply by {unit} to get a fraction per year")
+    # Checked 8 Dec 2026 against IBKR's FTP file on the same day for 1,256 names: FTP feerate (% a year) is
+    # 99.8x the FEE_RATE bar, so the bars are a FRACTION a year (AAL 0.0041 = 0.41%). No conversion needed.
+    unit = 1.0
     f["fee"] = f.fee_close * unit
     return f[["symbol", "date", "fee"]]
 
@@ -109,5 +108,61 @@ def main():
                       f"Nov 2025 £{cv[:'2025-11-28'].iloc[-1]:,.0f}, worst fall {(cv / cv.cummax() - 1).min():.0%}")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) == 2:
     main()
+
+
+def caps(fee_path: str):
+    """Pre-stated 8 Dec: skip picks whose real IBKR fee ON THE DECISION DAY is above a cap (known at entry);
+    either take the next-ranked name (of the top 3) or skip the day. Trade level, 5 and 10 days, plus accounts."""
+    fees = load_fees(fee_path)
+    base = pd.read_parquet(A.OUT / "crash_base.parquet")
+    u = base[(base.dv20 >= 3e6) & (base.raw_close >= 5) & (base.symbol != "TJX") & (base.date >= "2021-12-10")].copy()
+    u["band"] = np.where(u.dv20 >= 20e6, 2, 1)
+    p = ad.load_shared(30)
+    u["t"] = p["close"].index.get_indexer(u.date)
+    u["n"] = pd.Index(p["close"].columns).get_indexer(u.symbol)
+    u = u[(u.t >= 0) & (u.n >= 0)].copy()
+    dates = p["close"].index
+    u["tc"] = en.fees_pct(u.raw_close.values, usd=250.0) + 2 * u.band.map(SPREAD).values
+    f = fees.sort_values("date")
+    uu = u.sort_values("date")
+    uu = pd.merge_asof(uu, f.rename(columns={"fee": "fee_t"}).astype({"date": "datetime64[ns]"}),
+                       left_on=uu.date.astype("datetime64[ns]"), right_on="date", by="symbol",
+                       direction="backward", tolerance=pd.Timedelta(days=7), suffixes=("", "_f"))
+    u = uu.drop(columns=[c for c in uu.columns if c.startswith("key_") or c == "date_f"])
+    import crash_short_deposits as D
+    run_dep = D.make_run_dep("2023-01-01")
+    Bk = dict(C=p["close"].to_numpy("float64"), O=p["open"].to_numpy("float64"), RC=p["rclose"].to_numpy("float64"), dates=dates)
+    out = []
+    for hold in (5, 10):
+        for cap in (None, 3.0, 2.0, 1.0, 0.5):
+            for mode in (("next", "skip") if cap else ("none",)):
+                q3 = A.picks(u, k=3)
+                if cap is not None:
+                    ok = q3.fee_t.isna() | (q3.fee_t <= cap)
+                    if mode == "skip":
+                        top = q3.groupby("t").head(1)
+                        q3 = top[ok.loc[top.index]]
+                    else:
+                        q3 = q3[ok]
+                q1 = A.no_repeat(q3.groupby("t").head(1), hold)
+                q1 = attach_real(q1, fees, dates, hold)
+                net = q1[f"gross{hold}"] - q1.tc - q1.fee_real.fillna(q1.fee_t).fillna(1.0) * hold / 252
+                g = net[(q1.date <= "2025-11-28")]
+                acc = q3.copy()
+                acc = attach_real(acc, fees, dates, hold)
+                acc["fee_est"] = acc.fee_real.fillna(acc.fee_t).fillna(1.0)
+                tr, cv, d = run_dep(Bk, acc, hold, 250.0)
+                out.append(dict(hold=hold, cap=cap, mode=mode, n=len(g), net=g.mean(), win=(g > 0).mean(),
+                                years=" ".join(f"{y}:{v:+.1%}" for y, v in g.groupby(q1.date[g.index].dt.year).mean().items()),
+                                seen_n=int((q1.date > "2025-11-28").sum()), seen_net=net[q1.date > "2025-11-28"].mean(),
+                                dep_end=cv.iloc[-1], dep_nov25=cv[:"2025-11-28"].iloc[-1], worst_fall=(cv / cv.cummax() - 1).min()))
+                print(out[-1], flush=True)
+    t = pd.DataFrame(out)
+    print("\n", t.round(4).to_string(index=False))
+    t.to_csv(A.OUT / "realfee_caps.csv", index=False)
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "caps":
+    caps(sys.argv[1])
