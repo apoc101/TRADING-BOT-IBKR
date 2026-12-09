@@ -4,8 +4,10 @@
   {
    "start": "2026-12-07T20:20:00Z",
    "end": "2026-12-07T22:59:00Z",
-   "status": "pending backfill",
-   "why": "The crawler paused its collectors at its daily database limit (crawler handover, 8 Dec 2026). It caught up afterwards on what each source still listed, but feeds that keep only their latest 25 to 100 items may have dropped releases from this window. James, 8 Dec 2026 01:52 UK: he is going to try to backfill this window on the crawler side; re-check it once he confirms."
+   "status": "backfilled",
+   "why": "The crawler paused its collectors at its daily database limit (crawler handover, 8 Dec 2026). It caught up afterwards on what each source still listed, but feeds that keep only their latest 25 to 100 items may have dropped releases from this window. James, 8 Dec 2026 01:52 UK: he is going to try to backfill this window on the crawler side; re-check it once he confirms.",
+   "refilled": "Checked 9 Dec 2026 08:00 UTC on paper-log crawler/days: 82 Benzinga stories (stored 7 Dec) and 145 SEC filings (stored 8 Dec, from EDGAR's daily index, real acceptance times in event_time), all tagged data.backfill \"2026-12-07 gap\" with new ids. Place them by event_time/published_at, not arrival order, and don't trade them as fresh.",
+   "not_refilled": "Top-gainer snapshots (movers) for the window, and PR Newswire, Business Wire and Newsfile items beyond each feed's latest page. StockTitan carries those wires and was read in full on resume, so most of those releases should still be stored."
   }
  ]
 }

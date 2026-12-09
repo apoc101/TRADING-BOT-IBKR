@@ -119,3 +119,30 @@ def test_compare_with_the_research_list_only_for_the_same_day(tmp_path):
     (tmp_path / "shadow" / "switch_extfade.json").write_text(json.dumps({"for_session": "2026-12-08", "signals": []}))
     late = extfade.compare(tmp_path, {**SW, "ext_signals": {"entry_date": "2026-12-07", "small": ["FADE"], "main": ["MAIN", "TJX"]}})   # no exclusions in this fixture
     assert late["date"] == "2026-12-07" and late["tiers"]["small"]["same"] and late["tiers"]["main"]["same"]
+
+
+class _Crawler:
+    configured = True
+
+    def __init__(self, body):
+        self.body, self.calls = body, []
+
+    def get(self, path, **params):
+        self.calls.append((path, params))
+        return self.body
+
+
+def test_crawler_check_compares_the_9am_gappers_once_a_day(tmp_path):
+    _state(tmp_path, STOCKS)
+    out = extfade.scan(tmp_path, pd.Timestamp("2026-12-07 09:16", tz="America/New_York"), _Alp(BARS), SW, excluded=["TJX"])
+    assert [r["symbol"] for r in out["gappers"]] == ["FADE", "THIN", "MAIN"]          # 20%, 20%, 15% (NEAR is +9%)
+    assert extfade.crawler_check(tmp_path, _Crawler({"complete": False, "gaps": []})) is None      # not finished yet
+    body = {"complete": True, "gaps": [{"symbol": "FADE", "gap": 0.21}, {"symbol": "MAIN", "gap": 0.15},
+                                       {"symbol": "NEAR", "gap": 0.105},          # borderline: not a miss
+                                       {"symbol": "OTHER", "gap": 0.5}]}          # not in the scan's universe
+    c = _Crawler(body)
+    row = extfade.crawler_check(tmp_path, c)
+    assert c.calls == [("/api/bot/premarket", {"date": "2026-12-07"})]
+    assert row["both"] == 2 and row["bot_only"] == "THIN" and row["crawler_only"] == "" and row["borderline"] == 1
+    assert row["same"] is False and row["median_gap_diff_pct"] == 0.5
+    assert extfade.crawler_check(tmp_path, c) is None and len(c.calls) == 1             # once a day

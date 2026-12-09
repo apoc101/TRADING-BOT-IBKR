@@ -41,6 +41,7 @@ jobs:
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
         run: |
           set -o pipefail          # without it a crash is hidden by tee and the run shows green
+          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
           python -m tradebot.pipeline.switcher --state paper-log | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Update the dashboard
