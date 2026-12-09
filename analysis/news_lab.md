@@ -1,6 +1,6 @@
 ## News lab: what prices did after each kind of news
 
-7723 of 7985 stored signals measured over 4 day(s) from 2026-12-03; 2674 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+7721 of 9021 stored signals measured over 4 day(s) from 2026-12-03; 2674 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
@@ -27,11 +27,11 @@
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
 | news | 1864 | -0.35% | -0.08% (979) | n/a% (0) | 42% | 0.44% | yes |
-| other news | 650 | -0.92% | -1.98% (418) | n/a% (0) | 44% | 0.72% | yes |
+| other news | 649 | -0.93% | -1.98% (418) | n/a% (0) | 44% | 0.72% | yes |
 | sec 8k | 468 | -1.02% | +51.95% (298) | n/a% (0) | 42% | 1.38% | yes |
 | insider sell | 406 | -0.31% | -0.80% (355) | n/a% (0) | 45% | 0.40% | yes |
 | sec 6k | 267 | -0.58% | -1.10% (176) | n/a% (0) | 49% | 0.94% | yes |
-| mover 10% | 224 | -1.43% | +9.03% (122) | n/a% (0) | 35% | 1.63% | yes |
+| mover 10% | 223 | -1.40% | +9.03% (122) | n/a% (0) | 35% | 1.64% | yes |
 | mover 25% | 168 | -1.38% | +8.84% (122) | n/a% (0) | 29% | 1.39% | yes |
 | legal | 154 | -0.84% | -2.38% (120) | n/a% (0) | 32% | 0.60% | yes |
 | 8 k 7.01 | 148 | -1.90% | +222.05% (79) | n/a% (0) | 35% | 1.43% | yes |

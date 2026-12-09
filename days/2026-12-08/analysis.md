@@ -1,6 +1,6 @@
 # Post-day analysis, 2026-12-08
 
-Written 08 Dec 2026 21:28 UK.
+Written 09 Dec 2026 04:57 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -34,7 +34,7 @@ Written 08 Dec 2026 21:28 UK.
 - SWITCHER account: £2,000 on £2,000 paid in (+0 since the forward test began on 4 Dec), 0 of 5 slots in use; full record 22 open, 8 closed at +13.18% a trade.
 - SWITCHER 10-slot account (recorded only): £2,000 (+0 since 4 Dec), 0 of 10 slots in use, against £2,000 for the 5-slot account.
 - WEEKLY PATTERNS: week ['2026-11-30', '2026-12-04']; indexes SPY -0.000329512, QQQ 0.00525351, IWM 0.00734132; moves with no news 73%
-- DAILY REVIEW: 1 near-miss signal(s) on 2026-12-07: VIVS
+- DAILY REVIEW: 1 near-miss signal(s) on 2026-12-08: RC
 - NEWS TRACKER (descriptive): biggest differences within a news type: ai/tech theme, price under $5: -4.5% d5 vs -1.0% for the type (1325 events); offering, size under $300m: -5.0% d5 vs -1.6% for the type (878 events); ai/tech theme, size under $300m: -4.1% d5 vs -0.9% for the type (1131 events)
 
 ## Scorecard (real paper trades, IBKR Tiered fees taken off)
@@ -63,14 +63,14 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 | Setup and decision (reclaim) | 5 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | no fills recorded yet |
-| Overseer | 29 of 30 checks clear; 1 alert(s) |
+| Overseer | 30 of 31 checks clear; 1 alert(s) |
 
 - Overseer alert: Only 0 of 26 passes ran today (0%)
 
 
 ## News lab: what prices did after each kind of news
 
-7723 of 7985 stored signals measured over 4 day(s) from 2026-12-03; 2674 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+7721 of 9021 stored signals measured over 4 day(s) from 2026-12-03; 2674 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
@@ -97,11 +97,11 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
 | news | 1864 | -0.35% | -0.08% (979) | n/a% (0) | 42% | 0.44% | yes |
-| other news | 650 | -0.92% | -1.98% (418) | n/a% (0) | 44% | 0.72% | yes |
+| other news | 649 | -0.93% | -1.98% (418) | n/a% (0) | 44% | 0.72% | yes |
 | sec 8k | 468 | -1.02% | +51.95% (298) | n/a% (0) | 42% | 1.38% | yes |
 | insider sell | 406 | -0.31% | -0.80% (355) | n/a% (0) | 45% | 0.40% | yes |
 | sec 6k | 267 | -0.58% | -1.10% (176) | n/a% (0) | 49% | 0.94% | yes |
-| mover 10% | 224 | -1.43% | +9.03% (122) | n/a% (0) | 35% | 1.63% | yes |
+| mover 10% | 223 | -1.40% | +9.03% (122) | n/a% (0) | 35% | 1.64% | yes |
 | mover 25% | 168 | -1.38% | +8.84% (122) | n/a% (0) | 29% | 1.39% | yes |
 | legal | 154 | -0.84% | -2.38% (120) | n/a% (0) | 32% | 0.60% | yes |
 | 8 k 7.01 | 148 | -1.90% | +222.05% (79) | n/a% (0) | 35% | 1.43% | yes |
@@ -119,7 +119,7 @@ By market mood (next day, against SPY): market up over 5 days +37.45% over 1968 
 
 RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
 
-Ideas tested project-wide: 336. Last publish 2026-12-08.
+Ideas tested project-wide: 347. Last publish 2026-12-09.
 
 | Proposal | Tier | Test trades | Net/trade | Status |
 |---|---|---|---|---|
@@ -145,16 +145,16 @@ Near misses followed on new data (records only):
 | gap_hold_long | main | +3.13% | 0 |  | 0 |
 | lottery_short | small | +2.42% | 0 |  | 0 |
 | reverse_split_short | small | +8.31% | 0 |  | 0 |
-| smallcap_fade_short_book | small | +5.96% | 0 |  | 0 |
-| strategy_switch_book | main | +2.27% | 2 | -8.15% | 0 |
-| strategy_switch_book | small | +2.27% | 2 | -8.15% | 0 |
-| strategy_switch_v12 | main | +2.34% | 0 |  | 0 |
-| strategy_switch_v13 | main | +2.35% | 0 |  | 0 |
-| strategy_switch_v13 | small | +2.35% | 0 |  | 0 |
-| strategy_switch_v2 | main | +2.28% | 2 | -8.15% | 0 |
-| strategy_switch_v2 | small | +2.28% | 2 | -8.15% | 0 |
-| strategy_switch_v5 | main | +2.32% | 2 | -8.15% | 0 |
-| strategy_switch_v7 | main | +2.39% | 2 | -8.15% | 0 |
+| smallcap_fade_short_book | small | +5.96% | 1 | +3.49% | 0 |
+| strategy_switch_book | main | +2.27% | 3 | +0.74% | 0 |
+| strategy_switch_book | small | +2.27% | 3 | +0.74% | 0 |
+| strategy_switch_v12 | main | +2.34% | 2 | +2.04% | 0 |
+| strategy_switch_v13 | main | +2.35% | 1 | +3.49% | 0 |
+| strategy_switch_v13 | small | +2.35% | 1 | +3.49% | 0 |
+| strategy_switch_v2 | main | +2.28% | 3 | +0.74% | 0 |
+| strategy_switch_v2 | small | +2.28% | 3 | +0.74% | 0 |
+| strategy_switch_v5 | main | +2.32% | 3 | +0.74% | 0 |
+| strategy_switch_v7 | main | +2.39% | 3 | +0.74% | 0 |
 
 ## Shadow strategies (research near misses on live data, records only)
 
@@ -184,7 +184,7 @@ Week ['2026-11-30', '2026-12-04'].
 - Moves with no news: 0.727074
 - Themes: commissioning, endpoint, threat, proceeds, resumes, surge
 
-Nightly (2026-12-07): 72 new signals, 0 closed, 0 open, 0 closed in total.
+Nightly (2026-12-08): 48 new signals, 0 closed, 79 open, 0 closed in total.
 
 Ideas sent to the research loop so far: 4.
 
@@ -231,11 +231,11 @@ Closed so far by strategy: crash_odds_short 3 at +18.19%; deadcat_short 2 at +2.
 
 ## News-type tracker (how stocks move after each kind of news; descriptive)
 
-193,491 stock-days with news since 2026-04-29, excess over SPY. Full tables: analysis/news_tracker.md.
+193,493 stock-days with news since 2026-04-29, excess over SPY. Full tables: analysis/news_tracker.md.
 
 | Tag | Events | Gap at open | First day | Next day | 5 days |
 |---|---|---|---|---|---|
-| filing/other news | 75585 | +0.03% | -0.07% | -0.07% | -0.54% |
+| filing/other news | 75587 | +0.03% | -0.07% | -0.07% | -0.54% |
 | earnings | 25135 | -0.03% | -0.12% | -0.10% | -0.64% |
 | contract/deal | 19864 | +0.22% | +0.08% | -0.14% | -0.67% |
 | m&a | 8268 | +0.26% | -0.04% | -0.25% | -1.07% |
