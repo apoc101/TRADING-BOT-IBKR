@@ -1203,6 +1203,49 @@ def s_stock_deal_acquirer(mkt, tier):
     return sec_forms(mkt, r"S-4|F-4") & tier_mask(mkt, tier)
 
 
+def real_fee_panel(mkt):
+    """[T, N] IBKR real borrow fee (yearly fraction) per stock-day from the movers lab's FEE_RATE history (Dec 2021
+    on, ~1,260 short candidates); NaN where unknown."""
+    def f():
+        import switchbook as sb
+        x = pd.read_csv(sb.REAL_FEES, usecols=["symbol", "date", "fee_close"], parse_dates=["date"])
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        x = x[x.symbol.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, x.date.values.astype("datetime64[D]"))
+        ok = (ti < mkt.T)
+        ok[ok] = dd[ti[ok]] == x.date.values.astype("datetime64[D]")[ok]
+        F = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        F[ti[ok], x.symbol[ok].map(col).to_numpy()] = x.fee_close[ok].to_numpy("float32")
+        return F
+    return _memo(mkt, "real_fee_panel", f)
+
+
+def s_borrow_squeeze(mkt, tier, jump):
+    """The stock's real IBKR borrow fee, as of the day before, has risen `jump`x or more over 5 sessions to at least
+    50% a year: shorts are crowding in and lenders are running out. Buy the next open (squeeze fuel)."""
+    F = real_fee_panel(mkt).astype("float64")
+    prev = np.vstack([np.full((1, mkt.N), np.nan), F[:-1]])
+    p5 = np.vstack([np.full((6, mkt.N), np.nan), F[:-6]])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        m = (prev >= 0.5) & (prev >= jump * np.maximum(p5, 0.01))
+    return np.nan_to_num(m).astype(bool) & tier_mask(mkt, tier)
+
+
+def s_ipo_first_results(mkt, tier):
+    """The first results 8-K (item 2.02) within 150 sessions of the company's IPO prospectus (first Form 424B4 in
+    the crawler project's SEC form history), on a day the stock closes up: buy the next open (newly listed firms'
+    first report re-rates them, and analysts start coverage around it)."""
+    ipo = sec_forms(mkt, r"424B4")
+    seen = np.cumsum(ipo, axis=0) > 0
+    first_ipo = np.argmax(ipo, axis=0); has = ipo.any(axis=0)
+    t = np.arange(mkt.T)[:, None]
+    window = has[None, :] & seen & (t - first_ipo[None, :] <= 150)
+    ev = filings_8k(mkt, r"2\.02") & window
+    first = ev & (np.cumsum(ev, axis=0) == 1)
+    return first & (np.nan_to_num(day_ret(mkt)) > 0) & tier_mask(mkt, tier)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -2150,6 +2193,18 @@ FAMILIES = [
                      "margin account.",
                      -1, {"min_odds": [0.03], "fee_cap": [3.0], "hold": [5, 10], "stop": [None]}, None, (),
                      borrow={"main": 0.15, "small": 0.50}, added="2026-12-09"),
+    Family("borrow_squeeze_long", "Real IBKR borrow history (movers lab, Dec 2021 on). Buy the next open after a "
+           "stock's borrow fee, known the day before, jumps 3x or 5x within 5 sessions to 50%+ a year; hold 5 or 10 "
+           "days. Reason: crowded shorts and vanishing lendable shares fuel squeezes; risk: fees jump because bad news "
+           "is coming. Long-only. No signals before Dec 2021, so 2021 has no trades.",
+           1, {"jump": [3.0, 5.0], "hold": [5, 10], "stop": [None]},
+           s_borrow_squeeze, ("jump",), added="2026-12-09"),
+    Family("ipo_first_results_long", "Crawler project's SEC form history plus the 8-K store. Buy the next open after "
+           "a newly listed company's first results 8-K (within 150 sessions of its IPO prospectus, Form 424B4) when "
+           "the stock closes up that day; hold 10 or 20 days. Reason: the first report re-rates new issues and "
+           "brings analyst coverage; risk: lock-up expiries fall in the same window. Long-only.",
+           1, {"hold": [10, 20], "stop": [None]},
+           s_ipo_first_results, (), added="2026-12-09"),
     Family("offering_withdrawn_long", "Crawler project's SEC form history. Buy the next open after the company "
            "withdraws a share registration (Form RW: a planned offering called off); hold 10 or 20 days. Reason: the "
            "new supply that hung over the stock is gone; risk: withdrawals also follow failed deals and weak demand. "
