@@ -1,4 +1,4 @@
-# What the loop knows, 2026-12-08
+# What the loop knows, 2026-12-09
 
 ## Market (daily bars to 2026-12-08)
 - Regime: downtrend, stressed volatility. S&P 500 fund -1.2% vs its 200-day average, -3.8% over 20 days, volatility 26.5% a year (higher than 91% of the last 5 years).
@@ -102,6 +102,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | insider_sell_cluster_short@small | 0 | 0.0 |
 | bear_market_leader_long@main | 14 | 1.7 |
 | bear_market_leader_long@small | 9 | 1.3 |
+| borrow_squeeze_long@main | 0 | 0.8 |
+| borrow_squeeze_long@small | 3 | 2.2 |
+| ipo_first_results_long@main | 0 | 0.2 |
+| ipo_first_results_long@small | 1 | 0.5 |
 | offering_withdrawn_long@main | 0 | 0.2 |
 | offering_withdrawn_long@small | 1 | 0.1 |
 | stock_deal_acquirer_short@main | 2 | 1.6 |
@@ -153,7 +157,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
   - PIPELINE: Overseer alert: Only 0 of 26 passes ran today (0%)
-- Crawler news, 2026-12-06, 2026-12-07, 2026-12-08: news 1723, other news 478, sec-8k 260, legal 242, volatility pause 208, sec-6k 172, mover 10% 170, insider sell 145, 8-K 7.01 114, mover 25% 95, offering 86, 8-K 8.01 77
+- Crawler news, 2026-12-06, 2026-12-07, 2026-12-08: news 2006, other news 535, sec-8k 357, legal 251, insider sell 247, volatility pause 209, sec-6k 198, mover 10% 170, 8-K 7.01 136, 8-K 8.01 106, offering 100, mover 25% 96
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)

@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 340 ideas and about 29,620 settings tested (183 ideas / 2054 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 347 ideas and about 29,637 settings tested (190 ideas / 2071 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -187,3 +187,10 @@ Project-wide count: 340 ideas and about 29,620 settings tested (183 ideas / 2054
 | offering_withdrawn_long | small | FAIL | 19 | -2.93% | - | nan | -0.12% | pass mark (+0.5%/trade net) |
 | stock_deal_acquirer_short | main | FAIL | 298 | -1.38% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
 | stock_deal_acquirer_short | small | FAIL | 186 | -3.32% | - | nan | -0.62% | pass mark (+0.5%/trade net) |
+| strategy_switch_v14 | main | FAIL | 2605 | +1.26% | -0.30% | 0.46 | +0.02% | could be luck (deflated Sharpe) |
+| crash_odds_realfee_cap_short | main | FAIL | 285 | +4.16% | -0.81% | 0.28 | +1.00% | too few out-of-sample trades |
+| crash_odds_realfee_cap_short | small | FAIL | 433 | +1.54% | -1.75% | 0.06 | +0.23% | could be luck (deflated Sharpe) |
+| borrow_squeeze_long | main | FAIL | 55 | -0.61% | - | nan | -0.29% | pass mark (+0.5%/trade net) |
+| borrow_squeeze_long | small | FAIL | 78 | -3.30% | - | nan | -0.81% | pass mark (+0.5%/trade net) |
+| ipo_first_results_long | main | FAIL | 18 | +0.35% | - | nan | +0.00% | pass mark (+0.5%/trade net) |
+| ipo_first_results_long | small | FAIL | 71 | -5.32% | - | nan | -0.47% | pass mark (+0.5%/trade net) |
