@@ -104,6 +104,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | ipo_breakdown_short | small | 2026-12-05 | +0.43% | 0 | n/a | 0 | - | - |
 | ipo_first_results_long | main | 2026-12-09 | +0.35% | 0 | n/a | 0 | - | - |
 | ipo_first_results_long | small | 2026-12-09 | -5.32% | 0 | n/a | 0 | - | - |
+| issuer_tender_long | main | 2026-12-09 | -1.88% | 0 | n/a | 0 | - | - |
+| issuer_tender_long | small | 2026-12-09 | +9.70% | 0 | n/a | 0 | - | - |
 | late_results_short | main | 2026-12-09 | -0.90% | 0 | n/a | 0 | - | - |
 | late_results_short | small | 2026-12-09 | -0.23% | 0 | n/a | 0 | - | - |
 | leader_pullback_long | main | 2026-12-07 | -0.91% | 0 | n/a | 0 | ECO, PD | - |
@@ -136,6 +138,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | rare_events_long_book | main | 2026-12-08 | +4.01% | 2 | -2.28% | 1 | - | - |
 | registration_spike_short | main | 2026-12-08 | +10.31% | 0 | n/a | 0 | - | - |
 | registration_spike_short | small | 2026-12-08 | +1.65% | 0 | n/a | 0 | - | - |
+| resale_effective_short | main | 2026-12-09 | +4.60% | 0 | n/a | 0 | - | - |
+| resale_effective_short | small | 2026-12-09 | +1.87% | 0 | n/a | 0 | - | - |
 | restatement_short | main | 2026-12-06 | +1.97% | 0 | n/a | 0 | - | - |
 | restatement_short | small | 2026-12-06 | -3.99% | 0 | n/a | 0 | - | - |
 | restructure_turnaround_long | main | 2026-12-08 | +4.36% | 0 | n/a | 0 | - | - |
