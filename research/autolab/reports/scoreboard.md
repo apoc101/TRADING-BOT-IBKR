@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 347 ideas and about 29,637 settings tested (190 ideas / 2071 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 351 ideas and about 29,653 settings tested (194 ideas / 2087 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -194,3 +194,7 @@ Project-wide count: 347 ideas and about 29,637 settings tested (190 ideas / 2071
 | borrow_squeeze_long | small | FAIL | 78 | -3.30% | - | nan | -0.81% | pass mark (+0.5%/trade net) |
 | ipo_first_results_long | main | FAIL | 18 | +0.35% | - | nan | +0.00% | pass mark (+0.5%/trade net) |
 | ipo_first_results_long | small | FAIL | 71 | -5.32% | - | nan | -0.47% | pass mark (+0.5%/trade net) |
+| high52_proximity_long | main | FAIL | 2008 | +0.09% | - | nan | +0.13% | pass mark (+0.5%/trade net) |
+| high52_proximity_long | small | FAIL | 2144 | -0.20% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
+| newsless_reversal_long | main | FAIL | 5852 | +0.09% | - | nan | -0.32% | pass mark (+0.5%/trade net) |
+| newsless_reversal_long | small | FAIL | 6589 | -0.39% | - | nan | -0.31% | pass mark (+0.5%/trade net) |

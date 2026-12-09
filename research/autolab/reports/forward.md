@@ -76,6 +76,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | gap_fail_short | main | 2026-12-04 | -0.79% | 0 | n/a | 0 | MOD | - |
 | gap_fail_short | small | 2026-12-04 | -1.32% | 0 | n/a | 0 | CHPT | - |
 | gap_hold_long | small | 2026-12-04 | -0.30% | 0 | n/a | 0 | - | - |
+| high52_proximity_long | main | 2026-12-09 | +0.09% | 0 | n/a | 0 | - | - |
+| high52_proximity_long | small | 2026-12-09 | -0.20% | 0 | n/a | 0 | - | - |
 | impairment_short | main | 2026-12-08 | -2.66% | 0 | n/a | 0 | - | - |
 | impairment_short | small | 2026-12-08 | -3.22% | 0 | n/a | 0 | - | - |
 | inplay_crash_short | main | 2026-12-05 | +1.47% | 0 | n/a | 0 | - | - |
@@ -115,6 +117,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | new_boss_turnaround_long | small | 2026-12-07 | +3.30% | 0 | n/a | 0 | - | - |
 | new_low_capitulation_long | main | 2026-12-05 | +0.56% | 0 | n/a | 0 | BHF, BKV | - |
 | new_low_capitulation_long | small | 2026-12-05 | +1.89% | 0 | n/a | 0 | - | - |
+| newsless_reversal_long | main | 2026-12-09 | +0.09% | 0 | n/a | 0 | - | - |
+| newsless_reversal_long | small | 2026-12-09 | -0.39% | 0 | n/a | 0 | - | - |
 | offering_withdrawn_long | main | 2026-12-08 | -1.14% | 0 | n/a | 0 | - | - |
 | offering_withdrawn_long | small | 2026-12-08 | -2.93% | 0 | n/a | 0 | - | - |
 | overnight_attention_long | main | 2026-12-05 | -0.52% | 0 | n/a | 0 | - | - |
