@@ -120,6 +120,7 @@ button { font: inherit; color: inherit; }
 .tape span { display: inline-flex; gap: 7px; align-items: baseline; color: var(--ink-2); }
 .tape b { color: var(--ink); font-weight: 600; }
 .tape i { font-style: normal; font-size: 10px; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; }
+.tape span.mine b { color: var(--accent); }
 @keyframes tape { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .tape > div, .sess .dot.on { animation: none; } }
 
@@ -429,6 +430,24 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     }
     out.at = swq?.at || q?.account_live?.at || null; out.realtime = !!swq;
     return out;
+  }
+  // The switcher account's open positions as a table (Scanner and Switcher pages): live result, days held and left.
+  function swLeft(b) { const held = b.sessions_held ?? 0, left = b.sessions_left ?? (b.hold != null ? b.hold - held : null); return { held, left }; }
+  function swPositions(q) {
+    const L = liveAccounts(q), held = acctBook(q).filter((b) => b.account || b.account10), la = L.account;
+    const px = (v) => v == null ? "–" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: v < 10 ? 3 : 2 });
+    const g2 = (v) => v == null ? "–" : (v > 0.004 ? "+" : v < -0.004 ? "-" : "") + "£" + Math.abs(v).toFixed(2);
+    const nice = (n) => cap(String(n || "").replace(/_(long|short)$/, "").replace(/_/g, " "));
+    const asOf = L.at ? new Date(L.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }) : null;
+    const row = (b) => { const m = L.pos[b.symbol + "|" + b.part], t = swLeft(b), stop = b.stop_pct ? ` · stop ${b.stop_pct}%` : "";
+      return `<tr><td class="s">${esc(b.symbol)}</td><td>${b.side === "short" ? `<span class="down">Short</span>` : `<span class="up">Long</span>`}</td><td>${esc(nice(b.part))} <small class="muted">${b.tier === "main" ? "larger" : "smaller"} stocks</small></td>
+        <td class="num">${b.account ? "£" + Math.round(b.stake_gbp) : "–"}${b.account10 && b.stake10_gbp !== b.stake_gbp ? ` <small class="muted">10-slot £${Math.round(b.stake10_gbp)}</small>` : ""}</td>
+        <td class="num">${px(b.entry)}${b.entry_live ? "*" : ""} <small class="muted">${day(b.entry_date, { day: "numeric", month: "short" })}</small></td><td class="num">${px(m?.price)}</td>
+        <td class="num ${cls(m?.pct)}">${m ? `${pct(m.pct)} · ${g2(m.pnl ?? m.pnl10)}` : "–"}</td><td class="num">${t.held} held · ${t.left == null ? "–" : t.left + " left"}<small class="muted">${stop}</small></td></tr>`; };
+    return `<section class="card" aria-label="Current positions"><div class="ch"><h2>Current positions</h2><span>switcher paper account · ${held.length} open${la ? ` · ${g2(la.today_gbp)} since the last close · account ${gbp0(la.value_gbp)}` : ""} · ${asOf ? `${L.realtime ? "live" : "marked"} ${asOf} UK` : "marked at the last close"} · before fees</span></div>
+      ${held.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Side</th><th>Strategy</th><th>Stake</th><th>Entry</th><th>Now</th><th>Result</th><th>Trading days</th></tr></thead><tbody>${held.map(row).join("")}</tbody></table></div>
+      <span class="note">Positions the paper account has taken (a record: no order is placed). Result is in the trade's direction, so a short gains when the price falls. Each closes when its holding period ends${held.some((b) => b.stop_pct) ? ", or sooner at its stop" : ""}.${held.some((b) => b.entry_live) ? " * today's opening trade on IEX; the official open is recorded after the close." : ""}</span>`
+      : `<p class="empty">The paper account holds nothing right now.</p>`}</section>`;
   }
   function showLogin() {
     $("#nav").innerHTML = ""; $("#tabs").innerHTML = "";
@@ -797,6 +816,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
       <div class="card kpi"><span class="lbl">Strategies on</span><b>${parts.length} of ${(q.parts || []).length}</b><small><a href="#switcher">see the switcher page</a></small></div>
       <div class="card kpi"><span class="lbl">Conditions</span><b style="font-size:20px">VIX ${esc(c.vix ?? "–")}</b><small>S&amp;P trend ${esc(c.spy_trend ?? "–")} · movers ${esc(c.movers ?? "–")}${q.stale_conditions ? ` <span class="warn">older research table</span>` : ""}</small></div>
     </section>
+    ${swPositions(q)}
     <section class="card" aria-label="Switcher opportunities"><div class="ch"><h2>Opportunities</h2><span>${n("pick")} pick${n("pick") === 1 ? "" : "s"} · ${n("signal")} more signal${n("signal") === 1 ? "" : "s"} · ${n("near")} close${q.live_prices ? " · prices up to 15 min old" : ""}</span></div>
       ${ops.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Side</th><th>Strategy</th><th>Stage</th><th>Expected</th><th>Holds for</th><th>Signal close</th><th>Now</th><th>Since</th><th>What happens next</th></tr></thead><tbody>${ops.map((o) => { const [lab, txt] = stage(o);
         return `<tr><td class="s">${esc(o.symbol)}${newsChip(o)}</td><td>${side(o.side)}</td><td>${esc(nice(o.strategy))} <small class="muted">${tier(o.tier)}</small></td><td>${lab}</td><td class="num ${cls(o.expected_net_pct)}">${pct(o.expected_net_pct)}</td><td style="white-space:nowrap">${swHold(swSet(q, o.strategy, o.tier))}</td><td class="num">${o.close != null ? "$" + Number(o.close).toFixed(2) : "–"}</td><td class="num">${o.now != null ? "$" + Number(o.now).toFixed(2) : "–"}</td><td class="num ${cls(o.move_pct)}">${o.move_pct != null ? pct(o.move_pct, 1) : "–"}</td><td style="white-space:normal;min-width:220px">${txt}</td></tr>`; }).join("")}</tbody></table></div>`
@@ -1251,7 +1271,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     const gbp2 = (v) => v == null ? "–" : (v > 0.004 ? "+" : v < -0.004 ? "-" : "") + "£" + Math.abs(v).toFixed(2);
     const px = (v) => v == null ? "–" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: v < 10 ? 3 : 2 });
     const posRow = (b) => { const m = L.pos[b.symbol + "|" + b.part];
-      return `<div class="pick"><span class="sym">${esc(b.symbol)}</span><span class="meta">${sideTag(b.side)} &nbsp;${gbp0(b.stake_gbp)} · in ${px(b.entry)}${b.entry_live ? "*" : ""}${m ? ` · now ${px(m.price)}` : ""} · ${esc(niceS(b.part))}</span><b class="num ${cls(m?.pct)}">${m ? `${pct(m.pct)} · ${gbp2(m.pnl)}` : "–"}</b></div>`; };
+      return `<div class="pick"><span class="sym">${esc(b.symbol)}</span><span class="meta">${sideTag(b.side)} &nbsp;${gbp0(b.stake_gbp)} · in ${px(b.entry)}${b.entry_live ? "*" : ""}${m ? ` · now ${px(m.price)}` : ""} · ${esc(niceS(b.part))}${swLeft(b).left != null ? ` · ${swLeft(b).left} days left` : ""}</span><b class="num ${cls(m?.pct)}">${m ? `${pct(m.pct)} · ${gbp2(m.pnl)}` : "–"}</b></div>`; };
     const asOf = L.at ? new Date(L.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }) : null;
     const pickRow = (p) => `<div class="pick"><span class="sym">${esc(p.symbol)}</span><span class="meta">${sideTag(p.side)} &nbsp;${esc(niceS(p.strategy))} · ${p.tier === "small" ? "smaller stocks" : "larger stocks"}${p.borrowable === true && p.ibkr_fee_pct != null ? ` · borrow ${Number(p.ibkr_fee_pct).toFixed(1)}%/yr` : ""}</span><b class="num ${cls(p.expected_net_pct)}">${pct(p.expected_net_pct)}</b></div>`;
     return `<div class="hero2">
@@ -1307,8 +1327,11 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   function tape(d) {
     const book = (d.switcher?.book || []).filter((b) => (b.now_pct ?? b.open_pct) != null);
     if (!book.length) return "";
-    const items = book.map((b) => { const v = b.now_pct ?? b.open_pct; return `<span><b>${esc(b.symbol)}</b><i>${b.side}</i><span class="${cls(v)}">${pct(v, 1)}</span></span>`; }).join("");
-    return `<div><span><i>Switcher book · since entry</i></span>${items}<span><i>Switcher book · since entry</i></span>${items}</div>`;
+    book.sort((a, b) => (b.account || b.account10 ? 1 : 0) - (a.account || a.account10 ? 1 : 0));      // the account's positions first
+    const items = book.map((b) => { const v = b.now_pct ?? b.open_pct, mine = b.account || b.account10;
+      return `<span${mine ? ' class="mine" title="Held by the paper account"' : ""}><b>${mine ? "★ " : ""}${esc(b.symbol)}</b><i>${b.side === "short" ? "short" : "long"}</i><span class="${cls(v)}">${pct(v, 1)}</span></span>`; }).join("");
+    const title = `<span><i>Switcher signals · % since entry, in the trade's direction · ★ = in the paper account</i></span>`;
+    return `<div>${title}${items}${title}${items}</div>`;
   }
 
   // ---------- render ----------
