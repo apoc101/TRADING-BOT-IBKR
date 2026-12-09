@@ -1140,7 +1140,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
         <div class="card kpi"><span class="lbl">Names streaming</span><b>${n(r.streaming)}</b><small>${r.delayed ? "delayed data" : "real-time"}${r.no_data ? " · " + r.no_data + " without data" : ""}</small></div>
         <div class="card kpi"><span class="lbl">Last tick</span><b>${tick == null ? "–" : tick < 90 ? tick + " s" : Math.round(tick / 60) + " min"}</b><small>ago · session 4 AM-8 PM New York</small></div>
         <div class="card kpi"><span class="lbl">Rows today</span><b>${n(rows.l1)}</b><small>quotes L1 · ${n(rows.trades)} trades · ${n(rows.depth)} book</small></div>
-        <div class="card kpi"><span class="lbl">Hot names</span><b style="font-size:1rem">${esc((r.hot || []).join(", ") || "–")}</b><small>tick-by-tick + Level 2</small></div>
+        <div class="card kpi"><span class="lbl">Hot names</span><b style="font-size:1rem">${esc((r.hot || []).join(", ") || "–")}</b><small>tick-by-tick + Level 2${(r.depth_direct || []).length ? " · Nasdaq book: " + esc(r.depth_direct.join(", ")) : ""}</small></div>
       </section>
       <p class="muted" style="margin:.5rem 0 0">${r.last_report ? `Latest tape report: ${esc(r.last_report)}. ` : ""}${bf ? `History backfill: ${n(bf.finished)} name-days done${bf.remaining ? ", " + n(bf.remaining) + " queued" : ""}. ` : ""}Server code ${esc(r.code || "–")}${r.reboot_required ? " · OS restart pending (weekend)" : ""}.${(r.errors || []).length ? `<br><small>Last warnings: ${(r.errors || []).map(esc).join(" · ")}</small>` : ""}</p>
     </section>`;

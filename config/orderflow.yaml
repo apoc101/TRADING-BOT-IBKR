@@ -7,6 +7,7 @@ min_price: 1.0
 hot:
   depth: 3                # Level 2 books (IBKR default limit is 3)
   depth_rows: 20          # price levels per side
+  depth_exchange: auto    # SMART | NASDAQ | auto (SMART, switch a name to NASDAQ TotalView direct on warning 2152)
   tbt_last: 3             # tick-by-tick trade streams
   tbt_bidask: 2           # tick-by-tick quote streams (3 + 2 = IBKR's default limit of 5)
   rerank_minutes: 5       # how often the hot set is re-scored from live Level 1 activity

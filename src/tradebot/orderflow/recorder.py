@@ -97,6 +97,8 @@ class Recorder:
         self.added_at: dict[str, float] = {}
         self.reasons: dict[str, list[str]] = {}
         self.hot: dict[str, float] = {}             # symbol -> time it got its slot
+        self.depth_direct: set[str] = set()     # names whose Level 2 comes straight from NASDAQ (TotalView), not SMART
+        self.depth_refused: set[str] = set()    # NASDAQ direct depth was refused: stay on SMART (no ping-pong)
         self.hot_order: list[str] = []
         self.vol_mark: dict[str, float] = {}
         self.halted: dict[str, float] = {}
@@ -136,6 +138,7 @@ class Recorder:
         self.tickers.clear()
         self.hot.clear()
         self.hot_order = []
+        self.depth_direct.clear()
 
     def on_error(self, req_id, code, msg, contract=None, *_) -> None:
         sym = getattr(contract, "symbol", None) if contract is not None else None
@@ -145,7 +148,17 @@ class Recorder:
             return                     # IBKR's normal reply when a one-off scanner request ends
         e = {"t": round(self.clock()), "code": code, "symbol": sym, "msg": str(msg)[:200]}
         self.errors = (self.errors + [e])[-30:]
-        if code in NOT_SUBSCRIBED and sym:
+        auto = str(self.cfg["hot"].get("depth_exchange", "auto")).lower() == "auto"
+        if code == 2152 and sym and auto and sym in self.hot_order[:self.cfg["hot"]["depth"]]:
+            need = str(msg).split("Need additional market data permissions - Depth:")
+            if len(need) > 1 and "NASDAQ" in need[1].split("Unknown")[0] and sym not in self.depth_direct \
+                    and sym not in self.depth_refused:
+                self.reroute_depth(sym, True, str(msg))
+                return
+        if code in NOT_SUBSCRIBED and sym in self.depth_direct and auto:
+            self.depth_refused.add(sym)
+            self.reroute_depth(sym, False, f"NASDAQ direct depth refused ({code})")   # fall back to SMART/IEX
+        elif code in NOT_SUBSCRIBED and sym:
             self.no_data.add(sym)
         if code == COMPETING:
             if self.competing_since is None:
@@ -292,6 +305,36 @@ class Recorder:
         new.sort(key=lambda s: -scores.get(s, 0.0))
         self.set_hot(new, scores)
 
+    def depth_route(self, s: str):
+        """(contract, isSmartDepth) for a name's Level 2.
+
+        hot.depth_exchange: SMART (aggregated; needs depth rights on every venue, else IBKR serves IEX only),
+        NASDAQ (TotalView straight from Nasdaq for every hot name), or auto (default: SMART, and a name moves to
+        NASDAQ direct when IBKR answers 2152 "Need additional market data permissions - Depth: NASDAQ").
+        """
+        mode = str(self.cfg["hot"].get("depth_exchange", "auto")).upper()
+        c = self.contracts[s]
+        if mode == "NASDAQ" or s in self.depth_direct:
+            from copy import copy
+            d = copy(c)
+            d.exchange = "NASDAQ"
+            return d, False
+        return c, True
+
+    def reroute_depth(self, s: str, direct: bool, why: str) -> None:
+        if s not in self.contracts or (s in self.depth_direct) == direct:
+            return
+        try:
+            c, smart = self.depth_route(s)
+            self.ib.cancelMktDepth(c, isSmartDepth=smart)
+        except Exception:
+            pass
+        (self.depth_direct.add if direct else self.depth_direct.discard)(s)
+        c, smart = self.depth_route(s)
+        self.ib.reqMktDepth(c, numRows=self.cfg["hot"]["depth_rows"], isSmartDepth=smart)
+        if self.store:
+            self.store.event(ns(), s, "depth_route", "NASDAQ" if direct else "SMART", why[:200])
+
     def set_hot(self, new: list[str], scores: dict | None = None) -> None:
         h = self.cfg["hot"]
         old = list(self.hot_order)
@@ -304,7 +347,8 @@ class Recorder:
             for s in was[kind] - now_[kind]:
                 try:
                     if kind == "depth":
-                        self.ib.cancelMktDepth(self.contracts[s], isSmartDepth=True)
+                        c, smart = self.depth_route(s)
+                        self.ib.cancelMktDepth(c, isSmartDepth=smart)
                     else:
                         self.ib.cancelTickByTickData(self.contracts[s], kind)
                 except Exception:
@@ -314,7 +358,8 @@ class Recorder:
                 if s not in self.contracts:
                     continue
                 if kind == "depth":
-                    self.ib.reqMktDepth(self.contracts[s], numRows=h["depth_rows"], isSmartDepth=True)
+                    c, smart = self.depth_route(s)
+                    self.ib.reqMktDepth(c, numRows=h["depth_rows"], isSmartDepth=smart)
                 else:
                     self.ib.reqTickByTickData(self.contracts[s], kind, 0, False)
                 self.ib.sleep(0.05)
@@ -417,6 +462,7 @@ class Recorder:
               "streaming": len(self.tickers), "hot": self.hot_order, "no_data": sorted(self.no_data)[:50],
               "last_tick_age_s": round(self.clock() - self.last_tick) if self.last_tick else None,
               "competing_session": self.competing_since is not None,
+              "depth_direct": sorted(self.depth_direct),
               "rows": dict(self.store.counts) if self.store else {}, "errors": self.errors[-10:]}
         self.root.mkdir(parents=True, exist_ok=True)
         tmp = self.root / ".status.json.tmp"

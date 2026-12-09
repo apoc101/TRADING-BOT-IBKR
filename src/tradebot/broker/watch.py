@@ -166,7 +166,7 @@ def recorder_part(root: Path | None, now: datetime) -> dict | None:
     except (KeyError, TypeError, ValueError):
         age = None
     out = {k: st.get(k) for k in ("time", "state", "day", "connected", "delayed", "streaming", "hot",
-                                  "last_tick_age_s", "competing_session", "rows")}
+                                  "last_tick_age_s", "competing_session", "rows", "depth_direct")}
     out["status_age_s"] = round(age) if age is not None else None
     out["errors"] = [str(e)[:160] for e in (st.get("errors") or [])[-3:]]
     out["no_data"] = len(st.get("no_data") or [])

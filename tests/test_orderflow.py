@@ -189,9 +189,11 @@ class FakeIB:
 
     def reqMktDepth(self, c, numRows, isSmartDepth):
         self.calls.append(("depth", c.symbol))
+        self.depth_log = getattr(self, "depth_log", []) + [("req", c.symbol, c.exchange, isSmartDepth)]
 
     def cancelMktDepth(self, c, isSmartDepth):
         self.calls.append(("cancel_depth", c.symbol))
+        self.depth_log = getattr(self, "depth_log", []) + [("cancel", c.symbol, c.exchange, isSmartDepth)]
 
     def reqTickByTickData(self, c, kind, n, ignore):
         self.calls.append(("tbt", c.symbol, kind))
@@ -345,3 +347,32 @@ def test_crawler_premarket_snapshots_and_incremental_halts(tmp_path):
     assert ev == [("halt", "HLT"), ("resume", "HLT")]
     want = int(datetime(2026, 12, 8, 14, 39, 57, 280000, tzinfo=timezone.utc).timestamp() * 1e9)
     assert abs(rec.store.buf["events"][0][0] - want) < 1000                # millisecond halt time kept
+
+
+def test_depth_moves_to_nasdaq_direct_on_2152(tmp_path):
+    """IEX-only SMART depth (warning 2152 naming NASDAQ) -> that name's book comes straight from NASDAQ (TotalView);
+    if NASDAQ refuses too, back to SMART once, with no ping-pong."""
+    cfg = load_config()
+    ib = FakeIB()
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, clock=lambda: 1_000_000.0)
+    rec.connect()
+    rec.day = "2026-12-09"
+    rec.store = Store(tmp_path, rec.day)
+    rec.watch(["AAA", "BBB"])
+    rec.set_hot(["AAA", "BBB"])
+    assert ("req", "AAA", "SMART", True) in ib.depth_log
+    msg = ("Exchanges - Depth: IEX; Top: BYX; Need additional market data permissions - Depth: NASDAQ; BATS; ARCA; "
+           "Unknown market data permissions - Top: PEARL;")
+    rec.on_error(5, 2152, msg, rec.contracts["AAA"])
+    assert rec.depth_direct == {"AAA"}
+    assert ib.depth_log[-2:] == [("cancel", "AAA", "SMART", True), ("req", "AAA", "NASDAQ", False)]
+    assert rec.contracts["AAA"].exchange == "SMART"        # Level 1 contract untouched
+    rec.on_error(6, 2152, "Need additional market data permissions - Depth: BATS; ARCA; ", rec.contracts["BBB"])
+    assert "BBB" not in rec.depth_direct                    # NASDAQ not missing: nothing to gain
+    rec.on_error(7, 10092, "Deep market data is not supported for this combination", rec.contracts["AAA"])
+    assert rec.depth_direct == set() and ib.depth_log[-1] == ("req", "AAA", "SMART", True)
+    n = len(ib.depth_log)
+    rec.on_error(8, 2152, msg, rec.contracts["AAA"])
+    assert len(ib.depth_log) == n                           # refused once: stays on SMART
+    rec.set_hot([])
+    assert json.loads(json.dumps(rec.status("recording")))["depth_direct"] == []
