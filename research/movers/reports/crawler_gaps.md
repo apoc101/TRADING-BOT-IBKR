@@ -41,3 +41,4 @@ Big movers (+15% on 2x volume) where Alpaca news, an SEC 8-K or a manual check f
 | 2026-12-08 | OPTH | +17% | Optimi Health completes initial ibogaine production, launches OPTI-301 | Alpaca news |
 | 2026-12-08 | ENLV | +32% | Enlivex postpones extraordinary general meeting | Alpaca news |
 | 2026-12-08 | LUNG | +24% | Pulmonx insider sale (not the driver; likely other news) | Alpaca news |
+| 2026-12-09 | RENX | +31% | Renalytix interim CFO buys 300,000 shares (insider buy) | Alpaca news |
