@@ -102,6 +102,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | insider_sell_cluster_short@small | 0 | 0.0 |
 | bear_market_leader_long@main | 14 | 1.7 |
 | bear_market_leader_long@small | 9 | 1.3 |
+| earnings_premium_long@main | 7 | 104.4 |
+| earnings_premium_long@small | 2 | 42.2 |
+| late_results_short@main | 1 | 1.7 |
+| late_results_short@small | 4 | 2.1 |
 | high52_proximity_long@main | 10 | 10.5 |
 | high52_proximity_long@small | 10 | 10.5 |
 | newsless_reversal_long@main | 10 | 10.5 |
@@ -132,7 +136,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | activist_13d_long@small | 6 | 1.6 |
 | impairment_short@main | 0 | 0.5 |
 | impairment_short@small | 0 | 0.1 |
-| short_capitulation_long@main | 4 | 29.4 |
+| short_capitulation_long@main | 3 | 29.4 |
 | short_capitulation_long@small | 3 | 32.6 |
 | auditor_change_short@main | 0 | 1.0 |
 | auditor_change_short@small | 0 | 0.7 |
