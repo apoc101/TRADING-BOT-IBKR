@@ -90,8 +90,8 @@ Sources: research loop ledger (project files autolab/ledger), crawler feed (pape
 
 ## Notes
 
-- **Near miss signal: reverse_split_short (small) on RC.** Ready Capital's 1-for-10 reverse split took effect today. That is the idea's exact trigger, and the news explains the signal. Borrow: Alpaca says hard to borrow and not shortable; see IBKR below.
-- **Yesterday's VIVS signal is open:** shorted at today's open, +3.5% after one day (paper only, as VIVS could not be borrowed).
+- **Near miss signal: reverse_split_short (small) on RC.** Ready Capital's 1-for-10 reverse split took effect today. That is the idea's exact trigger, and the news explains the signal. Borrow: Alpaca says hard to borrow and not shortable, but IBKR's list tonight has RC borrowable at about 0.67% a year with 200,000 shares available. So at IBKR this one could actually be shorted.
+- **Yesterday's VIVS signal is open:** shorted at today's open, +3.5% after one day. VIVS has now appeared on IBKR's borrow list at a fee of about 188% a year (100,000 shares). That's possible but very expensive, roughly 0.5% a day.
 - **Fix tonight:** the first run missed trades opened the day before (a date-window error in the review). It was corrected and re-run, and VIVS and other open trades now show. The 7 Dec report was not affected.
 - **News explains the biggest loser:** crash_drift_short shorted FRHC after the SEC fraud charge (4 Dec). The company said it would fight the charges (5 Dec), and the stock rebounded from $125 to $173, so the trade is -38%. A legal headline that the company disputes is a poor crash-drift short. That's one case, noted for the news tracker.
 - **Market:** a bounce day (SPY +0.4%, QQQ +0.9%, VIXY -4.2%), small caps flat (IWM -0.3%).
