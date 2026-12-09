@@ -1272,6 +1272,19 @@ def s_russell_deletion(mkt, tier, cut):
     return sig
 
 
+def s_rights_plan(mkt, tier):
+    """An 8-K with items 1.01 (material agreement) and 3.03 (material change to holders' rights) and no 5.03 (charter
+    or bylaw change, the usual reverse-split filing): in practice a shareholder rights plan ("poison pill"). Buy the
+    session after it is known (a pill is adopted when a bidder or activist is circling)."""
+    return filings_8k(mkt, r"^(?!.*5\.03)(?=.*1\.01).*3\.03") & tier_mask(mkt, tier)
+
+
+def s_agreement_termination(mkt, tier):
+    """An 8-K reporting the termination of a material agreement (item 1.02) with no new agreement in the same filing
+    (no 1.01): short the session after it is known (lost customers, licences or financing are bad news that drifts)."""
+    return filings_8k(mkt, r"^(?!.*1\.01).*1\.02") & tier_mask(mkt, tier)
+
+
 def s_ipo_first_results(mkt, tier):
     """The first results 8-K (item 2.02) within 150 sessions of the company's IPO prospectus (first Form 424B4 in
     the crawler project's SEC form history), on a day the stock closes up: buy the next open (newly listed firms'
@@ -2439,6 +2452,18 @@ FAMILIES = [
            "the proxy misses Russell's own rules. Long-only.",
            1, {"cut": [3200, 3500], "hold": [20, 40], "stop": [None]},
            s_russell_deletion, ("cut",), added="2026-12-09"),
+    Family("rights_plan_long", "SEC 8-K store. Buy the session after an 8-K with items 1.01 + 3.03 and no 5.03 "
+           "(a shareholder rights plan, or poison pill, rather than a reverse split); hold 20 or 60 days. Reason: "
+           "boards adopt pills when a bidder or activist is circling, so the takeover interest is real; risk: pills "
+           "also entrench boards and deter bids. Long-only.",
+           1, {"hold": [20, 60], "stop": [None]},
+           s_rights_plan, (), added="2026-12-09"),
+    Family("agreement_termination_short", "SEC 8-K store. Short the session after an 8-K reporting the termination "
+           "of a material agreement (item 1.02) with no new agreement alongside; hold 10 or 20 days. Reason: lost "
+           "customers, licences or credit lines are bad news that markets absorb slowly; risk: many terminations are "
+           "routine refinancings. Needs a margin account.",
+           -1, {"hold": [10, 20], "stop": [None]},
+           s_agreement_termination, (), borrow={"main": 0.03, "small": 0.10}, added="2026-12-09"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
