@@ -327,6 +327,42 @@
   "as_of": "2026-12-08"
  },
  {
+  "family": "borrow_squeeze_long",
+  "tier": "main",
+  "params": {
+   "jump": 3.0,
+   "hold": 5,
+   "stop": null
+  },
+  "since": "2026-12-09",
+  "backtest_net": -0.006097235953300262,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-08"
+ },
+ {
+  "family": "borrow_squeeze_long",
+  "tier": "small",
+  "params": {
+   "jump": 5.0,
+   "hold": 5,
+   "stop": null
+  },
+  "since": "2026-12-09",
+  "backtest_net": -0.03302523056925108,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-08"
+ },
+ {
   "family": "buyback_shrink_long",
   "tier": "main",
   "params": {
@@ -535,6 +571,44 @@
   },
   "since": "2026-12-06",
   "backtest_net": 0.08598018142979266,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-08"
+ },
+ {
+  "family": "crash_odds_realfee_cap_short",
+  "tier": "main",
+  "params": {
+   "min_odds": 0.03,
+   "fee_cap": 3.0,
+   "hold": 5,
+   "stop": null
+  },
+  "since": "2026-12-08",
+  "backtest_net": 0.0415596389470567,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-08"
+ },
+ {
+  "family": "crash_odds_realfee_cap_short",
+  "tier": "small",
+  "params": {
+   "min_odds": 0.03,
+   "fee_cap": 3.0,
+   "hold": 5,
+   "stop": null
+  },
+  "since": "2026-12-08",
+  "backtest_net": 0.015376768780954089,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,
@@ -1020,8 +1094,8 @@
   "since": "2026-12-05",
   "backtest_net": -0.0020450303836840843,
   "verdict": "FAIL",
-  "closed_trades": 1,
-  "net": 0.009560244020898528,
+  "closed_trades": 2,
+  "net": 0.0015387792875518284,
   "wins": 1,
   "open_or_pending": [],
   "signals_on_latest_day": [],
@@ -1689,6 +1763,40 @@
   },
   "since": "2026-12-05",
   "backtest_net": 0.004292278846082688,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-08"
+ },
+ {
+  "family": "ipo_first_results_long",
+  "tier": "main",
+  "params": {
+   "hold": 10,
+   "stop": null
+  },
+  "since": "2026-12-09",
+  "backtest_net": 0.0035044847737658058,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-08"
+ },
+ {
+  "family": "ipo_first_results_long",
+  "tier": "small",
+  "params": {
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-09",
+  "backtest_net": -0.053219368352021165,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,
@@ -2861,6 +2969,25 @@
   "since": "2026-12-08",
   "backtest_net": 0.023493395811879567,
   "verdict": "PROPOSE",
+  "closed_trades": 1,
+  "net": 0.03489576133071417,
+  "wins": 1,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-08"
+ },
+ {
+  "family": "strategy_switch_v14",
+  "tier": "main",
+  "params": {
+   "thr": 0.005,
+   "layers": "vix+spy_trend+movers",
+   "max_day": 3,
+   "extra": "realfee"
+  },
+  "since": "2026-12-08",
+  "backtest_net": 0.012648366850764252,
+  "verdict": "FAIL",
   "closed_trades": 1,
   "net": 0.03489576133071417,
   "wins": 1,
