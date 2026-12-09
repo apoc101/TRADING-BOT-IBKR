@@ -1,16 +1,87 @@
 {
- "time": "2026-12-09T08:50:04.954035+00:00",
- "state": "idle",
- "day": null,
- "connected": false,
+ "time": "2026-12-09T09:00:54.701271+00:00",
+ "state": "recording",
+ "day": "2026-12-09",
+ "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 0,
- "hot": [],
+ "streaming": 84,
+ "hot": [
+  "JTAI",
+  "GDHG",
+  "MOD"
+ ],
  "no_data": [],
- "last_tick_age_s": null,
+ "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
- "rows": {},
- "errors": []
+ "rows": {
+  "l1": 256,
+  "trades": 0,
+  "quotes": 0,
+  "depth": 0,
+  "events": 91
+ },
+ "errors": [
+  {
+   "t": 1796806820,
+   "code": 200,
+   "symbol": "JATT",
+   "msg": "No security definition has been found for the request"
+  },
+  {
+   "t": 1796806825,
+   "code": 2152,
+   "symbol": "JTAI",
+   "msg": "Exchanges - Depth: IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: NASDAQ; BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1796806826,
+   "code": 2152,
+   "symbol": "MOD",
+   "msg": "Exchanges - Depth: IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: NASDAQ; BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1796806826,
+   "code": 2152,
+   "symbol": "GDHG",
+   "msg": "Exchanges - Depth: IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: NASDAQ; BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1796806829,
+   "code": 10089,
+   "symbol": "JTAI",
+   "msg": "Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.JTAI NASDAQ.SCM/DEEP"
+  },
+  {
+   "t": 1796806829,
+   "code": 10089,
+   "symbol": "MOD",
+   "msg": "Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.MOD NYSE/DEEP"
+  },
+  {
+   "t": 1796806829,
+   "code": 10089,
+   "symbol": "GDHG",
+   "msg": "Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.GDHG NASDAQ.SCM/DEEP"
+  },
+  {
+   "t": 1796806832,
+   "code": 2152,
+   "symbol": "JTAI",
+   "msg": "Exchanges - Depth: IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; NASDAQ; ARCA; BEX; "
+  },
+  {
+   "t": 1796806839,
+   "code": 2152,
+   "symbol": "MOD",
+   "msg": "Exchanges - Depth: IEX; Top: CHX; Need additional market data permissions - Depth: BATS; NASDAQ; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXS"
+  },
+  {
+   "t": 1796806840,
+   "code": 2152,
+   "symbol": "GDHG",
+   "msg": "Exchanges - Depth: IEX; Need additional market data permissions - Depth: BATS; NASDAQ; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NY"
+  }
+ ]
 }
