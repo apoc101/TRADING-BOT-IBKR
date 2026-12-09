@@ -198,6 +198,10 @@ class Backfill:
             self.progress[key] = rec
             self.save()
             done += 1
+            (self.hist / "status.json").write_text(json.dumps(
+                {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "running": True, "items": done,
+                 "requests": self.requests, "remaining": max(0, len(queue) - done),
+                 "finished": sum(1 for v in self.progress.values() if v.get("final"))}, indent=1))
             log.info("%s: trades %s (%s) quotes %s (%s), %d requests so far", key, rec.get("trades"),
                      rec.get("n_trades"), rec.get("quotes"), rec.get("n_quotes"), self.requests)
         st = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": done,
@@ -208,10 +212,14 @@ class Backfill:
 
 
 def stop_time(now_utc: datetime, stop: str) -> float:
-    """Next ``stop`` (New York) after now."""
+    """Next ``stop`` (New York) after now, skipping Saturday and Sunday: the Friday-night run carries on through the
+    weekend (no sessions to protect) and stops before Monday's 04:00 recording, which roughly doubles the weekly
+    backfill. IB Gateway's nightly restart is ridden out by reconnecting."""
     ny = pd.Timestamp(now_utc).tz_convert(NY)
     t = pd.Timestamp(f"{ny.date()} {stop}", tz=NY)
     if t <= ny:
+        t += pd.Timedelta(days=1)
+    while t.weekday() >= 5:
         t += pd.Timedelta(days=1)
     return t.timestamp()
 
@@ -229,6 +237,13 @@ def main(root: str, cfg: dict | None = None, limit: int | None = None) -> dict:
         queue = queue[:limit]
     bf.ensure()
     try:
-        return bf.run(stop_time(datetime.now(timezone.utc), cfg["stop"]), queue)
+        st = bf.run(stop_time(datetime.now(timezone.utc), cfg["stop"]), queue)
     finally:
         bf.ib.disconnect()
+    try:   # pooled tape evidence over everything backfilled so far (history/study.md)
+        from tradebot.orderflow import history_study
+        st["study"] = history_study.run(root)
+    except Exception as e:
+        st["study"] = {"error": f"{type(e).__name__}: {e}"}
+    (bf.hist / "status.json").write_text(json.dumps(st, indent=1, default=str))
+    return st

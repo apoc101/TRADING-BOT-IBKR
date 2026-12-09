@@ -91,6 +91,8 @@ for f in status.json backup.json watchlist.json; do
   [ -f "$OF/$f" ] && install -o tradebot -m 644 "$OF/$f" "$D/orderflow_$f"
 done
 [ -f "$OF/history/status.json" ] && install -o tradebot -m 644 "$OF/history/status.json" "$D/backfill_status.json"
+[ -f "$OF/history/study.md" ] && install -o tradebot -m 644 "$OF/history/study.md" "$D/backfill_study.md"
+[ -f "$OF/history/study.json" ] && install -o tradebot -m 644 "$OF/history/study.json" "$D/backfill_study.json"
 ls -1 "$OF"/reports/*.md 2>/dev/null | tail -10 | while read -r f; do install -o tradebot -m 644 "$f" "$D/reports/"; done
 latest=$(ls -1d "$OF"/20??-??-?? 2>/dev/null | tail -1)
 [ -n "$latest" ] && [ -f "$latest/summary.json" ] && install -o tradebot -m 644 "$latest/summary.json" "$D/orderflow_last_summary.json"
