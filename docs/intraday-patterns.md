@@ -94,6 +94,31 @@ and the result in the pattern's direction after an estimated 0.45% round trip. E
   `autolab/intraday_ack.json` with `{"read_through": "<last id read>"}`. Unread items are re-listed in every
   later submission and flagged after 24 hours. Nothing is discarded.
 
+## Order flow from the recorder (from 9 Dec 2026)
+
+The order-flow recorder on the always-on server (docs/orderflow.md) streams, in real time, Level 1 for about 85
+names (gappers, scanner movers, switcher candidates, news names) and every trade, quote change and the Level 2 book
+for the hottest few. The engine runs on GitHub and cannot read the server's files, so:
+
+1. **Server**: the 10-minute sync (`deploy/server/sync.sh`) runs `python -m tradebot.intraday.tape`. For every
+   hourly window that ended 2+ minutes ago it writes one row per streamed stock to the trading log,
+   `server/intraday_tape/<date>/<HHMM>.csv`, and the sync pushes it. Columns: minutes streamed, the hour's move from
+   the mid, spread, quote imbalance (bid size against ask size), volume, and for names with every trade: buyer
+   share, trade imbalance, block share, average print, busiest second, order-flow imbalance, and the Level 2 book
+   imbalance. The `_last15` columns are the final 15 minutes of the hour. Only minutes that started before the
+   hour ended are used. Built from `tradebot.orderflow.features` (owned by the recorder).
+2. **Engine**: each hourly submission has an `11_order_flow` section: how many stocks were streamed, the
+   movers' order flow, and the strongest buying and selling tapes. If the server's file has not arrived yet it
+   says so, and the hour still joins the knowledge base later.
+3. **Knowledge base**: `order_flow` tests each feature against what the same stock did the NEXT hour, across the
+   streamed stocks: rank correlation within each hour, averaged by day (t by day), and the next-hour gap between
+   the top and bottom thirds. The same evidence bar applies (15+ days, t of 3+, a gap above costs) before an
+   `H-orderflow-...` idea goes to the research loop.
+
+Limits: the streamed set is a watchlist of hot names, not the market, so there is no random control group for
+order flow; trades and the book exist only for the 3 hottest names at a time; and no order-flow history exists
+before 9 Dec 2026 apart from the backfill of top movers' first hour, so these can only be judged going forward.
+
 ## Where it stops, and how it fits earlier work
 
 - Evidence here is live observation on delayed bars with no spread, borrow or fill model. Small caps
