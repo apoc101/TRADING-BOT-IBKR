@@ -58,7 +58,11 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    to 4 Dec 2026, from the crash-odds short (top-1 walk-forward crash odds 3%+, $5+, $3m+/day, next open,
    5-day hold, 5% of equity per short, IBKR Tiered); worst fall 26%; the last year is already-seen data; needs
    margin. It replaces the 5 Dec figure of £36,800, which used estimated borrow (real fees on these picks are
-   about 2.5x the estimate). Say for each new strategy design whether it could plausibly beat the bar and
+   about 2.5x the estimate). Per trade on real fees: about +3.1% over 5 days, Dec 2021 to Nov 2025, every year
+   positive; close to nothing in 2019-21. Lead under test in the movers lab (not yet the bar): skip days when
+   the top pick costs over 300%/yr to borrow; worst fall drops from 26% to 9% and the deposit run ends at
+   about £21,400 (£24,200 on 10-day holds). Report it as a lead, not the bar, until it clears the gates.
+   Source: https://claude.ai/artifact/8EeRvcJLFQkXJCm6mB5cZ7 ("Update, 8 December"). Say for each new strategy design whether it could plausibly beat the bar and
    what would have to be true.
 4. DESIGN STRATEGIES (James, 5 Dec: the weekly bot must look for and create strategies from what it sees).
    Turn each promising pattern into a testable rule: entry trigger known at the close (or pre-market),
