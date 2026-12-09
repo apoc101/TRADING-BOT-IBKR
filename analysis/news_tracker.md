@@ -2,29 +2,29 @@
 
 Descriptive only: the news history starts 29 Apr 2026, inside the research loop's locked holdout. Excess = move minus SPY over the same window. 'shrunk' pulls each cell toward its tag's average (empirical Bayes); moves are capped at +/-50% in averages; cells under 30 events are never called out. A standout goes to the research loop as a pre-stated idea, not into a rule.
 
-195,176 stock-days with news since 2026-04-29.
+195,183 stock-days with news since 2026-04-29.
 
 ## By news type (excess over SPY)
 
 | Tag | Events | Stocks | Gap at open | First day | Next day | 5 days | 5d up share |
 |---|---|---|---|---|---|---|---|
-| filing/other news | 76,337 | 6,777 | +0.04% | -0.06% | -0.07% | -0.54% | 46% |
-| earnings | 25,224 | 5,548 | -0.03% | -0.11% | -0.10% | -0.64% | 45% |
+| filing/other news | 76,340 | 6,778 | +0.04% | -0.06% | -0.07% | -0.54% | 46% |
+| earnings | 25,225 | 5,548 | -0.03% | -0.11% | -0.10% | -0.64% | 45% |
 | contract/deal | 20,033 | 3,851 | +0.23% | +0.09% | -0.14% | -0.66% | 46% |
-| m&a | 8,348 | 2,767 | +0.28% | -0.03% | -0.24% | -1.06% | 45% |
-| analyst up | 8,078 | 2,651 | +0.67% | +0.66% | -0.04% | -0.23% | 48% |
-| ai/tech theme | 7,237 | 1,633 | +0.21% | -0.06% | -0.16% | -0.96% | 45% |
-| fda/clinical | 5,568 | 1,730 | +0.07% | -0.26% | -0.25% | -0.95% | 45% |
-| guidance up | 5,536 | 1,959 | +0.31% | +0.39% | -0.07% | -0.20% | 49% |
-| offering | 3,916 | 1,929 | -1.11% | -1.38% | -0.60% | -1.69% | 43% |
+| m&a | 8,349 | 2,768 | +0.28% | -0.03% | -0.24% | -1.06% | 45% |
+| analyst up | 8,078 | 2,651 | +0.67% | +0.67% | -0.04% | -0.23% | 48% |
+| ai/tech theme | 7,237 | 1,633 | +0.21% | -0.07% | -0.16% | -0.96% | 45% |
+| fda/clinical | 5,568 | 1,730 | +0.07% | -0.27% | -0.25% | -0.95% | 45% |
+| guidance up | 5,537 | 1,959 | +0.31% | +0.39% | -0.07% | -0.20% | 49% |
+| offering | 3,916 | 1,929 | -1.10% | -1.38% | -0.59% | -1.69% | 43% |
 | buyback/dividend | 3,701 | 1,680 | +0.33% | +0.27% | -0.01% | -0.37% | 46% |
 | legal | 3,667 | 1,227 | -0.14% | -0.20% | +0.04% | -0.01% | 48% |
 | analyst down | 3,532 | 1,662 | -0.84% | -0.81% | -0.05% | +0.10% | 51% |
-| insider/stake | 2,376 | 1,469 | +0.22% | +0.38% | -0.19% | -1.05% | 40% |
+| insider/stake | 2,377 | 1,470 | +0.22% | +0.38% | -0.18% | -1.05% | 40% |
 | reverse split | 1,743 | 616 | -0.91% | -1.40% | -0.82% | -3.35% | 37% |
 | crypto/treasury | 859 | 267 | +0.16% | -0.07% | +0.06% | -1.71% | 40% |
-| listing/compliance | 465 | 335 | -0.11% | -1.78% | -0.90% | -3.10% | 41% |
-| guidance down | 136 | 117 | -1.17% | -1.40% | -0.05% | -0.23% | 48% |
+| listing/compliance | 465 | 335 | -0.11% | -1.78% | -0.87% | -3.10% | 41% |
+| guidance down | 136 | 117 | -1.17% | -1.38% | -0.05% | -0.23% | 48% |
 
 ## Which stocks move most (cells with 30+ events, furthest from their tag's average after shrinkage)
 
