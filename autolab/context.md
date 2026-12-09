@@ -106,6 +106,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | earnings_premium_long@small | 2 | 42.2 |
 | late_results_short@main | 1 | 1.7 |
 | late_results_short@small | 4 | 2.1 |
+| issuer_tender_long@main | 0 | 0.2 |
+| issuer_tender_long@small | 0 | 0.1 |
+| resale_effective_short@main | 1 | 0.5 |
+| resale_effective_short@small | 1 | 0.7 |
 | high52_proximity_long@main | 10 | 10.5 |
 | high52_proximity_long@small | 10 | 10.5 |
 | newsless_reversal_long@main | 10 | 10.5 |

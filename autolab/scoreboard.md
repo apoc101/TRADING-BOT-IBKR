@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 355 ideas and about 29,669 settings tested (198 ideas / 2103 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 359 ideas and about 29,681 settings tested (202 ideas / 2115 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -202,3 +202,7 @@ Project-wide count: 355 ideas and about 29,669 settings tested (198 ideas / 2103
 | earnings_premium_long | small | FAIL | 12499 | +0.50% | - | nan | -0.23% | pass mark (+0.5%/trade net) |
 | late_results_short | main | FAIL | 304 | -0.90% | - | nan | -0.12% | pass mark (+0.5%/trade net) |
 | late_results_short | small | FAIL | 449 | -0.23% | - | nan | -0.44% | pass mark (+0.5%/trade net) |
+| issuer_tender_long | main | FAIL | 54 | -1.88% | - | nan | -0.08% | pass mark (+0.5%/trade net) |
+| issuer_tender_long | small | FAIL | 31 | +9.70% | +3.15% | 0.35 | +0.39% | too few out-of-sample trades |
+| resale_effective_short | main | FAIL | 113 | +4.60% | -0.90% | 0.02 | -0.00% | too few out-of-sample trades |
+| resale_effective_short | small | FAIL | 154 | +1.87% | -2.30% | 0.02 | -0.04% | too few out-of-sample trades |
