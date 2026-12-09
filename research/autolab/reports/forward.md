@@ -71,6 +71,7 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | first_new_high_long | small | 2026-12-05 | -1.09% | 0 | n/a | 0 | - | - |
 | follow_through_long | main | 2026-12-05 | -0.21% | 0 | n/a | 0 | BLSH, MMSI, MOD | - |
 | follow_through_long | small | 2026-12-05 | -1.24% | 0 | n/a | 0 | BNAI, CRTO, FUBO, SILC | - |
+| foreign_ipo_short | small | 2026-12-09 | +21.81% | 0 | n/a | 0 | - | - |
 | forward_split_long | main | 2026-12-04 | +0.87% | 0 | n/a | 0 | SITM | - |
 | forward_split_long | small | 2026-12-04 | -15.88% | 0 | n/a | 0 | - | - |
 | gap_down_reclaim_long | main | 2026-12-04 | -0.68% | 0 | n/a | 0 | - | - |
@@ -194,6 +195,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | theme_laggard_long | small | 2026-12-06 | -0.98% | 0 | n/a | 0 | - | - |
 | turn_of_month_momentum_long | main | 2026-12-08 | +0.72% | 0 | n/a | 0 | - | - |
 | turn_of_month_momentum_long | small | 2026-12-08 | +0.82% | 0 | n/a | 0 | - | - |
+| upsized_ipo_long | main | 2026-12-09 | -2.35% | 0 | n/a | 0 | - | - |
+| upsized_ipo_long | small | 2026-12-09 | -1.85% | 0 | n/a | 0 | - | - |
 | volume_quiet_long | main | 2026-12-05 | +0.39% | 0 | n/a | 0 | LNG | - |
 | volume_quiet_long | small | 2026-12-05 | -0.12% | 0 | n/a | 0 | BWFG | - |
 | washout_leaders_bull_long | main | 2026-12-07 | +8.15% | 0 | n/a | 0 | - | - |

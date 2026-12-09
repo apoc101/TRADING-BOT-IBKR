@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 206,
-  "loop_variants": 2131
+  "loop_ideas": 210,
+  "loop_variants": 2147
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,23 +20,23 @@
  },
  "round": [
   {
-   "family": "low_vol_long",
+   "family": "upsized_ipo_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1465,
-   "oos_net": 0.010347089384422359,
-   "failed_at": "does not beat random stocks"
-  },
-  {
-   "family": "low_vol_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 556,
-   "oos_net": 0.00367867681915218,
+   "oos_trades": 16,
+   "oos_net": -0.023519985569653793,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "followon_discount_long",
+   "family": "upsized_ipo_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 72,
+   "oos_net": -0.018483418092065416,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "foreign_ipo_short",
    "tier": "main",
    "verdict": "FAIL",
    "oos_trades": 0,
@@ -44,12 +44,12 @@
    "failed_at": "walk-forward (too few trades to choose settings)"
   },
   {
-   "family": "followon_discount_long",
+   "family": "foreign_ipo_short",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 0,
-   "oos_net": null,
-   "failed_at": "walk-forward (too few trades to choose settings)"
+   "oos_trades": 19,
+   "oos_net": 0.21814394460970615,
+   "failed_at": "too few out-of-sample trades"
   }
  ],
  "proposals": [
