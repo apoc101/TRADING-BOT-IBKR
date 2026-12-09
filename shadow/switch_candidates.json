@@ -1,8 +1,8 @@
 {
  "signal_date": "2026-12-08",
  "for_session": "2026-12-09",
- "made": "2026-12-08T21:24:20.807282+00:00",
- "version": 2,
+ "made": "2026-12-09T08:26:51.058012+00:00",
+ "version": 3,
  "candidates": [
   {
    "strategy": "reverse_split_short",
@@ -17,6 +17,74 @@
    "close": 5.45,
    "dollar_vol_m": 1.24,
    "easy_to_borrow": false
+  },
+  {
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "AUGO",
+   "settings": {
+    "hold": 20,
+    "part": "news_insider_buy_long"
+   },
+   "close": 70.21,
+   "dollar_vol_m": 53.77,
+   "easy_to_borrow": null,
+   "insider_value10_usd": 3596030,
+   "market_cap_usd": 5882841270,
+   "cap_source": "sec shares",
+   "ret20_pct": -18.4
+  },
+  {
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "BHVN",
+   "settings": {
+    "hold": 20,
+    "part": "news_insider_buy_long"
+   },
+   "close": 14.31,
+   "dollar_vol_m": 27.03,
+   "easy_to_borrow": null,
+   "insider_value10_usd": 7320086,
+   "market_cap_usd": 2161651219,
+   "cap_source": "sec shares",
+   "ret20_pct": -6.0
+  },
+  {
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "CVBF",
+   "settings": {
+    "hold": 20,
+    "part": "news_insider_buy_long"
+   },
+   "close": 20.52,
+   "dollar_vol_m": 28.18,
+   "easy_to_borrow": null,
+   "insider_value10_usd": 499804,
+   "market_cap_usd": 3581303805,
+   "cap_source": "sec shares",
+   "ret20_pct": -10.6
+  },
+  {
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "ESE",
+   "settings": {
+    "hold": 20,
+    "part": "news_insider_buy_long"
+   },
+   "close": 221.72,
+   "dollar_vol_m": 59.97,
+   "easy_to_borrow": null,
+   "insider_value10_usd": 394276,
+   "market_cap_usd": 6876054954,
+   "cap_source": "sec shares",
+   "ret20_pct": -7.8
   },
   {
    "strategy": "new_low_capitulation_long",
@@ -125,15 +193,6 @@
    "idea": "Short the first bounce after a crash day (relief rally fades)."
   },
   {
-   "strategy": "crash_odds_short",
-   "tier": "small",
-   "side": "short",
-   "wired": "not wired",
-   "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
-   "candidates": [],
-   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account."
-  },
-  {
    "strategy": "extension_short",
    "tier": "main",
    "side": "short",
@@ -141,6 +200,15 @@
    "why": null,
    "candidates": [],
    "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account."
+  },
+  {
+   "strategy": "crash_odds_short",
+   "tier": "small",
+   "side": "short",
+   "wired": "not wired",
+   "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
+   "candidates": [],
+   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account."
   },
   {
    "strategy": "ext_volume_gap_fade_short",
@@ -164,10 +232,185 @@
    "strategy": "insider_buyback_book_long",
    "tier": "main",
    "side": "long",
-   "wired": "not wired",
-   "why": "needs a live SEC insider filings feed",
-   "candidates": [],
-   "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only."
+   "wired": "bot",
+   "why": "buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run",
+   "candidates": [
+    "AUGO",
+    "BHVN",
+    "CVBF",
+    "ESE"
+   ],
+   "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
+   "bot_near": [
+    {
+     "symbol": "ARKR",
+     "value10_usd": 324657,
+     "cap_usd": 15506475,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "CBIO",
+     "value10_usd": 9999990,
+     "cap_usd": 828472885,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "CCB",
+     "value10_usd": 119268,
+     "cap_usd": 555077445,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "CNOB",
+     "value10_usd": 216603,
+     "cap_usd": 1463829799,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "COSM",
+     "value10_usd": 207001,
+     "cap_usd": 14879255,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "CTRN",
+     "value10_usd": 112384,
+     "cap_usd": 292297611,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "CWBC",
+     "value10_usd": 139520,
+     "cap_usd": 626621181,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "DDS",
+     "value10_usd": 515000,
+     "cap_usd": 8864194637,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "ECF",
+     "value10_usd": 406344,
+     "cap_usd": null,
+     "cap_source": null,
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "FSBC",
+     "value10_usd": 395900,
+     "cap_usd": 987126717,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "GLXY",
+     "value10_usd": 6020853,
+     "cap_usd": null,
+     "cap_source": null,
+     "why": "market value unknown (no SEC share count or crawler figure)"
+    },
+    {
+     "symbol": "GRCE",
+     "value10_usd": 128383,
+     "cap_usd": 41651141,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "LEE",
+     "value10_usd": 246456,
+     "cap_usd": 155152626,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "MLP",
+     "value10_usd": 115760,
+     "cap_usd": 287137079,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "MXF",
+     "value10_usd": 895435,
+     "cap_usd": null,
+     "cap_source": null,
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "NTB",
+     "value10_usd": 105000,
+     "cap_usd": 2107270926,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "NTHI",
+     "value10_usd": 266407,
+     "cap_usd": 97226482,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "RIG",
+     "value10_usd": 4890000,
+     "cap_usd": 5283041001,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "SAMG",
+     "value10_usd": 462391,
+     "cap_usd": null,
+     "cap_source": null,
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "TEAM",
+     "value10_usd": 5729156,
+     "cap_usd": null,
+     "cap_source": null,
+     "why": "market value unknown (no SEC share count or crawler figure)"
+    },
+    {
+     "symbol": "TMS",
+     "value10_usd": 327631,
+     "cap_usd": 265344375,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "VANI",
+     "value10_usd": 383093,
+     "cap_usd": 120872497,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "WHD",
+     "value10_usd": 821612,
+     "cap_usd": null,
+     "cap_source": null,
+     "why": "market value unknown (no SEC share count or crawler figure)"
+    },
+    {
+     "symbol": "XBP",
+     "value10_usd": 1185062,
+     "cap_usd": 25672405,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    }
+   ]
   },
   {
    "strategy": "gap_hold_long",
@@ -274,12 +517,11 @@
   }
  ],
  "near_close": {
-  "DBVT": 7.95,
-  "GOOS": 7.25,
-  "XIFR": 5.9,
-  "VIVS": 3.49,
-  "MOD": 204.57,
-  "BHF": 37.11,
-  "BKV": 11.75
+  "FRNM": 8.58,
+  "MLYS": 13.55,
+  "RC": 5.45,
+  "COGT": 26.2,
+  "CRTO": 24.3,
+  "DXCM": 78.05
  }
 }
