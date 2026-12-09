@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 202,
-  "loop_variants": 2115
+  "loop_ideas": 206,
+  "loop_variants": 2131
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,36 +20,36 @@
  },
  "round": [
   {
-   "family": "issuer_tender_long",
+   "family": "low_vol_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 54,
-   "oos_net": -0.018829972649274343,
+   "oos_trades": 1465,
+   "oos_net": 0.010347089384422359,
+   "failed_at": "does not beat random stocks"
+  },
+  {
+   "family": "low_vol_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 556,
+   "oos_net": 0.00367867681915218,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "issuer_tender_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 31,
-   "oos_net": 0.09700927448255918,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "resale_effective_short",
+   "family": "followon_discount_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 113,
-   "oos_net": 0.045998090374790385,
-   "failed_at": "too few out-of-sample trades"
+   "oos_trades": 0,
+   "oos_net": null,
+   "failed_at": "walk-forward (too few trades to choose settings)"
   },
   {
-   "family": "resale_effective_short",
+   "family": "followon_discount_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 154,
-   "oos_net": 0.01867685308033163,
-   "failed_at": "too few out-of-sample trades"
+   "oos_trades": 0,
+   "oos_net": null,
+   "failed_at": "walk-forward (too few trades to choose settings)"
   }
  ],
  "proposals": [

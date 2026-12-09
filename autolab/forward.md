@@ -119,6 +119,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | lockup_short | main | 2026-12-04 | +2.06% | 0 | n/a | 0 | DPC | - |
 | lockup_short | small | 2026-12-04 | -0.99% | 0 | n/a | 0 | - | - |
 | lottery_short | main | 2026-12-05 | +0.13% | 0 | n/a | 0 | - | - |
+| low_vol_long | main | 2026-12-09 | +1.03% | 0 | n/a | 0 | - | - |
+| low_vol_long | small | 2026-12-09 | +0.37% | 0 | n/a | 0 | - | - |
 | new_boss_turnaround_long | main | 2026-12-07 | +8.82% | 0 | n/a | 0 | - | - |
 | new_boss_turnaround_long | small | 2026-12-07 | +3.30% | 0 | n/a | 0 | - | - |
 | new_low_capitulation_long | main | 2026-12-05 | +0.56% | 0 | n/a | 0 | BHF, BKV | - |
