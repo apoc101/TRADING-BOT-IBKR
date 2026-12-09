@@ -87,3 +87,13 @@ Not scored here (intraday ideas, scored by the loop's own forward log): activist
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+
+- **Near miss signal: reverse_split_short (small) on RC.** Ready Capital's 1-for-10 reverse split took effect today. That is the idea's exact trigger, and the news explains the signal. Borrow: Alpaca says hard to borrow and not shortable; see IBKR below.
+- **Yesterday's VIVS signal is open:** shorted at today's open, +3.5% after one day (paper only, as VIVS could not be borrowed).
+- **Fix tonight:** the first run missed trades opened the day before (a date-window error in the review). It was corrected and re-run, and VIVS and other open trades now show. The 7 Dec report was not affected.
+- **News explains the biggest loser:** crash_drift_short shorted FRHC after the SEC fraud charge (4 Dec). The company said it would fight the charges (5 Dec), and the stock rebounded from $125 to $173, so the trade is -38%. A legal headline that the company disputes is a poor crash-drift short. That's one case, noted for the news tracker.
+- **Market:** a bounce day (SPY +0.4%, QQQ +0.9%, VIXY -4.2%), small caps flat (IWM -0.3%).
+- **Drift:** no live trade has closed yet for any idea.
+- Runtime is now about 10 minutes (183 ideas in the research ledger). Several new ideas need data files this checkout doesn't have (13D, deregistration, de-SPAC, short interest), so the research loop's own forward log scores those.
