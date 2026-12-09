@@ -146,3 +146,13 @@ All research only; nothing here places orders.
    reports), `recent_warnings.txt` (last 15 min of recorder/Gateway warnings) and `deploys.txt`.
 
 One-time install (the last step that needs the PC): `sudo bash /srv/tradebot/bot/deploy/server/install_sync.sh`.
+
+### Backfill study and weekend runs (9 Dec)
+- The Friday-night backfill keeps running through the weekend, until Monday 03:30 New York (`stop_time` skips Saturday
+  and Sunday), which roughly doubles the weekly throughput. `history/status.json` updates after every name-day.
+- After each run, `history_study.py` puts every backfilled day through `features.build` (the same features as the
+  live recorder and the hourly engine). It pools per-name-day rank correlations and top/bottom-fifth next moves for
+  trade_imb, ofi_norm, block_share, speed, max_speed, avg_size and spread, with t-stats by name-day and by date, into
+  `history/study.md` and `.json`, mirrored to paper-log `server/backfill_study.*`. Run by hand: `run study`.
+- Level 2 probe: `hot.depth` is 6. If IBKR answers 309 ("Max number (N) of market depth requests"), the recorder
+  drops to N for the day (`depth_slots` in status.json), so the account's real cap is learned for free.

@@ -148,6 +148,15 @@ class Recorder:
             return                     # IBKR's normal reply when a one-off scanner request ends
         e = {"t": round(self.clock()), "code": code, "symbol": sym, "msg": str(msg)[:200]}
         self.errors = (self.errors + [e])[-30:]
+        if code == 309:   # "Max number (N) of market depth requests has been reached": learn the account's real cap
+            import re
+            m = re.search(r"\((\d+)\)", str(msg))
+            cap = int(m.group(1)) if m else max(1, self.cfg["hot"]["depth"] - 1)
+            if cap < self.cfg["hot"]["depth"]:
+                self.cfg["hot"]["depth"] = cap
+                if self.store:
+                    self.store.event(ns(), sym, "depth_cap", str(cap), str(msg)[:200])
+            return
         auto = str(self.cfg["hot"].get("depth_exchange", "auto")).lower() == "auto"
         if code == 2152 and sym and auto and sym in self.hot_order[:self.cfg["hot"]["depth"]]:
             need = str(msg).split("Need additional market data permissions - Depth:")
@@ -471,7 +480,7 @@ class Recorder:
               "streaming": len(self.tickers), "hot": self.hot_order, "no_data": sorted(self.no_data)[:50],
               "last_tick_age_s": round(self.clock() - self.last_tick) if self.last_tick else None,
               "competing_session": self.competing_since is not None,
-              "depth_direct": sorted(self.depth_direct),
+              "depth_direct": sorted(self.depth_direct), "depth_slots": self.cfg["hot"]["depth"],
               "rows": dict(self.store.counts) if self.store else {}, "errors": self.errors[-10:]}
         self.root.mkdir(parents=True, exist_ok=True)
         tmp = self.root / ".status.json.tmp"

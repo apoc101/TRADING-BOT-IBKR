@@ -5,7 +5,8 @@ core: [SPY, QQQ, IWM]     # always streamed, for market context
 excluded: [TJX]
 min_price: 1.0
 hot:
-  depth: 3                # Level 2 books (IBKR default limit is 3)
+  depth: 6                # Level 2 books wanted; IBKR says 3 per 100 lines, but its API table says more. On error 309
+                          # the recorder lowers this to the real cap for the day (status.json depth_slots)
   depth_rows: 20          # price levels per side
   depth_exchange: auto    # SMART | NASDAQ | auto (SMART, switch a name to NASDAQ TotalView direct on warning 2152)
   tbt_last: 3             # tick-by-tick trade streams

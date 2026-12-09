@@ -186,3 +186,26 @@ def test_queue_and_stop_time(tmp_path):
     assert [r["symbol"] for r in q] == ["AAA"]
     st = B.stop_time(datetime(2026, 12, 9, 2, 0, tzinfo=timezone.utc), "03:30")   # 21:00 NY -> 03:30 NY next day
     assert datetime.fromtimestamp(st, timezone.utc) == datetime(2026, 12, 9, 8, 30, tzinfo=timezone.utc)
+
+
+def test_history_study_and_weekend_stop(tmp_path):
+    from tradebot.orderflow import history_study as H
+    ib = FakeHistIB()
+    bf = B.Backfill(ib, tmp_path, {"max_requests": 50, "gap_seconds": 0}, clock=lambda: 0.0)
+    bf.connect()
+    bf.run(1e18, [{"date": "2026-12-09", "symbol": "ABC", "close": "10"}])
+    # second day built from the synthetic recorder day, copied into the history layout
+    d = synth_day(tmp_path / "rec")
+    h2 = tmp_path / "history" / "2026-12-10"
+    for s in ("trades", "quotes"):
+        (h2 / s).mkdir(parents=True)
+        for p in (d / s).glob("part-*.parquet"):
+            (h2 / s / f"part-ABC{p.stem[-2:]}.parquet").write_bytes(p.read_bytes())
+    out = H.run(tmp_path)
+    assert out["name_days"] >= 1 and out["signals"] > 0
+    md = (tmp_path / "history" / "study.md").read_text()
+    assert "trade_imb" in md
+    assert (h2 / "features.parquet").exists()
+    # Friday 21:00 NY -> stops Monday 03:30 NY (runs through the weekend)
+    fri = datetime(2026, 12, 12, 2, 0, tzinfo=timezone.utc)
+    assert datetime.fromtimestamp(B.stop_time(fri, "03:30"), timezone.utc) == datetime(2026, 12, 14, 8, 30, tzinfo=timezone.utc)

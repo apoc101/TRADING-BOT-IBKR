@@ -378,3 +378,18 @@ def test_depth_moves_to_nasdaq_direct_on_2152(tmp_path):
     assert rec.depth_direct == {"AAA"} and ib.depth_log[-1] == ("req", "AAA", "NASDAQ", False)
     rec.set_hot([])
     assert rec.status("recording")["depth_direct"] == ["AAA"]   # remembered for its next hot spell
+
+
+def test_depth_cap_learned_from_309(tmp_path):
+    cfg = load_config()
+    cfg["hot"]["depth"] = 6
+    ib = FakeIB()
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, clock=lambda: 1_000_000.0)
+    rec.connect()
+    rec.day = "2026-12-09"
+    rec.store = Store(tmp_path, rec.day)
+    rec.watch(["A1", "A2", "A3", "A4", "A5", "A6"])
+    rec.set_hot(["A1", "A2", "A3", "A4", "A5", "A6"])
+    assert len([c for c in ib.calls if c[0] == "depth"]) == 6
+    rec.on_error(9, 309, "Max number (3) of market depth requests has been reached", rec.contracts["A4"])
+    assert rec.cfg["hot"]["depth"] == 3 and rec.status("recording")["depth_slots"] == 3

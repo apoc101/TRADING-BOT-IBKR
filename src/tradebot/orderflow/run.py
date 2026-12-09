@@ -7,6 +7,7 @@
   python -m tradebot.orderflow.run check [SYMBOL]    connect, stream SYMBOL for 20 s, report what data came back
   python -m tradebot.orderflow.run analyse [--day D] features.parquet + tape report for a day (default: latest)
   python -m tradebot.orderflow.run backfill [--limit N]  overnight IBKR historical ticks for past movers (client 61)
+  python -m tradebot.orderflow.run study              pooled tape evidence over the backfill (history/study.md)
 
 Settings (environment): IBKR_HOST (127.0.0.1), ORDERFLOW_PORT (4002 = Gateway paper), ORDERFLOW_CLIENT_ID (41),
 ORDERFLOW_ROOT (/srv/tradebot/orderflow), ORDERFLOW_DELAYED=1 (use free delayed data until subscriptions are on),
@@ -92,7 +93,7 @@ def cmd_analyse(root: str, day: str | None) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["record", "watchlist", "backup", "check", "analyse", "backfill"])
+    ap.add_argument("cmd", choices=["record", "watchlist", "backup", "check", "analyse", "backfill", "study"])
     ap.add_argument("--day", default=None, help="analyse: YYYY-MM-DD, or history/YYYY-MM-DD for a backfilled day")
     ap.add_argument("--limit", type=int, default=None, help="backfill: at most N name-days (testing)")
     ap.add_argument("symbol", nargs="?", default="AAPL")
@@ -111,6 +112,10 @@ def main(argv=None) -> int:
         return 0 if all(d.get("verified", True) for d in rep["days"].values()) else 1
     if a.cmd == "analyse":
         return cmd_analyse(a.root, a.day)
+    if a.cmd == "study":
+        from tradebot.orderflow.history_study import run as study
+        print(json.dumps(study(a.root), indent=1))
+        return 0
     if a.cmd == "backfill":
         from tradebot.orderflow.backfill import main as backfill
         print(json.dumps(backfill(a.root, cfg.get("history"), a.limit), indent=1))
