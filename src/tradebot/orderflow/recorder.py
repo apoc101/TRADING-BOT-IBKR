@@ -99,6 +99,7 @@ class Recorder:
         self.hot: dict[str, float] = {}             # symbol -> time it got its slot
         self.depth_direct: set[str] = set()     # names whose Level 2 comes straight from NASDAQ (TotalView), not SMART
         self.depth_refused: set[str] = set()    # NASDAQ direct depth was refused: stay on SMART (no ping-pong)
+        self.line_refused: dict[str, float] = {}  # Level 1 refused with 101 (account's lines full): retried each minute
         self.hot_order: list[str] = []
         self.vol_mark: dict[str, float] = {}
         self.halted: dict[str, float] = {}
@@ -156,6 +157,15 @@ class Recorder:
                 self.cfg["hot"]["depth"] = cap
                 if self.store:
                     self.store.event(ns(), sym, "depth_cap", str(cap), str(msg)[:200])
+            return
+        if code == 101 and sym and sym in self.tickers and sym not in self.hot:
+            # "Max number of tickers": the account's ~100 lines were full (another client, e.g. the 15-min IBKR pass,
+            # held some, or IBKR hadn't released a just-cancelled line). The request never started, so the name
+            # would sit in the list with no data; take it out and retry it shortly.
+            del self.tickers[sym]
+            self.line_refused[sym] = self.clock()
+            if self.store:
+                self.store.event(ns(), sym, "line_refused", "101", str(msg)[:200])
             return
         auto = str(self.cfg["hot"].get("depth_exchange", "auto")).lower() == "auto"
         if code == 2152 and sym and auto and sym in self.hot_order[:self.cfg["hot"]["depth"]]:
@@ -252,6 +262,7 @@ class Recorder:
             self.reasons[s] = [r for r in e.reasons if r != "streaming"]
         for s in drop:
             self.unwatch(s)
+        self.line_refused = {s: t for s, t in self.line_refused.items() if s not in want}
         self.watch(add)
         self.store.event(ns(), None, "watchlist", str(len(self.tickers)),
                          {"added": add, "dropped": drop, "sources": {k: len(v) for k, v in src.items()},
@@ -343,6 +354,16 @@ class Recorder:
         self.ib.reqMktDepth(c, numRows=self.cfg["hot"]["depth_rows"], isSmartDepth=smart)
         if self.store:
             self.store.event(ns(), s, "depth_route", "NASDAQ" if direct else "SMART", why[:200])
+
+    def retry_lines(self, wait_s: float = 60.0) -> None:
+        """Re-request Level 1 for names refused with 101, once a minute has passed and while lines are free."""
+        now = self.clock()
+        due = [s for s, t in self.line_refused.items() if now - t >= wait_s]
+        if not due:
+            return
+        for s in due:
+            del self.line_refused[s]
+        self.watch([s for s in due if s not in self.tickers])
 
     def retry_depth(self) -> None:
         """Hourly: try NASDAQ direct again for hot names it refused (a TotalView API add-on can switch on mid-day)."""
@@ -481,6 +502,7 @@ class Recorder:
               "last_tick_age_s": round(self.clock() - self.last_tick) if self.last_tick else None,
               "competing_session": self.competing_since is not None,
               "depth_direct": sorted(self.depth_direct), "depth_slots": self.cfg["hot"]["depth"],
+              "line_refused": sorted(self.line_refused),
               "rows": dict(self.store.counts) if self.store else {}, "errors": self.errors[-10:]}
         self.root.mkdir(parents=True, exist_ok=True)
         tmp = self.root / ".status.json.tmp"
@@ -503,6 +525,7 @@ class Recorder:
             pass
         for s in list(self.tickers):
             self.unwatch(s)
+        self.line_refused.clear()
         if self.store:
             self.store.event(ns(), None, "session_end")
             self.store.flush()
@@ -545,6 +568,8 @@ class Recorder:
                 if self.due("retry_denied", 3600):
                     self.no_data.clear()       # retry names refused data: subscriptions can switch on mid-day
                     self.retry_depth()
+                if self.due("lines", 60):
+                    self.retry_lines()
                 if self.due("crawler", 120):    # the crawler itself refreshes halts about every 2 minutes
                     self.poll_crawler()
                 if self.due("heal", 120) and self.stale():
