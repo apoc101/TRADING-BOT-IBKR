@@ -115,6 +115,15 @@ for the hottest few. The engine runs on GitHub and cannot read the server's file
    the top and bottom thirds. The same evidence bar applies (15+ days, t of 3+, a gap above costs) before an
    `H-orderflow-...` idea goes to the research loop.
 
+**Working with the research loop on the tape** (James, 9 Dec: "loop up with the hourly intraday thread"):
+- `days/<date>/triggers_<HHMM>.csv`: one line per pattern that fired, with `symbol` and `trigger_ns` (the window's
+  end, ns UTC) so the research loop can join the recorder's minute tape and book (`server/orderflow_pool/`) at the
+  trigger, using minutes with `bar < trigger_ns`. `streamed` says whether the recorder had the stock that hour.
+- The loop sends verdicts back in `autolab/intraday_ack.json`, field `tape_notes` (keyed by pattern name or H- id,
+  for example tape-confirmed or tape-rejected, with counts). They appear in `knowledge.json` beside each pattern.
+- Ideas with a 1-2 hour hold, and every order-flow idea, carry `needs_tape: true`: test them on the recorder's
+  backfill of top movers' opening hour before anything else.
+
 Limits: the streamed set is a watchlist of hot names, not the market, so there is no random control group for
 order flow; trades and the book exist only for the 3 hottest names at a time; and no order-flow history exists
 before 9 Dec 2026 apart from the backfill of top movers' first hour, so these can only be judged going forward.

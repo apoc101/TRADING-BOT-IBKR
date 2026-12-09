@@ -385,6 +385,7 @@ class Engine:
                 f.parent.mkdir(parents=True, exist_ok=True)
                 df.to_csv(f, index=False)
                 new_obs[w.key] = df
+                self.write_triggers(day, w, df)
         # 5. revisit: fill in what every waiting row did 1 hour, 2 hours and at the close later
         if added:
             out = pd.concat([out, pd.DataFrame(added)], ignore_index=True).drop_duplicates(["window", "symbol"], keep="first").reset_index(drop=True)
@@ -403,6 +404,43 @@ class Engine:
         out.to_csv(dd / "outcomes.csv", index=False)
         res.update(new_obs=new_obs, revisited=revisited, scans=scans, metas=metas, finished=vis >= close)
         return res
+
+    def write_triggers(self, day: str, w: Window, obs: pd.DataFrame) -> None:
+        """One line per pattern that fired, keyed for the research loop to join the recorder's tape and book at the
+        trigger: symbol + `trigger_ns` (window end, ns UTC; use recorder minutes with bar < trigger_ns). `streamed`
+        says whether the recorder had the stock that hour (filled in when the server's file has arrived; blank = not
+        known yet). Outcomes are in outcomes.csv (same date/window/symbol)."""
+        t = self.tape(day, w.key)
+        streamed = set(t.loc[t["minutes"] >= TAPE_MIN_MINUTES, "symbol"]) if t is not None else None
+        rows = []
+        for _, r in obs.iterrows():
+            for tag in [x for x in str(r["tags"]).split(";") if x]:
+                rows.append({"date": day, "window": w.key, "trigger_ns": int(w.end.value), "symbol": r["symbol"],
+                             "pattern": tag, "direction": patterns.direction(tag), "time_of_day": bucket(w.idx),
+                             "sample": r["sample"], "band": r["band"], "move_pct": _pct(r["win_ret"]),
+                             "streamed": (r["symbol"] in streamed) if streamed is not None else None})
+        f = self.day_dir(day) / f"triggers_{w.key}.csv"
+        pd.DataFrame(rows, columns=["date", "window", "trigger_ns", "symbol", "pattern", "direction", "time_of_day", "sample",
+                                    "band", "move_pct", "streamed"]).to_csv(f, index=False)
+
+    def refresh_triggers(self, day: str) -> None:
+        """Fill in `streamed` for windows whose order-flow file arrived after the hour was written."""
+        for f in sorted(self.day_dir(day).glob("triggers_*.csv")):
+            t = pd.read_csv(f, dtype={"symbol": str, "window": str})
+            if len(t) and t["streamed"].isna().any():
+                tp = self.tape(day, f.stem.split("_")[1])
+                if tp is not None:
+                    have = set(tp.loc[tp["minutes"] >= TAPE_MIN_MINUTES, "symbol"])
+                    t["streamed"] = t["symbol"].isin(have)
+                    t.to_csv(f, index=False)
+
+    def tape_notes(self) -> dict:
+        """The research loop's verdicts per pattern from joining the tape at each trigger
+        (autolab/intraday_ack.json, field tape_notes: {pattern id or name: {...}})."""
+        try:
+            return json.loads((self.state / "autolab" / "intraday_ack.json").read_text()).get("tape_notes") or {}
+        except (OSError, ValueError):
+            return {}
 
     # ------------------------------------------------------------------ knowledge base
     def history(self) -> pd.DataFrame:
@@ -436,7 +474,8 @@ class Engine:
     def knowledge(self, today: str) -> dict:
         k, h = self.cfg["knowledge"], self.history()
         kb = {"updated": self.now.isoformat(), "days": 0, "rows": 0, "patterns": [], "bands_next_hour": [], "early_signals": [],
-              "precursors": [], "mover_profile": [], "order_flow": self.tape_knowledge(today)}
+              "precursors": [], "mover_profile": [], "order_flow": self.tape_knowledge(today),
+              "tape_notes": self.tape_notes()}
         if h.empty:
             return kb
         clip, cost = k["clip_pct"] / 100, k["est_round_trip_cost_pct"] / 100
@@ -513,6 +552,11 @@ class Engine:
                                             "sustained_pct": _pct((x["move_class"] == "sustained").mean(), 1),
                                             "reversed_pct": _pct((x["move_class"] == "reversed").mean(), 1),
                                             "top_tags": [t for t, _ in pd.Series(";".join(x["tags"]).split(";")).value_counts().head(5).items() if t]})
+        notes = kb["tape_notes"]
+        for r in kb["patterns"]:
+            n = notes.get(r["pattern"]) or notes.get(f"H-{r['pattern']}-{r['time_of_day']}-{r['horizon']}")
+            if n:
+                r["tape_note"] = n
         kb["patterns"].sort(key=lambda r: (-(abs(r["t_by_day"]) if r["t_by_day"] is not None else 0), -r["rows"]))
         return kb
 
@@ -569,7 +613,7 @@ class Engine:
                         "exists before 9 Dec 2026 except the backfill of top movers' first hour (history/ on the server), so it "
                         "can only be judged forward or on that backfill."),
                 "stats": {x: r[x] for x in ("rows", "stocks", "days", "hours", "rank_corr_next_hour", "t_by_day", "top_minus_bottom_third_pct")},
-                "status": "queued for autolab gates (forward-only unless rebuilt on the backfill)"})
+                "status": "queued for autolab gates (forward-only unless rebuilt on the backfill)", "needs_tape": True})
         for r in kb["patterns"]:
             if not r["status"].startswith("strategy candidate"):
                 continue
@@ -594,7 +638,10 @@ class Engine:
                         "(FAILED_ALREADY.md): check for overlap. Needs the gates on intraday history (autolab gappers_5min cache) before it counts."),
                 "stats": {x: r[x] for x in ("rows", "days", "stocks", "mean_pct", "vs_same_band_pct", "t_by_day", "followed_through_pct",
                                             "net_in_direction_pct", "best_median_pct", "worst_median_pct")},
-                "status": "queued for autolab gates"})
+                "status": "queued for autolab gates",
+                # a 1-2 hour hold lives or dies on the entry: test it against the tape (recorder backfill) first
+                "needs_tape": r["horizon"] in ("1h", "2h"),
+                "triggers": "intraday_patterns/days/<date>/triggers_<HHMM>.csv (symbol + trigger_ns to join the recorder)"})
         if new:
             f.parent.mkdir(parents=True, exist_ok=True)
             with open(f, "a") as fh:
@@ -611,8 +658,8 @@ class Engine:
 
         def hist(tag):
             r = stat.get((tag, "all", "1h")) or stat.get((tag, "all", "close"))
-            return None if r is None else {k: r[k] for k in ("horizon", "rows", "days", "mean_pct", "vs_same_band_pct", "t_by_day",
-                                                             "followed_through_pct", "net_in_direction_pct", "status")}
+            return None if r is None else {k: r.get(k) for k in ("horizon", "rows", "days", "mean_pct", "vs_same_band_pct", "t_by_day",
+                                                                 "followed_through_pct", "net_in_direction_pct", "status", "tape_note")}
 
         def mover(r):
             return {"symbol": r["symbol"], "move_pct": _pct(r["win_ret"]), "day_move_pct": _pct(r.get("day_ret")), "gap_pct": _pct(r.get("gap")),
@@ -789,6 +836,7 @@ class Engine:
             if res.get("market") == "closed":
                 summary["did"].append(f"{d}: market closed")
                 continue
+            self.refresh_triggers(d)
             if res.get("new_obs") is not None:
                 kb = self.knowledge(d) if not light else {"updated": self.now.isoformat(), "days": 0, "rows": 0, "patterns": [],
                                                           "bands_next_hour": [], "early_signals": [], "precursors": [], "mover_profile": []}
@@ -852,6 +900,9 @@ def knowledge_md(kb: dict) -> str:
     for r in sorted(kb["early_signals"], key=lambda r: (r["after_minutes"], r["move_so_far"])):
         L.append(f"| {r['after_minutes']} | {r['move_so_far']} | {r['stocks']} | {r['days']} | {r['rest_of_hour_mean_pct']} | {r['t_by_day']} | "
                  f"{r['ended_15_plus_same_way_pct']} | {r['gave_back_half_pct']} |")
+    if kb.get("tape_notes"):
+        L += ["", "## The research loop's tape verdicts per pattern (joined at each trigger)", ""]
+        L += [f"- {k}: {json.dumps(v)[:300]}" for k, v in kb["tape_notes"].items()]
     L += ["", "## Order flow against the next hour (streamed stocks only, from the server's recorder)", "",
           "| Feature | Rows | Stocks | Days | Hours | Rank corr. with next hour | t by day | Top minus bottom third % | Status |",
           "|---|---|---|---|---|---|---|---|---|"]
