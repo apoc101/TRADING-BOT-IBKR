@@ -180,6 +180,12 @@ class FakeIB:
             c.conId = abs(hash(c.symbol)) % 10**6 + 1
         return list(cs)
 
+    def reqContractDetails(self, c):
+        names = {"AVXX": ("ETF", "Defiance Daily Target 2x Long AVAV ETF"), "TQQQ": ("ETF", "ProShares UltraPro QQQ"),
+                 "LEVX": (None, "T-Rex 2X Inverse MSTR Daily Target ETF")}
+        t, n = names.get(c.symbol, ("COMMON", c.symbol + " Inc"))
+        return [SimpleNamespace(stockType=t, longName=n)]
+
     def reqMktData(self, c, ticks=""):
         self.calls.append(("mkt", c.symbol))
         return ib_async.Ticker(contract=c)
@@ -412,3 +418,23 @@ def test_line_refused_101_is_retried(tmp_path):
     now[0] += 61
     rec.retry_lines()
     assert "L2" in rec.tickers and rec.line_refused == {}
+
+
+def test_etps_filtered_and_catalyst_boost(tmp_path):
+    cfg = load_config()
+    ib = FakeIB()
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, clock=lambda: 1_000_000.0)
+    rec.connect()
+    rec.day = "2026-12-09"
+    rec.store = Store(tmp_path, rec.day)
+    rec.watch(["SPY", "AVXX", "TQQQ", "LEVX", "NEWS", "PLAIN"])
+    assert set(rec.tickers) == {"SPY", "NEWS", "PLAIN"}          # ETPs skipped, core index ETF kept
+    assert rec.kind["AVXX"]["underlying"] == "AVAV" and rec.kind["LEVX"]["lev"] == "2x short"
+    rec.reasons["NEWS"] = ["news earnings #1"]
+    rec.reasons["PLAIN"] = ["scanner TOP_PERC_GAIN #1"]
+    for s, vol in (("NEWS", 100_000), ("PLAIN", 120_000)):
+        t = rec.tickers[s]
+        t.volume, t.last, t.close = vol, 10.0, 9.0
+    rec.cfg["hot"]["depth"] = rec.cfg["hot"]["tbt_last"] = 1
+    rec.rerank()
+    assert rec.hot_order == ["NEWS"]      # slightly less active, but the catalyst boost wins the single slot

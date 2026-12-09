@@ -41,8 +41,15 @@ a name in several sources adds their weights:
 SPY, QQQ and IWM are always streamed for context. Never TJX. Under $1 left out.
 
 **Hot set**: every 5 minutes each name is scored by dollar volume traded in the last 5 minutes, boosted by how
-far it has moved on the day. The top names get tick-by-tick and Level 2. A hot name keeps its slot at least 10
-minutes, and a challenger needs 1.5x the weakest incumbent's score, so slots don't flap.
+far it has moved on the day, and x1.5 when news, a pre-market gap or a switcher pick is behind it (the slots go to
+in-play stocks with a reason, the setups the bot will trade). The top 3 names get tick-by-tick and Level 2. A hot
+name keeps its slot at least 15 minutes (a whole episode), and a challenger needs 1.5x the weakest incumbent's
+score, so slots don't flap.
+
+**ETFs filtered out** (`exclude_etps`, James 9 Dec 2026): the account can't trade ETFs/ETNs incl. leveraged and
+inverse ones (permission retry ~7 Jan 2027), so they never stream or take a hot slot; SPY/QQQ/IWM (core) stay. The
+check uses IBKR's contract details (stockType), plus the fund name for single-stock leveraged ETFs ("2x Long AVAV"),
+cached per name; each ETP seen is logged as an `instrument` event with its underlying.
 
 ## Files
 

@@ -16,6 +16,7 @@ from __future__ import annotations
 import base64
 import json
 import math
+import re
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -138,6 +139,18 @@ def hot_score(dollar_vol_window: float, move_pct: float) -> float:
     if dollar_vol_window <= 0:
         return 0.0
     return math.log10(1 + dollar_vol_window) * (1 + min(abs(move_pct), 100) / 10)
+
+
+_LEV = re.compile(r"(\d+(?:\.\d+)?)\s*X\s+(LONG|SHORT|INVERSE|BULL|BEAR)\s+([A-Z][A-Z.]{0,5})\b")
+
+
+def leveraged_underlying(name: str) -> tuple[str, str] | None:
+    """("2x long", "AVAV") from a single-stock leveraged ETF's name, e.g. "Defiance Daily Target 2x Long AVAV ETF"."""
+    m = _LEV.search((name or "").upper())
+    if not m or m.group(3) in ("ETF", "SHARES", "DAILY", "FUND"):
+        return None
+    side = {"BULL": "long", "BEAR": "short", "INVERSE": "short"}.get(m.group(2), m.group(2).lower())
+    return f"{m.group(1)}x {side}", m.group(3).replace(".", " ")
 
 
 def pick_hot(scores: dict[str, float], current: dict[str, float], slots: int, now: float,

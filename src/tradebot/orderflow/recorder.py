@@ -34,7 +34,8 @@ LIVE_PORTS = {7496, 4001}
 CONFIG = Path(__file__).resolve().parents[3] / "config" / "orderflow.yaml"
 NOT_SUBSCRIBED = {354, 10089, 10090, 10091, 10092, 10167, 10168, 10186}   # per-symbol data permission messages
 COMPETING = 10197                                                               # live login elsewhere took the data
-LIMIT_HIT = {101, 309, 10190}                                                   # too many lines / depth / tbt
+LIMIT_HIT = {101, 309, 10190}
+ETP_TYPES = {"ETF", "ETN", "ETMF", "ETC"}                                         # IBKR stockType of exchange-traded products                                                   # too many lines / depth / tbt
 
 
 def load_config(path: Path | str | None = None) -> dict:
@@ -96,6 +97,7 @@ class Recorder:
         self.tickers: dict[str, object] = {}        # symbol -> Ticker (Level 1)
         self.added_at: dict[str, float] = {}
         self.reasons: dict[str, list[str]] = {}
+        self.kind: dict[str, dict] = {}          # symbol -> {"type": IBKR stockType, "name", "underlying", "lev"}
         self.hot: dict[str, float] = {}             # symbol -> time it got its slot
         self.depth_direct: set[str] = set()     # names whose Level 2 comes straight from NASDAQ (TotalView), not SMART
         self.depth_refused: set[str] = set()    # NASDAQ direct depth was refused: stay on SMART (no ping-pong)
@@ -256,7 +258,7 @@ class Recorder:
         want = {e.symbol: e for e in ranked}
         for s in list(self.hot):        # hot names stay streaming
             want.setdefault(s, wl.Entry(s, 0, ["hot"]))
-        drop = [s for s in self.tickers if s not in want]
+        drop = [s for s in self.tickers if s not in want or self.is_etp(s)]
         add = [s for s in want if s not in self.tickers]
         for s, e in want.items():
             self.reasons[s] = [r for r in e.reasons if r != "streaming"]
@@ -290,6 +292,8 @@ class Recorder:
         for s in self.qualify(symbols):
             if len(self.tickers) >= self.cfg["lines"] + len(self.hot):
                 break
+            if self.is_etp(s):
+                continue
             self.tickers[s] = self.ib.reqMktData(self.contracts[s], "236")
             self.added_at[s] = now
             self.subscribed_at = self.subscribed_at or now
@@ -308,7 +312,42 @@ class Recorder:
             self.store.event(ns(), s, "watch_drop")
 
     # --- hot set ------------------------------------------------------------------------------------------
+    def instrument(self, s: str) -> dict:
+        """IBKR stockType and long name (cached). A leveraged/inverse ETF gets its underlying from the fund name,
+        e.g. "Defiance Daily Target 2x Long AVAV ETF" -> underlying AVAV, lev "2x long"."""
+        if s in self.kind:
+            return self.kind[s]
+        k = {"type": None, "name": None, "underlying": None, "lev": None}
+        try:
+            det = self.ib.reqContractDetails(self.contracts[s]) if s in self.contracts else []
+            if det:
+                k["type"] = getattr(det[0], "stockType", None) or None
+                k["name"] = getattr(det[0], "longName", None) or None
+        except Exception as e:
+            self.on_error(-1, -1, f"contract details {s}: {type(e).__name__}: {e}")
+        m = wl.leveraged_underlying(k["name"] or "")
+        if m:
+            k["lev"], k["underlying"] = m
+            k["type"] = k["type"] or "ETF"
+        self.kind[s] = k
+        if self.store and (k["type"] not in (None, "COMMON") or k["underlying"]):
+            self.store.event(ns(), s, "instrument", k["type"], k)
+        return k
+
+    def catalyst(self, s: str) -> bool:
+        """News, a pre-market gap or a switcher pick behind the name."""
+        return any(r.split(" ", 1)[0] in ("news", "gap", "switcher") for r in self.reasons.get(s) or [])
+
+    def is_etp(self, s: str) -> bool:
+        """ETF/ETN (leveraged and inverse included): filtered out while the account can't trade them (James,
+        9 Dec 2026; the IBKR complex/leveraged ETP permission is to be retried ~7 Jan 2027). Core index ETFs stay."""
+        if s in self.cfg["core"] or not self.cfg.get("exclude_etps", True):
+            return False
+        k = self.instrument(s)
+        return (k["type"] or "").upper() in ETP_TYPES or bool(k["underlying"])
+
     def rerank(self) -> None:
+        h = self.cfg["hot"]
         scores = {}
         for s, t in self.tickers.items():
             if s in self.cfg["core"]:
@@ -318,10 +357,16 @@ class Recorder:
             move = (last / prev - 1) * 100 if prev and last else 0.0
             scores[s] = wl.hot_score(dv, move)
             self.vol_mark[s] = vol
-        h = self.cfg["hot"]
         slots = max(h["depth"], h["tbt_last"])
+        boost = float(h.get("catalyst_boost", 1.0))
+        never = set(self.no_data)
+        for s in scores:
+            if self.is_etp(s):              # backstop: watch() already keeps ETPs off the list
+                never.add(s)
+            elif boost != 1.0 and self.catalyst(s):
+                scores[s] *= boost
         new = wl.pick_hot(scores, self.hot, slots, self.clock(), h["min_hold_minutes"] * 60, h["switch_ratio"],
-                          never=self.no_data)
+                          never=never)
         new.sort(key=lambda s: -scores.get(s, 0.0))
         self.set_hot(new, scores)
 
