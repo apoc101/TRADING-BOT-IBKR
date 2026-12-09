@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-09T19:47:38.601166+00:00",
+ "generated_at": "2026-12-09T19:54:50.126214+00:00",
  "log_day": "2026-12-09",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-09T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-09T14:47:28-05:00",
+  "last_pass_at": "2026-12-09T14:54:47-05:00",
   "last_bar": 20,
   "last_error": null,
   "runs": [
+   {
+    "id": 48391352701,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-09T19:54:13Z",
+    "updated_at": "2026-12-09T19:54:18Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48391352701"
+   },
    {
     "id": 48389939674,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-09T19:46:56Z",
-    "updated_at": "2026-12-09T19:47:02Z",
+    "updated_at": "2026-12-09T19:47:46Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48389939674"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-09T15:16:56Z",
     "updated_at": "2026-12-09T15:17:39Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48334303096"
-   },
-   {
-    "id": 48331152098,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-09T15:01:56Z",
-    "updated_at": "2026-12-09T15:02:37Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48331152098"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-09T14:47:00-05:00",
+  "as_of": "2026-12-09T14:54:00-05:00",
   "min_score": 70,
   "stocks": 490,
   "live_qualifying": 12,
@@ -8635,6 +8635,10 @@
    {
     "at": "2026-12-09T14:47:28-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-09T14:54:47-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8747,6 +8751,11 @@
     "at": "2026-12-09T14:47:28-05:00",
     "bar": 20,
     "open": 0
+   },
+   {
+    "at": "2026-12-09T14:54:47-05:00",
+    "bar": 20,
+    "open": 0
    }
   ]
  },
@@ -8832,7 +8841,7 @@
   },
   {
    "date": "2026-12-09",
-   "passes": 22,
+   "passes": 23,
    "signals": 1,
    "buys": 0,
    "entries": 0,
@@ -16437,11 +16446,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-09T19:47:37+00:00",
+  "checked_at": "2026-12-09T19:54:48+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 22,
+  "passes_today": 23,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -18741,8 +18750,8 @@
     "sessions_held": 7,
     "sessions_left": 3,
     "flag": "held long and short at once by two different strategies",
-    "now": 22.82,
-    "now_pct": -8.46
+    "now": 22.825,
+    "now_pct": -8.48
    },
    {
     "symbol": "VIVS",
@@ -18789,8 +18798,8 @@
     "open_pct": 6.81,
     "sessions_held": 34,
     "sessions_left": 6,
-    "now": 119.17,
-    "now_pct": 8.71,
+    "now": 119.19,
+    "now_pct": 8.73,
     "n": 7,
     "nl": "news, insider sell"
    },
@@ -18814,8 +18823,8 @@
     "open_pct": -3.7,
     "sessions_held": 12,
     "sessions_left": 8,
-    "now": 8.5,
-    "now_pct": -4.71
+    "now": 8.51,
+    "now_pct": -4.6
    },
    {
     "symbol": "BNAI",
@@ -18837,8 +18846,8 @@
     "open_pct": 1.52,
     "sessions_held": 2,
     "sessions_left": 8,
-    "now": 15.76,
-    "now_pct": -25.78,
+    "now": 15.885,
+    "now_pct": -26.78,
     "n": 7,
     "nl": "earnings, volatility pause, mover 25%, mover 10%"
    },
@@ -18862,8 +18871,8 @@
     "open_pct": 19.95,
     "sessions_held": 12,
     "sessions_left": 8,
-    "now": 14.53,
-    "now_pct": 20.03,
+    "now": 14.5,
+    "now_pct": 19.79,
     "n": 1,
     "nl": "news"
    },
@@ -18888,8 +18897,8 @@
     "sessions_held": 12,
     "sessions_left": 8,
     "flag": "held long and short at once by two different strategies",
-    "now": 22.82,
-    "now_pct": 29.44
+    "now": 22.825,
+    "now_pct": 29.47
    },
    {
     "symbol": "SLGL",
@@ -18936,8 +18945,8 @@
     "open_pct": -1.69,
     "sessions_held": 32,
     "sessions_left": 8,
-    "now": 180.14,
-    "now_pct": -2.18
+    "now": 179.92,
+    "now_pct": -2.3
    },
    {
     "symbol": "IPX",
@@ -18984,8 +18993,8 @@
     "open_pct": -25.99,
     "sessions_held": 11,
     "sessions_left": 9,
-    "now": 14.285,
-    "now_pct": -22.32
+    "now": 14.255,
+    "now_pct": -22.49
    },
    {
     "symbol": "FLXS",
@@ -19057,8 +19066,8 @@
     "open_pct": 1.84,
     "sessions_held": 26,
     "sessions_left": 14,
-    "now": 11.965,
-    "now_pct": 0.29
+    "now": 11.93,
+    "now_pct": 0.0
    },
    {
     "symbol": "SMMT",
@@ -19080,8 +19089,8 @@
     "open_pct": 27.76,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 25.7,
-    "now_pct": 28.56,
+    "now": 25.8,
+    "now_pct": 29.06,
     "n": 1,
     "nl": "other news"
    },
@@ -19105,8 +19114,8 @@
     "open_pct": 0.86,
     "sessions_held": 24,
     "sessions_left": 16,
-    "now": 157.41,
-    "now_pct": 1.78,
+    "now": 157.5,
+    "now_pct": 1.84,
     "n": 2,
     "nl": "expansion, news"
    },
@@ -19130,8 +19139,8 @@
     "open_pct": 7.32,
     "sessions_held": 22,
     "sessions_left": 18,
-    "now": 104.17,
-    "now_pct": 6.09,
+    "now": 104.12,
+    "now_pct": 6.04,
     "n": 8,
     "nl": "news, sec-6k"
    },
@@ -19155,8 +19164,8 @@
     "open_pct": 0.16,
     "sessions_held": 9,
     "sessions_left": 31,
-    "now": 53.59,
-    "now_pct": -0.08,
+    "now": 53.625,
+    "now_pct": -0.02,
     "n": 9,
     "nl": "news, trial completed, trial results posted, sec-6k"
    },
@@ -19180,8 +19189,8 @@
     "open_pct": 3.6,
     "sessions_held": 6,
     "sessions_left": 34,
-    "now": 13.09,
-    "now_pct": 2.43
+    "now": 13.075,
+    "now_pct": 2.31
    },
    {
     "symbol": "YEXT",
@@ -19203,8 +19212,8 @@
     "open_pct": 15.18,
     "sessions_held": 6,
     "sessions_left": 34,
-    "now": 7.91,
-    "now_pct": 3.53,
+    "now": 7.865,
+    "now_pct": 2.95,
     "n": 8,
     "nl": "earnings, sec-8k, 8-K 2.02, news, mover 10%, 8-K 1.01"
    },
@@ -19249,11 +19258,11 @@
     "stake10_gbp": 100.0,
     "entry": 4.69,
     "entry_live": true,
-    "now": 4.295,
-    "now_pct": 8.42,
-    "acct_now_pct": 8.42,
-    "pnl_gbp": 8.42,
-    "pnl10_gbp": 8.42,
+    "now": 4.18,
+    "now_pct": 10.87,
+    "acct_now_pct": 10.87,
+    "pnl_gbp": 10.87,
+    "pnl10_gbp": 10.87,
     "n": 5,
     "nl": "reverse split, sec-8k, charter change (reverse split?), 8-K 8.01, mover 10%",
     "nw": "reverse split, charter change (reverse split?)"
@@ -19298,11 +19307,11 @@
     "stake10_gbp": 50.0,
     "entry": 14.91,
     "entry_live": true,
-    "now": 14.51,
-    "now_pct": -2.68,
-    "acct_now_pct": -2.68,
-    "pnl_gbp": -1.34,
-    "pnl10_gbp": -1.34,
+    "now": 14.6,
+    "now_pct": -2.08,
+    "acct_now_pct": -2.08,
+    "pnl_gbp": -1.04,
+    "pnl10_gbp": -1.04,
     "n": 4,
     "nl": "insider buy, news"
    }
@@ -19593,8 +19602,8 @@
     "stake_floor_pct": 5.0,
     "stage": "pick",
     "rank": 1,
-    "now": 4.295,
-    "move_pct": -21.19,
+    "now": 4.18,
+    "move_pct": -23.3,
     "n": 5,
     "nl": "reverse split, sec-8k, charter change (reverse split?), 8-K 8.01, mover 10%",
     "nw": "reverse split, charter change (reverse split?)"
@@ -19628,8 +19637,8 @@
     "stake_floor_pct": 2.5,
     "stage": "pick",
     "rank": 3,
-    "now": 14.51,
-    "move_pct": 1.4,
+    "now": 14.6,
+    "move_pct": 2.03,
     "n": 4,
     "nl": "insider buy, news"
    },
@@ -19645,8 +19654,8 @@
     "stake_floor_pct": 2.5,
     "stage": "signal",
     "rank": null,
-    "now": 20.185,
-    "move_pct": -1.63,
+    "now": 20.255,
+    "move_pct": -1.29,
     "n": 2,
     "nl": "insider buy, news"
    },
@@ -19662,8 +19671,8 @@
     "stake_floor_pct": 2.5,
     "stage": "signal",
     "rank": null,
-    "now": 224.37,
-    "move_pct": 1.2,
+    "now": 224.17,
+    "move_pct": 1.1,
     "n": 1,
     "nl": "insider buy"
    },
@@ -19676,8 +19685,8 @@
     "close": 8.58,
     "stage": "near",
     "rank": null,
-    "now": 8.395,
-    "move_pct": -2.16
+    "now": 8.445,
+    "move_pct": -1.57
    },
    {
     "symbol": "MLYS",
@@ -19688,8 +19697,8 @@
     "close": 13.55,
     "stage": "near",
     "rank": null,
-    "now": 13.95,
-    "move_pct": 2.95
+    "now": 14.015,
+    "move_pct": 3.43
    }
   ],
   "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule",
@@ -19745,20 +19754,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2005.82,
-   "since_start_gbp": 5.82,
-   "today_gbp": 5.82,
+   "value_gbp": 2008.57,
+   "since_start_gbp": 8.56,
+   "today_gbp": 8.56,
    "positions": 3,
    "priced": 3,
-   "at": "2026-12-09T14:47:37.968587-05:00"
+   "at": "2026-12-09T14:54:49.400039-05:00"
   },
   "account10_live": {
-   "value_gbp": 2005.82,
-   "since_start_gbp": 5.82,
-   "today_gbp": 5.82,
+   "value_gbp": 2008.57,
+   "since_start_gbp": 8.56,
+   "today_gbp": 8.56,
    "positions": 3,
    "priced": 3,
-   "at": "2026-12-09T14:47:37.968587-05:00"
+   "at": "2026-12-09T14:54:49.400039-05:00"
   },
   "news_feeds": [
    {
@@ -21484,7 +21493,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-09T19:47:18.766168+00:00",
+  "fetched_at": "2026-12-09T19:54:34.407748+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -21498,22 +21507,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -21775,7 +21784,7 @@
     "source": "top-50 gainers list",
     "listed": 83,
     "up_10": 83,
-    "up_25": 39,
+    "up_25": 40,
     "up_50": 9,
     "up_100": 6,
     "low_float": 34
@@ -22000,14 +22009,14 @@
        "low_float": true
       },
       {
-       "ticker": "UONEK",
+       "ticker": "BOXL",
        "percent_change": 30,
        "low_float": true
       },
       {
-       "ticker": "GNLX",
-       "percent_change": 27,
-       "low_float": false
+       "ticker": "UONEK",
+       "percent_change": 30,
+       "low_float": true
       }
      ]
     }
@@ -22079,6 +22088,21 @@
        "label": "clinical-trial",
        "title": "MBX Biosciences Reports Positive Topline 12-Week Results from Ongoing Phase 1 Trial of MBX 4291 in Adults with Obesity, Supporting Potential",
        "url": "https://www.stocktitan.net/news/MBX/mbx-biosciences-reports-positive-topline-12-week-results-from-h02ob5ph19zz.html"
+      }
+     ]
+    },
+    {
+     "s": "BOXL",
+     "score": 7,
+     "shares": 844556,
+     "bucket": "under 10M",
+     "move": 30,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "13D stake",
+       "title": "BOXL filed SCHEDULE 13D (J.J. Astor & Co.)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1624512/000121390026127983/0001213900-26-127983-index.htm"
       }
      ]
     },
@@ -22163,21 +22187,6 @@
        "label": "clinical-trial",
        "title": "PRF Technologies\u2019 LayerBio Enrolls First Patients in Phase 2 Clinical Trial of OcuRing\u2122-K Following IRB Approval",
        "url": "https://www.stocktitan.net/news/PRFX/prf-technologies-layer-bio-enrolls-first-patients-in-phase-2-kykzyaii9s6o.html"
-      }
-     ]
-    },
-    {
-     "s": "BOXL",
-     "score": 6,
-     "shares": 844556,
-     "bucket": "under 10M",
-     "move": 24.9,
-     "flags": [],
-     "catalysts": [
-      {
-       "label": "13D stake",
-       "title": "BOXL filed SCHEDULE 13D (J.J. Astor & Co.)",
-       "url": "https://www.sec.gov/Archives/edgar/data/1624512/000121390026127983/0001213900-26-127983-index.htm"
       }
      ]
     },
@@ -22974,6 +22983,62 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-09T19:53:26.311Z",
+    "s": "OFLX",
+    "label": "small insider buy",
+    "title": "OFLX director Evans David K bought 275 shares at about $21.48",
+    "url": "https://www.sec.gov/Archives/edgar/data/1317945/000131794526000012/0001317945-26-000012-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 217027923,
+    "ins": {
+     "role": "director",
+     "roles": [
+      "director"
+     ],
+     "owner": "Evans David K",
+     "transaction_code": "P",
+     "shares": 275,
+     "price": 21.48,
+     "value_usd": 5907,
+     "shares_after": 1659,
+     "trade_dates": [
+      "2026-12-09"
+     ],
+     "filed_at": "2026-12-09T19:49:56.000Z",
+     "planned_10b5_1": false,
+     "value": 5907,
+     "pct_of_holding": 0.1658
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-09T19:48:26.310Z",
+    "s": "BOXL",
+    "label": "mover 25%",
+    "title": "BOXL up 30% at $0.26, 0.8M shares: BOXL filed SCHEDULE 13D (J.J. Astor & Co.)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 337907,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-09T19:46:26.380Z",
     "s": "BOXL",
@@ -25257,47 +25322,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-09T19:04:26.331Z",
-    "s": "MTB",
-    "label": "news",
-    "title": "ProInfoNet Receives M&T Bank Innovation & Technology Award",
-    "url": "https://www.einpresswire.com/article/961432548/proinfonet-wins-m-t-bank-innovation-technology-award-at-2026-maine-family-business-awards",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 29551796231,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-09T19:04:26.331Z",
-    "s": "TROW",
-    "label": "news",
-    "title": "T. Rowe Price Chief US Economist Comments on Federal Reserve Policy Outlook",
-    "url": "https://www.milanofinanza.it/newsmarketdriver/market-driver-da-fed-meno-fretta-ma-piu-rialzi-t-rowe-price-202612091140037867",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 22301092618,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
    }
   ],
-  "signals_3d": 7342,
+  "signals_3d": 7344,
   "ours": [
    {
     "s": "HPQ",
