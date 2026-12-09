@@ -374,5 +374,7 @@ def test_depth_moves_to_nasdaq_direct_on_2152(tmp_path):
     n = len(ib.depth_log)
     rec.on_error(8, 2152, msg, rec.contracts["AAA"])
     assert len(ib.depth_log) == n                           # refused once: stays on SMART
+    rec.retry_depth()                                       # hourly: tries NASDAQ again (an add-on may be live now)
+    assert rec.depth_direct == {"AAA"} and ib.depth_log[-1] == ("req", "AAA", "NASDAQ", False)
     rec.set_hot([])
-    assert json.loads(json.dumps(rec.status("recording")))["depth_direct"] == []
+    assert rec.status("recording")["depth_direct"] == ["AAA"]   # remembered for its next hot spell
