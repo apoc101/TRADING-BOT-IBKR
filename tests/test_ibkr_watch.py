@@ -119,3 +119,22 @@ def test_main_needs_url_and_token(monkeypatch):
     monkeypatch.delenv("IBKR_PUSH_TOKEN", raising=False)
     monkeypatch.setenv("DASHBOARD_URL", "https://example.workers.dev")
     assert watch.main() == 2
+
+
+def test_recorder_part_rides_along(state, tmp_path):
+    import json as _j
+    root = tmp_path / "orderflow"
+    root.mkdir()
+    assert watch.recorder_part(root, NOW) is None
+    st = {"time": NOW.isoformat(), "state": "recording", "connected": True, "streaming": 85, "hot": ["MYND"],
+          "last_tick_age_s": 1, "competing_session": False, "rows": {"l1": 10}, "errors": ["a", "b", "c", "d"],
+          "no_data": ["X"]}
+    (root / "status.json").write_text(_j.dumps(st))
+    r = watch.recorder_part(root, NOW)
+    assert r["streaming"] == 85 and r["errors"] == ["b", "c", "d"] and r["no_data"] == 1 and r["status_age_s"] == 0
+    ib = FakeIB() if "FakeIB" in globals() else None
+    if ib is not None:
+        k1 = watch.material(watch.snapshot(ib, "DU1", state, NOW, root))
+        st["competing_session"] = True
+        (root / "status.json").write_text(_j.dumps(st))
+        assert watch.material(watch.snapshot(ib, "DU1", state, NOW, root)) != k1
