@@ -1,102 +1,102 @@
 # Intraday pattern knowledge base
 
-28 days, 22869 recorded rows. Updated 2026-12-09T19:47 UTC.
+28 days, 22957 recorded rows. Updated 2026-12-09T20:47 UTC.
 Live observations from delayed bars. Nothing here has passed the research loop's gates.
 
 ## Patterns (move after the pattern, against stocks that moved the same amount without it)
 
 | Pattern | Time of day | After | Rows | Days | Mean % | vs same band % | t by day | Followed through % | Net in direction % | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| breakdown_unconfirmed | mid | 2h | 309 | 27 | -1.47 | -1.4 | -2.87 | 62.8 | 1.02 | established |
-| vol_expansion | all | 2h | 272 | 27 | -1.28 | -1.06 | -2.4 | None | None | established |
-| breakdown_unconfirmed | early | 2h | 1800 | 28 | 0.3 | 0.29 | 2.22 | 44.2 | -0.75 | established |
+| breakdown_unconfirmed | mid | 2h | 312 | 27 | -1.45 | -1.37 | -2.83 | 62.8 | 1.0 | established |
+| vol_expansion | all | 2h | 276 | 27 | -1.26 | -1.05 | -2.33 | None | None | established |
+| breakdown_unconfirmed | early | 2h | 1800 | 28 | 0.3 | 0.29 | 2.23 | 44.2 | -0.75 | established |
 | vol_expansion | all | close | 441 | 27 | -0.91 | -0.66 | -2.21 | None | None | established |
 | continuation_up | mid | 1h | 339 | 27 | -0.56 | -0.5 | -2.2 | 44.8 | -1.01 | established |
 | breakdown_unconfirmed | mid | close | 436 | 27 | -1.15 | -1.01 | -2.17 | 60.1 | 0.7 | established |
 | continuation_up | mid | close | 336 | 27 | -0.77 | -0.71 | -2.16 | 46.1 | -1.22 | established |
-| double_bottom | all | 2h | 518 | 28 | -0.36 | -0.39 | -2.11 | 47.5 | -0.81 | established |
-| breakdown_unconfirmed | mid | 1h | 447 | 27 | -0.75 | -0.72 | -2.05 | 56.4 | 0.3 | established |
-| double_bottom | mid | 1h | 356 | 27 | -0.4 | -0.38 | -2.03 | 43.3 | -0.85 | established |
-| double_bottom | all | 1h | 636 | 28 | -0.34 | -0.32 | -2.01 | 43.2 | -0.79 | established |
-| continuation_up | mid | 2h | 259 | 27 | -0.26 | -0.37 | -1.98 | 49.4 | -0.71 | needs further investigation |
-| lower_highs_lows | mid | 1h | 1301 | 27 | -0.25 | -0.25 | -1.84 | 53.7 | -0.2 | needs further investigation |
+| double_bottom | all | 2h | 524 | 28 | -0.38 | -0.39 | -2.07 | 47.1 | -0.83 | established |
+| breakdown_unconfirmed | mid | 1h | 456 | 27 | -0.73 | -0.71 | -2.07 | 56.4 | 0.28 | established |
+| double_bottom | mid | 1h | 359 | 27 | -0.4 | -0.38 | -2.01 | 43.5 | -0.85 | established |
+| double_bottom | all | 1h | 639 | 28 | -0.34 | -0.32 | -2.0 | 43.3 | -0.79 | established |
+| continuation_up | mid | 2h | 264 | 27 | -0.32 | -0.42 | -1.89 | 48.9 | -0.77 | needs further investigation |
 | vol_expansion | early | 2h | 107 | 27 | -1.67 | -1.38 | -1.82 | None | None | needs further investigation |
-| failed_breakout | early | 1h | 637 | 28 | -0.43 | -0.37 | -1.79 | 53.8 | -0.02 | needs further investigation |
-| vwap_reclaim | all | 1h | 1807 | 28 | -0.18 | -0.17 | -1.77 | 44.4 | -0.63 | needs further investigation |
+| failed_breakout | early | 1h | 637 | 28 | -0.43 | -0.37 | -1.8 | 53.8 | -0.02 | needs further investigation |
+| vwap_reclaim | all | 1h | 1810 | 28 | -0.18 | -0.17 | -1.78 | 44.4 | -0.63 | needs further investigation |
+| lower_highs_lows | mid | 1h | 1332 | 27 | -0.24 | -0.24 | -1.77 | 53.4 | -0.21 | needs further investigation |
 | head_shoulders | early | 1h | 6 | 4 | 1.46 | 1.36 | 1.76 | 33.3 | -1.91 | tracking (too little evidence) |
-| pv_divergence_bull | mid | 1h | 144 | 27 | -1.28 | -1.24 | -1.75 | 36.1 | -1.73 | needs further investigation |
-| breakout_unconfirmed | mid | 2h | 403 | 27 | 0.04 | -0.03 | -1.71 | 53.1 | -0.41 | needs further investigation |
-| failed_breakout | early | 2h | 636 | 28 | -0.46 | -0.45 | -1.7 | 52.0 | 0.01 | needs further investigation |
-| higher_highs_lows | mid | 2h | 963 | 27 | -0.17 | -0.18 | -1.69 | 43.4 | -0.62 | needs further investigation |
-| vwap_reclaim | mid | 1h | 762 | 27 | -0.17 | -0.16 | -1.69 | 44.4 | -0.62 | needs further investigation |
+| breakout_unconfirmed | mid | 2h | 405 | 27 | 0.03 | -0.04 | -1.74 | 52.8 | -0.42 | needs further investigation |
+| pv_divergence_bull | mid | 1h | 146 | 27 | -1.25 | -1.22 | -1.73 | 37.0 | -1.7 | needs further investigation |
+| vwap_reclaim | mid | 1h | 765 | 27 | -0.18 | -0.16 | -1.69 | 44.3 | -0.63 | needs further investigation |
+| failed_breakout | early | 2h | 636 | 28 | -0.46 | -0.44 | -1.68 | 52.0 | 0.01 | needs further investigation |
 | exhaustion_down | mid | 1h | 9 | 7 | -4.89 | -4.74 | -1.67 | 22.2 | -5.34 | tracking (too little evidence) |
-| vol_contraction | mid | 2h | 2382 | 27 | -0.21 | -0.18 | -1.66 | None | None | needs further investigation |
-| accumulation | mid | 1h | 152 | 27 | -0.11 | -0.11 | -1.65 | 41.4 | -0.56 | needs further investigation |
-| vol_spike | mid | 1h | 1992 | 27 | -0.15 | -0.13 | -1.64 | None | None | needs further investigation |
+| higher_highs_lows | mid | 2h | 974 | 27 | -0.18 | -0.18 | -1.65 | 43.0 | -0.63 | needs further investigation |
 | continuation_up | all | close | 1120 | 27 | -0.45 | -0.36 | -1.64 | 43.8 | -0.9 | needs further investigation |
 | breakout_unconfirmed | mid | close | 519 | 27 | -0.12 | -0.1 | -1.64 | 49.9 | -0.57 | needs further investigation |
-| breakdown_unconfirmed | early | 1h | 1805 | 28 | 0.29 | 0.22 | 1.63 | 42.9 | -0.74 | needs further investigation |
+| breakdown_unconfirmed | early | 1h | 1805 | 28 | 0.29 | 0.22 | 1.62 | 42.9 | -0.74 | needs further investigation |
 | breakout_unconfirmed | mid | 1h | 512 | 27 | -0.09 | -0.1 | -1.62 | 56.6 | -0.54 | needs further investigation |
-| pv_divergence_bull | mid | 2h | 105 | 26 | -2.0 | -1.94 | -1.61 | 35.2 | -2.45 | needs further investigation |
-| lower_highs_lows | mid | 2h | 916 | 27 | -0.43 | -0.41 | -1.56 | 57.4 | -0.02 | needs further investigation |
-| double_top | all | 2h | 450 | 28 | -0.63 | -0.61 | -1.56 | 56.7 | 0.18 | needs further investigation |
+| pv_divergence_bull | mid | 2h | 107 | 26 | -1.97 | -1.91 | -1.61 | 34.6 | -2.42 | needs further investigation |
+| lower_highs_lows | mid | 2h | 935 | 27 | -0.44 | -0.42 | -1.6 | 58.0 | -0.01 | needs further investigation |
+| accumulation | mid | 1h | 155 | 27 | -0.12 | -0.13 | -1.6 | 41.3 | -0.57 | needs further investigation |
+| vol_contraction | mid | 2h | 2430 | 27 | -0.22 | -0.19 | -1.58 | None | None | needs further investigation |
+| vol_spike | mid | 1h | 2026 | 27 | -0.14 | -0.12 | -1.55 | None | None | needs further investigation |
 | vwap_reclaim | early | 1h | 1045 | 28 | -0.18 | -0.17 | -1.55 | 44.5 | -0.63 | needs further investigation |
+| double_top | all | 2h | 453 | 28 | -0.64 | -0.61 | -1.55 | 57.0 | 0.19 | needs further investigation |
 | rvol_high | late | close | 247 | 26 | -0.72 | -0.53 | -1.54 | None | None | needs further investigation |
-| head_shoulders | all | 1h | 16 | 10 | 1.11 | 1.02 | 1.54 | 56.2 | -1.56 | tracking (too little evidence) |
 | vwap_reject | all | close | 1582 | 27 | 0.08 | 0.21 | 1.53 | 48.7 | -0.53 | needs further investigation |
 | pv_divergence_bear | all | 1h | 264 | 27 | 0.56 | 0.57 | 1.53 | 51.9 | -1.01 | needs further investigation |
 | bear_flag | mid | close | 42 | 20 | -2.16 | -2.05 | -1.53 | 52.4 | 1.71 | needs further investigation |
+| vwap_reject | all | 2h | 1445 | 28 | 0.21 | 0.26 | 1.52 | 46.1 | -0.66 | needs further investigation |
 | decl_vol_advance | all | 1h | 953 | 28 | 0.21 | 0.27 | 1.52 | 49.2 | -0.66 | needs further investigation |
-| failed_breakout | all | 1h | 859 | 28 | -0.39 | -0.34 | -1.52 | 53.6 | -0.06 | needs further investigation |
 | double_top | late | close | 126 | 25 | -0.38 | -0.24 | -1.52 | 54.8 | -0.07 | needs further investigation |
+| failed_breakout | all | 1h | 861 | 28 | -0.39 | -0.34 | -1.51 | 53.4 | -0.06 | needs further investigation |
 | continuation_down | late | close | 65 | 24 | -1.23 | -1.1 | -1.51 | 61.5 | 0.78 | needs further investigation |
-| distribution | early | 1h | 46 | 21 | 0.1 | 0.12 | 1.51 | 50.0 | -0.55 | needs further investigation |
-| false_breakdown | early | 2h | 593 | 28 | 0.33 | 0.38 | 1.49 | 51.8 | -0.12 | tracking (too little evidence) |
-| vwap_reject | all | 2h | 1444 | 28 | 0.21 | 0.26 | 1.48 | 46.1 | -0.66 | tracking (too little evidence) |
-| rvol_high | mid | 1h | 904 | 27 | -0.44 | -0.36 | -1.48 | None | None | tracking (too little evidence) |
+| false_breakdown | early | 2h | 593 | 28 | 0.33 | 0.38 | 1.5 | 51.8 | -0.12 | needs further investigation |
+| distribution | early | 1h | 46 | 21 | 0.1 | 0.12 | 1.5 | 50.0 | -0.55 | needs further investigation |
+| decl_vol_advance | all | 2h | 914 | 28 | 0.43 | 0.38 | 1.49 | 46.8 | -0.88 | tracking (too little evidence) |
 | false_breakdown | late | close | 77 | 21 | -0.6 | -0.53 | -1.47 | 42.9 | -1.05 | tracking (too little evidence) |
 | consolidation | late | close | 13 | 11 | -0.62 | -0.55 | -1.47 | None | None | tracking (too little evidence) |
-| decl_vol_advance | all | 2h | 913 | 28 | 0.43 | 0.37 | 1.46 | 46.8 | -0.88 | tracking (too little evidence) |
 | bull_flag | late | close | 13 | 8 | -1.03 | -1.09 | -1.46 | 46.2 | -1.48 | tracking (too little evidence) |
-| vol_expansion | all | 1h | 360 | 28 | -0.56 | -0.37 | -1.45 | None | None | tracking (too little evidence) |
-| vol_expansion | mid | 2h | 165 | 26 | -1.02 | -0.86 | -1.45 | None | None | tracking (too little evidence) |
-| vwap_reject | early | 2h | 1268 | 28 | 0.28 | 0.32 | 1.43 | 44.6 | -0.73 | tracking (too little evidence) |
-| double_top | all | 1h | 590 | 28 | -0.33 | -0.34 | -1.43 | 53.2 | -0.12 | tracking (too little evidence) |
-| decl_vol_advance | early | 2h | 771 | 28 | 0.43 | 0.38 | 1.41 | 45.0 | -0.88 | tracking (too little evidence) |
+| rvol_high | mid | 1h | 908 | 27 | -0.43 | -0.36 | -1.45 | None | None | tracking (too little evidence) |
+| vwap_reject | early | 2h | 1268 | 28 | 0.28 | 0.33 | 1.43 | 44.6 | -0.73 | tracking (too little evidence) |
+| decl_vol_advance | early | 2h | 771 | 28 | 0.43 | 0.39 | 1.43 | 45.0 | -0.88 | tracking (too little evidence) |
+| vwap_reject | all | 1h | 1542 | 28 | 0.25 | 0.21 | 1.4 | 45.3 | -0.7 | tracking (too little evidence) |
 | lower_highs_lows | mid | close | 1272 | 27 | -0.51 | -0.41 | -1.39 | 58.2 | 0.06 | tracking (too little evidence) |
 | higher_highs_lows | early | 1h | 806 | 28 | 0.23 | 0.27 | 1.39 | 50.4 | -0.22 | tracking (too little evidence) |
-| head_shoulders | all | 2h | 15 | 10 | 1.2 | 1.12 | 1.38 | 60.0 | -1.65 | tracking (too little evidence) |
+| decl_vol_decline | mid | 1h | 178 | 27 | -0.96 | -1.03 | -1.39 | 49.4 | -1.41 | tracking (too little evidence) |
+| head_shoulders | all | 2h | 15 | 10 | 1.2 | 1.13 | 1.38 | 60.0 | -1.65 | tracking (too little evidence) |
+| double_top | all | 1h | 599 | 28 | -0.32 | -0.33 | -1.36 | 52.8 | -0.13 | tracking (too little evidence) |
+| vol_expansion | all | 1h | 368 | 28 | -0.54 | -0.36 | -1.36 | None | None | tracking (too little evidence) |
 | pv_divergence_bear | early | 1h | 100 | 26 | 0.75 | 0.8 | 1.36 | 52.0 | -1.2 | tracking (too little evidence) |
-| vol_contraction | mid | 1h | 3515 | 27 | -0.08 | -0.08 | -1.35 | None | None | tracking (too little evidence) |
+| head_shoulders | all | 1h | 18 | 10 | 0.98 | 0.91 | 1.36 | 55.6 | -1.43 | tracking (too little evidence) |
+| vol_contraction | mid | 1h | 3520 | 27 | -0.08 | -0.08 | -1.35 | None | None | tracking (too little evidence) |
 | vwap_reclaim | all | close | 1985 | 27 | -0.29 | -0.23 | -1.35 | 44.1 | -0.74 | tracking (too little evidence) |
 | higher_highs_lows | late | close | 393 | 26 | 0.02 | 0.12 | 1.35 | 48.3 | -0.43 | tracking (too little evidence) |
 | bear_flag | all | close | 188 | 26 | -0.85 | -0.72 | -1.35 | 52.1 | 0.4 | tracking (too little evidence) |
-| decl_vol_decline | mid | 1h | 176 | 27 | -0.96 | -1.03 | -1.34 | 49.4 | -1.41 | tracking (too little evidence) |
+| breakdown_unconfirmed | all | 2h | 2112 | 28 | 0.04 | 0.05 | 1.34 | 47.0 | -0.49 | tracking (too little evidence) |
+| false_breakdown | all | 2h | 798 | 28 | 0.16 | 0.2 | 1.34 | 48.4 | -0.29 | tracking (too little evidence) |
+| double_top | early | 1h | 287 | 28 | -0.43 | -0.47 | -1.34 | 52.6 | -0.02 | tracking (too little evidence) |
 | exhaustion_down | mid | close | 9 | 7 | -4.91 | -4.78 | -1.34 | 33.3 | -5.36 | tracking (too little evidence) |
 | asc_triangle | mid | close | 6 | 5 | -1.16 | -1.09 | -1.34 | 33.3 | -1.61 | tracking (too little evidence) |
-| double_top | early | 1h | 287 | 28 | -0.43 | -0.47 | -1.33 | 52.6 | -0.02 | tracking (too little evidence) |
-| double_bottom | mid | 2h | 248 | 27 | -0.42 | -0.45 | -1.33 | 48.4 | -0.87 | tracking (too little evidence) |
 | head_shoulders | all | close | 17 | 11 | 1.27 | 1.35 | 1.33 | 52.9 | -1.72 | tracking (too little evidence) |
 | vwap_reject | early | close | 1253 | 27 | 0.14 | 0.27 | 1.32 | 47.5 | -0.59 | tracking (too little evidence) |
-| distribution | mid | 2h | 78 | 26 | -0.4 | -0.35 | -1.31 | 69.2 | -0.05 | tracking (too little evidence) |
+| double_top | mid | 2h | 170 | 27 | -0.85 | -0.75 | -1.32 | 64.1 | 0.4 | tracking (too little evidence) |
 | exhaustion_up | late | close | 13 | 11 | -2.82 | -2.57 | -1.31 | 69.2 | 2.37 | tracking (too little evidence) |
-| breakdown_unconfirmed | all | 2h | 2109 | 28 | 0.04 | 0.04 | 1.3 | 46.9 | -0.49 | tracking (too little evidence) |
-| false_breakdown | all | 2h | 795 | 28 | 0.16 | 0.2 | 1.3 | 48.6 | -0.29 | tracking (too little evidence) |
+| vwap_reclaim | mid | 2h | 596 | 27 | -0.16 | -0.18 | -1.3 | 42.3 | -0.61 | tracking (too little evidence) |
 | double_bottom | mid | close | 353 | 27 | -0.25 | -0.2 | -1.3 | 47.6 | -0.7 | tracking (too little evidence) |
-| vwap_reclaim | mid | 2h | 582 | 27 | -0.12 | -0.15 | -1.29 | 42.8 | -0.57 | tracking (too little evidence) |
-| double_top | mid | 2h | 167 | 27 | -0.83 | -0.73 | -1.29 | 63.5 | 0.38 | tracking (too little evidence) |
-| accumulation | all | 1h | 202 | 28 | -0.07 | -0.08 | -1.28 | 44.1 | -0.52 | tracking (too little evidence) |
+| distribution | mid | 2h | 79 | 26 | -0.41 | -0.36 | -1.28 | 69.6 | -0.04 | tracking (too little evidence) |
 | exhaustion_up | all | close | 215 | 27 | 0.9 | 1.19 | 1.25 | 47.4 | -1.35 | tracking (too little evidence) |
+| accumulation | all | 1h | 205 | 28 | -0.08 | -0.09 | -1.25 | 43.9 | -0.53 | tracking (too little evidence) |
+| vol_expansion | mid | 2h | 169 | 26 | -1.01 | -0.84 | -1.25 | None | None | tracking (too little evidence) |
 
 ## Whole market: after an hour in each band, the next hour
 
 | Band | Time of day | Stocks | Days | Next hour mean % | t by day | Up 5%+ % | Down 5%+ % |
 |---|---|---|---|---|---|---|---|
-| down 0-5% | all | 244255 | 28 | -0.03 | 0.03 | 0.2 | 0.2 |
-| down 10-15% | all | 585 | 28 | 0.55 | 0.49 | 13.3 | 11.3 |
+| down 0-5% | all | 247021 | 28 | -0.03 | 0.21 | 0.2 | 0.2 |
+| down 10-15% | all | 586 | 28 | 0.55 | 0.53 | 13.3 | 11.3 |
 | down 15%+ | all | 321 | 28 | -1.11 | -0.38 | 19.3 | 25.9 |
-| down 5-10% | all | 3784 | 28 | 0.17 | 1.49 | 5.1 | 5.0 |
-| up 0-5% | all | 232901 | 28 | -0.01 | -0.95 | 0.2 | 0.1 |
+| down 5-10% | all | 3790 | 28 | 0.17 | 1.51 | 5.1 | 5.0 |
+| up 0-5% | all | 233148 | 28 | -0.01 | -0.94 | 0.2 | 0.1 |
 | up 10-15% | all | 502 | 28 | -0.26 | -0.7 | 11.2 | 13.9 |
 | up 15%+ | all | 315 | 28 | -1.47 | -1.65 | 18.7 | 31.1 |
 | up 5-10% | all | 3201 | 28 | 0.08 | 0.17 | 5.2 | 4.1 |
@@ -116,11 +116,11 @@ Live observations from delayed bars. Nothing here has passed the research loop's
 | up 10-15% | late | 19 | 14 | 0.98 | 1.02 | 15.8 | 10.5 |
 | up 15%+ | late | 24 | 14 | -2.31 | -0.2 | 16.7 | 33.3 |
 | up 5-10% | late | 159 | 26 | -0.26 | -0.75 | 8.8 | 8.8 |
-| down 0-5% | mid | 118755 | 28 | -0.09 | -1.86 | 0.1 | 0.1 |
-| down 10-15% | mid | 76 | 26 | 0.58 | 0.3 | 28.9 | 19.7 |
+| down 0-5% | mid | 121521 | 28 | -0.08 | -1.64 | 0.1 | 0.1 |
+| down 10-15% | mid | 77 | 26 | 0.63 | 0.35 | 28.6 | 19.5 |
 | down 15%+ | mid | 59 | 23 | -2.86 | -0.38 | 27.1 | 35.6 |
-| down 5-10% | mid | 407 | 28 | -0.06 | 0.35 | 10.8 | 10.8 |
-| up 0-5% | mid | 115229 | 28 | -0.03 | -1.81 | 0.2 | 0.1 |
+| down 5-10% | mid | 413 | 28 | -0.06 | 0.31 | 10.7 | 10.7 |
+| up 0-5% | mid | 115476 | 28 | -0.03 | -1.79 | 0.2 | 0.1 |
 | up 10-15% | mid | 117 | 28 | -1.05 | -1.62 | 12.8 | 17.9 |
 | up 15%+ | mid | 70 | 26 | -3.32 | -1.86 | 20.0 | 45.7 |
 | up 5-10% | mid | 678 | 28 | 0.23 | -1.06 | 7.7 | 4.7 |
@@ -129,66 +129,66 @@ Live observations from delayed bars. Nothing here has passed the research loop's
 
 | After (min) | Move so far | Stocks | Days | Rest of hour mean % | t by day | Ended 15%+ same way % | Gave back half % |
 |---|---|---|---|---|---|---|---|
-| 15 | down 0-5% | 283176 | 28 | -0.01 | -0.21 | 0.0 | 38.2 |
+| 15 | down 0-5% | 283498 | 28 | -0.01 | -0.21 | 0.0 | 38.2 |
 | 15 | down 10-15% | 272 | 28 | -1.39 | -1.75 | 33.8 | 12.9 |
 | 15 | down 15%+ | 141 | 25 | -2.67 | -1.86 | 72.3 | 16.3 |
-| 15 | down 5-10% | 1732 | 28 | -0.26 | 0.0 | 5.0 | 16.5 |
-| 15 | up 0-5% | 276381 | 28 | -0.03 | -1.06 | 0.0 | 43.9 |
-| 15 | up 10-15% | 264 | 28 | -1.0 | -0.76 | 21.6 | 22.3 |
+| 15 | down 5-10% | 1734 | 28 | -0.27 | -0.09 | 5.0 | 16.5 |
+| 15 | up 0-5% | 279184 | 28 | -0.03 | -1.06 | 0.0 | 44.0 |
+| 15 | up 10-15% | 265 | 28 | -1.03 | -0.77 | 21.5 | 22.6 |
 | 15 | up 15%+ | 132 | 28 | 0.12 | -0.39 | 61.4 | 28.8 |
 | 15 | up 5-10% | 1521 | 28 | -0.55 | -2.57 | 3.8 | 22.5 |
-| 30 | down 0-5% | 241424 | 28 | -0.04 | -1.46 | 0.0 | 31.3 |
+| 30 | down 0-5% | 241711 | 28 | -0.04 | -1.47 | 0.0 | 31.3 |
 | 30 | down 10-15% | 353 | 28 | -0.23 | 0.58 | 24.4 | 9.9 |
 | 30 | down 15%+ | 238 | 28 | -1.22 | -1.74 | 79.4 | 7.1 |
-| 30 | down 5-10% | 2171 | 28 | -0.46 | -1.04 | 2.2 | 9.3 |
-| 30 | up 0-5% | 236021 | 28 | -0.04 | -1.29 | 0.0 | 37.2 |
+| 30 | down 5-10% | 2172 | 28 | -0.46 | -1.1 | 2.2 | 9.3 |
+| 30 | up 0-5% | 238842 | 28 | -0.05 | -1.36 | 0.0 | 37.5 |
 | 30 | up 10-15% | 351 | 28 | -0.66 | -2.51 | 17.1 | 13.1 |
 | 30 | up 15%+ | 202 | 28 | 0.3 | -0.49 | 70.8 | 11.9 |
-| 30 | up 5-10% | 2356 | 28 | -0.25 | -2.52 | 2.2 | 14.3 |
-| 45 | down 0-5% | 244998 | 28 | -0.02 | -0.97 | 0.0 | 23.3 |
+| 30 | up 5-10% | 2359 | 28 | -0.25 | -2.51 | 2.2 | 14.2 |
+| 45 | down 0-5% | 245395 | 28 | -0.02 | -0.98 | 0.0 | 23.3 |
 | 45 | down 10-15% | 472 | 28 | -0.46 | -1.61 | 16.3 | 3.0 |
 | 45 | down 15%+ | 313 | 28 | -0.79 | -1.26 | 83.4 | 2.9 |
 | 45 | down 5-10% | 3013 | 28 | -0.18 | -0.24 | 0.3 | 3.3 |
-| 45 | up 0-5% | 235017 | 28 | -0.02 | -1.19 | 0.0 | 27.9 |
+| 45 | up 0-5% | 237713 | 28 | -0.02 | -1.38 | 0.0 | 28.3 |
 | 45 | up 10-15% | 442 | 28 | -0.15 | -0.71 | 14.3 | 5.4 |
 | 45 | up 15%+ | 274 | 28 | -0.35 | -0.86 | 74.8 | 11.7 |
-| 45 | up 5-10% | 2845 | 28 | -0.23 | -2.85 | 0.7 | 4.8 |
+| 45 | up 5-10% | 2859 | 28 | -0.24 | -2.87 | 0.7 | 4.8 |
 
 ## Order flow against the next hour (streamed stocks only, from the server's recorder)
 
 | Feature | Rows | Stocks | Days | Hours | Rank corr. with next hour | t by day | Top minus bottom third % | Status |
 |---|---|---|---|---|---|---|---|---|
-| l1_imb | 141 | 45 | 1 | 4 | -0.167 | None | -1.28 | new today |
-| l1_imb_last15 | 141 | 45 | 1 | 4 | -0.152 | None | -0.61 | new today |
-| depth_imb5_last | 32 | 8 | 1 | 4 | 0.089 | None | 1.98 | new today |
-| spread_bps | 141 | 45 | 1 | 4 | 0.166 | None | 0.52 | new today |
-| of_ret | 141 | 45 | 1 | 4 | -0.111 | None | -1.35 | new today |
+| l1_imb | 176 | 49 | 1 | 5 | -0.168 | None | -1.22 | new today |
+| l1_imb_last15 | 176 | 49 | 1 | 5 | -0.127 | None | -0.33 | new today |
+| depth_imb5_last | 40 | 8 | 1 | 5 | 0.195 | None | 1.85 | new today |
+| spread_bps | 176 | 49 | 1 | 5 | 0.105 | None | -0.08 | new today |
+| of_ret | 176 | 49 | 1 | 5 | -0.043 | None | -0.62 | new today |
 
 ## Before a 10%+ next-hour move, against the control group (largest gaps first; gap = medians apart, in control-group spreads)
 
 | Group | Feature | Cases | Case median | Control median | Gap (sd) |
 |---|---|---|---|---|---|
-| down 10%+ in the next hour | range_pct | 281 | 0.1795 | 0.0113 | 17.31 |
-| up 10%+ in the next hour | range_pct | 339 | 0.1313 | 0.0113 | 12.35 |
-| down 10%+ in the next hour | rvol | 280 | 3.8496 | 0.6998 | 7.15 |
+| down 10%+ in the next hour | range_pct | 281 | 0.1795 | 0.0114 | 17.32 |
+| up 10%+ in the next hour | range_pct | 340 | 0.1306 | 0.0114 | 12.29 |
+| down 10%+ in the next hour | rvol | 280 | 3.8496 | 0.7011 | 7.15 |
 | down 10%+ in the next hour | dist_day_high | 281 | -0.1296 | -0.0146 | -7.03 |
-| up 10%+ in the next hour | dist_day_high | 339 | -0.0783 | -0.0146 | -3.9 |
-| up 10%+ in the next hour | rvol | 337 | 2.0296 | 0.6998 | 3.02 |
-| down 10%+ in the next hour | vwap_dist | 281 | -0.0164 | -0.0003 | -2.06 |
-| up 10%+ in the next hour | day_ret_open | 339 | 0.028 | -0.0014 | 1.52 |
+| up 10%+ in the next hour | dist_day_high | 340 | -0.0775 | -0.0146 | -3.85 |
+| up 10%+ in the next hour | rvol | 338 | 2.0184 | 0.7011 | 2.99 |
+| down 10%+ in the next hour | vwap_dist | 281 | -0.0164 | -0.0003 | -2.05 |
+| up 10%+ in the next hour | day_ret_open | 340 | 0.0277 | -0.0014 | 1.51 |
 | down 10%+ in the next hour | day_ret_open | 281 | -0.0125 | -0.0014 | -0.57 |
-| up 10%+ in the next hour | dollar_vol_vs_prior | 226 | 0.5709 | 0.9305 | -0.51 |
-| down 10%+ in the next hour | range_vs_prior | 182 | 0.6941 | 0.5439 | 0.51 |
+| up 10%+ in the next hour | dollar_vol_vs_prior | 227 | 0.5601 | 0.9333 | -0.53 |
+| down 10%+ in the next hour | range_vs_prior | 182 | 0.6941 | 0.5451 | 0.5 |
 | down 10%+ in the next hour | gap | 280 | 0.0056 | 0.0 | 0.45 |
-| up 10%+ in the next hour | gap | 337 | 0.0052 | 0.0 | 0.42 |
-| down 10%+ in the next hour | flow | 281 | -0.0768 | 0.0114 | -0.32 |
-| down 10%+ in the next hour | dollar_vol_vs_prior | 182 | 0.7105 | 0.9305 | -0.31 |
-| up 10%+ in the next hour | range_vs_prior | 226 | 0.6336 | 0.5439 | 0.3 |
-| up 10%+ in the next hour | win_dollar_vol | 339 | 901480.0382 | 3722970.4043 | -0.29 |
-| up 10%+ in the next hour | volshare_15m | 338 | 0.263 | 0.2384 | 0.24 |
-| down 10%+ in the next hour | win_dollar_vol | 281 | 1507515.679 | 3722970.4043 | -0.23 |
+| up 10%+ in the next hour | gap | 338 | 0.005 | 0.0 | 0.4 |
+| down 10%+ in the next hour | flow | 281 | -0.0768 | 0.0118 | -0.32 |
+| down 10%+ in the next hour | dollar_vol_vs_prior | 182 | 0.7105 | 0.9333 | -0.31 |
+| up 10%+ in the next hour | win_dollar_vol | 340 | 892331.0468 | 3723937.1242 | -0.29 |
+| up 10%+ in the next hour | range_vs_prior | 227 | 0.6232 | 0.5451 | 0.26 |
+| up 10%+ in the next hour | volshare_15m | 339 | 0.2632 | 0.2386 | 0.24 |
+| down 10%+ in the next hour | win_dollar_vol | 281 | 1507515.679 | 3723937.1242 | -0.23 |
 | down 10%+ in the next hour | above_vwap_share | 281 | 0.25 | 0.4167 | -0.22 |
-| down 10%+ in the next hour | volshare_15m | 281 | 0.2584 | 0.2384 | 0.2 |
-| down 10%+ in the next hour | close_loc | 281 | 0.4265 | 0.4878 | -0.15 |
-| up 10%+ in the next hour | up_vol_share | 338 | 0.4884 | 0.4651 | 0.11 |
-| up 10%+ in the next hour | above_vwap_share | 339 | 0.5 | 0.4167 | 0.11 |
+| down 10%+ in the next hour | volshare_15m | 281 | 0.2584 | 0.2386 | 0.2 |
+| down 10%+ in the next hour | close_loc | 281 | 0.4265 | 0.4868 | -0.15 |
+| up 10%+ in the next hour | above_vwap_share | 340 | 0.5 | 0.4167 | 0.11 |
+| down 10%+ in the next hour | vol_spike | 281 | 3.7226 | 3.3521 | 0.11 |
