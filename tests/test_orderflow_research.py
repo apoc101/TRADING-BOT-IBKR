@@ -92,6 +92,7 @@ def test_tape_report(tmp_path):
     assert out["hot"] == ["ABC"] and out["problems"] == []
     md = (d / "tape_report.md").read_text()
     assert "## ABC" in md and "trade_imb" in md
+    assert "Level 2 sources: NSDQ 100%" in md
     assert (tmp_path / "reports" / f"{d.name}.md").exists()
     rep = json.loads((d / "tape_report.json").read_text())
     assert any(r["signal"] == "trade_imb" for r in rep["signals"])

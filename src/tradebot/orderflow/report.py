@@ -107,8 +107,34 @@ def build(day_dir: Path | str, feat: pd.DataFrame | None = None, top: int = 8) -
                        "with_trades": len(rep["hot"]),
                        "with_depth": int(feat.loc[feat["book_levels"].notna(), "symbol"].nunique())
                        if "book_levels" in feat else 0}
+    try:
+        rep["book_sources"] = book_sources(day_dir, rep["hot"])
+    except Exception as e:      # a report without the venue line is still a report
+        rep["book_sources"] = {"error": f"{type(e).__name__}: {e}"}
     rep["_tables"] = {s: five_minute_table(feat[feat["symbol"] == s]) for s in rep["hot"]}
     return rep
+
+
+def book_sources(day_dir: Path | str, symbols: list[str]) -> dict:
+    """Where each name's Level 2 came from: share of book updates per venue (IBKR market maker code, e.g. NSDQ =
+    Nasdaq TotalView/OpenView, IEX), plus the listing exchange when the recorder logged it."""
+    import pyarrow.parquet as pq
+    day_dir = Path(day_dir)
+    files = [day_dir / "depth.parquet"] if (day_dir / "depth.parquet").exists() else []
+    files += sorted((day_dir / "depth").glob("part-*.parquet")) if (day_dir / "depth").exists() else []
+    out: dict = {}
+    if files and symbols:
+        d = pd.concat([pq.read_table(f, columns=["symbol", "mm"]).to_pandas() for f in files], ignore_index=True)
+        d = d[d["symbol"].isin(symbols)]
+        for sym, g in d.groupby("symbol"):
+            sh = g["mm"].fillna("?").value_counts(normalize=True)
+            out[sym] = {"venues": {k: round(float(v), 3) for k, v in sh.items()}}
+    ev = F.load(day_dir, "events")
+    if len(ev):
+        lst = ev[(ev["kind"] == "listing") & ev["symbol"].isin(symbols)]
+        for sym, g in lst.groupby("symbol"):
+            out.setdefault(sym, {})["listed"] = g["ref"].iloc[-1]
+    return out
 
 
 def markdown(rep: dict) -> str:
@@ -132,6 +158,10 @@ def markdown(rep: dict) -> str:
               f"{bs} of signed volume; "
               f"median spread {_fmt(n.get('spread_bps'), nd=1)} bps; busiest second {int(n.get('max_speed', 0))} "
               f"prints; mean top-5 book imbalance {_fmt(n.get('depth_imb5'))}."]
+        src = rep.get("book_sources", {}).get(s) or {}
+        if src.get("venues") or src.get("listed"):
+            v = ", ".join(f"{k} {x * 100:.0f}%" for k, x in list(src.get("venues", {}).items())[:6])
+            L += ["", f"Level 2 sources{' (listed ' + src['listed'] + ')' if src.get('listed') else ''}: {v or 'none'}."]
         if n.get("bursts"):
             L += ["", "Strongest pressure bursts (1 min): " + "; ".join(
                 f"{b['time']} imb {b['imb']:+.2f} ({b['trades']} prints) then {_fmt(b['next5'], True)}"

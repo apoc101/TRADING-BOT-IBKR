@@ -438,3 +438,17 @@ def test_etps_filtered_and_catalyst_boost(tmp_path):
     rec.cfg["hot"]["depth"] = rec.cfg["hot"]["tbt_last"] = 1
     rec.rerank()
     assert rec.hot_order == ["NEWS"]      # slightly less active, but the catalyst boost wins the single slot
+
+
+def test_depth_venues_from_2152(tmp_path):
+    cfg = load_config()
+    ib = FakeIB()
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, clock=lambda: 1_000_000.0)
+    rec.connect()
+    rec.day = "2026-12-09"
+    rec.store = Store(tmp_path, rec.day)
+    rec.watch(["MOD"])
+    rec.set_hot(["MOD"])
+    rec.on_error(5, 2152, "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; Need additional market data permissions - "
+                          "Depth: BATS; ARCA; BEX; ", rec.contracts["MOD"])
+    assert rec.status("recording")["depth_venues"] == {"MOD": ["NASDAQ", "IEX"]}
