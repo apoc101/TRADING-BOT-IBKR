@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Hands-off server upkeep, every 10 minutes (tradebot-sync.timer). Runs as root. Nothing here needs James's PC.
 #  1. Deploy: when GitHub main has moved since the last deploy, match it, reinstall Python deps if pyproject changed,
-#     reinstall changed systemd units, and restart the services whose code changed. The recorder is only restarted
-#     outside its 04:00-20:00 New York session (a pending restart waits for 20:05). IB Gateway is never restarted here.
+#     reinstall changed systemd units, and restart the services whose code changed. The recorder is restarted
+#     only before 09:15 or after 20:05 New York (never in regular hours; a brief premarket gap is accepted). IB Gateway is never restarted here.
 #  2. Report: copy a status snapshot (services, versions, recorder heartbeat, backup, backfill, tape reports) to
 #     branch paper-log, folder server/, so Claude and the dashboard can see the server from GitHub alone.
 set -uo pipefail
@@ -45,7 +45,7 @@ if [ -n "$new" ] && [ "$new" != "$old" ]; then
   echo "$(date -u +%FT%TZ) deployed ${new:0:7} (was ${old:0:7})" >> "$STATE/history.log"
 fi
 t=$(now_ny)
-if [ -f "$STATE/restart_recorder" ] && { [ "$t" -ge 2005 ] || [ "$t" -lt 0350 ]; }; then
+if [ -f "$STATE/restart_recorder" ] && { [ "$t" -ge 2005 ] || [ "$t" -lt 0915 ]; }; then
   systemctl restart tradebot-recorder && rm -f "$STATE/restart_recorder" \
     && echo "$(date -u +%FT%TZ) recorder restarted for new code" >> "$STATE/history.log"
 fi

@@ -137,7 +137,7 @@ All research only; nothing here places orders.
 
 1. **Deploy:** when GitHub `main` moves, the server matches it, reinstalls Python packages if `pyproject.toml`
    changed, installs changed systemd units, restarts the dashboard watcher if broker code changed, and restarts the
-   recorder for orderflow/crawler code, but only after 20:05 New York (never mid-session). IB Gateway is never
+   recorder for orderflow/crawler code, but only before 09:15 or after 20:05 New York (never in regular hours). IB Gateway is never
    restarted automatically; a compose change is flagged as `gateway_change_pending`. So merging a PR on GitHub (phone
    is fine) is a deploy.
 2. **Report:** a snapshot goes to branch `paper-log`, folder `server/`: `status.json` (services, code version, pending
