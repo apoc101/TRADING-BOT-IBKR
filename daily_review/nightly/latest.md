@@ -16,9 +16,11 @@ Market: SPY +0.4% | QQQ +0.9% | IWM -0.3% | VIXY -4.2%
 
 None.
 
-## Open trades, marked at today's close (0)
+## Open trades, marked at today's close (1)
 
-None.
+| idea | sym | signal_date | days | net | news_tag |
+|---|---|---|---|---|---|
+| reverse_split_short * (small) | VIVS | 2026-12-07 | 1 | +3.5% | no news |
 
 # Other ideas (failed the gates; watched in case they start working)
 
@@ -26,22 +28,30 @@ None.
 |---|---|---|---|---|---|---|
 | bear_market_leader_long | main | 5 | 0 |  | 0 |  |
 | bear_market_leader_long | small | 4 | 0 |  | 0 |  |
-| crash_drift_short | main | 1 | 0 |  | 1 | -37.8% |
+| bear_rally_fade_short | main | 0 | 0 |  | 1 | -6.1% |
+| crash_drift_short | main | 1 | 0 |  | 3 | -11.7% |
 | deadcat_short | main | 0 | 0 |  | 1 | -6.5% |
 | first_new_high_long | small | 1 | 0 |  | 0 |  |
-| follow_through_long | main | 6 | 0 |  | 0 |  |
+| follow_through_long | main | 6 | 0 |  | 3 | +1.5% |
+| follow_through_long | small | 0 | 0 |  | 4 | -3.1% |
+| forward_split_long | main | 0 | 0 |  | 1 | +0.6% |
+| gap_fail_short | main | 0 | 0 |  | 1 | -6.1% |
 | gap_fail_short | small | 0 | 0 |  | 1 | +18.6% |
-| leader_pullback_long | main | 1 | 0 |  | 0 |  |
+| leader_pullback_long | main | 1 | 0 |  | 2 | +2.9% |
 | leader_pullback_long | small | 2 | 0 |  | 0 |  |
-| leader_shock_long | main | 1 | 0 |  | 0 |  |
-| lev_etf_panic_long | main | 1 | 0 |  | 0 |  |
+| leader_shock_long | main | 1 | 0 |  | 2 | +2.0% |
+| lev_etf_panic_long | main | 1 | 0 |  | 1 | -5.2% |
 | lev_etf_panic_long | small | 1 | 0 |  | 0 |  |
 | lev_etf_trend_dip_long | main | 1 | 0 |  | 0 |  |
-| new_low_capitulation_long | main | 1 | 0 |  | 0 |  |
+| lockup_short | main | 0 | 0 |  | 1 | +2.8% |
+| new_low_capitulation_long | main | 1 | 0 |  | 2 | -1.9% |
 | short_capitulation_long | main | 3 | 0 |  | 0 |  |
 | short_capitulation_long | small | 1 | 0 |  | 0 |  |
-| volume_quiet_long | main | 7 | 0 |  | 0 |  |
-| washout_long | main | 11 | 0 |  | 4 | -1.3% |
+| short_ratio_low_long | main | 0 | 0 |  | 10 | -0.8% |
+| short_ratio_low_long | small | 0 | 0 |  | 30 | -2.0% |
+| volume_quiet_long | main | 7 | 0 |  | 1 | +1.5% |
+| volume_quiet_long | small | 0 | 0 |  | 1 | +0.1% |
+| washout_long | main | 11 | 0 |  | 13 | -2.0% |
 
 Their new signals today:
 
