@@ -1246,6 +1246,31 @@ def s_ipo_first_results(mkt, tier):
     return first & (np.nan_to_num(day_ret(mkt)) > 0) & tier_mask(mkt, tier)
 
 
+def s_high52_proximity(mkt, tier, k):
+    """Each week's first session: buy the k stocks whose close is nearest their 252-session high (close / high,
+    highest first), among stocks with a full year of history (George and Hwang's 52-week-high momentum)."""
+    c = mkt.df["close"]
+    hi = c.rolling(252, min_periods=240).max().to_numpy("float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        score = mkt.c / hi
+    wk = mkt.dates.to_period("W").to_numpy()
+    first = np.flatnonzero(np.r_[True, wk[1:] != wk[:-1]])
+    return _top_k(score, first, tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_newsless_reversal(mkt, tier, k):
+    """Each week's first session: buy the k worst 5-session performers that filed no 8-K in those 5 sessions (moves
+    without news tend to reverse; moves with news tend to drift)."""
+    c = mkt.df["close"]
+    r5 = (c / c.shift(5) - 1).to_numpy("float64")
+    any8k = filings_8k(mkt, r".+")
+    news5 = pd.DataFrame(any8k.astype("float32")).rolling(5, min_periods=1).sum().to_numpy() > 0
+    wk = mkt.dates.to_period("W").to_numpy()
+    first = np.flatnonzero(np.r_[True, wk[1:] != wk[:-1]])
+    mask = tier_mask(mkt, tier) & np.isfinite(r5) & ~news5
+    return _top_k(-r5, first, mask, k)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -2193,6 +2218,17 @@ FAMILIES = [
                      "margin account.",
                      -1, {"min_odds": [0.03], "fee_cap": [3.0], "hold": [5, 10], "stop": [None]}, None, (),
                      borrow={"main": 0.15, "small": 0.50}, added="2026-12-09"),
+    Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
+           "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
+           "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
+           "crashes in sharp rebounds. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_high52_proximity, ("k",), added="2026-12-09"),
+    Family("newsless_reversal_long", "Each week buy the 10 or 30 worst 5-day performers that filed no 8-K in those "
+           "5 days; hold 5 or 10 days. Reason: drops without company news are liquidity-driven and tend to reverse "
+           "(news-driven drops drift); risk: news outside SEC filings (analyst, sector) is not seen. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 10], "stop": [None]},
+           s_newsless_reversal, ("k",), added="2026-12-09"),
     Family("borrow_squeeze_long", "Real IBKR borrow history (movers lab, Dec 2021 on). Buy the next open after a "
            "stock's borrow fee, known the day before, jumps 3x or 5x within 5 sessions to 50%+ a year; hold 5 or 10 "
            "days. Reason: crowded shorts and vanishing lendable shares fuel squeezes; risk: fees jump because bad news "
