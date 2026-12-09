@@ -1,5 +1,5 @@
 {
- "time": "2026-12-09T17:17:47.673737+00:00",
+ "time": "2026-12-09T17:27:50.821355+00:00",
  "state": "recording",
  "day": "2026-12-09",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 85,
  "hot": [
   "MBX",
-  "AVXX",
-  "MOD"
+  "CURR",
+  "AVXX"
  ],
  "no_data": [],
  "last_tick_age_s": 0,
@@ -17,19 +17,13 @@
  "depth_direct": [],
  "depth_slots": 3,
  "rows": {
-  "l1": 568827,
-  "trades": 306239,
-  "quotes": 99155,
-  "depth": 1688948,
-  "events": 1793
+  "l1": 585763,
+  "trades": 309893,
+  "quotes": 100852,
+  "depth": 1727409,
+  "events": 1805
  },
  "errors": [
-  {
-   "t": 1796832635,
-   "code": 101,
-   "symbol": "DZZ",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1796833536,
    "code": 101,
@@ -83,6 +77,12 @@
    "code": 101,
    "symbol": "TRLN",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1796837164,
+   "code": 309,
+   "symbol": "CURR",
+   "msg": "Max number (3) of market depth requests has been reached"
   }
  ]
 }
