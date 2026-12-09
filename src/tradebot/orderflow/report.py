@@ -126,9 +126,10 @@ def markdown(rep: dict) -> str:
                      f"{_fmt(r['bottom_fifth_next'], True)} | {_fmt(r['spread'], True)} |")
     for s in rep["hot"]:
         n = rep["names"][s]
+        bs = f"{n['buy_share'] * 100:.0f}%" if n.get("buy_share") is not None else "-"
         L += ["", f"## {s}", "",
               f"Move {_fmt(n.get('move'), True)}; {int(n.get('n_trades', 0)):,} prints; buyer-initiated "
-              f"{_fmt(n.get('buy_share'), True, 0) if n.get('buy_share') is not None else '-'} of signed volume; "
+              f"{bs} of signed volume; "
               f"median spread {_fmt(n.get('spread_bps'), nd=1)} bps; busiest second {int(n.get('max_speed', 0))} "
               f"prints; mean top-5 book imbalance {_fmt(n.get('depth_imb5'))}."]
         if n.get("bursts"):
