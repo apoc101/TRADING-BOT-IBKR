@@ -120,3 +120,28 @@ def test_go_live_gate_is_carried_and_optional(tmp_path, cfg):
     assert (g["target_min_pct"], g["target_max_pct"], g["min_weeks"]) == (2, 5, 8) and len(g["by_week"]) == 3
     (state / "analysis" / "latest.json").unlink()
     assert db.build(state, cfg, load_rulebook(), now=now, live=False)["analysis"] is None
+
+
+def test_switcher_account_is_marked_live_and_the_day_is_recorded(tmp_path, monkeypatch):
+    """James, 9 Dec 2026: the Overview shows the positions the account took and their live result, and keeps it."""
+    r = {"account": {"value_gbp": 2010.0, "since_start_gbp": 10.0}, "account10": {"value_gbp": 2010.0, "since_start_gbp": 10.0},
+         "book": [{"symbol": "RC", "side": "short", "part": "reverse_split_short", "entry_date": "2026-12-09", "entry": None,
+                   "account": True, "stake_gbp": 100.0, "account10": True, "stake10_gbp": 100.0},
+                  {"symbol": "OLD", "side": "buy", "part": "gap_hold_long", "entry_date": "2026-12-01", "entry": 10.0, "open_pct": 10.0,
+                   "last": 11.0, "account": True, "stake_gbp": 100.0, "account10": False},
+                  {"symbol": "REF", "side": "buy", "part": "gap_hold_long", "entry_date": "2026-12-01", "entry": 5.0, "account": False}]}
+    monkeypatch.setattr(db, "read_feed", lambda state, name: json.loads(json.dumps(r)))
+    monkeypatch.setattr(db, "latest_prices", lambda syms: {"RC": 4.5, "OLD": 12.1, "REF": 6.0})
+    monkeypatch.setattr(db, "today_opens", lambda syms, day: {"RC": 5.0} if day == "2026-12-09" else {})
+    now = pd.Timestamp("2026-12-09 15:30", tz="UTC")                      # 10:30 New York
+    q = db.switcher_block(tmp_path, True, now)
+    b = {x["symbol"]: x for x in q["book"]}
+    assert b["RC"]["entry"] == 5.0 and b["RC"]["entry_live"] and b["RC"]["now_pct"] == 10.0 and b["RC"]["pnl_gbp"] == 10.0
+    assert b["OLD"]["pnl_gbp"] == 21.0 and "pnl_gbp" not in b["REF"]
+    # value at the close held OLD at +10%: add its move since (+11 pts on £100) and RC's +10% today
+    assert q["account_live"]["value_gbp"] == 2031.0 and q["account_live"]["today_gbp"] == 21.0
+    assert q["account10_live"]["value_gbp"] == 2020.0                      # the 10-slot account holds RC only
+    log = pd.read_csv(tmp_path / "shadow" / "switch_live.csv")
+    assert list(log["symbol"]) == ["RC", "OLD"] and log["account_gbp"].iloc[0] == 2031.0
+    db.switcher_block(tmp_path, True, pd.Timestamp("2026-12-09 22:00", tz="UTC"))      # after the close: nothing more kept
+    assert len(pd.read_csv(tmp_path / "shadow" / "switch_live.csv")) == 2
