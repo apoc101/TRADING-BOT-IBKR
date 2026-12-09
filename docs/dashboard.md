@@ -112,6 +112,16 @@ every bot pass by `tradebot.scoring.describe` from `config/rulebook.yaml` and `c
 a changed weight, band or threshold appears by itself, with the time it changed. The wording of each
 check lives in `describe.py`; a test fails if its list of checks stops matching `engine.py`.
 
+## Switcher account positions and live P&L (9 Dec 2026)
+
+James asked for the Overview's switcher account card to show the positions the account actually took, with live gain or loss, and to keep a record.
+
+- The card lists **Positions taken**: stake, entry price, latest price, % in the trade's direction and £ result. The account value at the top is marked live. The signal list is still shown below it.
+- On the day a position opens, the official open isn't known until the step after the close. Until then the entry is Alpaca's IEX opening trade, marked with *.
+- **Every 15-minute pass** (`dashboard.build.live_pnl`) marks each account's positions and adds `account_live` and `account10_live` to `switcher`. In market hours it also appends one row per position to `paper-log/shadow/switch_live.csv`: time, entry, price, %, £ for each account, and both account values. That file is the stored intraday P&L record.
+- **Between passes** the page asks the Worker's `/api/quotes?symbols=` for latest IEX trade prices every 30 seconds. This happens only in US hours, only for signed-in viewers, for at most 25 symbols, and is cached for 20 seconds. The page then recomputes the marks. This needs the repo's `APCA_API_KEY_ID` and `APCA_API_SECRET_KEY` secrets, which "Deploy dashboard" now puts into the Worker. Without them the card shows the 15-minute marks.
+- All figures are before fees and borrow. The step after the close charges those and records official prices.
+
 ## Known gaps
 
 - Read-only. There is no pause or kill button yet; that belongs with the overseer.

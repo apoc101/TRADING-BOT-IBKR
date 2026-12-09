@@ -158,6 +158,20 @@ def latest_prices(symbols: list[str]) -> dict[str, float]:
     return {s: float(v["p"]) for s, v in (j.get("trades") or {}).items()}
 
 
+def today_opens(symbols: list[str], day: str) -> dict[str, float]:
+    """Today's opening price per stock from Alpaca's IEX daily bar (only when that bar is for `day`). The official
+    open is recorded by the switcher's step after the close; this is the live stand-in until then."""
+    if not symbols:
+        return {}
+    j = alpaca_get("/v2/stocks/snapshots", {"symbols": ",".join(symbols), "feed": "iex"}) or {}
+    out = {}
+    for sym, v in (j if isinstance(j, dict) else {}).items():
+        bar = (v or {}).get("dailyBar") or {}
+        if str(bar.get("t", ""))[:10] == day and bar.get("o"):
+            out[sym] = float(bar["o"])
+    return out
+
+
 def market_clock() -> dict | None:
     j = alpaca_get("/v2/clock", base="https://paper-api.alpaca.markets")
     if not j:
@@ -550,7 +564,14 @@ def switcher_block(state: Path, live: bool = True, now: pd.Timestamp | None = No
         return None
     try:
         book = r.get("book") or []
+        ny = (now or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
+        today = str(ny.date())
         px = latest_prices(sorted({b["symbol"] for b in book})) if live and book else {}
+        fresh = sorted({b["symbol"] for b in book if b.get("entry") is None and b.get("entry_date") == today})
+        opens = today_opens(fresh, today) if live and fresh and ny.time() >= pd.Timestamp("09:30").time() else {}
+        for b in book:                                          # entered at today's open: no official open until tonight
+            if b.get("entry") is None and b["symbol"] in opens:
+                b["entry"], b["entry_live"] = round(opens[b["symbol"]], 4), True
         for b in book:
             p, e = px.get(b["symbol"]), b.get("entry")
             if p and e:                                         # entry is on today's price basis (adjusted), so they compare
@@ -562,6 +583,7 @@ def switcher_block(state: Path, live: bool = True, now: pd.Timestamp | None = No
                     from tradebot.pipeline import switcher
                     b["acct_now_pct"] = round(switcher._acct_pct(b.get("side"), b["now_pct"], b.get("start_open_pct")), 2)
         r["live_prices"] = bool(px)
+        live_pnl(r, book, ny, state if px else None)
         opps = r.get("opportunities") or []
         ox = latest_prices(sorted({o["symbol"] for o in opps})) if live and opps else {}
         for o in opps:                                          # the Scanner: how far each has moved since the signal close
@@ -580,6 +602,56 @@ def switcher_block(state: Path, live: bool = True, now: pd.Timestamp | None = No
     except Exception:  # noqa: BLE001 - the dashboard must never break on this
         pass
     return clean(r)
+
+
+LIVE_FILE = "switch_live.csv"
+
+
+def live_pnl(r: dict, book: list[dict], ny: pd.Timestamp, state: Path | None = None) -> None:
+    """Each account's positions marked to the latest price: per position the GBP result (`pnl_gbp`, `pnl10_gbp`) and
+    per account the value now (`account_live`, `account10_live`). The account value from the last close already
+    holds each position's mark at that close (`open_pct`), so only the move since then is added; a position entered
+    today counts from its entry. Before fees and borrow, which the step after the close charges.
+    With `state` (live prices, market hours) one row per account position is added to shadow/switch_live.csv, so
+    the intraday record is kept."""
+    from tradebot.pipeline import switcher
+    rows = []
+    for key, flag, stake_col, pnl_col in (("account", "account", "stake_gbp", "pnl_gbp"), ("account10", "account10", "stake10_gbp", "pnl10_gbp")):
+        a = r.get(key)
+        if not isinstance(a, dict) or a.get("value_gbp") is None:
+            continue
+        move, n, priced = 0.0, 0, 0
+        for b in book:
+            stake = b.get(stake_col)
+            if not b.get(flag) or not stake:
+                continue
+            n += 1
+            now_pct = b.get("acct_now_pct", b.get("now_pct"))
+            if now_pct is None:
+                continue
+            priced += 1
+            b[pnl_col] = round(float(stake) * now_pct / 100, 2)
+            base = switcher._acct_pct(b.get("side"), b.get("open_pct"), b.get("start_open_pct")) if b.get("open_pct") is not None else 0.0
+            move += float(stake) * (now_pct - (base or 0.0)) / 100
+        if priced:
+            r[f"{key}_live"] = {"value_gbp": round(a["value_gbp"] + move, 2), "since_start_gbp": round((a.get("since_start_gbp") or 0) + move, 2),
+                                "today_gbp": round(move, 2), "positions": n, "priced": priced, "at": ny.isoformat()}
+    if state is None or not (pd.Timestamp("09:30").time() <= ny.time() <= pd.Timestamp("16:00").time()) or ny.weekday() >= 5:
+        return
+    for b in book:
+        if not (b.get("account") or b.get("account10")) or b.get("now") is None:
+            continue
+        rows.append({"at": ny.strftime("%Y-%m-%d %H:%M"), "symbol": b["symbol"], "side": b.get("side"), "part": b.get("part"),
+                     "entry_date": b.get("entry_date"), "entry": b.get("entry"), "entry_live": bool(b.get("entry_live")),
+                     "price": b.get("now"), "pct": b.get("acct_now_pct", b.get("now_pct")),
+                     "stake_gbp": b.get("stake_gbp") if b.get("account") else None, "pnl_gbp": b.get("pnl_gbp"),
+                     "stake10_gbp": b.get("stake10_gbp") if b.get("account10") else None, "pnl10_gbp": b.get("pnl10_gbp"),
+                     "account_gbp": (r.get("account_live") or {}).get("value_gbp"),
+                     "account10_gbp": (r.get("account10_live") or {}).get("value_gbp")})
+    if rows:
+        f = Path(state) / "shadow" / LIVE_FILE
+        f.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(rows).to_csv(f, mode="a", index=False, header=not f.exists() or f.stat().st_size == 0)
 
 
 def read_feed(state: Path, name: str) -> dict | None:

@@ -2,7 +2,8 @@
 // Static files in ../app are served by Cloudflare directly; they hold no data.
 // This script answers /api/*: a password login that sets a signed cookie, and the data,
 // which the GitHub workflow writes into the KV namespace after every bot pass.
-// No Alpaca or GitHub key ever reaches this Worker or the browser.
+// No GitHub key reaches the browser. An Alpaca market-data key may be set as a Worker secret (APCA_API_KEY_ID,
+// APCA_API_SECRET_KEY) for /api/quotes: latest trade prices only, for signed-in viewers, never sent to the browser.
 
 const COOKIE = "bot_session";
 const DAYS = 60;
@@ -30,6 +31,11 @@ export default {
     if (url.pathname === "/api/control" && req.method === "POST") {
       if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
       return control(req, env);
+    }
+    // Live prices for the switcher account's open positions (James, 9 Dec 2026): read-only, at most 25 symbols.
+    if (url.pathname === "/api/quotes" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      return quotes(url, env);
     }
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(req);
@@ -126,6 +132,33 @@ function coveredFrom(workflow, scheduledTime) {
   if (t.getUTCMinutes() === 54) return t.getTime() - 6 * 60 * 1000;
   const q = 15 * 60 * 1000;
   return Math.floor(t.getTime() / q) * q;
+}
+
+const QUOTE_CACHE = new Map();     // symbols -> {at, body}: one Alpaca call per 20 seconds per symbol list per isolate
+
+async function quotes(url, env) {
+  if (!env.APCA_API_KEY_ID || !env.APCA_API_SECRET_KEY) return json({ error: "live prices are not set up" }, 503);
+  const syms = [...new Set(String(url.searchParams.get("symbols") || "").toUpperCase().split(",").map((x) => x.trim()))]
+    .filter((x) => /^[A-Z][A-Z0-9.]{0,9}$/.test(x)).slice(0, 25).sort();
+  if (!syms.length) return json({ error: "no symbols" }, 400);
+  const key = syms.join(","), hit = QUOTE_CACHE.get(key);
+  if (hit && Date.now() - hit.at < 20000) return json(hit.body, 200, { "Cache-Control": "no-store" });
+  let r;
+  try {
+    r = await fetch(`https://data.alpaca.markets/v2/stocks/trades/latest?feed=iex&symbols=${encodeURIComponent(key)}`, {
+      headers: { "APCA-API-KEY-ID": env.APCA_API_KEY_ID, "APCA-API-SECRET-KEY": env.APCA_API_SECRET_KEY },
+    });
+  } catch (e) {
+    return json({ error: "price feed unreachable" }, 502);
+  }
+  if (!r.ok) return json({ error: `price feed answered ${r.status}` }, 502);
+  const j = await r.json().catch(() => ({}));
+  const prices = {};
+  for (const [s, t] of Object.entries(j.trades || {})) if (t && typeof t.p === "number") prices[s] = { p: t.p, t: t.t };
+  const body = { at: new Date().toISOString(), feed: "iex", prices };
+  QUOTE_CACHE.set(key, { at: Date.now(), body });
+  if (QUOTE_CACHE.size > 50) QUOTE_CACHE.delete(QUOTE_CACHE.keys().next().value);
+  return json(body, 200, { "Cache-Control": "no-store" });
 }
 
 const SECURITY = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };

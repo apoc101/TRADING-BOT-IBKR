@@ -356,6 +356,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   const VIEWS = [["overview", "Overview", "Home"], ["ibkr", "IBKR paper", "IBKR"], ["switcher", "Strategy switcher", "Switcher"], ["scanner", "Scanner", "Scanner"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
   const GROUPS = [["Desk", ["overview", "ibkr", "switcher"]], ["Markets", ["scanner", "shorts", "news"]], ["Research", ["trades", "scoring"]], ["Control", ["safety"]]];
   const groupOf = (k) => (GROUPS.find(([, ks]) => ks.includes(k)) || ["Desk"])[0];
+  let swq = null;      // live prices for the switcher account's positions: {at, prices: {SYM: {p, t}}} from /api/quotes
   let data = null, ib = null, ibErr = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
   // Has the US market opened on the switcher's entry day? Before 09:30 New York there is no open price yet.
   const swOpened = (q) => !!q?.entry_date && new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }).slice(0, 16) >= `${q.entry_date} 09:30`;
@@ -384,6 +385,50 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
       ib = r.status === 404 ? null : r.ok ? await r.json() : ib; ibErr = r.ok || r.status === 404 ? null : "HTTP " + r.status;
     } catch (e) { ibErr = e.message; }
     if (["ibkr", "overview"].includes(view()) && data) render();
+  }
+  // Live prices of the switcher account's open positions (James, 9 Dec 2026): every 30 s in US market hours.
+  const usHours = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const m = +p.hour * 60 + +p.minute; return !["Sat", "Sun"].includes(p.weekday) && m >= 570 && m < 960;
+  };
+  const acctBook = (q) => (q?.book || []).filter((b) => b.account || b.account10);
+  async function loadQuotes() {
+    if (window.DASH_DATA || !data || !usHours() || !["overview", "switcher"].includes(view())) return;
+    const syms = [...new Set(acctBook(data.switcher).map((b) => b.symbol))];
+    if (!syms.length) return;
+    try {
+      const r = await fetch("api/quotes?symbols=" + encodeURIComponent(syms.join(",")), { credentials: "same-origin", cache: "no-store" });
+      if (r.status === 401) return showLogin();
+      if (!r.ok) return;                                  // not set up or the feed is down: the 15-minute marks stay
+      swq = await r.json(); render();
+    } catch (e) { /* keep the last prices */ }
+  }
+  // A position marked to a price: % in the trade's direction (from the 4 Dec close if carried in), GBP on each stake.
+  function markPos(b, price) {
+    if (!price || !b.entry) return null;
+    const s = b.side === "short" ? -1 : 1, raw = (price / b.entry - 1) * 100 * s;
+    const g0 = b.start_open_pct, p = g0 == null ? raw : s * ((1 + s * raw / 100) / (1 + s * g0 / 100) - 1) * 100;
+    return { price, pct: p, pnl: b.account && b.stake_gbp ? b.stake_gbp * p / 100 : null, pnl10: b.account10 && b.stake10_gbp ? b.stake10_gbp * p / 100 : null };
+  }
+  // Each account's value now: its value at the last close already holds each position's mark then (open_pct).
+  function liveAccounts(q) {
+    const out = { account: null, account10: null, pos: {} }, live = swq?.prices || {};
+    for (const [key, flag, stake] of [["account", "account", "stake_gbp"], ["account10", "account10", "stake10_gbp"]]) {
+      const a = q?.[key]; if (!a || a.value_gbp == null) continue;
+      let move = 0, priced = 0;
+      for (const b of acctBook(q)) {
+        if (!b[flag] || !b[stake]) continue;
+        const m = markPos(b, live[b.symbol]?.p ?? b.now);
+        if (!m) continue;
+        out.pos[b.symbol + "|" + b.part] = m; priced++;
+        const s = b.side === "short" ? -1 : 1, g0 = b.start_open_pct;
+        const base = b.open_pct == null ? 0 : g0 == null ? b.open_pct : s * ((1 + s * b.open_pct / 100) / (1 + s * g0 / 100) - 1) * 100;
+        move += b[stake] * (m.pct - base) / 100;
+      }
+      out[key] = priced ? { value_gbp: a.value_gbp + move, since_start_gbp: (a.since_start_gbp || 0) + move, today_gbp: move } : null;
+    }
+    out.at = swq?.at || q?.account_live?.at || null; out.realtime = !!swq;
+    return out;
   }
   function showLogin() {
     $("#nav").innerHTML = ""; $("#tabs").innerHTML = "";
@@ -1201,18 +1246,27 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     const q = d.switcher, a = q?.account;
     if (!a) return "";
     const picks = q.picks || [], c = q.conditions || {}, r = q.record || {}, onN = (q.parts || []).filter((p) => p.on).length;
-    const dm = (x) => x ? day(x, { day: "numeric", month: "short" }) : "–", gain = a.since_start_gbp ?? 0, gp = a.start_value_gbp ? gain / a.start_value_gbp * 100 : 0;
+    const L = liveAccounts(q), la = L.account, held = acctBook(q).filter((b) => b.account);
+    const dm = (x) => x ? day(x, { day: "numeric", month: "short" }) : "–", gain = la ? la.since_start_gbp : a.since_start_gbp ?? 0, gp = a.start_value_gbp ? gain / a.start_value_gbp * 100 : 0;
+    const gbp2 = (v) => v == null ? "–" : (v > 0.004 ? "+" : v < -0.004 ? "-" : "") + "£" + Math.abs(v).toFixed(2);
+    const px = (v) => v == null ? "–" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: v < 10 ? 3 : 2 });
+    const posRow = (b) => { const m = L.pos[b.symbol + "|" + b.part];
+      return `<div class="pick"><span class="sym">${esc(b.symbol)}</span><span class="meta">${sideTag(b.side)} &nbsp;${gbp0(b.stake_gbp)} · in ${px(b.entry)}${b.entry_live ? "*" : ""}${m ? ` · now ${px(m.price)}` : ""} · ${esc(niceS(b.part))}</span><b class="num ${cls(m?.pct)}">${m ? `${pct(m.pct)} · ${gbp2(m.pnl)}` : "–"}</b></div>`; };
+    const asOf = L.at ? new Date(L.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }) : null;
     const pickRow = (p) => `<div class="pick"><span class="sym">${esc(p.symbol)}</span><span class="meta">${sideTag(p.side)} &nbsp;${esc(niceS(p.strategy))} · ${p.tier === "small" ? "smaller stocks" : "larger stocks"}${p.borrowable === true && p.ibkr_fee_pct != null ? ` · borrow ${Number(p.ibkr_fee_pct).toFixed(1)}%/yr` : ""}</span><b class="num ${cls(p.expected_net_pct)}">${pct(p.expected_net_pct)}</b></div>`;
     return `<div class="hero2">
       <section class="card herocard" aria-label="Strategy switcher account">
         <div class="ch"><h2>Strategy switcher account <small class="muted">· forward test · records only</small></h2><a href="#switcher" style="font-size:13px">Open</a></div>
-        <div class="big"><b class="num">${gbp0(a.value_gbp)}</b><span class="num ${cls(gain)}" style="font-size:15px;font-weight:600">${gbp0(gain, true)} · ${pct(gp)}</span><span class="muted" style="font-size:13px">since 4 Dec · ${gbp0(a.paid_in_gbp)} paid in</span></div>
+        <div class="big"><b class="num">${gbp0(la ? la.value_gbp : a.value_gbp)}</b><span class="num ${cls(gain)}" style="font-size:15px;font-weight:600">${gbp0(gain, true)} · ${pct(gp)}</span><span class="muted" style="font-size:13px">since 4 Dec · ${gbp0(a.paid_in_gbp)} paid in</span></div>
         <div class="stats">
           <div><span class="lbl">Slots</span><b>${a.open} / ${a.max_open}</b></div>
           <div><span class="lbl">Strategies on</span><b>${onN} / ${(q.parts || []).length}</b></div>
           <div><span class="lbl">VIX band</span><b>${esc(c.vix ?? "–")}</b></div>
           <div><span class="lbl">S&amp;P trend</span><b>${esc(c.spy_trend ?? "–")}</b></div>
         </div>
+        ${held.length ? `<div class="ch"><span class="lbl">Positions taken · ${held.length}</span><span class="note">${la ? `${gbp2(la.today_gbp)} since the last close · ` : ""}${asOf ? `${L.realtime ? "live" : "marked"} ${asOf} UK` : "marked at the last close"} · before fees</span></div>
+        <div class="picks">${held.map(posRow).join("")}</div>
+        ${held.some((b) => b.entry_live) ? `<span class="note">* today's opening trade on IEX; the official open is recorded after the close.</span>` : ""}` : ""}
         <div class="ch"><span class="lbl">${q.finalized ? "Today's picks" : "Next picks · fixed 2:01 PM UK"}</span><span class="note">signals from the ${dm(q.signal_date)} close</span></div>
         ${picks.length ? `<div class="picks">${picks.map(pickRow).join("")}</div>` : `<p class="empty">${esc(q.note || "No switched-on strategy has a signal.")}</p>`}
       </section>
@@ -1291,6 +1345,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   render(); load(); loadIbkr();
   setInterval(() => { if (!document.hidden) { load(); if (view() !== "ibkr") loadIbkr(); } }, 60000);
   setInterval(() => { if (!document.hidden && view() === "ibkr") loadIbkr(); }, 10000);
+  setInterval(() => { if (!document.hidden) loadQuotes(); }, 30000);
   if ("serviceWorker" in navigator && !window.DASH_DATA && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
