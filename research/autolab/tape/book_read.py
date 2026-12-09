@@ -35,16 +35,16 @@ def gh_list(path: str) -> list[str]:
     return r.stdout.split() if r.returncode == 0 else []
 
 
-def load_live(since: str, cache: Path) -> pd.DataFrame:
-    (cache / "live").mkdir(parents=True, exist_ok=True)
+def load_live(since: str, cache: Path, folder: str = "live") -> pd.DataFrame:
+    (cache / folder).mkdir(parents=True, exist_ok=True)
     frames = []
-    for name in gh_list("server/orderflow_pool/live"):
+    for name in gh_list(f"server/orderflow_pool/{folder}"):
         d = name.removesuffix(".parquet")
         if d < since:
             continue
-        p = cache / "live" / name
+        p = cache / folder / name
         if not p.exists():
-            b = gh_raw(f"server/orderflow_pool/live/{name}")
+            b = gh_raw(f"server/orderflow_pool/{folder}/{name}")
             if b is None:
                 continue
             p.write_bytes(b)
@@ -167,6 +167,44 @@ def main():
             book_agrees_fwd_1h=round(float(tx[tx.book_agrees].fwd_1h.mean()), 4) if tx.book_agrees.any() else None,
             book_disagrees_fwd_1h=round(float(tx[~tx.book_agrees & (tx.direction != 0)].fwd_1h.mean()), 4)
             if (~tx.book_agrees & (tx.direction != 0)).any() else None)
+    # Level 1 on every streamed name (recorder PR 106), with the reason each name was watched
+    l1 = load_live(a.since, Path(a.cache), "live_l1")
+    if not l1.empty:
+        l1 = l1.sort_values(["date", "symbol", "bar"])
+        summary["level1"] = dict(namedays=int(l1.groupby(["date", "symbol"]).ngroups),
+                                 median_spread_bps=round(float(l1.spread_bps.median()), 1), signals={})
+        for sig in ["l1_imb", "ofi_norm", "trade_imb", "spread_bps", "speed", "block_share"]:
+            if sig not in l1 or l1[sig].notna().sum() < 500:
+                continue
+            summary["level1"]["signals"][sig] = {}
+            for hz in HORIZONS:
+                rc = rank_corr_by_nameday(l1, sig, hz)
+                summary["level1"]["signals"][sig][hz] = dict(
+                    namedays=int(len(rc)), mean_rank_corr=round(float(np.nanmean(rc)), 3) if len(rc) else None,
+                    t=round(float(np.nanmean(rc) / (np.nanstd(rc, ddof=1) / np.sqrt(len(rc)))), 2) if len(rc) > 2 else None,
+                    rule=quintile_rule(l1, sig, hz, int(hz.split("_")[1])))
+        if "reasons" in l1:
+            r = l1.reasons.astype(str).str.lower()
+            groups = {"news": r.str.contains("news"), "gap": r.str.contains("gap"),
+                      "scanner_only": r.str.contains("scanner") & ~r.str.contains("news|gap")}
+            summary["level1"]["by_reason"] = {}
+            for gname, m in groups.items():
+                z = l1[m]
+                if z.groupby(["date", "symbol"]).ngroups < 3:
+                    continue
+                rc = rank_corr_by_nameday(z, "l1_imb", "fwd_5")
+                rc2 = rank_corr_by_nameday(z, "ofi_norm", "fwd_5")
+                summary["level1"]["by_reason"][gname] = dict(
+                    namedays=int(z.groupby(["date", "symbol"]).ngroups),
+                    median_spread_bps=round(float(z.spread_bps.median()), 1),
+                    l1_imb_fwd5_corr=round(float(np.nanmean(rc)), 3) if len(rc) else None,
+                    ofi_fwd5_corr=round(float(np.nanmean(rc2)), 3) if len(rc2) else None)
+        # tight-spread names only: where costs leave room for a signal to pay
+        tight = l1.groupby(["date", "symbol"]).spread_bps.transform("median") <= 20
+        if tight.any():
+            summary["level1"]["tight_spread_names"] = {
+                sig: {hz: quintile_rule(l1[tight], sig, hz, int(hz.split("_")[1])) for hz in HORIZONS}
+                for sig in ["l1_imb", "ofi_norm"] if sig in l1}
     OUT.mkdir(parents=True, exist_ok=True)
     p = OUT / f"book_read_{days[-1]}.json"
     p.write_text(json.dumps(summary, indent=1, default=float))
