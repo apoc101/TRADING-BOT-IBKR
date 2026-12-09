@@ -1,5 +1,5 @@
 {
- "time": "2026-12-09T09:32:33.081684+00:00",
+ "time": "2026-12-09T09:43:05.788405+00:00",
  "state": "recording",
  "day": "2026-12-09",
  "connected": true,
@@ -8,39 +8,21 @@
  "streaming": 86,
  "hot": [
   "GDHG",
-  "JTAI",
-  "MOD"
+  "OMSW",
+  "JTAI"
  ],
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "rows": {
-  "l1": 40584,
-  "trades": 52161,
-  "quotes": 19196,
-  "depth": 4240,
-  "events": 185
+  "l1": 50365,
+  "trades": 60901,
+  "quotes": 22312,
+  "depth": 5498,
+  "events": 202
  },
  "errors": [
-  {
-   "t": 1796807715,
-   "code": 101,
-   "symbol": "CANC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1796808613,
-   "code": 101,
-   "symbol": null,
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1796808613,
-   "code": 300,
-   "symbol": null,
-   "msg": "Can't find EId with tickerId:154"
-  },
   {
    "t": 1796808614,
    "code": 101,
@@ -82,6 +64,24 @@
    "code": 101,
    "symbol": "PARA",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1796808936,
+   "code": 2152,
+   "symbol": "OMSW",
+   "msg": "Exchanges - Depth: IEX; Top: CHX; Need additional market data permissions - Depth: NASDAQ; BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXS"
+  },
+  {
+   "t": 1796808940,
+   "code": 10089,
+   "symbol": "OMSW",
+   "msg": "Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.OMSW NASDAQ.SCM/DEEP"
+  },
+  {
+   "t": 1796808950,
+   "code": 2152,
+   "symbol": "OMSW",
+   "msg": "Exchanges - Depth: IEX; Top: CHX; Need additional market data permissions - Depth: BATS; NASDAQ; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXS"
   }
  ]
 }
