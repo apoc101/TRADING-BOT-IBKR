@@ -102,3 +102,28 @@ findings on branch `paper-log`, folder `intraday_patterns/`, once an hour. It pr
    on 2017-Nov 2025 or mark it `forward-only`.
 5. Do not re-run failed work under a new name: smart-money/ICT patterns, EMA retests, stocks-in-play ORB, VWAP dips
    and end-of-day reversal are in FAILED_ALREADY.md. An H- idea that is one of these with a new label is a duplicate.
+
+## Order-flow track (James, 9 Dec 2026: standing part of every round)
+
+James asked for order-flow research as a standing track in every round, with the same pass/fail gates and trial
+counting as everything else. The recorder is built by the thread "Build a live order-flow recorder" (docs/orderflow.md,
+readers `tradebot.orderflow.features.load/build`). Records and research only.
+
+- **Data**: (1) history backfill, top 5 movers a day since Jan 2025, 09:30-10:30 NY trades + quotes, no L2,
+  `history/<date>/` in R2 bucket `orderflow` with `features.parquet`; (2) live sessions from 8 Dec 2026,
+  `<date>/features.parquet` (1-min bars: trade_imb, ofi_norm, depth_imb5/10, block_share, speed, spread_bps,
+  l1_imb, labels fwd_1/5/15), the book on 3 hot names (TotalView from 9 Dec); (3) end-of-day 1-min TRADES and
+  BID_ASK bars `eod/<date>/bars.parquet`. Status and the pooled first-pass study mirror to branch `paper-log`
+  folder `server/` (backfill_status.json, backfill_study.md/.json); read with `gh api`, no server access.
+- **Each round**: read `server/backfill_status.json` and `server/backfill_study.*`. When a pooled feature file
+  is reachable from the cloud session, test at most one tape idea a round (counts toward the 2-3), as a Family
+  prefixed `tape_` logged in the same ledgers.
+- **What to test first**: trade-only signals on the backfill (buy/sell pressure, block prints, tape speed) against
+  the next 5-15 minutes, judged by date, net of Tiered fees plus half the quoted spread each way. Book signals
+  (depth imbalance, OFI with L2) only once about 6-8 weeks of live sessions exist. Treat order flow as entry/exit
+  timing on top of the switcher's picks, not as a standalone universe.
+- **Gates**: the usual ones where they apply: +0.5%/trade net, 300+ out-of-sample trades, beats random (random
+  minutes on the same name-days), deflated Sharpe over all tape trials, locked holdout from 2025-12-01 (the live
+  recordings are all inside it). The backfill covers only 2025, so "4 of 5 years positive" becomes "3 of 4
+  quarters of 2025 positive", with walk-forward folds by month. A tape idea that clears these is WATCH until it
+  also works on 30+ live recorded sessions.
