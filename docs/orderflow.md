@@ -123,9 +123,13 @@ All research only; nothing here places orders.
 - Both are made by the nightly backup (20:30 New York) before upload, or by hand:
   `python -m tradebot.orderflow.run analyse [--day YYYY-MM-DD]`.
 - **Historical ticks backfill** (`backfill.py`, timer `tradebot-orderflow-backfill`, Mon-Fri 20:45 New York, stops
-  03:30): IBKR `reqHistoricalTicks` trades (09:30-10:30) and quotes (09:30-10:00) for the top 5 movers a day by
-  dollar volume from `config/orderflow_movers.csv` (Jan 2025 on, |move| 25%+ or gap 20%+, $1+, $5m+ traded; 2,421
-  name-days), newest first. Read-only, client id 61, 12 s between requests (50 per 10 min, IBKR allows 60), so it
+  03:30): IBKR `reqHistoricalTicks` trades (09:30-10:30) and quotes (09:30-10:00) for name-days from
+  `config/orderflow_movers.csv` (Jan 2025 on, |move| 25%+ or gap 20%+, $1+, $5m+ traded). Two picks per date:
+  **gap** = top 5 by |opening gap| among 20%+ gaps (known at 09:30, no hindsight; 2,283 name-days) and **move** = top 5
+  by dollar volume (chosen with the whole day's move: hindsight, rank statistics only; 2,421). Order: gap picks before
+  the research holdout (`holdout`, 2025-12-01) oldest first, then move-only picks before it, then later dates newest
+  first. `history/picks.csv` and the pool's `pick` column say how each name-day was chosen. Caveat: the $1+ and $5m+
+  filters use the same day's close and volume (mild hindsight on which names exist, not on direction). Read-only, client id 61, 12 s between requests (50 per 10 min, IBKR allows 60), so it
   never competes with the recorder. No Level 2 history exists at IBKR. Files: `history/<date>/trades/part-<SYM>.parquet`
   and `quotes/`, progress in `history/progress.json`; uploaded to R2 under `history/`. A name whose median print is
   more than 35% from the daily close is skipped as a reused ticker or split mismatch. Features work on these days too:

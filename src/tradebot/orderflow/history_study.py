@@ -35,7 +35,9 @@ def day_features(d: Path) -> pd.DataFrame:
     if not parts:
         return pd.DataFrame()
     if out.exists() and out.stat().st_mtime >= max(p.stat().st_mtime for p in parts):
-        return pd.read_parquet(out)
+        f = pd.read_parquet(out)
+        if "qspread_bps" in f or not list(d.glob("quotes/part-*.parquet")):
+            return f                       # older caches (before the quoted spread column) are rebuilt below
     f = F.build(d)
     if not f.empty:
         f.to_parquet(out, compression="zstd", index=False)

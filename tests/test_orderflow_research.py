@@ -254,3 +254,36 @@ def test_pool_export(tmp_path):
     f = pd.read_parquet(tmp_path / "pool" / "live" / "2026-12-09.parquet")
     assert set(f["symbol"]) == {"ABC"} and "depth_imb5" in f and f["date"].iloc[0] == "2026-12-09"   # hot names only
     assert pool.export(tmp_path)["live"] == 0          # unchanged source: not rewritten
+
+
+def test_picks_clean_gap_first(tmp_path):
+    p = tmp_path / "m.csv"
+    p.write_text("date,symbol,ret,gap,dollar_volume,close,rank\n"
+                 "2026-12-08,LATE,0.3,0.25,1e7,5,1\n"          # after holdout
+                 "2025-03-05,MOV,0.5,0.01,9e7,5,1\n"           # chosen by the day's move only
+                 "2025-03-05,GAP,0.1,-0.30,1e6,5,9\n"          # big gap, low volume rank: clean pick
+                 "2025-02-03,BOTH,0.4,0.40,5e7,5,2\n"
+                 "2025-02-03,SMALL,0.3,0.10,1e7,5,7\n")        # neither
+    pk = B.picks(p, 5, "2025-01-01")
+    got = dict(zip(pk["symbol"], pk["pick"]))
+    assert got == {"LATE": "gap+move", "MOV": "move", "GAP": "gap", "BOTH": "gap+move"}
+    q = B.load_queue(p, 5, "2025-01-01", {}, holdout="2025-12-01")
+    assert [r["symbol"] for r in q] == ["BOTH", "GAP", "MOV", "LATE"]   # clean pre-holdout oldest first
+    assert q[0]["pick"] == "gap+move"
+
+
+def test_backfill_spread_and_pool_picks(tmp_path):
+    from tradebot.orderflow import pool
+    d = synth_day(tmp_path / "rec")
+    h = tmp_path / "history" / "2026-12-10"
+    for s in ("trades", "quotes"):
+        (h / s).mkdir(parents=True)
+        for f in (d / s).glob("*.parquet"):
+            (h / s / f.name).write_bytes(f.read_bytes())
+    f = F.build(h)
+    assert "qspread_bps" in f and f["spread_bps"].notna().any()      # no Level 1, spread from quotes
+    f.to_parquet(h / "features.parquet")
+    (tmp_path / "history" / "picks.csv").write_text("date,symbol,pick,gap,gap_rank,rank\n2026-12-10,ABC,gap,0.3,1,8\n")
+    assert pool.export(tmp_path)["backfill"] == 1
+    out = pd.read_parquet(tmp_path / "pool" / "backfill" / "2026-12-10.parquet")
+    assert set(out.loc[out["symbol"] == "ABC", "pick"]) == {"gap"} and "spread_bps" in out
