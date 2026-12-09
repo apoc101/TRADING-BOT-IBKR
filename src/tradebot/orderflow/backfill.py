@@ -179,6 +179,65 @@ class Backfill:
             log.warning("%s %s: %s", day, sym, rec["error"])
         return rec
 
+    # --- end-of-day bars for every name seen today ----------------------------------------------------------
+    def eod(self, day: str, symbols: list[str], stop_at: float | None = None) -> dict:
+        """1-minute TRADES and BID_ASK bars, 04:00-20:00 New York, for each symbol: 2 paced requests a name.
+
+        Covers the names the recorder only had on Level 1 (and any extra list, e.g. the vault's tickers), so research
+        gets a whole-day minute picture of price, volume, trade count, VWAP and the quoted spread for all of them.
+        BID_ASK bars from IBKR: open = time-weighted bid, high = max ask, low = min bid, close = time-weighted ask.
+        Writes <root>/eod/<day>/bars.parquet (one row per symbol-minute). Resumable via eod/<day>/done.json.
+        """
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        out_dir = self.root / "eod" / day
+        out_dir.mkdir(parents=True, exist_ok=True)
+        done_p = out_dir / "done.json"
+        done = json.loads(done_p.read_text()) if done_p.exists() else {}
+        from ib_async import Stock
+        end = ny_dt(day, "20:00")
+        for sym in symbols:
+            if sym in done or sym == "TJX":
+                continue
+            if stop_at is not None and self.clock() >= stop_at:
+                break
+            self.ensure()
+            rec = {}
+            try:
+                q = self.ib.qualifyContracts(Stock(sym, "SMART", "USD"))
+                if not q or not getattr(q[0], "conId", 0):
+                    done[sym] = {"status": "unknown"}
+                    continue
+                rows = {}
+                for what in ("TRADES", "BID_ASK"):
+                    self.pace()
+                    bars = self.ib.reqHistoricalData(q[0], end, "57600 S", "1 min", what, False, formatDate=2) or []
+                    for b in bars:
+                        t = int(pd.Timestamp(b.date).tz_convert("UTC").value) if getattr(b.date, "tzinfo", None) \
+                            else int(pd.Timestamp(b.date, tz="UTC").value)
+                        r = rows.setdefault(t, {"ts": t, "symbol": sym})
+                        if what == "TRADES":
+                            r.update(open=b.open, high=b.high, low=b.low, close=b.close, volume=float(b.volume),
+                                     vwap=float(b.average), trades=int(b.barCount))
+                        else:
+                            r.update(bid=b.open, ask=b.close, ask_max=b.high, bid_min=b.low)
+                if rows:
+                    df = pd.DataFrame(sorted(rows.values(), key=lambda r: r["ts"]))
+                    tmp = out_dir / f".{sym}.tmp"
+                    pq.write_table(pa.Table.from_pandas(df, preserve_index=False), tmp, compression="zstd")
+                    tmp.rename(out_dir / f"part-{sym}.parquet")
+                rec = {"status": "done", "bars": len(rows)}
+            except Exception as e:   # retried next night
+                rec = {"status": "error", "error": f"{type(e).__name__}: {e}"[:200]}
+            if rec.get("status") != "error":
+                done[sym] = rec
+            done_p.write_text(json.dumps(done))
+        parts = sorted(out_dir.glob("part-*.parquet"))
+        if parts:
+            t = pa.concat_tables([pq.read_table(p) for p in parts], promote_options="default")
+            pq.write_table(t, out_dir / "bars.parquet", compression="zstd")
+        return {"day": day, "names": len(symbols), "done": sum(1 for v in done.values() if v.get("status") == "done")}
+
     def save(self) -> None:
         tmp = self.progress_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(self.progress, indent=0))
@@ -224,6 +283,50 @@ def stop_time(now_utc: datetime, stop: str) -> float:
     return t.timestamp()
 
 
+def eod_symbols(root: Path, day: str, cfg: dict, crawler=None) -> list[str]:
+    """Names for the end-of-day 1-minute bars, in priority order:
+    1. every name the recorder streamed today (its Level 1 file),
+    2. tickers with crawler news today (``eod_news_max``, default 300),
+    3. extra tickers in ``config/orderflow_eod_tickers.txt`` (one a line),
+    4. on Fridays only, every crawler ticker note (``config/crawler_tickers.txt``, ~4,400 names): the Friday run lasts
+       the weekend, so the whole list fits (2 requests a name at 12 s = about 30 hours).
+    """
+    syms: list[str] = []
+
+    def add(xs):
+        for x in xs:
+            x = str(x).split("#")[0].strip().upper()
+            if x and x != "TJX" and x not in seen:
+                seen.add(x)
+                syms.append(x)
+    seen: set[str] = set()
+    try:
+        from tradebot.orderflow.features import load
+        l1 = load(root / day, "l1")
+        add(sorted(set(l1["symbol"].dropna())) if len(l1) else [])
+    except Exception:
+        pass
+    try:
+        from tradebot.orderflow import watchlist as wl
+        cr = crawler
+        if cr is None:
+            from tradebot.crawler.client import Crawler
+            cr = Crawler()
+        src, _ = wl.crawler_sources(cr, day, pd.Timestamp(f"{day} 00:00", tz=NY).isoformat(), 1.0)
+        add([r[0] for r in (src.get("news") or [])][:int(cfg.get("eod_news_max", 300))])
+    except Exception:
+        pass
+    base = Path(__file__).resolve().parents[3]
+    files = [cfg.get("eod_tickers", "config/orderflow_eod_tickers.txt")]
+    if pd.Timestamp(day).weekday() == 4:
+        files.append(cfg.get("eod_friday_tickers", "config/crawler_tickers.txt"))
+    for f in files:
+        f = Path(f) if Path(f).is_absolute() else base / f
+        if f.exists():
+            add(f.read_text().splitlines())
+    return syms
+
+
 def main(root: str, cfg: dict | None = None, limit: int | None = None) -> dict:
     from ib_async import IB
     cfg = {**DEFAULTS, **(cfg or {})}
@@ -237,7 +340,16 @@ def main(root: str, cfg: dict | None = None, limit: int | None = None) -> dict:
         queue = queue[:limit]
     bf.ensure()
     try:
+        eod = None
+        if cfg.get("eod", True):
+            day = pd.Timestamp.now(tz=NY).strftime("%Y-%m-%d")
+            try:
+                eod = bf.eod(day, eod_symbols(Path(root), day, cfg),
+                             stop_time(datetime.now(timezone.utc), cfg["stop"]))
+            except Exception as e:
+                eod = {"error": f"{type(e).__name__}: {e}"}
         st = bf.run(stop_time(datetime.now(timezone.utc), cfg["stop"]), queue)
+        st["eod"] = eod
     finally:
         bf.ib.disconnect()
     try:   # pooled tape evidence over everything backfilled so far (history/study.md)

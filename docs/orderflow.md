@@ -156,3 +156,11 @@ One-time install (the last step that needs the PC): `sudo bash /srv/tradebot/bot
   `history/study.md` and `.json`, mirrored to paper-log `server/backfill_study.*`. Run by hand: `run study`.
 - Level 2 probe: `hot.depth` is 6. If IBKR answers 309 ("Max number (N) of market depth requests"), the recorder
   drops to N for the day (`depth_slots` in status.json), so the account's real cap is learned for free.
+
+### End-of-day 1-minute bars (9 Dec)
+Before the movers backfill, each night's run pulls IBKR 1-minute TRADES and BID_ASK bars (04:00-20:00 New York) for:
+every name the recorder streamed that day, then tickers with crawler news that day (up to 300), then
+`config/orderflow_eod_tickers.txt`, and on Fridays every crawler ticker note (`config/crawler_tickers.txt`, ~4,400
+names; the weekend run has room). Two paced requests a name. Output `eod/<date>/bars.parquet`: ts, symbol, open, high,
+low, close, volume, vwap, trades, bid (time-weighted), ask (time-weighted), ask_max, bid_min. Level 2 can't be pulled
+after the fact (IBKR keeps no book history), so the book only exists for names recorded live.

@@ -209,3 +209,37 @@ def test_history_study_and_weekend_stop(tmp_path):
     # Friday 21:00 NY -> stops Monday 03:30 NY (runs through the weekend)
     fri = datetime(2026, 12, 12, 2, 0, tzinfo=timezone.utc)
     assert datetime.fromtimestamp(B.stop_time(fri, "03:30"), timezone.utc) == datetime(2026, 12, 14, 8, 30, tzinfo=timezone.utc)
+
+
+def test_eod_bars(tmp_path):
+    ib = FakeHistIB()
+
+    def hist(c, end, dur, size, what, rth, formatDate=2):
+        t0 = datetime(2026, 12, 9, 14, 30, tzinfo=timezone.utc)
+        return [SimpleNamespace(date=t0 + timedelta(minutes=i), open=10.0, high=10.2, low=9.9, close=10.1,
+                                volume=1000, average=10.05, barCount=12) for i in range(5)]
+    ib.reqHistoricalData = hist
+    bf = B.Backfill(ib, tmp_path, {"gap_seconds": 0}, clock=lambda: 0.0)
+    bf.connect()
+    out = bf.eod("2026-12-09", ["ABC", "GONE", "TJX"])
+    assert out["done"] == 1
+    df = pd.read_parquet(tmp_path / "eod" / "2026-12-09" / "bars.parquet")
+    assert len(df) == 5 and {"vwap", "trades", "bid", "ask", "ask_max", "bid_min"} <= set(df.columns)
+    assert bf.eod("2026-12-09", ["ABC"])["done"] == 1 and len(ib.calls) == 0   # resumable: no new requests
+
+
+def test_eod_symbols_priority(tmp_path):
+    synth_day(tmp_path, day="2026-12-11")                    # a Friday: ABC + XYZ on Level 1
+
+    class Cr:
+        pass
+    import tradebot.orderflow.watchlist as wl
+    orig = wl.crawler_sources
+    wl.crawler_sources = lambda cr, day, since, mp: ({"news": [("NEWS1", 1.0, "x"), ("ABC", 1.0, "y")]}, {})
+    try:
+        fri = B.eod_symbols(tmp_path, "2026-12-11", {}, crawler=Cr())
+        thu = B.eod_symbols(tmp_path, "2026-12-10", {}, crawler=Cr())
+    finally:
+        wl.crawler_sources = orig
+    assert fri[:3] == ["ABC", "XYZ", "NEWS1"] and len(fri) > 4000 and "TJX" not in fri
+    assert thu == ["NEWS1", "ABC"]
