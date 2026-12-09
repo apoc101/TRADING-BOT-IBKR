@@ -1,82 +1,82 @@
 # Research loop round, 2026-12-09
 
-Project-wide count: 351 ideas and about 29,653 settings tested (194 ideas / 2087 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 355 ideas and about 29,669 settings tested (198 ideas / 2103 settings by this loop, 89 / 872 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| high52_proximity_long | main | FAIL | 2008 | +0.09% | - | nan | +0.13% | pass mark (+0.5%/trade net) |
-| high52_proximity_long | small | FAIL | 2144 | -0.20% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
-| newsless_reversal_long | main | FAIL | 5852 | +0.09% | - | nan | -0.32% | pass mark (+0.5%/trade net) |
-| newsless_reversal_long | small | FAIL | 6589 | -0.39% | - | nan | -0.31% | pass mark (+0.5%/trade net) |
+| earnings_premium_long | main | FAIL | 21879 | +0.41% | - | nan | +0.08% | pass mark (+0.5%/trade net) |
+| earnings_premium_long | small | FAIL | 12499 | +0.50% | - | nan | -0.23% | pass mark (+0.5%/trade net) |
+| late_results_short | main | FAIL | 304 | -0.90% | - | nan | -0.12% | pass mark (+0.5%/trade net) |
+| late_results_short | small | FAIL | 449 | -0.23% | - | nan | -0.44% | pass mark (+0.5%/trade net) |
 
 ## Detail
 
-### high52_proximity_long (main): FAIL
-Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it crashes in sharp rebounds. Long-only.
+### earnings_premium_long (main): FAIL
+Literature (Frazzini and Lamont 2007): stocks earn a premium in the days before scheduled results. Buy the next open about 5 or 10 sessions before the next quarterly report is due (estimated from the last results 8-K, companies with 4+ of them); hold 5 or 10 days. Reason: attention and buying build into reports; risk: the date estimate is rough. Long-only.
 
-By test year (trades, net/trade): 2021: 432 / -0.86%, 2022: 372 / -2.51%, 2023: 405 / +0.95%, 2024: 434 / +1.77%, 2025: 365 / +0.93%
-3-slot ~£1k account: +7.1%/yr, +0.13%/week, worst fall -32%, 87 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +0.75% (981) · normal: -0.15% (844) · hot: -2.31% (183) |
-| 20%+ movers (group heat) | cold: +0.53% (640) · normal: +0.38% (929) · hot: -1.15% (439) |
-| Movers following through | fading: +0.54% (1021) · running: -0.37% (987) |
-| VIX | <20: +0.58% (1311) · 20-30: -0.70% (587) · 30+: -1.49% (110) |
-| S&P trend | up: +0.73% (1614) · down: -2.51% (394) |
-| S&P volatility vs normal | quiet: +1.09% (764) · normal: -0.33% (1003) · stormy: -1.30% (241) |
-
-### high52_proximity_long (small): FAIL
-Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it crashes in sharp rebounds. Long-only.
-
-By test year (trades, net/trade): 2021: 412 / -0.63%, 2022: 613 / -1.45%, 2023: 371 / +0.20%, 2024: 409 / +1.47%, 2025: 339 / +0.14%
-3-slot ~£1k account: -9.7%/yr, -0.20%/week, worst fall -66%, 87 trades taken.
+By test year (trades, net/trade): 2021: 4255 / +0.76%, 2022: 4201 / -0.43%, 2023: 4048 / +0.36%, 2024: 4423 / +0.56%, 2025: 4952 / +0.75%
+3-slot ~£1k account: +4.2%/yr, +0.08%/week, worst fall -39%, 340 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +0.57% (819) · normal: -0.69% (1056) · hot: -0.59% (269) |
-| 20%+ movers (group heat) | cold: +0.10% (717) · normal: -0.63% (988) · hot: +0.29% (439) |
-| Movers following through | fading: -0.56% (1062) · running: +0.15% (1082) |
-| VIX | <20: -0.45% (1272) · 20-30: -0.50% (733) · 30+: +3.70% (139) |
-| S&P trend | up: -0.29% (1595) · down: +0.06% (549) |
-| S&P volatility vs normal | quiet: +0.78% (746) · normal: -0.75% (1102) · stormy: -0.61% (296) |
+| Stock's own volatility | calm: +0.38% (10014) · normal: +0.26% (10733) · hot: +2.34% (1119) |
+| 20%+ movers (group heat) | cold: +0.55% (8110) · normal: +0.32% (9565) · hot: +0.37% (4204) |
+| Movers following through | fading: +0.19% (10781) · running: +0.63% (11098) |
+| VIX | <20: -0.19% (14214) · 20-30: +1.26% (6225) · 30+: +2.70% (1440) |
+| S&P trend | up: +0.03% (17403) · down: +1.92% (4476) |
+| S&P volatility vs normal | quiet: +0.43% (8510) · normal: +0.17% (11294) · stormy: +1.67% (2075) |
 
-### newsless_reversal_long (main): FAIL
-Each week buy the 10 or 30 worst 5-day performers that filed no 8-K in those 5 days; hold 5 or 10 days. Reason: drops without company news are liquidity-driven and tend to reverse (news-driven drops drift); risk: news outside SEC filings (analyst, sector) is not seen. Long-only.
+### earnings_premium_long (small): FAIL
+Literature (Frazzini and Lamont 2007): stocks earn a premium in the days before scheduled results. Buy the next open about 5 or 10 sessions before the next quarterly report is due (estimated from the last results 8-K, companies with 4+ of them); hold 5 or 10 days. Reason: attention and buying build into reports; risk: the date estimate is rough. Long-only.
 
-By test year (trades, net/trade): 2021: 468 / -1.80%, 2022: 1346 / -1.29%, 2023: 1389 / +1.28%, 2024: 1390 / +0.45%, 2025: 1259 / +0.57%
-3-slot ~£1k account: -15.6%/yr, -0.32%/week, worst fall -81%, 263 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +0.13% (1390) · normal: +0.11% (3319) · hot: +0.46% (977) |
-| 20%+ movers (group heat) | cold: +0.53% (2009) · normal: +0.32% (2615) · hot: -1.11% (1228) |
-| Movers following through | fading: -0.35% (2832) · running: +0.50% (3020) |
-| VIX | <20: -0.66% (3790) · 20-30: +0.95% (1658) · 30+: +3.60% (404) |
-| S&P trend | up: -0.20% (4420) · down: +1.00% (1432) |
-| S&P volatility vs normal | quiet: +0.03% (1967) · normal: +0.18% (3042) · stormy: -0.08% (843) |
-
-### newsless_reversal_long (small): FAIL
-Each week buy the 10 or 30 worst 5-day performers that filed no 8-K in those 5 days; hold 5 or 10 days. Reason: drops without company news are liquidity-driven and tend to reverse (news-driven drops drift); risk: news outside SEC filings (analyst, sector) is not seen. Long-only.
-
-By test year (trades, net/trade): 2021: 1353 / +0.10%, 2022: 1335 / -2.29%, 2023: 1334 / -0.11%, 2024: 1358 / +0.16%, 2025: 1209 / +0.23%
-3-slot ~£1k account: -14.7%/yr, -0.31%/week, worst fall -77%, 264 trades taken.
+By test year (trades, net/trade): 2021: 2593 / +0.77%, 2022: 2514 / +0.54%, 2023: 2546 / -0.11%, 2024: 2520 / +0.86%, 2025: 2326 / +0.43%
+3-slot ~£1k account: -11.1%/yr, -0.23%/week, worst fall -63%, 330 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: -0.34% (1762) · normal: -0.17% (3436) · hot: -0.05% (922) |
-| 20%+ movers (group heat) | cold: -0.13% (2177) · normal: -0.51% (2994) · hot: -0.54% (1418) |
-| Movers following through | fading: -0.91% (3253) · running: +0.11% (3336) |
-| VIX | <20: -1.01% (4236) · 20-30: +0.64% (1945) · 30+: +1.11% (408) |
-| S&P trend | up: -0.39% (5178) · down: -0.41% (1411) |
-| S&P volatility vs normal | quiet: -0.30% (2458) · normal: -0.21% (3297) · stormy: -1.39% (834) |
+| Stock's own volatility | calm: +0.51% (6045) · normal: +0.40% (5979) · hot: +1.74% (449) |
+| 20%+ movers (group heat) | cold: +0.64% (4964) · normal: +0.29% (5327) · hot: +0.68% (2208) |
+| Movers following through | fading: +0.13% (6274) · running: +0.87% (6225) |
+| VIX | <20: -0.41% (8101) · 20-30: +1.73% (3587) · 30+: +4.13% (811) |
+| S&P trend | up: -0.08% (9989) · down: +2.79% (2510) |
+| S&P volatility vs normal | quiet: +0.62% (4698) · normal: +0.31% (6847) · stormy: +1.26% (954) |
+
+### late_results_short (main): FAIL
+SEC 8-K store. Short the next open when a company with 4+ results filings has filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing results as 8-Ks. Needs a margin account.
+
+By test year (trades, net/trade): 2021: 78 / +3.23%, 2022: 83 / -4.13%, 2023: 41 / -1.29%, 2024: 52 / -2.40%, 2025: 50 / -0.09%
+3-slot ~£1k account: -6.1%/yr, -0.12%/week, worst fall -45%, 108 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -0.72% (126) · normal: -1.18% (154) · hot: +0.39% (20*) |
+| 20%+ movers (group heat) | cold: -4.66% (51) · normal: -1.00% (185) · hot: +2.21% (68) |
+| Movers following through | fading: +0.04% (158) · running: -1.91% (146) |
+| VIX | <20: -0.28% (142) · 20-30: +0.75% (122) · 30+: -8.09% (40) |
+| S&P trend | up: +0.55% (228) · down: -5.22% (76) |
+| S&P volatility vs normal | quiet: +2.39% (110) · normal: -1.97% (119) · stormy: -4.01% (75) |
+
+### late_results_short (small): FAIL
+SEC 8-K store. Short the next open when a company with 4+ results filings has filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing results as 8-Ks. Needs a margin account.
+
+By test year (trades, net/trade): 2021: 105 / +2.38%, 2022: 107 / -4.93%, 2023: 75 / +3.07%, 2024: 91 / -2.12%, 2025: 71 / +1.95%
+3-slot ~£1k account: -20.6%/yr, -0.44%/week, worst fall -74%, 110 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +1.26% (195) · normal: -0.89% (225) · hot: -8.03% (24*) |
+| 20%+ movers (group heat) | cold: -0.51% (77) · normal: +0.52% (260) · hot: -1.77% (112) |
+| Movers following through | fading: +1.68% (270) · running: -3.10% (179) |
+| VIX | <20: +0.29% (190) · 20-30: +1.78% (187) · 30+: -6.82% (72) |
+| S&P trend | up: +0.58% (327) · down: -2.38% (122) |
+| S&P volatility vs normal | quiet: +1.56% (175) · normal: +0.18% (175) · stormy: -4.10% (99) |
