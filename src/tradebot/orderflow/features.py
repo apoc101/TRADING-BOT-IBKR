@@ -206,7 +206,9 @@ def build(day_dir: Path | str, bar_seconds: int = 60, block_usd: float = 10_000.
         q["bar"] = (q["t"] // bar_ns) * bar_ns
         q["qmid"] = (q["bid"] + q["ask"]) / 2
         g = q.groupby(["symbol", "bar"])
-        f = g.agg(ofi=("ofi", "sum"), top=("top", "mean"), quote_updates=("ofi", "size"), qmid=("qmid", "last"))
+        q["qspread_bps"] = (q["ask"] - q["bid"]) / q["qmid"] * 1e4
+        f = g.agg(ofi=("ofi", "sum"), top=("top", "mean"), quote_updates=("ofi", "size"), qmid=("qmid", "last"),
+                  qspread_bps=("qspread_bps", "median"))
         f["ofi_norm"] = _safe_div(f["ofi"].to_numpy(float), f["top"].to_numpy(float))
         frames.append(f.drop(columns="top"))
 
@@ -223,6 +225,11 @@ def build(day_dir: Path | str, bar_seconds: int = 60, block_usd: float = 10_000.
         if c in feat:
             feat["mid"] = feat["mid"].fillna(feat[c])
     feat = feat.drop(columns=[c for c in ("qmid", "last_px") if c in feat])
+    # no Level 1 (backfill): the quoted spread comes from the tick-by-tick quotes (median per bar)
+    if "qspread_bps" in feat:
+        if "spread_bps" not in feat:
+            feat["spread_bps"] = np.nan
+        feat["spread_bps"] = feat["spread_bps"].fillna(feat["qspread_bps"])
     # book state carries forward between messages, so fill depth columns forward within each symbol
     for c in ("bid_depth5", "ask_depth5", "depth_imb5", "depth_imb10", "book_levels"):
         if c in feat:

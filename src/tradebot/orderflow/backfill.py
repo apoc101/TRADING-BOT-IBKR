@@ -4,8 +4,14 @@ Research only: read-only connection, its own client id (61), never touches the r
 It runs while the market is shut (systemd timer 20:45 New York) and stops by itself at ``stop`` (03:30 New York),
 before the recorder's 04:00 start, so it never competes for pacing during a session.
 
-Queue: ``config/orderflow_movers.csv`` (date, symbol, ret, gap, dollar_volume, close, rank), newest first, top
-``per_day`` names per date by dollar volume. Each name-day takes the trades between ``trades`` times and quotes
+Queue: ``config/orderflow_movers.csv`` (date, symbol, ret, gap, dollar_volume, close, rank). Two ways a name is
+picked (``picks()``), recorded in the ``pick`` column of the research pool:
+  gap   top ``per_day`` per date by |opening gap| among gaps of ``clean_gap``+ (known at 09:30 New York, so the
+        opening-hour returns are free of hindsight; use this set for any net-return test)
+  move  top ``per_day`` per date by dollar volume among |day move| 25%+ or gap 20%+ (chosen with hindsight of the
+        whole day: rank-within-name-day statistics only)
+Order: gap picks before ``holdout`` oldest first (the research walk-forward period), then move-only picks before
+``holdout``, then everything later, newest first. Each name-day takes the trades between ``trades`` times and quotes
 between ``quotes`` times (New York), capped at ``max_requests`` requests each.
 
 IBKR rules followed: at most 1,000 ticks per request; historical requests paced to ``gap_seconds`` apart
@@ -38,20 +44,43 @@ LIVE_PORTS = {7496, 4001}
 
 DEFAULTS = {"client_id": 61, "per_day": 5, "trades": ["09:30", "10:30"], "quotes": ["09:30", "10:00"],
             "max_requests": 60, "gap_seconds": 12.0, "stop": "03:30", "since": "2025-01-01",
-            "movers": "config/orderflow_movers.csv"}
+            "movers": "config/orderflow_movers.csv", "clean_gap": 0.20, "holdout": "2025-12-01"}
 
 
-def load_queue(path: Path | str, per_day: int, since: str, done: dict) -> list[dict]:
+def picks(path: Path | str, per_day: int, since: str = "", clean_gap: float = 0.20) -> pd.DataFrame:
+    """date, symbol, gap, gap_rank, pick ("gap", "move" or "gap+move") for every queued name-day."""
+    d = pd.read_csv(path, dtype={"date": str, "symbol": str})
+    d = d[(d["date"] >= since) & (d["symbol"] != "TJX")].copy()
+    d["absgap"] = d["gap"].abs()
+    g = d[d["absgap"] >= clean_gap].copy()
+    g["gap_rank"] = g.groupby("date")["absgap"].rank(ascending=False, method="first")
+    d = d.merge(g[["date", "symbol", "gap_rank"]], on=["date", "symbol"], how="left")
+    is_gap = d["gap_rank"].fillna(1e9) <= per_day
+    is_move = d["rank"].fillna(1e9).astype(float) <= per_day
+    d = d[is_gap | is_move].copy()
+    d["pick"] = [("gap+move" if a and b else "gap" if a else "move") for a, b in zip(is_gap[d.index], is_move[d.index])]
+    return d.drop(columns="absgap").reset_index(drop=True)
+
+
+def load_queue(path: Path | str, per_day: int, since: str, done: dict, clean_gap: float = 0.20,
+               holdout: str = "2025-12-01") -> list[dict]:
+    d = picks(path, per_day, since, clean_gap)
     rows = []
-    with open(path, newline="") as fh:
-        for r in csv.DictReader(fh):
-            if r["date"] < since or int(r.get("rank") or 1) > per_day or r["symbol"] == "TJX":
-                continue
-            if done.get(f"{r['date']}|{r['symbol']}", {}).get("final"):
-                continue
-            rows.append(r)
-    rows.sort(key=lambda r: (r["date"], float(r.get("dollar_volume") or 0)), reverse=True)
-    return rows
+    for r in d.to_dict("records"):
+        if done.get(f"{r['date']}|{r['symbol']}", {}).get("final"):
+            continue
+        r = {k: ("" if (isinstance(v, float) and v != v) else v) for k, v in r.items()}
+        if r["date"] < holdout:
+            tier = 0 if "gap" in r["pick"] else 1
+        else:
+            tier = 2
+        r["_tier"] = tier
+        rows.append(r)
+    early = sorted((r for r in rows if r["_tier"] < 2),
+                   key=lambda r: (r["_tier"], r["date"], -float(r.get("dollar_volume") or 0)))
+    late = sorted((r for r in rows if r["_tier"] == 2),
+                  key=lambda r: (r["date"], float(r.get("dollar_volume") or 0)), reverse=True)
+    return early + late
 
 
 def ny_dt(day: str, hhmm: str) -> datetime:
@@ -144,7 +173,7 @@ class Backfill:
     def item(self, r: dict) -> dict:
         from ib_async import Stock
         day, sym = r["date"], r["symbol"]
-        rec = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        rec = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "pick": r.get("pick")}
         self.ensure()
         try:
             q = self.ib.qualifyContracts(Stock(sym, "SMART", "USD"))
@@ -335,9 +364,16 @@ def main(root: str, cfg: dict | None = None, limit: int | None = None) -> dict:
     movers = Path(cfg["movers"])
     if not movers.is_absolute():
         movers = Path(__file__).resolve().parents[3] / movers
-    queue = load_queue(movers, int(cfg["per_day"]), cfg["since"], bf.progress)
+    queue = load_queue(movers, int(cfg["per_day"]), cfg["since"], bf.progress, float(cfg.get("clean_gap", 0.20)),
+                       str(cfg.get("holdout", "2025-12-01")))
     if limit:
         queue = queue[:limit]
+    try:   # how each name-day was chosen, for the research pool (gap = no hindsight, move = hindsight)
+        bf.hist.mkdir(parents=True, exist_ok=True)
+        picks(movers, int(cfg["per_day"]), cfg["since"], float(cfg.get("clean_gap", 0.20)))[
+            ["date", "symbol", "pick", "gap", "gap_rank", "rank"]].to_csv(bf.hist / "picks.csv", index=False)
+    except Exception as e:
+        log.warning("picks.csv: %s", e)
     bf.ensure()
     try:
         eod = None

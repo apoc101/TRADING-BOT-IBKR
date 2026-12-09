@@ -393,3 +393,22 @@ def test_depth_cap_learned_from_309(tmp_path):
     assert len([c for c in ib.calls if c[0] == "depth"]) == 6
     rec.on_error(9, 309, "Max number (3) of market depth requests has been reached", rec.contracts["A4"])
     assert rec.cfg["hot"]["depth"] == 3 and rec.status("recording")["depth_slots"] == 3
+
+
+def test_line_refused_101_is_retried(tmp_path):
+    cfg = load_config()
+    ib = FakeIB()
+    now = [1_000_000.0]
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, clock=lambda: now[0])
+    rec.connect()
+    rec.day = "2026-12-09"
+    rec.store = Store(tmp_path, rec.day)
+    rec.watch(["L1", "L2"])
+    assert "L2" in rec.tickers
+    rec.on_error(12, 101, "Max number of tickers has been reached", rec.contracts["L2"])
+    assert "L2" not in rec.tickers and rec.status("recording")["line_refused"] == ["L2"]
+    rec.retry_lines()                      # too soon: waits a minute
+    assert "L2" not in rec.tickers
+    now[0] += 61
+    rec.retry_lines()
+    assert "L2" in rec.tickers and rec.line_refused == {}
