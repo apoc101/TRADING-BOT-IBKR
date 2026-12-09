@@ -206,7 +206,11 @@ def test_corporate_actions_can_be_switched_off(tmp_path, monkeypatch):
     assert not snap["errors"] and not any(p == "/api/bot/corporate-actions" for p, _ in http.calls)
 
 
-def test_incomplete_news_window_and_delay_summary(tmp_path):
+def test_incomplete_news_window_and_delay_summary(tmp_path, monkeypatch):
+    gf = tmp_path / "news_gaps.json"
+    win = {"start": "2026-12-07T20:20:00Z", "end": "2026-12-07T22:59:00Z", "status": "pending backfill"}
+    gf.write_text(json.dumps({"windows": [win]}))
+    monkeypatch.setattr(news, "GAPS_FILE", gf)
     assert news.in_gap("2026-12-07T21:00:00Z") and news.in_gap("2026-12-07 16:30", [{"start": "2026-12-07T16:00:00Z", "end": "2026-12-07T17:00:00Z"}])
     assert news.gaps()[0]["status"] == "pending backfill"                       # still a gap until the refill is checked
     assert not news.in_gap("2026-12-07T20:00:00Z") and not news.in_gap("2026-12-07T23:05:00Z") and not news.in_gap(None)
@@ -219,6 +223,8 @@ def test_incomplete_news_window_and_delay_summary(tmp_path):
     (d / "signals.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
     got = news.delay_summary(tmp_path / "crawler", pd.Timestamp("2026-12-08T01:00:00Z"))
     assert got == [{"day": "2026-12-07", "wire_releases": 3, "median_min": 4.0, "p90_min": 10.4, "within_5_min_pct": 66.7, "incomplete": True}]
+    gf.write_text(json.dumps({"windows": [{**win, "status": "backfilled"}]}))      # refilled and checked: no longer a gap
+    assert news.gaps() == [] and not news.in_gap("2026-12-07T21:00:00Z")
 
 
 def test_borrow_lookup_keeps_to_the_contract():
