@@ -1232,6 +1232,46 @@ def s_borrow_squeeze(mkt, tier, jump):
     return np.nan_to_num(m).astype(bool) & tier_mask(mkt, tier)
 
 
+def s_fee_collapse(mkt, tier, drop):
+    """The stock's real IBKR borrow fee, as of the day before, has fallen to `drop` or less of its level 10 sessions
+    earlier, from at least 50% a year: the short squeeze on supply is over (lenders are back or shorts have covered).
+    Buy the next open (the selling pressure that kept borrow dear has passed)."""
+    F = real_fee_panel(mkt).astype("float64")
+    prev = np.vstack([np.full((1, mkt.N), np.nan), F[:-1]])
+    p10 = np.vstack([np.full((11, mkt.N), np.nan), F[:-11]])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        m = (p10 >= 0.5) & (prev <= drop * p10)
+    return np.nan_to_num(m).astype(bool) & tier_mask(mkt, tier)
+
+
+def s_russell_deletion(mkt, tier, cut):
+    """Russell reconstitution deletions (proxy): a stock that ranked in the top 3,000 by market value (SEC shares x raw
+    close) on last year's rank day (last session of April) but ranks below `cut` on this year's, bought at the close
+    of the last Friday of June (reconstitution day, when index funds have finished selling): forced selling reverses."""
+    import sec_shares
+    sh = sec_shares.load(mkt)
+    cap = sh * mkt.rc
+    dates = mkt.dates
+    sig = np.zeros((mkt.T, mkt.N), bool)
+    rank_prev = None
+    for y in sorted(set(dates.year)):
+        apr = np.flatnonzero((dates.year == y) & (dates.month == 4))
+        june = np.flatnonzero((dates.year == y) & (dates.month == 6) & (dates.dayofweek == 4))
+        if len(apr) == 0:
+            rank_prev = None
+            continue
+        c = np.where(np.isfinite(cap[apr[-1]]) & (cap[apr[-1]] > 0), cap[apr[-1]], -np.inf)
+        order = np.argsort(-c)
+        rank = np.empty(mkt.N); rank[order] = np.arange(1, mkt.N + 1)
+        rank[~np.isfinite(c)] = np.inf
+        if rank_prev is not None and len(june):
+            t = june[-1]
+            m = (rank_prev <= 3000) & (rank > cut) & np.isfinite(rank) & tier_mask(mkt, tier)[t]
+            sig[t] = m
+        rank_prev = rank
+    return sig
+
+
 def s_ipo_first_results(mkt, tier):
     """The first results 8-K (item 2.02) within 150 sessions of the company's IPO prospectus (first Form 424B4 in
     the crawler project's SEC form history), on a day the stock closes up: buy the next open (newly listed firms'
@@ -2385,6 +2425,20 @@ FAMILIES = [
            "borrow. Needs a margin account.",
            -1, {"lag": [20, 40], "hold": [20, 60], "stop": [None]},
            s_foreign_ipo, ("lag",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-09"),
+    Family("fee_collapse_long", "IBKR real borrow history (movers lab pull, Dec 2021 on). Buy the next open after "
+           "a stock's borrow fee falls to a quarter or a tenth of its level 10 sessions earlier, from 50%+ a year; "
+           "hold 5 or 10 days. Reason: the end of a borrow squeeze means lenders are back or shorts have covered, so "
+           "the selling pressure behind the dear fee has passed; risk: fees also fall when the stock has already "
+           "collapsed. Long-only.",
+           1, {"drop": [0.25, 0.10], "hold": [5, 10], "stop": [None]},
+           s_fee_collapse, ("drop",), added="2026-12-09"),
+    Family("russell_deletion_long", "SEC shares x price ranking as a Russell proxy. Buy at the close of Russell "
+           "reconstitution day (last Friday of June) stocks that ranked in the top 3,000 by market value on last "
+           "year's rank day (end of April) but below 3,200 or 3,500 on this year's; hold 20 or 40 days. Reason: index "
+           "funds dump deletions at the reconstitution close and the forced selling reverses (Madhavan 2003); risk: "
+           "the proxy misses Russell's own rules. Long-only.",
+           1, {"cut": [3200, 3500], "hold": [20, 40], "stop": [None]},
+           s_russell_deletion, ("cut",), added="2026-12-09"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
