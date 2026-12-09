@@ -73,8 +73,11 @@ def upload_history(s3, bucket: str, root: Path) -> dict:
     n = 0
     if not h.exists():
         return {"files": 0}
-    for f in h.rglob("*.parquet"):
-        key = "history/" + f.relative_to(h).as_posix()
+    files = [(f, "history/" + f.relative_to(h).as_posix()) for f in h.rglob("*.parquet")]
+    e = root / "eod"     # end-of-day 1-minute bars: only the merged file per day
+    if e.exists():
+        files += [(f, "eod/" + f.relative_to(e).as_posix()) for f in e.glob("*/bars.parquet")]
+    for f, key in files:
         try:
             if s3.head_object(Bucket=bucket, Key=key).get("ContentLength") == f.stat().st_size:
                 continue
