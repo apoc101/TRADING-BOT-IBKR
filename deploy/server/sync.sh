@@ -87,7 +87,7 @@ timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape -
   echo "}}"
 } > /tmp/server_status.json
 install -o tradebot -m 644 /tmp/server_status.json "$D/status.json"
-for f in status.json backup.json watchlist.json; do
+for f in status.json backup.json; do
   [ -f "$OF/$f" ] && install -o tradebot -m 644 "$OF/$f" "$D/orderflow_$f"
 done
 [ -f "$OF/history/status.json" ] && install -o tradebot -m 644 "$OF/history/status.json" "$D/backfill_status.json"
@@ -96,6 +96,7 @@ done
 ls -1 "$OF"/reports/*.md 2>/dev/null | tail -10 | while read -r f; do install -o tradebot -m 644 "$f" "$D/reports/"; done
 latest=$(ls -1d "$OF"/20??-??-?? 2>/dev/null | tail -1)
 [ -n "$latest" ] && [ -f "$latest/summary.json" ] && install -o tradebot -m 644 "$latest/summary.json" "$D/orderflow_last_summary.json"
+[ -n "$latest" ] && [ -f "$latest/watchlist.json" ] && install -o tradebot -m 644 "$latest/watchlist.json" "$D/orderflow_watchlist.json"
 journalctl -u tradebot-recorder -u ibgateway -u tradebot-orderflow-backfill --since "-15 min" --no-pager -q 2>/dev/null \
   | grep -iE 'error|warn|fail|10197|2152|login' | tail -40 > /tmp/server_log.txt
 install -o tradebot -m 644 /tmp/server_log.txt "$D/recent_warnings.txt"
