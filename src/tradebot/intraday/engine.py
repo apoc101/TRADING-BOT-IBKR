@@ -44,6 +44,10 @@ COMPARE = ["rvol", "vol_spike", "volshare_15m", "up_vol_share", "flow", "vwap_di
 FORMATIONS = ["bull_flag", "bear_flag", "asc_triangle", "desc_triangle", "double_top", "double_bottom", "head_shoulders",
               "inv_head_shoulders", "breakout_confirmed", "breakout_unconfirmed", "breakdown_confirmed", "breakdown_unconfirmed",
               "consolidation", "higher_highs_lows", "lower_highs_lows"]
+# Order-flow features from the server's recorder (tape.py), tested against the stock's next hour
+TAPE_FEATURES = ["trade_imb", "trade_imb_last15", "buy_share", "ofi_norm_last15", "l1_imb", "l1_imb_last15", "depth_imb5_last",
+                 "block_share", "spread_bps", "of_ret"]
+TAPE_MIN_MINUTES = 30          # a stock must have streamed for half the hour to count
 FAILURES = ["failed_breakout", "false_breakdown", "exhaustion_up", "exhaustion_down", "vwap_reject", "vwap_loss"]
 
 
@@ -93,6 +97,74 @@ class Engine:
 
     def day_dir(self, day: str) -> Path:
         return self.base / "days" / day
+
+    # ------------------------------------------------------------------ order flow from the server (tape.py)
+    def tape(self, day: str, key: str) -> pd.DataFrame | None:
+        """The server's order-flow features for one window, or None if they have not arrived yet."""
+        f = self.state / "server" / "intraday_tape" / day / f"{key}.csv"
+        if not f.exists():
+            return None
+        try:
+            return pd.read_csv(f, dtype={"symbol": str, "window": str})
+        except (ValueError, OSError):
+            return None
+
+    def tape_history(self) -> pd.DataFrame:
+        """Every window's order-flow rows, with what the stock did the NEXT hour (its next window's mid against this
+        window's closing mid). Only stocks that streamed for half of both hours count."""
+        root = self.state / "server" / "intraday_tape"
+        days = sorted(p.name for p in root.glob("20??-??-??") if p.is_dir())[-self.cfg["knowledge"]["history_days"]:]
+        frames = []
+        for d in days:
+            fs = sorted((root / d).glob("*.csv"))
+            if not fs:
+                continue
+            t = pd.concat([pd.read_csv(f, dtype={"symbol": str, "window": str}) for f in fs], ignore_index=True)
+            if t.empty:
+                continue
+            t = t[t["minutes"] >= TAPE_MIN_MINUTES].sort_values(["symbol", "window"])
+            nxt = t.groupby("symbol")[["mid_end", "window"]].shift(-1)
+            t["fwd_next"] = np.where(nxt["window"].notna(), nxt["mid_end"] / t["mid_end"] - 1, np.nan)
+            frames.append(t.assign(date=d))
+        return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+    def tape_knowledge(self, today: str) -> list[dict]:
+        """For each order-flow feature: does it line up with the next hour? Rank correlation within each hour across
+        the streamed stocks, averaged by day (t by day), and the next-hour gap between the top and bottom thirds."""
+        t, k = self.tape_history(), self.cfg["knowledge"]
+        if t.empty or "fwd_next" not in t:
+            return []
+        t = t[t["fwd_next"].notna()].copy()
+        t["fwd_next"] = t["fwd_next"].clip(-k["clip_pct"] / 100, k["clip_pct"] / 100)
+        out = []
+        for ftr in TAPE_FEATURES:
+            x = t[t[ftr].notna()] if ftr in t else pd.DataFrame()
+            if len(x) < 20:
+                continue
+            per_hour, spreads = [], []
+            for (d, w), g in x.groupby(["date", "window"]):
+                if len(g) < 6 or g[ftr].nunique() < 3:
+                    continue
+                per_hour.append((d, g[ftr].rank().corr(g["fwd_next"].rank())))
+                q = g[ftr].rank(pct=True)
+                spreads.append((d, g.loc[q >= 2 / 3, "fwd_next"].mean() - g.loc[q <= 1 / 3, "fwd_next"].mean()))
+            if not per_hour:
+                continue
+            ic = pd.DataFrame(per_hour, columns=["date", "ic"]).dropna().groupby("date")["ic"].mean()
+            sp = pd.DataFrame(spreads, columns=["date", "sp"]).dropna().groupby("date")["sp"].mean()
+            tt = ic.mean() / (ic.std(ddof=1) / np.sqrt(len(ic))) if len(ic) >= 3 and ic.std(ddof=1) > 0 else None
+            row = {"feature": ftr, "rows": int(len(x)), "stocks": int(x["symbol"].nunique()), "days": int(ic.size),
+                   "hours": len(per_hour), "rank_corr_next_hour": _r(ic.mean(), 3), "t_by_day": _r(tt, 2),
+                   "top_minus_bottom_third_pct": _pct(sp.mean()), "first_seen": x["date"].min()}
+            ho, inv = k["handoff"], k["investigate"]
+            a = abs(tt) if tt is not None else 0
+            row["status"] = ("strategy candidate (needs the research loop's backtest)"
+                             if row["days"] >= ho["days"] and a >= ho["t"] and abs(row["top_minus_bottom_third_pct"] or 0)
+                             >= ho["net_pct"] + k["est_round_trip_cost_pct"]
+                             else "needs further investigation" if row["days"] >= 5 and a >= inv["t"]
+                             else "new today" if row["first_seen"] == today else "tracking (too little evidence)")
+            out.append(row)
+        return sorted(out, key=lambda r: -(abs(r["t_by_day"]) if r["t_by_day"] is not None else 0))
 
     # ------------------------------------------------------------------ data in
     def symbols(self) -> list[str]:
@@ -364,7 +436,7 @@ class Engine:
     def knowledge(self, today: str) -> dict:
         k, h = self.cfg["knowledge"], self.history()
         kb = {"updated": self.now.isoformat(), "days": 0, "rows": 0, "patterns": [], "bands_next_hour": [], "early_signals": [],
-              "precursors": [], "mover_profile": []}
+              "precursors": [], "mover_profile": [], "order_flow": self.tape_knowledge(today)}
         if h.empty:
             return kb
         clip, cost = k["clip_pct"] / 100, k["est_round_trip_cost_pct"] / 100
@@ -480,6 +552,24 @@ class Engine:
                 except (ValueError, KeyError):
                     pass
         new = []
+        for r in kb.get("order_flow", []):
+            cid = f"H-orderflow-{r['feature']}-1h"
+            if not r["status"].startswith("strategy candidate") or cid in already:
+                continue
+            up = (r["rank_corr_next_hour"] or 0) > 0
+            new.append({
+                "id": cid, "added": today, "source": "hourly intraday pattern engine, order flow (paper-log server/intraday_tape)",
+                "side": "long + short book (short leg needs margin + borrow)",
+                "idea": (f"Each hour, across the stocks the order-flow recorder streams, buy the top third by '{r['feature']}' "
+                         f"(tradebot.intraday.tape) and {'short' if up else 'buy'} the bottom third"
+                         f"{'' if up else ' (the sign is reversed: low values did better)'}, hold one hour."),
+                "why": (f"{r['hours']} hours on {r['days']} days, {r['stocks']} stocks: rank correlation with the next hour "
+                        f"{r['rank_corr_next_hour']} (t {r['t_by_day']} by day), top third minus bottom third {r['top_minus_bottom_third_pct']}% "
+                        "a hour before costs. The streamed set is a watchlist of hot names, not the market. No order-flow history "
+                        "exists before 9 Dec 2026 except the backfill of top movers' first hour (history/ on the server), so it "
+                        "can only be judged forward or on that backfill."),
+                "stats": {x: r[x] for x in ("rows", "stocks", "days", "hours", "rank_corr_next_hour", "t_by_day", "top_minus_bottom_third_pct")},
+                "status": "queued for autolab gates (forward-only unless rebuilt on the backfill)"})
         for r in kb["patterns"]:
             if not r["status"].startswith("strategy candidate"):
                 continue
@@ -587,7 +677,35 @@ class Engine:
                            "Rows from one day move together, so significance is judged by day (t_by_day), and many patterns are tested at once.",
                            "Nothing here has passed the research loop's gates (out-of-sample, luck test, Tiered fees)."]},
             "classification": cls,
+            "11_order_flow": self.flow_section(day, w, live),
         }
+
+    def flow_section(self, day: str, w: Window, live: pd.DataFrame) -> dict:
+        """What the recorder's tape showed this hour, for the stocks it streamed (about 85; trades and the book only
+        for the hottest few). Real-time data from the server, aggregated after the window ended."""
+        t = self.tape(day, w.key)
+        if t is None:
+            return {"status": "not received yet (the server's 10-minute sync); it joins the knowledge base when it arrives"}
+        t = t[t["minutes"] >= TAPE_MIN_MINUTES].reindex(columns=list(dict.fromkeys(list(t.columns) + ["trade_imb", "l1_imb", "of_ret",
+                                                                                                 "spread_bps", "tape_minutes", "depth_minutes"])))
+        def pick(df, col, asc, n=5):
+            d = df[df[col].notna()].sort_values(col, ascending=asc).head(n)
+            return [{"symbol": r["symbol"], col: _r(r[col], 3), "move_pct": _pct(r["of_ret"]), "spread_bps": _r(r["spread_bps"], 1)}
+                    for _, r in d.iterrows()]
+        movers = []
+        if len(live) and len(t):
+            m = live[live["win_ret"].abs() >= self.edges[0]][["symbol", "win_ret", "band", "tags"]].merge(t, on="symbol")
+            m = m.reindex(columns=list(dict.fromkeys(list(m.columns) + ["trade_imb", "trade_imb_last15", "buy_share", "l1_imb",
+                                                                       "depth_imb5_last", "spread_bps", "block_share"])))
+            movers = [{"symbol": r["symbol"], "band": r["band"], "move_pct": _pct(r["win_ret"]),
+                       **{c: _r(r[c], 3) for c in ("trade_imb", "trade_imb_last15", "buy_share", "l1_imb", "depth_imb5_last",
+                                                   "spread_bps", "block_share") if pd.notna(r[c])}}
+                      for _, r in m.iterrows()]
+        return {"status": "received", "stocks_streamed": int(len(t)), "with_trades": int((t["tape_minutes"] > 0).sum()),
+                "with_book": int((t["depth_minutes"] > 0).sum()), "movers_with_order_flow": movers,
+                "strongest_buying_tape": pick(t, "trade_imb", False), "strongest_selling_tape": pick(t, "trade_imb", True),
+                "most_bid_heavy_quotes": pick(t, "l1_imb", False), "most_offer_heavy_quotes": pick(t, "l1_imb", True),
+                "history": "knowledge.json order_flow (each feature against the next hour)"}
 
     def markdown(self, s: dict) -> str:
         L = [f"# Intraday patterns: {s['trading_date']}, {s['analysis_period']}", "",
@@ -613,6 +731,17 @@ class Engine:
                      f"sustained {c['sustained_pct']}%, reversed {c['reversed_pct']}%")
         L += ["", f"## Failed setups: {len(s['7_failed_setups'])}", "",
               "## Strategy ideas sent to the research loop"] + ([f"- {x['id']}: {x['idea']}" for x in s["8_strategy_ideas"]] or ["- none this hour"])
+        of = s.get("11_order_flow", {})
+        L += ["", "## Order flow (recorder, real time)"]
+        if of.get("status") != "received":
+            L.append(f"- {of.get('status', 'not available')}")
+        else:
+            L.append(f"- {of['stocks_streamed']} stocks streamed, {of['with_trades']} with every trade, {of['with_book']} with the book")
+            for m in of["movers_with_order_flow"][:10]:
+                L.append(f"- {m['symbol']} {m['move_pct']:+.1f}%: " + ", ".join(f"{k} {v}" for k, v in m.items() if k not in ("symbol", "band", "move_pct")))
+            for title, key, col in (("Most buying on the tape", "strongest_buying_tape", "trade_imb"),
+                                    ("Most bid-heavy quotes", "most_bid_heavy_quotes", "l1_imb")):
+                L.append(f"- {title}: " + (", ".join(f"{x['symbol']} ({x[col]})" for x in of[key]) or "none"))
         c = s["10_confidence_and_limits"]
         L += ["", f"Confidence: {c['confidence']} ({c['days_of_history']} days, {c['rows_of_history']} rows)."]
         return "\n".join(L) + "\n"
@@ -723,6 +852,14 @@ def knowledge_md(kb: dict) -> str:
     for r in sorted(kb["early_signals"], key=lambda r: (r["after_minutes"], r["move_so_far"])):
         L.append(f"| {r['after_minutes']} | {r['move_so_far']} | {r['stocks']} | {r['days']} | {r['rest_of_hour_mean_pct']} | {r['t_by_day']} | "
                  f"{r['ended_15_plus_same_way_pct']} | {r['gave_back_half_pct']} |")
+    L += ["", "## Order flow against the next hour (streamed stocks only, from the server's recorder)", "",
+          "| Feature | Rows | Stocks | Days | Hours | Rank corr. with next hour | t by day | Top minus bottom third % | Status |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for r in kb.get("order_flow", []):
+        L.append(f"| {r['feature']} | {r['rows']} | {r['stocks']} | {r['days']} | {r['hours']} | {r['rank_corr_next_hour']} | {r['t_by_day']} | "
+                 f"{r['top_minus_bottom_third_pct']} | {r['status']} |")
+    if not kb.get("order_flow"):
+        L.append("| (no order-flow hours yet) | | | | | | | | |")
     L += ["", "## Before a 10%+ next-hour move, against the control group (largest gaps first; gap = medians apart, in control-group spreads)", "",
           "| Group | Feature | Cases | Case median | Control median | Gap (sd) |", "|---|---|---|---|---|---|"]
     for r in sorted(kb["precursors"], key=lambda r: -abs(r["gap_in_sd"]))[:24]:

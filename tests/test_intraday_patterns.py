@@ -230,3 +230,58 @@ def test_a_strong_pattern_becomes_one_backlog_idea(tmp_path):
     assert [x["id"] for x in new] == ["H-vwap_reclaim-early-1h"] and new[0]["status"] == "queued for autolab gates" and new[0]["side"] == "long"
     assert e.ideas(kb, DAY) == []                                                            # never sent twice
     assert len((tmp_path / "intraday_patterns" / "autolab_inbox.jsonl").read_text().splitlines()) == 1
+
+
+# ---------------------------------------------------------------- order flow from the server's recorder
+def test_tape_export_finished_windows_only(tmp_path):
+    pytest.importorskip("pyarrow")
+    from test_orderflow_research import synth_day
+    from tradebot.intraday import tape
+    synth_day(tmp_path / "of", minutes=75)                       # 09:30-10:45 New York on 9 Dec
+    r = tape.export(tmp_path / "of", tmp_path / "out", now=pd.Timestamp("2026-12-09T15:31:00Z"))
+    assert r["written"] == []                                    # 10:31: the hour ended but the last minute may not be flushed
+    r = tape.export(tmp_path / "of", tmp_path / "out", now=pd.Timestamp("2026-12-09T15:33:00Z"))
+    assert [w["window"] for w in r["written"]] == ["1030"]
+    t = pd.read_csv(tmp_path / "out" / "2026-12-09" / "1030.csv").set_index("symbol")
+    assert t.loc["ABC", "minutes"] == 60 and t.loc["ABC", "tape_minutes"] == 60 and t.loc["ABC", "depth_minutes"] == 60
+    assert t.loc["ABC", "mid_start"] == pytest.approx(10.14, abs=0.006)                # nothing streamed earlier: the first minute's mid
+    assert -1 <= t.loc["ABC", "trade_imb"] <= 1 and 0 <= t.loc["ABC", "buy_share"] <= 1
+    # the window's numbers use bars before 10:30 only: adding later minutes changes nothing
+    assert tape.export(tmp_path / "of", tmp_path / "out", now=pd.Timestamp("2026-12-09T15:45:00Z"))["written"] == []
+
+
+def _tape_csv(base, day, key, rows):
+    d = base / "server" / "intraday_tape" / day
+    d.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(d / f"{key}.csv", index=False)
+
+
+def test_tape_knowledge_and_hourly_section(tmp_path):
+    e = engine(tmp_path, FakeAlpaca(), "10:46")
+    rng = np.random.default_rng(3)
+    for day in [f"2026-11-{d:02d}" for d in (2, 3, 4, 5, 6, 9)]:
+        px = {f"T{i}": 10.0 for i in range(12)}
+        for key in ("1030", "1130", "1230"):
+            rows = []
+            for s in px:
+                imb = rng.uniform(-1, 1)
+                rows.append({"symbol": s, "window": key, "minutes": 60, "tape_minutes": 60, "depth_minutes": 0,
+                             "of_ret": 0.0, "mid_start": px[s], "mid_end": px[s], "trade_imb": imb, "l1_imb": rng.uniform(-1, 1),
+                             "spread_bps": 20.0})
+                px[s] = px[s] * (1 + 0.02 * imb + rng.normal(0, 0.01))     # buying this hour -> higher next hour, plus noise
+            _tape_csv(tmp_path, day, key, rows)
+    of = {r["feature"]: r for r in e.tape_knowledge("2026-12-09")}
+    assert of["trade_imb"]["rank_corr_next_hour"] > 0.6 and of["trade_imb"]["days"] == 6
+    assert abs(of["l1_imb"]["rank_corr_next_hour"]) < 0.5
+    assert of["trade_imb"]["status"] == "needs further investigation"      # strong, but only 6 days: no idea sent yet
+    # the hourly submission carries the window's order flow once the server has sent it
+    e.run()
+    sub = json.loads((tmp_path / "intraday_patterns" / "days" / DAY / "hourly" / "1030.json").read_text())
+    assert sub["11_order_flow"]["status"].startswith("not received")
+    _tape_csv(tmp_path, DAY, "1030", [{"symbol": "UPP", "window": "1030", "minutes": 60, "tape_minutes": 60, "depth_minutes": 60,
+                                      "of_ret": 0.22, "mid_start": 10, "mid_end": 12.2, "trade_imb": 0.6, "l1_imb": 0.3,
+                                      "depth_imb5_last": 0.2, "spread_bps": 15.0, "buy_share": 0.8, "block_share": 0.1}])
+    live = pd.read_csv(tmp_path / "intraday_patterns" / "days" / DAY / "obs_1030.csv.gz", dtype={"symbol": str})
+    sec = e.flow_section(DAY, clock.windows(*clock.rule_session(DAY))[0], live)
+    assert sec["status"] == "received" and sec["movers_with_order_flow"][0]["symbol"] == "UPP"
+    assert sec["movers_with_order_flow"][0]["trade_imb"] == 0.6

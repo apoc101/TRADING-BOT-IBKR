@@ -5,6 +5,7 @@
 #     only before 09:15 or after 20:05 New York (never in regular hours; a brief premarket gap is accepted). IB Gateway is never restarted here.
 #  2. Report: copy a status snapshot (services, versions, recorder heartbeat, backup, backfill, tape reports) to
 #     branch paper-log, folder server/, so Claude and the dashboard can see the server from GitHub alone.
+#     Also the hourly order-flow features the intraday pattern engine reads (server/intraday_tape/, tape.py).
 set -uo pipefail
 ROOT=/srv/tradebot
 BOT=$ROOT/bot
@@ -61,6 +62,11 @@ logsync() {
 logsync || echo "log sync failed"
 D=$LOG/server
 asbot mkdir -p "$D/reports"
+# hourly order-flow features for the intraday pattern engine (src/tradebot/intraday/tape.py): every finished
+# hourly window, one row per streamed stock, into server/intraday_tape/ (pushed below). Quick when nothing is due;
+# a failure never stops the status report.
+timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape --root "$OF" --out "$D/intraday_tape" \
+  >> "$STATE/intraday_tape.log" 2>&1 || echo "intraday tape export failed"
 {
   echo "{"
   echo "\"time\": \"$(date -u +%FT%TZ)\","

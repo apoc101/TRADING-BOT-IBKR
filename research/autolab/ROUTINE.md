@@ -102,3 +102,10 @@ findings on branch `paper-log`, folder `intraday_patterns/`, once an hour. It pr
    on 2017-Nov 2025 or mark it `forward-only`.
 5. Do not re-run failed work under a new name: smart-money/ICT patterns, EMA retests, stocks-in-play ORB, VWAP dips
    and end-of-day reversal are in FAILED_ALREADY.md. An H- idea that is one of these with a new label is a duplicate.
+
+### Order flow in the intraday feed (9 Dec 2026)
+`intraday_patterns/knowledge.md` now has an "Order flow against the next hour" table, and each hourly submission an
+`11_order_flow` section, built from the server recorder's real-time tape (paper-log `server/intraday_tape/`, see
+docs/intraday-patterns.md). Ideas from it have ids `H-orderflow-<feature>-1h`. There is no order-flow history
+before 9 Dec 2026 except the recorder's backfill of top movers' first hour (`history/` on the server, R2 `history/`),
+so judge them on that backfill or mark them `forward-only`.
