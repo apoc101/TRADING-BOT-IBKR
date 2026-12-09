@@ -1285,6 +1285,40 @@ def s_followon_discount(mkt, tier, drop):
     return ev & traded & (fd <= -drop) & tier_mask(mkt, tier)
 
 
+def _shift_rows(a, k):
+    out = np.zeros_like(a)
+    out[k:] = a[:-k]
+    return out
+
+
+def s_upsized_ipo(mkt, tier, lag):
+    """An IPO upsized at pricing (S-1MEF: a short form that adds shares to an IPO registration, a sign of strong
+    demand), at a company with no trading history 20 sessions before the filing: buy `lag` sessions after the filing
+    is known, once the stock has a trading record (strong-demand IPOs keep drifting up as coverage starts)."""
+    ev = sec_forms(mkt, r"S-1MEF|F-1MEF")
+    c = mkt.c
+    fresh = np.zeros_like(ev)
+    fresh[20:] = ~np.isfinite(c[:-20])
+    fresh[:20] = True
+    return _shift_rows(ev & fresh, lag) & tier_mask(mkt, tier)
+
+
+def s_foreign_ipo(mkt, tier, lag):
+    """A foreign issuer's IPO (final prospectus 424B4 at a company that filed an F-1 in the 250 sessions before, with
+    no trading history 20 sessions before the 424B4): short `lag` sessions after the prospectus is known (small foreign
+    IPOs are often thinly floated and fade once early buyers and insiders sell)."""
+    p = sec_forms(mkt, r"424B4")
+    f1 = sec_forms(mkt, r"F-1")
+    c = mkt.c
+    cs = np.cumsum(f1, axis=0)
+    rec = cs.copy()
+    rec[250:] = cs[250:] - cs[:-250]
+    fresh = np.zeros_like(p)
+    fresh[20:] = ~np.isfinite(c[:-20])
+    fresh[:20] = True
+    return _shift_rows(p & (rec > 0) & fresh, lag) & tier_mask(mkt, tier)
+
+
 def s_newsless_reversal(mkt, tier, k):
     """Each week's first session: buy the k worst 5-session performers that filed no 8-K in those 5 sessions (moves
     without news tend to reverse; moves with news tend to drift)."""
@@ -2339,6 +2373,18 @@ FAMILIES = [
            "risk: weak companies keep raising. Long-only.",
            1, {"drop": [0.05, 0.10], "hold": [5, 10], "stop": [None]},
            s_followon_discount, ("drop",), added="2026-12-09"),
+    Family("upsized_ipo_long", "Crawler project's SEC form history. Buy 20 or 40 sessions after an IPO is upsized "
+           "at pricing (S-1MEF or F-1MEF on a company with no trading record yet), once it trades enough for the "
+           "liquidity tiers; hold 20 or 60 days. Reason: upsizing reveals excess demand, and strong-demand IPOs keep "
+           "drifting as analyst coverage starts after the quiet period; risk: hot IPOs also mean-revert. Long-only.",
+           1, {"lag": [20, 40], "hold": [20, 60], "stop": [None]},
+           s_upsized_ipo, ("lag",), added="2026-12-09"),
+    Family("foreign_ipo_short", "Crawler project's SEC form history. Short 20 or 40 sessions after a foreign issuer's "
+           "IPO prospectus (424B4 after an F-1, no trading record before); hold 20 or 60 days. Reason: small foreign "
+           "IPOs are thinly floated and fade as early holders sell; risk: violent squeezes on tiny floats, costly "
+           "borrow. Needs a margin account.",
+           -1, {"lag": [20, 40], "hold": [20, 60], "stop": [None]},
+           s_foreign_ipo, ("lag",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-09"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
