@@ -335,6 +335,15 @@ class Recorder:
         if self.store:
             self.store.event(ns(), s, "depth_route", "NASDAQ" if direct else "SMART", why[:200])
 
+    def retry_depth(self) -> None:
+        """Hourly: try NASDAQ direct again for hot names it refused (a TotalView API add-on can switch on mid-day)."""
+        refused, self.depth_refused = self.depth_refused, set()
+        if str(self.cfg["hot"].get("depth_exchange", "auto")).lower() != "auto":
+            return
+        for s in refused:
+            if s in self.hot_order[:self.cfg["hot"]["depth"]]:
+                self.reroute_depth(s, True, "hourly retry of NASDAQ direct depth")
+
     def set_hot(self, new: list[str], scores: dict | None = None) -> None:
         h = self.cfg["hot"]
         old = list(self.hot_order)
@@ -497,6 +506,7 @@ class Recorder:
         self.subscribed_at, self.last_tick, self.competing_since = 0.0, 0.0, None
         self.timers = {"retry_denied": self.clock()}
         self.no_data.clear()
+        self.depth_refused.clear()
         self.news_extra, self.scanner_rows, self.vol_mark, self.halted = [], [], {}, {}
         self.seen_halts.clear()
         self.sig_after = None
@@ -525,6 +535,7 @@ class Recorder:
                     self.rerank()
                 if self.due("retry_denied", 3600):
                     self.no_data.clear()       # retry names refused data: subscriptions can switch on mid-day
+                    self.retry_depth()
                 if self.due("crawler", 120):    # the crawler itself refreshes halts about every 2 minutes
                     self.poll_crawler()
                 if self.due("heal", 120) and self.stale():
