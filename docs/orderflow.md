@@ -164,3 +164,9 @@ every name the recorder streamed that day, then tickers with crawler news that d
 names; the weekend run has room). Two paced requests a name. Output `eod/<date>/bars.parquet`: ts, symbol, open, high,
 low, close, volume, vwap, trades, bid (time-weighted), ask (time-weighted), ask_max, bid_min. Level 2 can't be pulled
 after the fact (IBKR keeps no book history), so the book only exists for names recorded live.
+
+### Research pool in paper-log (9 Dec)
+For the cloud research loop (no R2 access): `pool.py` writes one compact file per day, `pool/live/<date>.parquet`
+(hot names only, all features incl. Level 2) and `pool/backfill/<date>.parquet` (backfilled movers), and the sync mirrors
+them to paper-log `server/orderflow_pool/{live,backfill}/`. Files are immutable per day (rewritten only if the source
+grew) to keep git history small. The sync also builds `history/study.md` once if it is missing.

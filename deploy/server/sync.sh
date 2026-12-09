@@ -93,6 +93,15 @@ done
 [ -f "$OF/history/status.json" ] && install -o tradebot -m 644 "$OF/history/status.json" "$D/backfill_status.json"
 [ -f "$OF/history/study.md" ] && install -o tradebot -m 644 "$OF/history/study.md" "$D/backfill_study.md"
 [ -f "$OF/history/study.json" ] && install -o tradebot -m 644 "$OF/history/study.json" "$D/backfill_study.json"
+# research files the cloud research loop reads from paper-log: build the backfill study once if missing, then export
+# compact daily feature files (cheap when nothing changed)
+if [ -d "$OF/history" ] && [ ! -f "$OF/history/study.md" ]; then
+  timeout 300 sudo -u tradebot env ORDERFLOW_ROOT="$OF" "$BOT/.venv/bin/python" -m tradebot.orderflow.run study >> "$STATE/study.log" 2>&1
+fi
+timeout 120 sudo -u tradebot "$BOT/.venv/bin/python" -c "from tradebot.orderflow import pool; print(pool.export('$OF'))" >> "$STATE/pool.log" 2>&1
+[ -f "$OF/history/study.md" ] && install -o tradebot -m 644 "$OF/history/study.md" "$D/backfill_study.md"
+[ -f "$OF/history/study.json" ] && install -o tradebot -m 644 "$OF/history/study.json" "$D/backfill_study.json"
+[ -d "$OF/pool" ] && { asbot mkdir -p "$D/orderflow_pool"; cp -ru "$OF/pool/." "$D/orderflow_pool/"; chown -R tradebot:tradebot "$D/orderflow_pool"; }
 ls -1 "$OF"/reports/*.md 2>/dev/null | tail -10 | while read -r f; do install -o tradebot -m 644 "$f" "$D/reports/"; done
 latest=$(ls -1d "$OF"/20??-??-?? 2>/dev/null | tail -1)
 [ -n "$latest" ] && [ -f "$latest/summary.json" ] && install -o tradebot -m 644 "$latest/summary.json" "$D/orderflow_last_summary.json"

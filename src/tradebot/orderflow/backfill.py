@@ -357,5 +357,10 @@ def main(root: str, cfg: dict | None = None, limit: int | None = None) -> dict:
         st["study"] = history_study.run(root)
     except Exception as e:
         st["study"] = {"error": f"{type(e).__name__}: {e}"}
+    try:   # compact daily files for the research loop (mirrored to paper-log server/orderflow_pool/)
+        from tradebot.orderflow import pool
+        st["pool"] = pool.export(root)
+    except Exception as e:
+        st["pool"] = {"error": f"{type(e).__name__}: {e}"}
     (bf.hist / "status.json").write_text(json.dumps(st, indent=1, default=str))
     return st

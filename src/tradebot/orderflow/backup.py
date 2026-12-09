@@ -116,6 +116,11 @@ def run(root: Path | str, today: str, retention_days: int = 21, s3=None, bucket:
                 info["pruned"] = True
         info["mb"] = round(sum(f.stat().st_size for f in d.rglob("*") if f.is_file()) / 1e6, 1) if d.exists() else 0
         report["days"][d.name] = info
+    try:   # compact daily feature files for the research loop (paper-log server/orderflow_pool/)
+        from tradebot.orderflow import pool
+        report["pool"] = pool.export(root)
+    except Exception as e:
+        report["pool"] = {"error": f"{type(e).__name__}: {e}"}
     if s3:
         try:
             report["history"] = upload_history(s3, bucket, root)
