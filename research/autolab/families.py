@@ -1303,6 +1303,31 @@ def s_late_results(mkt, tier, late):
     return (since == late) & (cnt >= 4) & tier_mask(mkt, tier)
 
 
+def s_issuer_tender(mkt, tier):
+    """An issuer tender offer for its own shares (Schedule TO-I original, amendments excluded; fund and bank names
+    dropped so closed-end fund repurchases don't count), known the session after filing: buy the next open
+    (a company buying back stock at a premium signals it thinks the shares are cheap)."""
+    return sec_forms(mkt, r"SC TO-I", drop_holder_names=True) & tier_mask(mkt, tier)
+
+
+def s_resale_effective(mkt, tier, lookback):
+    """A registration goes effective (SEC EFFECT notice) at a company that filed an S-1 in the `lookback` sessions
+    before and had traded for 120+ sessions before that S-1 (so it is a resale or follow-on, not an IPO): short the
+    next open (PIPE and warrant shares become free to sell)."""
+    eff = sec_forms(mkt, r"EFFECT")
+    s1 = sec_forms(mkt, r"S-1")
+    c = mkt.c
+    traded = np.zeros_like(s1)
+    traded[120:] = np.isfinite(c[:-120])
+    s1_old = s1 & traded
+    cs = np.cumsum(s1_old, axis=0)
+    recent = cs.copy()
+    recent[lookback:] = cs[lookback:] - cs[:-lookback]
+    prior = np.zeros_like(recent)
+    prior[1:] = recent[:-1]
+    return eff & (prior > 0) & tier_mask(mkt, tier)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -2262,6 +2287,19 @@ FAMILIES = [
            "results as 8-Ks. Needs a margin account.",
            -1, {"late": [80, 100], "hold": [20, 40], "stop": [None]},
            s_late_results, ("late",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-09"),
+    Family("issuer_tender_long", "Crawler project's SEC form history. Buy the next open after a company files an "
+           "issuer tender offer for its own shares (Schedule TO-I, often a Dutch auction buyback; fund names dropped); "
+           "hold 20 or 60 days. Reason: buying back stock at a premium signals management thinks it is cheap and "
+           "shrinks supply (Lakonishok and Vermaelen 1990); risk: many are small odd-lot or debt-linked offers. "
+           "Long-only.",
+           1, {"hold": [20, 60], "stop": [None]},
+           s_issuer_tender, (), added="2026-12-09"),
+    Family("resale_effective_short", "Crawler project's SEC form history. Short the next open after a registration "
+           "goes effective (SEC EFFECT notice) at a seasoned company that filed an S-1 in the 60 or 120 sessions "
+           "before; hold 10 or 20 days. Reason: resale registrations free PIPE and warrant shares, and holders sell "
+           "as soon as they can; risk: costly borrow on small caps. Needs a margin account.",
+           -1, {"lookback": [60, 120], "hold": [10, 20], "stop": [None]},
+           s_resale_effective, ("lookback",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-09"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
