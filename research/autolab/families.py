@@ -1258,6 +1258,33 @@ def s_high52_proximity(mkt, tier, k):
     return _top_k(score, first, tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_low_vol(mkt, tier, k):
+    """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
+    stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
+    c = mkt.df["close"]
+    vol = c.pct_change().rolling(60, min_periods=55).std().to_numpy("float64")
+    wk = mkt.dates.to_period("W").to_numpy()
+    first = np.flatnonzero(np.r_[True, wk[1:] != wk[:-1]])
+    return _top_k(-vol, first, tier_mask(mkt, tier) & np.isfinite(vol) & (vol > 0), k)
+
+
+def s_followon_discount(mkt, tier, drop):
+    """A priced follow-on offering (424B4 final prospectus) at a company that has traded for 120+ sessions, on a
+    filing day when the stock closed down `drop`+ (the offer discount): buy the next open (prices tend to recover
+    the discount once the deal is placed; Corwin 2003)."""
+    ev = sec_forms(mkt, r"424B4")
+    c = mkt.c
+    traded = np.zeros_like(ev)
+    traded[121:] = np.isfinite(c[:-121])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r1 = np.full_like(c, np.nan)
+        r1[1:] = c[1:] / c[:-1] - 1
+    # the event row is the session after filing; the filing-day move is the previous row's return
+    fd = np.full_like(c, np.nan)
+    fd[1:] = r1[:-1]
+    return ev & traded & (fd <= -drop) & tier_mask(mkt, tier)
+
+
 def s_newsless_reversal(mkt, tier, k):
     """Each week's first session: buy the k worst 5-session performers that filed no 8-K in those 5 sessions (moves
     without news tend to reverse; moves with news tend to drift)."""
@@ -2300,6 +2327,18 @@ FAMILIES = [
            "as soon as they can; risk: costly borrow on small caps. Needs a margin account.",
            -1, {"lookback": [60, 120], "hold": [10, 20], "stop": [None]},
            s_resale_effective, ("lookback",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-09"),
+    Family("low_vol_long", "Mainstream anomaly, not tested yet in the loop. Each week buy the 10 or 30 stocks with "
+           "the lowest 60-day volatility; hold 20 or 40 days. Reason: investors overpay for lottery-like volatile "
+           "stocks and leave calm ones cheap (Ang et al. 2006, Baker et al. 2011); risk: small per-trade moves that "
+           "fees eat. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_low_vol, ("k",), added="2026-12-09"),
+    Family("followon_discount_long", "Crawler project's SEC form history. Buy the next open after a priced follow-on "
+           "offering (424B4) at a seasoned company whose stock fell 5% or 10%+ on the filing day; hold 5 or 10 days. "
+           "Reason: the offer discount is a one-off supply hit that recovers once the deal is placed (Corwin 2003); "
+           "risk: weak companies keep raising. Long-only.",
+           1, {"drop": [0.05, 0.10], "hold": [5, 10], "stop": [None]},
+           s_followon_discount, ("drop",), added="2026-12-09"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
