@@ -288,3 +288,20 @@ def test_backfill_spread_and_pool_picks(tmp_path):
     assert pool.export(tmp_path)["backfill"] == 1
     out = pd.read_parquet(tmp_path / "pool" / "backfill" / "2026-12-10.parquet")
     assert set(out.loc[out["symbol"] == "ABC", "pick"]) == {"gap"} and "spread_bps" in out
+
+
+def test_pool_live_l1_all_names_with_reasons(tmp_path):
+    from tradebot.orderflow import pool
+    from tradebot.orderflow.store import Store
+    d = synth_day(tmp_path, day="2026-12-09")
+    st = Store(tmp_path, "2026-12-09")
+    st.event(1, "ABC", "watch_add", None, ["gap +34% pm $45.6m", "news clinical-trial #11937", "streaming"])
+    st.event(2, "ABC", "watch_add", None, ["scanner TOP_PERC_GAIN #2"])
+    st.flush()
+    F.write(d)
+    assert pool.export(tmp_path)["live_l1"] == 1
+    f = pd.read_parquet(tmp_path / "pool" / "live_l1" / "2026-12-09.parquet")
+    assert {"l1_imb", "spread_bps", "fwd_5", "reasons"} <= set(f.columns) and "depth_imb5" not in f
+    r = f.loc[f["symbol"] == "ABC", "reasons"].iloc[0]
+    assert r == "gap +34% pm $45.6m; news clinical-trial; scanner TOP_PERC_GAIN"
+    assert f["symbol"].nunique() == pd.read_parquet(d / "features.parquet")["symbol"].nunique()   # every name
