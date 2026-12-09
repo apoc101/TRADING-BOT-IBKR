@@ -228,6 +228,7 @@ def test_a_strong_pattern_becomes_one_backlog_idea(tmp_path):
     kb = {"patterns": [row, weak, lucky]}
     new = e.ideas(kb, DAY)
     assert [x["id"] for x in new] == ["H-vwap_reclaim-early-1h"] and new[0]["status"] == "queued for autolab gates" and new[0]["side"] == "long"
+    assert new[0]["needs_tape"] is True                                                      # a 1-hour hold: test it on the tape first
     assert e.ideas(kb, DAY) == []                                                            # never sent twice
     assert len((tmp_path / "intraday_patterns" / "autolab_inbox.jsonl").read_text().splitlines()) == 1
 
@@ -285,3 +286,26 @@ def test_tape_knowledge_and_hourly_section(tmp_path):
     sec = e.flow_section(DAY, clock.windows(*clock.rule_session(DAY))[0], live)
     assert sec["status"] == "received" and sec["movers_with_order_flow"][0]["symbol"] == "UPP"
     assert sec["movers_with_order_flow"][0]["trade_imb"] == 0.6
+
+
+def test_triggers_and_tape_verdicts_link_with_the_research_loop(tmp_path):
+    alp = FakeAlpaca()
+    engine(tmp_path, alp, "10:46").run()
+    base = tmp_path / "intraday_patterns" / "days" / DAY
+    tr = pd.read_csv(base / "triggers_1030.csv", dtype={"symbol": str})
+    obs = pd.read_csv(base / "obs_1030.csv.gz", dtype={"symbol": str})
+    assert len(tr) == sum(len([x for x in str(t).split(";") if x]) for t in obs["tags"].fillna(""))     # one line per pattern that fired
+    assert (tr["trigger_ns"] == int(ny("10:30").value)).all() and tr["streamed"].isna().all()   # order flow not arrived yet
+    # the server's order-flow file arrives: the next run fills in which triggers the recorder was watching
+    _tape_csv(tmp_path, DAY, "1030", [{"symbol": "UPP", "window": "1030", "minutes": 60, "tape_minutes": 0, "depth_minutes": 0,
+                                      "of_ret": 0.2, "mid_start": 10, "mid_end": 12, "spread_bps": 10}])
+    engine(tmp_path, alp, "11:46").run()
+    tr = pd.read_csv(base / "triggers_1030.csv", dtype={"symbol": str})
+    assert tr.loc[tr["symbol"] == "UPP", "streamed"].all() and not tr.loc[tr["symbol"] != "UPP", "streamed"].any()
+    # the research loop's verdicts come back through its receipt and land in the knowledge base
+    (tmp_path / "autolab").mkdir()
+    (tmp_path / "autolab" / "intraday_ack.json").write_text(json.dumps(
+        {"read_through": f"{DAY}T1130", "tape_notes": {"breakout_confirmed": {"verdict": "tape-confirmed", "n": 12}}}))
+    kb = engine(tmp_path, alp, "11:46").knowledge(DAY)
+    assert kb["tape_notes"]["breakout_confirmed"]["verdict"] == "tape-confirmed"
+    assert all(r.get("tape_note", {}).get("verdict") == "tape-confirmed" for r in kb["patterns"] if r["pattern"] == "breakout_confirmed")

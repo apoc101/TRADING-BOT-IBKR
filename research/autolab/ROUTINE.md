@@ -109,3 +109,7 @@ findings on branch `paper-log`, folder `intraday_patterns/`, once an hour. It pr
 docs/intraday-patterns.md). Ideas from it have ids `H-orderflow-<feature>-1h`. There is no order-flow history
 before 9 Dec 2026 except the recorder's backfill of top movers' first hour (`history/` on the server, R2 `history/`),
 so judge them on that backfill or mark them `forward-only`.
+- Tape link (9 Dec, agreed between the two threads): join `intraday_patterns/days/<date>/triggers_<HHMM>.csv`
+  (symbol + `trigger_ns`, window end in ns UTC; use recorder minutes with bar < trigger_ns) to the order-flow pool.
+  Send verdicts back in `reports/intraday_ack.json` as `"tape_notes": {"<pattern or H- id>": {"verdict": "tape-confirmed|tape-rejected|mixed", "n": ..., "note": "..."}}`
+  beside `read_through`. Ideas flagged `"needs_tape": true` get tested on the recorder backfill first.
