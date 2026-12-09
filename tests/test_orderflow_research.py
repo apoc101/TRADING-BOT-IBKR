@@ -243,3 +243,14 @@ def test_eod_symbols_priority(tmp_path):
         wl.crawler_sources = orig
     assert fri[:3] == ["ABC", "XYZ", "NEWS1"] and len(fri) > 4000 and "TJX" not in fri
     assert thu == ["NEWS1", "ABC"]
+
+
+def test_pool_export(tmp_path):
+    from tradebot.orderflow import pool
+    d = synth_day(tmp_path, day="2026-12-09")
+    F.write(d)
+    out = pool.export(tmp_path)
+    assert out["live"] == 1
+    f = pd.read_parquet(tmp_path / "pool" / "live" / "2026-12-09.parquet")
+    assert set(f["symbol"]) == {"ABC"} and "depth_imb5" in f and f["date"].iloc[0] == "2026-12-09"   # hot names only
+    assert pool.export(tmp_path)["live"] == 0          # unchanged source: not rewritten

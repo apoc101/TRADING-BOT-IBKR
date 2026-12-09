@@ -114,7 +114,8 @@ def main(argv=None) -> int:
         return cmd_analyse(a.root, a.day)
     if a.cmd == "study":
         from tradebot.orderflow.history_study import run as study
-        print(json.dumps(study(a.root), indent=1))
+        from tradebot.orderflow import pool
+        print(json.dumps({"study": study(a.root), "pool": pool.export(a.root)}, indent=1))
         return 0
     if a.cmd == "backfill":
         from tradebot.orderflow.backfill import main as backfill
