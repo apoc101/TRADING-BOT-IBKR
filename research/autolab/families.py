@@ -1271,6 +1271,38 @@ def s_newsless_reversal(mkt, tier, k):
     return _top_k(-r5, first, mask, k)
 
 
+def _since_last_results(mkt):
+    """[T, N] sessions since the latest results 8-K (item 2.02) known by each close, and how many such filings so
+    far (np.inf / 0 before the first)."""
+    def f():
+        ev = filings_8k(mkt, r"2\.02")
+        T, N = ev.shape
+        since = np.full((T, N), np.inf, dtype="float32"); cnt = np.zeros((T, N), dtype="int16")
+        last = np.full(N, -1); c = np.zeros(N, dtype="int16")
+        for t in range(T):
+            hit = ev[t]
+            last[hit] = t; c[hit] += 1
+            ok = last >= 0
+            since[t, ok] = t - last[ok]; cnt[t] = c
+        return since, cnt
+    return _memo(mkt, "since_2_02", f)
+
+
+def s_earnings_premium(mkt, tier, lead):
+    """About `lead` sessions before the next quarterly results are due (58 - lead sessions after the latest results
+    8-K, for companies with 4+ results filings): buy the next open; hold through the expected report (Frazzini and
+    Lamont's earnings announcement premium)."""
+    since, cnt = _since_last_results(mkt)
+    return (since == 58 - lead) & (cnt >= 4) & tier_mask(mkt, tier)
+
+
+def s_late_results(mkt, tier, late):
+    """A company with 4+ results filings that has filed none for `late` sessions since its last (a regular quarter
+    is about 63): short the next open (late reports often hide trouble)."""
+    since, cnt = _since_last_results(mkt)
+    return (since == late) & (cnt >= 4) & tier_mask(mkt, tier)
+
+
 def s_insider_sell_cluster(mkt, tier, n, window):
     """n+ open-market insider SALE filings (Form 4, excluding 10b5-1 plans) in `window` sessions at a stock that has
     risen 30%+ over 60 sessions; signal the session after the filing that completes the cluster."""
@@ -2218,6 +2250,18 @@ FAMILIES = [
                      "margin account.",
                      -1, {"min_odds": [0.03], "fee_cap": [3.0], "hold": [5, 10], "stop": [None]}, None, (),
                      borrow={"main": 0.15, "small": 0.50}, added="2026-12-09"),
+    Family("earnings_premium_long", "Literature (Frazzini and Lamont 2007): stocks earn a premium in the days before "
+           "scheduled results. Buy the next open about 5 or 10 sessions before the next quarterly report is due "
+           "(estimated from the last results 8-K, companies with 4+ of them); hold 5 or 10 days. Reason: attention "
+           "and buying build into reports; risk: the date estimate is rough. Long-only.",
+           1, {"lead": [5, 10], "hold": [5, 10], "stop": [None]},
+           s_earnings_premium, ("lead",), added="2026-12-09"),
+    Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
+           "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
+           "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
+           "results as 8-Ks. Needs a margin account.",
+           -1, {"late": [80, 100], "hold": [20, 40], "stop": [None]},
+           s_late_results, ("late",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-09"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
