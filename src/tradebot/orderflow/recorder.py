@@ -101,6 +101,7 @@ class Recorder:
         self.hot: dict[str, float] = {}             # symbol -> time it got its slot
         self.depth_direct: set[str] = set()     # names whose Level 2 comes straight from NASDAQ (TotalView), not SMART
         self.depth_refused: set[str] = set()    # NASDAQ direct depth was refused: stay on SMART (no ping-pong)
+        self.depth_venues: dict[str, list[str]] = {}   # from warning 2152: depth venues IBKR serves per name
         self.line_refused: dict[str, float] = {}  # Level 1 refused with 101 (account's lines full): retried each minute
         self.hot_order: list[str] = []
         self.vol_mark: dict[str, float] = {}
@@ -169,6 +170,9 @@ class Recorder:
             if self.store:
                 self.store.event(ns(), sym, "line_refused", "101", str(msg)[:200])
             return
+        if code == 2152 and sym:      # which venues' depth IBKR is serving for this name (e.g. "NASDAQ; IEX")
+            got = str(msg).split("Depth:", 1)[1].split("Top:")[0] if "Depth:" in str(msg) else ""
+            self.depth_venues[sym] = [v.strip() for v in got.split(";") if v.strip()]
         auto = str(self.cfg["hot"].get("depth_exchange", "auto")).lower() == "auto"
         if code == 2152 and sym and auto and sym in self.hot_order[:self.cfg["hot"]["depth"]]:
             need = str(msg).split("Need additional market data permissions - Depth:")
@@ -298,6 +302,9 @@ class Recorder:
             self.added_at[s] = now
             self.subscribed_at = self.subscribed_at or now
             self.store.event(ns(), s, "watch_add", None, self.reasons.get(s))
+            px = getattr(self.contracts[s], "primaryExchange", None)
+            if px:
+                self.store.event(ns(), s, "listing", px)
             self.ib.sleep(0.03)          # stay well under IBKR's 50 messages a second
 
     def unwatch(self, s: str) -> None:
@@ -548,6 +555,7 @@ class Recorder:
               "competing_session": self.competing_since is not None,
               "depth_direct": sorted(self.depth_direct), "depth_slots": self.cfg["hot"]["depth"],
               "line_refused": sorted(self.line_refused),
+              "depth_venues": {h: self.depth_venues.get(h) for h in self.hot_order[:self.cfg["hot"]["depth"]]},
               "rows": dict(self.store.counts) if self.store else {}, "errors": self.errors[-10:]}
         self.root.mkdir(parents=True, exist_ok=True)
         tmp = self.root / ".status.json.tmp"
