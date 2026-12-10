@@ -123,6 +123,17 @@ class Backfill:
                 time.sleep(60)
         raise RuntimeError("Gateway unreachable")
 
+    def wait_gateway(self, until: float, every_s: float = 60.0) -> bool:
+        """IBKR's nightly reset can keep the Gateway offline for 40+ minutes (seen 10 Dec 2026 ~00:10-00:30 New
+        York): keep trying until ``until`` instead of giving up the night. True once connected."""
+        while self.clock() < until:
+            try:
+                self.ensure(tries=1)
+                return True
+            except Exception:
+                time.sleep(every_s)
+        return False
+
     # --- requests -----------------------------------------------------------------------------------------
     def pace(self) -> None:
         wait = self.last_req + float(self.cfg["gap_seconds"]) - self.clock()
@@ -281,7 +292,17 @@ class Backfill:
             prev = self.progress.get(key, {})
             if prev.get("attempts", 0) >= 3:
                 continue
-            rec = self.item(r)
+            if not self.ib.isConnected():
+                log.warning("Gateway offline: waiting for it (until the night's stop)")
+                if not self.wait_gateway(stop_at):
+                    break
+            try:
+                rec = self.item(r)
+            except RuntimeError as e:          # lost the Gateway mid-item: wait for it, retry this name next time
+                log.warning("%s: %s", key, e)
+                if not self.wait_gateway(stop_at):
+                    break
+                continue
             rec["attempts"] = prev.get("attempts", 0) + 1
             self.progress[key] = rec
             self.save()
@@ -315,7 +336,8 @@ def stop_time(now_utc: datetime, stop: str) -> float:
 def eod_symbols(root: Path, day: str, cfg: dict, crawler=None) -> list[str]:
     """Names for the end-of-day 1-minute bars, in priority order:
     1. every name the recorder streamed today (its Level 1 file),
-    2. tickers with crawler news today (``eod_news_max``, default 300),
+    2. tickers with crawler news today (``eod_news_max``, default 300, on Fridays; ``eod_news_max_weeknight``,
+       default 60, Monday-Thursday: on 9 Dec ~385 names took 3.5 hours and left the movers backfill 3),
     3. extra tickers in ``config/orderflow_eod_tickers.txt`` (one a line),
     4. on Fridays only, every crawler ticker note (``config/crawler_tickers.txt``, ~4,400 names): the Friday run lasts
        the weekend, so the whole list fits (2 requests a name at 12 s = about 30 hours).
@@ -346,7 +368,10 @@ def eod_symbols(root: Path, day: str, cfg: dict, crawler=None) -> list[str]:
             from tradebot.crawler.client import Crawler
             cr = Crawler()
         src, _ = wl.crawler_sources(cr, day, pd.Timestamp(f"{day} 00:00", tz=NY).isoformat(), 1.0)
-        add([r[0] for r in (src.get("news") or [])][:int(cfg.get("eod_news_max", 300))])
+        friday = pd.Timestamp(day).weekday() == 4
+        # weeknights: news names capped so the bars don't eat the movers backfill's night (Friday run has the weekend)
+        cap = int(cfg.get("eod_news_max", 300) if friday else cfg.get("eod_news_max_weeknight", 60))
+        add([r[0] for r in (src.get("news") or [])][:cap])
     except Exception:
         pass
     base = Path(__file__).resolve().parents[3]

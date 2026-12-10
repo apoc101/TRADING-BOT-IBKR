@@ -305,3 +305,27 @@ def test_pool_live_l1_all_names_with_reasons(tmp_path):
     r = f.loc[f["symbol"] == "ABC", "reasons"].iloc[0]
     assert r == "gap +34% pm $45.6m; news clinical-trial; scanner TOP_PERC_GAIN"
     assert f["symbol"].nunique() == pd.read_parquet(d / "features.parquet")["symbol"].nunique()   # every name
+
+
+def test_backfill_waits_out_gateway_reset(tmp_path, monkeypatch):
+    monkeypatch.setattr(B.time, "sleep", lambda s: None)
+    now = [0.0]
+
+    class Flaky(FakeHistIB):
+        down = 3                                    # refuses the next 3 connection attempts
+
+        def connect(self, *a, **k):
+            if self.down > 0:
+                self.down -= 1
+                now[0] += 60
+                raise ConnectionRefusedError(111, "refused")
+            super().connect(*a, **k)
+
+    ib = Flaky()
+    bf = B.Backfill(ib, tmp_path, {"max_requests": 50, "gap_seconds": 0}, clock=lambda: now[0])
+    st = bf.run(1e9, [{"date": "2026-12-09", "symbol": "ABC", "close": "10"}])
+    assert st["items"] == 1 and bf.progress["2026-12-09|ABC"]["final"]
+    ib2 = Flaky()
+    ib2.down = 10 ** 6                                # never comes back: stop at the night's end, don't crash
+    bf2 = B.Backfill(ib2, tmp_path / "b", {"max_requests": 50, "gap_seconds": 0}, clock=lambda: now[0])
+    assert bf2.run(now[0] + 600, [{"date": "2026-12-09", "symbol": "ABC", "close": "10"}])["items"] == 0
