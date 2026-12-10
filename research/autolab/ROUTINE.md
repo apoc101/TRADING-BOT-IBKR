@@ -137,6 +137,8 @@ holiday) repeats the first book read of 10 Dec, on top of its usual 2-3 ideas:
    `server/orderflow_pool/live/<date>.parquet` (hot names, Level 2), `server/orderflow_pool/live_l1/<date>.parquet`
    (all streamed names, Level 1 + watch reasons), new `server/orderflow_pool/backfill/` files and
    `server/backfill_status.json`. If the newest session's files are missing, say so and use what exists.
+   Read `research/autolab/tape/data_gaps.json` (sessions with missing recorder data, e.g. 10 Dec: nothing before
+   12:06 NY) and state every gap in the summary; leave gapped hours out of the signals they affect.
 2. Run `python3 -I research/autolab/tape/book_read.py --since 2026-12-09` (all live sessions so far, pooled, Level 1
    and Level 2 together, reads judged by date, net of half the spread each way). Note what changed since the
    previous read: leads that strengthened, faded or flipped.

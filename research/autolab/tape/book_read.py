@@ -207,6 +207,10 @@ def main():
                 for sig in ["l1_imb", "ofi_norm"] if sig in l1}
     OUT.mkdir(parents=True, exist_ok=True)
     p = OUT / f"book_read_{days[-1]}.json"
+    gp = Path(__file__).with_name("data_gaps.json")
+    if gp.exists():
+        gaps = json.loads(gp.read_text())
+        summary["data_gaps"] = {d: g for d, g in gaps.items() if d in set(map(str, summary.get("dates", [])))} or gaps
     p.write_text(json.dumps(summary, indent=1, default=float))
     print(json.dumps(summary, indent=1, default=float)[:6000])
 
