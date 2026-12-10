@@ -1,6 +1,6 @@
 ## News lab: what prices did after each kind of news
 
-10559 of 10918 stored signals measured over 5 day(s) from 2026-12-03; 4116 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+10559 of 11938 stored signals measured over 5 day(s) from 2026-12-03; 4116 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 

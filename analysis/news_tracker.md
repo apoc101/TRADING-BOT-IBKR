@@ -11,7 +11,7 @@ Descriptive only: the news history starts 29 Apr 2026, inside the research loop'
 | filing/other news | 76,340 | 6,778 | +0.04% | -0.06% | -0.07% | -0.54% | 46% |
 | earnings | 25,225 | 5,548 | -0.03% | -0.11% | -0.10% | -0.64% | 45% |
 | contract/deal | 20,033 | 3,851 | +0.23% | +0.09% | -0.14% | -0.66% | 46% |
-| m&a | 8,349 | 2,768 | +0.28% | -0.03% | -0.24% | -1.06% | 45% |
+| m&a | 8,349 | 2,768 | +0.28% | -0.03% | -0.25% | -1.06% | 45% |
 | analyst up | 8,078 | 2,651 | +0.67% | +0.67% | -0.04% | -0.23% | 48% |
 | ai/tech theme | 7,237 | 1,633 | +0.21% | -0.07% | -0.16% | -0.96% | 45% |
 | fda/clinical | 5,568 | 1,730 | +0.07% | -0.27% | -0.25% | -0.95% | 45% |
@@ -37,11 +37,11 @@ Descriptive only: the news history starts 29 Apr 2026, inside the research loop'
 | ai/tech theme | traded_value | under $3m/day | x_d5 | 1328 | -4.28% | -4.16% | -0.96% |
 | ai/tech theme | own_history | big movers before (5%+) | x_d5 | 741 | -4.34% | -4.11% | -0.96% |
 | offering | own_history | big movers before (5%+) | x_d5 | 464 | -5.14% | -4.83% | -1.69% |
-| contract/deal | price | under $5 | x_d5 | 2917 | -3.34% | -3.28% | -0.66% |
+| contract/deal | price | under $5 | x_d5 | 2918 | -3.34% | -3.28% | -0.66% |
 | offering | traded_value | under $3m/day | x_d5 | 1154 | -4.42% | -4.32% | -1.73% |
-| contract/deal | size | under $300m | x_d5 | 2634 | -3.40% | -3.33% | -0.77% |
-| contract/deal | own_history | big movers before (5%+) | x_d5 | 1706 | -3.16% | -3.03% | -0.66% |
+| contract/deal | size | under $300m | x_d5 | 2635 | -3.40% | -3.33% | -0.77% |
+| contract/deal | own_history | big movers before (5%+) | x_d5 | 1707 | -3.16% | -3.03% | -0.66% |
 | m&a | price | under $5 | x_d5 | 1178 | -3.57% | -3.43% | -1.06% |
 | offering | run_up_20d | down 15%+ | x_d5 | 646 | -4.43% | -4.08% | -1.73% |
 | fda/clinical | price | under $5 | x_d5 | 1489 | -3.30% | -3.21% | -0.95% |
-| contract/deal | traded_value | under $3m/day | x_d5 | 3365 | -2.92% | -2.86% | -0.65% |
+| contract/deal | traded_value | under $3m/day | x_d5 | 3366 | -2.92% | -2.86% | -0.65% |
