@@ -1,0 +1,38 @@
+# Opens or closes a "server" GitHub issue for a server health problem (GitHub emails the repo owner on a new issue).
+# Started by the dashboard Worker's 5-minute health check (dashboard/worker/worker.js serverHealth); can be run by hand.
+name: Server alert
+on:
+  workflow_dispatch:
+    inputs:
+      action: { description: "open or close", required: true, default: open }
+      key: { description: "problem key, e.g. server_silent", required: true }
+      message: { description: "what is wrong", required: false, default: "" }
+permissions:
+  issues: write
+concurrency: { group: server-alert, cancel-in-progress: false }
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Open or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ACTION: ${{ inputs.action }}
+          KEY: ${{ inputs.key }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          title="Server alert: $KEY"
+          num=$(gh api "repos/$REPO/issues?state=open&labels=server&per_page=100" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          now=$(TZ=Europe/London date '+%H:%M %d %b (UK)')
+          if [ "$ACTION" = open ]; then
+            if [ -n "$num" ]; then echo "already open: #$num"; exit 0; fi
+            body=$(printf '%s\n\nRaised %s by the dashboard health check (every 5 minutes). It closes itself when the check passes again.\n\nServer status: paper-log branch, folder server/ (status.json, orderflow_status.json, gateway_log.txt, deploys.txt).' "$MESSAGE" "$now")
+            gh api "repos/$REPO/issues" -f title="$title" -f body="$body" -f "labels[]=server" --jq '.html_url'
+          else
+            [ -z "$num" ] && { echo "nothing open for $KEY"; exit 0; }
+            gh api "repos/$REPO/issues/$num/comments" -f body="Cleared at $now: the check passes again." >/dev/null
+            gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed --jq '.state'
+          fi

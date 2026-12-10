@@ -47,6 +47,11 @@ export default {
     // The after-close cron starts the post-day analyst instead (docs/post-day-analysis.md).
     const t = new Date(event.scheduledTime);
     const analyst = t.getUTCMinutes() === 20 && [20, 21].includes(t.getUTCHours());   // the "20 20,21" cron in wrangler.toml
+    if (event.cron.startsWith("1,6,11,")) {
+      // every 5 minutes, all week: the server health check; the trader only on its old :01/:16/:31/:46 slots
+      ctx.waitUntil(serverHealth(env, event.scheduledTime));
+      if (![1, 16, 31, 46].includes(t.getUTCMinutes())) return;
+    }
     if (!analyst && !inTradingWindow(event.scheduledTime)) {
       console.log(`skip paper-trader.yml (${event.cron}): outside 09:00-16:00 New York`);
       return;
@@ -56,6 +61,81 @@ export default {
 };
 
 const REPO = "apoc101/TRADING-BOT-IBKR";
+
+// ---- server health (James, 10 Dec 2026: the IB Gateway was down from midnight New York into the afternoon and
+// nobody noticed). The server's watcher pushes a snapshot to KV "ibkr" at least every 3 min in US hours, 10 min while
+// the recorder records, 30 min otherwise; it can only push while the Gateway answers. So a stale snapshot means the
+// Gateway, the watcher or the whole server is down; the snapshot's recorder part says whether the recorder streams.
+// A problem that lasts 10+ minutes opens a GitHub issue (GitHub emails James) through the "Server alert" workflow;
+// the issue is closed with a note when it clears. The server restarts a dead Gateway itself after 20 minutes
+// (deploy/server/sync.sh), so most alerts should clear on their own soon after.
+function nyClock(ms) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false,
+    weekday: "short", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return { weekday: p.weekday, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
+}
+
+export function healthFindings(snap, now) {
+  const ny = nyClock(now);
+  const weekday = !["Sat", "Sun"].includes(ny.weekday);
+  const recording = weekday && ny.min >= 4 * 60 + 10 && ny.min < 20 * 60;       // recorder hours, 10 min grace
+  const reset = ny.min >= 23 * 60 + 40 || ny.min < 75;                        // IBKR's nightly Gateway reset
+  const out = {};
+  const at = snap && Date.parse(snap.at);
+  const age = at ? Math.round((now - at) / 60000) : null;
+  const limit = recording ? 20 : reset ? 90 : 50;
+  if (age === null || age > limit) {
+    out.server_silent = `The trading server has not reported for ${age ?? "?"} minutes, so IB Gateway, the watcher or `
+      + "the server itself is down. The server restarts a dead Gateway by itself after 20 minutes; if this stays open, "
+      + "it needs a look.";
+    return out;
+  }
+  const r = snap.recorder;
+  if (recording && r) {
+    const tick = r.last_tick_age_s ?? 0;
+    if (r.state !== "recording" || r.connected === false || tick > 900)
+      out.recorder_down = `The order-flow recorder is not recording (state ${r.state}, connected ${r.connected}, `
+        + `last tick ${Math.round(tick / 60)} min ago) during its 04:00-20:00 New York hours.`;
+    if (r.competing_session)
+      out.competing_session = "A live IBKR login (TWS, IBKR Mobile or the IBKR website) is taking the market data, "
+        + "so the recorder gets nothing. Log out of it (click Log out on the website).";
+  }
+  return out;
+}
+
+async function serverHealth(env, now) {
+  try {
+    const snap = JSON.parse((await env.DATA.get("ibkr")) || "null");
+    const found = healthFindings(snap, now);
+    const state = JSON.parse((await env.DATA.get("health")) || "{}");
+    let changed = false;
+    for (const [key, msg] of Object.entries(found)) {
+      const s = state[key] || (changed = true, state[key] = { since: now, issued: false });
+      if (!s.issued && now - s.since >= 9 * 60 * 1000) {          // held for two checks
+        if (await alertWorkflow(env, "open", key, msg)) { s.issued = true; changed = true; }
+      }
+    }
+    for (const key of Object.keys(state)) {
+      if (found[key]) continue;
+      if (!state[key].issued || (await alertWorkflow(env, "close", key, ""))) { delete state[key]; changed = true; }
+    }
+    if (changed) await env.DATA.put("health", JSON.stringify(state));     // KV writes only on a change
+  } catch (e) {
+    console.log(`server health check failed: ${e}`);
+  }
+}
+
+async function alertWorkflow(env, action, key, message) {
+  if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${action} ${key} not sent`); return false; }
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/server-alert.yml/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json", "Content-Type": "application/json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-health" },
+    body: JSON.stringify({ ref: "main", inputs: { action, key, message: message.slice(0, 900) } }),
+  });
+  console.log(`server alert ${action} ${key}: HTTP ${r.status}`);
+  return r.ok;
+}
 
 async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${workflow} not started`); return; }
