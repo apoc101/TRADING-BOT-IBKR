@@ -1102,8 +1102,9 @@ def sec_forms(mkt, pattern, subject_only=True, drop_holder_names=False):
         if drop_holder_names:
             x = x[~x.company.astype(str).str.upper().str.contains(_HOLDER_NAME, regex=True)]
         x = x.assign(date=pd.to_datetime(x.filed_date), cik=pd.to_numeric(x.cik, errors="coerce")).dropna(subset=["cik"])
-        x = x.sort_values("date")
+        x = x.assign(date=x.date.astype("datetime64[ns]")).sort_values("date")
         obs = _cik_ticker_obs()
+        obs = obs.assign(date=obs.date.astype("datetime64[ns]"))
         m = pd.merge_asof(x, obs.rename(columns={"ticker": "pit"}), on="date", by="cik", direction="nearest",
                           tolerance=pd.Timedelta(days=730))
         m["sym"] = m.pit.where(m.pit.notna(), m.ticker)
@@ -1508,6 +1509,32 @@ def s_crash_reclaim(mkt, tier, fall):
         vol_ok = np.nan_to_num(vol_ratio(mkt)) >= 1.5
     ev = (above & prior_below & deep).to_numpy() & vol_ok
     return ev & tier_mask(mkt, tier)
+
+
+def _first_day(mkt):
+    fin = np.isfinite(mkt.c)
+    first = np.where(fin.any(0), fin.argmax(0), mkt.T)
+    first = np.where(first < 300, mkt.T, first)          # listed before the panel's first year: age unknown
+    return first
+
+
+def s_quiet_period(mkt, tier, day):
+    """Session `day` after a stock's first trading day (IPO), ahead of the 25-day research quiet period's end, when
+    the underwriters' analysts start coverage, nearly always with buy ratings: buy the next open (Bradley, Jordan
+    and Ritter 2003)."""
+    first = _first_day(mkt)
+    t = np.arange(mkt.T)[:, None]
+    return (t - first[None, :] == day) & tier_mask(mkt, tier)
+
+
+def s_s8_young(mkt, tier):
+    """A Form S-8 (registration of employee plan shares) at a company that started trading 20-250 sessions ago,
+    known the session after filing: short the next open (staff and early holders gain freely saleable stock)."""
+    ev = sec_forms(mkt, r"^S-8$")
+    first = _first_day(mkt)
+    t = np.arange(mkt.T)[:, None]
+    age = t - first[None, :]
+    return ev & (age >= 20) & (age <= 250) & tier_mask(mkt, tier)
 
 
 def s_low_vol(mkt, tier, k):
@@ -2729,6 +2756,17 @@ FAMILIES = [
            "Long-only.",
            1, {"fall": [0.5, 0.7], "hold": [20, 60], "stop": [None]},
            s_crash_reclaim, ("fall",), added="2026-12-10"),
+    Family("quiet_period_long", "Web research (Bradley, Jordan and Ritter 2003, IPO quiet period). Buy a newly listed "
+           "stock at its 18th or 21st session, just before the 25-day quiet period ends and the underwriters' analysts "
+           "start coverage; hold 5 or 10 days. Reason: initiations are nearly always buy ratings and move the stock; "
+           "risk: widely known. Long-only.",
+           1, {"day": [18, 21], "hold": [5, 10], "stop": [None]},
+           s_quiet_period, ("day",), added="2026-12-10"),
+    Family("s8_young_short", "Crawler project's SEC form history. Short the next open after a Form S-8 (employee plan "
+           "shares registered) at a company listed 20-250 sessions; hold 10 or 20 days. Reason: staff and early holders "
+           "get freely saleable stock; risk: hot young names squeeze. Needs a margin account.",
+           -1, {"hold": [10, 20], "stop": [None]},
+           s_s8_young, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-10"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
