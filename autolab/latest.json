@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 230,
-  "loop_variants": 2215
+  "loop_ideas": 234,
+  "loop_variants": 2231
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,36 +20,36 @@
  },
  "round": [
   {
-   "family": "overnight_momentum_long",
+   "family": "long_term_reversal_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1592,
-   "oos_net": -0.0137020580781501,
+   "oos_trades": 543,
+   "oos_net": 0.025857236082337854,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "long_term_reversal_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 771,
+   "oos_net": 0.010409253937683776,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "price_cross_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 45,
+   "oos_net": -0.025896842939430575,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "overnight_momentum_long",
+   "family": "price_cross_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1382,
-   "oos_net": -0.004404443148647162,
+   "oos_trades": 154,
+   "oos_net": -0.016176289314503777,
    "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "smooth_momentum_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 599,
-   "oos_net": 0.015591611120095696,
-   "failed_at": "could be luck (deflated Sharpe)"
-  },
-  {
-   "family": "smooth_momentum_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 698,
-   "oos_net": 0.018855101252171776,
-   "failed_at": "could be luck (deflated Sharpe)"
   }
  ],
  "proposals": [
