@@ -330,9 +330,13 @@ def eod_symbols(root: Path, day: str, cfg: dict, crawler=None) -> list[str]:
                 syms.append(x)
     seen: set[str] = set()
     try:
-        from tradebot.orderflow.features import load
-        l1 = load(root / day, "l1")
-        add(sorted(set(l1["symbol"].dropna())) if len(l1) else [])
+        import pyarrow.parquet as pq   # the symbol column only: a full day's Level 1 is over a million rows
+        d = root / day
+        files = ([d / "l1.parquet"] if (d / "l1.parquet").exists() else []) + sorted((d / "l1").glob("part-*.parquet"))
+        names: set[str] = set()
+        for f in files:
+            names |= set(pq.read_table(f, columns=["symbol"]).column("symbol").to_pylist())
+        add(sorted(n for n in names if n))
     except Exception:
         pass
     try:
@@ -374,16 +378,26 @@ def main(root: str, cfg: dict | None = None, limit: int | None = None) -> dict:
             ["date", "symbol", "pick", "gap", "gap_rank", "rank"]].to_csv(bf.hist / "picks.csv", index=False)
     except Exception as e:
         log.warning("picks.csv: %s", e)
+    def phase(name: str, **kw) -> None:   # progress marker so a failed night shows where it stopped
+        bf.hist.mkdir(parents=True, exist_ok=True)
+        (bf.hist / "status.json").write_text(json.dumps(
+            {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "running": True, "phase": name,
+             "queue": len(queue), "finished": sum(1 for v in bf.progress.values() if v.get("final")), **kw},
+            indent=1, default=str))
+    phase("connecting")
     bf.ensure()
     try:
         eod = None
         if cfg.get("eod", True):
             day = pd.Timestamp.now(tz=NY).strftime("%Y-%m-%d")
             try:
-                eod = bf.eod(day, eod_symbols(Path(root), day, cfg),
+                syms = eod_symbols(Path(root), day, cfg)
+                phase("eod", eod_names=len(syms))
+                eod = bf.eod(day, syms,
                              stop_time(datetime.now(timezone.utc), cfg["stop"]))
             except Exception as e:
                 eod = {"error": f"{type(e).__name__}: {e}"}
+        phase("movers", eod=eod)
         st = bf.run(stop_time(datetime.now(timezone.utc), cfg["stop"]), queue)
         st["eod"] = eod
     finally:

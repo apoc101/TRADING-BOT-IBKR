@@ -13,4 +13,4 @@ Environment=ORDERFLOW_PORT=4002
 ExecStart=/srv/tradebot/bot/.venv/bin/python -m tradebot.orderflow.run backfill
 TimeoutStartSec=60h
 Nice=10
-MemoryMax=1G
+MemoryMax=2G

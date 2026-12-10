@@ -91,6 +91,19 @@ for f in status.json backup.json; do
   [ -f "$OF/$f" ] && install -o tradebot -m 644 "$OF/$f" "$D/orderflow_$f"
 done
 [ -f "$OF/history/status.json" ] && install -o tradebot -m 644 "$OF/history/status.json" "$D/backfill_status.json"
+# a backfill that failed in the night gets one retry (21:00-03:00 New York), so one bad start doesn't lose the night
+if systemctl is-failed -q tradebot-orderflow-backfill 2>/dev/null; then
+  t=$(now_ny); night=$(TZ=America/New_York date -d "-4 hours" +%F)
+  if { [ "$t" -ge 2100 ] || [ "$t" -lt 300 ]; } && [ "$(cat "$STATE/backfill_retry" 2>/dev/null)" != "$night" ]; then
+    echo "$night" > "$STATE/backfill_retry"
+    systemctl reset-failed tradebot-orderflow-backfill && systemctl start --no-block tradebot-orderflow-backfill \
+      && echo "$(date -u +%FT%TZ) backfill restarted after a failure" >> "$STATE/history.log"
+  fi
+fi
+# the backfill's own log (last run): start, phases, errors, exit status, so a failed night can be diagnosed remotely
+{ systemctl show tradebot-orderflow-backfill -p ActiveState -p Result -p ExecMainStatus -p ExecMainExitTimestamp 2>/dev/null
+  journalctl -u tradebot-orderflow-backfill --since "-30 hours" --no-pager -q -o short-iso 2>/dev/null | tail -80
+} > /tmp/backfill_log.txt; install -o tradebot -m 644 /tmp/backfill_log.txt "$D/backfill_log.txt"
 [ -f "$OF/history/study.md" ] && install -o tradebot -m 644 "$OF/history/study.md" "$D/backfill_study.md"
 [ -f "$OF/history/study.json" ] && install -o tradebot -m 644 "$OF/history/study.json" "$D/backfill_study.json"
 # research files the cloud research loop reads from paper-log: build the backfill study once if missing, then export

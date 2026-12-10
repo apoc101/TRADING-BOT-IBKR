@@ -94,7 +94,7 @@ def _fee(c):
     return v if v is not None else getattr(c, "commission", None)
 
 
-def fills_part(ib) -> list[dict]:
+def fills_part(ib, now: datetime | None = None) -> list[dict]:
     out = []
     for f in ib.fills():
         e, c = f.execution, f.commissionReport
@@ -103,7 +103,7 @@ def fills_part(ib) -> list[dict]:
                     "symbol": f.contract.symbol, "side": "buy" if e.side == "BOT" else "sell",
                     "qty": _f(e.shares), "price": _f(e.price), "client": e.clientId, "order": e.permId or e.orderId,
                     "commission": _f(_fee(c)), "exec_id": e.execId})
-    today = datetime.now(NY).date().isoformat()
+    today = (now or datetime.now(timezone.utc)).astimezone(NY).date().isoformat()
     out = [x for x in out if x["time"][:10] >= today or not x["time"][:4].isdigit()]
     return sorted(out, key=lambda r: r["time"], reverse=True)
 
@@ -188,7 +188,7 @@ def recorder_part(root: Path | None, now: datetime) -> dict | None:
 def snapshot(ib, account: str, state: Path, now: datetime | None = None, recorder_root: Path | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     return {"at": now.isoformat(timespec="seconds"), "connected": ib.isConnected(), "account": account_part(ib, account),
-            "positions": positions_part(ib, account), "orders": orders_part(ib), "fills": fills_part(ib),
+            "positions": positions_part(ib, account), "orders": orders_part(ib), "fills": fills_part(ib, now),
             "bot": bot_part(state, now), "us_hours": us_hours(now), "recorder": recorder_part(recorder_root, now)}
 
 
