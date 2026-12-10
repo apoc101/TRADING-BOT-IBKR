@@ -1409,6 +1409,34 @@ def s_smooth_momentum(mkt, tier, k):
     return _top_k(pos, first, top, k)
 
 
+def s_long_term_reversal(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the worst return from 60 to 12 months back (1,260 to 252
+    sessions), among stocks with five years of history that are not still falling (last 12 months positive)
+    (De Bondt and Thaler 1985: long-horizon losers overshoot and recover)."""
+    c = mkt.df["close"]
+    lt = (c.shift(252) / c.shift(1260) - 1).to_numpy("float64")
+    r12 = (c / c.shift(252) - 1).to_numpy("float64")
+    mo = mkt.dates.to_period("M").to_numpy()
+    first = np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+    ok = tier_mask(mkt, tier) & np.isfinite(lt) & (np.nan_to_num(r12) > 0)
+    return _top_k(-lt, first, ok, k)
+
+
+def s_price_cross(mkt, tier, level):
+    """The first raw close at or above `level` dollars after 120 sessions all below it, on 2x+ normal volume, with no
+    split in those 120 sessions (raw/adjusted ratio steady): buy the next open (crossing $5/$10 makes a stock
+    eligible for margin, many funds and screens, so new buyers arrive)."""
+    rcl = pd.DataFrame(mkt.rc)
+    below = (rcl < level).astype("float32").where(rcl.notna())
+    prior_below = below.shift(1).rolling(120, min_periods=115).min().to_numpy("float64") == 1
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ratio = pd.DataFrame(mkt.rc / mkt.c)
+    steady = (ratio.rolling(121, min_periods=115).max() / ratio.rolling(121, min_periods=115).min()).to_numpy("float64") < 1.05
+    with np.errstate(invalid="ignore"):
+        cross = (np.nan_to_num(mkt.rc) >= level) & prior_below & steady & (np.nan_to_num(vol_ratio(mkt)) >= 2)
+    return cross & tier_mask(mkt, tier)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2593,6 +2621,18 @@ FAMILIES = [
            "crashes in sharp rebounds. Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_smooth_momentum, ("k",), added="2026-12-10"),
+    Family("long_term_reversal_long", "Web research (De Bondt and Thaler 1985, long-term reversal). Each month buy the "
+           "10 or 30 stocks with the worst return from 5 years to 1 year ago that have turned up over the last year; "
+           "hold 20 or 60 days. Reason: multi-year losers overshoot and mean-revert once the selling ends; risk: value "
+           "traps and delisting. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 60], "stop": [None]},
+           s_long_term_reversal, ("k",), added="2026-12-10"),
+    Family("price_cross_long", "Market-structure idea. Buy the next open after a stock's first close at or above $5 or "
+           "$10 in 120 sessions (no split in that span) on 2x+ volume; hold 10 or 20 days. Reason: crossing $5/$10 opens "
+           "the stock to margin lending, funds with price floors and screens, bringing new buyers; risk: the move that "
+           "got it there fades. Long-only.",
+           1, {"level": [5.0, 10.0], "hold": [10, 20], "stop": [None]},
+           s_price_cross, ("level",), added="2026-12-10"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
