@@ -1312,6 +1312,22 @@ def s_ipo_followon(mkt, tier):
     return ev & young & tier_mask(mkt, tier)
 
 
+def s_shelf_takedown_absorbed(mkt, tier, min_ret):
+    """A shelf takedown prospectus (424B5) at a company that has traded for 120+ sessions, on a filing day the stock
+    still closed at or above `min_ret` (the new supply was absorbed): buy the next open (demand that soaks up an
+    offering without a price hit tends to keep going)."""
+    ev = sec_forms(mkt, r"424B5")
+    c = mkt.c
+    traded = np.zeros_like(ev)
+    traded[121:] = np.isfinite(c[:-121])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r1 = np.full_like(c, np.nan)
+        r1[1:] = c[1:] / c[:-1] - 1
+    fd = np.full_like(c, np.nan)
+    fd[1:] = r1[:-1]
+    return ev & traded & (fd >= min_ret) & tier_mask(mkt, tier)
+
+
 def s_ipo_first_results(mkt, tier):
     """The first results 8-K (item 2.02) within 150 sessions of the company's IPO prospectus (first Form 424B4 in
     the crawler project's SEC form history), on a day the stock closes up: buy the next open (newly listed firms'
@@ -2504,6 +2520,12 @@ FAMILIES = [
            "hot young stocks squeeze. Needs a margin account.",
            -1, {"hold": [20, 40], "stop": [None]},
            s_ipo_followon, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-10"),
+    Family("shelf_takedown_absorbed_long", "Crawler project's SEC form history. Buy the next open after a shelf "
+           "takedown (424B5) at a seasoned company whose stock closed flat-or-up (0% or +2%) on the filing day; hold 10 "
+           "or 20 days. Reason: an offering absorbed without a price hit shows real demand, and the overhang is gone "
+           "once it prices; risk: at-the-market programs keep selling. Long-only.",
+           1, {"min_ret": [0.0, 0.02], "hold": [10, 20], "stop": [None]},
+           s_shelf_takedown_absorbed, ("min_ret",), added="2026-12-10"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
