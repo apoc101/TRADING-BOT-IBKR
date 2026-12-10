@@ -1376,6 +1376,39 @@ def s_high52_proximity(mkt, tier, k):
     return _top_k(score, first, tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def _week_firsts(mkt):
+    wk = mkt.dates.to_period("W").to_numpy()
+    return np.flatnonzero(np.r_[True, wk[1:] != wk[:-1]])
+
+
+def s_overnight_momentum(mkt, tier, k):
+    """Each week's first session: buy the k stocks with the largest summed overnight returns (prior close to open,
+    log) over the last 20 sessions, with 18+ valid nights (Lou, Polk and Skouras 2019: overnight returns persist,
+    driven by clienteles who buy at the open)."""
+    with np.errstate(invalid="ignore", divide="ignore"):
+        on = np.log(mkt.o / prev_close(mkt))
+    df = pd.DataFrame(on)
+    score = df.rolling(20, min_periods=18).sum().to_numpy("float64")
+    ok = tier_mask(mkt, tier) & np.isfinite(score) & (np.abs(np.nan_to_num(score)) < 1.0)
+    return _top_k(score, _week_firsts(mkt), ok, k)
+
+
+def s_smooth_momentum(mkt, tier, k):
+    """Each month's first session: among the 100 stocks with the best 12-1 month return (252 to 21 sessions back),
+    buy the k whose gain came in the most small steps (highest share of up days over that span) (Da, Gurun and
+    Warachka 2014, 'frog in the pan': gradual news is under-reacted to)."""
+    c = mkt.df["close"]
+    r = c.pct_change()
+    mom = (c.shift(21) / c.shift(252) - 1).to_numpy("float64")
+    up = (r > 0).astype("float32").where(r.notna())
+    pos = up.shift(21).rolling(231, min_periods=200).mean().to_numpy("float64")
+    mo = mkt.dates.to_period("M").to_numpy()
+    first = np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+    base = tier_mask(mkt, tier) & np.isfinite(mom) & np.isfinite(pos) & (np.nan_to_num(mom) > 0)
+    top = _top_k(mom, first, base, 100)
+    return _top_k(pos, first, top, k)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2548,6 +2581,18 @@ FAMILIES = [
            "once it prices; risk: at-the-market programs keep selling. Long-only.",
            1, {"min_ret": [0.0, 0.02], "hold": [10, 20], "stop": [None]},
            s_shelf_takedown_absorbed, ("min_ret",), added="2026-12-10"),
+    Family("overnight_momentum_long", "Web research (Lou, Polk and Skouras 2019, 'A tug of war'). Each week buy the "
+           "10 or 30 stocks with the biggest summed overnight (close-to-open) gains over the last 20 sessions; hold 5 or "
+           "20 days. Reason: overnight returns persist because the same clienteles keep buying at the open; risk: the "
+           "intraday leg reverses and eats it. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 20], "stop": [None]},
+           s_overnight_momentum, ("k",), added="2026-12-10"),
+    Family("smooth_momentum_long", "Web research (Da, Gurun and Warachka 2014, 'frog in the pan'). Each month, among "
+           "the 100 best 12-1 month performers, buy the 10 or 30 with the highest share of up days; hold 20 or 40 days. "
+           "Reason: gains made in many small steps go unnoticed and keep going, unlike jumpy ones; risk: momentum "
+           "crashes in sharp rebounds. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_smooth_momentum, ("k",), added="2026-12-10"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
