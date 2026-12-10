@@ -25,6 +25,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | bear_rally_fade_short | small | 2026-12-07 | -1.21% | 0 | n/a | 0 | - | - |
 | borrow_squeeze_long | main | 2026-12-09 | -0.61% | 0 | n/a | 0 | - | - |
 | borrow_squeeze_long | small | 2026-12-09 | -3.30% | 0 | n/a | 0 | - | - |
+| breadth_thrust_long | main | 2026-12-10 | -0.15% | 0 | n/a | 0 | - | - |
+| breadth_thrust_long | small | 2026-12-10 | +0.12% | 0 | n/a | 0 | - | - |
 | buyback_shrink_long | main | 2026-12-05 | -0.33% | 0 | n/a | 0 | - | - |
 | catalyst_8k_long | main | 2026-12-06 | -2.62% | 0 | n/a | 0 | - | - |
 | catalyst_8k_long | small | 2026-12-06 | +0.30% | 0 | n/a | 0 | - | - |
@@ -41,6 +43,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | crash_odds_short | small | 2026-12-05 | +3.91% | 1 | -37.75% | 0 | - | - |
 | crash_odds_short_v2 | main | 2026-12-06 | +5.76% | 0 | n/a | 0 | - | - |
 | crash_odds_short_v2 | small | 2026-12-05 | +3.24% | 0 | n/a | 0 | - | - |
+| crash_reclaim_long | main | 2026-12-10 | +0.57% | 0 | n/a | 0 | - | - |
+| crash_reclaim_long | small | 2026-12-10 | -2.54% | 0 | n/a | 0 | - | - |
 | deadcat_short | main | 2026-12-04 | -0.61% | 0 | n/a | 0 | VSXY | - |
 | default_short | main | 2026-12-07 | -0.77% | 0 | n/a | 0 | - | - |
 | default_short | small | 2026-12-07 | +0.49% | 0 | n/a | 0 | - | - |
@@ -52,6 +56,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | despac_short | small | 2026-12-07 | -8.46% | 0 | n/a | 0 | - | - |
 | dilution_short | main | 2026-12-05 | -1.53% | 0 | n/a | 0 | - | - |
 | dilution_short | small | 2026-12-05 | -0.78% | 0 | n/a | 0 | - | - |
+| dividend_initiation_long | main | 2026-12-10 | +0.66% | 0 | n/a | 0 | - | - |
+| dividend_initiation_long | small | 2026-12-10 | -0.44% | 0 | n/a | 0 | - | - |
 | dtc_short | main | 2026-12-06 | -0.51% | 0 | n/a | 0 | - | - |
 | dtc_short | small | 2026-12-06 | -1.74% | 0 | n/a | 0 | - | - |
 | earn_gapdown_rebound_long | main | 2026-12-06 | -0.74% | 0 | n/a | 0 | - | - |
@@ -217,6 +223,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | theme_laggard_long | small | 2026-12-06 | -0.98% | 0 | n/a | 0 | - | - |
 | turn_of_month_momentum_long | main | 2026-12-08 | +0.72% | 0 | n/a | 0 | AMPL, APPN, AZTA, BRBR, BRZE, CDNA, CHYM, DOCU | - |
 | turn_of_month_momentum_long | small | 2026-12-08 | +0.82% | 0 | n/a | 0 | AII, BLKB, BMBL, CARL, CLMB, CRCT, EDHL, EFOR | - |
+| up_streak_long | main | 2026-12-10 | -0.71% | 0 | n/a | 0 | - | - |
+| up_streak_long | small | 2026-12-10 | -1.42% | 0 | n/a | 0 | - | - |
 | upsized_ipo_long | main | 2026-12-09 | -2.35% | 0 | n/a | 0 | - | - |
 | upsized_ipo_long | small | 2026-12-09 | -1.85% | 0 | n/a | 0 | - | - |
 | volume_quiet_long | main | 2026-12-05 | +0.39% | 0 | n/a | 0 | LNG, ALH, CNI, CRL, GDDY, HOG, LB, LULU | - |

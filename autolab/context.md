@@ -140,6 +140,14 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | long_term_reversal_long@small | 0 | 2.4 |
 | price_cross_long@main | 0 | 0.1 |
 | price_cross_long@small | 0 | 0.6 |
+| dividend_initiation_long@main | 2 | 0.4 |
+| dividend_initiation_long@small | 0 | 0.2 |
+| breadth_thrust_long@main | 0 | 0.0 |
+| breadth_thrust_long@small | 0 | 0.0 |
+| up_streak_long@main | 12 | 17.5 |
+| up_streak_long@small | 4 | 9.1 |
+| crash_reclaim_long@main | 0 | 1.4 |
+| crash_reclaim_long@small | 0 | 0.5 |
 | high52_proximity_long@main | 10 | 10.3 |
 | high52_proximity_long@small | 10 | 10.3 |
 | newsless_reversal_long@main | 10 | 10.3 |
@@ -201,7 +209,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
   - PIPELINE: Overseer alert: Only 0 of 26 passes ran today (0%)
-- Crawler news, 2026-12-08, 2026-12-09, 2026-12-10: news 3171, other news 690, sec-8k 479, insider sell 341, sec-6k 272, mover 10% 235, legal 212, 8-K 7.01 162, 8-K 8.01 143, insider buy 126, offering 116, 8-K 5.02 112
+- Crawler news, 2026-12-08, 2026-12-09, 2026-12-10: news 3406, other news 743, sec-8k 490, insider sell 352, mover 10% 284, sec-6k 283, legal 276, volatility pause 201, 8-K 7.01 170, 8-K 8.01 146, mover 25% 139, insider buy 136
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)
