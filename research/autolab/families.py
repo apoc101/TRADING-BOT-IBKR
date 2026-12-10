@@ -1285,6 +1285,33 @@ def s_agreement_termination(mkt, tier):
     return filings_8k(mkt, r"^(?!.*1\.01).*1\.02") & tier_mask(mkt, tier)
 
 
+def s_pre_holiday(mkt, tier, k):
+    """Buy the k least-traded stocks in the tier at the open of the last session before a US market holiday (the next
+    session is more than one business day away). The signal sits on the session before, known at its close, so the
+    entry is the pre-holiday session's open (Ariel 1990: pre-holiday returns are several times normal, most in small
+    stocks)."""
+    d = mkt.dates.values.astype("datetime64[D]")
+    nxt = np.r_[d[1:], d[-1] + 7]
+    pre = np.busday_count(d, nxt) > 1                 # t is the last session before a holiday
+    sig_rows = np.flatnonzero(pre) - 1                # signal the session before, enter the pre-holiday open
+    sig_rows = sig_rows[sig_rows >= 0]
+    dv = mkt.dollar_vol.to_numpy("float64")
+    return _top_k(-dv, sig_rows, tier_mask(mkt, tier) & np.isfinite(dv), k)
+
+
+def s_ipo_followon(mkt, tier):
+    """A new share registration (S-1 or F-1 original) at a company that started trading within the previous 120
+    sessions: an early follow-on or resale shelf after the IPO. Short the session after it is known (new supply
+    arrives before the float has settled)."""
+    ev = sec_forms(mkt, r"S-1|F-1")
+    c = mkt.c
+    fin = np.isfinite(c)
+    first = np.where(fin.any(0), fin.argmax(0), mkt.T)
+    t = np.arange(mkt.T)[:, None]
+    young = (t - first[None, :] >= 5) & (t - first[None, :] <= 120)
+    return ev & young & tier_mask(mkt, tier)
+
+
 def s_ipo_first_results(mkt, tier):
     """The first results 8-K (item 2.02) within 150 sessions of the company's IPO prospectus (first Form 424B4 in
     the crawler project's SEC form history), on a day the stock closes up: buy the next open (newly listed firms'
@@ -2464,6 +2491,19 @@ FAMILIES = [
            "routine refinancings. Needs a margin account.",
            -1, {"hold": [10, 20], "stop": [None]},
            s_agreement_termination, (), borrow={"main": 0.03, "small": 0.10}, added="2026-12-09"),
+    Family("pre_holiday_long", "Calendar anomaly, not tested on stocks in the loop (FOMC/turn-of-month/day-of-week "
+           "failed on index ETFs). Buy the 10 or 30 least-traded stocks in the tier at the open of the last session "
+           "before a US market holiday; hold 1 or 3 days. Reason: pre-holiday returns run several times normal and "
+           "concentrate in small stocks (Ariel 1990, Kim and Park 1994); risk: tiny per-trade edge that fees eat. "
+           "Long-only.",
+           1, {"k": [10, 30], "hold": [1, 3], "stop": [None]},
+           s_pre_holiday, ("k",), added="2026-12-10"),
+    Family("ipo_followon_short", "Crawler project's SEC form history. Short the session after a new S-1 or F-1 at a "
+           "company that listed within the previous 120 sessions (an early follow-on or resale shelf); hold 20 or "
+           "40 days. Reason: fresh supply lands before the float has settled and IPO holders get a way out; risk: "
+           "hot young stocks squeeze. Needs a margin account.",
+           -1, {"hold": [20, 40], "stop": [None]},
+           s_ipo_followon, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-10"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
