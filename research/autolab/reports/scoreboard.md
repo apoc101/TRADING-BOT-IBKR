@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 367 ideas and about 29,713 settings tested (210 ideas / 2147 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 379 ideas and about 29,749 settings tested (222 ideas / 2183 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -214,3 +214,15 @@ Project-wide count: 367 ideas and about 29,713 settings tested (210 ideas / 2147
 | upsized_ipo_long | small | FAIL | 72 | -1.85% | - | nan | -0.10% | pass mark (+0.5%/trade net) |
 | foreign_ipo_short | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
 | foreign_ipo_short | small | FAIL | 19 | +21.81% | -2.73% | 0.19 | +0.62% | too few out-of-sample trades |
+| fee_collapse_long | main | FAIL | 50 | -2.88% | - | nan | -0.85% | pass mark (+0.5%/trade net) |
+| fee_collapse_long | small | FAIL | 23 | +4.29% | -0.25% | 0.01 | +0.59% | too few out-of-sample trades |
+| russell_deletion_long | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| russell_deletion_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| rights_plan_long | main | FAIL | 75 | -0.87% | - | nan | -0.07% | pass mark (+0.5%/trade net) |
+| rights_plan_long | small | FAIL | 83 | -0.15% | - | nan | -0.40% | pass mark (+0.5%/trade net) |
+| agreement_termination_short | main | FAIL | 248 | -1.31% | - | nan | -0.28% | pass mark (+0.5%/trade net) |
+| agreement_termination_short | small | FAIL | 139 | -1.66% | - | nan | -0.40% | pass mark (+0.5%/trade net) |
+| pre_holiday_long | main | FAIL | 1410 | -0.29% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| pre_holiday_long | small | FAIL | 470 | -0.28% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| ipo_followon_short | main | FAIL | 15 | -3.75% | - | nan | -0.22% | pass mark (+0.5%/trade net) |
+| ipo_followon_short | small | FAIL | 12 | -5.76% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
