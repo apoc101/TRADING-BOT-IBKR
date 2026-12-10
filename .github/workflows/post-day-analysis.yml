@@ -23,7 +23,30 @@ permissions:
   issues: write          # the overseer raises its alerts as issues (docs/overseer.md)
 
 jobs:
+  # GitHub's spare schedule can fire hours late (10 Dec 2026: the 21:25 UTC run started at 08:54 UTC the next
+  # morning, and its overseer step counted "0 of 26 passes" for a day that hadn't opened). A scheduled run goes
+  # ahead only between 16:00 and 23:59 New York on a weekday; started by hand or by the Worker, it always runs.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      ok: ${{ steps.when.outputs.ok }}
+    steps:
+      - id: when
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          h=$(TZ=America/New_York date +%H); d=$(TZ=America/New_York date +%u)
+          if [ "$EVENT" != "schedule" ] || { [ "$h" -ge 16 ] && [ "$d" -le 5 ]; }; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: scheduled run started at $(TZ=America/New_York date '+%a %H:%M') New York, outside 16:00-23:59 on a weekday" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
   analyse:
+    needs: gate
+    if: needs.gate.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:

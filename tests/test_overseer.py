@@ -133,6 +133,10 @@ def test_missed_passes_and_day_coverage(tmp_path):
     (tmp_path / "days" / NOW.date().isoformat() / "events.jsonl").write_text(json.dumps({"kind": "pass"}) + "\n")
     out, _ = check(tmp_path, Broker(is_open=False), now=NOW.normalize() + pd.Timedelta(hours=16, minutes=20), end_of_day=True)
     assert "Only 1 of 26 passes" in out["findings"][0]["message"]
+    # a late spare run before the next day's open (10 Dec 2026, 03:54 New York) judges no day's coverage
+    early = NOW.normalize() + pd.Timedelta(days=3, hours=3, minutes=54)
+    out, _ = check(tmp_path, Broker(is_open=False), now=early, end_of_day=True)
+    assert not any(f["key"] == "coverage" for f in out["findings"])
 
 
 def test_errors_are_counted_once_and_escalate(tmp_path):
