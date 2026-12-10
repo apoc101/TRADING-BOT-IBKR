@@ -127,3 +127,25 @@ readers `tradebot.orderflow.features.load/build`). Records and research only.
   recordings are all inside it). The backfill covers only 2025, so "4 of 5 years positive" becomes "3 of 4
   quarters of 2025 positive", with walk-forward folds by month. A tape idea that clears these is WATCH until it
   also works on 30+ live recorded sessions.
+
+### Daily 4 AM order-book read (James, 10 Dec 2026: every 4 AM UK round after a US market day)
+
+The 4 AM UK round after each US trading day (normally Tue-Sat; skip when the previous New York session was a
+holiday) repeats the first book read of 10 Dec, on top of its usual 2-3 ideas:
+
+1. `pip install pyarrow`, then fetch from branch `paper-log` (`gh api ... -H "Accept: application/vnd.github.raw"`):
+   `server/orderflow_pool/live/<date>.parquet` (hot names, Level 2), `server/orderflow_pool/live_l1/<date>.parquet`
+   (all streamed names, Level 1 + watch reasons), new `server/orderflow_pool/backfill/` files and
+   `server/backfill_status.json`. If the newest session's files are missing, say so and use what exists.
+2. Run `python3 -I research/autolab/tape/book_read.py --since 2026-12-09` (all live sessions so far, pooled, Level 1
+   and Level 2 together, reads judged by date, net of half the spread each way). Note what changed since the
+   previous read: leads that strengthened, faded or flipped.
+3. Cross-reference: the hourly engine's `intraday_patterns/days/<date>/triggers_*.csv` (bars before trigger_ns only),
+   crawler news names (watch reason), and the gap-pick backfill. Write verdicts to `reports/intraday_ack.json`
+   `tape_notes` and move `read_through`.
+4. Queue every new candidate pattern as a pre-stated `T` entry in `ledger/idea_backlog.jsonl` (counted as a trial).
+   Gate trade-only `T` ideas on the gap-pick backfill once it has a few hundred name-days; book ideas wait for
+   ~6-8 weeks of sessions. Early reads are descriptive: one week cannot pass the gates.
+5. Save the table as project file `autolab/tape/book-read-<date>.md` and the json as
+   `reports/tape/book_read_<date>.json`, then post James a clear plain-English summary by about 06:50 UK (book read,
+   overnight rounds, anything else useful), with the md file attached. Flag anything strong at once.
