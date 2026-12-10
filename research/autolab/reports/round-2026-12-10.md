@@ -1,82 +1,82 @@
 # Research loop round, 2026-12-10
 
-Project-wide count: 387 ideas and about 29,781 settings tested (230 ideas / 2215 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 391 ideas and about 29,797 settings tested (234 ideas / 2231 settings by this loop, 89 / 872 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| overnight_momentum_long | main | FAIL | 1592 | -1.37% | - | nan | -0.33% | pass mark (+0.5%/trade net) |
-| overnight_momentum_long | small | FAIL | 1382 | -0.44% | - | nan | -0.71% | pass mark (+0.5%/trade net) |
-| smooth_momentum_long | main | FAIL | 599 | +1.56% | -0.14% | 0.09 | +0.13% | could be luck (deflated Sharpe) |
-| smooth_momentum_long | small | FAIL | 698 | +1.89% | -0.37% | 0.28 | +0.30% | could be luck (deflated Sharpe) |
+| long_term_reversal_long | main | FAIL | 543 | +2.59% | +2.92% | 0.05 | +0.15% | not steady across years |
+| long_term_reversal_long | small | FAIL | 771 | +1.04% | +1.47% | 0.01 | -0.22% | not steady across years |
+| price_cross_long | main | FAIL | 45 | -2.59% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
+| price_cross_long | small | FAIL | 154 | -1.62% | - | nan | -0.26% | pass mark (+0.5%/trade net) |
 
 ## Detail
 
-### overnight_momentum_long (main): FAIL
-Web research (Lou, Polk and Skouras 2019, 'A tug of war'). Each week buy the 10 or 30 stocks with the biggest summed overnight (close-to-open) gains over the last 20 sessions; hold 5 or 20 days. Reason: overnight returns persist because the same clienteles keep buying at the open; risk: the intraday leg reverses and eats it. Long-only.
+### long_term_reversal_long (main): FAIL
+Web research (De Bondt and Thaler 1985, long-term reversal). Each month buy the 10 or 30 stocks with the worst return from 5 years to 1 year ago that have turned up over the last year; hold 20 or 60 days. Reason: multi-year losers overshoot and mean-revert once the selling ends; risk: value traps and delisting. Long-only.
 
-By test year (trades, net/trade): 2021: 649 / -3.18%, 2022: 241 / -2.96%, 2023: 234 / +1.84%, 2024: 240 / +1.59%, 2025: 228 / -0.95%
-3-slot ~£1k account: -15.8%/yr, -0.33%/week, worst fall -84%, 155 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: -1.65% (325) · normal: -0.31% (619) · hot: -1.54% (548) |
-| 20%+ movers (group heat) | cold: +1.17% (484) · normal: -1.36% (748) · hot: -4.81% (360) |
-| Movers following through | fading: -1.72% (782) · running: -1.03% (810) |
-| VIX | <20: -2.32% (1015) · 20-30: +1.33% (490) · 30+: -5.44% (87) |
-| S&P trend | up: -1.48% (1336) · down: -0.80% (256) |
-| S&P volatility vs normal | quiet: -2.52% (695) · normal: +0.46% (729) · stormy: -4.56% (168) |
-
-### overnight_momentum_long (small): FAIL
-Web research (Lou, Polk and Skouras 2019, 'A tug of war'). Each week buy the 10 or 30 stocks with the biggest summed overnight (close-to-open) gains over the last 20 sessions; hold 5 or 20 days. Reason: overnight returns persist because the same clienteles keep buying at the open; risk: the intraday leg reverses and eats it. Long-only.
-
-By test year (trades, net/trade): 2021: 272 / -2.11%, 2022: 255 / -3.08%, 2023: 261 / -0.70%, 2024: 276 / +2.64%, 2025: 318 / +0.64%
-3-slot ~£1k account: -30.9%/yr, -0.71%/week, worst fall -90%, 132 trades taken.
+By test year (trades, net/trade): 2022: 51 / +8.73%, 2023: 170 / -0.71%, 2024: 170 / +2.19%, 2025: 152 / +4.65%
+3-slot ~£1k account: +8.1%/yr, +0.15%/week, worst fall -42%, 48 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: -1.62% (254) · normal: +1.36% (499) · hot: +0.10% (514) |
-| 20%+ movers (group heat) | cold: -0.46% (420) · normal: -1.30% (642) · hot: +1.31% (320) |
-| Movers following through | fading: -1.41% (680) · running: +0.49% (702) |
-| VIX | <20: -0.42% (888) · 20-30: -0.85% (401) · 30+: +1.12% (93) |
-| S&P trend | up: -0.22% (1086) · down: -1.25% (296) |
-| S&P volatility vs normal | quiet: -0.55% (506) · normal: +0.03% (694) · stormy: -1.94% (182) |
+| Stock's own volatility | calm: +4.79% (280) · normal: +2.02% (225) · hot: -10.32% (38) |
+| 20%+ movers (group heat) | cold: +9.36% (122) · normal: +0.43% (341) · hot: +1.46% (80) |
+| Movers following through | fading: +4.57% (246) · running: +0.94% (297) |
+| VIX | <20: -0.48% (411) · 20-30: +12.22% (118) · 30+: +11.23% (14*) |
+| S&P trend | up: +1.64% (472) · down: +8.88% (71) |
+| S&P volatility vs normal | quiet: +3.25% (220) · normal: +0.38% (279) · stormy: +13.24% (44) |
 
-### smooth_momentum_long (main): FAIL
-Web research (Da, Gurun and Warachka 2014, 'frog in the pan'). Each month, among the 100 best 12-1 month performers, buy the 10 or 30 with the highest share of up days; hold 20 or 40 days. Reason: gains made in many small steps go unnoticed and keep going, unlike jumpy ones; risk: momentum crashes in sharp rebounds. Long-only.
+### long_term_reversal_long (small): FAIL
+Web research (De Bondt and Thaler 1985, long-term reversal). Each month buy the 10 or 30 stocks with the worst return from 5 years to 1 year ago that have turned up over the last year; hold 20 or 60 days. Reason: multi-year losers overshoot and mean-revert once the selling ends; risk: value traps and delisting. Long-only.
 
-By test year (trades, net/trade): 2021: 106 / -0.04%, 2022: 233 / +0.04%, 2023: 79 / +1.89%, 2024: 85 / +7.97%, 2025: 96 / +1.06%
-3-slot ~£1k account: +6.8%/yr, +0.13%/week, worst fall -47%, 126 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +1.61% (174) · normal: +1.13% (363) · hot: +3.97% (62) |
-| 20%+ movers (group heat) | cold: +3.83% (145) · normal: +0.86% (387) · hot: +0.65% (67) |
-| Movers following through | fading: +0.93% (288) · running: +2.14% (311) |
-| VIX | <20: +0.44% (320) · 20-30: +2.33% (209) · 30+: +4.39% (70) |
-| S&P trend | up: +1.41% (423) · down: +1.91% (176) |
-| S&P volatility vs normal | quiet: +0.80% (167) · normal: +1.84% (310) · stormy: +1.87% (122) |
-
-### smooth_momentum_long (small): FAIL
-Web research (Da, Gurun and Warachka 2014, 'frog in the pan'). Each month, among the 100 best 12-1 month performers, buy the 10 or 30 with the highest share of up days; hold 20 or 40 days. Reason: gains made in many small steps go unnoticed and keep going, unlike jumpy ones; risk: momentum crashes in sharp rebounds. Long-only.
-
-By test year (trades, net/trade): 2021: 231 / +0.95%, 2022: 236 / -1.75%, 2023: 78 / +8.56%, 2024: 84 / +8.20%, 2025: 69 / +2.22%
-3-slot ~£1k account: +16.6%/yr, +0.30%/week, worst fall -35%, 87 trades taken.
+By test year (trades, net/trade): 2022: 63 / +4.96%, 2023: 279 / -1.33%, 2024: 264 / -0.34%, 2025: 165 / +5.75%
+3-slot ~£1k account: -10.8%/yr, -0.22%/week, worst fall -61%, 78 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +1.35% (278) · normal: +2.19% (382) · hot: +2.69% (38) |
-| 20%+ movers (group heat) | cold: +4.06% (180) · normal: +0.43% (440) · hot: +5.10% (78) |
-| Movers following through | fading: +1.82% (351) · running: +1.96% (347) |
-| VIX | <20: +1.33% (386) · 20-30: +4.44% (231) · 30+: -2.77% (81) |
-| S&P trend | up: +1.94% (531) · down: +1.70% (167) |
-| S&P volatility vs normal | quiet: +4.02% (245) · normal: +1.06% (352) · stormy: -0.41% (101) |
+| Stock's own volatility | calm: -0.19% (430) · normal: +3.10% (300) · hot: -1.07% (41) |
+| 20%+ movers (group heat) | cold: +4.46% (162) · normal: +0.35% (486) · hot: -0.73% (123) |
+| Movers following through | fading: +1.36% (330) · running: +0.80% (441) |
+| VIX | <20: -1.30% (555) · 20-30: +6.69% (201) · 30+: +11.96% (15*) |
+| S&P trend | up: +0.15% (674) · down: +7.25% (97) |
+| S&P volatility vs normal | quiet: +2.01% (274) · normal: -0.03% (445) · stormy: +5.06% (52) |
+
+### price_cross_long (main): FAIL
+Market-structure idea. Buy the next open after a stock's first close at or above $5 or $10 in 120 sessions (no split in that span) on 2x+ volume; hold 10 or 20 days. Reason: crossing $5/$10 opens the stock to margin lending, funds with price floors and screens, bringing new buyers; risk: the move that got it there fades. Long-only.
+
+By test year (trades, net/trade): 2022: 3 / -9.91%, 2023: 9 / -10.90%, 2024: 10 / +2.75%, 2025: 23 / -0.70%
+3-slot ~£1k account: -8.2%/yr, -0.16%/week, worst fall -48%, 37 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +13.18% (3*) · normal: -6.05% (24*) · hot: -0.60% (18*) |
+| 20%+ movers (group heat) | cold: +15.05% (4*) · normal: -4.09% (19*) · hot: -4.50% (22*) |
+| Movers following through | fading: +1.02% (20*) · running: -5.47% (25*) |
+| VIX | <20: +0.27% (37) · 20-30: -15.80% (8*) · 30+: n/a (0) |
+| S&P trend | up: -1.99% (42) · down: -10.93% (3*) |
+| S&P volatility vs normal | quiet: +4.00% (21*) · normal: -6.69% (21*) · stormy: -20.03% (3*) |
+
+### price_cross_long (small): FAIL
+Market-structure idea. Buy the next open after a stock's first close at or above $5 or $10 in 120 sessions (no split in that span) on 2x+ volume; hold 10 or 20 days. Reason: crossing $5/$10 opens the stock to margin lending, funds with price floors and screens, bringing new buyers; risk: the move that got it there fades. Long-only.
+
+By test year (trades, net/trade): 2021: 40 / +1.58%, 2022: 9 / +24.36%, 2023: 21 / -2.49%, 2024: 35 / -6.31%, 2025: 49 / -5.27%
+3-slot ~£1k account: -12.8%/yr, -0.26%/week, worst fall -80%, 113 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +0.14% (25*) · normal: +1.67% (66) · hot: -5.76% (63) |
+| 20%+ movers (group heat) | cold: -5.05% (12*) · normal: +1.59% (66) · hot: -3.86% (76) |
+| Movers following through | fading: -3.92% (63) · running: -0.02% (91) |
+| VIX | <20: -5.03% (100) · 20-30: -0.84% (48) · 30+: +49.02% (6*) |
+| S&P trend | up: -3.60% (140) · down: +18.24% (14*) |
+| S&P volatility vs normal | quiet: -2.85% (81) · normal: -4.80% (61) · stormy: +22.85% (12*) |
