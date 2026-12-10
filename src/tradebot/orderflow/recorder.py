@@ -171,7 +171,9 @@ class Recorder:
                 self.store.event(ns(), sym, "line_refused", "101", str(msg)[:200])
             return
         if code == 2152 and sym:      # which venues' depth IBKR is serving for this name (e.g. "NASDAQ; IEX")
-            got = str(msg).split("Depth:", 1)[1].split("Top:")[0] if "Depth:" in str(msg) else ""
+            got = str(msg).split("Depth:", 1)[1] if "Depth:" in str(msg) else ""
+            for stop in ("Top:", "Need additional", "Unknown market"):      # served venues only
+                got = got.split(stop)[0]
             self.depth_venues[sym] = [v.strip() for v in got.split(";") if v.strip()]
         auto = str(self.cfg["hot"].get("depth_exchange", "auto")).lower() == "auto"
         if code == 2152 and sym and auto and sym in self.hot_order[:self.cfg["hot"]["depth"]]:
