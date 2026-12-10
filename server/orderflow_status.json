@@ -1,25 +1,77 @@
 {
- "time": "2026-12-10T16:55:34.921801+00:00",
- "state": "waiting for gateway",
+ "time": "2026-12-10T17:06:05.324261+00:00",
+ "state": "recording",
  "day": "2026-12-10",
- "connected": false,
+ "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 0,
- "hot": [],
+ "streaming": 84,
+ "hot": [
+  "YSXT",
+  "CNEY",
+  "ICCM",
+  "XHG",
+  "MEI",
+  "LOVE"
+ ],
  "no_data": [],
- "last_tick_age_s": null,
+ "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 6,
  "line_refused": [],
- "depth_venues": {},
+ "depth_venues": {
+  "YSXT": [
+   "NASDAQ",
+   "IEX",
+   "Need additional market data permissions - Depth: BATS",
+   "ARCA",
+   "BEX",
+   "NYSE",
+   "Unknown market data permissions -"
+  ],
+  "CNEY": [
+   "NASDAQ",
+   "IEX",
+   "Need additional market data permissions - Depth: BATS",
+   "ARCA",
+   "BEX",
+   "NYSE",
+   "Unknown market data permissions -"
+  ],
+  "ICCM": [
+   "NASDAQ",
+   "IEX"
+  ],
+  "XHG": [
+   "NASDAQ",
+   "IEX"
+  ],
+  "MEI": [
+   "NASDAQ",
+   "IEX",
+   "Need additional market data permissions - Depth: BATS",
+   "ARCA",
+   "BEX",
+   "NYSE",
+   "Unknown market data permissions -"
+  ],
+  "LOVE": [
+   "NASDAQ",
+   "IEX",
+   "Need additional market data permissions - Depth: BATS",
+   "ARCA",
+   "BEX",
+   "NYSE",
+   "Unknown market data permissions -"
+  ]
+ },
  "rows": {
-  "l1": 0,
-  "trades": 0,
-  "quotes": 0,
-  "depth": 0,
-  "events": 0
+  "l1": 33541,
+  "trades": 16899,
+  "quotes": 9706,
+  "depth": 66997,
+  "events": 244
  },
  "errors": [
   {
@@ -27,6 +79,42 @@
    "code": -1,
    "symbol": null,
    "msg": "connect: [Errno 111] Connect call failed ('127.0.0.1', 4002)"
+  },
+  {
+   "t": 1796921792,
+   "code": 2152,
+   "symbol": "ICCM",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1796921801,
+   "code": 2152,
+   "symbol": "XHG",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: ISE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXS"
+  },
+  {
+   "t": 1796921801,
+   "code": 2152,
+   "symbol": "MEI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IB"
+  },
+  {
+   "t": 1796921801,
+   "code": 2152,
+   "symbol": "YSXT",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NY"
+  },
+  {
+   "t": 1796921801,
+   "code": 2152,
+   "symbol": "CNEY",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NY"
+  },
+  {
+   "t": 1796921801,
+   "code": 2152,
+   "symbol": "LOVE",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NY"
   }
  ]
 }
