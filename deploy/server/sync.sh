@@ -2,7 +2,11 @@
 # Hands-off server upkeep, every 10 minutes (tradebot-sync.timer). Runs as root. Nothing here needs James's PC.
 #  1. Deploy: when GitHub main has moved since the last deploy, match it, reinstall Python deps if pyproject changed,
 #     reinstall changed systemd units, and restart the services whose code changed. The recorder is restarted
-#     only before 09:15 or after 20:05 New York (never in regular hours; a brief premarket gap is accepted). IB Gateway is never restarted here.
+#     only before 09:15 or after 20:05 New York (never in regular hours; a brief premarket gap is accepted). IB Gateway
+#     is not restarted for deploys; see 1b.
+#  1b. Gateway watchdog: if the Gateway's API port (127.0.0.1:4002) has been closed for 20+ minutes outside IBKR's
+#     nightly reset (23:45-01:15 New York), restart ibgateway (paper login, no 2FA), at most once an hour. On 10 Dec
+#     2026 the Gateway never came back from its nightly restart and the recorder lost the whole session.
 #  2. Report: copy a status snapshot (services, versions, recorder heartbeat, backup, backfill, tape reports) to
 #     branch paper-log, folder server/, so Claude and the dashboard can see the server from GitHub alone.
 #     Also the hourly order-flow features the intraday pattern engine reads (server/intraday_tape/, tape.py).
@@ -51,6 +55,23 @@ if [ -f "$STATE/restart_recorder" ] && { [ "$t" -ge 2005 ] || [ "$t" -lt 0915 ];
     && echo "$(date -u +%FT%TZ) recorder restarted for new code" >> "$STATE/history.log"
 fi
 
+# ---- 1b. gateway watchdog ----------------------------------------------------------------------------------------
+gw_up=1
+timeout 3 bash -c '</dev/tcp/127.0.0.1/4002' 2>/dev/null || gw_up=0
+gw_down_min=0
+if [ $gw_up = 1 ]; then
+  rm -f "$STATE/gw_down_since"
+else
+  [ -f "$STATE/gw_down_since" ] || date +%s > "$STATE/gw_down_since"
+  gw_down_min=$(( ( $(date +%s) - $(cat "$STATE/gw_down_since") ) / 60 ))
+  last=$(cat "$STATE/gw_restarted_at" 2>/dev/null || echo 0)
+  if [ "$gw_down_min" -ge 20 ] && ! { [ "$t" -ge 2345 ] || [ "$t" -lt 115 ]; } && [ $(( $(date +%s) - last )) -ge 3600 ]; then
+    date +%s > "$STATE/gw_restarted_at"
+    systemctl restart ibgateway \
+      && echo "$(date -u +%FT%TZ) gateway restarted by watchdog (API port closed ${gw_down_min} min)" >> "$STATE/history.log"
+  fi
+fi
+
 # ---- 2. report -------------------------------------------------------------------------------------------------
 [ -d "$LOG/.git" ] || exit 0
 # explicit refspec + rebase onto the tracking ref: "git pull --rebase" can fail with "Cannot rebase onto multiple
@@ -75,6 +96,8 @@ timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape -
   echo "\"recorder_restart_pending\": $([ -f "$STATE/restart_recorder" ] && echo true || echo false),"
   echo "\"gateway_change_pending\": $([ -f "$STATE/gateway_change_pending" ] && echo true || echo false),"
   echo "\"reboot_required\": $([ -f /var/run/reboot-required ] && echo true || echo false),"
+  echo "\"gateway_api\": $([ $gw_up = 1 ] && echo '"up"' || echo '"down"'),"
+  echo "\"gateway_down_min\": $gw_down_min,"
   echo "\"disk_free_gb\": $(df -BG --output=avail "$ROOT" | tail -1 | tr -dc 0-9),"
   echo "\"orderflow_mb\": $(du -sm "$OF" 2>/dev/null | cut -f1 || echo 0),"
   echo "\"services\": {"
@@ -100,6 +123,10 @@ if systemctl is-failed -q tradebot-orderflow-backfill 2>/dev/null; then
       && echo "$(date -u +%FT%TZ) backfill restarted after a failure" >> "$STATE/history.log"
   fi
 fi
+# the Gateway's own log (IBC login steps), passwords never printed by IBC; any line naming one is dropped anyway
+( cd "$BOT/deploy/server" && timeout 30 docker compose -p ibgateway logs --tail 120 --no-color 2>&1 ) \
+  | grep -viE 'password|passwd|secret|token' | tail -100 > /tmp/gateway_log.txt
+install -o tradebot -m 644 /tmp/gateway_log.txt "$D/gateway_log.txt"
 # the backfill's own log (last run): start, phases, errors, exit status, so a failed night can be diagnosed remotely
 { systemctl show tradebot-orderflow-backfill -p ActiveState -p Result -p ExecMainStatus -p ExecMainExitTimestamp 2>/dev/null
   journalctl -u tradebot-orderflow-backfill --since "-30 hours" --no-pager -q -o short-iso 2>/dev/null | tail -80
