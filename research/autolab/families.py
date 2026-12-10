@@ -1478,6 +1478,38 @@ def s_breadth_thrust(mkt, tier, k):
     return _top_k(mom, np.array(rows, dtype=int), tier_mask(mkt, tier) & np.isfinite(mom), k)
 
 
+def s_up_streak(mkt, tier, n):
+    """A stock closes higher `n`+ sessions running (first day the streak reaches n), with today's volume above its
+    20-day average: buy the next open (streaks of steady buying signal persistent demand; tests whether it
+    continues)."""
+    def build():
+        up = day_ret(mkt) > 0
+        st = np.zeros(up.shape, dtype="int32")
+        for t in range(1, up.shape[0]):
+            st[t] = np.where(up[t], st[t - 1] + 1, 0)
+        return st
+    streak = _memo(mkt, "up_streak", build)
+    with np.errstate(invalid="ignore"):
+        vol_ok = np.nan_to_num(vol_ratio(mkt)) >= 1.0
+    return (streak == n) & vol_ok & tier_mask(mkt, tier)
+
+
+def s_crash_reclaim(mkt, tier, fall):
+    """A stock that fell `fall`+ from its 252-session high closes above its 200-day average for the first time in
+    120 sessions, on 1.5x volume: buy the next open (a broken stock's first reclaim of its long trend line marks the
+    end of forced selling)."""
+    c = mkt.df["close"]
+    ma = c.rolling(200, min_periods=180).mean()
+    hi = c.rolling(252, min_periods=240).max()
+    deep = (c.rolling(60, min_periods=40).min() / hi.shift(0)) <= (1 - fall)
+    above = (c > ma)
+    prior_below = (above.astype("float32").where(ma.notna()).shift(1).rolling(120, min_periods=110).max() == 0)
+    with np.errstate(invalid="ignore"):
+        vol_ok = np.nan_to_num(vol_ratio(mkt)) >= 1.5
+    ev = (above & prior_below & deep).to_numpy() & vol_ok
+    return ev & tier_mask(mkt, tier)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2686,6 +2718,17 @@ FAMILIES = [
            "and leaders lead; risk: rare (a few a year). Long-only.",
            1, {"k": [10, 30], "hold": [20, 60], "stop": [None]},
            s_breadth_thrust, ("k",), added="2026-12-10"),
+    Family("up_streak_long", "Price-pattern idea, not tested yet. Buy the next open after a stock's 7th or 9th "
+           "higher close in a row on above-average volume; hold 5 or 20 days. Reason: long streaks show steady "
+           "accumulation that tends to persist; risk: exhaustion. Long-only.",
+           1, {"n": [7, 9], "hold": [5, 20], "stop": [None]},
+           s_up_streak, ("n",), added="2026-12-10"),
+    Family("crash_reclaim_long", "Trend-change idea. A stock that fell 50% or 70% from its 1-year high closes above its "
+           "200-day average for the first time in 120 sessions on 1.5x volume: buy the next open, hold 20 or 60 days. "
+           "Reason: the first reclaim of the long trend line marks the end of forced selling; risk: bear-market rallies. "
+           "Long-only.",
+           1, {"fall": [0.5, 0.7], "hold": [20, 60], "stop": [None]},
+           s_crash_reclaim, ("fall",), added="2026-12-10"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
