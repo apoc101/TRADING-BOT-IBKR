@@ -1437,6 +1437,47 @@ def s_price_cross(mkt, tier, level):
     return cross & tier_mask(mkt, tier)
 
 
+def _div_steps(mkt):
+    """Boolean [T, N]: an ex-dividend step, the raw/adjusted close ratio falls 0.1-4% from one session to the next
+    (splits move it far more; price rounding far less)."""
+    def build():
+        with np.errstate(invalid="ignore", divide="ignore"):
+            r = mkt.rc / mkt.c
+            step = np.full_like(r, np.nan)
+            step[1:] = r[1:] / r[:-1]
+        return (step <= 0.999) & (step >= 0.96)
+    return _memo(mkt, "div_steps", build)
+
+
+def s_dividend_initiation(mkt, tier):
+    """A company's first ex-dividend step after 500+ sessions of history with none: buy the next
+    open (Michaely, Thaler and Womack 1995: prices drift up for a year after dividend initiations)."""
+    d = _div_steps(mkt)
+    hist = np.isfinite(mkt.c).cumsum(axis=0) >= 500
+    prior = pd.DataFrame(d.astype("float32")).shift(1).rolling(500, min_periods=480).sum().to_numpy("float64")
+    return d & hist & (prior == 0) & tier_mask(mkt, tier)
+
+
+def s_breadth_thrust(mkt, tier, k):
+    """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
+    under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
+    the best 60-session return (leaders of a broad new upswing)."""
+    up = day_ret(mkt) > 0
+    m = mkt.main & np.isfinite(day_ret(mkt))
+    share = (up & m).sum(axis=1) / np.maximum(m.sum(axis=1), 1)
+    ema = pd.Series(share).rolling(10).mean()
+    low10 = ema.rolling(10).min()
+    thrust = ((ema > 0.615) & (low10 < 0.40)).to_numpy()
+    rows, last = [], -999
+    for t in np.flatnonzero(thrust):
+        if t - last > 60:
+            rows.append(t)
+            last = t
+    c = mkt.df["close"]
+    mom = (c / c.shift(60) - 1).to_numpy("float64")
+    return _top_k(mom, np.array(rows, dtype=int), tier_mask(mkt, tier) & np.isfinite(mom), k)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2633,6 +2674,18 @@ FAMILIES = [
            "got it there fades. Long-only.",
            1, {"level": [5.0, 10.0], "hold": [10, 20], "stop": [None]},
            s_price_cross, ("level",), added="2026-12-10"),
+    Family("dividend_initiation_long", "Web research (Michaely, Thaler and Womack 1995). Buy the next open after a "
+           "company's first ex-dividend date in 500+ sessions (found from the raw/adjusted price ratio); hold 20 or 60 "
+           "days. Reason: starting a dividend signals durable cash flow and the market under-reacts; risk: the ex-date "
+           "comes weeks after the announcement. Long-only.",
+           1, {"hold": [20, 60], "stop": [None]},
+           s_dividend_initiation, (), added="2026-12-10"),
+    Family("breadth_thrust_long", "Web research (Zweig breadth thrust), built on the whole panel. On the first breadth "
+           "thrust in 60 sessions (10-day share of rising stocks from under 40% to over 61.5% within 10 days) buy the "
+           "10 or 30 strongest 60-day performers; hold 20 or 60 days. Reason: thrusts mark the start of broad rallies "
+           "and leaders lead; risk: rare (a few a year). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 60], "stop": [None]},
+           s_breadth_thrust, ("k",), added="2026-12-10"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
