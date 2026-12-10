@@ -97,3 +97,8 @@ Not scored here (intraday ideas, scored by the loop's own forward log): activist
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- MBX (gap_hold_long main, near miss) gapped and held on positive Phase 1 topline data for MBX 4291, then announced a $400m public offering. That offering most likely came after the close, so tomorrow's open will be priced off the deal, not the data. Offerings ran about -5.7% in the first weekly study. A useful test of whether gap_hold should skip days that bring a same-day offering.
+- RC (reverse_split_short small) is +17.9% after one day, which is the reverse-split fade working as designed. VIVS is +3.0% after two days. Both IBKR borrow fees were checked on 8 Dec (RC ~0.67%/yr, VIVS ~188%/yr).
+- Other ideas: bear_rally_fade_short main and gap_fail_short main are each -30% open on one name. These are watched ideas that failed the gates; no action.
