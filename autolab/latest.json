@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 224,
-  "loop_variants": 2191
+  "loop_ideas": 230,
+  "loop_variants": 2215
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,20 +20,36 @@
  },
  "round": [
   {
-   "family": "shelf_takedown_absorbed_long",
+   "family": "overnight_momentum_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1503,
-   "oos_net": 0.006181853350001363,
-   "failed_at": "does not beat random stocks"
+   "oos_trades": 1592,
+   "oos_net": -0.0137020580781501,
+   "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "shelf_takedown_absorbed_long",
+   "family": "overnight_momentum_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 546,
-   "oos_net": -0.006042579437989444,
+   "oos_trades": 1382,
+   "oos_net": -0.004404443148647162,
    "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "smooth_momentum_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 599,
+   "oos_net": 0.015591611120095696,
+   "failed_at": "could be luck (deflated Sharpe)"
+  },
+  {
+   "family": "smooth_momentum_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 698,
+   "oos_net": 0.018855101252171776,
+   "failed_at": "could be luck (deflated Sharpe)"
   }
  ],
  "proposals": [

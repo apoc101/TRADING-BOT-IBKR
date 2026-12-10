@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 381 ideas and about 29,757 settings tested (224 ideas / 2191 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 387 ideas and about 29,781 settings tested (230 ideas / 2215 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -228,3 +228,9 @@ Project-wide count: 381 ideas and about 29,757 settings tested (224 ideas / 2191
 | ipo_followon_short | small | FAIL | 12 | -5.76% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
 | shelf_takedown_absorbed_long | main | FAIL | 1503 | +0.62% | +0.27% | 0.00 | -0.13% | does not beat random stocks |
 | shelf_takedown_absorbed_long | small | FAIL | 546 | -0.60% | - | nan | -0.22% | pass mark (+0.5%/trade net) |
+| insider_after_offering_long | main | FAIL | 69 | -1.93% | - | nan | -0.13% | pass mark (+0.5%/trade net) |
+| insider_after_offering_long | small | FAIL | 66 | -2.99% | - | nan | -0.42% | pass mark (+0.5%/trade net) |
+| overnight_momentum_long | main | FAIL | 1592 | -1.37% | - | nan | -0.33% | pass mark (+0.5%/trade net) |
+| overnight_momentum_long | small | FAIL | 1382 | -0.44% | - | nan | -0.71% | pass mark (+0.5%/trade net) |
+| smooth_momentum_long | main | FAIL | 599 | +1.56% | -0.14% | 0.09 | +0.13% | could be luck (deflated Sharpe) |
+| smooth_momentum_long | small | FAIL | 698 | +1.89% | -0.37% | 0.28 | +0.30% | could be luck (deflated Sharpe) |

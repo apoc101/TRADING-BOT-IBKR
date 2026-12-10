@@ -132,6 +132,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | ipo_followon_short@small | 0 | 0.2 |
 | shelf_takedown_absorbed_long@main | 3 | 9.0 |
 | shelf_takedown_absorbed_long@small | 2 | 2.7 |
+| overnight_momentum_long@main | 10 | 10.3 |
+| overnight_momentum_long@small | 10 | 10.3 |
+| smooth_momentum_long@main | 0 | 2.4 |
+| smooth_momentum_long@small | 0 | 2.4 |
 | high52_proximity_long@main | 10 | 10.3 |
 | high52_proximity_long@small | 10 | 10.3 |
 | newsless_reversal_long@main | 10 | 10.3 |
@@ -152,6 +156,8 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | tender_target_long@small | 0 | 0.1 |
 | despac_close_short@main | 0 | 0.2 |
 | despac_close_short@small | 1 | 0.2 |
+| insider_after_offering_long@main | 0 | 0.0 |
+| insider_after_offering_long@small | 0 | 0.0 |
 | insider_big_bite_long@main | 0 | 0.0 |
 | insider_big_bite_long@small | 0 | 0.0 |
 | quiet_catalyst_long@main | 0 | 0.4 |
@@ -162,7 +168,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | activist_13d_long@small | 4 | 1.6 |
 | impairment_short@main | 0 | 0.5 |
 | impairment_short@small | 0 | 0.1 |
-| short_capitulation_long@main | 3 | 29.4 |
+| short_capitulation_long@main | 4 | 29.4 |
 | short_capitulation_long@small | 3 | 32.5 |
 | auditor_change_short@main | 0 | 1.0 |
 | auditor_change_short@small | 0 | 0.7 |
@@ -184,14 +190,14 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0
 - squeeze: 0 trades, 0 closed, net $0
-- Nightly reviewer (2026-12-09): go-live gate too early to judge (2 of 8 weeks); 0 proposals.
+- Nightly reviewer (2026-12-10): go-live gate too early to judge (2 of 8 weeks); 0 proposals.
   - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 2 week(s). Too early to judge (2 of 8 weeks).
   - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
-  - Signal ledger: 1 reclaim signal(s) recorded today, 9 in all.
+  - Signal ledger: 0 reclaim signal(s) recorded today, 9 in all.
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
-  - RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
-- Crawler news, 2026-12-07, 2026-12-08, 2026-12-09: news 3204, other news 756, sec-8k 523, insider sell 414, legal 307, sec-6k 292, volatility pause 260, mover 10% 252, 8-K 7.01 186, insider buy 165, 8-K 8.01 159, mover 25% 141
+  - PIPELINE: Overseer alert: Only 0 of 26 passes ran today (0%)
+- Crawler news, 2026-12-08, 2026-12-09, 2026-12-10: news 2623, other news 530, sec-8k 420, insider sell 334, sec-6k 220, mover 10% 187, legal 180, 8-K 7.01 138, 8-K 8.01 122, insider buy 120, 8-K 5.02 100, offering 98
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)
