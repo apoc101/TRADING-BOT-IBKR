@@ -1169,6 +1169,28 @@ def s_insider_big_bite(mkt, tier, frac):
         return (np.nan_to_num(R) >= frac) & tier_mask(mkt, tier)
 
 
+def s_insider_after_offering(mkt, tier, window):
+    """Open-market insider purchases (Form 4, no 10b5-1 plans) filed within `window` sessions after a shelf
+    takedown prospectus (424B5) at the same company, at least $25k that day: buy the session after the Form 4
+    (insiders who buy their own stock right after the firm sold new shares signal the price was too low)."""
+    off = sec_forms(mkt, r"424B5")
+    recent = pd.DataFrame(off.astype("float32")).rolling(window + 1, min_periods=1).sum().to_numpy() > 0
+    def build():
+        d = _sec_dir()
+        ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "value_usd", "plan_10b5_1"])
+        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        V = np.zeros((mkt.T, mkt.N), dtype="float64")
+        np.add.at(V, (ti[keep], ins.ticker[keep].map(col).to_numpy()), ins.value_usd[keep].fillna(0).to_numpy("float64"))
+        return V
+    V = _memo(mkt, "insider_buy_usd", build)
+    return (V >= 25_000) & recent & tier_mask(mkt, tier)
+
+
 def s_quiet_catalyst(mkt, tier, quiet):
     """The first non-earnings 8-K in `quiet` sessions, on a day the stock closes up 10%+ on 3x its usual volume:
     buy the next open (news at a stock nobody watched; the first day rarely finishes the re-rating)."""
@@ -2584,6 +2606,13 @@ FAMILIES = [
            "redemptions leave a thin float; risk: squeezes on tiny floats, costly borrow. Needs a margin account.",
            -1, {"hold": [20, 60], "stop": [None]},
            s_despac_close, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-08"),
+    Family("insider_after_offering_long", "Crawler insider + SEC form fields combined. Buy the session after an "
+           "open-market insider purchase ($25k+, no 10b5-1 plan) filed within 10 or 20 sessions after the company's "
+           "shelf takedown (424B5); hold 20 or 40 days. Reason: insiders buying straight after the firm sold new "
+           "shares say the offering price was too low and the overhang is temporary; risk: token buys to support a "
+           "deal. Long-only. Insider data ends 31 Mar 2026.",
+           1, {"window": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_insider_after_offering, ("window",), added="2026-12-10"),
     Family("insider_big_bite_long", "Crawler insider field, rebuilt from SEC Form 4s. Buy the session after "
            "open-market insider buying worth 0.1% or 0.5% of the company's market value in one day; hold 20 or 40 "
            "days. Reason: a purchase that large is a costly signal; risk: tiny caps make it cheap. Long-only. Insider "
