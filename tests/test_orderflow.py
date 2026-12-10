@@ -452,3 +452,6 @@ def test_depth_venues_from_2152(tmp_path):
     rec.on_error(5, 2152, "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; Need additional market data permissions - "
                           "Depth: BATS; ARCA; BEX; ", rec.contracts["MOD"])
     assert rec.status("recording")["depth_venues"] == {"MOD": ["NASDAQ", "IEX"]}
+    rec.on_error(6, 2152, "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; "
+                          "ARCA; BEX; NYSE; Unknown market data permissions - Top: X;", rec.contracts["MOD"])
+    assert rec.status("recording")["depth_venues"] == {"MOD": ["NASDAQ", "IEX"]}
