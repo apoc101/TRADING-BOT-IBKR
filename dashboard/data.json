@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-10T19:47:16.620079+00:00",
+ "generated_at": "2026-12-10T19:54:57.467654+00:00",
  "log_day": "2026-12-10",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-10T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-10T14:47:07-05:00",
+  "last_pass_at": "2026-12-10T14:54:54-05:00",
   "last_bar": 20,
   "last_error": null,
   "runs": [
+   {
+    "id": 48633622143,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-10T19:54:14Z",
+    "updated_at": "2026-12-10T19:54:19Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48633622143"
+   },
    {
     "id": 48632123564,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-10T19:46:35Z",
-    "updated_at": "2026-12-10T19:46:40Z",
+    "updated_at": "2026-12-10T19:47:23Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48632123564"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-10T15:01:57Z",
     "updated_at": "2026-12-10T15:02:47Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48575104341"
-   },
-   {
-    "id": 48572000630,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-10T14:46:56Z",
-    "updated_at": "2026-12-10T14:47:40Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48572000630"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-10T14:46:00-05:00",
+  "as_of": "2026-12-10T14:54:00-05:00",
   "min_score": 70,
   "stocks": 490,
   "live_qualifying": 38,
@@ -4442,7 +4442,7 @@
     "lv": -1.06,
     "st": "w",
     "t": false,
-    "n": 7,
+    "n": 8,
     "nl": "other news; news; product-launch; offering",
     "nw": "offering",
     "op": null,
@@ -8591,6 +8591,10 @@
    {
     "at": "2026-12-10T14:47:07-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-10T14:54:54-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8698,6 +8702,11 @@
     "at": "2026-12-10T14:47:07-05:00",
     "bar": 20,
     "open": 0
+   },
+   {
+    "at": "2026-12-10T14:54:54-05:00",
+    "bar": 20,
+    "open": 0
    }
   ]
  },
@@ -8796,7 +8805,7 @@
   },
   {
    "date": "2026-12-10",
-   "passes": 21,
+   "passes": 22,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -16625,11 +16634,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-10T19:47:15+00:00",
+  "checked_at": "2026-12-10T19:54:56+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 21,
+  "passes_today": 22,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -18779,8 +18788,8 @@
     "sessions_held": 8,
     "sessions_left": 2,
     "flag": "held long and short at once by two different strategies",
-    "now": 21.88,
-    "now_pct": -3.99
+    "now": 21.775,
+    "now_pct": -3.49
    },
    {
     "symbol": "VIVS",
@@ -18802,8 +18811,8 @@
     "open_pct": 4.11,
     "sessions_held": 2,
     "sessions_left": 3,
-    "now": 3.87,
-    "now_pct": -6.03,
+    "now": 3.995,
+    "now_pct": -9.45,
     "n": 2,
     "nl": "other news, news"
    },
@@ -18857,8 +18866,8 @@
     "open_pct": 9.65,
     "sessions_held": 35,
     "sessions_left": 5,
-    "now": 117.56,
-    "now_pct": 7.24,
+    "now": 117.57,
+    "now_pct": 7.25,
     "n": 8,
     "nl": "news, insider sell"
    },
@@ -18905,8 +18914,8 @@
     "open_pct": -35.36,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 16.485,
-    "now_pct": -31.56,
+    "now": 16.655,
+    "now_pct": -32.92,
     "n": 6,
     "nl": "volatility pause, mover 25%, mover 10%"
    },
@@ -18930,8 +18939,8 @@
     "open_pct": 23.5,
     "sessions_held": 13,
     "sessions_left": 7,
-    "now": 13.955,
-    "now_pct": 15.28,
+    "now": 13.95,
+    "now_pct": 15.24,
     "n": 2,
     "nl": "news"
    },
@@ -18956,8 +18965,8 @@
     "sessions_held": 13,
     "sessions_left": 7,
     "flag": "held long and short at once by two different strategies",
-    "now": 21.88,
-    "now_pct": 24.11
+    "now": 21.775,
+    "now_pct": 23.51
    },
    {
     "symbol": "SLGL",
@@ -18979,8 +18988,8 @@
     "open_pct": -1.06,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 208.7,
-    "now_pct": 0.86,
+    "now": 210.42,
+    "now_pct": 0.04,
     "n": 13,
     "nl": "insider sell, news"
    },
@@ -19004,8 +19013,8 @@
     "open_pct": -2.1,
     "sessions_held": 33,
     "sessions_left": 7,
-    "now": 177.635,
-    "now_pct": -3.54
+    "now": 177.57,
+    "now_pct": -3.57
    },
    {
     "symbol": "IPX",
@@ -19125,8 +19134,8 @@
     "open_pct": 1.01,
     "sessions_held": 27,
     "sessions_left": 13,
-    "now": 11.7,
-    "now_pct": -1.93
+    "now": 11.685,
+    "now_pct": -2.05
    },
    {
     "symbol": "SMMT",
@@ -19148,8 +19157,8 @@
     "open_pct": 28.56,
     "sessions_held": 7,
     "sessions_left": 13,
-    "now": 24.92,
-    "now_pct": 24.66
+    "now": 24.87,
+    "now_pct": 24.41
    },
    {
     "symbol": "DD",
@@ -19171,8 +19180,8 @@
     "open_pct": 3.06,
     "sessions_held": 25,
     "sessions_left": 15,
-    "now": 154.32,
-    "now_pct": -0.21,
+    "now": 154.17,
+    "now_pct": -0.31,
     "n": 2,
     "nl": "expansion, news"
    },
@@ -19196,8 +19205,8 @@
     "open_pct": 6.67,
     "sessions_held": 23,
     "sessions_left": 17,
-    "now": 102.32,
-    "now_pct": 4.21,
+    "now": 102.18,
+    "now_pct": 4.06,
     "n": 9,
     "nl": "news, sec-6k"
    },
@@ -19251,11 +19260,11 @@
     "sessions_held": 1,
     "sessions_left": 19,
     "acct_pct": -1.6,
-    "now": 13.955,
-    "now_pct": -6.72,
-    "acct_now_pct": -6.72,
-    "pnl_gbp": -3.36,
-    "pnl10_gbp": -3.36,
+    "now": 14.0,
+    "now_pct": -6.42,
+    "acct_now_pct": -6.42,
+    "pnl_gbp": -3.21,
+    "pnl10_gbp": -3.21,
     "n": 5,
     "nl": "insider buy, news"
    },
@@ -19279,8 +19288,8 @@
     "open_pct": 0.62,
     "sessions_held": 10,
     "sessions_left": 30,
-    "now": 52.295,
-    "now_pct": -2.5,
+    "now": 52.255,
+    "now_pct": -2.57,
     "n": 10,
     "nl": "news, trial completed, trial results posted, sec-6k"
    },
@@ -19327,8 +19336,8 @@
     "open_pct": 2.36,
     "sessions_held": 7,
     "sessions_left": 33,
-    "now": 7.43,
-    "now_pct": -2.75,
+    "now": 7.42,
+    "now_pct": -2.88,
     "n": 8,
     "nl": "earnings, sec-8k, 8-K 2.02, news, mover 10%, 8-K 1.01"
    },
@@ -19373,11 +19382,11 @@
     "stake10_gbp": 96.96,
     "entry": 79.83,
     "entry_live": true,
-    "now": 82.58,
-    "now_pct": 3.44,
-    "acct_now_pct": 3.44,
-    "pnl_gbp": 3.34,
-    "pnl10_gbp": 3.34,
+    "now": 82.01,
+    "now_pct": 2.73,
+    "acct_now_pct": 2.73,
+    "pnl_gbp": 2.65,
+    "pnl10_gbp": 2.65,
     "n": 12,
     "nl": "clinical-trial, sec-8k, 8-K 7.01, 8-K 8.01, mover 25%, mover 50%",
     "nw": "offering"
@@ -19398,11 +19407,11 @@
     "stake10_gbp": 62.42,
     "entry": 9.04,
     "entry_live": true,
-    "now": 8.83,
-    "now_pct": -2.32,
-    "acct_now_pct": -2.32,
-    "pnl_gbp": -1.45,
-    "pnl10_gbp": -1.45,
+    "now": 8.71,
+    "now_pct": -3.65,
+    "acct_now_pct": -3.65,
+    "pnl_gbp": -2.28,
+    "pnl10_gbp": -2.28,
     "n": 6,
     "nl": "earnings, sec-8k, 8-K 2.02, 8-K 5.02, news"
    }
@@ -19693,8 +19702,8 @@
     "stake_floor_pct": 4.8,
     "stage": "pick",
     "rank": 1,
-    "now": 82.58,
-    "move_pct": 2.74,
+    "now": 82.01,
+    "move_pct": 2.03,
     "n": 12,
     "nl": "clinical-trial, sec-8k, 8-K 7.01, 8-K 8.01, mover 25%, mover 50%",
     "nw": "offering"
@@ -19711,8 +19720,8 @@
     "stake_floor_pct": 3.09,
     "stage": "pick",
     "rank": 2,
-    "now": 8.83,
-    "move_pct": -2.43,
+    "now": 8.71,
+    "move_pct": -3.76,
     "n": 6,
     "nl": "earnings, sec-8k, 8-K 2.02, 8-K 5.02, news"
    },
@@ -19725,8 +19734,8 @@
     "close": 251.0,
     "stage": "near",
     "rank": null,
-    "now": 252.685,
-    "move_pct": 0.67,
+    "now": 252.735,
+    "move_pct": 0.69,
     "n": 11,
     "nl": "news, mover 25%, merger-acquisition, sec-8k, 8-K 1.01, 8-K 5.02"
    },
@@ -19739,8 +19748,8 @@
     "close": 5.51,
     "stage": "near",
     "rank": null,
-    "now": 4.8,
-    "move_pct": -12.89,
+    "now": 4.795,
+    "move_pct": -12.98,
     "n": 6,
     "nl": "news, insider buy, 13D stake"
    },
@@ -19753,8 +19762,8 @@
     "close": 140.05,
     "stage": "near",
     "rank": null,
-    "now": 140.105,
-    "move_pct": 0.04,
+    "now": 139.85,
+    "move_pct": -0.14,
     "n": 10,
     "nl": "news, recognition, sec-8k, earnings, 8-K 2.02, 8-K 7.01"
    },
@@ -19767,8 +19776,8 @@
     "close": 98.09,
     "stage": "near",
     "rank": null,
-    "now": 94.075,
-    "move_pct": -4.09,
+    "now": 94.87,
+    "move_pct": -3.28,
     "n": 16,
     "nl": "other news, insider sell, sec-8k, news, 8-K 5.02, clinical-trial",
     "nw": "offering"
@@ -19827,20 +19836,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2021.83,
-   "since_start_gbp": 21.84,
-   "today_gbp": 1.91,
+   "value_gbp": 2020.46,
+   "since_start_gbp": 20.47,
+   "today_gbp": 0.54,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-10T14:47:15.902150-05:00"
+   "at": "2026-12-10T14:54:56.818798-05:00"
   },
   "account10_live": {
-   "value_gbp": 2021.83,
-   "since_start_gbp": 21.84,
-   "today_gbp": 1.91,
+   "value_gbp": 2020.46,
+   "since_start_gbp": 20.47,
+   "today_gbp": 0.54,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-10T14:47:15.902150-05:00"
+   "at": "2026-12-10T14:54:56.818798-05:00"
   },
   "news_feeds": [
    {
@@ -21549,7 +21558,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-10T19:46:57.515734+00:00",
+  "fetched_at": "2026-12-10T19:54:38.986670+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -21563,22 +21572,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 0
     }
    ],
    "supporting": [
@@ -21828,7 +21837,7 @@
     "source": "top-50 gainers list",
     "listed": 102,
     "up_10": 102,
-    "up_25": 47,
+    "up_25": 48,
     "up_50": 14,
     "up_100": 6,
     "low_float": 50
@@ -21967,7 +21976,7 @@
     {
      "theme": "other",
      "movers": 80,
-     "avg": 30.5,
+     "avg": 30.7,
      "low_float": 43,
      "tickers": [
       {
@@ -22973,6 +22982,178 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-10T19:53:26.273Z",
+    "s": "UONE",
+    "label": "insider sell",
+    "title": "UONE director ARMSTRONG  D GEOFFREY sold 4,926 shares at about $0.75",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041657/000116295326000006/0001162953-26-000006-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 10090786,
+    "ins": {
+     "role": "director",
+     "roles": [
+      "director"
+     ],
+     "owner": "ARMSTRONG  D GEOFFREY",
+     "transaction_code": "S",
+     "shares": 4926,
+     "price": 0.75,
+     "value_usd": 3695,
+     "shares_after": 52880,
+     "trade_dates": [
+      "2026-12-09"
+     ],
+     "filed_at": "2026-12-10T19:50:03.000Z",
+     "planned_10b5_1": false,
+     "value": 3695,
+     "pct_of_holding": 0.0852
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-10T19:52:26.328Z",
+    "s": "CNEY",
+    "label": "volatility pause",
+    "title": "CNEY halted 14:50:59.596 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 1558356,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-10T19:52:26.328Z",
+    "s": "FFTT",
+    "label": "volatility pause",
+    "title": "FFTT halted 14:51:36.880 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 66301870,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-10T19:51:26.236Z",
+    "s": "MNTN",
+    "label": "legal",
+    "title": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages MNTN, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm ",
+    "url": "https://www.newsfilecorp.com/release/328211/ROSEN-TRUSTED-INVESTOR-COUNSEL-Encourages-MNTN-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-First-Filed-by-the-Firm-MNTN",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 418359205,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-10T19:51:26.236Z",
+    "s": "USB",
+    "label": "offering",
+    "title": "USB filed 424B3",
+    "url": "https://www.sec.gov/Archives/edgar/data/36104/000191870426038957/0001918704-26-038957-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [
+     "offering"
+    ],
+    "lc": true,
+    "cap": 88381604554,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-10T19:48:26.297Z",
+    "s": "SPWR",
+    "label": "mover 25%",
+    "title": "SPWR up 26% at $6.49, 208.8M shares: SunPower Appoints Bernard Gutmann as Chief Accounting Officer",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 484408894,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-10T19:48:26.297Z",
+    "s": "YSXT",
+    "label": "volatility pause",
+    "title": "YSXT halted 14:46:24.010 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 38756675,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-10T19:48:26.297Z",
+    "s": "TOL",
+    "label": "other news",
+    "title": "Toll Brothers Announces New Luxury Home Community Coming Soon to Cypress, Texas",
+    "url": "https://www.stocktitan.net/news/TOL/toll-brothers-announces-new-luxury-home-community-coming-soon-to-w3dxs7in83qw.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 13412917320,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-10T19:45:26.327Z",
     "s": "USB",
@@ -25159,161 +25340,9 @@
     "halt": null,
     "first": false,
     "ours": true
-   },
-   {
-    "at": "2026-12-10T19:04:26.259Z",
-    "s": "BBIO",
-    "label": "news",
-    "title": "Morgan Stanley Maintains Overweight Rating on BridgeBio Pharma",
-    "url": "https://www.moomoo.com/ja/news/post/1007217486",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 17504798271,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-10T19:04:26.259Z",
-    "s": "COIN",
-    "label": "news",
-    "title": "Coinbase Initiates Quantum-Resistant Migration for Custodial Assets",
-    "url": "https://www.moomoo.com/hans/news/post/1007257889",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 28432943459,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-10T19:04:26.259Z",
-    "s": "TKO",
-    "label": "news",
-    "title": "TKO Group Holdings, Inc. Reportedly Held Early Talks to Acquire Formula 1",
-    "url": "https://www.marketscreener.com/news/tko-group-has-held-early-talks-to-acquire-formula-1-semafor-reports-ce7850d8db8ff32d",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 39298341541,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-10T19:04:26.259Z",
-    "s": "PRU",
-    "label": "news",
-    "title": "PGIM Expands Active ETF Lineup with New Real Estate and CLO Funds",
-    "url": "https://ayondo.com/en/market-news/newswire?isin=US76009N1000",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 40889030000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-10T19:04:26.259Z",
-    "s": "RKT",
-    "label": "news",
-    "title": "Bank of America Adjusts Rocket Companies Price Target to $17",
-    "url": "https://www.marketscreener.com/news/bofa-adjusts-pt-on-rocket-companies-to-17-from-14-keeps-buy-rating-ce7850d8d88dff24",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 43192785719,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-10T19:04:26.259Z",
-    "s": "RBA",
-    "label": "news",
-    "title": "BofA Global Research Adjusts Price Objective for RB Global, Inc.",
-    "url": "https://www.moomoo.com/hans/news/flash/1007244811/rb-global-inc-bofa-global-research-cuts-price-objective-to",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 17381231000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-10T19:04:26.259Z",
-    "s": "RVTY",
-    "label": "news",
-    "title": "Wells Fargo Analyst Downgrades Revvity to Neutral",
-    "url": "https://www.moomoo.com/ja/news/post/1007106213/wells-fargo-downgrades-revvity-rvtyus-to-hold-rating-raises-target",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 17586453390,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-10T19:04:26.259Z",
-    "s": "HSBC",
-    "label": "news",
-    "title": "HSBC Holdings plc Executes Share Repurchase Program",
-    "url": "https://www.moomoo.com/stock/00005-HK?chain_id=Name1K9-3FXPhg.1lhlj40&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2F06806-HK%22%7D",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1427949442127,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 8710,
+  "signals_3d": 8712,
   "ours": [
    {
     "s": "NVDA",
@@ -25369,24 +25398,9 @@
     "confirmed": false
    },
    {
-    "s": "JPM",
-    "n_24h": 7,
-    "n_7d": 21,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Infleqtion and JPMorgan Chase Test Quantum Computing for Mortgage Pooling",
-    "latest_at": "2026-12-10T19:04:26.259Z",
-    "latest_url": "https://www.moomoo.com/stock/JPM-US?chain_id=Name1K9-3FXPhg.1lhh6g0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A107%2C%22f%22%3A%22www.moomoo.com%2Fetfs%2FTSYY-US%2Fcommunity%22%7D",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "USB",
-    "n_24h": 7,
-    "n_7d": 12,
+    "n_24h": 8,
+    "n_7d": 13,
     "labels": [
      "other news",
      "news",
@@ -25397,8 +25411,23 @@
      "offering"
     ],
     "latest": "USB filed 424B3",
-    "latest_at": "2026-12-10T19:45:26.327Z",
-    "latest_url": "https://www.sec.gov/Archives/edgar/data/36104/000191870426038955/0001918704-26-038955-index.htm",
+    "latest_at": "2026-12-10T19:51:26.236Z",
+    "latest_url": "https://www.sec.gov/Archives/edgar/data/36104/000191870426038957/0001918704-26-038957-index.htm",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "JPM",
+    "n_24h": 7,
+    "n_7d": 21,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Infleqtion and JPMorgan Chase Test Quantum Computing for Mortgage Pooling",
+    "latest_at": "2026-12-10T19:04:26.259Z",
+    "latest_url": "https://www.moomoo.com/stock/JPM-US?chain_id=Name1K9-3FXPhg.1lhh6g0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A107%2C%22f%22%3A%22www.moomoo.com%2Fetfs%2FTSYY-US%2Fcommunity%22%7D",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
