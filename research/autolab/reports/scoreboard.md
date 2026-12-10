@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 379 ideas and about 29,749 settings tested (222 ideas / 2183 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 381 ideas and about 29,757 settings tested (224 ideas / 2191 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -226,3 +226,5 @@ Project-wide count: 379 ideas and about 29,749 settings tested (222 ideas / 2183
 | pre_holiday_long | small | FAIL | 470 | -0.28% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
 | ipo_followon_short | main | FAIL | 15 | -3.75% | - | nan | -0.22% | pass mark (+0.5%/trade net) |
 | ipo_followon_short | small | FAIL | 12 | -5.76% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
+| shelf_takedown_absorbed_long | main | FAIL | 1503 | +0.62% | +0.27% | 0.00 | -0.13% | does not beat random stocks |
+| shelf_takedown_absorbed_long | small | FAIL | 546 | -0.60% | - | nan | -0.22% | pass mark (+0.5%/trade net) |

@@ -130,6 +130,8 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | pre_holiday_long@small | 10 | 2.2 |
 | ipo_followon_short@main | 0 | 0.3 |
 | ipo_followon_short@small | 0 | 0.2 |
+| shelf_takedown_absorbed_long@main | 3 | 9.0 |
+| shelf_takedown_absorbed_long@small | 2 | 2.7 |
 | high52_proximity_long@main | 10 | 10.3 |
 | high52_proximity_long@small | 10 | 10.3 |
 | newsless_reversal_long@main | 10 | 10.3 |
@@ -189,7 +191,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
   - RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
-- Crawler news, 2026-12-07, 2026-12-08, 2026-12-09: news 2953, other news 683, sec-8k 422, legal 283, insider sell 267, volatility pause 258, sec-6k 257, mover 10% 251, 8-K 7.01 162, mover 25% 141, 8-K 8.01 130, insider buy 124
+- Crawler news, 2026-12-07, 2026-12-08, 2026-12-09: news 3204, other news 756, sec-8k 523, insider sell 414, legal 307, sec-6k 292, volatility pause 260, mover 10% 252, 8-K 7.01 186, insider buy 165, 8-K 8.01 159, mover 25% 141
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)

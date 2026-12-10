@@ -162,6 +162,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | russell_climbers_long | small | 2026-12-06 | -4.05% | 0 | n/a | 0 | - | - |
 | same_month_seasonality_long | main | 2026-12-05 | -1.05% | 0 | n/a | 0 | - | - |
 | same_month_seasonality_long | small | 2026-12-05 | -0.68% | 0 | n/a | 0 | - | - |
+| shelf_takedown_absorbed_long | main | 2026-12-10 | +0.62% | 0 | n/a | 0 | - | - |
+| shelf_takedown_absorbed_long | small | 2026-12-10 | -0.60% | 0 | n/a | 0 | - | - |
 | short_capitulation_long | main | 2026-12-08 | +1.31% | 0 | n/a | 0 | RH, XE | - |
 | short_capitulation_long | small | 2026-12-08 | +0.16% | 0 | n/a | 0 | CHPT | - |
 | short_ratio_low_long | main | 2026-12-06 | -0.14% | 0 | n/a | 0 | ASH, EZPW, FLYW, GL, HIW, KNTK, LIND, MWH | - |
