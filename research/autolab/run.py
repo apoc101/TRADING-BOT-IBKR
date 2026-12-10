@@ -62,19 +62,11 @@ def main():
         print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
     except Exception as e:
         print("scenario report skipped:", e)
-    try:                                   # today's switch table for the bot's forward testing and the dashboard
-        import switch_state
-        st = switch_state.build(mkt)
-        print("switcher:", st["cell"], "|", sum(x["on"] for x in st["strategies"]), "strategies on")
-    except Exception as e:
-        print("switch state skipped:", e)
-    try:                                   # the same book as a capped 5-slot account: what it would hold now
-        import switch_capped
-        ac = switch_capped.build(mkt)
-        print("switcher account:", ", ".join(f"{p['sym']} {p['dir']}" for p in ac["positions"]) or "flat",
-              f"| GBP {ac['value_gbp']:,}")
-    except Exception as e:
-        print("switch account skipped:", e)
+    del fwd
+    clear_cache()
+    import gc, subprocess
+    gc.collect()
+    subprocess.run([sys.executable, str(Path(__file__).with_name("switch_tables.py")), str(a.max_age_days)])
     clear_cache()
     write_reports(today, done)
     mirror_ledger()
