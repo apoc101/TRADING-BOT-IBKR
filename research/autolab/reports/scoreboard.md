@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 391 ideas and about 29,797 settings tested (234 ideas / 2231 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 403 ideas and about 29,837 settings tested (246 ideas / 2271 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -238,3 +238,15 @@ Project-wide count: 391 ideas and about 29,797 settings tested (234 ideas / 2231
 | long_term_reversal_long | small | FAIL | 771 | +1.04% | +1.47% | 0.01 | -0.22% | not steady across years |
 | price_cross_long | main | FAIL | 45 | -2.59% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
 | price_cross_long | small | FAIL | 154 | -1.62% | - | nan | -0.26% | pass mark (+0.5%/trade net) |
+| dividend_initiation_long | main | FAIL | 157 | +0.66% | -0.16% | 0.01 | +0.01% | too few out-of-sample trades |
+| dividend_initiation_long | small | FAIL | 90 | -0.44% | - | nan | -0.05% | pass mark (+0.5%/trade net) |
+| breadth_thrust_long | main | FAIL | 60 | -0.15% | - | nan | +0.14% | pass mark (+0.5%/trade net) |
+| breadth_thrust_long | small | FAIL | 60 | +0.12% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
+| up_streak_long | main | FAIL | 727 | -0.71% | - | nan | -0.36% | pass mark (+0.5%/trade net) |
+| up_streak_long | small | FAIL | 410 | -1.42% | - | nan | -0.55% | pass mark (+0.5%/trade net) |
+| crash_reclaim_long | main | FAIL | 139 | +0.57% | -0.87% | 0.00 | +0.06% | too few out-of-sample trades |
+| crash_reclaim_long | small | FAIL | 225 | -2.54% | - | nan | -0.39% | pass mark (+0.5%/trade net) |
+| quiet_period_long | main | FAIL | 157 | -0.52% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
+| quiet_period_long | small | FAIL | 286 | -1.88% | - | nan | -0.24% | pass mark (+0.5%/trade net) |
+| s8_young_short | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| s8_young_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
