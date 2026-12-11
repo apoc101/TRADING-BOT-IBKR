@@ -166,7 +166,9 @@ def recorder_part(root: Path | None, now: datetime) -> dict | None:
     except (KeyError, TypeError, ValueError):
         age = None
     out = {k: st.get(k) for k in ("time", "state", "day", "connected", "delayed", "streaming", "hot",
-                                  "last_tick_age_s", "competing_session", "rows", "depth_direct")}
+                                  "last_tick_age_s", "competing_session", "rows", "depth_direct", "l1_rows_per_min",
+                                  "line_cap", "selection", "hot_slots")}
+    out["line_refused"] = len(st.get("line_refused") or [])
     out["status_age_s"] = round(age) if age is not None else None
     out["errors"] = [str(e)[:160] for e in (st.get("errors") or [])[-3:]]
     out["no_data"] = len(st.get("no_data") or [])
@@ -185,11 +187,45 @@ def recorder_part(root: Path | None, now: datetime) -> dict | None:
     return out
 
 
+def server_part(root: Path | None, now: datetime) -> dict | None:
+    """Detail for the dashboard's Server page: what the recorder tracks and why, hot-slot changes, data lines, holes
+    in today's recording, and the server's own upkeep (services, deploy log) as tradebot-sync last wrote it."""
+    if root is None:
+        return None
+    out: dict = {}
+    try:
+        st = json.loads((root / "status.json").read_text())
+        out["recorder"] = {k: st.get(k) for k in ("watching", "hot_slots", "hot_log", "quiet", "selection", "line_cap",
+                                                  "line_refused", "l1_rows_per_min", "depth_slots", "depth_venues")}
+    except (OSError, ValueError):
+        out["recorder"] = None
+    try:
+        out["sync"] = json.loads(Path("/tmp/server_status.json").read_text())
+    except (OSError, ValueError):
+        out["sync"] = None
+    try:
+        out["deploys"] = (root.parent / "deploy_state" / "history.log").read_text().splitlines()[-15:]
+    except OSError:
+        out["deploys"] = []
+    gaps = sorted((root / "pool" / "gaps").glob("*.json")) if (root / "pool" / "gaps").exists() else []
+    out["gap_days"] = []
+    for g in gaps[-5:]:
+        try:
+            j = json.loads(g.read_text())
+            out["gap_days"].append({k: j.get(k) for k in ("date", "rth_coverage_pct", "gap_minutes", "names_usual_rth")}
+                                   | {"gaps": [x for x in j.get("gaps", []) if x.get("from", "") >= "09:30"
+                                                and x.get("from", "") < "16:00"][:12]})
+        except (OSError, ValueError):
+            pass
+    return out
+
+
 def snapshot(ib, account: str, state: Path, now: datetime | None = None, recorder_root: Path | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     return {"at": now.isoformat(timespec="seconds"), "connected": ib.isConnected(), "account": account_part(ib, account),
             "positions": positions_part(ib, account), "orders": orders_part(ib), "fills": fills_part(ib, now),
-            "bot": bot_part(state, now), "us_hours": us_hours(now), "recorder": recorder_part(recorder_root, now)}
+            "bot": bot_part(state, now), "us_hours": us_hours(now), "recorder": recorder_part(recorder_root, now),
+            "server": server_part(recorder_root, now)}
 
 
 def material(snap: dict) -> str:
@@ -201,7 +237,7 @@ def material(snap: dict) -> str:
            "conn": snap["connected"],
            # recorder trouble is news too: a competing IBKR login, a dropped connection, a stopped stream
            "rec": [(r.get("state"), r.get("connected"), r.get("competing_session"),
-                    (r.get("last_tick_age_s") or 0) > 300) for r in [snap.get("recorder") or {}]]}
+                    (r.get("last_tick_age_s") or 0) > 300, r.get("hot")) for r in [snap.get("recorder") or {}]]}
     return hashlib.sha256(json.dumps(key, default=str).encode()).hexdigest()
 
 

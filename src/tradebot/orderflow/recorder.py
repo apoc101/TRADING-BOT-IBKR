@@ -103,8 +103,18 @@ class Recorder:
         self.depth_refused: set[str] = set()    # NASDAQ direct depth was refused: stay on SMART (no ping-pong)
         self.depth_venues: dict[str, list[str]] = {}   # from warning 2152: depth venues IBKR serves per name
         self.line_refused: dict[str, float] = {}  # Level 1 refused with 101 (account's lines full): probed every 15 min
+        self.hot_log: list[dict] = []           # last slot changes, for the dashboard's Server page
+        self.min_rows: dict[int, int] = {}       # minute (epoch // 60) -> Level 1 rows, since this process started
+        self.rec_since: float | None = None
+        self.l1_seen = 0                          # Level 1 rows since start, for the rows-a-minute heartbeat
+        self.rate_mark: tuple[float, int] | None = None
+        self.l1_per_min: float | None = None
         self.line_cap: int | None = None          # Level 1 lines that actually fit today (learned from 101); None = config
         self.hot_order: list[str] = []
+        self.hot_slot: dict[str, int] = {}       # hot symbol -> slot index of the frozen design (hot.strata)
+        self.hot_label: dict[str, str] = {}      # hot symbol -> why it got the slot (catalyst/nonews/flex.../fill)
+        self.halt_at: dict[str, float] = {}      # symbol -> time of its latest halt or resume (crawler or IBKR)
+        self.halt_names: dict[str, float] = {}   # names put on the list because the crawler saw them halt
         self.vol_mark: dict[str, float] = {}
         self.halted: dict[str, float] = {}
         self.seen_halts: set[str] = set()
@@ -212,11 +222,15 @@ class Recorder:
                            _f(t.volume), _f(t.high), _f(t.low), _f(t.close), _f(t.halted), _f(t.shortableShares),
                            int(t.marketDataType or 0)))
                 self.last_tick = self.clock()
+                self.l1_seen += 1
+                m = int(self.last_tick // 60)
+                self.min_rows[m] = self.min_rows.get(m, 0) + 1
                 self.competing_since = None
                 h = _f(t.halted) or 0.0
                 if h != self.halted.get(sym, 0.0):
                     self.store.event(recv, sym, "ibkr_halted" if h else "ibkr_resumed", str(h))
                     self.halted[sym] = h
+                    self.halt_at[sym] = self.clock()
             for x in t.tickByTicks or ():
                 if isinstance(x, TickByTickAllLast):
                     a = x.tickAttribLast
@@ -254,6 +268,9 @@ class Recorder:
             src.setdefault("news", []).extend(r for r in self.news_extra if r[0] not in have)
         src["switcher"] = wl.from_switcher(wl.read_switcher(self.paper_log), self.day)
         src["scanner"] = wl.from_scanner(self.scanner_rows)
+        self.halt_names = {s: t for s, t in self.halt_names.items() if now - t <= 3600}   # stay an hour
+        if self.halt_names:
+            src["halt"] = [(s, 0.0, "halt") for s in sorted(self.halt_names, key=lambda k: -self.halt_names[k])]
         if self.sig_after is None and info.get("signals"):
             self.sig_after = max((s["id"] or 0) for s in info["signals"])
         return src, info
@@ -371,15 +388,30 @@ class Recorder:
             scores[s] = wl.hot_score(dv, move)
             self.vol_mark[s] = vol
         slots = max(h["depth"], h["tbt_last"])
-        boost = float(h.get("catalyst_boost", 1.0))
         never = set(self.no_data)
         for s in scores:
             if self.is_etp(s):              # backstop: watch() already keeps ETPs off the list
                 never.add(s)
-            elif boost != 1.0 and self.catalyst(s):
-                scores[s] *= boost
-        new = wl.pick_hot(scores, self.hot, slots, self.clock(), h["min_hold_minutes"] * 60, h["switch_ratio"],
-                          never=never)
+        strata = list(h.get("strata") or [])
+        if strata:                          # frozen design: one slot per situation (docs/orderflow.md)
+            strata = (strata + ["flex"] * slots)[:slots]
+            picks = wl.pick_strata(scores, self.hot, self.hot_slot, strata,
+                                   {s: wl.tags(self.reasons.get(s)) for s in self.tickers}, self.halt_at,
+                                   self.clock(), h["min_hold_minutes"] * 60, h["switch_ratio"],
+                                   float(h.get("halt_window_minutes", 30)) * 60, never=never)
+            self.hot_slot = {s: i for s, i, _ in picks}
+            for s, _i, label in picks:
+                if label:
+                    self.hot_label[s] = label
+            self.hot_label = {s: v for s, v in self.hot_label.items() if s in self.hot_slot}
+            new = [s for s, _i, _l in picks]
+        else:                               # old rule: the most active names, news-backed names boosted
+            boost = float(h.get("catalyst_boost", 1.0))
+            for s in scores:
+                if s not in never and boost != 1.0 and self.catalyst(s):
+                    scores[s] *= boost
+            new = wl.pick_hot(scores, self.hot, slots, self.clock(), h["min_hold_minutes"] * 60, h["switch_ratio"],
+                              never=never)
         new.sort(key=lambda s: -scores.get(s, 0.0))
         self.set_hot(new, scores)
 
@@ -471,11 +503,17 @@ class Recorder:
         for s in set(old) - set(new):
             self.hot.pop(s, None)
             self.store.event(ns(), s, "hot_off")
+            self.hot_log.append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "symbol": s, "on": False})
         for s in new:
             if s not in self.hot:
                 self.hot[s] = t
-                self.store.event(ns(), s, "hot_on", None, {"score": round((scores or {}).get(s, 0.0), 3),
-                                                          "why": self.reasons.get(s)})
+                self.store.event(ns(), s, "hot_on", self.hot_label.get(s),
+                                 {"score": round((scores or {}).get(s, 0.0), 3), "why": self.reasons.get(s),
+                                  "slot": self.hot_label.get(s), "sel": self.cfg["hot"].get("selection")})
+                self.hot_log.append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "symbol": s,
+                                     "on": True, "slot": self.hot_label.get(s),
+                                     "score": round((scores or {}).get(s, 0.0), 2)})
+        del self.hot_log[:-80]
         self.hot_order = list(new)
 
     # --- crawler events -----------------------------------------------------------------------------------
@@ -499,6 +537,15 @@ class Recorder:
                     ts = ns(pd.Timestamp(at).to_pydatetime())
                 except (ValueError, TypeError):
                     ts = ns()
+                if abs(self.clock() - ts / 1e9) <= 1800:      # fresh: the flex hot slot goes to it (frozen design)
+                    self.halt_at[sym] = max(self.halt_at.get(sym, 0.0), ts / 1e9)
+                    if sym not in self.tickers and sym not in self.cfg["excluded"]:
+                        self.reasons[sym] = [f"halt {hlt.get('halt_code') or ''}".strip()]
+                        self.halt_names[sym] = self.clock()
+                        try:
+                            self.watch([sym])
+                        except Exception as e:
+                            log.warning("halt watch %s: %s", sym, e)
                 self.store.event(ts, sym, kind, hlt.get("halt_code"),
                                  {"halt_id": hid, "resume_id": hlt.get("resume_id"), "reason": hlt.get("reason"),
                                   "news_halt": hlt.get("news_halt"), "halt_time_et": hlt.get("halt_time_et"),
@@ -560,15 +607,46 @@ class Recorder:
         if hot:
             self.set_hot([h for h in hot if h in self.tickers])
 
+    def quiet_minutes(self) -> dict:
+        """Minutes with no Level 1 row at all since this process began recording today (a live view of holes;
+        the nightly gap file in pool/gaps/ is the full record)."""
+        if self.rec_since is None:
+            return {"since": None, "minutes": 0, "missing": 0, "gaps": []}
+        a, b = int(self.rec_since // 60) + 1, int(self.clock() // 60)      # whole minutes only
+        gaps, run = [], None
+        for m in range(a, b):
+            if self.min_rows.get(m):
+                if run:
+                    gaps.append(run)
+                    run = None
+            else:
+                run = [run[0], m] if run else [m, m]
+        if run:
+            gaps.append(run)
+        hm = lambda m: ny_now(m * 60).strftime("%H:%M")      # noqa: E731
+        return {"since": datetime.fromtimestamp(self.rec_since, timezone.utc).isoformat(timespec="seconds"),
+                "minutes": max(b - a, 0), "missing": sum(y - x + 1 for x, y in gaps),
+                "gaps": [{"from": hm(x), "to": hm(y + 1), "minutes": y - x + 1} for x, y in gaps[-20:]]}
+
     def status(self, state: str) -> dict:
+        now = self.clock()
+        if self.rate_mark is None:
+            self.rate_mark = (now, self.l1_seen)
+        elif now - self.rate_mark[0] >= 60:          # Level 1 rows a minute over the last minute or so
+            self.l1_per_min = round((self.l1_seen - self.rate_mark[1]) * 60 / (now - self.rate_mark[0]), 1)
+            self.rate_mark = (now, self.l1_seen)
         st = {"time": datetime.now(timezone.utc).isoformat(), "state": state, "day": self.day,
               "connected": bool(self.ib.isConnected()), "delayed": self.delayed, "client_id": self.client_id,
-              "streaming": len(self.tickers), "hot": self.hot_order, "no_data": sorted(self.no_data)[:50],
+              "streaming": len(self.tickers), "hot": self.hot_order,
+              "selection": self.cfg["hot"].get("selection"),
+              "hot_slots": {h: self.hot_label.get(h) for h in self.hot_order}, "no_data": sorted(self.no_data)[:50],
               "last_tick_age_s": round(self.clock() - self.last_tick) if self.last_tick else None,
               "competing_session": self.competing_since is not None,
               "depth_direct": sorted(self.depth_direct), "depth_slots": self.cfg["hot"]["depth"],
               "line_refused": sorted(self.line_refused),
-              "line_cap": self.line_cap,
+              "line_cap": self.line_cap, "l1_rows_per_min": self.l1_per_min,
+              "watching": {k: self.reasons.get(k) or (["core"] if k in self.cfg["core"] else []) for k in sorted(self.tickers)},
+              "hot_log": self.hot_log[-40:], "quiet": self.quiet_minutes(),
               "depth_venues": {h: self.depth_venues.get(h) for h in self.hot_order[:self.cfg["hot"]["depth"]]},
               "rows": dict(self.store.counts) if self.store else {}, "errors": self.errors[-10:]}
         self.root.mkdir(parents=True, exist_ok=True)
@@ -608,6 +686,8 @@ class Recorder:
         self.no_data.clear()
         self.depth_refused.clear()
         self.news_extra, self.scanner_rows, self.vol_mark, self.halted = [], [], {}, {}
+        self.hot_slot, self.hot_label, self.halt_at, self.halt_names = {}, {}, {}, {}
+        self.rec_since, self.min_rows = None, {}
         self.seen_halts.clear()
         self.sig_after = None
         self.halt_after = None
@@ -617,6 +697,11 @@ class Recorder:
         self.day = day
         self.store = Store(self.root, day)
         self.store.event(ns(), None, "session_start", None, {"delayed": self.delayed})
+        self.rec_since, self.min_rows, self.hot_log = self.clock(), {}, []
+        h = cfg["hot"]
+        self.store.event(ns(), None, "selection", h.get("selection"),
+                         {k: h.get(k) for k in ("strata", "depth", "tbt_last", "tbt_bidask", "rerank_minutes",
+                                                "min_hold_minutes", "switch_ratio", "halt_window_minutes")})
         while self.clock() < end_s:
             if not self.ib.isConnected():
                 try:

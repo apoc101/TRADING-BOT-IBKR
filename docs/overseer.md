@@ -69,3 +69,9 @@ Added 10 Dec 2026 after IB Gateway stayed down from midnight New York into the n
 - A problem that lasts two checks (~10 min) starts the "Server alert" workflow, which opens a GitHub issue labelled
   `server` (GitHub emails the owner). When the check passes again the issue is closed with a note. State in KV
   `health`, written only on a change.
+- Email straight from the Worker (11 Dec): with the secrets `RESEND_API_KEY` and `ALERT_EMAIL` set (repo secrets, put
+  on the Worker by "Deploy dashboard"), each alert and its all-clear is also emailed through Resend, using no
+  GitHub Actions minutes. An alert counts as sent if either route works. Without a verified domain Resend only
+  delivers to the address the Resend account was opened with, which is all this needs.
+- Two more findings in regular hours: `recorder_thin` (under 100 quote rows a minute) and `recorder_few_names`
+  (under 60 names streaming, or more than 15 refused for lack of data lines).

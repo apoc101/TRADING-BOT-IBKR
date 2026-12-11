@@ -352,13 +352,14 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     shorts: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>',
     news: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>',
     ibkr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0"/></svg>',
+    server: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>',
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
-  const VIEWS = [["overview", "Overview", "Home"], ["ibkr", "IBKR paper", "IBKR"], ["switcher", "Strategy switcher", "Switcher"], ["scanner", "Scanner", "Scanner"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"]];
-  const GROUPS = [["Desk", ["overview", "ibkr", "switcher"]], ["Markets", ["scanner", "shorts", "news"]], ["Research", ["trades", "scoring"]], ["Control", ["safety"]]];
+  const VIEWS = [["overview", "Overview", "Home"], ["ibkr", "IBKR paper", "IBKR"], ["switcher", "Strategy switcher", "Switcher"], ["scanner", "Scanner", "Scanner"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"], ["server", "Server", "Server"]];
+  const GROUPS = [["Desk", ["overview", "ibkr", "switcher"]], ["Markets", ["scanner", "shorts", "news"]], ["Research", ["trades", "scoring"]], ["Control", ["safety", "server"]]];
   const groupOf = (k) => (GROUPS.find(([, ks]) => ks.includes(k)) || ["Desk"])[0];
   let swq = null;      // live prices for the switcher account's positions: {at, prices: {SYM: {p, t}}} from /api/quotes
-  let data = null, ib = null, ibErr = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
+  let data = null, ib = null, ibErr = null, srv = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
   // Has the US market opened on the switcher's entry day? Before 09:30 New York there is no open price yet.
   const swOpened = (q) => !!q?.entry_date && new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }).slice(0, 16) >= `${q.entry_date} 09:30`;
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
@@ -379,13 +380,14 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   }
   // IBKR paper live view: pushed by the server's watcher within ~10 s of any order, fill or decision (docs/ibkr.md).
   async function loadIbkr() {
-    if (window.DASH_DATA) { ib = window.DASH_DATA.ibkr_live || null; if (["ibkr", "overview"].includes(view()) && data) render(); return; }
+    if (window.DASH_DATA) { ib = window.DASH_DATA.ibkr_live || null; srv = window.DASH_DATA.server_extra || null; if (["ibkr", "overview", "server"].includes(view()) && data) render(); return; }
     try {
       const r = await fetch("api/ibkr", { credentials: "same-origin", cache: "no-store" });
       if (r.status === 401) return showLogin();
       ib = r.status === 404 ? null : r.ok ? await r.json() : ib; ibErr = r.ok || r.status === 404 ? null : "HTTP " + r.status;
+      if (view() === "server") { const x = await fetch("api/server", { credentials: "same-origin", cache: "no-store" }); if (x.ok) srv = await x.json(); }
     } catch (e) { ibErr = e.message; }
-    if (["ibkr", "overview"].includes(view()) && data) render();
+    if (["ibkr", "overview", "server"].includes(view()) && data) render();
   }
   // Live prices of the switcher account's open positions (James, 9 Dec 2026): every 30 s in US market hours.
   const usHours = () => {
@@ -1207,8 +1209,77 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
         <div class="card kpi"><span class="lbl">Rows today</span><b>${n(rows.l1)}</b><small>quotes L1 · ${n(rows.trades)} trades · ${n(rows.depth)} book</small></div>
         <div class="card kpi"><span class="lbl">Hot names</span><b style="font-size:1rem">${esc((r.hot || []).join(", ") || "–")}</b><small>tick-by-tick + Level 2${(r.depth_direct || []).length ? " · Nasdaq book: " + esc(r.depth_direct.join(", ")) : ""}</small></div>
       </section>
-      <p class="muted" style="margin:.5rem 0 0">${r.last_report ? `Latest tape report: ${esc(r.last_report)}. ` : ""}${bf ? `History backfill: ${n(bf.finished)} name-days done${bf.remaining ? ", " + n(bf.remaining) + " queued" : ""}. ` : ""}Server code ${esc(r.code || "–")}${r.reboot_required ? " · OS restart pending (weekend)" : ""}.${(r.errors || []).length ? `<br><small>Last warnings: ${(r.errors || []).map(esc).join(" · ")}</small>` : ""}</p>
+      <p class="muted" style="margin:.5rem 0 0">${r.last_report ? `Latest tape report: ${esc(r.last_report)}. ` : ""}${bf ? `History backfill: ${n(bf.finished)} name-days done${bf.remaining ? ", " + n(bf.remaining) + " queued" : ""}. ` : ""}<a href="#server">Everything the server is tracking is on the Server page.</a> Server code ${esc(r.code || "–")}${r.reboot_required ? " · OS restart pending (weekend)" : ""}.${(r.errors || []).length ? `<br><small>Last warnings: ${(r.errors || []).map(esc).join(" · ")}</small>` : ""}</p>
     </section>`;
+  }
+
+
+  // ---------- Server page (James, 11 Dec 2026): what the server is doing and recording, from the watcher's push ----------
+  const WHY = { news: "News", gap: "Pre-market gap", scanner: "IBKR scanner", switcher: "Switcher pick", crawler: "Crawler watchlist", halt: "Halt", core: "Index", hot: "Hot slot" };
+  const SLOT = { catalyst: "News or gap name", nonews: "Unexplained mover", flex: "Most active", "flex:halt": "Just halted or resumed", "flex:switcher": "Switcher pick", fill: "Filler (no name fits)", score: "Most active" };
+  function server(d) {
+    const sub = "What the trading server is doing and recording · updates within about 10 seconds of a change, at least every 3 to 10 minutes";
+    if (!ib) return header("Server", sub, d) + `<div class="banner sample">${ibErr ? "Could not load the server's view (" + esc(ibErr) + ")." : "Nothing pushed yet. The server's watcher sends the first snapshot once it is running."}</div>`;
+    const r = ib.recorder || {}, sv = ib.server || {}, x = sv.recorder || {}, sy = sv.sync || {}, n = (v) => v == null ? "–" : Number(v).toLocaleString("en-GB");
+    const age = (Date.now() - new Date(ib.at)) / 1000, stale = age > (r.state === "recording" ? 900 : 3600);
+    const ago = age < 90 ? Math.round(age) + " s ago" : age < 5400 ? Math.round(age / 60) + " min ago" : dhm(ib.at);
+    const rec = r.state === "recording", tick = r.last_tick_age_s, rows = r.rows || {};
+    const bad = stale || r.competing_session || (rec && (r.connected === false || (tick ?? 0) > 300));
+    const yes = (t) => `<span class="up num">✓ ${t}</span>`, no = (t) => `<span class="warn num">! ${t}</span>`;
+    const alerts = Object.entries(srv?.alerts || {}).filter(([, a]) => a.issued);
+    // tracked names, grouped by the first reason each is on the list
+    const watching = Object.entries(x.watching || {}), hot = r.hot || [], slots = x.hot_slots || {};
+    const tag = (rs) => [...new Set((rs || []).map((t) => String(t).split(" ")[0]))];
+    const counts = {}; watching.forEach(([, rs]) => tag(rs).forEach((t) => { counts[t] = (counts[t] || 0) + 1; }));
+    const detail = (rs) => (rs || []).map((t) => { const [k, ...rest] = String(t).split(" "); return `<small class="botc">${esc(WHY[k] || k)}</small>${rest.length ? " " + esc(rest.join(" ").replace(/ #\d+$/, "")) : ""}`; }).join(" · ") || `<span class="muted">carried over</span>`;
+    const order = (a, b) => (hot.includes(b[0]) - hot.includes(a[0])) || a[0].localeCompare(b[0]);
+    const q = x.quiet || {}, lineFull = x.line_cap != null;
+    const svc = Object.entries(sy.services || {}), svcBad = svc.filter(([k, v]) => v !== "active" && !(k === "tradebot-orderflow-backfill" && v === "inactive"));
+    const jobs = srv?.jobs || {}, job = (k, label) => { const j = jobs[k]; return `<div><span>${label}</span>${j ? `<span class="num ${j.outcome && !/ok|success|done|skip/i.test(j.outcome) ? "warn" : "muted"}">${esc(j.mode || "–")} · ${esc(j.outcome || (j.ran ? "ran" : "nothing due"))} · ${dhm(j.finished_at)}</span>` : `<span class="muted num">no run reported yet</span>`}</div>`; };
+    const bf = r.backfill;
+    return header("Server", sub, d) + `
+    ${stale ? `<div class="banner bad"><h2>The server has not reported for ${Math.round(age / 60)} minutes</h2><span>Everything below is as of ${dhm(ib.at)} UK. The server restarts a dead IB Gateway by itself after 20 minutes; you get an alert if it stays down.</span></div>` : ""}
+    ${alerts.map(([k, a]) => `<div class="banner bad"><h2>Open alert: ${esc(k.replace(/_/g, " "))}</h2><span>Open since ${dhm(new Date(a.since).toISOString())} UK.</span></div>`).join("")}
+    ${r.competing_session ? `<div class="banner bad"><h2>Another IBKR login is taking the market data</h2><span>Log into the IBKR website with your live username and click Log out. The recorder picks the data up again within about 5 minutes.</span></div>` : ""}
+    <section class="kpis" aria-label="Server numbers">
+      <div class="card kpi"><span class="lbl">Recorder</span><b>${esc(cap(stale ? "no report" : r.state || "–"))}</b><small>${rec ? (tick == null ? "no tick yet" : "last tick " + (tick < 90 ? tick + " s" : Math.round(tick / 60) + " min") + " ago") : "records 9 AM to 1 AM UK, Mon-Fri"}</small></div>
+      <div class="card kpi"><span class="lbl">Names tracked</span><b>${n(r.streaming)}</b><small>${lineFull ? `IBKR's line limit today is ${n(x.line_cap)}` : "room for more"}${(x.line_refused || []).length ? ` · ${x.line_refused.length} waiting` : ""}</small></div>
+      <div class="card kpi"><span class="lbl">Quote rows a minute</span><b>${n(x.l1_rows_per_min != null ? Math.round(x.l1_rows_per_min) : null)}</b><small>${n(rows.l1)} quotes · ${n(rows.trades)} trades · ${n(rows.depth)} book rows today</small></div>
+      <div class="card kpi"><span class="lbl">Holes since ${q.since ? hm(q.since) + " UK" : "start"}</span><b class="${q.missing ? "warn" : ""}">${q.since ? n(q.missing) + " min" : "–"}</b><small>${q.since ? `of ${n(q.minutes)} minutes recorded` : "not recording"}</small></div>
+    </section>
+    <section class="card"><div class="ch"><h2>Level 2 slots right now</h2><span>3 books at a time · rule ${esc(x.selection || "before the freeze")} · re-scored every 5 min</span></div>
+      ${hot.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Why it holds the slot</th><th>Why it is on the list</th><th>Book from</th></tr></thead><tbody>${hot.map((s) =>
+        `<tr><td class="s">${esc(s)}</td><td>${esc(SLOT[slots[s]] || slots[s] || "Most active")}</td><td style="white-space:normal;min-width:200px">${detail((x.watching || {})[s])}</td><td class="num muted">${esc(((x.depth_venues || {})[s] || []).join(", ") || "–")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No stock holds a Level 2 slot right now.</p>`}
+      ${(x.hot_log || []).length ? `<details style="margin-top:.6rem"><summary>Slot changes today (${x.hot_log.filter((e) => e.on).length} names took a slot)</summary><div class="log">${x.hot_log.slice().reverse().map((e) =>
+        `<div><span style="flex:none;width:64px" class="muted num">${hm(e.t)}</span><span style="flex:none;width:70px;font-weight:600" class="${e.on ? "up" : "muted"}">${e.on ? "took" : "left"}</span><span><b>${esc(e.symbol)}</b>${e.on ? ` · ${esc(SLOT[e.slot] || e.slot || "most active")}` : ""}</span></div>`).join("")}</div><span class="note">Times are UK. Shows the last 40 changes since the recorder last started.</span></details>` : ""}</section>
+    <section class="card"><div class="ch"><h2>Stocks being tracked</h2><span>${watching.length} names · ${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(WHY[k] || k)} ${v}`).join(" · ")}</span></div>
+      ${watching.length ? `<div class="tw" style="max-height:460px;overflow-y:auto"><table><thead><tr><th>Stock</th><th>Why it is on the list</th><th>Level 2</th></tr></thead><tbody>${watching.sort(order).map(([s, rs]) =>
+        `<tr><td class="s">${esc(s)}</td><td style="white-space:normal;min-width:240px">${detail(rs)}</td><td>${hot.includes(s) ? `<span class="up">yes</span>` : `<span class="muted">–</span>`}</td></tr>`).join("")}</tbody></table></div>
+        <span class="note">The list is rebuilt every 15 minutes from the crawler's news and pre-market gappers, IBKR's scanner, switcher picks and halts. A name can sit in several groups, so the counts add to more than the total.</span>` : `<p class="empty">${rec ? "The list arrives with the server's next update." : "Nothing is tracked outside recording hours."}</p>`}</section>
+    <div class="cols">
+      <div class="stack">
+        <section class="card"><div class="ch"><h2>Holes in the recording</h2><span>minutes with no quotes at all</span></div>
+          ${(q.gaps || []).length ? `<div class="tw"><table><thead><tr><th>From</th><th>To</th><th>Minutes</th></tr></thead><tbody>${q.gaps.map((g) => `<tr><td class="num">${esc(g.from)}</td><td class="num">${esc(g.to)}</td><td class="num warn">${g.minutes}</td></tr>`).join("")}</tbody></table></div><span class="note">Today, New York time, since the recorder last started.</span>` : `<p class="empty">${q.since ? "No holes today since the recorder started." : "Not recording right now."}</p>`}
+          ${(sv.gap_days || []).length ? `<div class="tw" style="margin-top:.6rem"><table><thead><tr><th>Day</th><th>Regular hours covered</th><th>Usual names</th><th>Holes in regular hours</th></tr></thead><tbody>${sv.gap_days.slice().reverse().map((g) =>
+            `<tr><td>${day(g.date, { weekday: "short", day: "numeric", month: "short" })}</td><td class="num ${g.rth_coverage_pct != null && g.rth_coverage_pct < 99 ? "warn" : "up"}">${g.rth_coverage_pct ?? "–"}%</td><td class="num">${n(g.names_usual_rth)}</td><td style="white-space:normal">${(g.gaps || []).map((h) => `${esc(h.from)}-${esc(h.to)} ${h.kind === "thin" ? "thin" : "nothing"}`).join(", ") || `<span class="muted">none</span>`}</td></tr>`).join("")}</tbody></table></div>` : ""}</section>
+        <section class="card"><div class="ch"><h2>Jobs on the server</h2><span>latest run of each</span></div><div class="checks">
+          ${job("pass", "Alpaca 15-minute pass")}${job("postday", "Post-day analysis")}
+          <div><span>History backfill</span>${bf ? `<span class="num muted">${n(bf.finished)} name-days done${bf.remaining ? " · " + n(bf.remaining) + " queued" : ""}${bf.phase ? " · " + esc(bf.phase) : ""}</span>` : `<span class="muted num">no status yet</span>`}</div>
+          <div><span>Latest tape report</span><span class="num muted">${esc(r.last_report || "none yet")}</span></div></div></section>
+      </div>
+      <div class="stack">
+        <section class="card"><div class="ch"><h2>Machine</h2><span>${sy.time ? "checked " + dhm(sy.time) + " UK" : "no check yet"}</span></div><div class="checks">
+          <div><span>Last report from the server</span>${stale ? no(ago) : yes(ago)}</div>
+          <div><span>IB Gateway</span>${sy.gateway_api == null ? `<span class="muted num">–</span>` : sy.gateway_api === "up" ? yes("answering") : no(`down ${sy.gateway_down_min ?? "?"} min`)}</div>
+          <div><span>Services</span>${svc.length ? (svcBad.length ? no(svcBad.map(([k, v]) => `${esc(k.replace("tradebot-", ""))} ${esc(v)}`).join(", ")) : yes(`${svc.length} of ${svc.length} running`)) : `<span class="muted num">–</span>`}</div>
+          <div><span>Code version</span><span class="num muted">${esc(sy.deployed || r.code || "–")}${sy.recorder_restart_pending ? " · recorder restarts after tonight's close" : ""}</span></div>
+          <div><span>Disk free</span>${sy.disk_free_gb == null ? `<span class="muted num">–</span>` : (sy.disk_free_gb < 10 ? no : yes)(sy.disk_free_gb + " GB" + (sy.orderflow_mb != null ? " · recordings use " + (sy.orderflow_mb / 1024).toFixed(1) + " GB" : ""))}</div>
+          <div><span>System restart</span>${sy.reboot_required || r.reboot_required ? `<span class="warn num">due · Saturday 11 AM UK</span>` : yes("not needed")}</div></div></section>
+        <section class="card"><div class="ch"><h2>Recent changes on the server</h2><span>newest first</span></div>
+          ${(sv.deploys || []).length ? `<div class="log">${sv.deploys.slice().reverse().map((l) => { const [t, ...rest] = String(l).split(" "); return `<div><span style="flex:none;width:120px" class="muted num">${dhm(t)}</span><span>${esc(rest.join(" "))}</span></div>`; }).join("")}</div>` : `<p class="empty">Nothing logged yet.</p>`}
+          <span class="note">Times are UK. Read-only page: nothing here can place an order or change the server.</span></section>
+      </div>
+    </div>`;
   }
 
   function ibkr(d) {
@@ -1346,7 +1417,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     $("#topbar").innerHTML = topbar(d);
     $("#tbtn").addEventListener("click", () => { const k = document.documentElement.dataset.theme === "terminal" ? "graphite" : "terminal"; window.setTheme(k); render(); });
     const tp = tape(d); $("#tape").innerHTML = tp; $("#tape").hidden = !tp;
-    const body = { overview, scanner, trades, switcher, shorts, ibkr, news, scoring, safety }[v](d);
+    const body = { overview, scanner, trades, switcher, shorts, ibkr, news, scoring, safety, server }[v](d);
     const hs = d.overseer?.halt;
     const halt = hs?.halted ? `<div class="banner bad"><h2>New trades are switched off</h2><span>${esc(hs.reason || "No reason given")}. Switched off by ${esc(hs.by || "unknown")}${hs.at ? ", " + dhm(hs.at) : ""}. Open trades keep their stops and timed exits. <a href="#safety">Switch trading back on under Safety.</a></span></div>` : "";
     $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + halt + body;
@@ -1363,11 +1434,11 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, val] = b.dataset.set.split(":"); ui[k] = val; store.set("ui", JSON.stringify(ui)); render(); }));
   }
   try { ui = { ...ui, ...JSON.parse(store.get("ui") || "{}") }; } catch {}
-  addEventListener("hashchange", () => { render(); scrollTo(0, 0); if (view() === "ibkr") loadIbkr(); });
+  addEventListener("hashchange", () => { render(); scrollTo(0, 0); if (["ibkr", "server"].includes(view())) loadIbkr(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   render(); load(); loadIbkr();
-  setInterval(() => { if (!document.hidden) { load(); if (view() !== "ibkr") loadIbkr(); } }, 60000);
-  setInterval(() => { if (!document.hidden && view() === "ibkr") loadIbkr(); }, 10000);
+  setInterval(() => { if (!document.hidden) { load(); if (!["ibkr", "server"].includes(view())) loadIbkr(); } }, 60000);
+  setInterval(() => { if (!document.hidden && ["ibkr", "server"].includes(view())) loadIbkr(); }, 10000);
   setInterval(() => { if (!document.hidden) loadQuotes(); }, 30000);
   if ("serviceWorker" in navigator && !window.DASH_DATA && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
