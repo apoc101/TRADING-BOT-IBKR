@@ -1650,6 +1650,34 @@ def s_intraday_reversal(mkt, tier, k):
     return _top_k(-si, first, ok, k)
 
 
+def s_low_skew(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the most negative skewness of daily returns over the last
+    120 sessions (100+ valid), among stocks up over that span (Boyer, Mitton and Vorkink 2010: investors overpay for
+    right-skewed stocks, so left-skewed ones are cheap)."""
+    r = mkt.df["close"].pct_change()
+    sk = r.rolling(120, min_periods=100).skew().to_numpy("float64")
+    c = mkt.df["close"]
+    up = (c / c.shift(120) - 1).to_numpy("float64") > 0
+    mo = mkt.dates.to_period("M").to_numpy()
+    first = np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+    return _top_k(-sk, first, tier_mask(mkt, tier) & np.isfinite(sk) & up, k)
+
+
+def s_close_location(mkt, tier, k):
+    """Each week's first session: buy the k stocks whose closes sat highest in their daily ranges over the last 20
+    sessions (average of (close - low) / (high - low), ranges of 1%+ only), among stocks up over those 20 sessions
+    (persistent buying into the close)."""
+    with np.errstate(invalid="ignore", divide="ignore"):
+        rng = mkt.h - mkt.l
+        clv = np.where(rng / mkt.c >= 0.01, (mkt.c - mkt.l) / rng, np.nan)
+    score = pd.DataFrame(clv).rolling(20, min_periods=15).mean().to_numpy("float64")
+    c = mkt.df["close"]
+    up = (c / c.shift(20) - 1).to_numpy("float64") > 0
+    wk = mkt.dates.to_period("W").to_numpy()
+    first = np.flatnonzero(np.r_[True, wk[1:] != wk[:-1]])
+    return _top_k(score, first, tier_mask(mkt, tier) & np.isfinite(score) & up, k)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2924,6 +2952,17 @@ FAMILIES = [
            "leg of this paper already failed here. Long-only.",
            1, {"k": [10, 30], "hold": [5, 20], "stop": [None]},
            s_intraday_reversal, ("k",), added="2026-12-11"),
+    Family("low_skew_long", "Web research (Boyer, Mitton and Vorkink 2010, idiosyncratic skewness). Each month buy the "
+           "10 or 30 stocks with the most left-skewed daily returns over 120 sessions (and up over that span); hold 20 or "
+           "40 days. Reason: investors overpay for lottery-like right skew, so left-skewed stocks are cheap; risk: the "
+           "left tail. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_low_skew, ("k",), added="2026-12-11"),
+    Family("close_location_long", "Price-pattern idea. Each week buy the 10 or 30 stocks whose closes have sat highest "
+           "in their daily ranges over 20 sessions (and are up over that span); hold 5 or 20 days. Reason: persistent "
+           "buying into the close marks institutional accumulation; risk: crowded closing auctions. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 20], "stop": [None]},
+           s_close_location, ("k",), added="2026-12-11"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
