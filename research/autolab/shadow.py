@@ -30,10 +30,17 @@ def _collect_signals(mkt, fam, tier, p, rule, meta=None):
     the nightly review and the pipeline read this instead of recomputing every idea themselves."""
     try:
         lo = mkt.dates[-1] - pd.Timedelta(days=SIGNAL_DAYS)
-        ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=lo, hi=mkt.dates[-1] + pd.Timedelta(days=1))
+        sig = fam.sig(mkt, tier, p)
+        ti, ni = events(mkt, sig, rule.hold, lo=lo, hi=mkt.dates[-1] + pd.Timedelta(days=1))
+        last = mkt.T - 1
+        # events() drops the panel's last day (no next open yet): take today's signals straight from the array,
+        # skipping stocks already inside an open trade for this idea (nightly review, 11 Dec)
+        busy = {int(n) for t, n in zip(ti, ni) if t + rule.hold >= last}
+        today = [int(n) for n in np.flatnonzero(np.asarray(sig[last], bool)) if int(n) not in busy]
+        ti = np.concatenate([ti, np.full(len(today), last, dtype=ti.dtype if len(ti) else int)]).astype(int)
+        ni = np.concatenate([ni, np.array(today, dtype=int)]).astype(int)
         if not len(ti):
             return
-        last = mkt.T - 1
         new = ti == last
         tr = simulate(mkt, ti[~new], ni[~new], rule) if (~new).any() else pd.DataFrame()
         meta = meta or {}
