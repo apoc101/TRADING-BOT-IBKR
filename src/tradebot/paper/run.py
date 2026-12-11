@@ -646,11 +646,18 @@ def main() -> int:
     ap.add_argument("--state", default=str(ROOT / "data" / "paper"))
     ap.add_argument("--config", default=str(ROOT / "config" / "paper.yaml"))
     ap.add_argument("--dry-run", action="store_true", help="decide and log, but send no orders")
+    ap.add_argument("--shadow", action="store_true",
+                    help="the server's shadow run (docs/server-jobs.md): --dry-run, and no order, change or cancel ever reaches Alpaca")
     ap.add_argument("--broker", choices=("alpaca", "ibkr"), default="alpaca",
                     help="where orders go; ibkr = IBKR paper via TWS/IB Gateway, market data still from Alpaca (docs/ibkr.md)")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
     broker = Alpaca()
+    if a.shadow:
+        from tradebot.paper.alpaca import ShadowAlpaca
+        if a.broker != "alpaca":
+            ap.error("--shadow works with the Alpaca broker only")
+        broker, a.dry_run = ShadowAlpaca(), True
     if a.broker == "ibkr":
         from tradebot.broker.ibkr import IBKR, Hybrid
         broker = Hybrid(broker, IBKR())

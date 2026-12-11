@@ -1005,7 +1005,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
         <section class="card"><div class="ch"><h2>Health checks</h2></div><div class="checks">
           <div><span>Last run</span>${last == null ? no("none yet") : !open || mins <= 25 ? yes(dhm(last)) : no(mins + " min ago")}</div>
           <div><span>Recent runs succeeded</span>${done.length ? (ok === done.length ? yes(`${ok} of ${done.length}`) : no(`${ok} of ${done.length}`)) : `<span class="muted num">no history yet</span>`}</div>
-          <div><span>Last run started by</span>${runs[0] ? `<span class="num muted">${runs[0].event === "schedule" ? "GitHub schedule" : "Cloudflare timer or by hand"}</span>` : `<span class="muted num">no history yet</span>`}</div>
+          <div><span>Last run started by</span>${runs[0] ? `<span class="num muted">${runs[0].event === "schedule" ? "GitHub schedule" : runs[0].event === "server" ? "the trading server's timer" : "Cloudflare timer or by hand"}</span>` : `<span class="muted num">no history yet</span>`}</div>
           <div><span>Desk data fresh</span>${!open || age <= 25 ? yes(hm(d.generated_at) + " UK") : no(age + " min old")}</div>
           <div><span>Broker</span>${yes("Alpaca paper")}</div>
           <div><span>Errors today</span>${(d.history || []).slice(-1)[0]?.errors ? no((d.history.slice(-1)[0].errors) + " logged") : yes("none")}</div></div>

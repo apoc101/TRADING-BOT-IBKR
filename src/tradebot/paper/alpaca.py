@@ -124,3 +124,32 @@ class Alpaca:
         df = pd.DataFrame(rows, columns=["symbol", "t", "o", "h", "l", "c", "v", "vw"])
         df["t"] = pd.to_datetime(df["t"], utc=True)
         return df
+
+
+class ShadowAlpaca(Alpaca):
+    """Reads like Alpaca, but never sends an order, a change or a cancel: for the server's shadow runs
+    (docs/server-jobs.md), which run the real pass on a throwaway copy of the log beside the real one.
+
+    Every request that is not a GET is answered here, with an order that ended unfilled ("canceled", nothing
+    filled), so the pass carries on as if the broker had refused. Looking up one of those orders is answered here too.
+    """
+    def __init__(self) -> None:
+        super().__init__()
+        self.blocked: list[dict] = []
+
+    def _fake(self, **o) -> dict:
+        oid = f"shadow-{len(self.blocked) + 1}"
+        f = dict(id=oid, status="canceled", filled_qty="0", filled_avg_price=None, filled_at=None,
+                 symbol=o.get("symbol"), side=o.get("side"), type=o.get("type"), qty=o.get("qty"),
+                 limit_price=o.get("limit_price"), stop_price=o.get("stop_price"), client_order_id=o.get("client_order_id"))
+        self.blocked.append(f)
+        return f
+
+    def _req(self, method: str, url: str, **kw) -> dict | list | None:
+        if method.upper() != "GET":
+            body = kw.get("json") or {}
+            return None if method.upper() == "DELETE" else self._fake(**body)
+        if "/orders/shadow-" in url:
+            oid = url.rsplit("/", 1)[-1]
+            return next((dict(o) for o in self.blocked if o["id"] == oid), self._fake())
+        return super()._req(method, url, **kw)

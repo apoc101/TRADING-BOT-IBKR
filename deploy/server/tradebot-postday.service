@@ -1,0 +1,16 @@
+[Unit]
+Description=Trading bot: post-day analysis (end-of-day overseer, research records, switcher, analyst), mode from config/server_jobs.yaml
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=tradebot
+EnvironmentFile=/srv/tradebot/.env
+ExecStart=/srv/tradebot/bot/deploy/server/alpaca_jobs.sh postday
+# Above the sum of the steps' own time limits (alpaca_jobs.sh).
+TimeoutStartSec=80min
+# Loads whole-market daily panels for a few minutes; capped so the recorder and IB Gateway keep their share.
+Nice=10
+MemoryMax=3G
+CPUQuota=150%

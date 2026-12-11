@@ -1,0 +1,15 @@
+[Unit]
+Description=Alpaca paper pass every 15 minutes, 09:00-16:00 New York (the same slots as the Worker's GitHub dispatch)
+
+[Timer]
+# New York time, so US daylight saving needs no edit. :01/:16/:31/:46 are just after each 15-minute bar closes;
+# 15:54 is the extra pass before the close in case the 15:46 one runs late. Holidays: the pass checks Alpaca's clock.
+OnCalendar=Mon..Fri 09..15:01,16,31,46 America/New_York
+OnCalendar=Mon..Fri 15:54 America/New_York
+# 08:46: a check-in only (no trading step), so the Worker sees the server is running before the 09:01 pass
+OnCalendar=Mon..Fri 08:46 America/New_York
+AccuracySec=10s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

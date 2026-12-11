@@ -179,10 +179,22 @@ def market_clock() -> dict | None:
     return dict(is_open=j.get("is_open"), next_open=j.get("next_open"), next_close=j.get("next_close"))
 
 
-def workflow_runs(limit=20) -> list[dict]:
+def server_runs(state: Path | None, limit=20) -> list[dict]:
+    """The trading server's own run list (paper-log server/jobs/runs.json, docs/server-jobs.md): the passes it ran
+    for real. Used when the dashboard is built on the server, where there is no GitHub token."""
+    if state is None:
+        return []
+    try:
+        runs = json.loads((state / "server" / "jobs" / "runs.json").read_text())
+    except (OSError, ValueError):
+        return []
+    return [r for r in runs if r.get("job") == "pass" and r.get("mode") == "primary"][:limit]
+
+
+def workflow_runs(limit=20, state: Path | None = None) -> list[dict]:
     tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not (tok and repo):
-        return []
+        return server_runs(state, limit)
     try:
         r = requests.get(f"https://api.github.com/repos/{repo}/actions/workflows/paper-trader.yml/runs",
                          params={"per_page": limit}, timeout=15,
@@ -386,7 +398,7 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
     except Exception as e:  # noqa: BLE001 - never lose the dashboard over the description
         scoring = dict(error=f"{type(e).__name__}: {e}"[:200], checks=[])
 
-    runs = workflow_runs() if live else []
+    runs = workflow_runs(state=state) if live else []
     return clean(dict(
         version=1, generated_at=pd.Timestamp.now(tz="UTC").isoformat(), log_day=log_day,
         market=market_clock() if live else None,
@@ -733,10 +745,22 @@ def kv_namespace_id(create: bool = False) -> str | None:
     return ns
 
 
+def publish_via_worker(data: dict) -> str | None:
+    """On the trading server (no Cloudflare token): send the file to the dashboard Worker, which stores it in the
+    same KV key (POST /api/push/dashboard, the server's IBKR_PUSH_TOKEN). None when that isn't set up either."""
+    url, tok = os.environ.get("DASHBOARD_URL"), os.environ.get("IBKR_PUSH_TOKEN")
+    if not (url and tok):
+        return None
+    r = requests.post(f"{url.rstrip('/')}/api/push/dashboard", data=json.dumps(data, separators=(",", ":")), timeout=30,
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+    r.raise_for_status()
+    return "published (via the Worker)"
+
+
 def publish(data: dict) -> str:
     h, base = _cf()
     if h is None:
-        return "skipped: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set"
+        return publish_via_worker(data) or "skipped: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set"
     ns = kv_namespace_id()
     if ns is None:
         return f"skipped: KV namespace {KV_NAMESPACE} not found (run the 'Deploy dashboard' workflow first)"

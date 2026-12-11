@@ -1,0 +1,12 @@
+# Where the Alpaca paper pass (every 15 minutes) and the post-day analysis run. docs/server-jobs.md.
+# Flat "key: value" lines only: the workflows' gate reads this file with sed.
+#   off      GitHub Actions only; the server does nothing.
+#   shadow   GitHub Actions trades and saves as before. The server also runs the job, on a throwaway copy of the
+#            log, with no orders, no saving, no dashboard update and no alerts, and reports how it went in
+#            paper-log server/jobs/ (status.json, shadow/<date>.jsonl).
+#   primary  The server runs the job for real. GitHub's spare schedule stands down, and the Worker starts the
+#            GitHub job only when the server has not reported for 35 minutes (fallback).
+pass: shadow
+postday: shadow
+# The server does nothing before this New York date (the server's OS reboot is the weekend of 12-13 Dec 2026).
+start: 2026-12-14
