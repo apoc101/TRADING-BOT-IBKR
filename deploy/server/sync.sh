@@ -79,8 +79,10 @@ if [ -f /var/run/reboot-required ] && [ "$dow" = 6 ] && [ "$t" -ge 600 ] && [ "$
   systemctl is-active -q tradebot-orderflow-backfill 2>/dev/null && touch "$STATE/resume_backfill"
   date +%s > "$STATE/rebooted_at"
   echo "$(date -u +%FT%TZ) weekend reboot for system updates" >> "$STATE/history.log"
-  do_reboot=1
+  touch "$STATE/reboot_pending"
 fi
+# an early exit further down (no log checkout, lock busy) must not lose the reboot: the flag waits for the next run
+[ -f "$STATE/reboot_pending" ] && do_reboot=1
 if [ -f "$STATE/resume_backfill" ] && [ $do_reboot = 0 ]; then
   rm -f "$STATE/resume_backfill"
   [ "$dow" -ge 6 ] && systemctl start --no-block tradebot-orderflow-backfill \
@@ -192,5 +194,5 @@ if ! asbot git diff --cached --quiet; then
   done
 fi
 # the weekend reboot goes last, after the status (and its log line) has been pushed
-[ "${do_reboot:-0}" = 1 ] && systemctl reboot
+[ "${do_reboot:-0}" = 1 ] && rm -f "$STATE/reboot_pending" && systemctl reboot
 exit 0
