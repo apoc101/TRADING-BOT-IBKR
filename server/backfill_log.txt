@@ -1,17 +1,7 @@
-Result=exit-code
-ExecMainExitTimestamp=Thu 2026-12-10 05:30:00 UTC
-ExecMainStatus=1
-ActiveState=failed
-2026-12-10T05:18:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:18:00,457 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-10T05:19:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:19:00,459 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-10T05:19:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:19:00,460 INFO Disconnecting
-2026-12-10T05:19:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:19:00,460 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-10T05:19:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:19:00,460 ERROR Make sure API port on TWS/IBG is open
-2026-12-10T05:19:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:19:00,460 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-10T05:20:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:20:00,461 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-10T05:20:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:20:00,462 INFO Disconnecting
-2026-12-10T05:20:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:20:00,462 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-10T05:20:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:20:00,462 ERROR Make sure API port on TWS/IBG is open
+Result=success
+ExecMainExitTimestamp=
+ExecMainStatus=0
+ActiveState=activating
 2026-12-10T05:20:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:20:00,462 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
 2026-12-10T05:21:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:21:00,463 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-10T05:21:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:21:00,463 INFO Disconnecting
@@ -82,3 +72,13 @@ ActiveState=failed
 2026-12-10T05:30:00+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'exit-code'.
 2026-12-10T05:30:00+00:00 vps-23119a33 systemd[1]: Failed to start tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
 2026-12-10T05:30:00+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Consumed 36.952s CPU time.
+2026-12-11T01:45:07+00:00 vps-23119a33 systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York)...
+2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,718 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,719 INFO Connected
+2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,741 INFO Logged on to server version 228
+2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,787 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
+2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,787 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
+2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,787 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
+2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,787 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,787 INFO API connection ready
+2026-12-11T01:45:09+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,998 INFO Synchronization complete
