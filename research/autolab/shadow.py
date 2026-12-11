@@ -13,11 +13,65 @@ from __future__ import annotations
 
 import json
 
+import numpy as np
 import pandas as pd
 
 from controls import HERE, LEDGER, _rows
 from engine import events, simulate
 from families import BY_NAME, clear_cache
+
+
+SIGNAL_ROWS: list = []
+SIGNAL_DAYS = 45
+
+
+def _collect_signals(mkt, fam, tier, p, rule):
+    """Rows for the day's signals file (one per idea, stock and signal day over the last SIGNAL_DAYS calendar days):
+    the nightly review and the pipeline read this instead of recomputing every idea themselves."""
+    try:
+        lo = mkt.dates[-1] - pd.Timedelta(days=SIGNAL_DAYS)
+        ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=lo, hi=mkt.dates[-1] + pd.Timedelta(days=1))
+        if not len(ti):
+            return
+        last = mkt.T - 1
+        new = ti == last
+        tr = simulate(mkt, ti[~new], ni[~new], rule) if (~new).any() else pd.DataFrame()
+        for t, n in zip(ti[new], ni[new]):
+            SIGNAL_ROWS.append({"family": fam.name, "tier": tier, "sym": str(mkt.cols[n]), "side": int(rule.side),
+                                "signal_date": str(mkt.dates[t].date()), "price": _f(mkt.rc[t, n]), "status": "new signal",
+                                "net": None, "days": 0, "entry_date": None, "params": p})
+        for r in tr.itertuples():
+            t = int(r.ti)
+            end = t + 1 + rule.hold - 1                      # last day of the hold
+            if end > last:
+                status = "open"
+            elif t + int(r.days) == last or end == last:
+                status = "closed today"
+            else:
+                status = "closed"
+            SIGNAL_ROWS.append({"family": fam.name, "tier": tier, "sym": str(r.sym), "side": int(rule.side),
+                                "signal_date": str(mkt.dates[t].date()), "price": _f(mkt.rc[t, int(r.ni)]),
+                                "status": status, "net": _f(r.net), "days": int(r.days),
+                                "entry_date": str(pd.Timestamp(r.entry_date).date()), "params": p})
+    except Exception as e:                                    # never let the signals file break the forward log
+        print("signals file: skipped", fam.name, tier, e)
+
+
+def _f(x):
+    x = float(x)
+    return None if not np.isfinite(x) else round(x, 6)
+
+
+def write_signals(mkt, out_dirs):
+    day = str(mkt.dates[-1].date())
+    body = "".join(json.dumps(r, default=str) + "\n" for r in SIGNAL_ROWS)
+    for d in out_dirs:
+        try:
+            d.mkdir(parents=True, exist_ok=True)
+            (d / f"{day}.jsonl").write_text(body)
+        except OSError as e:
+            print("signals file: could not write", d, e)
+    return day, len(SIGNAL_ROWS)
 
 
 def run_shadow(mkt) -> list[dict]:
@@ -49,6 +103,7 @@ def run_shadow(mkt) -> list[dict]:
                         hi=mkt.dates[-1] + pd.Timedelta(days=1))
         closed = ti + rule.hold < mkt.T          # holding period fully in the data
         tr = simulate(mkt, ti[closed], ni[closed], rule)
+        _collect_signals(mkt, fam, tier, p, rule)
         out.append({**s, "closed_trades": len(tr), "net": float(tr["net"].mean()) if len(tr) else None,
                     "wins": int((tr["net"] > 0).sum()), "open_or_pending": [str(mkt.cols[n]) for n in ni[~closed]],
                     "signals_on_latest_day": [str(mkt.cols[n]) for t, n in zip(ti, ni) if t == mkt.T - 1],
