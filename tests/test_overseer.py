@@ -202,6 +202,7 @@ class FakeGitHub:
 
     def patch(self, url, json=None, timeout=None):
         self.calls.append(("PATCH", url, json))
+        return type("R", (), {"status_code": 200})()
 
 
 def test_alerts_open_one_issue_per_key_and_close_when_clear():

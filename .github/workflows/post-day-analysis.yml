@@ -32,12 +32,23 @@ jobs:
     outputs:
       ok: ${{ steps.when.outputs.ok }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: config/server_jobs.yaml
+          sparse-checkout-cone-mode: false
       - id: when
         env:
           EVENT: ${{ github.event_name }}
         run: |
           h=$(TZ=America/New_York date +%H); d=$(TZ=America/New_York date +%u)
-          if [ "$EVENT" != "schedule" ] || { [ "$h" -ge 16 ] && [ "$d" -le 5 ]; }; then
+          # the trading server runs it for real (config/server_jobs.yaml "postday: primary", docs/server-jobs.md):
+          # the spare schedule stands down; the Worker starts this only when the server has gone quiet
+          mode=$(sed -n 's/^postday: *\([a-z]*\).*/\1/p' config/server_jobs.yaml 2>/dev/null)
+          start=$(sed -n 's/^start: *\([0-9-]*\).*/\1/p' config/server_jobs.yaml 2>/dev/null)
+          if [ "$EVENT" = schedule ] && [ "$mode" = primary ] && [[ ! "$(TZ=America/New_York date +%F)" < "${start:-0000-00-00}" ]]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: the trading server runs the post-day analysis (config/server_jobs.yaml)" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT" != "schedule" ] || { [ "$h" -ge 16 ] && [ "$d" -le 5 ]; }; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "ok=false" >> "$GITHUB_OUTPUT"

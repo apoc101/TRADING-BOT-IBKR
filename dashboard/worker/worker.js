@@ -27,6 +27,10 @@ export default {
       if (!body) return json({ error: "no data yet" }, 404);
       return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
     }
+    // The trading server's Alpaca pass and post-day jobs (docs/server-jobs.md), all with the server's push token.
+    if (url.pathname === "/api/push/dashboard" && req.method === "POST") return serverPush(req, env, "dashboard");
+    if (url.pathname === "/api/push/jobs" && req.method === "POST") return serverPush(req, env, "jobs");
+    if (url.pathname === "/api/push/alert" && req.method === "POST") return serverPush(req, env, "alert");
     // The kill switch (docs/overseer.md): starts the "Bot control" workflow, which writes the halt file every bot reads.
     if (url.pathname === "/api/control" && req.method === "POST") {
       if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
@@ -46,7 +50,14 @@ export default {
   async scheduled(event, env, ctx) {
     // The after-close cron starts the post-day analyst instead (docs/post-day-analysis.md).
     const t = new Date(event.scheduledTime);
-    const analyst = t.getUTCMinutes() === 20 && [20, 21].includes(t.getUTCHours());   // the "20 20,21" cron in wrangler.toml
+    const analyst = t.getUTCMinutes() === 20 && [20, 21, 22].includes(t.getUTCHours());   // the "20 20,21,22" cron in wrangler.toml
+    // 22:20 UTC is only the fallback check for a server post-day run that failed or never came (docs/server-jobs.md)
+    if (analyst && t.getUTCHours() === 22) {
+      let why = null;
+      try { why = serverCovers(JSON.parse((await env.DATA.get("jobs")) || "null"), "post-day-analysis.yml", event.scheduledTime, true); }
+      catch (e) { why = `server jobs check failed (${e})`; }
+      if (why) { console.log(`skip post-day-analysis.yml (late check): ${why}`); return; }
+    }
     if (event.cron.startsWith("1,6,11,")) {
       // every 5 minutes, all week: the server health check; the trader only on its old :01/:16/:31/:46 slots
       ctx.waitUntil(serverHealth(env, event.scheduledTime));
@@ -125,13 +136,13 @@ async function serverHealth(env, now) {
   }
 }
 
-async function alertWorkflow(env, action, key, message) {
+async function alertWorkflow(env, action, key, message, kind = "server") {
   if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${action} ${key} not sent`); return false; }
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/server-alert.yml/dispatches`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json", "Content-Type": "application/json",
                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-health" },
-    body: JSON.stringify({ ref: "main", inputs: { action, key, message: message.slice(0, 900) } }),
+    body: JSON.stringify({ ref: "main", inputs: { action, key, message: message.slice(0, 900), kind } }),
   });
   console.log(`server alert ${action} ${key}: HTTP ${r.status}`);
   return r.ok;
@@ -139,6 +150,12 @@ async function alertWorkflow(env, action, key, message) {
 
 async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${workflow} not started`); return; }
+  try {
+    const why = serverCovers(JSON.parse((await env.DATA.get("jobs")) || "null"), workflow, scheduledTime);
+    if (why) { console.log(`skip ${workflow} (${cron}): ${why}`); return; }
+  } catch (e) {
+    console.log(`server jobs check failed (${e}); starting ${workflow} on GitHub`);
+  }
   const gh = (path, init = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}${path}`, {
     ...init,
     headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json",
@@ -158,6 +175,70 @@ async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   }
   const d = await gh("/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" } });
   console.log(`dispatch ${workflow} (${cron}): HTTP ${d.status}${d.ok ? "" : " " + (await d.text()).slice(0, 200)}`);
+}
+
+// ---- the trading server runs the Alpaca pass and the post-day analysis (docs/server-jobs.md) ----------------------
+// Each server run ends with a heartbeat (POST /api/push/jobs, kept in KV "jobs"). While the server's pass is "primary"
+// and has reported in the last 35 minutes, GitHub is not started: the server is doing the job. If it goes quiet (two
+// missed passes), GitHub takes over again by itself. Shadow runs never stand GitHub down.
+// The decision uses the server's report from its PREVIOUS run (at least ~14 minutes old), never a race with the run
+// starting this minute: KV reads can lag a fresh write by up to a minute. The server reports after every run, including
+// a check-in at 08:46 New York before the first pass, so a report under 20 minutes old means it is doing the passes.
+// One missed pass and GitHub runs the next slot. The only overlap left is the slot in which a server that was down
+// comes back; the overseer's broker-against-records check would catch a double order.
+export const SERVER_QUIET_MIN = 20;
+function serverModes(jobs) {           // the modes the server reported last (from whichever job reported last)
+  const p = (jobs && jobs.pass) || {}, d = (jobs && jobs.postday) || {};
+  const t = (x) => Date.parse(x.finished_at || 0) || 0;
+  return (t(d) > t(p) ? d.modes : p.modes) || p.modes || {};
+}
+export function serverPrimary(jobs, want) {
+  return serverModes(jobs)[want] === "primary";
+}
+const nyDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ms));
+export function serverCovers(jobs, workflow, now, late = false) {
+  const want = workflow === "paper-trader.yml" ? "pass" : workflow === "post-day-analysis.yml" ? "postday" : null;
+  if (!want || !jobs || !serverPrimary(jobs, want)) return late ? "no late post-day check unless the server runs it" : null;
+  const age = (x) => (x && x.finished_at ? (now - Date.parse(x.finished_at)) / 60000 : Infinity);
+  const pass = age(jobs.pass);
+  if (want === "pass") {
+    return pass >= 0 && pass < SERVER_QUIET_MIN ? `the trading server runs the pass (last report ${Math.round(pass)} min ago)` : null;
+  }
+  // post-day: the server runs it at 16:20 New York. GitHub runs it only if the server's run failed or never came.
+  const d = jobs.postday || {};
+  const doneToday = d.finished_at && nyDay(Date.parse(d.finished_at)) === nyDay(now);
+  if (doneToday) return d.outcome === "success" || d.ran === false ? "the post-day analysis was done on the trading server today" : null;
+  if (nyClock(now).min < 16 * 60 + 15) return "the trading server runs the post-day analysis at 16:20 New York";
+  // at 16:20 itself the server's run is just starting: stand down while its passes were reporting
+  if (nyClock(now).min < 16 * 60 + 30 && pass >= 0 && pass < 45) return "the trading server is starting the post-day analysis";
+  return null;
+}
+
+const ALERT_KEY = /^[A-Za-z0-9_.:-]{1,80}$/;
+async function serverPush(req, env, what) {
+  if (!env.IBKR_PUSH_TOKEN) return json({ error: "IBKR_PUSH_TOKEN not set" }, 503);
+  const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
+  if (!m || !same(await hmac("push", m[1]), await hmac("push", env.IBKR_PUSH_TOKEN))) return json({ error: "bad token" }, 403);
+  const body = await req.text();
+  if (body.length > (what === "dashboard" ? 20000000 : 20000)) return json({ error: "too big" }, 413);
+  let b;
+  try { b = JSON.parse(body); } catch { return json({ error: "not JSON" }, 400); }
+  if (what === "dashboard") {
+    await env.DATA.put("latest", body);              // the same key the GitHub runs write (tradebot.dashboard.build)
+    return json({ ok: true });
+  }
+  if (what === "jobs") {
+    if (!["pass", "postday"].includes(b.job)) return json({ error: "job must be pass or postday" }, 400);
+    const jobs = JSON.parse((await env.DATA.get("jobs")) || "{}");
+    jobs[b.job] = { mode: String(b.mode || ""), ran: !!b.ran, outcome: String(b.outcome || ""), modes: b.modes || {},
+                    finished_at: String(b.finished_at || new Date().toISOString()), duration_s: b.duration_s ?? null };
+    await env.DATA.put("jobs", JSON.stringify(jobs));
+    return json({ ok: true });
+  }
+  // what === "alert": the overseer on the server has no GitHub token, so its issues go through the "Server alert" workflow
+  if (!["open", "close"].includes(b.action) || !ALERT_KEY.test(String(b.key || ""))) return json({ error: "bad alert" }, 400);
+  const ok = await alertWorkflow(env, b.action, b.key, String(b.message || ""), "overseer");
+  return ok ? json({ ok: true }) : json({ error: "GitHub refused the alert workflow" }, 502);
 }
 
 // The server (tradebot.broker.watch) sends "Authorization: Bearer <IBKR_PUSH_TOKEN>". Same token is a Worker secret.

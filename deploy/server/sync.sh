@@ -31,14 +31,16 @@ if [ -n "$new" ] && [ "$new" != "$old" ]; then
   for u in deploy/recorder/*.service deploy/recorder/*.timer deploy/server/tradebot-*.service deploy/server/tradebot-*.timer; do
     inst=0
     echo "$changed" | grep -qxF "$u" && [ -f "/etc/systemd/system/$(basename "$u")" ] && inst=1
-    [[ "$u" == *backfill* || "$u" == *sync* ]] && [ ! -f "/etc/systemd/system/$(basename "$u")" ] && inst=1
+    [[ "$u" == *backfill* || "$u" == *sync* || "$u" == *tradebot-alpaca-pass* || "$u" == *tradebot-postday* ]] \
+      && [ ! -f "/etc/systemd/system/$(basename "$u")" ] && inst=1
     if [ $inst = 1 ]; then
       install -m 644 "$BOT/$u" /etc/systemd/system/ && echo "unit $(basename "$u") installed"
       reload=1
     fi
   done
   [ "${reload:-0}" = 1 ] && systemctl daemon-reload
-  for t in tradebot-orderflow-backfill.timer tradebot-sync.timer; do
+  # the Alpaca pass and post-day timers (docs/server-jobs.md) do nothing until config/server_jobs.yaml says so
+  for t in tradebot-orderflow-backfill.timer tradebot-sync.timer tradebot-alpaca-pass.timer tradebot-postday.timer; do
     [ -f /etc/systemd/system/$t ] && ! systemctl is-enabled -q $t && systemctl enable --now $t
   done
   echo "$changed" | grep -qE '^src/tradebot/orderflow/|^src/tradebot/crawler/|^config/orderflow|^deploy/recorder/|^pyproject.toml$|^ALL$' \
@@ -49,6 +51,21 @@ if [ -n "$new" ] && [ "$new" != "$old" ]; then
   echo "$new" > "$STATE/deployed"
   echo "$(date -u +%FT%TZ) deployed ${new:0:7} (was ${old:0:7})" >> "$STATE/history.log"
 fi
+# Units added after a deploy: installed and enabled here, outside the deploy block, because the run that deploys a
+# commit still executes the old copy of this script (bash read it before the reset). The next run, 10 minutes later,
+# is the new script. Does nothing once the units are in place. docs/server-jobs.md
+newunits=0
+for u in deploy/server/tradebot-alpaca-pass.service deploy/server/tradebot-alpaca-pass.timer \
+         deploy/server/tradebot-postday.service deploy/server/tradebot-postday.timer; do
+  if [ -f "$BOT/$u" ] && [ ! -f "/etc/systemd/system/$(basename "$u")" ]; then
+    install -m 644 "$BOT/$u" /etc/systemd/system/ && echo "unit $(basename "$u") installed" && newunits=1
+  fi
+done
+[ $newunits = 1 ] && systemctl daemon-reload
+for t in tradebot-alpaca-pass.timer tradebot-postday.timer; do
+  [ -f /etc/systemd/system/$t ] && ! systemctl is-enabled -q $t && systemctl enable --now $t \
+    && echo "$(date -u +%FT%TZ) enabled $t" >> "$STATE/history.log"
+done
 t=$(now_ny)
 if [ -f "$STATE/restart_recorder" ] && { [ "$t" -ge 2005 ] || [ "$t" -lt 0915 ]; }; then
   systemctl restart tradebot-recorder && rm -f "$STATE/restart_recorder" \
@@ -74,13 +91,18 @@ fi
 
 # ---- 2. report -------------------------------------------------------------------------------------------------
 [ -d "$LOG/.git" ] || exit 0
+# One lock around every fetch/rebase/commit/push to paper-log on this server: this script, run_pass.sh (IBKR pass)
+# and alpaca_jobs.sh (Alpaca pass and post-day analysis, docs/server-jobs.md) all push to it.
+LOCK=$ROOT/state/paperlog.lock
+mkdir -p "$ROOT/state" && { [ -e "$LOCK" ] || install -o tradebot -g tradebot -m 644 /dev/null "$LOCK"; }
+exec 9<"$LOCK"
 # explicit refspec + rebase onto the tracking ref: "git pull --rebase" can fail with "Cannot rebase onto multiple
 # branches" when FETCH_HEAD holds several refs
 logsync() {
   asbot git -C "$LOG" fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" \
     && asbot git -C "$LOG" rebase -q origin/paper-log || { asbot git -C "$LOG" rebase --abort 2>/dev/null; return 1; }
 }
-logsync || echo "log sync failed"
+if flock -w 120 9; then logsync || echo "log sync failed"; flock -u 9; else echo "paper-log lock busy; no sync"; fi
 D=$LOG/server
 asbot mkdir -p "$D/reports"
 # hourly order-flow features for the intraday pattern engine (src/tradebot/intraday/tape.py): every finished
@@ -102,7 +124,7 @@ timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape -
   echo "\"orderflow_mb\": $(du -sm "$OF" 2>/dev/null | cut -f1 || echo 0),"
   echo "\"services\": {"
   first=1
-  for s in ibgateway tradebot-recorder tradebot-ibkr-watch tradebot-ibkr.timer tradebot-orderflow-backup.timer tradebot-orderflow-backfill.timer tradebot-orderflow-backfill tradebot-sync.timer; do
+  for s in ibgateway tradebot-recorder tradebot-ibkr-watch tradebot-ibkr.timer tradebot-orderflow-backup.timer tradebot-orderflow-backfill.timer tradebot-orderflow-backfill tradebot-sync.timer tradebot-alpaca-pass.timer tradebot-postday.timer; do
     [ $first = 1 ] || echo ","
     first=0
     printf '"%s": "%s"' "$s" "$(systemctl is-active $s 2>/dev/null)"
@@ -151,6 +173,7 @@ journalctl -u tradebot-recorder -u ibgateway -u tradebot-orderflow-backfill --si
 install -o tradebot -m 644 /tmp/server_log.txt "$D/recent_warnings.txt"
 tail -50 "$STATE/history.log" 2>/dev/null > /tmp/deploys.txt && install -o tradebot -m 644 /tmp/deploys.txt "$D/deploys.txt"
 cd "$LOG" || exit 0
+flock -w 120 9 || { echo "paper-log lock busy; status not pushed"; exit 0; }
 asbot git add server
 if ! asbot git diff --cached --quiet; then
   asbot git commit -q -m "server status $(date -u +%FT%H:%MZ)"

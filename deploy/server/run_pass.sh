@@ -9,12 +9,19 @@ logsync() {   # explicit refspec: "git pull --rebase origin paper-log" can fail 
   git fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" && git rebase -q origin/paper-log \
     || { git rebase --abort 2>/dev/null || true; return 1; }
 }
-cd "$LOG" && logsync || echo "log pull failed"
+# one lock around paper-log git work on this server (shared with sync.sh and alpaca_jobs.sh, docs/server-jobs.md)
+L=/srv/tradebot/state/paperlog.lock
+mkdir -p /srv/tradebot/state 2>/dev/null || true
+[ -e "$L" ] || touch "$L" 2>/dev/null || true
+[ -r "$L" ] || L=/dev/null           # never let the lock stop a pass
+exec 9<"$L"
+cd "$LOG" && { flock -w 120 9 && logsync; s=$?; flock -u 9; [ $s = 0 ]; } || echo "log pull failed"
 mkdir -p "$LOG/ibkr"
 cd "$BOT"
 status=0
 "$BOT/.venv/bin/python" -m tradebot.paper.run --state "$LOG/ibkr" --broker ibkr || status=$?
 cd "$LOG"
+flock -w 120 9 || echo "paper-log lock busy; pushing anyway"
 git add ibkr
 if ! git diff --cached --quiet; then
   git commit -q -m "IBKR paper pass $(date -u +%FT%H:%MZ)"

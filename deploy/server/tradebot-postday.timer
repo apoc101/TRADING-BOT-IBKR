@@ -1,0 +1,11 @@
+[Unit]
+Description=Post-day analysis at 16:20 New York on weekdays (20 minutes after the close)
+
+[Timer]
+# Before the order-flow backfill (20:45 New York). Not caught up after downtime: GitHub is the fallback.
+OnCalendar=Mon..Fri 16:20 America/New_York
+AccuracySec=30s
+Persistent=false
+
+[Install]
+WantedBy=timers.target
