@@ -38,8 +38,12 @@ def main():
     sys.stdout.reconfigure(line_buffering=True)   # progress survives a kill
     restore_ledger()
     today = dt.date.today().isoformat()
-    todo = [(f, t) for f in FAMILIES for t in a.tiers.split(",")
-            if (not a.only or f.name in a.only.split(",")) and not already_run(f.name, t)]
+    tiers = a.tiers.split(",")
+    # A bare run tests only ideas with no ledger rows at all; a family already judged on one tier (e.g. the book
+    # families, run with --tiers main) is never extended to another tier unless --only names it (11 Dec slip).
+    todo = [(f, t) for f in FAMILIES for t in tiers
+            if (f.name in a.only.split(",") if a.only else not any(already_run(f.name, x) for x in ("main", "small")))
+            and not already_run(f.name, t)]
     mkt = Market(build_panel(a.max_age_days), funds())
     if not todo:
         print("Nothing new to test: every idea in families.py is already in the ledger.")
