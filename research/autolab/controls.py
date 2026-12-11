@@ -9,9 +9,12 @@ Gates, in order (an idea stops at the first one it fails):
   4. steady:    net positive in at least 4 of the 5 test years
   5. random:    beats 95% of random-stock portfolios traded on the same days,
                 same side, same exit rule
+  5b. matched: also beats 95% of random stocks drawn from the SAME volatility and dollar-volume fifth on the
+                same day (audit 11 Dec, James approved; families with their own random model skip it)
   6. luck:      deflated Sharpe >= 0.95, deflated by the number of ideas tried
                 project-wide (trial ledger)
-  7. account:   a 3-slot ~£1k account trading it makes money
+  7. account:   a 3-slot ~£1k account trading it makes money, and at 5% stakes (20 slots) its worst fall is
+                no deeper than 25% (audit 11 Dec)
   8. holdout:   the locked final year (Dec 2025 on) is opened ONCE for an idea
                 that passed 1-7, and must also be net positive
 Passing all eight makes an idea a PROPOSAL for James. Nothing is promoted here.
@@ -35,7 +38,7 @@ LEDGER = HERE / "ledger"
 MIRROR = Path(os.environ.get("AUTOLAB_MIRROR", "/mnt/project-files/autolab/ledger/"))
 TEST_YEARS = [2021, 2022, 2023, 2024, 2025]
 PASS = {"min_trades": 300, "net_per_trade": 0.005, "good_years": 4, "random_p": 0.05,
-        "dsr": 0.95, "holdout_net": 0.0025, "holdout_min_trades": 30}
+        "dsr": 0.95, "worst_fall_5pct": -0.25, "holdout_net": 0.0025, "holdout_min_trades": 30}
 N01 = NormalDist()
 
 
@@ -172,6 +175,44 @@ def random_benchmark(mkt: Market, trades: pd.DataFrame, rule: Rule, mask: np.nda
     return means
 
 
+_BANDS = {}
+
+
+def _bands(mkt: Market):
+    """Per day, each stock's fifth (0-4) by 20-day volatility and by 20-day median dollar volume."""
+    key = id(mkt)
+    if key not in _BANDS:
+        c = pd.DataFrame(mkt.c)
+        vol = c.pct_change(fill_method=None).rolling(20, min_periods=15).std().to_numpy()
+        dv = (c * pd.DataFrame(mkt.v)).rolling(20, min_periods=15).median().to_numpy()
+        def fifths(a):
+            r = pd.DataFrame(a).rank(axis=1, pct=True).to_numpy()
+            return np.where(np.isfinite(r), np.minimum(np.floor(r * 5), 4), -1).astype("int8")
+        _BANDS.clear()
+        fv, fd = fifths(vol), fifths(dv)
+        _BANDS[key] = np.where((fv >= 0) & (fd >= 0), fv * 5 + fd, -1).astype("int8")   # 0..24; -1 = unknown
+    return _BANDS[key]
+
+
+def matched_benchmark(mkt: Market, trades: pd.DataFrame, rule: Rule, mask: np.ndarray,
+                      draws: int = 200, seed: int = 11):
+    """Same days, side and exits; random stocks from the same volatility x dollar-volume fifth on the signal day."""
+    rng = np.random.default_rng(seed)
+    band = _bands(mkt)
+    ti = trades["ti"].to_numpy(); ni0 = trades["ni"].to_numpy()
+    keys = list(zip(ti, band[ti, ni0]))
+    pools = {}
+    for t, b in set(keys):
+        ok = mask[t] & np.isfinite(mkt.o[min(t + 1, mkt.T - 1)])
+        pools[(t, b)] = np.nonzero(ok & (band[t] == b))[0] if b >= 0 else np.nonzero(ok)[0]
+    means = np.empty(draws)
+    for d in range(draws):
+        ni = np.array([pools[k][rng.integers(len(pools[k]))] if len(pools[k]) else -1 for k in keys])
+        ok = ni >= 0
+        means[d] = simulate(mkt, ti[ok], ni[ok], rule)["net"].mean()
+    return means
+
+
 # ---------- the test ----------
 def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dict:
     variants = fam.variants()
@@ -250,14 +291,30 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
     res["random_net"] = float(rand.mean())
     res["random_p"] = float((rand >= res["oos_net"]).mean())
     g["random"] = res["random_p"] <= PASS["random_p"]
+    if not getattr(fam, "random", None) and {"ti", "ni"} <= set(oos.columns):
+        mrand = np.zeros(200)
+        for v, grp in oos.groupby("variant"):
+            mrand += matched_benchmark(mkt, grp, sims[v][1], mask) * len(grp)
+        mrand /= len(oos)
+        res["matched_net"] = float(mrand.mean())
+        res["matched_p"] = float((mrand >= res["oos_net"]).mean())
+        g["matched"] = res["matched_p"] <= PASS["random_p"]
+    else:
+        g["matched"] = True
+    a5 = account_sim(oos, slots=20)
+    res["account_5pct"] = a5
+    g["worst_fall"] = a5["worst_fall"] >= PASS["worst_fall_5pct"]
     c = counts()
     n_ideas = c["historic_ideas"] + c["external_ideas"] + c["loop_ideas"] + 1
     res["dsr"] = deflated_sharpe(blocks, n_ideas); res["ideas_counted"] = n_ideas
     g["luck"] = res["dsr"] >= PASS["dsr"]
     g["account"] = acct["per_year"] > 0
     for key, why in (("trades", "too few out-of-sample trades"), ("steady", "not steady across years"),
-                     ("random", "does not beat random stocks"), ("luck", "could be luck (deflated Sharpe)"),
-                     ("account", "small-account simulation loses")):
+                     ("random", "does not beat random stocks"),
+                     ("matched", "does not beat random stocks of the same volatility and liquidity"),
+                     ("luck", "could be luck (deflated Sharpe)"),
+                     ("account", "small-account simulation loses"),
+                     ("worst_fall", "worst fall deeper than 25% at 5% stakes")):
         if not g[key]:
             return stop(why)
     # ---- locked holdout: once per idea, ever ----

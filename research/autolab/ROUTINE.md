@@ -189,3 +189,7 @@ tests every untested tier.
   (same days, side, hold, price and dollar-volume band), and worst fall <= 25% at 5% stakes. PROPOSE needs the
   same on 60+ trades.
 - **Conditional rules.** An "only when X" rule over k bands counts as k trials.
+- **New gates (controls.py, from 11 Dec):** `matched` = beats 95% of random stocks from the same 20-day volatility x
+  dollar-volume fifth on the same day; `worst_fall` = at 5% stakes (20 slots) the account's worst fall is no deeper
+  than 25%. Both are stricter only; ideas judged before 11 Dec keep their ledger verdict, and re-runs under the void
+  rule record the new verdict in `ledger/amendments.jsonl`.
