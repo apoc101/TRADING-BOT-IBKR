@@ -139,6 +139,10 @@ holiday) repeats the first book read of 10 Dec, on top of its usual 2-3 ideas:
    `server/backfill_status.json`. If the newest session's files are missing, say so and use what exists.
    Read `research/autolab/tape/data_gaps.json` (sessions with missing recorder data, e.g. 10 Dec: nothing before
    12:06 NY) and state every gap in the summary; leave gapped hours out of the signals they affect.
+   From recorder PR 118: prefer `server/orderflow_pool/gaps/<date>.json` (gaps[], rth_coverage_pct) when it exists;
+   pool rows carry `sel` (selection version; judge only rows from one version together) and `hot_slot`
+   (catalyst / nonews / flex:* / fill / score). Spreads for costs: `server/orderflow_pool/spreads/<date>.parquet`
+   and `spread_bands.json` (part x price band x dollar-volume band).
 2. Run `python3 -I research/autolab/tape/book_read.py --since 2026-12-09` (all live sessions so far, pooled, Level 1
    and Level 2 together, reads judged by date, net of half the spread each way). Note what changed since the
    previous read: leads that strengthened, faded or flipped. James 11 Dec: every read also compares the newest
