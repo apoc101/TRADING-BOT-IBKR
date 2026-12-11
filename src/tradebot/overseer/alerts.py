@@ -16,6 +16,19 @@ def _session(token: str) -> requests.Session:
     return s
 
 
+def title(key: str) -> str:
+    return f"Overseer alert: {key}"
+
+
+def find_issue(s, repo: str, key: str) -> int | None:
+    """The open overseer issue for this alert key, whichever side opened it."""
+    r = s.get(f"{API}/repos/{repo}/issues", params={"state": "open", "labels": "overseer", "per_page": 100}, timeout=30)
+    if r.status_code != 200:
+        raise requests.RequestException(f"HTTP {r.status_code} listing issues")
+    t = title(key)
+    return next((i["number"] for i in r.json() if i["title"] == t or i["title"].startswith(t + " - ")), None)
+
+
 def sync(open_alerts: dict[str, int], findings: list[dict], halt: dict, when: str, log=print,
          repo: str | None = None, token: str | None = None, session=None) -> dict[str, int]:
     """Open an issue for each new alert, close the ones that cleared. Returns the new key -> issue number map.
@@ -38,7 +51,9 @@ def sync(open_alerts: dict[str, int], findings: list[dict], halt: dict, when: st
                    "Switch trading back on from the dashboard or the \"Bot control\" workflow once you have looked.\n"
                    if f.get("halt") or halt.get("halted") else "Trading carries on; this is for your attention.\n"))
         try:
-            r = s.post(f"{API}/repos/{repo}/issues", json={"title": f"Overseer alert: {f['message'][:90]}", "body": body, "labels": ["overseer"]}, timeout=30)
+            # "Overseer alert: <key> - ...": the server's alerts (sync_via_worker) use "Overseer alert: <key>", and each
+            # side can find and close the other's issue by that start
+            r = s.post(f"{API}/repos/{repo}/issues", json={"title": f"{title(key)} - {f['message'][:80]}", "body": body, "labels": ["overseer"]}, timeout=30)
             if r.status_code == 201:
                 out[key] = r.json()["number"]
             else:
@@ -52,9 +67,17 @@ def sync(open_alerts: dict[str, int], findings: list[dict], halt: dict, when: st
             note = f"Cleared at {when}: the check passes again."
             if halt.get("halted"):
                 note += " New trades stay switched off until you switch them back on."
+            if not num:                                  # raised on the trading server: find it by its title
+                num = find_issue(s, repo, key)
+                if num is None:
+                    out.pop(key)                         # nothing open any more
+                    continue
             s.post(f"{API}/repos/{repo}/issues/{num}/comments", json={"body": note}, timeout=30)
-            s.patch(f"{API}/repos/{repo}/issues/{num}", json={"state": "closed"}, timeout=30)
-            out.pop(key)
+            r = s.patch(f"{API}/repos/{repo}/issues/{num}", json={"state": "closed"}, timeout=30)
+            if r.status_code in (200, 404, 410):
+                out.pop(key)
+            else:
+                log(f"overseer: could not close issue {num}: HTTP {r.status_code}")
         except requests.RequestException as e:
             log(f"overseer: could not close issue {num}: {e}")
     return out

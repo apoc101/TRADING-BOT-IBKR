@@ -167,12 +167,18 @@ def heartbeat(entry: dict, post=None) -> bool:
     import requests
     post = post or requests.post
     body = {k: entry[k] for k in ("job", "mode", "ran", "outcome", "finished_at", "duration_s", "modes")}
-    try:
-        r = post(f"{url.rstrip('/')}/api/push/jobs", json=body, timeout=15, headers={"Authorization": f"Bearer {tok}"})
-        return 200 <= r.status_code < 300
-    except Exception as e:  # noqa: BLE001 - a lost heartbeat only means GitHub may run the next pass too
-        print(f"heartbeat failed: {e}", file=sys.stderr)
-        return False
+    import time
+    for attempt in range(3):          # a lost heartbeat means GitHub runs the next slot too: try hard
+        try:
+            r = post(f"{url.rstrip('/')}/api/push/jobs", json=body, timeout=15, headers={"Authorization": f"Bearer {tok}"})
+            if 200 <= r.status_code < 300:
+                return True
+            print(f"heartbeat refused: HTTP {r.status_code}", file=sys.stderr)
+        except Exception as e:  # noqa: BLE001
+            print(f"heartbeat failed: {e}", file=sys.stderr)
+        if attempt < 2:
+            time.sleep(3)
+    return False
 
 
 def main(argv: list[str] | None = None) -> int:

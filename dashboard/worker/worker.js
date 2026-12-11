@@ -50,7 +50,14 @@ export default {
   async scheduled(event, env, ctx) {
     // The after-close cron starts the post-day analyst instead (docs/post-day-analysis.md).
     const t = new Date(event.scheduledTime);
-    const analyst = t.getUTCMinutes() === 20 && [20, 21].includes(t.getUTCHours());   // the "20 20,21" cron in wrangler.toml
+    const analyst = t.getUTCMinutes() === 20 && [20, 21, 22].includes(t.getUTCHours());   // the "20 20,21,22" cron in wrangler.toml
+    // 22:20 UTC is only the fallback check for a server post-day run that failed or never came (docs/server-jobs.md)
+    if (analyst && t.getUTCHours() === 22) {
+      let why = null;
+      try { why = serverCovers(JSON.parse((await env.DATA.get("jobs")) || "null"), "post-day-analysis.yml", event.scheduledTime, true); }
+      catch (e) { why = `server jobs check failed (${e})`; }
+      if (why) { console.log(`skip post-day-analysis.yml (late check): ${why}`); return; }
+    }
     if (event.cron.startsWith("1,6,11,")) {
       // every 5 minutes, all week: the server health check; the trader only on its old :01/:16/:31/:46 slots
       ctx.waitUntil(serverHealth(env, event.scheduledTime));
@@ -174,15 +181,37 @@ async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
 // Each server run ends with a heartbeat (POST /api/push/jobs, kept in KV "jobs"). While the server's pass is "primary"
 // and has reported in the last 35 minutes, GitHub is not started: the server is doing the job. If it goes quiet (two
 // missed passes), GitHub takes over again by itself. Shadow runs never stand GitHub down.
-export const SERVER_QUIET_MIN = 35;
-export function serverCovers(jobs, workflow, now) {
-  const pass = jobs && jobs.pass;
-  if (!pass || !pass.finished_at) return null;
-  const age = (now - Date.parse(pass.finished_at)) / 60000;
-  if (!(age >= 0 && age < SERVER_QUIET_MIN)) return null;
+// The decision uses the server's report from its PREVIOUS run (at least ~14 minutes old), never a race with the run
+// starting this minute: KV reads can lag a fresh write by up to a minute. The server reports after every run, including
+// a check-in at 08:46 New York before the first pass, so a report under 20 minutes old means it is doing the passes.
+// One missed pass and GitHub runs the next slot. The only overlap left is the slot in which a server that was down
+// comes back; the overseer's broker-against-records check would catch a double order.
+export const SERVER_QUIET_MIN = 20;
+function serverModes(jobs) {           // the modes the server reported last (from whichever job reported last)
+  const p = (jobs && jobs.pass) || {}, d = (jobs && jobs.postday) || {};
+  const t = (x) => Date.parse(x.finished_at || 0) || 0;
+  return (t(d) > t(p) ? d.modes : p.modes) || p.modes || {};
+}
+export function serverPrimary(jobs, want) {
+  return serverModes(jobs)[want] === "primary";
+}
+const nyDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ms));
+export function serverCovers(jobs, workflow, now, late = false) {
   const want = workflow === "paper-trader.yml" ? "pass" : workflow === "post-day-analysis.yml" ? "postday" : null;
-  if (!want || (pass.modes || {})[want] !== "primary") return null;
-  return `the trading server runs the ${want === "pass" ? "pass" : "post-day analysis"} (last report ${Math.round(age)} min ago)`;
+  if (!want || !jobs || !serverPrimary(jobs, want)) return late ? "no late post-day check unless the server runs it" : null;
+  const age = (x) => (x && x.finished_at ? (now - Date.parse(x.finished_at)) / 60000 : Infinity);
+  const pass = age(jobs.pass);
+  if (want === "pass") {
+    return pass >= 0 && pass < SERVER_QUIET_MIN ? `the trading server runs the pass (last report ${Math.round(pass)} min ago)` : null;
+  }
+  // post-day: the server runs it at 16:20 New York. GitHub runs it only if the server's run failed or never came.
+  const d = jobs.postday || {};
+  const doneToday = d.finished_at && nyDay(Date.parse(d.finished_at)) === nyDay(now);
+  if (doneToday) return d.outcome === "success" || d.ran === false ? "the post-day analysis was done on the trading server today" : null;
+  if (nyClock(now).min < 16 * 60 + 15) return "the trading server runs the post-day analysis at 16:20 New York";
+  // at 16:20 itself the server's run is just starting: stand down while its passes were reporting
+  if (nyClock(now).min < 16 * 60 + 30 && pass >= 0 && pass < 45) return "the trading server is starting the post-day analysis";
+  return null;
 }
 
 const ALERT_KEY = /^[A-Za-z0-9_.:-]{1,80}$/;

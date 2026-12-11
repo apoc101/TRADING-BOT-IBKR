@@ -8,7 +8,8 @@ Type=oneshot
 User=tradebot
 EnvironmentFile=/srv/tradebot/.env
 ExecStart=/srv/tradebot/bot/deploy/server/alpaca_jobs.sh pass
-TimeoutStartSec=14min
+# Above the sum of the steps' own time limits (alpaca_jobs.sh); a stopped run saves what it wrote first.
+TimeoutStartSec=24min
 # The order-flow recorder must never be starved (its data can't be fetched again): this job yields CPU and memory.
 Nice=5
 MemoryHigh=1500M

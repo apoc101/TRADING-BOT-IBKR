@@ -165,6 +165,33 @@ def test_overseer_alerts_go_through_the_worker_on_the_server(monkeypatch):
     assert out == {} and sent[-1] == {"action": "close", "key": "mismatch", "message": "", "kind": "overseer"}
 
 
+def test_github_overseer_closes_an_alert_the_server_opened(monkeypatch):
+    from tradebot.overseer import alerts
+
+    class S:
+        def __init__(self):
+            self.calls = []
+
+        def get(self, url, **kw):
+            self.calls.append(("get", url))
+            return type("R", (), {"status_code": 200, "json": lambda _: [
+                {"number": 7, "title": "Overseer alert: other"}, {"number": 9, "title": "Overseer alert: mismatch"}]})()
+
+        def post(self, url, **kw):
+            self.calls.append(("post", url, kw.get("json", {}).get("title")))
+            return type("R", (), {"status_code": 201, "json": lambda _: {"number": 11}})()
+
+        def patch(self, url, **kw):
+            self.calls.append(("patch", url))
+            return type("R", (), {"status_code": 200})()
+    s = S()
+    out = alerts.sync({"mismatch": 0}, [dict(key="stale", level="alert", message="Data is old")], {}, "10:00",
+                      log=lambda *_: None, repo="o/r", token="t", session=s)
+    assert out == {"stale": 11}
+    assert ("post", "https://api.github.com/repos/o/r/issues", "Overseer alert: stale - Data is old") in s.calls
+    assert ("patch", "https://api.github.com/repos/o/r/issues/9") in s.calls
+
+
 # --- the server files -------------------------------------------------------------------------------------------------
 def test_server_scripts_parse_and_units_are_capped_and_installed():
     for sh in ("alpaca_jobs.sh", "sync.sh", "run_pass.sh"):
@@ -184,23 +211,35 @@ def test_server_scripts_parse_and_units_are_capped_and_installed():
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
-def test_worker_stands_github_down_only_for_a_fresh_primary_server(tmp_path):
+def test_worker_stands_github_down_only_for_a_primary_server_that_is_reporting(tmp_path):
     src = (ROOT / "dashboard" / "worker" / "worker.js").read_text()
     (tmp_path / "w.mjs").write_text(src)
     js = """
 import { serverCovers } from './w.mjs';
-const now = Date.parse('2026-12-14T15:16:00Z');
-const at = (m) => new Date(now - m * 60000).toISOString();
-const j = (mode, m, pd = 'shadow') => ({ pass: { finished_at: at(m), modes: { pass: mode, postday: pd } } });
+const T = (iso) => Date.parse(iso);
+const at = (now, m) => new Date(now - m * 60000).toISOString();
+const pass = (now, m, mode = 'primary', pd = 'primary') => ({ finished_at: at(now, m), modes: { pass: mode, postday: pd } });
+const P = 'paper-trader.yml', D = 'post-day-analysis.yml';
+const n1 = T('2026-12-14T15:16:00Z');                // 10:16 New York
+const n2 = T('2026-12-14T14:01:00Z');                // 09:01, after the 08:46 check-in
+const w20 = T('2026-12-14T20:20:00Z');               // 15:20 New York (winter's early post-day cron)
+const w21 = T('2026-12-14T21:20:00Z');               // 16:20 New York
+const w22 = T('2026-12-14T22:20:00Z');               // 17:20 New York (late check)
 console.log(JSON.stringify([
-  !!serverCovers(j('primary', 13), 'paper-trader.yml', now),
-  !!serverCovers(j('primary', 40), 'paper-trader.yml', now),
-  !!serverCovers(j('shadow', 13), 'paper-trader.yml', now),
-  !!serverCovers(null, 'paper-trader.yml', now),
-  !!serverCovers(j('primary', 13), 'post-day-analysis.yml', now),
-  !!serverCovers(j('primary', 13, 'primary'), 'post-day-analysis.yml', now),
+  !!serverCovers({ pass: pass(n1, 14) }, P, n1),                                   // previous slot reported
+  !!serverCovers({ pass: pass(n1, 30) }, P, n1),                                   // missed a pass: GitHub runs
+  !!serverCovers({ pass: pass(n1, 14, 'shadow') }, P, n1),                         // shadow never stands GitHub down
+  !!serverCovers(null, P, n1),
+  !!serverCovers({ pass: pass(n2, 15) }, P, n2),                                   // first pass of the day
+  !!serverCovers({ pass: pass(w20, 4) }, D, w20),                                  // too early: server runs it at 16:20
+  !!serverCovers({ pass: pass(w21, 26) }, D, w21),                                 // server starting it now
+  !!serverCovers({ pass: pass(w22, 86), postday: { finished_at: at(w22, 50), outcome: 'success', modes: { pass: 'primary', postday: 'primary' } } }, D, w22),
+  !!serverCovers({ pass: pass(w22, 86), postday: { finished_at: at(w22, 50), outcome: 'failure', modes: { pass: 'primary', postday: 'primary' } } }, D, w22),
+  !!serverCovers({ pass: pass(w22, 86) }, D, w22),                                 // server's post-day never came
+  !!serverCovers({ pass: pass(w22, 86, 'primary', 'shadow') }, D, w22, true),      // late check only when primary
+  !!serverCovers({ pass: pass(w21, 26, 'primary', 'shadow') }, D, w21),            // post-day not primary: GitHub runs
 ]));
 """
     (tmp_path / "t.mjs").write_text(js)
     out = subprocess.run(["node", str(tmp_path / "t.mjs")], capture_output=True, text=True, check=True).stdout
-    assert json.loads(out) == [True, False, False, False, False, True]
+    assert json.loads(out) == [True, False, False, False, True, True, True, True, False, False, True, False]

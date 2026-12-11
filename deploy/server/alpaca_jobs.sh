@@ -79,11 +79,17 @@ prepare() {   # $1 checkout, $2 "reset" for a throwaway copy: start from GitHub'
   ensure_log "$1" || return 1
   flock -w 120 9 || { echo "paper-log lock busy"; return 1; }
   git -C "$1" rebase --abort 2>/dev/null
-  git -C "$1" reset -q --hard && git -C "$1" clean -fdq        # leftovers of a run that was cut short
   local ok=0
   if [ "${2:-}" = reset ]; then
+    git -C "$1" reset -q --hard && git -C "$1" clean -fdq      # a throwaway copy: nothing in it is kept
     git -C "$1" fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" && git -C "$1" reset -q --hard origin/paper-log || ok=1
-  elif ! logsync "$1"; then
+  else
+    # records a run left behind when it was cut short (orders it placed are in them): keep them, never discard
+    git -C "$1" add -A
+    git -C "$1" diff --cached --quiet || { git -C "$1" commit -q -m "Paper log (server, saved after an interrupted run) $(date -u +%FT%H:%MZ)" \
+      && echo "paper-log: saved what an interrupted run left behind" | tee -a "$LOGF"; }
+  fi
+  if [ "${2:-}" != reset ] && ! logsync "$1"; then
     # a local commit that will not replay (a conflict other than the dashboard file): drop it rather than stay stuck
     if git -C "$1" reset -q --hard origin/paper-log; then
       echo "paper-log: an unsaved local commit could not be replayed and was dropped" | tee -a "$LOGF"
@@ -129,7 +135,8 @@ rd_save() {   # $1 commit message
   local i
   for i in 1 2 3; do
     git -C "$RD" push -q origin HEAD:research-data && return 0
-    git -C "$RD" fetch -q --depth 1 origin "+refs/heads/research-data:refs/remotes/origin/research-data" \
+    # no --depth here: the rebase needs the commits between our shallow base and the new tip to find where it forked
+    git -C "$RD" fetch -q origin "+refs/heads/research-data:refs/remotes/origin/research-data" \
       && git -C "$RD" rebase -q origin/research-data || { git -C "$RD" rebase --abort 2>/dev/null; sleep 5; }
   done
   return 1
@@ -137,6 +144,13 @@ rd_save() {   # $1 commit message
 
 # ---- the run ---------------------------------------------------------------------------------------------------
 prepare "$JOBS" || { echo "could not prepare $JOBS" | tee -a "$LOGF"; exit 1; }
+# 08:46 New York: a check-in before the first pass (git works, config read, heartbeat sent), so the Worker knows the
+# server is doing the 09:01 pass. No trading step runs.
+if [ "$JOB" = pass ] && [ "$(TZ=America/New_York date +%H%M)" -lt 0855 ]; then
+  "$PY" -m tradebot.serverjobs record pass --state "$JOBS" --mode "$MODE" --started "$STARTED" --ran 0 --note "pre-open check-in"
+  save "$JOBS" "server pre-open check-in $(date -u +%FT%H:%MZ)"
+  exit 0
+fi
 if [ "$MODE" = primary ]; then
   LOG=$JOBS
   # GitHub (the fallback) may already have done this slot's job: never run it twice
@@ -152,27 +166,31 @@ else
   EVENTS=$SHADOW/days/$NYDATE/events.jsonl
   BEFORE=$( [ -f "$EVENTS" ] && wc -l < "$EVENTS" || echo 0)
 fi
+# cut short (systemd's time limit, a stop): save what this run wrote before going, as the workflows' "always" step does
+if [ "$MODE" = primary ]; then
+  trap 'echo "stopped; saving" | tee -a "$LOGF"; save "$LOG" "Paper log (server, run stopped) $(date -u +%FT%H:%MZ)"; exit 1' TERM INT
+fi
 # shadow runs send nothing out: no alerts, no heartbeat from the overseer, no dashboard
 if [ "$MODE" = primary ]; then QUIET=(env); else QUIET=(env -u DASHBOARD_URL -u IBKR_PUSH_TOKEN -u GITHUB_TOKEN); fi
 
 if [ "$JOB" = pass ]; then
-  step crawler 180 "$PY" -m tradebot.crawler.run --state "$LOG"
+  step crawler 120 "$PY" -m tradebot.crawler.run --state "$LOG"
   if [ "$MODE" = primary ]; then
-    step trader 600 "$PY" -m tradebot.paper.run --state "$LOG"
+    step trader 480 "$PY" -m tradebot.paper.run --state "$LOG"
   else
-    step trader 600 "$PY" -m tradebot.paper.run --state "$LOG" --shadow
+    step trader 480 "$PY" -m tradebot.paper.run --state "$LOG" --shadow
   fi
   TRADER_OUTCOME=$([ "${ST[trader]}" = 0 ] && echo success || echo failure)
   # IBKR borrow fees and availability near the open, once a day (the movers lab's short research; records only)
   hm=$(TZ=America/New_York date +%H%M)
   if [ "$MODE" = primary ] && [ "$hm" -ge 0935 ] && [ "$(cat "$LOG/shortdata/open_snap.txt" 2>/dev/null)" != "$NYDATE" ]; then
-    if ensure_rd && step borrow_open 240 "$PY" research/news_history/finra_backfill.py --update "$RD/finra" --parts ibkr --snap open \
+    if ensure_rd && step borrow_open 180 "$PY" research/news_history/finra_backfill.py --update "$RD/finra" --parts ibkr --snap open \
        && rd_save "IBKR borrow open snapshot $NYDATE"; then
       mkdir -p "$LOG/shortdata" && echo "$NYDATE" > "$LOG/shortdata/open_snap.txt"
     fi
   fi
-  step intraday 240 "$PY" -m tradebot.intraday.run --state "$LOG"
-  step overseer 180 "${QUIET[@]}" TRADER_OUTCOME="$TRADER_OUTCOME" "$PY" -m tradebot.overseer.run --state "$LOG"
+  step intraday 180 "$PY" -m tradebot.intraday.run --state "$LOG"
+  step overseer 120 "${QUIET[@]}" TRADER_OUTCOME="$TRADER_OUTCOME" "$PY" -m tradebot.overseer.run --state "$LOG"
   OUTCOME=$TRADER_OUTCOME
 else
   step overseer 180 "${QUIET[@]}" "$PY" -m tradebot.overseer.run --state "$LOG" --end-of-day
@@ -195,12 +213,12 @@ if [ "$MODE" = primary ]; then
   # the run list the dashboard shows, then the dashboard itself, then the report again with the dashboard's result
   "$PY" -m tradebot.serverjobs record "$JOB" --state "$LOG" --mode "$MODE" --outcome "$OUTCOME" --started "$STARTED" \
     --steps "$(steps_json)" --no-heartbeat
-  step dashboard 180 env TRADER_OUTCOME="${TRADER_OUTCOME:-}" "$PY" -m tradebot.dashboard.build --state "$LOG" --publish
+  step dashboard 120 env TRADER_OUTCOME="${TRADER_OUTCOME:-}" "$PY" -m tradebot.dashboard.build --state "$LOG" --publish
   "$PY" -m tradebot.serverjobs record "$JOB" --state "$LOG" --mode "$MODE" --outcome "$OUTCOME" --started "$STARTED" \
     --steps "$(steps_json)"
   save "$LOG" "$([ "$JOB" = pass ] && echo "Paper log" || echo "Post-day analysis") (server) $(date -u '+%Y-%m-%d %H:%M') UTC"
 else
-  step dashboard 180 "$PY" -m tradebot.dashboard.build --state "$LOG" --out "$STATE/shadow_dashboard.json"
+  step dashboard 120 "$PY" -m tradebot.dashboard.build --state "$LOG" --out "$STATE/shadow_dashboard.json"
   "$PY" -m tradebot.serverjobs record "$JOB" --state "$JOBS" --mode "$MODE" --outcome "$OUTCOME" --started "$STARTED" \
     --steps "$(steps_json)" --events "$EVENTS" --after "$BEFORE"
   save "$JOBS" "server $JOB shadow report $(date -u +%FT%H:%MZ)"

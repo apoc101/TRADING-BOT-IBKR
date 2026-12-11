@@ -51,6 +51,21 @@ if [ -n "$new" ] && [ "$new" != "$old" ]; then
   echo "$new" > "$STATE/deployed"
   echo "$(date -u +%FT%TZ) deployed ${new:0:7} (was ${old:0:7})" >> "$STATE/history.log"
 fi
+# Units added after a deploy: installed and enabled here, outside the deploy block, because the run that deploys a
+# commit still executes the old copy of this script (bash read it before the reset). The next run, 10 minutes later,
+# is the new script. Does nothing once the units are in place. docs/server-jobs.md
+newunits=0
+for u in deploy/server/tradebot-alpaca-pass.service deploy/server/tradebot-alpaca-pass.timer \
+         deploy/server/tradebot-postday.service deploy/server/tradebot-postday.timer; do
+  if [ -f "$BOT/$u" ] && [ ! -f "/etc/systemd/system/$(basename "$u")" ]; then
+    install -m 644 "$BOT/$u" /etc/systemd/system/ && echo "unit $(basename "$u") installed" && newunits=1
+  fi
+done
+[ $newunits = 1 ] && systemctl daemon-reload
+for t in tradebot-alpaca-pass.timer tradebot-postday.timer; do
+  [ -f /etc/systemd/system/$t ] && ! systemctl is-enabled -q $t && systemctl enable --now $t \
+    && echo "$(date -u +%FT%TZ) enabled $t" >> "$STATE/history.log"
+done
 t=$(now_ny)
 if [ -f "$STATE/restart_recorder" ] && { [ "$t" -ge 2005 ] || [ "$t" -lt 0915 ]; }; then
   systemctl restart tradebot-recorder && rm -f "$STATE/restart_recorder" \

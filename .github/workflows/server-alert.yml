@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$KIND" in overseer) label=overseer; title="Overseer alert: $KEY" ;; *) label=server; title="Server alert: $KEY" ;; esac
-          num=$(gh api "repos/$REPO/issues?state=open&labels=$label&per_page=100" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          num=$(gh api "repos/$REPO/issues?state=open&labels=$label&per_page=100" --jq ".[] | select(.title == \"$title\" or (.title | startswith(\"$title - \"))) | .number" | head -1)
           now=$(TZ=Europe/London date '+%H:%M %d %b (UK)')
           if [ "$ACTION" = open ]; then
             if [ -n "$num" ]; then echo "already open: #$num"; exit 0; fi
