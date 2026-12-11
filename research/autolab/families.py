@@ -365,6 +365,15 @@ def share_change(mkt):
         no_split = np.zeros(sh.shape, bool)
         no_split[L:] = (rr > 0.93) & (rr < 1.07)
         ch[~no_split] = np.nan
+        # Fix 11 Dec (dilution-short thread): share counts lag their filings by up to ~6 months, so a split more
+        # than a year old in prices can still show as a share jump (NFLX 10-for-1, ORLY, TSCO). Blank any stock-day
+        # with a split day in the last 252+130 sessions, and drop changes above +200% (filing typos, mergers).
+        step = np.zeros(sh.shape, bool)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            step[1:] = np.abs(r[1:] / r[:-1] - 1) > 0.07
+        recent = pd.DataFrame(step).rolling(L + 130, min_periods=1).max().to_numpy() > 0
+        ch[recent] = np.nan
+        ch[ch > 2.0] = np.nan
         return ch
     return _memo(mkt, "share_change", f)
 
