@@ -94,6 +94,12 @@ def targets():
 def main():
     want = [tuple(x.split(":")) for x in sys.argv[1:]]
     todo = [x for x in targets() if not want or (x[0], x[1]) in want]
+    done = set()
+    am = controls.LEDGER / "amendments.jsonl"
+    if am.exists() and not want:          # resume after an interruption (one amendment per idea and day)
+        today_s = dt.date.today().isoformat()
+        done = {(r["family"], r["tier"]) for r in map(json.loads, am.read_text().splitlines()) if r["date"] == today_s}
+    todo = [x for x in todo if (x[0], x[1]) not in done]
     # route every simulate through the real-borrow wrapper; collect ledger writes instead of appending them
     import importlib
     for mod in ("engine", "controls", "families", "switchbook", "shadow", "extended", "intraday"):

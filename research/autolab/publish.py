@@ -51,6 +51,11 @@ def publish(today: str) -> bool:
                     shutil.copy(reports / name, dst / name)
             if rounds:
                 shutil.copy(rounds[-1], dst / "last_round.md")
+            sig = sorted((reports / "signals").glob("20*.jsonl"))
+            if sig:                        # signals of the day for the bots (they read paper-log only)
+                (dst / "signals").mkdir(exist_ok=True)
+                shutil.copy(sig[-1], dst / "signals" / sig[-1].name)
+                shutil.copy(sig[-1], dst / "signals" / "latest.jsonl")
             _run("git", "add", "autolab", cwd=wt)
             if not _run("git", "status", "--porcelain", cwd=wt).stdout.strip():
                 print("publish: nothing changed"); _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO); return True
