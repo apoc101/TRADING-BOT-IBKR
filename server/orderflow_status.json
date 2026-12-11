@@ -1,5 +1,5 @@
 {
- "time": "2026-12-11T15:19:17.992517+00:00",
+ "time": "2026-12-11T15:29:21.825487+00:00",
  "state": "recording",
  "day": "2026-12-11",
  "connected": true,
@@ -7,60 +7,39 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "XTLB",
-  "SFIX",
-  "YSXT"
+  "GNLN",
+  "YSXT",
+  "CABO"
  ],
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "GNLN",
-  "XHG"
- ],
+ "line_refused": [],
  "line_cap": 55,
  "depth_venues": {
-  "XTLB": [
-   "NASDAQ",
-   "IEX"
-  ],
-  "SFIX": [
+  "GNLN": [
    "NASDAQ",
    "IEX"
   ],
   "YSXT": [
    "NASDAQ",
    "IEX"
+  ],
+  "CABO": [
+   "NASDAQ",
+   "IEX"
   ]
  },
  "rows": {
-  "l1": 207329,
-  "trades": 215262,
-  "quotes": 167446,
-  "depth": 724104,
-  "events": 792
+  "l1": 234377,
+  "trades": 233825,
+  "quotes": 181265,
+  "depth": 798217,
+  "events": 838
  },
  "errors": [
-  {
-   "t": 1796995601,
-   "code": 2152,
-   "symbol": "NACB",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: CHX; EARLY; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; TXS"
-  },
-  {
-   "t": 1796996484,
-   "code": 101,
-   "symbol": "NVNO",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1796996803,
-   "code": 2152,
-   "symbol": "GME",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; CHX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXS"
-  },
   {
    "t": 1796999809,
    "code": 2152,
@@ -102,6 +81,24 @@
    "code": 101,
    "symbol": "XHG",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797002504,
+   "code": 2152,
+   "symbol": "CABO",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797002805,
+   "code": 2152,
+   "symbol": "GNLN",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797002805,
+   "code": 2152,
+   "symbol": "YSXT",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
