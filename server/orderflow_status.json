@@ -1,5 +1,5 @@
 {
- "time": "2026-12-11T14:28:57.402586+00:00",
+ "time": "2026-12-11T14:39:01.201616+00:00",
  "state": "recording",
  "day": "2026-12-11",
  "connected": true,
@@ -7,9 +7,9 @@
  "client_id": 41,
  "streaming": 68,
  "hot": [
-  "YSXT",
   "XTLB",
-  "GME"
+  "SFIX",
+  "YSXT"
  ],
  "no_data": [],
  "last_tick_age_s": 0,
@@ -19,25 +19,25 @@
  "line_refused": [],
  "line_cap": 68,
  "depth_venues": {
-  "YSXT": [
-   "NASDAQ",
-   "IEX"
-  ],
   "XTLB": [
    "NASDAQ",
    "IEX"
   ],
-  "GME": [
+  "SFIX": [
+   "NASDAQ",
+   "IEX"
+  ],
+  "YSXT": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 56078,
-  "trades": 86760,
-  "quotes": 49114,
-  "depth": 180982,
-  "events": 497
+  "l1": 87276,
+  "trades": 125278,
+  "quotes": 69679,
+  "depth": 338526,
+  "events": 654
  },
  "errors": [
   {
@@ -75,6 +75,12 @@
    "code": 2152,
    "symbol": "GME",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; CHX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXS"
+  },
+  {
+   "t": 1796999809,
+   "code": 2152,
+   "symbol": "SFIX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: NYSENAT; T24X; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; MEMX; EARLY; EDGEA;"
   }
  ]
 }
