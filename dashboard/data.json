@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-11T20:47:30.617554+00:00",
+ "generated_at": "2026-12-11T20:54:57.580190+00:00",
  "log_day": "2026-12-11",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-11T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-11T15:47:09-05:00",
+  "last_pass_at": "2026-12-11T15:54:44-05:00",
   "last_bar": 24,
   "last_error": null,
   "runs": [
+   {
+    "id": 48873631702,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-11T20:54:12Z",
+    "updated_at": "2026-12-11T20:54:17Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48873631702"
+   },
    {
     "id": 48872330582,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-11T20:46:35Z",
-    "updated_at": "2026-12-11T20:46:40Z",
+    "updated_at": "2026-12-11T20:47:38Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48872330582"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-11T16:31:34Z",
     "updated_at": "2026-12-11T16:32:32Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48825942934"
-   },
-   {
-    "id": 48823084757,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-11T16:16:35Z",
-    "updated_at": "2026-12-11T16:17:36Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48823084757"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -519,7 +519,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-11T15:47:00-05:00",
+  "as_of": "2026-12-11T15:54:00-05:00",
   "min_score": 70,
   "stocks": 490,
   "live_qualifying": 29,
@@ -5074,8 +5074,8 @@
     "lv": -0.11,
     "st": "w",
     "t": false,
-    "n": 1,
-    "nl": "news",
+    "n": 2,
+    "nl": "news; insider sell",
     "op": null,
     "tr": null
    },
@@ -5460,8 +5460,8 @@
     "lv": -0.56,
     "st": "w",
     "t": false,
-    "n": 3,
-    "nl": "news",
+    "n": 4,
+    "nl": "news; partnership",
     "op": null,
     "tr": null
    },
@@ -8614,6 +8614,10 @@
    {
     "at": "2026-12-11T15:47:09-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-11T15:54:44-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8751,6 +8755,11 @@
     "at": "2026-12-11T15:47:09-05:00",
     "bar": 24,
     "open": 0
+   },
+   {
+    "at": "2026-12-11T15:54:44-05:00",
+    "bar": 24,
+    "open": 0
    }
   ]
  },
@@ -8862,7 +8871,7 @@
   },
   {
    "date": "2026-12-11",
-   "passes": 27,
+   "passes": 28,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -16920,11 +16929,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-11T20:47:29+00:00",
+  "checked_at": "2026-12-11T20:54:56+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 27,
+  "passes_today": 28,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -19083,8 +19092,8 @@
     "sessions_held": 9,
     "sessions_left": 1,
     "flag": "held long and short at once by two different strategies",
-    "now": 21.52,
-    "now_pct": -2.28
+    "now": 21.475,
+    "now_pct": -2.07
    },
    {
     "symbol": "VIVS",
@@ -19132,11 +19141,11 @@
     "sessions_held": 2,
     "sessions_left": 3,
     "acct_pct": 27.24,
-    "now": 4.315,
-    "now_pct": 19.5,
-    "acct_now_pct": 19.5,
-    "pnl_gbp": 19.5,
-    "pnl10_gbp": 19.5,
+    "now": 4.29,
+    "now_pct": 19.96,
+    "acct_now_pct": 19.96,
+    "pnl_gbp": 19.96,
+    "pnl10_gbp": 19.96,
     "n": 5,
     "nl": "reverse split, sec-8k, charter change (reverse split?), 8-K 8.01, mover 10%",
     "nw": "reverse split, charter change (reverse split?)"
@@ -19161,8 +19170,8 @@
     "open_pct": 7.03,
     "sessions_held": 36,
     "sessions_left": 4,
-    "now": 119.06,
-    "now_pct": 8.61,
+    "now": 118.52,
+    "now_pct": 8.12,
     "n": 10,
     "nl": "news, insider sell, other news"
    },
@@ -19186,8 +19195,8 @@
     "open_pct": -0.45,
     "sessions_held": 14,
     "sessions_left": 6,
-    "now": 8.96,
-    "now_pct": 0.45
+    "now": 8.97,
+    "now_pct": 0.56
    },
    {
     "symbol": "BNAI",
@@ -19209,8 +19218,8 @@
     "open_pct": -40.22,
     "sessions_held": 4,
     "sessions_left": 6,
-    "now": 17.85,
-    "now_pct": -42.46,
+    "now": 16.445,
+    "now_pct": -31.25,
     "n": 2,
     "nl": "mover 10%, mover 25%"
    },
@@ -19234,8 +19243,8 @@
     "open_pct": 14.25,
     "sessions_held": 14,
     "sessions_left": 6,
-    "now": 13.89,
-    "now_pct": 14.75,
+    "now": 13.86,
+    "now_pct": 14.5,
     "n": 2,
     "nl": "news"
    },
@@ -19260,8 +19269,8 @@
     "sessions_held": 14,
     "sessions_left": 6,
     "flag": "held long and short at once by two different strategies",
-    "now": 21.52,
-    "now_pct": 22.06
+    "now": 21.475,
+    "now_pct": 21.81
    },
    {
     "symbol": "SLGL",
@@ -19283,8 +19292,8 @@
     "open_pct": 4.95,
     "sessions_held": 4,
     "sessions_left": 6,
-    "now": 203.74,
-    "now_pct": 3.22,
+    "now": 206.805,
+    "now_pct": 1.76,
     "n": 7,
     "nl": "insider sell, news"
    },
@@ -19308,8 +19317,8 @@
     "open_pct": -3.87,
     "sessions_held": 34,
     "sessions_left": 6,
-    "now": 175.68,
-    "now_pct": -4.6
+    "now": 175.45,
+    "now_pct": -4.72
    },
    {
     "symbol": "IPX",
@@ -19331,8 +19340,8 @@
     "open_pct": 0.26,
     "sessions_held": 13,
     "sessions_left": 7,
-    "now": 11.125,
-    "now_pct": -3.68,
+    "now": 11.13,
+    "now_pct": -3.64,
     "n": 3,
     "nl": "news, sec-6k"
    },
@@ -19356,8 +19365,8 @@
     "open_pct": -26.26,
     "sessions_held": 13,
     "sessions_left": 7,
-    "now": 13.35,
-    "now_pct": -27.41
+    "now": 13.31,
+    "now_pct": -27.62
    },
    {
     "symbol": "FLXS",
@@ -19404,8 +19413,8 @@
     "open_pct": -2.19,
     "sessions_held": 28,
     "sessions_left": 12,
-    "now": 29.35,
-    "now_pct": -2.52,
+    "now": 29.33,
+    "now_pct": -2.59,
     "n": 1,
     "nl": "news"
    },
@@ -19429,8 +19438,8 @@
     "open_pct": -1.68,
     "sessions_held": 28,
     "sessions_left": 12,
-    "now": 11.75,
-    "now_pct": -1.51
+    "now": 11.725,
+    "now_pct": -1.72
    },
    {
     "symbol": "SMMT",
@@ -19452,8 +19461,8 @@
     "open_pct": 23.91,
     "sessions_held": 8,
     "sessions_left": 12,
-    "now": 23.965,
-    "now_pct": 19.88
+    "now": 23.86,
+    "now_pct": 19.36
    },
    {
     "symbol": "DD",
@@ -19475,8 +19484,8 @@
     "open_pct": -1.67,
     "sessions_held": 26,
     "sessions_left": 14,
-    "now": 154.79,
-    "now_pct": 0.09,
+    "now": 154.53,
+    "now_pct": -0.08,
     "n": 2,
     "nl": "expansion, news"
    },
@@ -19500,8 +19509,8 @@
     "open_pct": 4.06,
     "sessions_held": 24,
     "sessions_left": 16,
-    "now": 101.98,
-    "now_pct": 3.86,
+    "now": 101.635,
+    "now_pct": 3.51,
     "n": 9,
     "nl": "news, sec-6k"
    },
@@ -19526,11 +19535,11 @@
     "sessions_held": 2,
     "sessions_left": 18,
     "acct_pct": -4.27,
-    "now": 69.86,
-    "now_pct": -1.26,
-    "acct_now_pct": -1.26,
-    "pnl_gbp": -0.63,
-    "pnl10_gbp": -0.63,
+    "now": 69.675,
+    "now_pct": -1.52,
+    "acct_now_pct": -1.52,
+    "pnl_gbp": -0.76,
+    "pnl10_gbp": -0.76,
     "n": 8,
     "nl": "insider buy, insider sell, news"
    },
@@ -19555,11 +19564,11 @@
     "sessions_held": 2,
     "sessions_left": 18,
     "acct_pct": -7.55,
-    "now": 13.36,
-    "now_pct": -10.7,
-    "acct_now_pct": -10.7,
-    "pnl_gbp": -5.35,
-    "pnl10_gbp": -5.35,
+    "now": 13.43,
+    "now_pct": -10.23,
+    "acct_now_pct": -10.23,
+    "pnl_gbp": -5.12,
+    "pnl10_gbp": -5.12,
     "n": 5,
     "nl": "insider buy, news"
    },
@@ -19584,11 +19593,11 @@
     "sessions_held": 1,
     "sessions_left": 19,
     "acct_pct": -7.38,
-    "now": 8.57,
-    "now_pct": -6.29,
-    "acct_now_pct": -6.29,
-    "pnl_gbp": -3.93,
-    "pnl10_gbp": -3.93,
+    "now": 8.54,
+    "now_pct": -6.62,
+    "acct_now_pct": -6.62,
+    "pnl_gbp": -4.13,
+    "pnl10_gbp": -4.13,
     "n": 6,
     "nl": "earnings, sec-8k, 8-K 2.02, 8-K 5.02, news"
    },
@@ -19613,11 +19622,11 @@
     "sessions_held": 1,
     "sessions_left": 19,
     "acct_pct": 4.33,
-    "now": 78.91,
-    "now_pct": -0.75,
-    "acct_now_pct": -0.75,
-    "pnl_gbp": -0.73,
-    "pnl10_gbp": -0.73,
+    "now": 78.95,
+    "now_pct": -0.7,
+    "acct_now_pct": -0.7,
+    "pnl_gbp": -0.68,
+    "pnl10_gbp": -0.68,
     "n": 14,
     "nl": "clinical-trial, sec-8k, 8-K 7.01, 8-K 8.01, mover 25%, mover 50%",
     "nw": "offering"
@@ -19642,8 +19651,8 @@
     "open_pct": -2.64,
     "sessions_held": 11,
     "sessions_left": 29,
-    "now": 52.875,
-    "now_pct": -1.42,
+    "now": 52.775,
+    "now_pct": -1.6,
     "n": 12,
     "nl": "news, trial completed, trial results posted, sec-6k"
    },
@@ -19667,8 +19676,8 @@
     "open_pct": 0.47,
     "sessions_held": 8,
     "sessions_left": 32,
-    "now": 13.64,
-    "now_pct": 6.73
+    "now": 13.63,
+    "now_pct": 6.65
    },
    {
     "symbol": "YEXT",
@@ -19690,8 +19699,8 @@
     "open_pct": -1.83,
     "sessions_held": 8,
     "sessions_left": 32,
-    "now": 7.235,
-    "now_pct": -5.3,
+    "now": 7.265,
+    "now_pct": -4.91,
     "n": 8,
     "nl": "earnings, sec-8k, 8-K 2.02, news, mover 10%, 8-K 1.01"
    },
@@ -19715,8 +19724,8 @@
     "open_pct": -7.92,
     "sessions_held": 15,
     "sessions_left": 45,
-    "now": 92.02,
-    "now_pct": -7.24
+    "now": 92.09,
+    "now_pct": -7.17
    },
    {
     "symbol": "MATW",
@@ -19734,9 +19743,9 @@
     "stake10_gbp": 188.75,
     "entry": 20.52,
     "entry_live": true,
-    "now": 20.26,
-    "now_pct": -1.27,
-    "pnl10_gbp": -2.4,
+    "now": 20.18,
+    "now_pct": -1.66,
+    "pnl10_gbp": -3.13,
     "n": 6,
     "nl": "news, sec-8k, 8-K 1.01, mover 10%"
    },
@@ -19756,9 +19765,9 @@
     "stake10_gbp": 171.58,
     "entry": 12.54,
     "entry_live": true,
-    "now": 12.5,
-    "now_pct": -0.32,
-    "pnl10_gbp": -0.55
+    "now": 12.515,
+    "now_pct": -0.2,
+    "pnl10_gbp": -0.34
    },
    {
     "symbol": "DAKT",
@@ -19776,9 +19785,9 @@
     "stake10_gbp": 171.58,
     "entry": 14.475,
     "entry_live": true,
-    "now": 14.08,
-    "now_pct": -2.73,
-    "pnl10_gbp": -4.68,
+    "now": 14.1,
+    "now_pct": -2.59,
+    "pnl10_gbp": -4.44,
     "n": 5,
     "nl": "earnings, sec-8k, 8-K 2.02, 8-K 7.01, news"
    }
@@ -20114,8 +20123,8 @@
     "stake_floor_pct": 9.34,
     "stage": "pick",
     "rank": 1,
-    "now": 20.26,
-    "move_pct": -2.03,
+    "now": 20.18,
+    "move_pct": -2.42,
     "n": 6,
     "nl": "news, sec-8k, 8-K 1.01, mover 10%"
    },
@@ -20131,8 +20140,8 @@
     "stake_floor_pct": 8.49,
     "stage": "pick",
     "rank": 2,
-    "now": 12.5,
-    "move_pct": -1.73
+    "now": 12.515,
+    "move_pct": -1.61
    },
    {
     "symbol": "DAKT",
@@ -20146,8 +20155,8 @@
     "stake_floor_pct": 8.49,
     "stage": "pick",
     "rank": 3,
-    "now": 14.08,
-    "move_pct": -3.56,
+    "now": 14.1,
+    "move_pct": -3.42,
     "n": 5,
     "nl": "earnings, sec-8k, 8-K 2.02, 8-K 7.01, news"
    },
@@ -20163,8 +20172,8 @@
     "stake_floor_pct": 8.49,
     "stage": "signal",
     "rank": null,
-    "now": 19.52,
-    "move_pct": 5.74
+    "now": 19.44,
+    "move_pct": 5.31
    },
    {
     "symbol": "MEC",
@@ -20178,8 +20187,8 @@
     "stake_floor_pct": 8.49,
     "stage": "signal",
     "rank": null,
-    "now": 10.15,
-    "move_pct": -1.17
+    "now": 10.185,
+    "move_pct": -0.83
    },
    {
     "symbol": "CLF",
@@ -20193,8 +20202,8 @@
     "stake_floor_pct": 2.5,
     "stage": "signal",
     "rank": null,
-    "now": 10.4,
-    "move_pct": -4.06,
+    "now": 10.385,
+    "move_pct": -4.2,
     "n": 4,
     "nl": "insider buy, news"
    },
@@ -20210,8 +20219,8 @@
     "stake_floor_pct": 2.5,
     "stage": "signal",
     "rank": null,
-    "now": 42.885,
-    "move_pct": -9.1,
+    "now": 42.755,
+    "move_pct": -9.38,
     "n": 6,
     "nl": "news, insider buy"
    },
@@ -20224,8 +20233,8 @@
     "close": 11.32,
     "stage": "near",
     "rank": null,
-    "now": 11.45,
-    "move_pct": 1.15,
+    "now": 11.48,
+    "move_pct": 1.41,
     "n": 2,
     "nl": "expansion, product-launch"
    },
@@ -20238,8 +20247,8 @@
     "close": 6.32,
     "stage": "near",
     "rank": null,
-    "now": 6.48,
-    "move_pct": 2.53
+    "now": 6.475,
+    "move_pct": 2.45
    },
    {
     "symbol": "GBX",
@@ -20250,8 +20259,8 @@
     "close": 32.93,
     "stage": "near",
     "rank": null,
-    "now": 33.31,
-    "move_pct": 1.15,
+    "now": 33.28,
+    "move_pct": 1.06,
     "n": 2,
     "nl": "news"
    },
@@ -20264,8 +20273,8 @@
     "close": 54.44,
     "stage": "near",
     "rank": null,
-    "now": 55.26,
-    "move_pct": 1.51,
+    "now": 55.1,
+    "move_pct": 1.21,
     "n": 6,
     "nl": "news, other news"
    },
@@ -20278,8 +20287,8 @@
     "close": 31.43,
     "stage": "near",
     "rank": null,
-    "now": 32.43,
-    "move_pct": 3.18,
+    "now": 32.33,
+    "move_pct": 2.86,
     "n": 1,
     "nl": "other news"
    },
@@ -20292,8 +20301,8 @@
     "close": 10.51,
     "stage": "near",
     "rank": null,
-    "now": 10.41,
-    "move_pct": -0.95,
+    "now": 10.465,
+    "move_pct": -0.43,
     "n": 3,
     "nl": "news, insider sell"
    },
@@ -20306,8 +20315,8 @@
     "close": 9.93,
     "stage": "near",
     "rank": null,
-    "now": 10.23,
-    "move_pct": 3.02,
+    "now": 10.22,
+    "move_pct": 2.92,
     "n": 3,
     "nl": "news, investor-event"
    }
@@ -20365,20 +20374,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2008.86,
-   "since_start_gbp": 8.86,
-   "today_gbp": -12.06,
+   "value_gbp": 2009.27,
+   "since_start_gbp": 9.27,
+   "today_gbp": -11.65,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-11T15:47:30.070936-05:00"
+   "at": "2026-12-11T15:54:56.833989-05:00"
   },
   "account10_live": {
-   "value_gbp": 2001.23,
-   "since_start_gbp": 1.23,
-   "today_gbp": -19.69,
+   "value_gbp": 2001.35,
+   "since_start_gbp": 1.35,
+   "today_gbp": -19.57,
    "positions": 8,
    "priced": 8,
-   "at": "2026-12-11T15:47:30.070936-05:00"
+   "at": "2026-12-11T15:54:56.833989-05:00"
   },
   "news_feeds": [
    {
@@ -22081,12 +22090,12 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-11T20:46:58.493799+00:00",
+  "fetched_at": "2026-12-11T20:54:35.829858+00:00",
   "configured": true,
   "feed": {
    "ok": true,
    "why": null,
-   "age_minutes": 1
+   "age_minutes": 0
   },
   "health": {
    "ok": true,
@@ -22095,22 +22104,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 0
     }
    ],
    "supporting": [
@@ -22346,12 +22355,12 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 117,
-    "up_10": 117,
-    "up_25": 49,
-    "up_50": 13,
+    "listed": 118,
+    "up_10": 118,
+    "up_25": 50,
+    "up_50": 14,
     "up_100": 3,
-    "low_float": 52
+    "low_float": 53
    }
   },
   "themes": {
@@ -22507,9 +22516,9 @@
     },
     {
      "theme": "other",
-     "movers": 93,
-     "avg": 26.9,
-     "low_float": 44,
+     "movers": 94,
+     "avg": 27.2,
+     "low_float": 45,
      "tickers": [
       {
        "ticker": "GNLN",
@@ -22552,6 +22561,11 @@
        "low_float": true
       },
       {
+       "ticker": "TANH",
+       "percent_change": 56,
+       "low_float": true
+      },
+      {
        "ticker": "OLOX",
        "percent_change": 55,
        "low_float": true
@@ -22564,11 +22578,6 @@
       {
        "ticker": "PTIV",
        "percent_change": 37,
-       "low_float": false
-      },
-      {
-       "ticker": "NXAT",
-       "percent_change": 35,
        "low_float": false
       }
      ]
@@ -22648,6 +22657,15 @@
        "url": "https://www.stocktitan.net/news/NVNO/en-v-veno-medical-treats-first-patient-in-tavve-u-s-pivotal-study-miobsum6x1tr.html"
       }
      ]
+    },
+    {
+     "s": "TANH",
+     "score": 6,
+     "shares": 6214872,
+     "bucket": "under 10M",
+     "move": 55.86,
+     "flags": [],
+     "catalysts": []
     },
     {
      "s": "BPAC",
@@ -22804,15 +22822,6 @@
        "url": "https://www.sec.gov/Archives/edgar/data/318833/000214186626000010/0002141866-26-000010-index.htm"
       }
      ]
-    },
-    {
-     "s": "TANH",
-     "score": 5,
-     "shares": 6214872,
-     "bucket": "under 10M",
-     "move": 31.67,
-     "flags": [],
-     "catalysts": []
     },
     {
      "s": "EBON",
@@ -23478,6 +23487,156 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-11T20:54:26.337Z",
+    "s": "TANH",
+    "label": "mover 50%",
+    "title": "TANH up 56% at $44, 6.2M shares: TANH resumes trading 11:37:51 ET after volatility trading pause halt",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 175445837,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T20:54:26.337Z",
+    "s": "BBW",
+    "label": "legal",
+    "title": "BBW Investors Have Opportunity to Lead Build-A-Bear Workshop, Inc. Securities Fraud Lawsuit First Filed by The Rosen Law Firm",
+    "url": "https://www.prnewswire.com/news-releases/bbw-investors-have-opportunity-to-lead-build-a-bear-workshop-inc-securities-fraud-lawsuit-first-filed-by-the-rosen-law-firm-302964806.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 245995264,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T20:50:26.363Z",
+    "s": "CVS",
+    "label": "partnership",
+    "title": "CVS Health marks one year of collaboration with Ronald McDonald House with holiday celebration for Dallas families",
+    "url": "https://www.prnewswire.com/news-releases/cvs-health-marks-one-year-of-collaboration-with-ronald-mcdonald-house-with-holiday-celebration-for-dallas-families-302964865.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 104980857125,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-11T20:48:26.375Z",
+    "s": "PED",
+    "label": "mover 25%",
+    "title": "PED up 31% at $12.49, 13.3M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 125789385,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T20:47:26.231Z",
+    "s": "WAB",
+    "label": "insider sell",
+    "title": "WAB President Transit Schweitzer Pascal sold 1,334 shares at about $286.63",
+    "url": "https://www.sec.gov/Archives/edgar/data/943452/000176783826000005/0001767838-26-000005-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 50115860005,
+    "ins": {
+     "role": "President Transit",
+     "roles": [
+      "officer"
+     ],
+     "owner": "Schweitzer Pascal",
+     "transaction_code": "S",
+     "shares": 1334,
+     "price": 286.625,
+     "value_usd": 382358,
+     "shares_after": 15941,
+     "trade_dates": [
+      "2026-12-10"
+     ],
+     "filed_at": "2026-12-11T20:43:11.000Z",
+     "planned_10b5_1": false,
+     "value": 382358,
+     "pct_of_holding": 0.0772
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-11T20:47:26.231Z",
+    "s": "ATNI",
+    "label": "insider sell",
+    "title": "ATNI  PRIOR CORNELIUS B JR sold 1,000 shares at about $28.35",
+    "url": "https://www.sec.gov/Archives/edgar/data/879585/000092214726000035/0000922147-26-000035-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 442692480,
+    "ins": {
+     "role": "10% owner",
+     "roles": [
+      "10% owner"
+     ],
+     "owner": "PRIOR CORNELIUS B JR",
+     "transaction_code": "S",
+     "shares": 1000,
+     "price": 28.35,
+     "value_usd": 28350,
+     "shares_after": 19174,
+     "trade_dates": [
+      "2026-12-08"
+     ],
+     "filed_at": "2026-12-11T20:43:16.000Z",
+     "planned_10b5_1": false,
+     "value": 28350,
+     "pct_of_holding": 0.0496
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-11T20:46:26.289Z",
     "s": "LLY",
@@ -25830,120 +25989,6 @@
     "halt": null,
     "first": false,
     "ours": true
-   },
-   {
-    "at": "2026-12-11T19:04:26.222Z",
-    "s": "RYAN",
-    "label": "news",
-    "title": "UBS Raises Ryan Specialty Price Target to $55 From $52",
-    "url": "https://www.marketscreener.com/news/ubs-raises-ryan-specialty-price-target-to-55-from-52-maintains-buy-rating-ce7850d8d08df527",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 12511134120,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T19:04:26.222Z",
-    "s": "MGY",
-    "label": "news",
-    "title": "UBS Adjusts Price Target on Magnolia Oil & Gas to $30 From $35",
-    "url": "https://www.marketscreener.com/news/ubs-adjusts-price-target-on-magnolia-oil-gas-to-30-from-35-keeps-buy-rating-ce7850d8d08ff727",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 6055912163,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T19:04:26.222Z",
-    "s": "STGW",
-    "label": "news",
-    "title": "Allison Worldwide Launches European Advisory Board",
-    "url": "https://finviz.com/news/432704/allison-worldwide-appoints-scott-wilson-as-inaugural-member-of-european-advisory-board",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 2747544308,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T19:04:26.222Z",
-    "s": "AA",
-    "label": "news",
-    "title": "Jefferies Maintains Alcoa With Buy Rating and Raises Price Target to $55",
-    "url": "https://www.moomoo.com/news/post/1007389330/jefferies-maintains-alcoa-aaus-with-buy-rating-raises-target-price",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 9228386795,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T19:04:26.222Z",
-    "s": "VMRK",
-    "label": "news",
-    "title": "Jefferies Adjusts Price Target on Vivmark Residential to $66 From $63",
-    "url": "https://www.marketscreener.com/news/jefferies-adjusts-price-target-on-vivmark-residential-to-66-from-63-ce7850d8d08ff027",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 24892559314,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-11T19:04:26.222Z",
-    "s": "CIFR",
-    "label": "news",
-    "title": "Clear Street Maintains Buy Rating on Cipher Digital",
-    "url": "https://www.moomoo.com/th/news/post/1007378138/clear-street-maintains-cipher-digital-cifrus-with-buy-rating-maintains",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 3445556603,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
   "signals_3d": 8350,
@@ -26250,6 +26295,22 @@
     "latest_at": "2026-12-11T19:04:26.222Z",
     "latest_url": "https://www.moomoo.com/news/post/1007405751/top-midday-stories-dell-hpe-shares-fall-on-change-to",
     "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "CVS",
+    "n_24h": 4,
+    "n_7d": 12,
+    "labels": [
+     "news",
+     "partnership"
+    ],
+    "warnings": [],
+    "latest": "CVS Health marks one year of collaboration with Ronald McDonald House with holiday celebration for Dallas families",
+    "latest_at": "2026-12-11T20:50:26.363Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/cvs-health-marks-one-year-of-collaboration-with-ronald-mcdonald-house-with-holiday-celebration-for-dallas-families-302964865.html",
+    "weak_24h": 1,
     "halted_24h": false,
     "confirmed": false
    },
@@ -26674,21 +26735,6 @@
     "latest_at": "2026-12-11T12:00:26.313Z",
     "latest_url": "https://sam.gov/workspace/contract/opp/4ffe63cb2d874f9389ec4c715aa32c5d/view",
     "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "CVS",
-    "n_24h": 3,
-    "n_7d": 11,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "CVS Health Provides Guidance on Year-End FSA and HSA Benefit Utilization",
-    "latest_at": "2026-12-11T20:04:26.272Z",
-    "latest_url": "https://www.morningstar.com/news/accesswire/1552591msn/cvs-health-making-the-most-of-fsa-hsa-and-otc-benefit-dollars-before-year-end",
-    "weak_24h": 1,
     "halted_24h": false,
     "confirmed": false
    },
