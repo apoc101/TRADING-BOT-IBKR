@@ -109,6 +109,7 @@ class Recorder:
         self.l1_seen = 0                          # Level 1 rows since start, for the rows-a-minute heartbeat
         self.rate_mark: tuple[float, int] | None = None
         self.l1_per_min: float | None = None
+        self.line_refused_at = 0.0               # time of the latest 101
         self.line_cap: int | None = None          # Level 1 lines that actually fit today (learned from 101); None = config
         self.hot_order: list[str] = []
         self.hot_slot: dict[str, int] = {}       # hot symbol -> slot index of the frozen design (hot.strata)
@@ -181,6 +182,7 @@ class Recorder:
             # learn the real cap so watch() stops asking (no more 101 storms every minute); depth books and
             # tick-by-tick streams share the account's lines, so the cap moves with the hot set
             self.line_cap = len(self.tickers)
+            self.line_refused_at = self.clock()
             if self.store:
                 self.store.event(ns(), sym, "line_refused", "101", str(msg)[:200])
             return
@@ -450,17 +452,23 @@ class Recorder:
         return cap if self.line_cap is None else min(cap, self.line_cap)
 
     def retry_lines(self, wait_s: float = 900.0, probe: int = 2) -> None:
-        """Every 15 min: probe a couple of names refused with 101. If they stream, the cap rises by that much
-        (another client may have let lines go); if IBKR refuses again, on_error puts the cap back."""
+        """Every 15 min: let the learned cap rise by a couple of lines and probe refused names. A 101 can be a
+        passing thing (IBKR had not yet released lines cancelled a moment earlier at a rebuild), and on 11 Dec that
+        ratcheted the cap from 68 down to 55 with nothing to raise it again. If the extra names stream, the cap
+        stays up; if IBKR refuses, on_error puts it back and stamps the time, so this waits another 15 minutes."""
         now = self.clock()
-        due = [s for s, t in self.line_refused.items() if now - t >= wait_s and s not in self.tickers][:probe]
-        if not due:
+        if self.line_cap is None or now - self.line_refused_at < wait_s:
             return
+        due = [s for s, t in self.line_refused.items() if now - t >= wait_s and s not in self.tickers][:probe]
         for s in due:
             del self.line_refused[s]
-        if self.line_cap is not None:
-            self.line_cap = len(self.tickers) + len(due)
-        self.watch(due)
+        self.line_cap = len(self.tickers) + probe
+        if self.line_cap >= self.cfg["lines"] + len(self.hot):
+            self.line_cap = None                 # back to the configured limit: nothing learned any more
+        if due:
+            self.watch(due)
+        else:
+            self.timers.pop("rebuild", None)     # the next loop's rebuild fills the freed room from the watchlist
 
     def retry_depth(self) -> None:
         """Hourly: try NASDAQ direct again for hot names it refused (a TotalView API add-on can switch on mid-day)."""

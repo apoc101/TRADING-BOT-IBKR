@@ -250,3 +250,22 @@ plus `/tmp/server_status.json` and the deploy log) and by `/api/server` (jobs an
 hot names counts as news, so the page follows slot changes within about 10 seconds; otherwise it refreshes with the
 heartbeat (3 minutes in US hours, 10 while recording). Read-only.
 
+### History, ticker panel and the news tie-in (11 Dec)
+
+- `history.py` writes `pool/history/<date>.json` and `pool/tracked_history.json` with the pool export: per recorded
+  day, one row per stock with why it was tracked, the crawler news items that arrived for it (`crawler_signal`
+  events: label, headline, time), minutes tracked, Level 2 minutes by slot, halts, and the regular-hours move, range
+  and dollar volume.
+- The watcher pushes that file plus the research loop's `autolab/tape_learnings.json` (from the paper-log checkout)
+  to the Worker (`POST /api/push/history`, read back by `GET /api/history`) whenever either changes.
+- The Server page's History section shows it by This week / This month / All time: totals, "What was learned"
+  (findings with status, effect and how many stock-sessions back them), and every stock tracked, each opening to
+  its days, reasons, headlines and the findings its recordings fed.
+- Clicking the "Names tracked" box opens the live list with why each name is tracked. Clicking any tracked stock
+  opens a side panel with our facts about it and the news crawler's own Ticker analysis page
+  (`https://stock-crawler.apocf1modding.workers.dev/#/ticker/<SYM>`) in a frame, with a link to open it directly.
+- On the News page a story's stock shows "recorded" (and "+ Level 2") when the server recorded it that day or in
+  the next session.
+- Data lines: the learned `line_cap` now creeps back up by two every 15 minutes after the last refusal, so a
+  passing 101 at a rebuild can no longer leave the list stuck low (68 fell to 55 on 11 Dec).
+

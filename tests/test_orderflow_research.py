@@ -410,3 +410,31 @@ def test_gap_file_and_spread_bands(tmp_path):
     cell = [c for c in b["cells"] if c["part"] == "open" and c["price_band"] == "2-5"][0]
     assert cell["dollar_vol_band"] == "5-20m" and cell["spread_bps_median"] == 40.0 and cell["half_spread_bps_median"] == 20.0
     assert b["sources"] == {"l1": 12, "eod": 1} and "1-3m" in b["dollar_vol_bands"]
+
+
+def test_tracking_history(tmp_path):
+    from tradebot.orderflow import history as H, pool
+    from tradebot.orderflow.store import Store
+    d = synth_day(tmp_path, day="2026-12-11")
+    F.write(d)
+    bars = sorted(pd.read_parquet(d / "features.parquet")["bar"].astype("int64"))
+    st = Store(tmp_path, "2026-12-11")
+    st.event(bars[0] - 5, None, "selection", "2026-12-11.strata3", {})
+    st.event(bars[0], "ABC", "watch_add", None, ["gap +34% pm $45.6m", "news clinical-trial #11937"])
+    st.event(bars[2], "ABC", "hot_on", "catalyst", {"slot": "catalyst"})
+    st.event(bars[12], "ABC", "hot_off")
+    st.event(bars[3], "ABC", "crawler_signal", "11937", {"label": "clinical-trial", "title": "ABC reports Phase 2 data",
+                                                         "published_at": "2026-12-11T12:00:00Z"})
+    st.event(bars[4], "ABC", "halt", "LUDP", {})
+    st.flush()
+    import os
+    os.utime(d / "features.parquet")
+    out = pool.export(tmp_path)
+    assert out["history"] == 1 and "history_error" not in out
+    h = json.loads((tmp_path / "pool" / "tracked_history.json").read_text())
+    day = h["days"][0]
+    r = [x for x in day["rows"] if x["s"] == "ABC"][0]
+    assert day["sel"] == "2026-12-11.strata3" and day["hot_names"] == 1
+    assert r["why"] == ["gap +34% pm $45.6m", "news clinical-trial"] and r["hot"] == {"catalyst": 10}
+    assert r["news"][0]["title"] == "ABC reports Phase 2 data" and r["halts"] == 1 and r["min"] == 40
+    assert pool.export(tmp_path)["history"] == 0

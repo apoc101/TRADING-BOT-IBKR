@@ -37,6 +37,14 @@ export default {
     if (url.pathname === "/api/push/dashboard" && req.method === "POST") return serverPush(req, env, "dashboard");
     if (url.pathname === "/api/push/jobs" && req.method === "POST") return serverPush(req, env, "jobs");
     if (url.pathname === "/api/push/alert" && req.method === "POST") return serverPush(req, env, "alert");
+    // Server page history: what the recorder tracked each day + the research loop's findings (pushed when they change).
+    if (url.pathname === "/api/push/history" && req.method === "POST") return serverPush(req, env, "history");
+    if (url.pathname === "/api/history" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      const body = await env.DATA.get("history");
+      if (!body) return json({ error: "no data yet" }, 404);
+      return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
+    }
     // The kill switch (docs/overseer.md): starts the "Bot control" workflow, which writes the halt file every bot reads.
     if (url.pathname === "/api/control" && req.method === "POST") {
       if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
@@ -264,11 +272,16 @@ async function serverPush(req, env, what) {
   const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
   if (!m || !same(await hmac("push", m[1]), await hmac("push", env.IBKR_PUSH_TOKEN))) return json({ error: "bad token" }, 403);
   const body = await req.text();
-  if (body.length > (what === "dashboard" ? 20000000 : 20000)) return json({ error: "too big" }, 413);
+  if (body.length > (what === "dashboard" ? 20000000 : what === "history" ? 15000000 : 20000)) return json({ error: "too big" }, 413);
   let b;
   try { b = JSON.parse(body); } catch { return json({ error: "not JSON" }, 400); }
   if (what === "dashboard") {
     await env.DATA.put("latest", body);              // the same key the GitHub runs write (tradebot.dashboard.build)
+    return json({ ok: true });
+  }
+  if (what === "history") {
+    if (!b || typeof b !== "object" || !("history" in b)) return json({ error: "history missing" }, 400);
+    await env.DATA.put("history", body);
     return json({ ok: true });
   }
   if (what === "jobs") {
