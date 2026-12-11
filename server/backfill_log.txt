@@ -2,11 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-10T05:20:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:20:00,462 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-10T05:21:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:21:00,463 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-10T05:21:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:21:00,463 INFO Disconnecting
-2026-12-10T05:21:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:21:00,463 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-10T05:21:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:21:00,463 ERROR Make sure API port on TWS/IBG is open
 2026-12-10T05:21:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:21:00,463 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
 2026-12-10T05:22:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:22:00,464 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-10T05:22:00+00:00 vps-23119a33 python[99128]: 2026-12-10 05:22:00,465 INFO Disconnecting
@@ -82,3 +77,8 @@ ActiveState=activating
 2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,787 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
 2026-12-11T01:45:08+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,787 INFO API connection ready
 2026-12-11T01:45:09+00:00 vps-23119a33 python[147796]: 2026-12-11 01:45:08,998 INFO Synchronization complete
+2026-12-11T02:31:49+00:00 vps-23119a33 python[147796]: 2026-12-11 02:31:49,471 ERROR Error 162, reqId 352: Historical Market Data Service error message:HMDS query returned no data: LVWR@SMART Trades, contract: Stock(conId=587842007, symbol='LVWR', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='LVWR', tradingClass='LVWR')
+2026-12-11T02:32:01+00:00 vps-23119a33 python[147796]: 2026-12-11 02:32:01,528 ERROR Error 162, reqId 353: Historical Market Data Service error message:HMDS query returned no data: LVWR@SMART Bid, contract: Stock(conId=587842007, symbol='LVWR', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='LVWR', tradingClass='LVWR')
+2026-12-11T02:35:02+00:00 vps-23119a33 python[147796]: 2026-12-11 02:35:02,181 ERROR Error 162, reqId 376: Historical Market Data Service error message:HMDS query returned no data: BRKHU@SMART Trades, contract: Stock(conId=885747120, symbol='BRKHU', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='BRKHU', tradingClass='SCM')
+2026-12-11T02:35:14+00:00 vps-23119a33 python[147796]: 2026-12-11 02:35:14,342 ERROR Error 200, reqId 378: No security definition has been found for the request, contract: Stock(symbol='BRKHW', exchange='SMART', currency='USD')
+2026-12-11T02:35:14+00:00 vps-23119a33 python[147796]: 2026-12-11 02:35:14,342 WARNING Unknown contract: Stock(symbol='BRKHW', exchange='SMART', currency='USD')
