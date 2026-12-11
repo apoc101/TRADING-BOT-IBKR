@@ -61,5 +61,9 @@ Rules added 11 Dec (audit "Audit the tape review and research system", James app
   record only (crash_forward.jsonl, with real fees from 8 Dec). Report Dec 2025 on as "seen", never as a test.
 - Survivorship: the shared panel misses most stocks delisted since late 2022 until the research loop's rebuild lands.
   Treat 2023-25 short results as provisional; re-run the deposit benchmark (crash_short_realfee.py) on the rebuilt panel.
+  DONE 11 Dec: panel now holds 1,168 delisted names; crash_base.parquet rebuilt; benchmark re-run (project files
+  movers-research/benchmark-2026-12-11-delisted-panel.txt): 5-day real fees £13,828 on £13,750 paid in (worst fall 44%),
+  10-day £19,557 (29%). Fee input for crash_short_realfee.py is the RAW pull file (fee_close column):
+  movers-research/borrow-pull/out/combined_ibkr_fee_history.csv.gz, not the research-data copy.
 - Borrow: real IBKR fee history (research-data finra/ibkr_fee_history.csv.gz) and the nightly fee + shares-available
   files are the only borrow inputs for short tests. The fee model is a fallback for names without history.

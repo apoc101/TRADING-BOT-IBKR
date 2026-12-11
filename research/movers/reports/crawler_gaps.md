@@ -42,3 +42,6 @@ Big movers (+15% on 2x volume) where Alpaca news, an SEC 8-K or a manual check f
 | 2026-12-08 | ENLV | +32% | Enlivex postpones extraordinary general meeting | Alpaca news |
 | 2026-12-08 | LUNG | +24% | Pulmonx insider sale (not the driver; likely other news) | Alpaca news |
 | 2026-12-09 | RENX | +31% | Renalytix interim CFO buys 300,000 shares (insider buy) | Alpaca news |
+
+| 2026-12-11 | VEEA | NovaGen Longevity share exchange agreement (GlobeNewswire) | [link](https://www.morningstar.com/news/globe-newswire/9891407/veea-and-novagen-longevity-sign-definitive-share-exchange-agreement) | wire item not matched |
+| 2026-12-11 | XTLB | EGM notice: Psyga rebrand, CEO change, $1m placement | [link](https://www.panabee.com/news/xtl-sets-dec-28-vote-on-psyga-rebrand-ceo-shift-and-1-million-placement) | 6-K / foreign issuer filing not covered |
