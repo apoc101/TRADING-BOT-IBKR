@@ -1537,6 +1537,29 @@ def s_s8_young(mkt, tier):
     return ev & (age >= 20) & (age <= 250) & tier_mask(mkt, tier)
 
 
+def s_rs_crash_day(mkt, tier, spy_drop):
+    """On a day the S&P 500 ETF falls `spy_drop`+, a stock closes up 3%+ on 1.5x its usual volume: buy the next open
+    (buyers who step in against a market rout reveal strong private demand)."""
+    spy = mkt.df["close"]["SPY"]
+    down = (spy.pct_change() <= -spy_drop).to_numpy(bool)[:, None]
+    with np.errstate(invalid="ignore"):
+        up = (np.nan_to_num(day_ret(mkt)) >= 0.03) & (np.nan_to_num(vol_ratio(mkt)) >= 1.5)
+    return down & up & tier_mask(mkt, tier)
+
+
+def s_down_resilience(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the best average return on the S&P 500 ETF's down days over
+    the last 120 sessions (40+ such days), i.e. the lowest downside sensitivity (defensive demand persists)."""
+    spy = mkt.df["close"]["SPY"].pct_change()
+    r = mkt.df["close"].pct_change()
+    dn = (spy < 0)
+    rd = r.where(dn.to_numpy()[:, None].repeat(r.shape[1], axis=1))
+    score = rd.rolling(120, min_periods=40).mean().to_numpy("float64")
+    mo = mkt.dates.to_period("M").to_numpy()
+    first = np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+    return _top_k(score, first, tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2767,6 +2790,17 @@ FAMILIES = [
            "get freely saleable stock; risk: hot young names squeeze. Needs a margin account.",
            -1, {"hold": [10, 20], "stop": [None]},
            s_s8_young, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-10"),
+    Family("rs_crash_day_long", "Relative-strength idea. On a day the S&P 500 ETF falls 2% or 3%+, buy the next open "
+           "in stocks that closed up 3%+ on 1.5x volume; hold 10 or 20 days. Reason: buying against a rout shows strong "
+           "demand, and those names lead the rebound; risk: one-off news. Long-only.",
+           1, {"spy_drop": [0.02, 0.03], "hold": [10, 20], "stop": [None]},
+           s_rs_crash_day, ("spy_drop",), added="2026-12-11"),
+    Family("down_resilience_long", "Web research (downside beta, Ang, Chen and Xing 2006, tested here in its defensive "
+           "form). Each month buy the 10 or 30 stocks that held up best on the market's down days over the last 120 "
+           "sessions; hold 20 or 40 days. Reason: steady defensive demand; risk: the opposite (high downside beta earns "
+           "more) is the paper's finding. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_down_resilience, ("k",), added="2026-12-11"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
