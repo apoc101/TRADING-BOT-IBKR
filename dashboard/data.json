@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-11T19:47:29.051968+00:00",
+ "generated_at": "2026-12-11T19:55:10.691858+00:00",
  "log_day": "2026-12-11",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-11T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-11T14:47:07-05:00",
+  "last_pass_at": "2026-12-11T14:54:53-05:00",
   "last_bar": 20,
   "last_error": null,
   "runs": [
+   {
+    "id": 48863099320,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-11T19:54:13Z",
+    "updated_at": "2026-12-11T19:54:19Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48863099320"
+   },
    {
     "id": 48861767327,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-11T19:46:35Z",
-    "updated_at": "2026-12-11T19:46:40Z",
+    "updated_at": "2026-12-11T19:47:35Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48861767327"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-11T15:16:35Z",
     "updated_at": "2026-12-11T15:17:37Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48811668171"
-   },
-   {
-    "id": 48808799766,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-11T15:01:35Z",
-    "updated_at": "2026-12-11T15:02:30Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48808799766"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -519,7 +519,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-11T14:46:00-05:00",
+  "as_of": "2026-12-11T14:54:00-05:00",
   "min_score": 70,
   "stocks": 490,
   "live_qualifying": 27,
@@ -4691,8 +4691,8 @@
     "lv": -0.71,
     "st": "w",
     "t": false,
-    "n": 2,
-    "nl": "offering; news",
+    "n": 1,
+    "nl": "news",
     "nw": "offering",
     "op": null,
     "tr": null
@@ -8588,6 +8588,10 @@
    {
     "at": "2026-12-11T14:47:07-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-11T14:54:53-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8698,6 +8702,11 @@
    },
    {
     "at": "2026-12-11T14:47:07-05:00",
+    "bar": 20,
+    "open": 0
+   },
+   {
+    "at": "2026-12-11T14:54:53-05:00",
     "bar": 20,
     "open": 0
    }
@@ -8811,7 +8820,7 @@
   },
   {
    "date": "2026-12-11",
-   "passes": 22,
+   "passes": 23,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -16869,11 +16878,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-11T19:47:27+00:00",
+  "checked_at": "2026-12-11T19:55:09+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 22,
+  "passes_today": 23,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -19032,8 +19041,8 @@
     "sessions_held": 9,
     "sessions_left": 1,
     "flag": "held long and short at once by two different strategies",
-    "now": 21.575,
-    "now_pct": -2.54
+    "now": 21.51,
+    "now_pct": -2.23
    },
    {
     "symbol": "VIVS",
@@ -19081,11 +19090,11 @@
     "sessions_held": 2,
     "sessions_left": 3,
     "acct_pct": 27.24,
-    "now": 4.28,
-    "now_pct": 20.15,
-    "acct_now_pct": 20.15,
-    "pnl_gbp": 20.15,
-    "pnl10_gbp": 20.15,
+    "now": 4.35,
+    "now_pct": 18.84,
+    "acct_now_pct": 18.84,
+    "pnl_gbp": 18.84,
+    "pnl10_gbp": 18.84,
     "n": 5,
     "nl": "reverse split, sec-8k, charter change (reverse split?), 8-K 8.01, mover 10%",
     "nw": "reverse split, charter change (reverse split?)"
@@ -19110,8 +19119,8 @@
     "open_pct": 7.03,
     "sessions_held": 36,
     "sessions_left": 4,
-    "now": 119.11,
-    "now_pct": 8.66,
+    "now": 119.08,
+    "now_pct": 8.63,
     "n": 10,
     "nl": "news, insider sell, other news"
    },
@@ -19135,8 +19144,8 @@
     "open_pct": -0.45,
     "sessions_held": 14,
     "sessions_left": 6,
-    "now": 8.865,
-    "now_pct": -0.62
+    "now": 8.87,
+    "now_pct": -0.56
    },
    {
     "symbol": "BNAI",
@@ -19209,8 +19218,8 @@
     "sessions_held": 14,
     "sessions_left": 6,
     "flag": "held long and short at once by two different strategies",
-    "now": 21.575,
-    "now_pct": 22.38
+    "now": 21.51,
+    "now_pct": 22.01
    },
    {
     "symbol": "SLGL",
@@ -19305,8 +19314,8 @@
     "open_pct": -26.26,
     "sessions_held": 13,
     "sessions_left": 7,
-    "now": 13.37,
-    "now_pct": -27.3
+    "now": 13.36,
+    "now_pct": -27.35
    },
    {
     "symbol": "FLXS",
@@ -19353,8 +19362,8 @@
     "open_pct": -2.19,
     "sessions_held": 28,
     "sessions_left": 12,
-    "now": 29.35,
-    "now_pct": -2.52,
+    "now": 29.36,
+    "now_pct": -2.49,
     "n": 1,
     "nl": "news"
    },
@@ -19378,8 +19387,8 @@
     "open_pct": -1.68,
     "sessions_held": 28,
     "sessions_left": 12,
-    "now": 11.77,
-    "now_pct": -1.34
+    "now": 11.775,
+    "now_pct": -1.3
    },
    {
     "symbol": "SMMT",
@@ -19401,8 +19410,8 @@
     "open_pct": 23.91,
     "sessions_held": 8,
     "sessions_left": 12,
-    "now": 24.18,
-    "now_pct": 20.96
+    "now": 24.08,
+    "now_pct": 20.46
    },
    {
     "symbol": "DD",
@@ -19424,8 +19433,8 @@
     "open_pct": -1.67,
     "sessions_held": 26,
     "sessions_left": 14,
-    "now": 154.51,
-    "now_pct": -0.09,
+    "now": 154.53,
+    "now_pct": -0.08,
     "n": 2,
     "nl": "expansion, news"
    },
@@ -19449,8 +19458,8 @@
     "open_pct": 4.06,
     "sessions_held": 24,
     "sessions_left": 16,
-    "now": 102.42,
-    "now_pct": 4.31,
+    "now": 102.135,
+    "now_pct": 4.02,
     "n": 9,
     "nl": "news, sec-6k"
    },
@@ -19475,11 +19484,11 @@
     "sessions_held": 2,
     "sessions_left": 18,
     "acct_pct": -4.27,
-    "now": 70.645,
-    "now_pct": -0.15,
-    "acct_now_pct": -0.15,
-    "pnl_gbp": -0.07,
-    "pnl10_gbp": -0.07,
+    "now": 70.79,
+    "now_pct": 0.06,
+    "acct_now_pct": 0.06,
+    "pnl_gbp": 0.03,
+    "pnl10_gbp": 0.03,
     "n": 8,
     "nl": "insider buy, insider sell, news"
    },
@@ -19504,11 +19513,11 @@
     "sessions_held": 2,
     "sessions_left": 18,
     "acct_pct": -7.55,
-    "now": 13.7,
-    "now_pct": -8.42,
-    "acct_now_pct": -8.42,
-    "pnl_gbp": -4.21,
-    "pnl10_gbp": -4.21,
+    "now": 13.67,
+    "now_pct": -8.62,
+    "acct_now_pct": -8.62,
+    "pnl_gbp": -4.31,
+    "pnl10_gbp": -4.31,
     "n": 5,
     "nl": "insider buy, news"
    },
@@ -19533,11 +19542,11 @@
     "sessions_held": 1,
     "sessions_left": 19,
     "acct_pct": -7.38,
-    "now": 8.73,
-    "now_pct": -4.54,
-    "acct_now_pct": -4.54,
-    "pnl_gbp": -2.83,
-    "pnl10_gbp": -2.83,
+    "now": 8.74,
+    "now_pct": -4.43,
+    "acct_now_pct": -4.43,
+    "pnl_gbp": -2.77,
+    "pnl10_gbp": -2.77,
     "n": 6,
     "nl": "earnings, sec-8k, 8-K 2.02, 8-K 5.02, news"
    },
@@ -19562,11 +19571,11 @@
     "sessions_held": 1,
     "sessions_left": 19,
     "acct_pct": 4.33,
-    "now": 79.91,
-    "now_pct": 0.51,
-    "acct_now_pct": 0.51,
-    "pnl_gbp": 0.49,
-    "pnl10_gbp": 0.49,
+    "now": 79.84,
+    "now_pct": 0.42,
+    "acct_now_pct": 0.42,
+    "pnl_gbp": 0.41,
+    "pnl10_gbp": 0.41,
     "n": 14,
     "nl": "clinical-trial, sec-8k, 8-K 7.01, 8-K 8.01, mover 25%, mover 50%",
     "nw": "offering"
@@ -19591,8 +19600,8 @@
     "open_pct": -2.64,
     "sessions_held": 11,
     "sessions_left": 29,
-    "now": 52.795,
-    "now_pct": -1.57,
+    "now": 52.8,
+    "now_pct": -1.56,
     "n": 12,
     "nl": "news, trial completed, trial results posted, sec-6k"
    },
@@ -19639,8 +19648,8 @@
     "open_pct": -1.83,
     "sessions_held": 8,
     "sessions_left": 32,
-    "now": 7.19,
-    "now_pct": -5.89,
+    "now": 7.2,
+    "now_pct": -5.76,
     "n": 8,
     "nl": "earnings, sec-8k, 8-K 2.02, news, mover 10%, 8-K 1.01"
    },
@@ -19683,9 +19692,9 @@
     "stake10_gbp": 188.75,
     "entry": 20.52,
     "entry_live": true,
-    "now": 20.49,
-    "now_pct": -0.15,
-    "pnl10_gbp": -0.28,
+    "now": 20.385,
+    "now_pct": -0.66,
+    "pnl10_gbp": -1.25,
     "n": 6,
     "nl": "news, sec-8k, 8-K 1.01, mover 10%"
    },
@@ -19725,9 +19734,9 @@
     "stake10_gbp": 171.58,
     "entry": 14.475,
     "entry_live": true,
-    "now": 14.31,
-    "now_pct": -1.14,
-    "pnl10_gbp": -1.96,
+    "now": 14.3,
+    "now_pct": -1.21,
+    "pnl10_gbp": -2.08,
     "n": 5,
     "nl": "earnings, sec-8k, 8-K 2.02, 8-K 7.01, news"
    }
@@ -20063,8 +20072,8 @@
     "stake_floor_pct": 9.34,
     "stage": "pick",
     "rank": 1,
-    "now": 20.49,
-    "move_pct": -0.92,
+    "now": 20.385,
+    "move_pct": -1.43,
     "n": 6,
     "nl": "news, sec-8k, 8-K 1.01, mover 10%"
    },
@@ -20095,8 +20104,8 @@
     "stake_floor_pct": 8.49,
     "stage": "pick",
     "rank": 3,
-    "now": 14.31,
-    "move_pct": -1.99,
+    "now": 14.3,
+    "move_pct": -2.05,
     "n": 5,
     "nl": "earnings, sec-8k, 8-K 2.02, 8-K 7.01, news"
    },
@@ -20127,8 +20136,8 @@
     "stake_floor_pct": 8.49,
     "stage": "signal",
     "rank": null,
-    "now": 10.44,
-    "move_pct": 1.66
+    "now": 10.34,
+    "move_pct": 0.68
    },
    {
     "symbol": "CLF",
@@ -20142,8 +20151,8 @@
     "stake_floor_pct": 2.5,
     "stage": "signal",
     "rank": null,
-    "now": 10.38,
-    "move_pct": -4.24,
+    "now": 10.35,
+    "move_pct": -4.52,
     "n": 4,
     "nl": "insider buy, news"
    },
@@ -20159,8 +20168,8 @@
     "stake_floor_pct": 2.5,
     "stage": "signal",
     "rank": null,
-    "now": 43.19,
-    "move_pct": -8.46,
+    "now": 43.22,
+    "move_pct": -8.39,
     "n": 6,
     "nl": "news, insider buy"
    },
@@ -20199,8 +20208,8 @@
     "close": 32.93,
     "stage": "near",
     "rank": null,
-    "now": 33.355,
-    "move_pct": 1.29,
+    "now": 33.3,
+    "move_pct": 1.12,
     "n": 2,
     "nl": "news"
    },
@@ -20241,8 +20250,8 @@
     "close": 10.51,
     "stage": "near",
     "rank": null,
-    "now": 10.49,
-    "move_pct": -0.19,
+    "now": 10.47,
+    "move_pct": -0.38,
     "n": 3,
     "nl": "news, insider sell"
    },
@@ -20314,20 +20323,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2013.52,
-   "since_start_gbp": 13.52,
-   "today_gbp": -7.4,
+   "value_gbp": 2012.2,
+   "since_start_gbp": 12.2,
+   "today_gbp": -8.72,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-11T14:47:28.423088-05:00"
+   "at": "2026-12-11T14:55:10.005738-05:00"
   },
   "account10_live": {
-   "value_gbp": 2009.64,
-   "since_start_gbp": 9.64,
-   "today_gbp": -11.28,
+   "value_gbp": 2007.23,
+   "since_start_gbp": 7.23,
+   "today_gbp": -13.69,
    "positions": 8,
    "priced": 8,
-   "at": "2026-12-11T14:47:28.423088-05:00"
+   "at": "2026-12-11T14:55:10.005738-05:00"
   },
   "news_feeds": [
    {
@@ -22027,12 +22036,12 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-11T19:46:57.588472+00:00",
+  "fetched_at": "2026-12-11T19:54:43.499331+00:00",
   "configured": true,
   "feed": {
    "ok": true,
    "why": null,
-   "age_minutes": 1
+   "age_minutes": 0
   },
   "health": {
    "ok": true,
@@ -22041,22 +22050,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 0
     }
    ],
    "supporting": [
@@ -25783,7 +25792,7 @@
     "ours": false
    }
   ],
-  "signals_3d": 8356,
+  "signals_3d": 8355,
   "ours": [
    {
     "s": "NVDA",
