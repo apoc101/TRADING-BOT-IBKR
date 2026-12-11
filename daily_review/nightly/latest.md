@@ -124,3 +124,8 @@ Not scored here (intraday ideas, scored by the loop's own forward log): activist
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Sharp risk-off day (SPY -2.9%, IWM -3.1%, VIXY +14%). No near-miss signals fired and none closed.
+- MBX (gap_hold_long main) is +4.1% after one day despite the $400m offering, on a day the market fell about 3%. That counts against my note last night: here the offering did not sink the gap-hold. One case only.
+- VIVS (reverse_split_short small) has swung to -9.3% with no news, while RC is +26.2%. The reverse-split fade is volatile on single names, as the backtest's 39% worst fall suggests.
