@@ -10,9 +10,12 @@ Market: SPY +0.3% | QQQ +1.3% | IWM -0.3% | VIXY -3.1%
 
 # Near misses (the ideas closest to passing)
 
-## New signals (would enter at the next open; borrow = Alpaca, ibkr_fee_pct = IBKR fee % a year) (0)
+## New signals (would enter at the next open; borrow = Alpaca, ibkr_fee_pct = IBKR fee % a year) (2)
 
-None.
+| idea | sym | side | price | news_tag | headline | movers_driver | borrow | ibkr_fee_pct | ibkr_shares |
+|---|---|---|---|---|---|---|---|---|---|
+| deadcat_short * (small) | MEI | -1 | 5.46 | analyst | Levi & Korsinsky Initiates Investigation into Methode Electronics | filing_same | easy_to_borrow | 0.4091 | 400000.0 |
+| reverse_split_short * (small) | CYPH | -1 | 10.03 | no news |  |  | hard_to_borrow | 2.1374 | 650000.0 |
 
 ## Trades that closed today (0)
 
@@ -105,6 +108,8 @@ Other ideas' trades closed today, by catalyst on the signal day:
 | guidance | 1 | -2.2% | 0% |
 | m&a | 2 | +12.0% | 50% |
 | no news | 35 | +0.3% | 49% |
+
+Not scored here (intraday ideas, scored by the loop's own forward log): crash_odds_short, ext_volume_gap_fade_short
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
