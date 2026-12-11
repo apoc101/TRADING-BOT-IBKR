@@ -257,10 +257,11 @@ class Backfill:
                             else int(pd.Timestamp(b.date, tz="UTC").value)
                         r = rows.setdefault(t, {"ts": t, "symbol": sym})
                         if what == "TRADES":
-                            r.update(open=b.open, high=b.high, low=b.low, close=b.close, volume=float(b.volume),
+                            r.update(open=float(b.open), high=float(b.high), low=float(b.low), close=float(b.close),
+                                     volume=float(b.volume),
                                      vwap=float(b.average), trades=int(b.barCount))
                         else:
-                            r.update(bid=b.open, ask=b.close, ask_max=b.high, bid_min=b.low)
+                            r.update(bid=float(b.open), ask=float(b.close), ask_max=float(b.high), bid_min=float(b.low))
                 if rows:
                     df = pd.DataFrame(sorted(rows.values(), key=lambda r: r["ts"]))
                     tmp = out_dir / f".{sym}.tmp"
@@ -274,7 +275,10 @@ class Backfill:
             done_p.write_text(json.dumps(done))
         parts = sorted(out_dir.glob("part-*.parquet"))
         if parts:
-            t = pa.concat_tables([pq.read_table(p) for p in parts], promote_options="default")
+            def floats(tb):   # older parts held decimals of differing precision (ib_async Decimal prices)
+                return tb.cast(pa.schema([pa.field(f.name, pa.float64()) if pa.types.is_decimal(f.type) else f
+                                          for f in tb.schema]))
+            t = pa.concat_tables([floats(pq.read_table(p)) for p in parts], promote_options="default")
             pq.write_table(t, out_dir / "bars.parquet", compression="zstd")
         return {"day": day, "names": len(symbols), "done": sum(1 for v in done.values() if v.get("status") == "done")}
 

@@ -329,3 +329,18 @@ def test_backfill_waits_out_gateway_reset(tmp_path, monkeypatch):
     ib2.down = 10 ** 6                                # never comes back: stop at the night's end, don't crash
     bf2 = B.Backfill(ib2, tmp_path / "b", {"max_requests": 50, "gap_seconds": 0}, clock=lambda: now[0])
     assert bf2.run(now[0] + 600, [{"date": "2026-12-09", "symbol": "ABC", "close": "10"}])["items"] == 0
+
+
+def test_eod_merge_mixed_decimal_parts(tmp_path):
+    import decimal
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    d = tmp_path / "eod" / "2026-12-10"
+    d.mkdir(parents=True)
+    for sym, px, prec in (("AAA", "1.2345", (5, 4)), ("BBB", "12.34", (4, 2))):
+        t = pa.table({"ts": [1], "symbol": [sym], "open": pa.array([decimal.Decimal(px)], pa.decimal128(*prec))})
+        pq.write_table(t, d / f"part-{sym}.parquet")
+    bf = B.Backfill(FakeHistIB(), tmp_path, {"gap_seconds": 0}, clock=lambda: 0.0)
+    bf.eod("2026-12-10", [], None)
+    out = pq.read_table(d / "bars.parquet")
+    assert out.schema.field("open").type == pa.float64() and out.num_rows == 2
