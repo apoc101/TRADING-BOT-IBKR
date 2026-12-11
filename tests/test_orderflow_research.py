@@ -344,3 +344,69 @@ def test_eod_merge_mixed_decimal_parts(tmp_path):
     bf.eod("2026-12-10", [], None)
     out = pq.read_table(d / "bars.parquet")
     assert out.schema.field("open").type == pa.float64() and out.num_rows == 2
+
+
+def test_pool_rows_carry_selection_and_slot(tmp_path):
+    from tradebot.orderflow import pool
+    from tradebot.orderflow.store import Store
+    d = synth_day(tmp_path, day="2026-12-11")
+    F.write(d)
+    f0 = pd.read_parquet(d / "features.parquet")
+    bars = sorted(f0.loc[f0["symbol"] == "ABC", "bar"].astype("int64"))
+    st = Store(tmp_path, "2026-12-11")
+    st.event(bars[0] - 5, None, "selection", "2026-12-11.strata3", {"strata": ["catalyst", "nonews", "flex"]})
+    st.event(bars[1], "ABC", "hot_on", "catalyst", {"score": 1.0, "slot": "catalyst", "sel": "2026-12-11.strata3"})
+    st.flush()
+    import os
+    os.utime(d / "features.parquet")
+    pool.export(tmp_path)
+    for kind in ("live", "live_l1"):
+        f = pd.read_parquet(tmp_path / "pool" / kind / "2026-12-11.parquet")
+        assert set(f["sel"]) == {"2026-12-11.strata3"}
+        abc = f[f["symbol"] == "ABC"].sort_values("bar")
+        assert pd.isna(abc["hot_slot"].iloc[0]) and set(abc["hot_slot"].dropna()) == {"catalyst"}
+        assert abc["hot_slot"].notna().sum() >= len(abc) - 2
+    # a day recorded before the freeze says so
+    d2 = synth_day(tmp_path, day="2026-12-09")
+    F.write(d2)
+    pool.export(tmp_path)
+    assert set(pd.read_parquet(tmp_path / "pool" / "live_l1" / "2026-12-09.parquet")["sel"]) == {"pre-freeze"}
+
+
+def test_gap_file_and_spread_bands(tmp_path):
+    from tradebot.orderflow import quality as Q
+    day = "2026-12-10"
+    t0 = Q._ns(day, "09:30")
+    rows = []
+    for m in range(390):
+        if 60 <= m < 100:                 # 10:30-11:10 nothing arrives
+            continue
+        names = ["A", "B"] if 200 <= m < 215 else [f"S{i}" for i in range(10)]     # 12:50-13:05 thin
+        for s in names:
+            rows.append({"bar": t0 + m * Q.MIN, "symbol": s, "l1_updates": 5, "mid": 4.0 if s != "A" else 30.0,
+                         "spread_bps": 40.0 if s != "A" else 8.0, "volume": 5000.0})
+    feat = pd.DataFrame(rows)
+    g = Q.gaps(feat, day)
+    kinds = {(x["from"], x["to"], x["kind"]) for x in g["gaps"]}
+    assert ("10:30", "11:10", "no_data") in kinds and ("12:50", "13:05", "thin") in kinds
+    assert ("04:00", "09:30", "no_data") in kinds and g["names_usual_rth"] == 10
+    assert g["rth_coverage_pct"] == round(100 * (390 - 55) / 390, 1)
+    sp = Q.spreads_live(feat, day)
+    assert set(sp["part"]) == {"open5", "open", "mid", "close"} and set(sp["source"]) == {"l1"}
+    s1 = sp[(sp["symbol"] == "S1") & (sp["part"] == "open5")].iloc[0]
+    assert s1["n_min"] == 5 and abs(s1["spread_bps_median"] - 40) < 1e-6
+    bars = pd.DataFrame({"ts": [t0, t0 + Q.MIN], "symbol": ["E", "E"], "bid": [9.95, 9.95], "ask": [10.05, 10.05],
+                         "volume": [1e5, 1e5], "vwap": [10.0, 10.0]})
+    e = Q.spreads_eod(bars, day)
+    assert set(e["source"]) == {"eod"} and abs(e["spread_bps_median"].iloc[0] - 100) < 0.01
+    d = tmp_path / day
+    d.mkdir()
+    feat.to_parquet(d / "features.parquet")
+    (tmp_path / "eod" / day).mkdir(parents=True)
+    bars.to_parquet(tmp_path / "eod" / day / "bars.parquet")
+    assert Q.export(tmp_path) == {"gaps": 1, "spreads": 1}
+    assert Q.export(tmp_path) == {"gaps": 0, "spreads": 0}
+    b = json.loads((tmp_path / "pool" / "spread_bands.json").read_text())
+    cell = [c for c in b["cells"] if c["part"] == "open" and c["price_band"] == "2-5"][0]
+    assert cell["dollar_vol_band"] == "5-20m" and cell["spread_bps_median"] == 40.0 and cell["half_spread_bps_median"] == 20.0
+    assert b["sources"] == {"l1": 12, "eod": 1} and "1-3m" in b["dollar_vol_bands"]

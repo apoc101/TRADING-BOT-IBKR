@@ -23,7 +23,7 @@ from pathlib import Path
 
 import requests
 
-WEIGHTS = {"gap": 3.0, "scanner": 2.5, "switcher": 2.5, "news": 2.0, "crawler": 1.5, "streaming": 1.0}
+WEIGHTS = {"halt": 3.0, "gap": 3.0, "scanner": 2.5, "switcher": 2.5, "news": 2.0, "crawler": 1.5, "streaming": 1.0}
 
 
 @dataclass
@@ -179,6 +179,89 @@ def pick_hot(scores: dict[str, float], current: dict[str, float], slots: int, no
         else:
             break
     return keep
+
+
+# --- frozen hot-slot design ----------------------------------------------------------------------------------
+# The rule that decides which names get Level 2 and tick-by-tick is FROZEN (docs/orderflow.md "Hot-slot design"):
+# research on the recordings is only valid if it knows how a name came to be recorded. Any change to the rule or
+# its settings needs a new hot.selection label in config/orderflow.yaml (tests/test_orderflow.py checks this).
+STRATA = ("catalyst", "nonews", "flex")
+CATALYST_TAGS = {"news", "gap"}
+EXPLAINED_TAGS = {"news", "gap", "switcher", "halt"}
+
+
+def tags(reasons) -> set[str]:
+    """Situation tags of a name from its watchlist reasons: news, gap, switcher, scanner, crawler, halt."""
+    return {str(r).split(" ", 1)[0] for r in reasons or []}
+
+
+def pick_strata(scores: dict[str, float], current: dict[str, float], slot_of: dict[str, int], strata,
+                tag_of: dict[str, set], halted: dict[str, float], now: float, min_hold_s: float,
+                switch_ratio: float, halt_window_s: float = 1800.0, never=()) -> list[tuple[str, int, str]]:
+    """One hot name per slot, each slot reserved for a situation. Returns (symbol, slot, label) per filled slot.
+
+    catalyst  the most active name with crawler news or a pre-market gap behind it
+    nonews    the most active name with no news, gap, switcher pick or halt behind it (an unexplained mover)
+    flex      a name halted or resumed in the last `halt_window_s` (the latest one), else a switcher candidate
+              scoring at least half the best free name, else the most active free name
+    A slot whose situation has no name takes the most active free name, labelled "fill". An incumbent keeps its
+    slot for `min_hold_s`; after that it goes when it no longer fits the slot, or when a fitting challenger scores
+    `switch_ratio` times as much.
+    """
+    never = set(never)
+    inc = {i: s for s, i in slot_of.items() if s in current and s not in never}
+    taken = set(inc.values())
+    live_halt = {s: t for s, t in halted.items() if now - t <= halt_window_s and s not in never and s in tag_of}
+
+    def free(pool=None):
+        c = [s for s, v in scores.items() if v > 0 and s not in never and s not in taken]
+        return sorted((s for s in c if pool is None or pool(s)), key=lambda s: -scores[s])
+
+    def fits(st, s):
+        t = tag_of.get(s, set())
+        if st == "catalyst":
+            return bool(t & CATALYST_TAGS)
+        if st == "nonews":
+            return not (t & EXPLAINED_TAGS) and s not in live_halt
+        return True
+
+    def best(st):
+        """(symbol, label, rank class) of the best free name for a slot; class 2 halt, 1 fits, 0 fill."""
+        if st == "flex":
+            h = sorted((s for s in live_halt if s not in taken), key=lambda s: -live_halt[s])
+            if h:
+                return h[0], "flex:halt", 2
+            anyone = free()
+            sw = free(lambda s: "switcher" in tag_of.get(s, set()))
+            if sw and scores[sw[0]] >= 0.5 * scores[anyone[0]]:
+                return sw[0], "flex:switcher", 1
+            return (anyone[0], "flex", 1) if anyone else (None, None, 0)
+        c = free(lambda s: fits(st, s))
+        if c:
+            return c[0], st, 1
+        anyone = free()
+        return (anyone[0], "fill", 0) if anyone else (None, None, 0)
+
+    out = []
+    for i, st in enumerate(strata):
+        cur = inc.get(i)
+        ch, label, cls = best(st)
+        if cur is None:
+            if ch is not None:
+                taken.add(ch)
+                out.append((ch, i, label))
+            continue
+        cur_cls = 2 if (st == "flex" and cur in live_halt) else (1 if fits(st, cur) else 0)
+        held = now - current.get(cur, now) >= min_hold_s
+        swap = ch is not None and held and (
+            cls > cur_cls or (cls == cur_cls and cls < 2 and scores[ch] > switch_ratio * max(scores.get(cur, 0.0), 1e-9)))
+        if swap:
+            taken.discard(cur)
+            taken.add(ch)
+            out.append((ch, i, label))
+        else:
+            out.append((cur, i, None))          # label unchanged
+    return out
 
 
 # --- fetching ------------------------------------------------------------------------------------------------

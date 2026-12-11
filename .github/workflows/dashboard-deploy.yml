@@ -29,6 +29,8 @@ jobs:
       IBKR_PUSH_TOKEN: ${{ secrets.IBKR_PUSH_TOKEN }}
       APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
       APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
     steps:
       - name: Check the three secrets are set
         id: check
@@ -89,6 +91,13 @@ jobs:
             printf '%s' "$APCA_API_SECRET_KEY" | npx --yes wrangler@4 secret put APCA_API_SECRET_KEY
           else
             echo "APCA keys not set: the Overview shows the 15-minute marks only" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          # server alerts by email straight from the Worker (docs/overseer.md); without these it uses GitHub issues only
+          if [ -n "$RESEND_API_KEY" ] && [ -n "$ALERT_EMAIL" ]; then
+            printf '%s' "$RESEND_API_KEY" | npx --yes wrangler@4 secret put RESEND_API_KEY
+            printf '%s' "$ALERT_EMAIL" | npx --yes wrangler@4 secret put ALERT_EMAIL
+          else
+            echo "RESEND_API_KEY / ALERT_EMAIL not set: server alerts go through the Server alert workflow only" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           URL=$(grep -o 'https://[a-zA-Z0-9.-]*workers.dev' deploy.log | head -1)
           echo "Dashboard deployed: $URL" >> "$GITHUB_STEP_SUMMARY"

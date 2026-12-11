@@ -28,7 +28,56 @@ KEEP = ["bar", "symbol", "mid", "ret", "fwd_1", "fwd_5", "fwd_15", "spread_bps",
 L1_KEEP = ["bar", "symbol", "mid", "ret", "fwd_1", "fwd_5", "fwd_15", "spread_bps", "l1_imb", "volume", "l1_updates",
            "n_trades", "trade_vol", "buy_vol", "sell_vol", "trade_imb", "block_share", "speed", "ofi", "ofi_norm",
            "quote_updates"]
-VERSION = "2"   # bump to rewrite every pool file once (columns changed)
+VERSION = "3"   # bump to rewrite every pool file once (columns changed)
+PRE_FREEZE = "pre-freeze"   # days before the hot-slot rule was frozen (11 Dec 2026): the rule changed on 9 Dec
+
+
+def selection(day_dir: Path) -> tuple[str, pd.DataFrame]:
+    """(selection label of the day, hot intervals: symbol, start, end in ns UTC, slot label) from the events."""
+    import json
+    from tradebot.orderflow import features as F
+    cols = ["symbol", "start", "end", "slot"]
+    try:
+        ev = F.load(day_dir, "events")
+    except Exception:
+        return PRE_FREEZE, pd.DataFrame(columns=cols)
+    if not len(ev):
+        return PRE_FREEZE, pd.DataFrame(columns=cols)
+    sel = ev.loc[ev["kind"] == "selection", "ref"].dropna()
+    label = str(sel.iloc[-1]) if len(sel) else PRE_FREEZE
+    hot = ev[ev["kind"].isin(["hot_on", "hot_off"])].sort_values("ts")
+    last = 2 ** 62                    # still hot at the end of the file
+    open_, rows = {}, []
+    for ts, sym, kind, ref, det in zip(hot["ts"], hot["symbol"], hot["kind"], hot["ref"], hot["detail"]):
+        if kind == "hot_on":
+            slot = ref if isinstance(ref, str) and ref else None
+            if slot is None and isinstance(det, str) and '"slot"' in det:
+                try:
+                    slot = json.loads(det).get("slot")
+                except ValueError:
+                    pass
+            open_[sym] = (int(ts), slot or "score")
+        elif sym in open_:
+            a, slot = open_.pop(sym)
+            rows.append((sym, a, int(ts), slot))
+    rows += [(sym, a, last, slot) for sym, (a, slot) in open_.items()]
+    return label, pd.DataFrame(rows, columns=cols)
+
+
+def stamp(f: pd.DataFrame, day_dir: Path) -> pd.DataFrame:
+    """Add ``sel`` (the frozen hot-slot rule in force that day) and ``hot_slot`` (which slot the name held in that
+    minute: catalyst / nonews / flex / flex:halt / flex:switcher / fill, "score" before the freeze; blank when the
+    name had no Level 2 slot) to every row."""
+    label, iv = selection(day_dir)
+    f = f.copy()
+    f["sel"] = label
+    slot = pd.Series([None] * len(f), index=f.index, dtype="object")
+    if len(iv) and "bar" in f:
+        bar = f["bar"].astype("int64")
+        for sym, a, b, name in iv.itertuples(index=False):
+            slot[(f["symbol"] == sym) & (bar + 60_000_000_000 > a) & (bar < b)] = name
+    f["hot_slot"] = slot
+    return f
 
 
 def _write(src: Path, dst: Path, hot_only: bool, picks: pd.DataFrame | None = None, force: bool = False) -> bool:
@@ -42,6 +91,8 @@ def _write(src: Path, dst: Path, hot_only: bool, picks: pd.DataFrame | None = No
         f = f[f["symbol"].isin(hot)]
     f = f[[c for c in KEEP if c in f.columns]]
     f.insert(0, "date", src.parent.name)
+    if hot_only:
+        f = stamp(f, src.parent)
     if picks is not None and len(picks):
         f = f.merge(picks, on=["date", "symbol"], how="left")
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -85,6 +136,7 @@ def _write_l1(day_dir: Path, dst: Path, force: bool = False) -> bool:
         if c not in ("bar", "symbol") and f[c].dtype.kind == "f":
             f[c] = f[c].astype("float32")
     f.insert(0, "date", day_dir.name)
+    f = stamp(f, day_dir)
     try:
         f = f.merge(watch_reasons(day_dir), on="symbol", how="left")
     except Exception:
@@ -114,4 +166,10 @@ def export(root: Path | str) -> dict:
                                 picks, force)
     vfile.parent.mkdir(parents=True, exist_ok=True)
     vfile.write_text(VERSION)
+    try:                                   # gap files and spread files (quality.py); never blocks the pool
+        import time
+        from tradebot.orderflow import quality
+        n.update(quality.export(root, force, now_ns=time.time_ns()))
+    except Exception as e:
+        n["quality_error"] = f"{type(e).__name__}: {e}"[:200]
     return n

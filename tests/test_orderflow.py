@@ -460,3 +460,70 @@ def test_depth_venues_from_2152(tmp_path):
     rec.on_error(6, 2152, "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; "
                           "ARCA; BEX; NYSE; Unknown market data permissions - Top: X;", rec.contracts["MOD"])
     assert rec.status("recording")["depth_venues"] == {"MOD": ["NASDAQ", "IEX"]}
+
+
+def test_pick_strata_one_slot_per_situation():
+    strata = list(wl.STRATA)
+    tag = {"NEWS": {"news"}, "GAP": {"gap", "scanner"}, "MOVE": {"scanner"}, "MOVE2": {"scanner"}, "SW": {"switcher"},
+           "HALT": {"halt"}}
+    sc = {"NEWS": 5.0, "GAP": 9.0, "MOVE": 20.0, "MOVE2": 3.0, "SW": 12.0, "HALT": 0.0}
+    now = 10_000.0
+    got = wl.pick_strata(sc, {}, {}, strata, tag, {}, now, 900, 1.5)
+    assert got == [("GAP", 0, "catalyst"), ("MOVE", 1, "nonews"), ("SW", 2, "flex:switcher")]
+    cur = {s: now - 60 for s, _, _ in got}
+    slot = {s: i for s, i, _ in got}
+    # a fresh halt does not break the minimum hold, but takes the flex slot once the hold is over
+    assert [s for s, *_ in wl.pick_strata(sc, cur, slot, strata, tag, {"HALT": now - 30}, now, 900, 1.5)] == \
+        ["GAP", "MOVE", "SW"]
+    old = {s: now - 2000 for s in cur}
+    got = wl.pick_strata(sc, old, slot, strata, tag, {"HALT": now - 30}, now, 900, 1.5)
+    assert got == [("GAP", 0, None), ("MOVE", 1, None), ("HALT", 2, "flex:halt")]
+    # challengers only compete inside their own situation: a huge no-news mover cannot take the catalyst slot
+    sc2 = dict(sc, MOVE2=500.0, NEWS=10.0)
+    got = wl.pick_strata(sc2, old, slot, strata, tag, {}, now, 900, 1.5)
+    assert got[0] == ("GAP", 0, None) and got[1] == ("MOVE2", 1, "nonews")
+    # no news or gap name at all: the slot is filled by the most active free name and labelled "fill"
+    plain = {"MOVE": {"scanner"}, "MOVE2": {"scanner"}}
+    got = wl.pick_strata({"MOVE": 4.0, "MOVE2": 3.0}, {}, {}, strata, plain, {}, now, 900, 1.5)
+    assert got == [("MOVE", 0, "fill"), ("MOVE2", 1, "nonews")]
+
+
+def test_hot_selection_is_frozen():
+    """The hot-slot rule and its settings are frozen under a label. If this fails you changed the rule or the hot
+    block of config/orderflow.yaml: give hot.selection a new label, describe the change in docs/orderflow.md
+    ("Hot-slot design"), tell the research loop, and add the new label and hash here."""
+    import hashlib
+    import inspect
+    h = load_config()["hot"]
+    blob = json.dumps({k: h[k] for k in sorted(h) if k != "selection"}, sort_keys=True) + \
+        inspect.getsource(wl.pick_strata) + inspect.getsource(wl.tags) + inspect.getsource(wl.hot_score)
+    digest = hashlib.sha1(blob.encode()).hexdigest()[:12]
+    frozen = {"2026-12-11.strata3": "867111de9ed2"}
+    assert frozen.get(h["selection"]) == digest, f"hot-slot rule changed: new label needed (hash now {digest})"
+
+
+def test_halt_takes_flex_slot_and_rows_are_stamped(tmp_path):
+    cfg = load_config()
+    ib = FakeIB()
+    now = [1_000_000.0]
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, clock=lambda: now[0])
+    rec.connect()
+    rec.day = "2026-12-11"
+    rec.store = Store(tmp_path, rec.day)
+    rec.watch(["NEWS", "PLAIN", "OTHER", "HLT"])
+    rec.reasons.update(NEWS=["news earnings #1"], PLAIN=["scanner HOT_BY_VOLUME #1"], OTHER=["scanner HOT_BY_VOLUME #2"],
+                       HLT=["scanner TOP_PERC_GAIN #3"])
+    for s, vol in (("NEWS", 100_000), ("PLAIN", 120_000), ("OTHER", 90_000), ("HLT", 10)):
+        t = rec.tickers[s]
+        t.volume, t.last, t.close = vol, 10.0, 9.0
+    rec.rerank()
+    assert rec.hot_label == {"NEWS": "catalyst", "PLAIN": "nonews", "OTHER": "flex"}
+    on = [e for e in rec.store.buf["events"] if e[2] == "hot_on"]
+    assert {e[3] for e in on} == {"catalyst", "nonews", "flex"}
+    assert all(json.loads(e[4])["sel"] == cfg["hot"]["selection"] for e in on)
+    rec.halt_at["HLT"] = now[0] + 1000
+    now[0] += 1200
+    rec.rerank()
+    assert rec.hot_label["HLT"] == "flex:halt" and "OTHER" not in rec.hot
+    st = rec.status("recording")
+    assert st["selection"] == cfg["hot"]["selection"] and st["hot_slots"]["HLT"] == "flex:halt"

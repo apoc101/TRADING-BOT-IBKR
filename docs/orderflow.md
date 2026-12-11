@@ -51,6 +51,39 @@ inverse ones (permission retry ~7 Jan 2027), so they never stream or take a hot 
 check uses IBKR's contract details (stockType), plus the fund name for single-stock leveraged ETFs ("2x Long AVAV"),
 cached per name; each ETP seen is logged as an `instrument` event with its underlying.
 
+### Hot-slot design (FROZEN 11 Dec 2026, selection `2026-12-11.strata3`)
+
+Supersedes the "Hot set" paragraph above. Research on the recordings is only valid if it knows how a name came to
+be recorded, so the rule is fixed and carries a label. The three Level 2 / tick-by-tick slots each sample one
+situation (`watchlist.pick_strata`, settings under `hot:` in `config/orderflow.yaml`):
+
+| Slot | Takes | Label in the data |
+|---|---|---|
+| 1 catalyst | the most active name with crawler news or a pre-market gap behind it | `catalyst` |
+| 2 no-news | the most active name with no news, gap, switcher pick or halt behind it (an unexplained mover) | `nonews` |
+| 3 flex | a name halted or resumed in the last 30 minutes (the latest); else a switcher candidate scoring at least half the best free name; else the most active free name | `flex:halt`, `flex:switcher`, `flex` |
+
+- "Most active" is the same live score as before: log dollar volume of the last 5 minutes x (1 + |move today| / 10).
+- A slot with no name of its situation takes the most active free name, labelled `fill`.
+- A name keeps its slot 15 minutes. After that it goes when it no longer fits the slot, or when a challenger that
+  fits scores 1.5x as much. Challengers only compete inside their own slot.
+- The two highest-scoring of the three also get tick-by-tick quotes (IBKR allows 5 tick-by-tick streams).
+- A stock the crawler sees halt is put on the watchlist at once (reason `halt`) and stays an hour.
+- ETFs/ETNs never take a slot. Level 2 stays at 3 books: 6 were accepted on 11 Dec and ate the data lines.
+
+Where the label is: a `selection` event at the start of every session (label + settings), `slot` and `sel` on every
+`hot_on` event, `selection` and `hot_slots` in `status.json`, and columns `sel` and `hot_slot` on every row of the
+pool files (`pool/live`, `pool/live_l1`). Days before the freeze say `pre-freeze` (the rule changed on 9 Dec) and
+their slots say `score`.
+
+**To change the rule**: give `hot.selection` a new label, describe the change here, tell the research loop, and
+update the hash in `tests/test_orderflow.py::test_hot_selection_is_frozen` (the test fails until you do).
+
+### Data lines (11 Dec)
+
+IBKR refuses Level 1 requests with error 101 once the account's lines are full. The recorder then learns the cap
+(`line_cap` in `status.json`), stops asking past it, and probes two refused names every 15 minutes.
+
 ## Files
 
 On the server, `/srv/tradebot/orderflow/`:
@@ -181,3 +214,27 @@ For the cloud research loop (no R2 access): `pool.py` writes one compact file pe
 (hot names only, all features incl. Level 2) and `pool/backfill/<date>.parquet` (backfilled movers), and the sync mirrors
 them to paper-log `server/orderflow_pool/{live,backfill}/`. Files are immutable per day (rewritten only if the source
 grew) to keep git history small. The sync also builds `history/study.md` once if it is missing.
+
+### Gap files and spread files (11 Dec, `quality.py`)
+
+Made with the pool export and mirrored to paper-log `server/orderflow_pool/`:
+
+- `gaps/<date>.json`: holes in a live day, from the number of names with Level 1 rows in each minute of 04:00-20:00
+  New York. `no_data` = nothing arrived; `thin` = regular hours with under half the day's usual number of names.
+  Also `rth_coverage_pct`. Research must not read a hole as a quiet market. Built from `features.parquet`, so a
+  day's file appears after the nightly backup.
+- `spreads/<date>.parquet`: quoted spread per symbol and part of the day (`pre`, `open5` = 09:30-09:35, `open`,
+  `mid`, `close`, `post`): date, symbol, part, source (`l1` live quotes / `eod` nightly bid-ask bars), price,
+  dollar_vol, day_dollar_vol (regular hours), n_min, spread_bps_median/p25/p75/p90.
+- `spread_bands.json`: all days pooled by price band (1-2, 2-5, 5-10, 10-20, 20-50, 50+) x daily dollar volume
+  (under 1m, 1-3m, 3-5m, 5-20m, 20-100m, 100m+) x part, one vote per symbol-day, with `half_spread_bps_median`
+  (one crossing) and `name_days` per cell. For slippage calibration in the research loop.
+
+Live: `status.json` carries `l1_rows_per_min`; the dashboard's 5-minute health check alerts when it is under 100 in
+regular hours (`recorder_thin`) or when under 60 names stream (`recorder_few_names`).
+
+### Deploys and reboots (11 Dec)
+
+New recorder code restarts the recorder only 20:05-03:50 New York or at the weekend. A fix that cannot wait puts
+`[recorder-urgent]` in a commit message and may also restart before 09:15, never in regular hours. When Ubuntu wants
+a reboot, the sync does it on Saturday 06:00-07:00 New York and starts the weekend backfill again afterwards.

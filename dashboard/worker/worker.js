@@ -61,6 +61,7 @@ export default {
 };
 
 const REPO = "apoc101/TRADING-BOT-IBKR";
+const DASHBOARD_URL = "https://bot-dashboard.apocf1modding.workers.dev";
 
 // ---- server health (James, 10 Dec 2026: the IB Gateway was down from midnight New York into the afternoon and
 // nobody noticed). The server's watcher pushes a snapshot to KV "ibkr" at least every 3 min in US hours, 10 min while
@@ -96,6 +97,16 @@ export function healthFindings(snap, now) {
     if (r.state !== "recording" || r.connected === false || tick > 900)
       out.recorder_down = `The order-flow recorder is not recording (state ${r.state}, connected ${r.connected}, `
         + `last tick ${Math.round(tick / 60)} min ago) during its 04:00-20:00 New York hours.`;
+    const rth = ny.min >= 9 * 60 + 40 && ny.min < 16 * 60;                     // regular hours, 10 min grace
+    const fresh = (r.status_age_s ?? 0) < 600;
+    if (rth && fresh && !out.recorder_down && !r.competing_session) {
+      if (typeof r.l1_rows_per_min === "number" && r.l1_rows_per_min < 100)
+        out.recorder_thin = `The order-flow recorder is connected but only ${r.l1_rows_per_min} quote rows a minute `
+          + "are arriving in regular hours (hundreds to thousands is normal), so today's recording has a hole.";
+      else if ((r.streaming ?? 99) < 60 || (r.line_refused ?? 0) > 15)
+        out.recorder_few_names = `The order-flow recorder is streaming only ${r.streaming} names `
+          + `(${r.line_refused ?? 0} refused for lack of IBKR data lines; about 85 is normal).`;
+    }
     if (r.competing_session)
       out.competing_session = "A live IBKR login (TWS, IBKR Mobile or the IBKR website) is taking the market data, "
         + "so the recorder gets nothing. Log out of it (click Log out on the website).";
@@ -112,17 +123,44 @@ async function serverHealth(env, now) {
     for (const [key, msg] of Object.entries(found)) {
       const s = state[key] || (changed = true, state[key] = { since: now, issued: false });
       if (!s.issued && now - s.since >= 9 * 60 * 1000) {          // held for two checks
-        if (await alertWorkflow(env, "open", key, msg)) { s.issued = true; changed = true; }
+        if (await sendAlert(env, "open", key, msg)) { s.issued = true; changed = true; }
       }
     }
     for (const key of Object.keys(state)) {
       if (found[key]) continue;
-      if (!state[key].issued || (await alertWorkflow(env, "close", key, ""))) { delete state[key]; changed = true; }
+      if (!state[key].issued || (await sendAlert(env, "close", key, ""))) { delete state[key]; changed = true; }
     }
     if (changed) await env.DATA.put("health", JSON.stringify(state));     // KV writes only on a change
   } catch (e) {
     console.log(`server health check failed: ${e}`);
   }
+}
+
+// An alert goes out two ways and counts as sent if either works: an email straight from the Worker (Resend, needs
+// the secrets RESEND_API_KEY and ALERT_EMAIL; no GitHub Actions minutes, so it still works when those run out) and
+// the "Server alert" workflow, which opens or closes a GitHub issue (GitHub then emails).
+async function sendAlert(env, action, key, message) {
+  const [mail, flow] = await Promise.all([
+    alertEmail(env, action, key, message).catch((e) => (console.log(`alert email failed: ${e}`), false)),
+    alertWorkflow(env, action, key, message).catch((e) => (console.log(`alert workflow failed: ${e}`), false)),
+  ]);
+  return mail || flow;
+}
+
+async function alertEmail(env, action, key, message) {
+  if (!env.RESEND_API_KEY || !env.ALERT_EMAIL) return false;
+  const what = key.replace(/_/g, " ");
+  const text = action === "open"
+    ? `${message}\n\nChecked every 5 minutes by the dashboard. You get one more email when it clears.\n${DASHBOARD_URL}`
+    : `Cleared: ${what} is back to normal.\n${DASHBOARD_URL}`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: env.ALERT_FROM || "Trading server <onboarding@resend.dev>", to: [env.ALERT_EMAIL],
+                           subject: action === "open" ? `Server alert: ${what}` : `Cleared: ${what}`, text }),
+  });
+  console.log(`alert email ${action} ${key}: HTTP ${r.status}`);
+  return r.ok;
 }
 
 async function alertWorkflow(env, action, key, message) {

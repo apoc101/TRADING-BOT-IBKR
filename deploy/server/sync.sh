@@ -43,6 +43,8 @@ if [ -n "$new" ] && [ "$new" != "$old" ]; then
   done
   echo "$changed" | grep -qE '^src/tradebot/orderflow/|^src/tradebot/crawler/|^config/orderflow|^deploy/recorder/|^pyproject.toml$|^ALL$' \
     && touch "$STATE/restart_recorder"
+  asbot git -C "$BOT" log --format=%B "$old..$new" 2>/dev/null | grep -qF '[recorder-urgent]' \
+    && [ -f "$STATE/restart_recorder" ] && touch "$STATE/restart_recorder_urgent"
   echo "$changed" | grep -qE '^src/tradebot/broker/|^deploy/server/tradebot-ibkr-watch|^pyproject.toml$|^ALL$' \
     && systemctl is-enabled -q tradebot-ibkr-watch 2>/dev/null && systemctl restart tradebot-ibkr-watch
   echo "$changed" | grep -qE '^deploy/server/(docker-compose.yml|ibgateway.service)$' && touch "$STATE/gateway_change_pending"
@@ -50,9 +52,39 @@ if [ -n "$new" ] && [ "$new" != "$old" ]; then
   echo "$(date -u +%FT%TZ) deployed ${new:0:7} (was ${old:0:7})" >> "$STATE/history.log"
 fi
 t=$(now_ny)
-if [ -f "$STATE/restart_recorder" ] && { [ "$t" -ge 2005 ] || [ "$t" -lt 0915 ]; }; then
-  systemctl restart tradebot-recorder && rm -f "$STATE/restart_recorder" \
+dow=$(TZ=America/New_York date +%u)
+# New recorder code waits for the session to end: a restart inside 04:00-20:00 New York drops every stream for a
+# minute or two and resets the hot slots (on 11 Dec a routine deploy restarted it at 05:51). So: restart only
+# 20:05-03:50 New York or at the weekend. A fix that cannot wait says [recorder-urgent] in a commit message and
+# may also restart before 09:15, never in regular hours.
+ok=0
+{ [ "$t" -ge 2005 ] || [ "$t" -lt 350 ] || [ "$dow" -ge 6 ]; } && ok=1
+[ -f "$STATE/restart_recorder_urgent" ] && [ "$t" -lt 915 ] && ok=1
+if [ -f "$STATE/restart_recorder" ] && [ $ok = 1 ]; then
+  systemctl restart tradebot-recorder && rm -f "$STATE/restart_recorder" "$STATE/restart_recorder_urgent" \
     && echo "$(date -u +%FT%TZ) recorder restarted for new code" >> "$STATE/history.log"
+fi
+
+# ---- 1a. weekend reboot --------------------------------------------------------------------------------------------
+# Ubuntu asks for a reboot after kernel/security updates (/var/run/reboot-required). Do it by itself on Saturday
+# 06:00-07:00 New York, when nothing records and no pass runs; at most once in 6 days. Every service that is
+# running is enabled first so it starts again at boot, and the weekend backfill is started again after the boot.
+do_reboot=0
+if [ -f /var/run/reboot-required ] && [ "$dow" = 6 ] && [ "$t" -ge 600 ] && [ "$t" -lt 700 ] \
+   && [ $(( $(date +%s) - $(cat "$STATE/rebooted_at" 2>/dev/null || echo 0) )) -ge 518400 ]; then
+  for u in docker ibgateway tradebot-recorder tradebot-ibkr-watch tradebot-ibkr.timer tradebot-orderflow-backup.timer \
+           tradebot-orderflow-backfill.timer tradebot-sync.timer; do
+    systemctl is-active -q $u 2>/dev/null && ! systemctl is-enabled -q $u 2>/dev/null && systemctl enable $u 2>/dev/null
+  done
+  systemctl is-active -q tradebot-orderflow-backfill 2>/dev/null && touch "$STATE/resume_backfill"
+  date +%s > "$STATE/rebooted_at"
+  echo "$(date -u +%FT%TZ) weekend reboot for system updates" >> "$STATE/history.log"
+  do_reboot=1
+fi
+if [ -f "$STATE/resume_backfill" ] && [ $do_reboot = 0 ]; then
+  rm -f "$STATE/resume_backfill"
+  [ "$dow" -ge 6 ] && systemctl start --no-block tradebot-orderflow-backfill \
+    && echo "$(date -u +%FT%TZ) backfill started again after the reboot" >> "$STATE/history.log"
 fi
 
 # ---- 1b. gateway watchdog ----------------------------------------------------------------------------------------
@@ -159,4 +191,6 @@ if ! asbot git diff --cached --quiet; then
     logsync || sleep $((i * 5))
   done
 fi
+# the weekend reboot goes last, after the status (and its log line) has been pushed
+[ "${do_reboot:-0}" = 1 ] && systemctl reboot
 exit 0
