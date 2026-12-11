@@ -413,11 +413,16 @@ def test_line_refused_101_is_retried(tmp_path):
     assert "L2" in rec.tickers
     rec.on_error(12, 101, "Max number of tickers has been reached", rec.contracts["L2"])
     assert "L2" not in rec.tickers and rec.status("recording")["line_refused"] == ["L2"]
-    rec.retry_lines()                      # too soon: waits a minute
+    assert rec.line_cap == len(rec.tickers)      # cap learned: watch() stops asking for more lines
+    rec.watch(["L3"])
+    assert "L3" not in rec.tickers
+    rec.retry_lines()                      # too soon: waits 15 minutes
     assert "L2" not in rec.tickers
-    now[0] += 61
-    rec.retry_lines()
-    assert "L2" in rec.tickers and rec.line_refused == {}
+    now[0] += 901
+    rec.retry_lines()                      # probe: the cap rises by the names that fit
+    assert "L2" in rec.tickers and rec.line_refused == {} and rec.line_cap == len(rec.tickers)
+    rec.on_error(13, 101, "Max number of tickers has been reached", rec.contracts["L2"])
+    assert rec.status("recording")["line_cap"] == len(rec.tickers)
 
 
 def test_etps_filtered_and_catalyst_boost(tmp_path):
