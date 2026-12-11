@@ -238,3 +238,15 @@ regular hours (`recorder_thin`) or when under 60 names stream (`recorder_few_nam
 New recorder code restarts the recorder only 20:05-03:50 New York or at the weekend. A fix that cannot wait puts
 `[recorder-urgent]` in a commit message and may also restart before 09:15, never in regular hours. When Ubuntu wants
 a reboot, the sync does it on Saturday 06:00-07:00 New York and starts the weekend backfill again afterwards.
+
+### Server page on the dashboard (11 Dec)
+
+`#server` (Control group) shows what the server is doing: recorder state, names tracked and the data-line limit,
+quote rows a minute, the 3 Level 2 slots with why each name holds its slot, the day's slot changes, every tracked
+name with why it is on the list, holes in today's recording and the last days' gap files, the Alpaca jobs, backfill
+progress, services, disk, code version and the deploy log. It is fed by the watcher's push (`server` in the snapshot,
+built by `broker.watch.server_part` from the recorder's `status.json`: `watching`, `hot_slots`, `hot_log`, `quiet`;
+plus `/tmp/server_status.json` and the deploy log) and by `/api/server` (jobs and open alerts from KV). A change of
+hot names counts as news, so the page follows slot changes within about 10 seconds; otherwise it refreshes with the
+heartbeat (3 minutes in US hours, 10 while recording). Read-only.
+

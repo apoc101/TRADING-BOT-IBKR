@@ -138,3 +138,24 @@ def test_recorder_part_rides_along(state, tmp_path):
         st["competing_session"] = True
         (root / "status.json").write_text(_j.dumps(st))
         assert watch.material(watch.snapshot(ib, "DU1", state, NOW, root)) != k1
+
+
+def test_server_part_for_the_server_page(tmp_path):
+    import json
+    from datetime import datetime, timezone
+    from tradebot.broker import watch as W
+    root = tmp_path / "orderflow"
+    (root / "pool" / "gaps").mkdir(parents=True)
+    (tmp_path / "deploy_state").mkdir()
+    (root / "status.json").write_text(json.dumps({"watching": {"ABC": ["news x"]}, "hot_slots": {"ABC": "catalyst"},
+                                                  "line_cap": 68, "errors": ["secret"], "quiet": {"missing": 0}}))
+    (tmp_path / "deploy_state" / "history.log").write_text("\n".join(f"2026-12-11T10:{i:02d}:00Z deployed x{i}" for i in range(30)))
+    (root / "pool" / "gaps" / "2026-12-10.json").write_text(json.dumps(
+        {"date": "2026-12-10", "rth_coverage_pct": 59.2, "gap_minutes": 500, "names_usual_rth": 80,
+         "gaps": [{"from": "04:00", "to": "09:30", "minutes": 330, "kind": "no_data"},
+                  {"from": "09:30", "to": "12:06", "minutes": 156, "kind": "no_data"}]}))
+    s = W.server_part(root, datetime.now(timezone.utc))
+    assert s["recorder"]["watching"] == {"ABC": ["news x"]} and s["recorder"]["line_cap"] == 68 and "errors" not in s["recorder"]
+    assert len(s["deploys"]) == 15 and s["deploys"][-1].endswith("x29")
+    assert s["gap_days"][0]["rth_coverage_pct"] == 59.2 and [g["from"] for g in s["gap_days"][0]["gaps"]] == ["09:30"]
+    assert len(json.dumps(s)) < 20000

@@ -27,6 +27,12 @@ export default {
       if (!body) return json({ error: "no data yet" }, 404);
       return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
     }
+    // Server page extras: the Alpaca jobs' last runs and any server alert that is open right now.
+    if (url.pathname === "/api/server" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      const [jobs, health] = await Promise.all([env.DATA.get("jobs"), env.DATA.get("health")]);
+      return json({ jobs: JSON.parse(jobs || "{}"), alerts: JSON.parse(health || "{}") }, 200, { "Cache-Control": "no-store" });
+    }
     // The trading server's Alpaca pass and post-day jobs (docs/server-jobs.md), all with the server's push token.
     if (url.pathname === "/api/push/dashboard" && req.method === "POST") return serverPush(req, env, "dashboard");
     if (url.pathname === "/api/push/jobs" && req.method === "POST") return serverPush(req, env, "jobs");

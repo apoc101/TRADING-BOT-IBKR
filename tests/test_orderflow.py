@@ -527,3 +527,32 @@ def test_halt_takes_flex_slot_and_rows_are_stamped(tmp_path):
     assert rec.hot_label["HLT"] == "flex:halt" and "OTHER" not in rec.hot
     st = rec.status("recording")
     assert st["selection"] == cfg["hot"]["selection"] and st["hot_slots"]["HLT"] == "flex:halt"
+
+
+def test_status_carries_server_page_detail(tmp_path):
+    cfg = load_config()
+    ib = FakeIB()
+    now = [1_000_000.0]
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, clock=lambda: now[0])
+    rec.connect()
+    rec.day = "2026-12-11"
+    rec.store = Store(tmp_path, rec.day)
+    rec.rec_since = now[0]
+    rec.watch(["SPY", "NEWS", "PLAIN"])
+    rec.reasons.update(NEWS=["news earnings #1"], PLAIN=["scanner HOT_BY_VOLUME #1"])
+    for s, vol in (("NEWS", 100_000), ("PLAIN", 120_000)):
+        t = rec.tickers[s]
+        t.volume, t.last, t.close = vol, 10.0, 9.0
+    rec.rerank()
+    tk = rec.tickers["NEWS"]
+    tk.ticks = [object()]
+    for minute in (1, 2, 5):                 # minutes 3 and 4 get nothing
+        now[0] = 1_000_000.0 + minute * 60 + 5
+        rec.on_tickers([tk])
+    now[0] = 1_000_000.0 + 6 * 60 + 30
+    st = rec.status("recording")
+    assert st["watching"] == {"NEWS": ["news earnings #1"], "PLAIN": ["scanner HOT_BY_VOLUME #1"], "SPY": ["core"]}
+    assert {(e["symbol"], e["on"], e["slot"]) for e in st["hot_log"]} == {("NEWS", True, "catalyst"), ("PLAIN", True, "nonews")}
+    q = st["quiet"]
+    # whole minutes since the start: two empty ones in the middle and the last finished one
+    assert q["missing"] == 3 and [g["minutes"] for g in q["gaps"]] == [2, 1] and q["minutes"] == 6
