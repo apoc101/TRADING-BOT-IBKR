@@ -1620,6 +1620,36 @@ def s_close_spike_nonews(mkt, tier, jump):
     return big & at_high & not_run & ~news & ~news_prev & tier_mask(mkt, tier)
 
 
+def s_low_turnover_momentum(mkt, tier, k):
+    """Each month's first session: among the 100 best 12-1 month performers, buy the k with the lowest share turnover
+    proxy (60-session average dollar volume relative to its own 252-session average): winners nobody is chasing yet
+    (Lee and Swaminathan 2000: low-volume winners keep winning longer)."""
+    c = mkt.df["close"]
+    mom = (c.shift(21) / c.shift(252) - 1).to_numpy("float64")
+    dv = pd.DataFrame(mkt.c * mkt.v)
+    rel = (dv.rolling(60, min_periods=50).mean() / dv.rolling(252, min_periods=200).mean()).to_numpy("float64")
+    mo = mkt.dates.to_period("M").to_numpy()
+    first = np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+    base = tier_mask(mkt, tier) & np.isfinite(mom) & np.isfinite(rel) & (np.nan_to_num(mom) > 0)
+    top = _top_k(mom, first, base, 100)
+    return _top_k(-rel, first, top, k)
+
+
+def s_intraday_reversal(mkt, tier, k):
+    """Each week's first session: buy the k stocks with the most negative summed open-to-close (intraday) log
+    returns over the last 20 sessions whose overnight returns over the same span were positive (Lou, Polk and
+    Skouras 2019: the intraday leg of the tug of war mean-reverts)."""
+    with np.errstate(invalid="ignore", divide="ignore"):
+        intra = pd.DataFrame(np.log(mkt.c / mkt.o))
+        on = pd.DataFrame(np.log(mkt.o / prev_close(mkt)))
+    si = intra.rolling(20, min_periods=18).sum().to_numpy("float64")
+    so = on.rolling(20, min_periods=18).sum().to_numpy("float64")
+    wk = mkt.dates.to_period("W").to_numpy()
+    first = np.flatnonzero(np.r_[True, wk[1:] != wk[:-1]])
+    ok = tier_mask(mkt, tier) & np.isfinite(si) & (np.nan_to_num(so) > 0) & (np.abs(np.nan_to_num(si)) < 1.0)
+    return _top_k(-si, first, ok, k)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2882,6 +2912,18 @@ FAMILIES = [
            "news lands later. Needs a margin account.",
            -1, {"jump": [0.20, 0.40], "hold": [3, 10], "stop": [None]},
            s_close_spike_nonews, ("jump",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-11"),
+    Family("low_turnover_momentum_long", "Web research (Lee and Swaminathan 2000, volume and momentum). Each month, "
+           "among the 100 best 12-1 month performers, buy the 10 or 30 whose recent trading volume is lowest against "
+           "their own norm; hold 20 or 40 days. Reason: winners nobody is chasing yet have further to run; risk: "
+           "momentum crashes. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_low_turnover_momentum, ("k",), added="2026-12-11"),
+    Family("intraday_reversal_long", "Web research (Lou, Polk and Skouras 2019, the intraday leg). Each week buy the 10 "
+           "or 30 stocks with the worst summed open-to-close returns over 20 sessions while their overnight returns "
+           "were positive; hold 5 or 20 days. Reason: intraday selling by arbitrageurs reverses; risk: the overnight "
+           "leg of this paper already failed here. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 20], "stop": [None]},
+           s_intraday_reversal, ("k",), added="2026-12-11"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
