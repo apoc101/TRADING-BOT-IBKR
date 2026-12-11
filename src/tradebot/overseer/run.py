@@ -136,7 +136,6 @@ def gather(state: Path, alp, cfg: dict, pcfg: dict, scfg: dict, rules: dict, now
     st["error_streak"] = st.get("error_streak", 0) + 1 if new_err else 0
     if not end_of_day:
         found += C.check_step("paper trader", os.environ.get("TRADER_OUTCOME"))
-        found += C.check_step("squeeze test", os.environ.get("SQUEEZE_OUTCOME"))
 
     # 6. inputs are fresh
     if not end_of_day:

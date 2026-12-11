@@ -58,14 +58,8 @@ jobs:
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
         run: python -m tradebot.paper.run --state paper-log
 
-      - name: Short-after-squeeze paper test (morning scan, shorts, random matches)
-        id: squeeze
-        if: always()
-        continue-on-error: true     # never block the VWAP trader's log or the dashboard
-        env:
-          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
-          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.squeeze.run --state paper-log
+      # The short-after-squeeze paper sleeve was retired on 11 Dec 2026 (James approved the audit; it is negative on real
+      # IBKR borrow fees). Its rules still feed the strategy switcher; its old records stay in paper-log/squeeze/.
 
       - name: Hourly intraday pattern engine (research records only, docs/intraday-patterns.md)
         # Returns at once, with no data request, until an hourly window is finished AND visible on the 15-minute-delayed
@@ -87,7 +81,6 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           TRADER_OUTCOME: ${{ steps.trader.outcome }}
-          SQUEEZE_OUTCOME: ${{ steps.squeeze.outcome }}
         run: python -m tradebot.overseer.run --state paper-log
 
       - name: Update the dashboard (docs/dashboard.md)
