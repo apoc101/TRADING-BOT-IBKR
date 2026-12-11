@@ -1560,6 +1560,37 @@ def s_down_resilience(mkt, tier, k):
     return _top_k(score, first, tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_month_end_losers(mkt, tier, k):
+    """Each month's second-to-last session: buy the k worst performers of the month so far (from the previous month's
+    last close) among liquid stocks (month-end fund selling and window dressing push losers down, and they bounce
+    once the new month's money arrives)."""
+    c = mkt.df["close"]
+    mo = mkt.dates.to_period("M").to_numpy()
+    last = np.flatnonzero(np.r_[mo[1:] != mo[:-1], True])          # last session of each month
+    rows = last[last >= 1] - 1                                        # the session before it
+    prev_last = np.r_[-1, last[:-1]]
+    score = np.full(mkt.c.shape, np.nan)
+    for r, p in zip(rows, prev_last[last >= 1]):
+        if p >= 0:
+            with np.errstate(invalid="ignore", divide="ignore"):
+                score[r] = -(mkt.c[r] / mkt.c[p] - 1)
+    return _top_k(score, rows, tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_momentum_acceleration(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the largest rise in momentum, last 126-session return minus
+    the 126 sessions before that, among stocks up over the last 126 sessions (Chen and Yu: accelerating winners
+    keep going)."""
+    c = mkt.df["close"]
+    r1 = (c / c.shift(126) - 1).to_numpy("float64")
+    r0 = (c.shift(126) / c.shift(252) - 1).to_numpy("float64")
+    score = r1 - r0
+    mo = mkt.dates.to_period("M").to_numpy()
+    first = np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+    ok = tier_mask(mkt, tier) & np.isfinite(score) & (np.nan_to_num(r1) > 0) & (np.abs(np.nan_to_num(score)) < 5)
+    return _top_k(score, first, ok, k)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2801,6 +2832,16 @@ FAMILIES = [
            "more) is the paper's finding. Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_down_resilience, ("k",), added="2026-12-11"),
+    Family("month_end_losers_long", "Calendar flow idea. On the second-to-last session of each month buy the 10 or 30 "
+           "worst performers of the month so far; hold 5 or 10 days. Reason: month-end fund selling and window dressing "
+           "push losers down and new-month inflows lift them; risk: losers keep losing. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 10], "stop": [None]},
+           s_month_end_losers, ("k",), added="2026-12-11"),
+    Family("momentum_acceleration_long", "Web research (momentum acceleration). Each month buy the 10 or 30 stocks whose "
+           "6-month return beats their previous 6-month return by the most (and is positive); hold 20 or 40 days. "
+           "Reason: accelerating trends attract more buyers; risk: blow-off tops. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_momentum_acceleration, ("k",), added="2026-12-11"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
