@@ -1,24 +1,33 @@
 {
  "version": 1,
- "generated_at": "2026-12-11T14:17:06.117376+00:00",
+ "generated_at": "2026-12-11T14:32:07.120914+00:00",
  "log_day": "2026-12-11",
  "market": {
-  "is_open": false,
-  "next_open": "2026-12-11T09:30:00-05:00",
+  "is_open": true,
+  "next_open": "2026-12-14T09:30:00-05:00",
   "next_close": "2026-12-11T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-10T15:54:56-05:00",
-  "last_bar": 24,
+  "last_pass_at": "2026-12-11T09:32:02-05:00",
+  "last_bar": -1,
   "last_error": null,
   "runs": [
+   {
+    "id": 48803271805,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-11T14:31:35Z",
+    "updated_at": "2026-12-11T14:31:40Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48803271805"
+   },
    {
     "id": 48800594948,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-11T14:16:35Z",
-    "updated_at": "2026-12-11T14:16:40Z",
+    "updated_at": "2026-12-11T14:17:11Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48800594948"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-10T17:46:56Z",
     "updated_at": "2026-12-10T17:48:01Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48608320365"
-   },
-   {
-    "id": 48605296989,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-10T17:31:56Z",
-    "updated_at": "2026-12-10T17:32:40Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/48605296989"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -1093,9 +1093,19 @@
    {
     "at": "2026-12-11T09:17:04-05:00",
     "kind": "premarket"
+   },
+   {
+    "at": "2026-12-11T09:32:02-05:00",
+    "kind": "switcher_recheck"
    }
   ],
-  "passes": []
+  "passes": [
+   {
+    "at": "2026-12-11T09:32:02-05:00",
+    "bar": -1,
+    "open": 0
+   }
+  ]
  },
  "safety_events": [
   {
@@ -1205,7 +1215,7 @@
   },
   {
    "date": "2026-12-11",
-   "passes": 0,
+   "passes": 1,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -9263,18 +9273,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-11T10:25:04+00:00",
-  "mode": "end of day",
-  "status": "alert",
-  "findings": [
-   {
-    "key": "coverage",
-    "level": "alert",
-    "message": "Only 0 of 26 passes ran today (0%)",
-    "halt": false
-   }
-  ],
-  "passes_today": 0,
+  "checked_at": "2026-12-11T14:32:04+00:00",
+  "mode": "pass",
+  "status": "ok",
+  "findings": [],
+  "passes_today": 1,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -11482,11 +11485,11 @@
     "sessions_held": 2,
     "sessions_left": 3,
     "acct_pct": 27.24,
-    "now": 3.865,
-    "now_pct": 27.89,
-    "acct_now_pct": 27.89,
-    "pnl_gbp": 27.89,
-    "pnl10_gbp": 27.89,
+    "now": 3.94,
+    "now_pct": 26.49,
+    "acct_now_pct": 26.49,
+    "pnl_gbp": 26.49,
+    "pnl10_gbp": 26.49,
     "n": 5,
     "nl": "reverse split, sec-8k, charter change (reverse split?), 8-K 8.01, mover 10%",
     "nw": "reverse split, charter change (reverse split?)"
@@ -11511,8 +11514,8 @@
     "open_pct": 7.03,
     "sessions_held": 36,
     "sessions_left": 4,
-    "now": 117.385,
-    "now_pct": 7.08,
+    "now": 117.705,
+    "now_pct": 7.38,
     "n": 10,
     "nl": "news, insider sell, other news"
    },
@@ -11559,8 +11562,8 @@
     "open_pct": -40.22,
     "sessions_held": 4,
     "sessions_left": 6,
-    "now": 17.56,
-    "now_pct": -40.14,
+    "now": 17.36,
+    "now_pct": -38.55,
     "n": 4,
     "nl": "mover 25%, mover 10%"
    },
@@ -11584,8 +11587,8 @@
     "open_pct": 14.25,
     "sessions_held": 14,
     "sessions_left": 6,
-    "now": 13.83,
-    "now_pct": 14.25,
+    "now": 14.005,
+    "now_pct": 15.7,
     "n": 2,
     "nl": "news"
    },
@@ -11754,8 +11757,8 @@
     "open_pct": -2.19,
     "sessions_held": 28,
     "sessions_left": 12,
-    "now": 29.47,
-    "now_pct": -2.13,
+    "now": 29.6,
+    "now_pct": -1.69,
     "n": 1,
     "nl": "news"
    },
@@ -11779,8 +11782,8 @@
     "open_pct": -1.68,
     "sessions_held": 28,
     "sessions_left": 12,
-    "now": 11.72,
-    "now_pct": -1.76
+    "now": 11.855,
+    "now_pct": -0.63
    },
    {
     "symbol": "SMMT",
@@ -11802,8 +11805,8 @@
     "open_pct": 23.91,
     "sessions_held": 8,
     "sessions_left": 12,
-    "now": 24.77,
-    "now_pct": 23.91
+    "now": 24.8,
+    "now_pct": 24.06
    },
    {
     "symbol": "DD",
@@ -11850,8 +11853,8 @@
     "open_pct": 4.06,
     "sessions_held": 24,
     "sessions_left": 16,
-    "now": 102.16,
-    "now_pct": 4.04,
+    "now": 102.19,
+    "now_pct": 4.07,
     "n": 9,
     "nl": "news, sec-6k"
    },
@@ -11905,11 +11908,11 @@
     "sessions_held": 2,
     "sessions_left": 18,
     "acct_pct": -7.55,
-    "now": 13.83,
-    "now_pct": -7.55,
-    "acct_now_pct": -7.55,
-    "pnl_gbp": -3.77,
-    "pnl10_gbp": -3.77,
+    "now": 13.785,
+    "now_pct": -7.85,
+    "acct_now_pct": -7.85,
+    "pnl_gbp": -3.92,
+    "pnl10_gbp": -3.92,
     "n": 5,
     "nl": "insider buy, news"
    },
@@ -11963,11 +11966,11 @@
     "sessions_held": 1,
     "sessions_left": 19,
     "acct_pct": 4.33,
-    "now": 82.89,
-    "now_pct": 4.26,
-    "acct_now_pct": 4.26,
-    "pnl_gbp": 4.13,
-    "pnl10_gbp": 4.13,
+    "now": 80.2,
+    "now_pct": 0.87,
+    "acct_now_pct": 0.87,
+    "pnl_gbp": 0.84,
+    "pnl10_gbp": 0.84,
     "n": 13,
     "nl": "clinical-trial, sec-8k, 8-K 7.01, 8-K 8.01, mover 25%, mover 50%",
     "nw": "offering"
@@ -11992,8 +11995,8 @@
     "open_pct": -2.64,
     "sessions_held": 11,
     "sessions_left": 29,
-    "now": 52.225,
-    "now_pct": -2.63,
+    "now": 52.565,
+    "now_pct": -1.99,
     "n": 10,
     "nl": "news, trial completed, trial results posted, sec-6k"
    },
@@ -12040,8 +12043,8 @@
     "open_pct": -1.83,
     "sessions_held": 8,
     "sessions_left": 32,
-    "now": 7.53,
-    "now_pct": -1.44,
+    "now": 7.24,
+    "now_pct": -5.24,
     "n": 8,
     "nl": "earnings, sec-8k, 8-K 2.02, news, mover 10%, 8-K 1.01"
    },
@@ -12528,8 +12531,8 @@
     "stake_floor_pct": 2.5,
     "stage": "signal",
     "rank": null,
-    "now": 10.835,
-    "move_pct": -0.05,
+    "now": 10.975,
+    "move_pct": 1.25,
     "n": 5,
     "nl": "news, insider buy"
    },
@@ -12573,8 +12576,8 @@
     "close": 6.32,
     "stage": "near",
     "rank": null,
-    "now": 6.32,
-    "move_pct": 0.0
+    "now": 6.37,
+    "move_pct": 0.79
    },
    {
     "symbol": "GBX",
@@ -12599,8 +12602,8 @@
     "close": 54.44,
     "stage": "near",
     "rank": null,
-    "now": 54.42,
-    "move_pct": -0.04,
+    "now": 55.04,
+    "move_pct": 1.1,
     "n": 6,
     "nl": "news, other news"
    },
@@ -12627,8 +12630,8 @@
     "close": 10.51,
     "stage": "near",
     "rank": null,
-    "now": 10.5,
-    "move_pct": -0.1,
+    "now": 10.535,
+    "move_pct": 0.24,
     "n": 3,
     "nl": "news, insider sell"
    },
@@ -12700,20 +12703,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2021.49,
-   "since_start_gbp": 21.49,
-   "today_gbp": 0.57,
+   "value_gbp": 2016.65,
+   "since_start_gbp": 16.65,
+   "today_gbp": -4.27,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-11T09:17:05.608984-05:00"
+   "at": "2026-12-11T09:32:06.572309-05:00"
   },
   "account10_live": {
-   "value_gbp": 2021.49,
-   "since_start_gbp": 21.49,
-   "today_gbp": 0.57,
+   "value_gbp": 2016.65,
+   "since_start_gbp": 16.65,
+   "today_gbp": -4.27,
    "positions": 8,
    "priced": 5,
-   "at": "2026-12-11T09:17:05.608984-05:00"
+   "at": "2026-12-11T09:32:06.572309-05:00"
   },
   "news_feeds": [
    {
@@ -14413,7 +14416,7 @@
   }
  },
  "news": {
-  "fetched_at": "2026-12-11T14:17:00.820934+00:00",
+  "fetched_at": "2026-12-11T14:31:59.675656+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -14427,22 +14430,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -14948,6 +14951,21 @@
      ]
     },
     {
+     "s": "MRDN",
+     "score": 3.5,
+     "shares": 12684547,
+     "bucket": "10-20M",
+     "move": null,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "buyback",
+       "title": "Meridian Holdings Extends $3.0 Million Share Repurchase Program to December 2027",
+       "url": "https://www.stocktitan.net/news/MRDN/meridian-holdings-extends-3-0-million-share-repurchase-program-to-oklbm04zwfyl.html"
+      }
+     ]
+    },
+    {
      "s": "SLXN",
      "score": 3.5,
      "shares": 649528,
@@ -14961,21 +14979,6 @@
        "label": "partnership",
        "title": "Silexion and NeuroSense Announce Strategic Collaboration and License Agreement to Develop Novel Therapies for Glioblastoma",
        "url": "https://www.stocktitan.net/news/SLXN/silexion-and-neuro-sense-announce-strategic-collaboration-and-t3bus1o4xnql.html"
-      }
-     ]
-    },
-    {
-     "s": "MRDN",
-     "score": 3,
-     "shares": 12684547,
-     "bucket": "10-20M",
-     "move": null,
-     "flags": [],
-     "catalysts": [
-      {
-       "label": "8-K 8.01",
-       "title": "MRDN 8-K Item 8.01: Other Events",
-       "url": "https://www.sec.gov/Archives/edgar/data/1437925/000147793226007511/0001477932-26-007511-index.htm"
       }
      ]
     },
@@ -15682,6 +15685,177 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-11T14:30:26.300Z",
+    "s": "QBTS",
+    "label": "legal",
+    "title": "Faruqi & Faruqi, LLP Urges D-Wave Quantum Inc. (NASDAQ: QBTS) Investors to Seek Counsel Before the December 15, 2026 Lead Plaintiff Deadline in the Securities C",
+    "url": "https://www.prnewswire.com/news-releases/faruqi--faruqi-llp-urges-d-wave-quantum-inc-nasdaq-qbts-investors-to-seek-counsel-before-the-december-15-2026-lead-plaintiff-deadline-in-the-securities-class-action-302962590.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3482434928,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T14:28:26.301Z",
+    "s": "GOTU",
+    "label": "sec-6k",
+    "title": "GOTU filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1768259/000119312526493946/0001193125-26-493946-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 307159995,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T14:26:26.307Z",
+    "s": "MRDN",
+    "label": "buyback",
+    "title": "Meridian Holdings Extends $3.0 Million Share Repurchase Program to December 2027",
+    "url": "https://www.stocktitan.net/news/MRDN/meridian-holdings-extends-3-0-million-share-repurchase-program-to-oklbm04zwfyl.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 62154280,
+    "ins": null,
+    "weak": null,
+    "conf": true,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T14:25:26.369Z",
+    "s": "IVA",
+    "label": "legal",
+    "title": "IVA INVESTORS: Inventiva S.A. Investigated for Possible Securities Fraud; Contact Block & Leviton LLP",
+    "url": "https://www.newsfilecorp.com/release/328287/IVA-INVESTORS-Inventiva-S.A.-Investigated-for-Possible-Securities-Fraud-Contact-Block-Leviton-LLP",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 99768252,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T14:23:26.325Z",
+    "s": "FRHC",
+    "label": "legal",
+    "title": "Freedom Holding Investigated For Securities Fraud; Block & Leviton Encourages Investors Who Have Lost Money to Contact the Firm",
+    "url": "https://www.newsfilecorp.com/release/328288/Freedom-Holding-Investigated-For-Securities-Fraud-Block-Leviton-Encourages-Investors-Who-Have-Lost-Money-to-Contact-the-Firm",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 11433180858,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T14:22:26.288Z",
+    "s": "AURE",
+    "label": "sec-6k",
+    "title": "AURE filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1765850/000121390026128676/0001213900-26-128676-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 35894549,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T14:20:26.270Z",
+    "s": "AURE",
+    "label": "sec-6k",
+    "title": "AURE filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1765850/000121390026128674/0001213900-26-128674-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 35894549,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T14:18:26.288Z",
+    "s": "KNOP",
+    "label": "other news",
+    "title": "Investor Group Led by 683 Capital Says KNOP's Response Shows Why Unitholders Need Truly Independent Directors",
+    "url": "https://www.stocktitan.net/news/KNOP/investor-group-led-by-683-capital-says-knop-s-response-shows-why-j7ixnebgd88p.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 356191468,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-11T14:18:26.288Z",
+    "s": "GOTU",
+    "label": "cyber-incident",
+    "title": "Gaotu Techedu Issues Statement on Cybersecurity Incident",
+    "url": "https://www.prnewswire.com/news-releases/gaotu-techedu-issues-statement-on-cybersecurity-incident-302964580.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 307159995,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
    {
     "at": "2026-12-11T14:16:26.235Z",
     "s": "LEXX",
@@ -17814,180 +17988,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "HODL",
-    "label": "news",
-    "title": "Sol Strategies Extends Payment Deadline for Houdini Acquisition",
-    "url": "https://www.wallstreet-online.de/aktien/sol-strategies-registered-aktie",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 741812500,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "BETR",
-    "label": "news",
-    "title": "BetterLife Pharma Inc. Announces Results of Annual General and Special Meeting",
-    "url": "https://www.globenewswire.com/news-release/2026/12/10/3419010/0/en/betterlife-pharma-announces-results-of-annual-general-and-special-meeting.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 234253340,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "GROW",
-    "label": "news",
-    "title": "U.S. Global Investors Declares Continued Monthly Dividend and Renews Share Buyback Program",
-    "url": "https://www.morningstar.com/news/globe-newswire/9894045/us-global-investors-declares-continued-monthly-dividend-and-renews-share-buyback-program-as-central-banks-keep-buying-gold",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 27568386,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "IMA",
-    "label": "news",
-    "title": "ImageneBio Receives Full Clinical Hold from FDA on Olevaprubart Development Program",
-    "url": "https://www.biopharminternational.com/view/fda-places-full-clinical-hold-on-imagenebio-s-anti-ox40-antibody-olevaprubart",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 49451436,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "RENT",
-    "label": "news",
-    "title": "Rent the Runway Appoints Chris Teufel as Chief Technology Officer",
-    "url": "https://www.moomoo.com/hans/news/post/1007254864/press-release-rent-the-runway-inc-announces-third-quarter-2026?futusource=news_newspage_recommend",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 66562930,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "DBI",
-    "label": "news",
-    "title": "UBS Adjusts Designer Brands Price Target to $4.50 From $6",
-    "url": "https://www.marketscreener.com/news/ubs-adjusts-designer-brands-price-target-to-4-50-from-6-maintains-neutral-rating-ce7850d8d889f224",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 190690297,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "ONCY",
-    "label": "news",
-    "title": "Oncolytics Biotech Provides Corporate Update and Outlines 2027 Strategic Priorities",
-    "url": "https://ir.oncolyticsbiotech.com/press_releases/oncolytics-biotechr-provides-corporate-update-and-outlines-2027-strategic-priorities-and-clinical-milestones/",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 32047466,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "CMTL",
-    "label": "news",
-    "title": "Comtech Reports Financial Results for First Quarter Fiscal 2027",
-    "url": "https://www.businesswire.com/newsroom/industry/technology/telecommunications",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 30947132,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-11T14:04:26.380Z",
-    "s": "CTM",
-    "label": "news",
-    "title": "Castellum Reports Share Repurchases for December 4-10, 2026",
-    "url": "https://www.castellum.se/media/pressmeddelanden/pressmeddelande/?slug=aterkop-av-aktier-i-castellum-4-10-december-2026",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 37914497,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 8817,
+  "signals_3d": 8791,
   "ours": [
    {
     "s": "NVDA",
@@ -18580,21 +18583,6 @@
     "confirmed": false
    },
    {
-    "s": "INTC",
-    "n_24h": 3,
-    "n_7d": 19,
-    "labels": [
-     "legal"
-    ],
-    "warnings": [],
-    "latest": "Kaplan Fox Alerts Investors to a Deadline for a Securities Fraud Class Action Lawsuit Against Intel Corporation (INTC) on January 12, 2027",
-    "latest_at": "2026-12-11T02:35:26.361Z",
-    "latest_url": "https://www.newsfilecorp.com/release/328061/Kaplan-Fox-Alerts-Investors-to-a-Deadline-for-a-Securities-Fraud-Class-Action-Lawsuit-Against-Intel-Corporation-INTC-on-January-12-2027",
-    "weak_24h": 1,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "V",
     "n_24h": 3,
     "n_7d": 18,
@@ -18607,6 +18595,21 @@
     "latest_at": "2026-12-10T19:02:26.257Z",
     "latest_url": "https://www.barchart.com/press-releases/9227822/visa-launches-new-art-collection-to-celebrate-women-creators-ahead-of-the-fifa-womens-world-cup-brazil-2027",
     "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "INTC",
+    "n_24h": 3,
+    "n_7d": 18,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "Kaplan Fox Alerts Investors to a Deadline for a Securities Fraud Class Action Lawsuit Against Intel Corporation (INTC) on January 12, 2027",
+    "latest_at": "2026-12-11T02:35:26.361Z",
+    "latest_url": "https://www.newsfilecorp.com/release/328061/Kaplan-Fox-Alerts-Investors-to-a-Deadline-for-a-Securities-Fraud-Class-Action-Lawsuit-Against-Intel-Corporation-INTC-on-January-12-2027",
+    "weak_24h": 1,
     "halted_24h": false,
     "confirmed": false
    },
