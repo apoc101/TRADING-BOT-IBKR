@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 246,
-  "loop_variants": 2271
+  "loop_ideas": 250,
+  "loop_variants": 2287
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,20 +20,36 @@
  },
  "round": [
   {
-   "family": "s8_young_short",
+   "family": "rs_crash_day_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 0,
-   "oos_net": null,
-   "failed_at": "walk-forward (too few trades to choose settings)"
+   "oos_trades": 534,
+   "oos_net": -0.02460188593872626,
+   "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "s8_young_short",
+   "family": "rs_crash_day_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 0,
-   "oos_net": null,
-   "failed_at": "walk-forward (too few trades to choose settings)"
+   "oos_trades": 384,
+   "oos_net": 0.012412898719022134,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "down_resilience_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 1123,
+   "oos_net": -0.01290862116513442,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "down_resilience_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 1252,
+   "oos_net": -0.013913724783604059,
+   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": [

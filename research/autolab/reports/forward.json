@@ -1044,6 +1044,42 @@
   "as_of": "2026-12-10"
  },
  {
+  "family": "down_resilience_long",
+  "tier": "main",
+  "params": {
+   "k": 30,
+   "hold": 40,
+   "stop": null
+  },
+  "since": "2026-12-11",
+  "backtest_net": -0.01290862116513442,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-10"
+ },
+ {
+  "family": "down_resilience_long",
+  "tier": "small",
+  "params": {
+   "k": 30,
+   "hold": 40,
+   "stop": null
+  },
+  "since": "2026-12-11",
+  "backtest_net": -0.013913724783604059,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-10"
+ },
+ {
   "family": "dtc_short",
   "tier": "main",
   "params": {
@@ -1311,8 +1347,8 @@
   "since": "2026-12-05",
   "backtest_net": -0.0020450303836840843,
   "verdict": "FAIL",
-  "closed_trades": 2,
-  "net": -0.08345169061162513,
+  "closed_trades": 3,
+  "net": -0.08750563584236215,
   "wins": 0,
   "open_or_pending": [],
   "signals_on_latest_day": [],
@@ -1332,9 +1368,9 @@
   "since": "2026-12-05",
   "backtest_net": -0.017029346605007212,
   "verdict": "FAIL",
-  "closed_trades": 1,
-  "net": 0.06736580122058078,
-  "wins": 1,
+  "closed_trades": 2,
+  "net": 0.12169925194060456,
+  "wins": 2,
   "open_or_pending": [],
   "signals_on_latest_day": [],
   "as_of": "2026-12-10"
@@ -3196,6 +3232,42 @@
   },
   "since": "2026-12-09",
   "backtest_net": -0.0014719886779603426,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-10"
+ },
+ {
+  "family": "rs_crash_day_long",
+  "tier": "main",
+  "params": {
+   "spy_drop": 0.02,
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-11",
+  "backtest_net": -0.02460188593872626,
+  "verdict": "FAIL",
+  "closed_trades": 0,
+  "net": null,
+  "wins": 0,
+  "open_or_pending": [],
+  "signals_on_latest_day": [],
+  "as_of": "2026-12-10"
+ },
+ {
+  "family": "rs_crash_day_long",
+  "tier": "small",
+  "params": {
+   "spy_drop": 0.02,
+   "hold": 10,
+   "stop": null
+  },
+  "since": "2026-12-11",
+  "backtest_net": 0.012412898719022134,
   "verdict": "FAIL",
   "closed_trades": 0,
   "net": null,

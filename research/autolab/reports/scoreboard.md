@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 403 ideas and about 29,837 settings tested (246 ideas / 2271 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 407 ideas and about 29,853 settings tested (250 ideas / 2287 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -250,3 +250,7 @@ Project-wide count: 403 ideas and about 29,837 settings tested (246 ideas / 2271
 | quiet_period_long | small | FAIL | 286 | -1.88% | - | nan | -0.24% | pass mark (+0.5%/trade net) |
 | s8_young_short | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
 | s8_young_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| rs_crash_day_long | main | FAIL | 534 | -2.46% | - | nan | -0.23% | pass mark (+0.5%/trade net) |
+| rs_crash_day_long | small | FAIL | 384 | +1.24% | +2.94% | 0.00 | -0.03% | not steady across years |
+| down_resilience_long | main | FAIL | 1123 | -1.29% | - | nan | +0.05% | pass mark (+0.5%/trade net) |
+| down_resilience_long | small | FAIL | 1252 | -1.39% | - | nan | -0.56% | pass mark (+0.5%/trade net) |
