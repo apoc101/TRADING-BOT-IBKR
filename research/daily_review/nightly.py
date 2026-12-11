@@ -125,7 +125,11 @@ def main():
     rows, skipped = [], []
     shared = _shared_rows(day, todo)
     if shared is not None:
-        rows, todo_loop = shared, {}
+        # the shared file can lack signals dated the review day itself (engine.events drops the panel's last
+        # day), so near misses still get today's new signals computed here; other ideas rely on the file
+        rows = shared
+        have_new = any(r["status"] == "new signal" for r in shared)
+        todo_loop = {} if have_new else {k: v for k, v in todo.items() if v.get("near_miss")}
     else:
         todo_loop = todo
     for s in todo_loop.values():
@@ -151,7 +155,7 @@ def main():
                 if n not in busy:
                     rows.append({**_base(s, fam, mkt, mkt.T - 1, n), "status": "new signal", "net": None, "days": 0})
         old = np.ones(len(ti), dtype=bool)
-        if old.any():
+        if shared is None and old.any():
             tr = simulate(mkt, ti[old], ni[old], rule)
             for r in tr.itertuples():
                 rows.append({**_base(s, fam, mkt, r.ti, r.ni), "status": _status(mkt, rule, r),
