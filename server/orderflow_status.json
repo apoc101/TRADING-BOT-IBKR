@@ -1,17 +1,17 @@
 {
- "time": "2026-12-11T11:01:03.448658+00:00",
+ "time": "2026-12-11T11:11:37.870660+00:00",
  "state": "recording",
  "day": "2026-12-11",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 65,
+ "streaming": 62,
  "hot": [
   "YSXT",
-  "SFIX",
-  "PL",
-  "GME",
   "AGXI",
+  "PL",
+  "SFIX",
+  "GME",
   "RH"
  ],
  "no_data": [],
@@ -19,13 +19,17 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 6,
- "line_refused": [],
+ "line_refused": [
+  "IMRN",
+  "KXIN",
+  "SPHL"
+ ],
  "depth_venues": {
   "YSXT": [
    "NASDAQ",
    "IEX"
   ],
-  "SFIX": [
+  "AGXI": [
    "NASDAQ",
    "IEX"
   ],
@@ -33,11 +37,11 @@
    "NASDAQ",
    "IEX"
   ],
-  "GME": [
+  "SFIX": [
    "NASDAQ",
    "IEX"
   ],
-  "AGXI": [
+  "GME": [
    "NASDAQ",
    "IEX"
   ],
@@ -47,54 +51,72 @@
   ]
  },
  "rows": {
-  "l1": 6081,
-  "trades": 1444,
-  "quotes": 499,
-  "depth": 2806,
-  "events": 171
+  "l1": 12737,
+  "trades": 2786,
+  "quotes": 986,
+  "depth": 6788,
+  "events": 299
  },
  "errors": [
   {
-   "t": 1796986284,
-   "code": 200,
-   "symbol": "ALIS",
-   "msg": "No security definition has been found for the request"
+   "t": 1796987376,
+   "code": 101,
+   "symbol": "SPHL",
+   "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1796986291,
-   "code": 2152,
-   "symbol": "SFIX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+   "t": 1796987376,
+   "code": 101,
+   "symbol": "KXIN",
+   "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1796986291,
-   "code": 2152,
-   "symbol": "PL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+   "t": 1796987377,
+   "code": 101,
+   "symbol": "AIOS",
+   "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1796986301,
-   "code": 2152,
-   "symbol": "AGXI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: AMEX; T24X; PSX; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; TXSE; PEARL; CH"
+   "t": 1796987437,
+   "code": 101,
+   "symbol": "IMRN",
+   "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1796986301,
-   "code": 2152,
-   "symbol": "RH",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IB"
+   "t": 1796987437,
+   "code": 101,
+   "symbol": "SPHL",
+   "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1796986301,
-   "code": 2152,
-   "symbol": "GME",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IB"
+   "t": 1796987437,
+   "code": 101,
+   "symbol": "KXIN",
+   "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1796986301,
-   "code": 2152,
-   "symbol": "YSXT",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IB"
+   "t": 1796987437,
+   "code": 101,
+   "symbol": "AIOS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1796987497,
+   "code": 101,
+   "symbol": "IMRN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1796987497,
+   "code": 101,
+   "symbol": "SPHL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1796987497,
+   "code": 101,
+   "symbol": "KXIN",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
