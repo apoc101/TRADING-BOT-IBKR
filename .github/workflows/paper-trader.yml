@@ -58,14 +58,35 @@ jobs:
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
         run: python -m tradebot.paper.run --state paper-log
 
-      - name: Short-after-squeeze paper test (morning scan, shorts, random matches)
-        id: squeeze
+      # The short-after-squeeze paper sleeve was retired on 11 Dec 2026 (James approved the audit; it is negative on real
+      # IBKR borrow fees). Its rules still feed the strategy switcher; its old records stay in paper-log/squeeze/.
+
+      - name: IBKR borrow snapshot near the open (once a day, first pass at or after 09:35 New York; records only)
+        # For the movers lab's short research: fee and availability at the open, next to the nightly ("close") row.
+        # Needs the snap column from the movers lab's PR 73; before that the script rejects --snap and this step just fails quietly.
         if: always()
-        continue-on-error: true     # never block the VWAP trader's log or the dashboard
-        env:
-          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
-          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.squeeze.run --state paper-log
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          today=$(TZ=America/New_York date +%F); hm=$(TZ=America/New_York date +%H%M)
+          mark=paper-log/shortdata/open_snap.txt
+          if [ "$hm" -lt 0935 ] || [ "$(cat $mark 2>/dev/null)" = "$today" ]; then exit 0; fi
+          git fetch -q --depth 1 origin research-data
+          git worktree add -q -B research-data rd FETCH_HEAD
+          mkdir -p rd/finra
+          python research/news_history/finra_backfill.py --update rd/finra --parts ibkr --snap open
+          cd rd
+          git config user.name "short-data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A finra
+          if ! git diff --cached --quiet; then
+            git commit -q -m "IBKR borrow open snapshot $today"
+            for i in 1 2 3; do
+              git push -q origin research-data && break
+              git pull -q --rebase origin research-data
+            done
+          fi
+          cd .. && mkdir -p paper-log/shortdata && echo "$today" > $mark
 
       - name: Hourly intraday pattern engine (research records only, docs/intraday-patterns.md)
         # Returns at once, with no data request, until an hourly window is finished AND visible on the 15-minute-delayed
@@ -87,7 +108,6 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           TRADER_OUTCOME: ${{ steps.trader.outcome }}
-          SQUEEZE_OUTCOME: ${{ steps.squeeze.outcome }}
         run: python -m tradebot.overseer.run --state paper-log
 
       - name: Update the dashboard (docs/dashboard.md)
