@@ -176,3 +176,21 @@ def test_history_payload_for_the_server_page(tmp_path):
     p = W.history_payload(files)
     assert p["history"]["days"][0]["date"] == "2026-12-11" and p["findings"]["findings"][0]["id"] == "T001"
     assert W.history_stamp(files) != s1
+
+
+def test_chart_days_are_pushed_once(tmp_path):
+    import json
+    from tradebot.broker import watch as W
+    root = tmp_path / "orderflow"
+    assert W.tape_pending(root, {}) == [] and W.tape_sent(root) == {}
+    (root / "dash" / "tape").mkdir(parents=True)
+    for d in ("2026-12-10", "2026-12-11"):
+        (root / "dash" / "tape" / f"{d}.json").write_text(json.dumps({"date": d, "syms": {}}))
+    got, sent = [], {}
+    assert W.push_tapes("u", "t", root, sent, send=lambda u, t, f: got.append(f.name)) == 2
+    assert got == ["2026-12-10.json", "2026-12-11.json"] and W.tape_sent(root) == sent
+    assert W.push_tapes("u", "t", root, W.tape_sent(root), send=lambda u, t, f: got.append(f.name)) == 0
+    import os
+    f = root / "dash" / "tape" / "2026-12-11.json"
+    os.utime(f, ns=(1, f.stat().st_mtime_ns + 10**9))
+    assert [x.name for x in W.tape_pending(root, sent)] == ["2026-12-11.json"]

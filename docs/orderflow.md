@@ -269,3 +269,19 @@ heartbeat (3 minutes in US hours, 10 while recording). Read-only.
 - Data lines: the learned `line_cap` now creeps back up by two every 15 minutes after the last refusal, so a
   passing 101 at a rebuild can no longer leave the list stuck low (68 fell to 55 on 11 Dec).
 
+
+## Order-flow chart and situations table (11 Dec, second part)
+
+- `history.export_tape` writes `<root>/dash/tape/<date>.json` with the pool export: per stock, minute by minute
+  (minutes from 04:00 New York): mid price, shares, order-flow imbalance, quote-size lean, and for Level 2 names the
+  share of trades at the ask and the 5-level book lean, plus Level 2 periods, news and halts. About 0.5 to 2 MB a day,
+  kept 60 days on the server. It is NOT under `pool/`, so it is not mirrored to paper-log.
+- The watcher pushes each new or changed day once to the dashboard (`POST /api/push/tape?date=`, remembered in
+  `dash/tape/pushed.json`); the Worker keeps it as text under KV `tape:<date>` for 120 days and serves it from
+  `GET /api/tape?date=` without parsing it.
+- Ticker panel: "Order flow on the day" shows price, buying and selling pressure and shares traded on one time axis
+  (5-minute bars, UK times), with the Level 2 periods shaded, news and halts marked, a hover read-out and a
+  half-hour table. Pressure uses the order-flow imbalance when most minutes have it, else the quote-size lean.
+- Server page History: "Situations covered" counts stock-days by situation (news, gap, no-news mover, halt, switcher
+  pick), how many had Level 2 and for how long, and the average regular-hours move. The bar fills at about 100
+  stock-days with Level 2: a rough guide, not a research gate.

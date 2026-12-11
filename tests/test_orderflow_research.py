@@ -415,10 +415,10 @@ def test_gap_file_and_spread_bands(tmp_path):
 def test_tracking_history(tmp_path):
     from tradebot.orderflow import history as H, pool
     from tradebot.orderflow.store import Store
-    d = synth_day(tmp_path, day="2026-12-11")
+    d = synth_day(tmp_path, day="2026-12-09")
     F.write(d)
     bars = sorted(pd.read_parquet(d / "features.parquet")["bar"].astype("int64"))
-    st = Store(tmp_path, "2026-12-11")
+    st = Store(tmp_path, "2026-12-09")
     st.event(bars[0] - 5, None, "selection", "2026-12-11.strata3", {})
     st.event(bars[0], "ABC", "watch_add", None, ["gap +34% pm $45.6m", "news clinical-trial #11937"])
     st.event(bars[2], "ABC", "hot_on", "catalyst", {"slot": "catalyst"})
@@ -438,3 +438,15 @@ def test_tracking_history(tmp_path):
     assert r["why"] == ["gap +34% pm $45.6m", "news clinical-trial"] and r["hot"] == {"catalyst": 10}
     assert r["news"][0]["title"] == "ABC reports Phase 2 data" and r["halts"] == 1 and r["min"] == 40
     assert pool.export(tmp_path)["history"] == 0
+    # the per-stock minute series behind the ticker panel's order-flow chart
+    assert out["tape"] == 1 and pool.export(tmp_path)["tape"] == 0
+    raw = (tmp_path / "dash" / "tape" / "2026-12-09.json").read_text()
+    assert raw.startswith('{"date":"2026-12-09"')          # the dashboard Worker checks this prefix
+    a = json.loads(raw)["syms"]["ABC"]
+    assert len(a["t"]) == len(a["p"]) == len(a["v"]) == 40 and a["t"] == sorted(a["t"])
+    m0 = int(pd.Timestamp("2026-12-09 04:00", tz="America/New_York").value)
+    mm = lambda i: (bars[i] - m0) // 60_000_000_000
+    assert a["hot"] == [[mm(2), mm(12), "catalyst"]] and a["halts"] == [mm(4)]
+    assert a["news"] == [[mm(3), "clinical-trial", "ABC reports Phase 2 data"]]
+    assert all(-100 <= x <= 100 for x in a["i"]) and all(0 <= x <= 100 for x in a["b"] if x is not None) and a["o"][0] > 0
+    assert not (tmp_path / "pool" / "tape").exists()        # not mirrored to paper-log
