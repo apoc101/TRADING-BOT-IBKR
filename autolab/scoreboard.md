@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 419 ideas and about 29,901 settings tested (262 ideas / 2335 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 427 ideas and about 29,924 settings tested (270 ideas / 2358 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -266,3 +266,11 @@ Project-wide count: 419 ideas and about 29,901 settings tested (262 ideas / 2335
 | low_turnover_momentum_long | small | FAIL | 1250 | +0.16% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
 | intraday_reversal_long | main | FAIL | 4144 | -0.57% | - | nan | -0.44% | pass mark (+0.5%/trade net) |
 | intraday_reversal_long | small | FAIL | 2030 | -2.20% | - | nan | -0.85% | pass mark (+0.5%/trade net) |
+| low_skew_long | main | FAIL | 1244 | +0.50% | +1.05% | 0.01 | -0.00% | not steady across years |
+| low_skew_long | small | FAIL | 618 | -1.41% | - | nan | -0.22% | pass mark (+0.5%/trade net) |
+| close_location_long | main | FAIL | 1648 | +0.24% | - | nan | +0.11% | pass mark (+0.5%/trade net) |
+| close_location_long | small | FAIL | 3750 | -0.47% | - | nan | -0.28% | pass mark (+0.5%/trade net) |
+| rare_events_long_book | small | FAIL | 1161 | +4.01% | +1.57% | 0.66 | +0.47% | could be luck (deflated Sharpe) |
+| strategy_switch_v14 | small | FAIL | 2603 | +1.27% | -0.30% | 0.37 | +0.06% | could be luck (deflated Sharpe) |
+| strategy_switch_v12 | small | FAIL | 2735 | +2.03% | -0.23% | 0.88 | +0.45% | could be luck (deflated Sharpe) |
+| strategy_switch_v11 | small | FAIL | 2322 | +2.06% | -0.25% | 0.68 | -0.06% | could be luck (deflated Sharpe) |

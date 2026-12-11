@@ -168,6 +168,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | low_turnover_momentum_long@small | 0 | 2.4 |
 | intraday_reversal_long@main | 10 | 10.3 |
 | intraday_reversal_long@small | 10 | 10.3 |
+| low_skew_long@main | 0 | 2.4 |
+| low_skew_long@small | 0 | 2.4 |
+| close_location_long@main | 10 | 10.3 |
+| close_location_long@small | 10 | 10.3 |
 | high52_proximity_long@main | 10 | 10.3 |
 | high52_proximity_long@small | 10 | 10.3 |
 | newsless_reversal_long@main | 10 | 10.3 |
@@ -229,7 +233,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
   - PIPELINE: Overseer alert: Only 0 of 26 passes ran today (0%)
-- Crawler news, 2026-12-09, 2026-12-10, 2026-12-11: news 2414, other news 531, sec-8k 347, insider sell 280, legal 246, sec-6k 189, mover 10% 179, volatility pause 160, insider buy 117, 8-K 7.01 111, 8-K 8.01 109, mover 25% 96
+- Crawler news, 2026-12-09, 2026-12-10, 2026-12-11: news 2942, other news 603, sec-8k 392, legal 298, insider sell 290, mover 10% 287, sec-6k 233, volatility pause 209, insider buy 142, mover 25% 131, 8-K 7.01 130, 8-K 8.01 120
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)
