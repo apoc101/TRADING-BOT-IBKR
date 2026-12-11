@@ -22,7 +22,12 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    just finished, joins the crawler feed (paper-log crawler/days/) + Alpaca news + movers ledger labels,
    checks Alpaca borrow status on new short signals, updates project files daily-review/ledger/signals.jsonl,
    writes daily-review/nightly/<date>.md + latest.json and pushes them to paper-log `daily_review/`.
-2. Read the report. Add 2-4 lines of judgement at the end of `daily-review/nightly/<date>.md` under
+   If the research loop has published its signals-of-the-day file (project files autolab/signals/<date>.jsonl),
+   nightly.py reads it instead of re-running every idea (agreed after the 11 Dec audit) and only adds news,
+   borrow and drift. The report says which source it used.
+2. Read the report. Per-trade figures stay PROVISIONAL (the panel lacks most delisted stocks since late 2022
+   and shorts were gated on borrow ~2.5x too cheap) until the research loop says both fixes are in; keep the
+   banner and say so in any reply. Add 2-4 lines of judgement at the end of `daily-review/nightly/<date>.md` under
    "## Notes": what news explains wins/losses, any near miss drifting from its backtest, borrow problems.
 3. Reply to James ONLY when: a near miss fires a signal, a near miss closes a trade, a near miss's live
    results drift 2+ points from backtest after 10+ trades, or a short signal is hard to borrow. Otherwise
@@ -72,7 +77,10 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    pattern is never evidence by itself. Don't test ideas here (the luck bar counts tests in autolab).
 5. Feedback check: for every earlier inbox line, look up its status in autolab's idea_backlog.jsonl /
    ideas.jsonl and add a "## Where last week's ideas went" table (queued / tested FAIL / near miss / pass).
-   This is how James verifies the findings feed the system.
+   This is how James verifies the findings feed the system. W ideas sit inside the research loop's locked
+   final year, so its normal gates can't judge them (audit, 11 Dec 2026). The loop is writing a pass rule
+   for forward-only ideas; once it exists, add a "route" column (gated / forward-only) and show each W idea's
+   forward-only progress (live trades so far, net/trade, how far from its pass rule).
 6. Crawler gaps (movers with news elsewhere the crawler missed, crawler speed) go in
    daily-review/crawler-feedback.md for the crawler project.
 7. Publish: `python research/daily_review/publish_weekly.py <friday>` pushes report + summary to
