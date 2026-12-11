@@ -159,6 +159,9 @@ holiday) repeats the first book read of 10 Dec, on top of its usual 2-3 ideas:
 5. Save the table as project file `autolab/tape/book-read-<date>.md` and the json as
    `reports/tape/book_read_<date>.json`, then post James a clear plain-English summary by about 06:50 UK (book read,
    overnight rounds, anything else useful), with the md file attached. Flag anything strong at once.
+6. Update `tape/findings.json` (one entry per finding, stable id, plain-English title James reads directly; status
+   lead/testing/passed/failed/watch; include failures). `publish.py` turns it into paper-log
+   `autolab/tape_learnings.json` for the dashboard Server page ("what the bot learned").
 
 ## Added 11 Dec 2026: audit fixes (James approved the audit "Tape review and research system")
 
