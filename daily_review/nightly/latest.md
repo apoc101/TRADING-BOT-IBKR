@@ -113,3 +113,8 @@ Not scored here (intraday ideas, scored by the loop's own forward log): crash_od
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- First night on the research loop's shared signals file. The file has no signals dated the review day itself, so a first run missed today's new signals. The nightly now computes new signals for the near-miss ideas itself (fix in PR), and the research loop has been asked to add them to the file. New signals for the other watched ideas are missing tonight.
+- Two near-miss short signals: deadcat_short small on MEI (Methode Electronics, a law-firm investigation headline after its drop; easy to borrow, IBKR ~0.4%/yr, 400k shares) and reverse_split_short small on CYPH (no news; Alpaca hard to borrow but IBKR has 650k shares at ~2.1%/yr, the same pattern as RC).
+- Open near misses: RC +19.2%, VIVS -3.3%, MBX gave back its gain to -1.0%.
