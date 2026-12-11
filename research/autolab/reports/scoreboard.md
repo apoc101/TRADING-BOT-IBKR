@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 415 ideas and about 29,885 settings tested (258 ideas / 2319 settings by this loop, 89 / 872 by other threads' studies).
+Project-wide count: 419 ideas and about 29,901 settings tested (262 ideas / 2335 settings by this loop, 89 / 872 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -262,3 +262,7 @@ Project-wide count: 415 ideas and about 29,885 settings tested (258 ideas / 2319
 | earn_gapup_from_low_long | small | FAIL | 222 | +4.78% | +4.64% | 0.00 | -0.21% | too few out-of-sample trades |
 | close_spike_nonews_short | main | FAIL | 90 | +0.28% | - | nan | -0.05% | pass mark (+0.5%/trade net) |
 | close_spike_nonews_short | small | FAIL | 97 | -0.13% | - | nan | -0.10% | pass mark (+0.5%/trade net) |
+| low_turnover_momentum_long | main | FAIL | 758 | +0.16% | - | nan | +0.40% | pass mark (+0.5%/trade net) |
+| low_turnover_momentum_long | small | FAIL | 1250 | +0.16% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
+| intraday_reversal_long | main | FAIL | 4144 | -0.57% | - | nan | -0.44% | pass mark (+0.5%/trade net) |
+| intraday_reversal_long | small | FAIL | 2030 | -2.20% | - | nan | -0.85% | pass mark (+0.5%/trade net) |
