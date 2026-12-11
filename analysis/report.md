@@ -1,6 +1,6 @@
-# Post-day analysis, 2026-12-10
+# Post-day analysis, 2026-12-11
 
-Written 10 Dec 2026 21:29 UK.
+Written 11 Dec 2026 10:32 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -14,7 +14,6 @@ Written 10 Dec 2026 21:29 UK.
 ## Verdict
 
 - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 2 week(s). Too early to judge (2 of 8 weeks).
-- PLUMBING: 1 of 25 passes did not run
 - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
 - Signal ledger: 0 reclaim signal(s) recorded today, 9 in all.
 - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
@@ -31,12 +30,12 @@ Written 10 Dec 2026 21:29 UK.
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v12 main, +2.34%/trade on 2742 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v13 main, +2.35%/trade on 2650 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v13 small, +2.35%/trade on 2650 test trades
-- SWITCHER (records only): conditions VIX 20-30, S&P trend down, movers hot; 10 of 24 strategies on; 3 pick(s) lined up for the next open: ASIX buy (new_low_capitulation_long small), DAKT buy (new_low_capitulation_long small), FG buy (new_low_capitulation_long small).
+- SWITCHER (records only): conditions VIX 20-30, S&P trend down, movers normal; 13 of 24 strategies on; 3 pick(s) lined up for the next open: MATW buy (gap_hold_long small), ASIX buy (new_low_capitulation_long small), DAKT buy (new_low_capitulation_long small).
 - SWITCHER account: £2,021 on £2,000 paid in (+21 since the forward test began on 4 Dec), 5 of 5 slots in use; full record 26 open, 9 closed at +2.17% a trade.
 - SWITCHER 10-slot account (recorded only): £2,021 (+21 since 4 Dec), 5 of 10 slots in use, against £2,021 for the 5-slot account.
 - WEEKLY PATTERNS: week ['2026-11-30', '2026-12-04']; indexes SPY -0.000329512, QQQ 0.00525351, IWM 0.00734132; moves with no news 73%
-- DAILY REVIEW: 1 near-miss signal(s) on 2026-12-09: MBX
 - NEWS TRACKER (descriptive): biggest differences within a news type: ai/tech theme, price under $5: -4.7% d5 vs -1.0% for the type (1351 events); offering, size under $300m: -5.0% d5 vs -1.5% for the type (885 events); ai/tech theme, size under $300m: -4.3% d5 vs -0.9% for the type (1149 events)
+- 2026-12-11: signals not recorded (no scores, or the day's bars are not complete)
 
 ## Scorecard (real paper trades, IBKR Tiered fees taken off)
 
@@ -49,7 +48,7 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 
 ## Plumbing
 
-- Passes run: 25 of 25; missed bars [10]
+- Passes run: 0 of 25
 - Live signals seen by the bot: 0, bought 0
 - Problems: none
 
@@ -63,14 +62,14 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 | Setup and decision (reclaim) | 0 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | no fills recorded yet |
-| Overseer | 28 of 29 checks clear; 1 alert(s) |
+| Overseer | 0 of 1 checks clear; 1 alert(s) |
 
 - Overseer alert: Only 0 of 26 passes ran today (0%)
 
 
 ## News lab: what prices did after each kind of news
 
-13423 of 13853 stored signals measured over 6 day(s) from 2026-12-03; 5486 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+13423 of 14912 stored signals measured over 6 day(s) from 2026-12-03; 5486 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
@@ -96,14 +95,14 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
-| news | 3653 | -0.28% | -0.05% (2826) | n/a% (0) | 47% | 0.47% | yes |
+| news | 3653 | -0.28% | -0.06% (2827) | n/a% (0) | 47% | 0.47% | yes |
 | other news | 1097 | -0.13% | +0.32% (836) | -1.78% (49) | 47% | 0.76% | yes |
-| sec 8k | 784 | -0.61% | +24.54% (616) | -2.04% (2) | 46% | 1.19% | yes |
+| sec 8k | 784 | -0.61% | +24.39% (618) | -2.04% (2) | 46% | 1.19% | yes |
 | insider sell | 656 | -0.30% | -0.65% (525) | +1.78% (10) | 45% | 0.39% | yes |
-| sec 6k | 433 | -0.57% | +3.07% (342) | +0.75% (5) | 49% | 1.04% | yes |
-| mover 10% | 399 | +0.58% | +7.86% (303) | n/a% (0) | 36% | 1.59% | yes |
+| sec 6k | 433 | -0.57% | +3.07% (342) | +2.39% (6) | 49% | 1.04% | yes |
+| mover 10% | 399 | +0.58% | +7.83% (304) | n/a% (0) | 36% | 1.59% | yes |
 | mover 25% | 263 | +1.22% | +10.40% (212) | +1.08% (25) | 32% | 1.51% | yes |
-| 8 k 7.01 | 249 | -1.04% | +89.79% (194) | +3.28% (1) | 43% | 1.24% | yes |
+| 8 k 7.01 | 249 | -1.04% | +89.31% (195) | +3.28% (1) | 43% | 1.24% | yes |
 | legal | 237 | -0.47% | -1.30% (192) | -2.33% (10) | 41% | 0.67% | yes |
 | 8 k 8.01 | 232 | -1.07% | +1.28% (180) | n/a% (0) | 45% | 0.81% | yes |
 | insider buy | 220 | -0.23% | -0.67% (172) | +1.28% (4) | 42% | 0.56% | yes |
@@ -112,14 +111,14 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 | volatility pause | 126 | +6.56% | -2.55% (98) | n/a% (0) | 39% | 0.68% | yes |
 | product launch | 120 | +1.21% | +0.31% (90) | n/a% (0) | 48% | 0.81% | yes |
 
-By market mood (next day, against SPY): market up over 5 days +37.60% over 1963 events; market down over 5 days -1.02% over 8584 events.
+By market mood (next day, against SPY): market up over 5 days +37.60% over 1963 events; market down over 5 days -1.03% over 8591 events.
 
 
 ## Research loop (nightly, proposals only)
 
 RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
 
-Ideas tested project-wide: 391. Last publish 2026-12-10.
+Ideas tested project-wide: 415. Last publish 2026-12-11.
 
 | Proposal | Tier | Test trades | Net/trade | Status |
 |---|---|---|---|---|
@@ -145,20 +144,20 @@ Near misses followed on new data (records only):
 | gap_hold_long | main | +3.13% | 0 |  | 0 |
 | lottery_short | small | +2.42% | 0 |  | 0 |
 | reverse_split_short | small | +8.31% | 0 |  | 0 |
-| smallcap_fade_short_book | small | +5.96% | 2 | +10.42% | 0 |
-| strategy_switch_book | main | +2.27% | 4 | -5.07% | 0 |
-| strategy_switch_book | small | +2.27% | 4 | -5.07% | 0 |
-| strategy_switch_v12 | main | +2.34% | 4 | +7.69% | 0 |
-| strategy_switch_v13 | main | +2.35% | 2 | +10.42% | 0 |
-| strategy_switch_v13 | small | +2.35% | 2 | +10.42% | 0 |
-| strategy_switch_v2 | main | +2.28% | 4 | -5.07% | 0 |
-| strategy_switch_v2 | small | +2.28% | 4 | -5.07% | 0 |
-| strategy_switch_v5 | main | +2.32% | 4 | -5.07% | 0 |
-| strategy_switch_v7 | main | +2.39% | 4 | -5.07% | 0 |
+| smallcap_fade_short_book | small | +5.96% | 2 | +8.44% | 0 |
+| strategy_switch_book | main | +2.27% | 6 | -4.47% | 0 |
+| strategy_switch_book | small | +2.27% | 6 | -4.47% | 0 |
+| strategy_switch_v12 | main | +2.34% | 6 | +1.84% | 0 |
+| strategy_switch_v13 | main | +2.35% | 4 | +3.27% | 0 |
+| strategy_switch_v13 | small | +2.35% | 4 | +3.27% | 0 |
+| strategy_switch_v2 | main | +2.28% | 6 | -4.47% | 0 |
+| strategy_switch_v2 | small | +2.28% | 6 | -4.47% | 0 |
+| strategy_switch_v5 | main | +2.32% | 6 | -3.66% | 0 |
+| strategy_switch_v7 | main | +2.39% | 6 | -4.47% | 0 |
 
 ## Shadow strategies (research near misses on live data, records only)
 
-As of 2026-12-10: 3 running, 6 waiting for data or code.
+As of 2026-12-11: 3 running, 6 waiting for data or code.
 
 | Strategy | Tier | Side | Forward trades | Net/trade | Wins | Backtest | Open | New tonight |
 |---|---|---|---|---|---|---|---|---|
@@ -184,13 +183,13 @@ Week ['2026-11-30', '2026-12-04'].
 - Moves with no news: 0.727074
 - Themes: commissioning, endpoint, threat, proceeds, resumes, surge
 
-Nightly (2026-12-09): 46 new signals, 0 closed, 186 open, 0 closed in total.
+Nightly (2026-12-10): 37 new signals, 7 closed, 226 open, 7 closed in total.
 
 Ideas sent to the research loop so far: 4.
 
 ## Strategy switcher (forward test, records only)
 
-Signals from the 2026-12-10 close. Conditions: VIX 20-30, S&P trend down, movers hot (older research table).
+Signals from the 2026-12-10 close. Conditions: VIX 20-30, S&P trend down, movers normal.
 
 Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result, 5 open at most): £2,021 on £2,000 paid in, +21 since 4 Dec, 5 of 5 slots in use.
 
@@ -198,7 +197,7 @@ Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result,
 
 Full record (every pick, no cap): started with 27 positions; 26 open, 9 closed at +2.17% a trade (6 wins); picks made live: 8, closed 0 at -.
 
-Picks for the next open: ASIX buy from new_low_capitulation_long small (expected +1.24%); DAKT buy from new_low_capitulation_long small (expected +1.24%); FG buy from new_low_capitulation_long small (expected +1.24%).
+Picks for the next open: MATW buy from gap_hold_long small (expected +3.74%); ASIX buy from new_low_capitulation_long small (expected +3.39%); DAKT buy from new_low_capitulation_long small (expected +3.39%).
 
 | Stock | Side | Strategy | Entered | Open result | Sessions left | Account |
 |---|---|---|---|---|---|---|
@@ -229,13 +228,13 @@ Picks for the next open: ASIX buy from new_low_capitulation_long small (expected
 | YEXT | buy | insider_buyback_book_long main | 2026-12-01 | -1.83% | 32 |  |
 | JJSF | buy | first_new_high_long small | 2026-11-19 | -7.92% | 45 |  |
 
-Not computed by the bot yet: crash_odds_short main (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short small (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)); crash_odds_short small (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short main (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)).
+Not computed by the bot yet: crash_odds_short main (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); crash_odds_short small (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short small (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)); ext_volume_gap_fade_short main (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)).
 
 Closed so far by strategy: crash_odds_short 3 at +18.19%; deadcat_short 2 at +2.17%; ext_volume_gap_fade_short 1 at +15.14%; first_new_high_long 1 at +22.19%; gap_hold_long 1 at +9.18%; reverse_split_short 1 at -85.88%.
 
 ## News-type tracker (how stocks move after each kind of news; descriptive)
 
-195,999 stock-days with news since 2026-04-29, excess over SPY. Full tables: analysis/news_tracker.md.
+196,000 stock-days with news since 2026-04-29, excess over SPY. Full tables: analysis/news_tracker.md.
 
 | Tag | Events | Gap at open | First day | Next day | 5 days |
 |---|---|---|---|---|---|
@@ -248,8 +247,8 @@ Closed so far by strategy: crash_odds_short 3 at +18.19%; deadcat_short 2 at +2.
 | fda/clinical | 5615 | +0.07% | -0.28% | -0.24% | -0.97% |
 | guidance up | 5555 | +0.31% | +0.39% | -0.07% | -0.19% |
 | offering | 3927 | -1.11% | -1.37% | -0.60% | -1.66% |
-| legal | 3725 | -0.15% | -0.21% | +0.04% | -0.02% |
-| buyback/dividend | 3721 | +0.33% | +0.28% | -0.01% | -0.36% |
+| legal | 3726 | -0.15% | -0.21% | +0.04% | -0.02% |
+| buyback/dividend | 3721 | +0.33% | +0.28% | -0.01% | -0.35% |
 | analyst down | 3550 | -0.84% | -0.81% | -0.05% | +0.07% |
 
 Biggest differences within a type (30+ events, shrunk toward the type average):

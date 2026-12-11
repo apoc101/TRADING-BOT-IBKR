@@ -2,7 +2,7 @@
 
 Descriptive only: the news history starts 29 Apr 2026, inside the research loop's locked holdout. Excess = move minus SPY over the same window. 'shrunk' pulls each cell toward its tag's average (empirical Bayes); moves are capped at +/-50% in averages; cells under 30 events are never called out. A standout goes to the research loop as a pre-stated idea, not into a rule.
 
-195,999 stock-days with news since 2026-04-29.
+196,000 stock-days with news since 2026-04-29.
 
 ## By news type (excess over SPY)
 
@@ -17,13 +17,13 @@ Descriptive only: the news history starts 29 Apr 2026, inside the research loop'
 | fda/clinical | 5,615 | 1,735 | +0.07% | -0.28% | -0.24% | -0.97% | 45% |
 | guidance up | 5,555 | 1,953 | +0.31% | +0.39% | -0.07% | -0.19% | 50% |
 | offering | 3,927 | 1,923 | -1.11% | -1.37% | -0.60% | -1.66% | 43% |
-| legal | 3,725 | 1,237 | -0.15% | -0.21% | +0.04% | -0.02% | 48% |
-| buyback/dividend | 3,721 | 1,683 | +0.33% | +0.28% | -0.01% | -0.36% | 46% |
+| legal | 3,726 | 1,237 | -0.15% | -0.21% | +0.04% | -0.02% | 48% |
+| buyback/dividend | 3,721 | 1,683 | +0.33% | +0.28% | -0.01% | -0.35% | 46% |
 | analyst down | 3,550 | 1,661 | -0.84% | -0.81% | -0.05% | +0.07% | 51% |
-| insider/stake | 2,386 | 1,473 | +0.23% | +0.38% | -0.17% | -1.05% | 40% |
+| insider/stake | 2,386 | 1,473 | +0.23% | +0.38% | -0.16% | -1.05% | 40% |
 | reverse split | 1,746 | 618 | -0.93% | -1.38% | -0.80% | -3.37% | 37% |
 | crypto/treasury | 868 | 271 | +0.14% | -0.08% | +0.07% | -1.66% | 40% |
-| listing/compliance | 468 | 337 | -0.10% | -1.77% | -0.88% | -3.18% | 41% |
+| listing/compliance | 468 | 337 | -0.12% | -1.77% | -0.82% | -3.18% | 41% |
 | guidance down | 133 | 114 | -1.17% | -1.38% | -0.07% | -0.23% | 48% |
 
 ## Which stocks move most (cells with 30+ events, furthest from their tag's average after shrinkage)
