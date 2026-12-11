@@ -283,6 +283,52 @@ def push_history(url: str, token: str, payload: dict) -> int:
         return r.status
 
 
+def tape_pending(rec_root: Path | None, sent: dict) -> list[Path]:
+    """Per-stock minute files (orderflow/dash/tape/<date>.json, behind the ticker panel's chart) that are new or
+    changed since they were last pushed, oldest first."""
+    if rec_root is None:
+        return []
+    out = []
+    for f in sorted((rec_root / "dash" / "tape").glob("20??-??-??.json")):
+        try:
+            if sent.get(f.name) != f.stat().st_mtime_ns:
+                out.append(f)
+        except OSError:
+            pass
+    return out
+
+
+def tape_sent(rec_root: Path | None) -> dict:
+    try:
+        return json.loads((rec_root / "dash" / "tape" / "pushed.json").read_text())
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def push_tape(url: str, token: str, f: Path) -> int:
+    req = urllib.request.Request(url.rstrip("/") + "/api/push/tape?date=" + f.stem, data=f.read_bytes(), method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                                          "User-Agent": "tradebot-ibkr-watch"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.status
+
+
+def push_tapes(url: str, token: str, rec_root: Path | None, sent: dict, limit: int = 5, send=push_tape) -> int:
+    """Push up to `limit` pending days and remember them (in the file when it can be written, else in memory)."""
+    n = 0
+    for f in tape_pending(rec_root, sent)[:limit]:
+        m = f.stat().st_mtime_ns
+        send(url, token, f)
+        sent[f.name] = m
+        n += 1
+    if n:
+        try:
+            (rec_root / "dash" / "tape" / "pushed.json").write_text(json.dumps(sent))
+        except OSError:
+            pass
+    return n
+
+
 def connect(ib, host: str, port: int, client_id: int) -> str:
     if port in LIVE_PORTS:
         raise IBKRRefused(f"port {port} is a LIVE port; the watcher is paper only")
@@ -310,6 +356,7 @@ def main() -> int:
         return 2
     ib, account, last_key, last_push, last_sync = IB(), None, None, 0.0, 0.0
     hist_files, hist_stamp, hist_checked = history_files(rec_root, state.parent), None, 0.0
+    sent_tapes = tape_sent(rec_root)
     while True:
         try:
             if not ib.isConnected():
@@ -339,6 +386,12 @@ def main() -> int:
                         hist_stamp = stamp
                     except Exception as e:  # noqa: BLE001 - never let the history push disturb the live view
                         print(f"history push failed: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+                try:
+                    k = push_tapes(url, token, rec_root, sent_tapes)
+                    if k:
+                        print(f"{now:%H:%M:%S} pushed {k} chart day(s)", flush=True)
+                except Exception as e:  # noqa: BLE001
+                    print(f"chart push failed: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
         except IBKRRefused as e:
             print(f"refused: {e}", file=sys.stderr, flush=True)
             return 1

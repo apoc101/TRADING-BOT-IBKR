@@ -45,6 +45,28 @@ export default {
       if (!body) return json({ error: "no data yet" }, 404);
       return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
     }
+    // Ticker panel chart: one recorded day of per-stock minute series (price, volume, pressure). Stored and served
+    // as text without parsing (about 2 MB a day), kept 120 days.
+    if (url.pathname === "/api/push/tape" && req.method === "POST") {
+      if (!env.IBKR_PUSH_TOKEN) return json({ error: "IBKR_PUSH_TOKEN not set" }, 503);
+      const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
+      if (!m || !same(await hmac("push", m[1]), await hmac("push", env.IBKR_PUSH_TOKEN))) return json({ error: "bad token" }, 403);
+      const date = url.searchParams.get("date") || "";
+      if (!/^20\d\d-\d\d-\d\d$/.test(date)) return json({ error: "date" }, 400);
+      const body = await req.text();
+      if (body.length > 15000000) return json({ error: "too big" }, 413);
+      if (!body.startsWith('{"date":"' + date + '"')) return json({ error: "not a tape day" }, 400);
+      await env.DATA.put("tape:" + date, body, { expirationTtl: 120 * 86400 });
+      return json({ ok: true });
+    }
+    if (url.pathname === "/api/tape" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      const date = url.searchParams.get("date") || "";
+      if (!/^20\d\d-\d\d-\d\d$/.test(date)) return json({ error: "date" }, 400);
+      const body = await env.DATA.get("tape:" + date, "stream");
+      if (!body) return json({ error: "no chart data for this day" }, 404);
+      return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "private, max-age=3600", ...SECURITY } });
+    }
     // The kill switch (docs/overseer.md): starts the "Bot control" workflow, which writes the halt file every bot reads.
     if (url.pathname === "/api/control" && req.method === "POST") {
       if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);

@@ -245,6 +245,17 @@ a[data-tk] { color: inherit; text-decoration: underline dotted; text-underline-o
 #tkpanel .tkfacts span { color: var(--ink-3); }
 #tkpanel .tkfacts p { margin: 0; }
 #tkpanel iframe { flex: 1 1 auto; min-height: 520px; width: 100%; border: var(--bw) solid var(--line); border-radius: var(--radius); background: #fff; }
+#tkchart { display: flex; flex-direction: column; gap: 8px; }
+#tkchart .tch { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+#tkchart h3 { margin: 0; font-size: 1rem; }
+#tkchart .plot { position: relative; border: var(--bw) solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 6px 0 2px; }
+#tkchart svg { display: block; width: 100%; height: auto; font: 11px var(--f-num); }
+#tkchart svg text { fill: var(--ink-3); } #tkchart svg .ttl { fill: var(--ink-2); font: 600 11.5px var(--f-body); }
+#tkchart .tip { position: absolute; top: 8px; pointer-events: none; background: var(--sunk); border: var(--bw) solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 12.5px; line-height: 1.45; white-space: nowrap; z-index: 2; }
+#tkchart .tip b { font-family: var(--f-num); }
+#tkchart .lg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); }
+#tkchart .lg i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.sit td .meter { width: 90px; display: inline-block; vertical-align: middle; margin-right: 6px; } .sit td .meter i { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-pill); }
 @media (max-width: 560px) { #tkpanel .tkfacts > div { grid-template-columns: 1fr; gap: 2px; } }
 .hist { display: flex; flex-direction: column; margin-top: .5rem; }
 .hist details { border-bottom: var(--bw) solid var(--line-2); }
@@ -1342,10 +1353,84 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
         ${news.length ? `<div><span>News while recorded</span><p>${news.map((nw) => `<small class="botc">${esc(nw.label || "news")}</small> ${esc(nw.title || "")}`).join("<br>")}</p></div>` : ""}
         ${fin.length ? `<div><span>Research it fed</span><p>${fin.map((f) => `${esc(f.title || f.id)} <small class="muted">(${esc((STATUS[f.status] || [f.status])[0])})</small>`).join("<br>")}</p></div>` : ""}
       </div>
+      <div id="tkchart"></div>
       <iframe src="${url}" title="${esc(sym)} in the news crawler" loading="lazy" referrerpolicy="no-referrer"></iframe>
       <span class="note">The chart and news below are the news crawler's own page. If it shows a sign-in or stays blank, use "Open in the crawler".</span></div>`;
     document.body.appendChild(el);
-    el.addEventListener("click", (e) => { if (e.target === el || e.target.id === "tkclose") closeTicker(); });
+    el.addEventListener("click", (e) => { if (e.target === el || e.target.id === "tkclose") closeTicker(); const c = e.target.closest && e.target.closest("button[data-tape]"); if (c) drawTape(sym, c.dataset.tape, rows.map((r) => r.date)); });
+    if (rows.length) drawTape(sym, rows[rows.length - 1].date, rows.map((r) => r.date));
+  }
+  // ---------- order-flow chart in the ticker panel: one recorded day, price / pressure / volume on one time axis ----------
+  const tapeCache = {};
+  async function loadTape(date) {
+    if (window.DASH_DATA) return (window.DASH_DATA.tape || {})[date] || null;
+    if (tapeCache[date]) return tapeCache[date];
+    const r = await fetch("api/tape?date=" + date, { credentials: "same-origin" });
+    if (!r.ok) return null;
+    return (tapeCache[date] = await r.json());
+  }
+  async function drawTape(sym, date, dates) {
+    const box = document.getElementById("tkchart"); if (!box) return;
+    const chips = dates.slice(-8).map((x) => `<button class="chip" type="button" data-tape="${x}" aria-pressed="${x === date}">${day(x, { weekday: "short", day: "numeric", month: "short" })}</button>`).join("");
+    const head = `<div class="tch"><h3>Order flow on the day</h3><div class="chips" role="group" aria-label="Recorded day">${chips}</div></div>`;
+    box.innerHTML = head + `<p class="empty">Loading the recording…</p>`;
+    let tp = null; try { tp = await loadTape(date); } catch (e) { tp = null; }
+    if (!document.getElementById("tkchart")) return;
+    const a = tp && tp.syms && tp.syms[sym];
+    if (!a || a.t.length < 2) { box.innerHTML = head + `<p class="empty">No minute-by-minute recording to chart for this day yet. Charts are built overnight after each session, from the 14 December build onward.</p>`; return; }
+    // 5-minute bins: last price, summed volume, mean pressure
+    // pressure: the order-flow imbalance where the recording has it for most minutes, else the lean of the quoted sizes
+    const useO = a.o && a.o.filter((x) => x != null).length > a.t.length / 2, src = useO ? a.o : a.i, sc = useO ? 10 : 100;
+    const B = 5, bins = new Map();
+    a.t.forEach((t, k) => { const b = Math.floor(t / B) * B; let x = bins.get(b); if (!x) bins.set(b, x = { t: b, p: null, v: 0, o: 0, on: 0, bs: 0, bn: 0, d: 0, dn: 0 });
+      x.p = a.p[k]; if (a.v && a.v[k] != null) x.v += a.v[k]; if (src && src[k] != null) { x.o += src[k] / sc; x.on++; }
+      if (a.b && a.b[k] != null) { x.bs += a.b[k]; x.bn++; } if (a.d && a.d[k] != null) { x.d += a.d[k]; x.dn++; } });
+    const bs = [...bins.values()].sort((x, y) => x.t - y.t); bs.forEach((x) => { x.o = x.on ? x.o / x.on : null; });
+    const W = Math.max(320, Math.min(940, box.clientWidth || 900)), L = 8, R = 54, pw = W - L - R;
+    const t0 = Math.min(bs[0].t, 330), t1 = Math.max(bs[bs.length - 1].t + B, 720), X = (t) => L + pw * (t - t0) / (t1 - t0);
+    const P = { y: 22, h: 170 }, O = { y: 226, h: 70 }, V = { y: 330, h: 52 }, H = 404;
+    const pmin = Math.min(...a.p), pmax = Math.max(...a.p), pad = (pmax - pmin) * 0.06 || pmax * 0.01, Yp = (v) => P.y + P.h * (1 - (v - (pmin - pad)) / (pmax - pmin + 2 * pad));
+    const os = bs.map((x) => Math.abs(x.o || 0)).sort((x, y) => x - y), omax = os[Math.floor(os.length * 0.95)] || os[os.length - 1] || 1;
+    const vmax = Math.max(...bs.map((x) => x.v), 1), bw = Math.max(1, pw * B / (t1 - t0) - 1);
+    const hm = (t) => { const m = 240 + t; return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+    const uk = (t) => hm(t + 300), dp = pmax < 5 ? 3 : 2, money = (v) => "$" + Number(v).toFixed(dp);
+    const vfmt = (v) => v >= 1e6 ? (v / 1e6).toFixed(1) + "m" : v >= 1e3 ? Math.round(v / 1e3) + "k" : String(Math.round(v));
+    const line = a.t.map((t, k) => (k ? "L" : "M") + X(t + 0.5).toFixed(1) + " " + Yp(a.p[k]).toFixed(1)).join("");
+    const ticks = []; for (let t = Math.ceil(t0 / 120) * 120; t <= t1; t += 120) ticks.push(t);
+    const priceAt = (t) => { let k = 0; while (k < a.t.length - 1 && a.t[k + 1] <= t) k++; return a.p[k]; };
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(sym)} price, buying and selling pressure and volume on ${date}">
+      ${(a.hot || []).map(([x, y]) => `<rect x="${X(Math.max(x, t0)).toFixed(1)}" y="${P.y}" width="${Math.max(1, X(Math.min(y, t1)) - X(Math.max(x, t0))).toFixed(1)}" height="${P.h}" fill="var(--accent-bg)"/>`).join("")}
+      ${[330, 720].map((t) => `<line x1="${X(t)}" x2="${X(t)}" y1="${P.y}" y2="${V.y + V.h}" stroke="var(--line)" stroke-dasharray="3 4"/>`).join("")}
+      ${[pmax, (pmax + pmin) / 2, pmin].map((v) => `<line x1="${L}" x2="${L + pw}" y1="${Yp(v).toFixed(1)}" y2="${Yp(v).toFixed(1)}" stroke="var(--line-2)"/><text x="${L + pw + 6}" y="${(Yp(v) + 4).toFixed(1)}">${money(v)}</text>`).join("")}
+      <text class="ttl" x="${L}" y="14">Price</text><text x="${X(330) + 4}" y="${P.y + 11}">open</text><text x="${X(720) + 4}" y="${P.y + 11}">close</text>
+      <path d="${line}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+      ${(a.halts || []).map((t) => `<path d="M${X(t).toFixed(1)} ${P.y + P.h} l-5 -9 h10 z" fill="var(--warn)" stroke="var(--panel)" stroke-width="1"/>`).join("")}
+      ${(a.news || []).map(([t]) => `<circle cx="${X(Math.min(Math.max(t, t0), t1)).toFixed(1)}" cy="${Yp(priceAt(t)).toFixed(1)}" r="5" fill="var(--accent-2)" stroke="var(--panel)" stroke-width="2"/>`).join("")}
+      <text class="ttl" x="${L}" y="${O.y - 8}">Buying and selling pressure</text><text x="${L + pw + 6}" y="${O.y + 10}">buyers</text><text x="${L + pw + 6}" y="${O.y + O.h}">sellers</text>
+      <line x1="${L}" x2="${L + pw}" y1="${O.y + O.h / 2}" y2="${O.y + O.h / 2}" stroke="var(--line)"/>
+      ${bs.map((x) => { if (x.o == null) return ""; const hgt = Math.min(1, Math.abs(x.o) / omax) * O.h / 2; return hgt < 0.5 ? "" : `<rect x="${X(x.t).toFixed(1)}" y="${(x.o > 0 ? O.y + O.h / 2 - hgt : O.y + O.h / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" fill="var(--${x.o > 0 ? "up" : "down"})"/>`; }).join("")}
+      <text class="ttl" x="${L}" y="${V.y - 8}">Shares traded</text><text x="${L + pw + 6}" y="${V.y + 10}">${vfmt(vmax)}</text>
+      ${bs.map((x) => { const hgt = x.v / vmax * V.h; return hgt < 0.5 ? "" : `<rect x="${X(x.t).toFixed(1)}" y="${(V.y + V.h - hgt).toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" fill="var(--ink-3)"/>`; }).join("")}
+      <line x1="${L}" x2="${L + pw}" y1="${V.y + V.h}" y2="${V.y + V.h}" stroke="var(--line)"/>
+      ${ticks.map((t) => `<text x="${X(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${uk(t)}</text>`).join("")}
+      <line id="tcx" y1="${P.y}" y2="${V.y + V.h}" stroke="var(--ink-3)" stroke-width="1" visibility="hidden"/>
+      <rect id="thit" x="${L}" y="${P.y}" width="${pw}" height="${V.y + V.h - P.y}" fill="transparent"/></svg>`;
+    const half = []; for (let t = Math.floor(bs[0].t / 30) * 30; t < bs[bs.length - 1].t + B; t += 30) { const g = bs.filter((x) => x.t >= t && x.t < t + 30); if (!g.length) continue; const oo = g.filter((x) => x.o != null);
+      half.push({ t, p: g[g.length - 1].p, first: g[0].p, v: g.reduce((q, x) => q + x.v, 0), o: oo.length ? oo.reduce((q, x) => q + x.o, 0) / oo.length : null }); }
+    const lean = (o) => o == null ? "–" : Math.abs(o) < omax * 0.15 ? "balanced" : o > 0 ? "buyers" : "sellers";
+    box.innerHTML = head + `<div class="plot">${svg}<div class="tip" hidden></div></div>
+      <div class="lg"><span><i style="background:var(--ink);height:2px;vertical-align:3px"></i>Price (mid of bid and ask)</span><span><i style="background:var(--accent-bg);border:1px solid var(--line)"></i>Level 2 book recorded</span><span><i style="background:var(--accent-2);width:10px;border-radius:50%"></i>News</span><span><i style="background:var(--warn);width:10px;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Halt</span><span><i style="background:var(--up)"></i>Buyers pressing</span><span><i style="background:var(--down)"></i>Sellers pressing</span></div>
+      <details><summary class="muted" style="cursor:pointer;font-size:12.5px">Figures by half hour</summary><div class="tw"><table><thead><tr><th>UK time</th><th>Price</th><th>Change</th><th>Shares</th><th>Pressure</th></tr></thead><tbody>${half.map((x) => `<tr><td class="num">${uk(x.t)}</td><td class="num">${money(x.p)}</td><td class="num ${cls(x.p - x.first)}">${pct(100 * (x.p / x.first - 1), 1)}</td><td class="num">${vfmt(x.v)}</td><td>${lean(x.o)}</td></tr>`).join("")}</tbody></table></div></details>
+      <span class="note">Times are UK. Each bar is 5 minutes. ${useO ? "Pressure is the order-flow imbalance at the best bid and ask: green when buyers add or lift more than sellers, red the other way" : "Pressure is the lean of the sizes quoted at the best bid and ask: green when more is bid than offered, red the other way"}, scaled to this day's own range. ${a.hot ? "" : "This stock had quotes only on this day, with no Level 2 book or trade-by-trade record."}</span>`;
+    const hit = box.querySelector("#thit"), cx = box.querySelector("#tcx"), tip = box.querySelector(".tip"), sv = box.querySelector("svg");
+    const move = (e) => { const r = sv.getBoundingClientRect(), px = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) * W / r.width, t = t0 + (px - L) / pw * (t1 - t0);
+      let x = bs[0]; for (const q of bs) if (Math.abs(q.t + B / 2 - t) < Math.abs(x.t + B / 2 - t)) x = q;
+      const xx = X(x.t + B / 2); cx.setAttribute("x1", xx); cx.setAttribute("x2", xx); cx.setAttribute("visibility", "visible");
+      const nw = (a.news || []).filter(([m]) => m >= x.t - 5 && m < x.t + 10), inHot = (a.hot || []).find(([p, q]) => x.t >= p && x.t < q), hl = (a.halts || []).some((m) => m >= x.t && m < x.t + B);
+      tip.innerHTML = `<b>${uk(x.t)} UK</b> <span class="muted">(${hm(x.t)} New York)</span><br>Price <b>${money(x.p)}</b><br>Shares <b>${vfmt(x.v)}</b><br>Pressure <b>${lean(x.o)}</b>${x.bn ? `<br>Trades at the ask <b>${Math.round(x.bs / x.bn)}%</b>` : ""}${x.dn ? `<br>Book lean <b>${x.d / x.dn > 10 ? "bids heavier" : x.d / x.dn < -10 ? "asks heavier" : "even"}</b>` : ""}${inHot ? `<br><span class="muted">Level 2: ${esc((SLOT[inHot[2]] || inHot[2]).toLowerCase())}</span>` : ""}${hl ? `<br><span class="warn">Halt</span>` : ""}${nw.map(([, l, ti]) => `<br><small class="botc">${esc(l)}</small> ${esc(String(ti).slice(0, 48))}`).join("")}`;
+      tip.hidden = false; const fx = xx * r.width / W; tip.style.left = fx > r.width / 2 ? "" : fx + 12 + "px"; tip.style.right = fx > r.width / 2 ? r.width - fx + 12 + "px" : ""; };
+    hit.addEventListener("mousemove", move); hit.addEventListener("touchstart", move, { passive: true }); hit.addEventListener("touchmove", move, { passive: true });
+    hit.addEventListener("mouseleave", () => { tip.hidden = true; cx.setAttribute("visibility", "hidden"); });
   }
   function closeTicker() { const el = document.getElementById("tkpanel"); if (el) el.remove(); }
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-tk]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); openTicker(a.dataset.tk); }, true);
@@ -1392,6 +1477,15 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
         <div class="card kpi"><span class="lbl">Level 2 time by situation</span><b style="font-size:1rem">${slotAll ? Object.entries(slotTot).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${esc(SLOT[k] || k)} ${Math.round(100 * v / slotAll)}%`).join(" · ") : "–"}</b><small>${mins(slotAll)} of book recorded</small></div>
         <div class="card kpi"><span class="lbl">Findings in this period</span><b>${finSel.length}</b><small>${finSel.filter((f) => ["passed", "watch"].includes(f.status)).length} holding up · ${finSel.filter((f) => f.status === "failed").length} failed</small></div>
       </section>
+      <h3 style="margin:1rem 0 .4rem">Situations covered</h3>
+      ${(() => { const all = stocks.flatMap((x) => x.rs); const has = (r, t) => (r.why || []).some((w) => tagOf(w) === t);
+        const S = [["News catalyst", (r) => has(r, "news") || (r.news || []).length, ["catalyst"]], ["Pre-market gap", (r) => has(r, "gap"), ["catalyst"]],
+                   ["Mover with no news or gap", (r) => !has(r, "news") && !has(r, "gap") && !(r.news || []).length && (has(r, "scanner") || (r.hot || {}).nonews), ["nonews"]],
+                   ["Halted", (r) => r.halts || has(r, "halt"), ["flex:halt"]], ["Switcher pick", (r) => has(r, "switcher"), ["flex:switcher"]]];
+        const GOAL = 100;
+        return `<div class="tw"><table class="sit"><thead><tr><th>Situation</th><th>Stock-days recorded</th><th>With Level 2</th><th>Level 2 time</th><th>Average move</th><th>Rose</th></tr></thead><tbody>${S.map(([l, f]) => { const g = all.filter(f), h = g.filter((r) => r.hot), mv = g.filter((r) => r.move != null), avg = mv.length ? mv.reduce((q, r) => q + r.move, 0) / mv.length : null;
+          return `<tr><td>${l}</td><td class="num">${g.length}</td><td class="num"><span class="meter" title="${h.length} of about ${GOAL}"><i style="width:${Math.min(100, 100 * h.length / GOAL)}%"></i></span>${h.length}</td><td class="num">${mins(h.reduce((q, r) => q + Object.values(r.hot).reduce((p, v) => p + v, 0), 0))}</td><td class="num ${cls(avg)}">${avg != null ? pct(avg, 1) : "–"}</td><td class="num">${mv.length ? Math.round(100 * mv.filter((r) => r.move > 0).length / mv.length) + "%" : "–"}</td></tr>`; }).join("")}</tbody></table></div>
+        <span class="note">A stock-day is one stock on one session, and it can count under more than one situation. The bar fills at about ${GOAL} stock-days with Level 2, a rough guide to when a situation has enough book recordings to judge a pattern, not a research gate. Moves are regular-hours moves on the day and describe what was recorded, not a strategy result.</span>`; })()}
       <h3 style="margin:1rem 0 .4rem">What was learned</h3>
       ${finSel.length ? `<div class="log">${finSel.slice(0, ui.hm === "fin" ? 200 : 12).map((f) => { const [l, c] = STATUS[f.status] || [cap(f.status || "note"), "idle"]; return `<div><span style="flex:none;width:92px" class="muted num">${f.date ? day(f.date, { day: "numeric", month: "short" }) : ""}</span><span style="flex:none;width:96px"><span class="pill ${c}" style="padding:2px 8px;font-size:12px">${esc(l)}</span></span><p><b>${esc(f.title || f.id || "")}</b>${f.effect ? ` · ${esc(f.effect)}` : ""}<br><span class="muted">${f.n != null ? Number(f.n).toLocaleString("en-GB") + " stock-sessions" : ""}${(f.sessions || []).length ? ` · ${f.sessions.length} session${f.sessions.length === 1 ? "" : "s"}` : ""}${f.source ? " · " + (f.source === "backfill" ? "past data" : "live recordings") : ""}${f.note ? " · " + esc(f.note) : ""}</span></p></div>`; }).join("")}</div>
         ${finSel.length > 12 && ui.hm !== "fin" ? `<button class="chip" type="button" data-set="hm:fin" style="margin-top:.4rem;align-self:flex-start">Show all ${finSel.length}</button>` : ""}`

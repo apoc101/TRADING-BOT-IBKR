@@ -175,6 +175,7 @@ def export(root: Path | str) -> dict:
     try:                                   # tracking history for the dashboard's Server page (history.py)
         from tradebot.orderflow import history
         n["history"] = history.export(root)
+        n["tape"] = history.export_tape(root)
     except Exception as e:
         n["history_error"] = f"{type(e).__name__}: {e}"[:200]
     return n
