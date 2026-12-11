@@ -1,46 +1,46 @@
 ## News lab: what prices did after each kind of news
 
-13423 of 14912 stored signals measured over 6 day(s) from 2026-12-03; 5486 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+15799 of 16313 stored signals measured over 7 day(s) from 2026-12-03; 6669 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
-| news | 2000 | -0.12% | -0.07% (1473) | n/a% (0) | 46% | 0.28% | yes |
-| other news | 432 | -0.11% | -0.02% (309) | -2.31% (4) | 46% | 0.28% | yes |
-| insider sell | 342 | -0.28% | -0.68% (256) | +2.80% (1) | 43% | 0.28% | yes |
-| sec 8k | 253 | +0.03% | +0.05% (200) | n/a% (0) | 48% | 0.28% | yes |
-| legal | 94 | +0.21% | +0.16% (72) | -6.88% (2) | 44% | 0.28% | yes |
-| 8 k 8.01 | 90 | +0.08% | -0.39% (67) | n/a% (0) | 46% | 0.27% | yes |
-| 8 k 5.02 | 86 | -0.18% | +0.05% (71) | n/a% (0) | 46% | 0.28% | yes |
-| 8 k 7.01 | 86 | +0.00% | +0.22% (71) | n/a% (0) | 49% | 0.28% | yes |
-| sec 6k | 65 | +0.04% | +0.11% (42) | n/a% (0) | 52% | 0.27% | yes |
-| product launch | 61 | -0.66% | -0.72% (45) | n/a% (0) | 40% | 0.28% | yes |
-| dividend | 58 | +0.01% | -0.38% (41) | n/a% (0) | 51% | 0.28% | yes |
-| insider buy | 37 | -0.17% | -1.30% (25) | n/a% (0) | 28% | 0.28% | no |
-| expansion | 32 | -0.14% | -0.52% (23) | n/a% (0) | 52% | 0.28% | no |
-| merger acquisition | 32 | -0.09% | +0.53% (27) | n/a% (0) | 59% | 0.29% | no |
-| 8 k 1.01 | 31 | -0.98% | -1.74% (27) | n/a% (0) | 37% | 0.28% | no |
+| news | 2510 | -0.18% | -0.24% (2000) | -0.63% (114) | 46% | 0.28% | yes |
+| other news | 495 | -0.14% | -0.22% (432) | +2.31% (38) | 44% | 0.28% | yes |
+| insider sell | 413 | -0.33% | -0.73% (342) | -2.02% (39) | 43% | 0.28% | yes |
+| sec 8k | 314 | -0.11% | +0.09% (253) | -0.37% (17) | 49% | 0.28% | yes |
+| legal | 115 | +0.05% | +0.07% (94) | -2.78% (17) | 44% | 0.28% | yes |
+| 8 k 5.02 | 111 | -0.42% | +0.01% (86) | -3.50% (7) | 46% | 0.28% | yes |
+| 8 k 8.01 | 103 | +0.15% | -0.26% (90) | +1.02% (10) | 49% | 0.27% | yes |
+| 8 k 7.01 | 101 | +0.00% | +0.11% (86) | +2.92% (1) | 46% | 0.28% | yes |
+| sec 6k | 94 | +0.01% | +0.34% (65) | n/a% (0) | 54% | 0.28% | yes |
+| dividend | 84 | -0.12% | +0.16% (58) | -0.30% (12) | 57% | 0.28% | yes |
+| product launch | 69 | -0.69% | -0.60% (61) | n/a% (0) | 41% | 0.28% | yes |
+| insider buy | 53 | -0.39% | -1.39% (37) | -5.55% (4) | 30% | 0.28% | yes |
+| 8 k 1.01 | 38 | -0.69% | -1.17% (31) | +6.01% (2) | 45% | 0.28% | yes |
+| merger acquisition | 37 | -0.10% | +0.17% (32) | +3.35% (2) | 56% | 0.28% | yes |
+| offering | 35 | -0.81% | -1.74% (28) | n/a% (0) | 39% | 0.27% | no |
 
 **Every stock the crawler covers**
 
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
-| news | 3653 | -0.28% | -0.06% (2827) | n/a% (0) | 47% | 0.47% | yes |
-| other news | 1097 | -0.13% | +0.32% (836) | -1.78% (49) | 47% | 0.76% | yes |
-| sec 8k | 784 | -0.61% | +24.39% (618) | -2.04% (2) | 46% | 1.19% | yes |
-| insider sell | 656 | -0.30% | -0.65% (525) | +1.78% (10) | 45% | 0.39% | yes |
-| sec 6k | 433 | -0.57% | +3.07% (342) | +2.39% (6) | 49% | 1.04% | yes |
-| mover 10% | 399 | +0.58% | +7.83% (304) | n/a% (0) | 36% | 1.59% | yes |
-| mover 25% | 263 | +1.22% | +10.40% (212) | +1.08% (25) | 32% | 1.51% | yes |
-| 8 k 7.01 | 249 | -1.04% | +89.31% (195) | +3.28% (1) | 43% | 1.24% | yes |
-| legal | 237 | -0.47% | -1.30% (192) | -2.33% (10) | 41% | 0.67% | yes |
-| 8 k 8.01 | 232 | -1.07% | +1.28% (180) | n/a% (0) | 45% | 0.81% | yes |
-| insider buy | 220 | -0.23% | -0.67% (172) | +1.28% (4) | 42% | 0.56% | yes |
-| 8 k 5.02 | 204 | -1.47% | -2.26% (167) | +3.28% (1) | 42% | 0.83% | yes |
-| offering | 148 | -1.31% | -6.09% (111) | +4.77% (2) | 34% | 1.46% | yes |
-| volatility pause | 126 | +6.56% | -2.55% (98) | n/a% (0) | 39% | 0.68% | yes |
-| product launch | 120 | +1.21% | +0.31% (90) | n/a% (0) | 48% | 0.81% | yes |
+| news | 4491 | -0.36% | -0.26% (3653) | +3.02% (367) | 47% | 0.50% | yes |
+| other news | 1220 | -0.10% | +0.05% (1096) | -2.19% (199) | 46% | 0.76% | yes |
+| sec 8k | 927 | -0.61% | +19.25% (783) | +128.08% (110) | 46% | 1.14% | yes |
+| insider sell | 750 | -0.35% | -0.67% (656) | -0.95% (129) | 44% | 0.38% | yes |
+| mover 10% | 510 | +0.34% | +5.77% (398) | +20.77% (55) | 37% | 1.60% | yes |
+| sec 6k | 504 | -0.44% | +6.78% (433) | +2.50% (81) | 49% | 1.01% | yes |
+| mover 25% | 311 | +0.56% | +8.29% (263) | +13.46% (70) | 34% | 1.52% | yes |
+| 8 k 7.01 | 293 | -0.86% | +70.98% (248) | +767.44% (19) | 43% | 1.17% | yes |
+| legal | 279 | -0.42% | -1.25% (237) | -3.25% (60) | 41% | 0.69% | yes |
+| 8 k 8.01 | 274 | -0.41% | +0.41% (232) | -2.01% (24) | 46% | 0.82% | yes |
+| insider buy | 273 | -0.24% | -0.55% (219) | -0.05% (18) | 42% | 0.54% | yes |
+| 8 k 5.02 | 247 | -1.60% | -2.47% (204) | -4.31% (20) | 41% | 0.80% | yes |
+| offering | 176 | -1.81% | -4.22% (148) | -10.24% (17) | 40% | 1.43% | yes |
+| volatility pause | 146 | +5.22% | -0.01% (126) | -7.50% (31) | 44% | 0.68% | yes |
+| 8 k 1.01 | 142 | -0.17% | -0.66% (119) | +4.15% (10) | 44% | 1.27% | yes |
 
-By market mood (next day, against SPY): market up over 5 days +37.60% over 1963 events; market down over 5 days -1.03% over 8591 events.
+By market mood (next day, against SPY): market up over 5 days +37.60% over 1963 events; market down over 5 days -0.54% over 11452 events.
 
