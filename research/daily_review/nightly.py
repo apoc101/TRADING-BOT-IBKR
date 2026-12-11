@@ -29,6 +29,15 @@ import common as C
 LOOK_DAYS = 45          # calendar days of signals to keep re-marking (covers 20-day holds)
 LEDGER = C.OUT / "ledger" / "signals.jsonl"
 AUTOLAB_LEDGER = C.PF / "autolab" / "ledger"
+# Shared signals-of-the-day file the research loop publishes once per panel date (agreed 11 Dec 2026 after the
+# tape/research audit). When it exists the nightly reads it instead of re-running ~180 ideas' signal code and
+# only adds its own columns (news tags, borrow, drift). One JSON row per idea, stock and signal day with at
+# least: family, tier, sym, side, signal_date, price, status (new signal / open / closed today / closed),
+# net, days, entry_date. Missing file = compute here as before.
+SHARED_SIGNALS = C.PF / "autolab" / "signals"
+PROVISIONAL = ("Per-trade figures are PROVISIONAL: the shared price panel still lacks most stocks delisted since "
+               "late 2022, and short results were gated on borrow about 2.5x too cheap. The research loop is "
+               "fixing both (audit, 11 Dec 2026).")
 
 
 def _ideas():
@@ -50,6 +59,29 @@ def _ideas():
                        "since": s["since"], "near_miss": True, "why": s.get("why", "")}
             todo[k].setdefault("backtest_net", None)
     return todo, BY_NAME
+
+
+def _shared_rows(day: dt.date, todo: dict):
+    """Rows from the research loop's signals-of-the-day file, or None when it is missing for this day."""
+    f = SHARED_SIGNALS / f"{day}.jsonl"
+    if not f.exists():
+        return None
+    rows = []
+    for line in f.read_text().splitlines():
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        k = (r.get("family"), r.get("tier"))
+        if k not in todo or not r.get("sym") or r["sym"] in C.NEVER:
+            continue
+        rows.append({"family": k[0], "tier": k[1], "near_miss": bool(todo[k].get("near_miss")),
+                     "side": int(r.get("side", 0)), "signal_date": str(r["signal_date"])[:10], "sym": r["sym"],
+                     "price": r.get("price"), "params": json.dumps(r.get("params", todo[k]["params"])),
+                     "status": r.get("status"), "net": r.get("net"), "days": r.get("days", 0),
+                     "entry_date": r.get("entry_date")})
+    print(f"read {len(rows)} rows from {f}", flush=True)
+    return rows
 
 
 def _movers(day: dt.date) -> dict:
@@ -88,7 +120,12 @@ def main():
     lo = pd.Timestamp(day) - pd.Timedelta(days=LOOK_DAYS)
 
     rows, skipped = [], []
-    for s in todo.values():
+    shared = _shared_rows(day, todo)
+    if shared is not None:
+        rows, todo_loop = shared, {}
+    else:
+        todo_loop = todo
+    for s in todo_loop.values():
         fam = BY_NAME[s["family"]]
         if getattr(fam, "trades", None):
             skipped.append(s["family"])          # intraday families need 5-min data; scored by the loop itself
@@ -197,7 +234,10 @@ def main():
     out = [f"# Nightly strategy review: {day}", "",
            "The research loop's ideas applied to today's real prices and news. Records only, no orders. "
            "Net = after IBKR Tiered fees, slippage and (shorts) borrow, $500 trades, next-open entry. "
-           "* = near miss being watched.", "", f"Market: {mood}", ""]
+           "* = near miss being watched.", "", f"_{PROVISIONAL}_", "",
+           "Signals: " + ("research loop's shared signals-of-the-day file." if shared is not None
+                          else "computed here from the research loop's code (shared file not published yet)."),
+           "", f"Market: {mood}", ""]
 
     def table(sub, cols, title):
         nonlocal out
@@ -280,6 +320,7 @@ def main():
                                                                               "ibkr_fee_pct", "ibkr_shares"]]
         .to_dict("records") if len(df) else [],
         "live_closed_trades_total": int(len(closed)),
+        "provisional": True, "signals_source": "shared" if shared is not None else "computed",
     }
     js = rep / "latest.json"
     js.write_text(json.dumps(summary, indent=1, default=str))

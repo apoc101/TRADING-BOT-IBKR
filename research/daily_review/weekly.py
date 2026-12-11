@@ -366,7 +366,9 @@ def main():
          "Records only. Every stock that moved 10%+ in a day ($1+, $1m+ traded that day, no funds, no TJX). "
          "'Next day long net' = buy the next open, sell the next close, after IBKR Tiered fees and 0.15% slippage "
          "a side. History columns = the same bucket, all 10%+ up days 2020 to last week. "
-         "A one-week pattern is a lead for the research loop, not evidence.", ""]
+         "A one-week pattern is a lead for the research loop, not evidence.", "",
+         "_Research-loop per-trade figures quoted here are PROVISIONAL: the shared panel still lacks most stocks "
+         "delisted since late 2022, and shorts were gated on borrow about 2.5x too cheap (audit, 11 Dec 2026)._", ""]
     L += ["## Market mood", "",
           " | ".join(f"{k} {C.pct(v, 1)}" for k, v in idx.items() if np.isfinite(v)), "",
           f"Breadth: {breadth:.0%} of liquid stocks ($20m+/day) rose on the week. "
