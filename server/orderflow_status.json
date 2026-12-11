@@ -1,15 +1,15 @@
 {
- "time": "2026-12-11T15:09:13.638279+00:00",
+ "time": "2026-12-11T15:19:17.992517+00:00",
  "state": "recording",
  "day": "2026-12-11",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 57,
+ "streaming": 55,
  "hot": [
-  "YSXT",
   "XTLB",
-  "SFIX"
+  "SFIX",
+  "YSXT"
  ],
  "no_data": [],
  "last_tick_age_s": 0,
@@ -17,14 +17,11 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "GNLN"
+  "GNLN",
+  "XHG"
  ],
- "line_cap": 57,
+ "line_cap": 55,
  "depth_venues": {
-  "YSXT": [
-   "NASDAQ",
-   "IEX"
-  ],
   "XTLB": [
    "NASDAQ",
    "IEX"
@@ -32,28 +29,20 @@
   "SFIX": [
    "NASDAQ",
    "IEX"
+  ],
+  "YSXT": [
+   "NASDAQ",
+   "IEX"
   ]
  },
  "rows": {
-  "l1": 179071,
-  "trades": 202219,
-  "quotes": 155476,
-  "depth": 637849,
-  "events": 762
+  "l1": 207329,
+  "trades": 215262,
+  "quotes": 167446,
+  "depth": 724104,
+  "events": 792
  },
  "errors": [
-  {
-   "t": 1796995592,
-   "code": 2152,
-   "symbol": "YSXT",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1796995592,
-   "code": 2152,
-   "symbol": "XTLB",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1796995601,
    "code": 2152,
@@ -101,6 +90,18 @@
    "code": 2152,
    "symbol": "YSXT",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknow"
+  },
+  {
+   "t": 1797001891,
+   "code": 101,
+   "symbol": "GNLN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797001891,
+   "code": 101,
+   "symbol": "XHG",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
