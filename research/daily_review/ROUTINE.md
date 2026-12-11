@@ -79,8 +79,11 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    ideas.jsonl and add a "## Where last week's ideas went" table (queued / tested FAIL / near miss / pass).
    This is how James verifies the findings feed the system. W ideas sit inside the research loop's locked
    final year, so its normal gates can't judge them (audit, 11 Dec 2026). The loop is writing a pass rule
-   for forward-only ideas; once it exists, add a "route" column (gated / forward-only) and show each W idea's
-   forward-only progress (live trades so far, net/trade, how far from its pass rule).
+   for forward-only ideas: research/autolab/ROUTINE.md, section "Added 11 Dec 2026: audit fixes" (30+ closed
+   forward trades, +0.5%/trade net with real borrow and the recorded half-spread, t >= 2, beats matched random
+   stocks, worst fall <= 25% at 5% stakes; PROPOSE needs the same on 60+). Add a "route" column (gated /
+   forward-only) and show each W idea's forward-only progress (live trades so far, net/trade, how far from
+   the rule; check the autolab ROUTINE for a newer version first).
 6. Crawler gaps (movers with news elsewhere the crawler missed, crawler speed) go in
    daily-review/crawler-feedback.md for the crawler project.
 7. Publish: `python research/daily_review/publish_weekly.py <friday>` pushes report + summary to

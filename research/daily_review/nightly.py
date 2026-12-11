@@ -75,6 +75,9 @@ def _shared_rows(day: dt.date, todo: dict):
         k = (r.get("family"), r.get("tier"))
         if k not in todo or not r.get("sym") or r["sym"] in C.NEVER:
             continue
+        # live only, as in the computed path: signals before the idea entered the ledger were its backtest
+        if str(r.get("signal_date", ""))[:10] < str(todo[k].get("since", ""))[:10]:
+            continue
         rows.append({"family": k[0], "tier": k[1], "near_miss": bool(todo[k].get("near_miss")),
                      "side": int(r.get("side", 0)), "signal_date": str(r["signal_date"])[:10], "sym": r["sym"],
                      "price": r.get("price"), "params": json.dumps(r.get("params", todo[k]["params"])),
