@@ -1,71 +1,59 @@
-# Intraday patterns: 2026-12-11, 09:30-10:30 New York
+# Intraday patterns: 2026-12-11, 10:30-11:30 New York
 
-Data visible from 10:45 New York (15-minute delayed feed). Research observations only, not signals.
+Data visible from 11:45 New York (15-minute delayed feed). Research observations only, not signals.
 
-Stocks scanned 4937, liquid enough 3069. Bands: down 0-5% 1353, down 10-15% 5, down 15%+ 3, down 5-10% 52, up 0-5% 1595, up 10-15% 2, up 15%+ 10, up 5-10% 49
+Stocks scanned 4843, liquid enough 2912. Bands: down 0-5% 864, down 15%+ 3, down 5-10% 4, up 0-5% 2021, up 10-15% 4, up 15%+ 3, up 5-10% 13
 
 ## Up 15% or more
-- CABO +163.2% (rel. volume 22.6, sustained; breakout_confirmed, continuation_up, rvol_high, vol_spike)
-- YSXT +70.9% (rel. volume 7.8, sustained; breakout_confirmed, continuation_up, rvol_high, vol_spike, vwap_reclaim)
-- VEEA +27.0% (rel. volume 1.0, sustained; breakout_confirmed, continuation_up, vol_spike)
-- SPWR +26.7% (rel. volume 2.1, sustained; failed_breakout, vwap_bounce)
-- FBYD +17.6% (rel. volume 2.0, sustained; breakout_unconfirmed, continuation_up, vol_spike, vwap_bounce)
-- SFIX +16.6% (rel. volume 19.7, sustained; bull_flag, consolidation, decl_vol_advance, rvol_high)
-- MEI +16.1% (rel. volume 8.5, sustained; decl_vol_advance, rvol_high, vwap_bounce)
-- AIIO +16.1% (rel. volume 1.7, sustained; breakout_confirmed, vwap_bounce)
-- NTHI +15.4% (rel. volume 0.8, sustained; breakout_unconfirmed)
-- HQ +15.0% (rel. volume 1.4, sustained; breakout_unconfirmed, continuation_up, vwap_bounce)
+- ONCO +38.1% (rel. volume 17.4, sustained; breakout_confirmed, continuation_up, rvol_high, vol_expansion, vol_spike, vwap_bounce)
+- ATER +20.6% (rel. volume 3.4, sustained; breakout_unconfirmed, rvol_high, vol_expansion, vol_spike, vwap_bounce)
+- YSXT +18.6% (rel. volume 31.1, consolidated; breakout_confirmed, higher_highs_lows, rvol_high)
 
 ## Down 15% or more
-- APUS -20.4% (rel. volume 0.2, sustained; false_breakdown, vwap_reject)
-- GNLN -15.7% (rel. volume 45.4, reversed; breakdown_unconfirmed, continuation_down, exhaustion_up, rvol_high)
-- FLNT -15.6% (rel. volume 4.4, sustained; breakdown_unconfirmed, consolidation, decl_vol_decline, rvol_high, vwap_reject)
+- NXL -30.5% (rel. volume 6.7, sustained; breakdown_unconfirmed, decl_vol_decline, lower_highs_lows, rvol_high)
+- CABO -27.6% (rel. volume 185.1, sustained; decl_vol_decline, exhaustion_up, failed_breakout, rvol_high, vol_contraction, vwap_loss)
+- WNW -18.0% (rel. volume 51.7, consolidated; breakdown_confirmed, lower_highs_lows, rvol_high, vol_expansion)
 
 ## Patterns this hour (history so far)
-- vol_spike: 53 stocks; 4663 rows on 29 days, 1h later -0.03% (-0.02% vs same-size movers, t -0.06); tracking (too little evidence)
-- vwap_reclaim: 42 stocks; 1857 rows on 29 days, 1h later -0.20% (-0.18% vs same-size movers, t -1.92); needs further investigation
-- breakout_unconfirmed: 38 stocks; 1755 rows on 29 days, 1h later +0.11% (+0.16% vs same-size movers, t -0.01); tracking (too little evidence)
-- vwap_reject: 32 stocks; 1593 rows on 29 days, 1h later +0.25% (+0.18% vs same-size movers, t 1.29); tracking (too little evidence)
-- vwap_bounce: 32 stocks; 1397 rows on 29 days, 1h later +0.00% (+0.08% vs same-size movers, t 0.51); tracking (too little evidence)
-- continuation_up: 31 stocks; 1077 rows on 29 days, 1h later -0.22% (-0.12% vs same-size movers, t -0.83); tracking (too little evidence)
-- false_breakdown: 24 stocks; 900 rows on 29 days, 1h later -0.02% (-0.03% vs same-size movers, t 0.36); tracking (too little evidence)
-- consolidation: 24 stocks; 1367 rows on 29 days, 1h later -0.12% (-0.12% vs same-size movers, t -0.85); tracking (too little evidence)
-- decl_vol_decline: 23 stocks; 1173 rows on 29 days, 1h later -0.01% (-0.10% vs same-size movers, t 0.06); tracking (too little evidence)
-- breakout_confirmed: 17 stocks; 1104 rows on 29 days, 1h later -0.09% (+0.07% vs same-size movers, t -0.04); tracking (too little evidence)
-- breakdown_unconfirmed: 16 stocks; 2375 rows on 29 days, 1h later +0.08% (+0.01% vs same-size movers, t 0.6); tracking (too little evidence)
-- rvol_high: 15 stocks; 2152 rows on 29 days, 1h later -0.29% (-0.17% vs same-size movers, t -0.98); tracking (too little evidence)
-- continuation_down: 14 stocks; 1098 rows on 29 days, 1h later +0.18% (+0.03% vs same-size movers, t -0.28); tracking (too little evidence)
-- decl_vol_advance: 14 stocks; 973 rows on 29 days, 1h later +0.23% (+0.30% vs same-size movers, t 1.77); needs further investigation
-- higher_highs_lows: 14 stocks; 2254 rows on 29 days, 1h later +0.15% (+0.19% vs same-size movers, t 1.47); tracking (too little evidence)
+- vol_contraction: 46 stocks; 4880 rows on 29 days, 1h later -0.03% (-0.02% vs same-size movers, t -0.38); tracking (too little evidence)
+- vol_spike: 26 stocks; 4716 rows on 30 days, 1h later -0.03% (-0.02% vs same-size movers, t 0.09); tracking (too little evidence)
+- breakout_unconfirmed: 21 stocks; 1793 rows on 30 days, 1h later +0.10% (+0.15% vs same-size movers, t -0.12); tracking (too little evidence)
+- higher_highs_lows: 20 stocks; 2268 rows on 30 days, 1h later +0.15% (+0.18% vs same-size movers, t 1.56); needs further investigation
+- vwap_bounce: 17 stocks; 1429 rows on 30 days, 1h later +0.01% (+0.08% vs same-size movers, t 0.57); tracking (too little evidence)
+- vwap_reclaim: 17 stocks; 1899 rows on 30 days, 1h later -0.16% (-0.15% vs same-size movers, t -1.51); needs further investigation
+- breakout_confirmed: 14 stocks; 1121 rows on 30 days, 1h later -0.06% (+0.08% vs same-size movers, t 0.12); tracking (too little evidence)
+- rvol_high: 13 stocks; 2167 rows on 30 days, 1h later -0.28% (-0.17% vs same-size movers, t -0.73); tracking (too little evidence)
+- continuation_up: 12 stocks; 1108 rows on 30 days, 1h later -0.23% (-0.13% vs same-size movers, t -0.89); tracking (too little evidence)
+- consolidation: 12 stocks; 1391 rows on 30 days, 1h later -0.11% (-0.12% vs same-size movers, t -0.78); tracking (too little evidence)
+- lower_highs_lows: 9 stocks; 2483 rows on 30 days, 1h later -0.07% (-0.10% vs same-size movers, t 0.0); tracking (too little evidence)
+- failed_breakout: 8 stocks; 899 rows on 30 days, 1h later -0.32% (-0.28% vs same-size movers, t -1.24); tracking (too little evidence)
+- double_bottom: 6 stocks; 656 rows on 30 days, 1h later -0.32% (-0.31% vs same-size movers, t -1.23); tracking (too little evidence)
+- vwap_loss: 5 stocks; 1955 rows on 30 days, 1h later -0.12% (-0.13% vs same-size movers, t -0.88); tracking (too little evidence)
+- decl_vol_decline: 4 stocks; 1196 rows on 30 days, 1h later -0.01% (-0.11% vs same-size movers, t 0.02); tracking (too little evidence)
 
 ## Movers against the control group (medians)
-- down 0-5% (1511 stocks): relative volume 0.64, volume spike 2.562x, first-15-minute volume share 0.271, vs VWAP +0.0%, sustained 7.3%, reversed 2.4%
-- down 10-15% (5 stocks): relative volume 1.665, volume spike 4.026x, first-15-minute volume share 0.488, vs VWAP -3.7%, sustained 100.0%, reversed 0.0%
-- down 15%+ (3 stocks): relative volume 4.363, volume spike 3.154x, first-15-minute volume share 0.323, vs VWAP -7.5%, sustained 66.7%, reversed 33.3%
-- down 5-10% (52 stocks): relative volume 0.965, volume spike 2.775x, first-15-minute volume share 0.282, vs VWAP -1.2%, sustained 71.2%, reversed 1.9%
-- up 0-5% (1437 stocks): relative volume 0.429, volume spike 3.854x, first-15-minute volume share 0.271, vs VWAP +0.7%, sustained 12.8%, reversed 2.6%
-- up 10-15% (2 stocks): relative volume 1.486, volume spike 2.191x, first-15-minute volume share 0.486, vs VWAP +1.7%, sustained 50.0%, reversed 0.0%
-- up 15%+ (10 stocks): relative volume 2.023, volume spike 4.387x, first-15-minute volume share 0.305, vs VWAP +7.5%, sustained 100.0%, reversed 0.0%
-- up 5-10% (49 stocks): relative volume 0.786, volume spike 3.685x, first-15-minute volume share 0.304, vs VWAP +2.2%, sustained 89.8%, reversed 0.0%
+- down 0-5% (1010 stocks): relative volume 0.571, volume spike 2.885x, first-15-minute volume share 0.264, vs VWAP -0.2%, sustained 0.0%, reversed 0.0%
+- down 15%+ (3 stocks): relative volume 51.723, volume spike 3.892x, first-15-minute volume share 0.316, vs VWAP -10.8%, sustained 66.7%, reversed 0.0%
+- down 5-10% (4 stocks): relative volume 3.062, volume spike 15.26x, first-15-minute volume share 0.54, vs VWAP -4.4%, sustained 100.0%, reversed 0.0%
+- up 0-5% (1875 stocks): relative volume 0.642, volume spike 2.307x, first-15-minute volume share 0.254, vs VWAP +0.7%, sustained 5.8%, reversed 0.0%
+- up 10-15% (4 stocks): relative volume 1.808, volume spike 4.569x, first-15-minute volume share 0.187, vs VWAP +7.7%, sustained 75.0%, reversed 0.0%
+- up 15%+ (3 stocks): relative volume 17.396, volume spike 13.763x, first-15-minute volume share 0.111, vs VWAP +13.8%, sustained 66.7%, reversed 0.0%
+- up 5-10% (13 stocks): relative volume 1.337, volume spike 4.243x, first-15-minute volume share 0.258, vs VWAP +5.0%, sustained 92.3%, reversed 0.0%
 
-## Failed setups: 60
+## Failed setups: 16
 
 ## Strategy ideas sent to the research loop
 - none this hour
 
 ## Order flow (recorder, real time)
-- 54 stocks streamed, 6 with every trade, 11 with the book
-- AGXI -12.4%: l1_imb 0.118, depth_imb5_last 0.049, spread_bps 363.542
-- CABO +163.2%: trade_imb 0.292, trade_imb_last15 0.292, buy_share 0.646, l1_imb 0.021, depth_imb5_last 0.0, spread_bps 197.609, block_share 0.119
-- NTHI +15.4%: l1_imb -0.222, spread_bps 307.017
-- SFIX +16.6%: trade_imb -0.11, trade_imb_last15 -0.382, buy_share 0.445, l1_imb 0.022, depth_imb5_last 0.211, spread_bps 35.028, block_share 0.294
-- YSXT +70.9%: trade_imb -0.009, trade_imb_last15 -0.18, buy_share 0.495, l1_imb 0.049, depth_imb5_last -0.575, spread_bps 24.088, block_share 0.169
-- BIRK +5.5%: l1_imb 0.038, spread_bps 18.052
-- JACK +7.0%: l1_imb 0.053, spread_bps 208.649
-- XRN +5.3%: l1_imb 0.094, spread_bps 190.908
-- BLLN -5.5%: trade_imb 0.174, buy_share 0.587, l1_imb -0.209, depth_imb5_last 0.036, spread_bps 75.133, block_share 0.51
-- RH -7.7%: l1_imb -0.042, depth_imb5_last -0.622, spread_bps 46.082
-- Most buying on the tape: GME (0.987), CABO (0.292), BLLN (0.174), XTLB (0.018), YSXT (-0.009)
-- Most bid-heavy quotes: PFX (0.876), MYPS (0.445), RCT (0.357), NFE (0.351), DDI (0.283)
+- 50 stocks streamed, 5 with every trade, 11 with the book
+- CABO -27.6%: trade_imb 0.201, trade_imb_last15 0.039, buy_share 0.601, l1_imb 0.01, depth_imb5_last 0.236, spread_bps 49.826, block_share 0.093
+- NXL -30.5%: l1_imb 0.125, spread_bps 168.606
+- ONCO +38.1%: l1_imb 0.077, spread_bps 276.942
+- YSXT +18.6%: trade_imb -0.213, trade_imb_last15 0.099, buy_share 0.393, l1_imb 0.008, depth_imb5_last 0.547, spread_bps 48.619, block_share 0.149
+- MEI +6.1%: l1_imb -0.104, spread_bps 41.237
+- NFE +5.2%: l1_imb -0.057, spread_bps 165.701
+- Most buying on the tape: SFIX (1.0), NACB (0.232), CABO (0.201), GNLN (0.066), YSXT (-0.213)
+- Most bid-heavy quotes: BCTX (0.624), AGMB (0.491), ARTV (0.217), AGXI (0.197), SKIL (0.183)
 
-Confidence: low: under 60 days (30 days, 24067 rows).
+Confidence: low: under 60 days (30 days, 24178 rows).
