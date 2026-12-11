@@ -159,3 +159,33 @@ holiday) repeats the first book read of 10 Dec, on top of its usual 2-3 ideas:
 5. Save the table as project file `autolab/tape/book-read-<date>.md` and the json as
    `reports/tape/book_read_<date>.json`, then post James a clear plain-English summary by about 06:50 UK (book read,
    overnight rounds, anything else useful), with the md file attached. Flag anything strong at once.
+
+## Added 11 Dec 2026: audit fixes (James approved the audit "Tape review and research system")
+
+Priorities: rounds work on the fix list first (delisted-stock panel, void-rule re-runs, real borrow for shorts,
+measurement); add a new idea only when there is a stated reason behind it (a mechanism, a source, or something a
+previous result showed), not to fill a quota. Refresh the cross-thread ideas index (project files `research-index/`)
+every round. Always pass `--only <families>` to `run.py` (`--only none` for a round with no new idea): a bare run
+tests every untested tier.
+
+- **Once per panel date.** The forward log, context, scenario report and switcher tables run only when the price
+  panel gains a day (`reports/daily_state.json`; `--force-daily` overrides). The forward log also writes the
+  signals-of-the-day file `reports/signals/<date>.jsonl` + project files `autolab/signals/<date>.jsonl` (one row per
+  idea, stock and signal day over 45 days: new signal / open / closed today / closed, net, params). The nightly
+  review and the pipeline read it instead of recomputing ideas.
+- **Delisted stocks.** `delisted.py list` builds `delisted_symbols.csv` from the FINRA short-volume files (stocks that
+  stopped trading 2022 on and Alpaca's asset list drops); `delisted.py add` fetches them, outside US hours only.
+  `data.symbols()` includes the list. After it lands, re-run the PROPOSE rows and near misses under the void rule
+  and record corrected verdicts in `ledger/amendments.jsonl` (append-only; never edit old ledger lines).
+- **Shorts on real borrow.** Where IBKR fee history exists (Dec 2021 on, via `shortdata.borrow()`), short tests
+  charge the real fee; outside it, report the estimate separately and do not let pre-2022 estimated-fee years
+  decide a short verdict.
+- **Family holdout lock.** A new Family that varies an existing one names it as `parent`. A variation whose parent
+  (or any ancestor) has already seen the locked holdout is judged FORWARD-ONLY. Its trials count with the family.
+- **Forward-only pass rule.** A forward-only idea (variation of a holdout-seen family, crawler-only or tape-only
+  data, or history inside the holdout) becomes WATCH only when, on forward data recorded after it was written:
+  30+ closed trades (tape ideas: 30+ live sessions), mean net >= +0.5%/trade after Tiered fees, real borrow and the
+  recorder's half-spread for its price/liquidity band, t >= 2 by trade, better than a matched random benchmark
+  (same days, side, hold, price and dollar-volume band), and worst fall <= 25% at 5% stakes. PROPOSE needs the
+  same on 60+ trades.
+- **Conditional rules.** An "only when X" rule over k bands counts as k trials.
