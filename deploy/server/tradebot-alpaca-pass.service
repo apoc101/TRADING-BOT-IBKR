@@ -1,0 +1,16 @@
+[Unit]
+Description=Trading bot: Alpaca paper pass (VWAP reclaim, switcher picks, scans), mode from config/server_jobs.yaml
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=tradebot
+EnvironmentFile=/srv/tradebot/.env
+ExecStart=/srv/tradebot/bot/deploy/server/alpaca_jobs.sh pass
+TimeoutStartSec=14min
+# The order-flow recorder must never be starved (its data can't be fetched again): this job yields CPU and memory.
+Nice=5
+MemoryHigh=1500M
+MemoryMax=2G
+CPUQuota=150%

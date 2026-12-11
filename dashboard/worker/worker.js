@@ -27,6 +27,10 @@ export default {
       if (!body) return json({ error: "no data yet" }, 404);
       return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
     }
+    // The trading server's Alpaca pass and post-day jobs (docs/server-jobs.md), all with the server's push token.
+    if (url.pathname === "/api/push/dashboard" && req.method === "POST") return serverPush(req, env, "dashboard");
+    if (url.pathname === "/api/push/jobs" && req.method === "POST") return serverPush(req, env, "jobs");
+    if (url.pathname === "/api/push/alert" && req.method === "POST") return serverPush(req, env, "alert");
     // The kill switch (docs/overseer.md): starts the "Bot control" workflow, which writes the halt file every bot reads.
     if (url.pathname === "/api/control" && req.method === "POST") {
       if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
@@ -125,13 +129,13 @@ async function serverHealth(env, now) {
   }
 }
 
-async function alertWorkflow(env, action, key, message) {
+async function alertWorkflow(env, action, key, message, kind = "server") {
   if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${action} ${key} not sent`); return false; }
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/server-alert.yml/dispatches`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json", "Content-Type": "application/json",
                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-health" },
-    body: JSON.stringify({ ref: "main", inputs: { action, key, message: message.slice(0, 900) } }),
+    body: JSON.stringify({ ref: "main", inputs: { action, key, message: message.slice(0, 900), kind } }),
   });
   console.log(`server alert ${action} ${key}: HTTP ${r.status}`);
   return r.ok;
@@ -139,6 +143,12 @@ async function alertWorkflow(env, action, key, message) {
 
 async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${workflow} not started`); return; }
+  try {
+    const why = serverCovers(JSON.parse((await env.DATA.get("jobs")) || "null"), workflow, scheduledTime);
+    if (why) { console.log(`skip ${workflow} (${cron}): ${why}`); return; }
+  } catch (e) {
+    console.log(`server jobs check failed (${e}); starting ${workflow} on GitHub`);
+  }
   const gh = (path, init = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}${path}`, {
     ...init,
     headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json",
@@ -158,6 +168,48 @@ async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   }
   const d = await gh("/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" } });
   console.log(`dispatch ${workflow} (${cron}): HTTP ${d.status}${d.ok ? "" : " " + (await d.text()).slice(0, 200)}`);
+}
+
+// ---- the trading server runs the Alpaca pass and the post-day analysis (docs/server-jobs.md) ----------------------
+// Each server run ends with a heartbeat (POST /api/push/jobs, kept in KV "jobs"). While the server's pass is "primary"
+// and has reported in the last 35 minutes, GitHub is not started: the server is doing the job. If it goes quiet (two
+// missed passes), GitHub takes over again by itself. Shadow runs never stand GitHub down.
+export const SERVER_QUIET_MIN = 35;
+export function serverCovers(jobs, workflow, now) {
+  const pass = jobs && jobs.pass;
+  if (!pass || !pass.finished_at) return null;
+  const age = (now - Date.parse(pass.finished_at)) / 60000;
+  if (!(age >= 0 && age < SERVER_QUIET_MIN)) return null;
+  const want = workflow === "paper-trader.yml" ? "pass" : workflow === "post-day-analysis.yml" ? "postday" : null;
+  if (!want || (pass.modes || {})[want] !== "primary") return null;
+  return `the trading server runs the ${want === "pass" ? "pass" : "post-day analysis"} (last report ${Math.round(age)} min ago)`;
+}
+
+const ALERT_KEY = /^[A-Za-z0-9_.:-]{1,80}$/;
+async function serverPush(req, env, what) {
+  if (!env.IBKR_PUSH_TOKEN) return json({ error: "IBKR_PUSH_TOKEN not set" }, 503);
+  const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
+  if (!m || !same(await hmac("push", m[1]), await hmac("push", env.IBKR_PUSH_TOKEN))) return json({ error: "bad token" }, 403);
+  const body = await req.text();
+  if (body.length > (what === "dashboard" ? 20000000 : 20000)) return json({ error: "too big" }, 413);
+  let b;
+  try { b = JSON.parse(body); } catch { return json({ error: "not JSON" }, 400); }
+  if (what === "dashboard") {
+    await env.DATA.put("latest", body);              // the same key the GitHub runs write (tradebot.dashboard.build)
+    return json({ ok: true });
+  }
+  if (what === "jobs") {
+    if (!["pass", "postday"].includes(b.job)) return json({ error: "job must be pass or postday" }, 400);
+    const jobs = JSON.parse((await env.DATA.get("jobs")) || "{}");
+    jobs[b.job] = { mode: String(b.mode || ""), ran: !!b.ran, outcome: String(b.outcome || ""), modes: b.modes || {},
+                    finished_at: String(b.finished_at || new Date().toISOString()), duration_s: b.duration_s ?? null };
+    await env.DATA.put("jobs", JSON.stringify(jobs));
+    return json({ ok: true });
+  }
+  // what === "alert": the overseer on the server has no GitHub token, so its issues go through the "Server alert" workflow
+  if (!["open", "close"].includes(b.action) || !ALERT_KEY.test(String(b.key || ""))) return json({ error: "bad alert" }, 400);
+  const ok = await alertWorkflow(env, b.action, b.key, String(b.message || ""), "overseer");
+  return ok ? json({ ok: true }) : json({ error: "GitHub refused the alert workflow" }, 502);
 }
 
 // The server (tradebot.broker.watch) sends "Authorization: Bearer <IBKR_PUSH_TOKEN>". Same token is a Worker secret.

@@ -23,6 +23,8 @@ def sync(open_alerts: dict[str, int], findings: list[dict], halt: dict, when: st
     repo, token = repo or os.environ.get("GITHUB_REPOSITORY"), token or os.environ.get("GITHUB_TOKEN")
     out = dict(open_alerts)
     if not (repo and token) and session is None:
+        if os.environ.get("DASHBOARD_URL") and os.environ.get("IBKR_PUSH_TOKEN"):
+            return sync_via_worker(out, findings, halt, when, log)
         log("overseer: no GITHUB_TOKEN/GITHUB_REPOSITORY; alerts are in the log and dashboard only")
         return out
     s = session or _session(token)
@@ -55,4 +57,39 @@ def sync(open_alerts: dict[str, int], findings: list[dict], halt: dict, when: st
             out.pop(key)
         except requests.RequestException as e:
             log(f"overseer: could not close issue {num}: {e}")
+    return out
+
+
+def _body(f: dict, halt: dict, when: str) -> str:
+    return (f"{f['message']}\n\nRaised {when} by the overseer on the trading server. "
+            + ("New trades are switched off; open trades are still managed. Switch trading back on from the dashboard "
+               "or the Bot control workflow once you have looked." if f.get("halt") or halt.get("halted")
+               else "Trading carries on; this is for your attention."))
+
+
+def sync_via_worker(out: dict[str, int], findings: list[dict], halt: dict, when: str, log=print, post=None) -> dict[str, int]:
+    """On the trading server there is no GitHub token: ask the dashboard Worker (POST /api/push/alert, the server's
+    IBKR_PUSH_TOKEN) to start the "Server alert" workflow, which opens or closes an "Overseer alert: <key>" issue.
+    The issue number isn't known here, so open alerts are kept as key -> 0."""
+    url, tok = os.environ["DASHBOARD_URL"].rstrip("/"), os.environ["IBKR_PUSH_TOKEN"]
+    post = post or requests.post
+
+    def send(action: str, key: str, message: str = "") -> bool:
+        try:
+            r = post(f"{url}/api/push/alert", json={"action": action, "key": key, "message": message[:900], "kind": "overseer"},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+            if 200 <= r.status_code < 300:
+                return True
+            log(f"overseer: the Worker refused the {action} alert for {key}: HTTP {r.status_code} {r.text[:200]}")
+        except requests.RequestException as e:
+            log(f"overseer: could not reach the Worker for {key}: {e}")
+        return False
+
+    still = {f["key"] for f in findings}
+    for f in findings:
+        if f["level"] == "alert" and f["key"] not in out and send("open", f["key"], _body(f, halt, when)):
+            out[f["key"]] = 0
+    for key in [k for k in out if k not in still]:
+        if send("close", key):
+            out.pop(key)
     return out
