@@ -58,6 +58,24 @@ def _collect_signals(mkt, fam, tier, p, rule, meta=None):
         print("signals file: skipped", fam.name, tier, e)
 
 
+_BORROW = {}
+
+
+def _borrow_now(sym):
+    """Latest IBKR borrow fee (% a year) and shares available for a stock (shared short-side store), for short rows
+    in the signals file (dilution-short thread, 11 Dec). (None, None) where unknown."""
+    if "t" not in _BORROW:
+        try:
+            from tradebot.data import shortdata
+            b = shortdata.borrow(refresh=True)
+            last = b.sort_values("date").groupby("symbol").tail(1).set_index("symbol")
+            _BORROW["t"] = {k: (v.fee, v.available, str(v.date.date())) for k, v in last.iterrows()}
+        except Exception as e:
+            print("signals file: borrow lookup skipped:", e)
+            _BORROW["t"] = {}
+    return _BORROW["t"].get(sym, (None, None, None))
+
+
 def _f(x):
     x = float(x)
     return None if not np.isfinite(x) else round(x, 6)
@@ -65,6 +83,12 @@ def _f(x):
 
 def write_signals(mkt, out_dirs):
     day = str(mkt.dates[-1].date())
+    for r in SIGNAL_ROWS:
+        if r["side"] < 0 and r["status"] in ("new signal", "open"):
+            fee, avail, asof = _borrow_now(r["sym"])
+            r["borrow_fee_pct"] = _f(fee) if fee is not None else None
+            r["shares_available"] = _f(avail) if avail is not None else None
+            r["borrow_as_of"] = asof
     body = "".join(json.dumps(r, default=str) + "\n" for r in SIGNAL_ROWS)
     for d in out_dirs:
         try:
