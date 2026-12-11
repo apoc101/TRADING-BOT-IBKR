@@ -140,6 +140,10 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | lottery_short | main | 2026-12-05 | +0.13% | 0 | n/a | 0 | - | - |
 | low_vol_long | main | 2026-12-09 | +1.03% | 0 | n/a | 0 | - | - |
 | low_vol_long | small | 2026-12-09 | +0.37% | 0 | n/a | 0 | - | - |
+| momentum_acceleration_long | main | 2026-12-11 | +1.77% | 0 | n/a | 0 | - | - |
+| momentum_acceleration_long | small | 2026-12-11 | +1.39% | 0 | n/a | 0 | - | - |
+| month_end_losers_long | main | 2026-12-11 | -1.06% | 0 | n/a | 0 | - | - |
+| month_end_losers_long | small | 2026-12-11 | -2.08% | 0 | n/a | 0 | - | - |
 | new_boss_turnaround_long | main | 2026-12-07 | +8.82% | 0 | n/a | 0 | - | - |
 | new_boss_turnaround_long | small | 2026-12-07 | +3.30% | 0 | n/a | 0 | - | - |
 | new_low_capitulation_long | main | 2026-12-05 | +0.56% | 0 | n/a | 0 | BHF, BKV, COGT, ORA, PLAB | - |

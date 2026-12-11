@@ -156,6 +156,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | rs_crash_day_long@small | 9 | 1.5 |
 | down_resilience_long@main | 0 | 2.4 |
 | down_resilience_long@small | 0 | 2.4 |
+| month_end_losers_long@main | 10 | 2.6 |
+| month_end_losers_long@small | 10 | 2.6 |
+| momentum_acceleration_long@main | 0 | 2.4 |
+| momentum_acceleration_long@small | 0 | 2.4 |
 | high52_proximity_long@main | 10 | 10.3 |
 | high52_proximity_long@small | 10 | 10.3 |
 | newsless_reversal_long@main | 10 | 10.3 |
