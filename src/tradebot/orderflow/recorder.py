@@ -102,7 +102,8 @@ class Recorder:
         self.depth_direct: set[str] = set()     # names whose Level 2 comes straight from NASDAQ (TotalView), not SMART
         self.depth_refused: set[str] = set()    # NASDAQ direct depth was refused: stay on SMART (no ping-pong)
         self.depth_venues: dict[str, list[str]] = {}   # from warning 2152: depth venues IBKR serves per name
-        self.line_refused: dict[str, float] = {}  # Level 1 refused with 101 (account's lines full): retried each minute
+        self.line_refused: dict[str, float] = {}  # Level 1 refused with 101 (account's lines full): probed every 15 min
+        self.line_cap: int | None = None          # Level 1 lines that actually fit today (learned from 101); None = config
         self.hot_order: list[str] = []
         self.vol_mark: dict[str, float] = {}
         self.halted: dict[str, float] = {}
@@ -167,6 +168,9 @@ class Recorder:
             # would sit in the list with no data; take it out and retry it shortly.
             del self.tickers[sym]
             self.line_refused[sym] = self.clock()
+            # learn the real cap so watch() stops asking (no more 101 storms every minute); depth books and
+            # tick-by-tick streams share the account's lines, so the cap moves with the hot set
+            self.line_cap = len(self.tickers)
             if self.store:
                 self.store.event(ns(), sym, "line_refused", "101", str(msg)[:200])
             return
@@ -296,7 +300,7 @@ class Recorder:
     def watch(self, symbols: list[str]) -> None:
         now = self.clock()
         for s in self.qualify(symbols):
-            if len(self.tickers) >= self.cfg["lines"] + len(self.hot):
+            if len(self.tickers) >= self.max_lines():
                 break
             if self.is_etp(s):
                 continue
@@ -409,15 +413,22 @@ class Recorder:
         if self.store:
             self.store.event(ns(), s, "depth_route", "NASDAQ" if direct else "SMART", why[:200])
 
-    def retry_lines(self, wait_s: float = 60.0) -> None:
-        """Re-request Level 1 for names refused with 101, once a minute has passed and while lines are free."""
+    def max_lines(self) -> int:
+        cap = self.cfg["lines"] + len(self.hot)
+        return cap if self.line_cap is None else min(cap, self.line_cap)
+
+    def retry_lines(self, wait_s: float = 900.0, probe: int = 2) -> None:
+        """Every 15 min: probe a couple of names refused with 101. If they stream, the cap rises by that much
+        (another client may have let lines go); if IBKR refuses again, on_error puts the cap back."""
         now = self.clock()
-        due = [s for s, t in self.line_refused.items() if now - t >= wait_s]
+        due = [s for s, t in self.line_refused.items() if now - t >= wait_s and s not in self.tickers][:probe]
         if not due:
             return
         for s in due:
             del self.line_refused[s]
-        self.watch([s for s in due if s not in self.tickers])
+        if self.line_cap is not None:
+            self.line_cap = len(self.tickers) + len(due)
+        self.watch(due)
 
     def retry_depth(self) -> None:
         """Hourly: try NASDAQ direct again for hot names it refused (a TotalView API add-on can switch on mid-day)."""
@@ -557,6 +568,7 @@ class Recorder:
               "competing_session": self.competing_since is not None,
               "depth_direct": sorted(self.depth_direct), "depth_slots": self.cfg["hot"]["depth"],
               "line_refused": sorted(self.line_refused),
+              "line_cap": self.line_cap,
               "depth_venues": {h: self.depth_venues.get(h) for h in self.hot_order[:self.cfg["hot"]["depth"]]},
               "rows": dict(self.store.counts) if self.store else {}, "errors": self.errors[-10:]}
         self.root.mkdir(parents=True, exist_ok=True)
@@ -581,6 +593,7 @@ class Recorder:
         for s in list(self.tickers):
             self.unwatch(s)
         self.line_refused.clear()
+        self.line_cap = None
         if self.store:
             self.store.event(ns(), None, "session_end")
             self.store.flush()
@@ -623,7 +636,7 @@ class Recorder:
                 if self.due("retry_denied", 3600):
                     self.no_data.clear()       # retry names refused data: subscriptions can switch on mid-day
                     self.retry_depth()
-                if self.due("lines", 60):
+                if self.due("lines", 900):
                     self.retry_lines()
                 if self.due("crawler", 120):    # the crawler itself refreshes halts about every 2 minutes
                     self.poll_crawler()
