@@ -26,4 +26,4 @@ def main(max_age_days=7):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 7)
+    main(float(sys.argv[1]) if len(sys.argv) > 1 else 7)
