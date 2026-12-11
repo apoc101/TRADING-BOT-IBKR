@@ -128,7 +128,7 @@ readers `tradebot.orderflow.features.load/build`). Records and research only.
   quarters of 2025 positive", with walk-forward folds by month. A tape idea that clears these is WATCH until it
   also works on 30+ live recorded sessions.
 
-### Daily 4 AM order-book read (James, 10 Dec 2026: every 4 AM UK round after a US market day)
+### Daily 4 AM order-book read (James, 10 Dec 2026: every 4 AM UK round after a US market day; 11 Dec: stays DAILY, not weekly)
 
 The 4 AM UK round after each US trading day (normally Tue-Sat; skip when the previous New York session was a
 holiday) repeats the first book read of 10 Dec, on top of its usual 2-3 ideas:
@@ -141,7 +141,11 @@ holiday) repeats the first book read of 10 Dec, on top of its usual 2-3 ideas:
    12:06 NY) and state every gap in the summary; leave gapped hours out of the signals they affect.
 2. Run `python3 -I research/autolab/tape/book_read.py --since 2026-12-09` (all live sessions so far, pooled, Level 1
    and Level 2 together, reads judged by date, net of half the spread each way). Note what changed since the
-   previous read: leads that strengthened, faded or flipped.
+   previous read: leads that strengthened, faded or flipped. James 11 Dec: every read also compares the newest
+   session with ALL earlier recorded sessions (`repeat` per signal: corr by date, dates with the same sign, newest
+   vs earlier pooled) and calls out patterns that repeat day after day versus one-day flukes. Reads only what the
+   recorder already saved (paper-log); no GitHub Actions. Purpose (James 11 Dec): general day-trading strategy
+   development, not only timing switcher picks; a lead can become a stand-alone intraday strategy.
 3. Cross-reference: the hourly engine's `intraday_patterns/days/<date>/triggers_*.csv` (bars before trigger_ns only),
    crawler news names (watch reason), and the gap-pick backfill. Write verdicts to `reports/intraday_ack.json`
    `tape_notes` and move `read_through`.

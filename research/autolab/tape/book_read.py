@@ -65,6 +65,26 @@ def rank_corr_by_nameday(df, sig, hz):
     return np.array(out)
 
 
+def repeat_check(df, sig, hz):
+    """James 11 Dec: compare the newest session with every earlier recorded session. Mean rank corr per date,
+    how many dates share the pooled sign, and the newest date against the earlier dates pooled."""
+    per = {}
+    for d, g in df.groupby("date"):
+        rc = rank_corr_by_nameday(g, sig, hz)
+        if len(rc):
+            per[str(d)] = round(float(np.nanmean(rc)), 3)
+    if not per:
+        return None
+    vals = np.array(list(per.values()))
+    sign = np.sign(np.nanmean(vals))
+    newest = sorted(per)[-1]
+    prior = [v for k, v in per.items() if k != newest]
+    return dict(by_date=per, dates_same_sign=int((np.sign(vals) == sign).sum()), dates=int(len(vals)),
+                newest=newest, newest_corr=per[newest],
+                earlier_mean=round(float(np.mean(prior)), 3) if prior else None,
+                newest_agrees=bool(prior) and bool(np.sign(per[newest]) == np.sign(np.mean(prior))))
+
+
 def quintile_rule(df, sig, hz, n_skip):
     """Within each name-day, past-only quantiles: when the signal is in the top (bottom) fifth of what that name has
     shown so far today, take the next `hz` move (long top / long bottom), one trade per horizon (non-overlapping),
@@ -146,7 +166,7 @@ def main():
             summary["signals"][sig][hz] = dict(
                 namedays=int(len(rc)), mean_rank_corr=round(float(np.nanmean(rc)), 3) if len(rc) else None,
                 t=round(float(np.nanmean(rc) / (np.nanstd(rc, ddof=1) / np.sqrt(len(rc)))), 2) if len(rc) > 2 else None,
-                rule=quintile_rule(df, sig, hz, n_skip))
+                rule=quintile_rule(df, sig, hz, n_skip), repeat=repeat_check(df, sig, hz))
     # combo: depth and trade flow agree vs disagree
     agree = (np.sign(df.depth_imb5) == np.sign(df.trade_imb)) & df.depth_imb5.abs().gt(0.2) & df.trade_imb.abs().gt(0.2)
     for name, m in (("book_and_tape_agree", agree), ("book_vs_tape_disagree",
@@ -182,7 +202,7 @@ def main():
                 summary["level1"]["signals"][sig][hz] = dict(
                     namedays=int(len(rc)), mean_rank_corr=round(float(np.nanmean(rc)), 3) if len(rc) else None,
                     t=round(float(np.nanmean(rc) / (np.nanstd(rc, ddof=1) / np.sqrt(len(rc)))), 2) if len(rc) > 2 else None,
-                    rule=quintile_rule(l1, sig, hz, int(hz.split("_")[1])))
+                    rule=quintile_rule(l1, sig, hz, int(hz.split("_")[1])), repeat=repeat_check(l1, sig, hz))
         if "reasons" in l1:
             r = l1.reasons.astype(str).str.lower()
             groups = {"news": r.str.contains("news"), "gap": r.str.contains("gap"),
