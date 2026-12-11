@@ -1,5 +1,5 @@
 {
- "time": "2026-12-11T15:39:25.813042+00:00",
+ "time": "2026-12-11T15:49:35.337702+00:00",
  "state": "recording",
  "day": "2026-12-11",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "CABO",
-  "YSXT",
-  "GNLN"
+  "GNLN",
+  "NACB"
  ],
  "no_data": [],
  "last_tick_age_s": 0,
@@ -23,29 +23,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "YSXT": [
+  "GNLN": [
    "NASDAQ",
    "IEX"
   ],
-  "GNLN": [
+  "NACB": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 266747,
-  "trades": 295922,
-  "quotes": 199958,
-  "depth": 956816,
-  "events": 869
+  "l1": 294939,
+  "trades": 334648,
+  "quotes": 215320,
+  "depth": 1049148,
+  "events": 895
  },
  "errors": [
-  {
-   "t": 1796999809,
-   "code": 2152,
-   "symbol": "SFIX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: NYSENAT; T24X; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; MEMX; EARLY; EDGEA;"
-  },
   {
    "t": 1797000091,
    "code": 101,
@@ -99,6 +93,12 @@
    "code": 2152,
    "symbol": "YSXT",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797004007,
+   "code": 2152,
+   "symbol": "NACB",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
