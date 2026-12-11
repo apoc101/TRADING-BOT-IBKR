@@ -33,3 +33,15 @@ Big movers (+15% on 2x volume) where Alpaca news, an SEC 8-K or a manual check f
 - Analyst actions (JPM upgrade of RSI, Stifel initiation of TCRT): the crawler doesn't collect rating changes.
 - Competitor or partner news that moves another ticker (ATRC on Edwards news, RGTI on a leveraged-ETF launch): needs a link from one company's news to its peers.
 - Corporate actions (reverse splits, warrant exchanges, special committees): HXHX, TMS, OPTH.
+| 2026-12-07 | NTRB | +26% | Nutriband Highlights Strategic Relevance of AVERSA Buprenorphine Amid Proposed U.S. Legislation | Alpaca news |
+| 2026-12-07 | SWRD | +28% | Stewards, Inc. Files Notice of Exempt Offering to Raise $22 Million | Alpaca news |
+| 2026-12-07 | WVVI | +17% | President and Director James W. Bernau Purchases Common Stock (insider buy) | Alpaca news |
+| 2026-12-07 | XTND | +33% | XTEND AI Robotics Launches XOS Command Tactical AI Device | Alpaca news |
+| 2026-12-08 | SWRD | +17% | Stewards cancels proposed PIXL acquisition / $22m exempt offering notice | Alpaca news |
+| 2026-12-08 | OPTH | +17% | Optimi Health completes initial ibogaine production, launches OPTI-301 | Alpaca news |
+| 2026-12-08 | ENLV | +32% | Enlivex postpones extraordinary general meeting | Alpaca news |
+| 2026-12-08 | LUNG | +24% | Pulmonx insider sale (not the driver; likely other news) | Alpaca news |
+| 2026-12-09 | RENX | +31% | Renalytix interim CFO buys 300,000 shares (insider buy) | Alpaca news |
+
+| 2026-12-11 | VEEA | NovaGen Longevity share exchange agreement (GlobeNewswire) | [link](https://www.morningstar.com/news/globe-newswire/9891407/veea-and-novagen-longevity-sign-definitive-share-exchange-agreement) | wire item not matched |
+| 2026-12-11 | XTLB | EGM notice: Psyga rebrand, CEO change, $1m placement | [link](https://www.panabee.com/news/xtl-sets-dec-28-vote-on-psyga-rebrand-ceo-shift-and-1-million-placement) | 6-K / foreign issuer filing not covered |
