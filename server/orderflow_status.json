@@ -1,5 +1,5 @@
 {
- "time": "2026-12-11T14:59:09.671307+00:00",
+ "time": "2026-12-11T15:09:13.638279+00:00",
  "state": "recording",
  "day": "2026-12-11",
  "connected": true,
@@ -7,9 +7,9 @@
  "client_id": 41,
  "streaming": 57,
  "hot": [
+  "YSXT",
   "XTLB",
-  "SFIX",
-  "BLLN"
+  "SFIX"
  ],
  "no_data": [],
  "last_tick_age_s": 0,
@@ -21,6 +21,10 @@
  ],
  "line_cap": 57,
  "depth_venues": {
+  "YSXT": [
+   "NASDAQ",
+   "IEX"
+  ],
   "XTLB": [
    "NASDAQ",
    "IEX"
@@ -28,26 +32,16 @@
   "SFIX": [
    "NASDAQ",
    "IEX"
-  ],
-  "BLLN": [
-   "NASDAQ",
-   "IEX"
   ]
  },
  "rows": {
-  "l1": 148017,
-  "trades": 187653,
-  "quotes": 136444,
-  "depth": 567370,
-  "events": 733
+  "l1": 179071,
+  "trades": 202219,
+  "quotes": 155476,
+  "depth": 637849,
+  "events": 762
  },
  "errors": [
-  {
-   "t": 1796995585,
-   "code": 200,
-   "symbol": "ALIS",
-   "msg": "No security definition has been found for the request"
-  },
   {
    "t": 1796995592,
    "code": 2152,
@@ -101,6 +95,12 @@
    "code": 101,
    "symbol": "GNLN",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797001612,
+   "code": 2152,
+   "symbol": "YSXT",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknow"
   }
  ]
 }
