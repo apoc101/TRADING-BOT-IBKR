@@ -249,6 +249,40 @@ def push(url: str, token: str, snap: dict) -> int:
         return r.status
 
 
+def history_files(rec_root: Path | None, paper_log: Path | None) -> list[Path]:
+    """The two files behind the Server page's History section: what the recorder tracked each day, and what the
+    research loop says it learned from the recordings (autolab/tape_learnings.json in paper-log)."""
+    out = []
+    if rec_root is not None:
+        out.append(rec_root / "pool" / "tracked_history.json")
+    if paper_log is not None:
+        out.append(paper_log / "autolab" / "tape_learnings.json")
+    return out
+
+
+def history_stamp(files: list[Path]) -> tuple:
+    return tuple((str(f), f.stat().st_mtime_ns) if f.exists() else (str(f), 0) for f in files)
+
+
+def history_payload(files: list[Path]) -> dict:
+    out = {"history": None, "findings": None}
+    for key, f in zip(("history", "findings"), files):
+        try:
+            out[key] = json.loads(f.read_text())
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+def push_history(url: str, token: str, payload: dict) -> int:
+    req = urllib.request.Request(url.rstrip("/") + "/api/push/history", data=json.dumps(payload, default=str).encode(),
+                                 method="POST", headers={"Authorization": f"Bearer {token}",
+                                                         "Content-Type": "application/json",
+                                                         "User-Agent": "tradebot-ibkr-watch"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.status
+
+
 def connect(ib, host: str, port: int, client_id: int) -> str:
     if port in LIVE_PORTS:
         raise IBKRRefused(f"port {port} is a LIVE port; the watcher is paper only")
@@ -275,6 +309,7 @@ def main() -> int:
         print("DASHBOARD_URL or IBKR_PUSH_TOKEN not set; nothing to push to", file=sys.stderr)
         return 2
     ib, account, last_key, last_push, last_sync = IB(), None, None, 0.0, 0.0
+    hist_files, hist_stamp, hist_checked = history_files(rec_root, state.parent), None, 0.0
     while True:
         try:
             if not ib.isConnected():
@@ -294,6 +329,16 @@ def main() -> int:
                 status = push(url, token, snap)
                 print(f"{now:%H:%M:%S} pushed ({'change' if key != last_key else 'heartbeat'}) HTTP {status}", flush=True)
                 last_key, last_push = key, time.time()
+            if time.time() - hist_checked > 300:       # the history files change once a night and once a research round
+                hist_checked = time.time()
+                stamp = history_stamp(hist_files)
+                if stamp != hist_stamp and any(m for _f, m in stamp):
+                    try:
+                        print(f"{now:%H:%M:%S} pushed history HTTP {push_history(url, token, history_payload(hist_files))}",
+                              flush=True)
+                        hist_stamp = stamp
+                    except Exception as e:  # noqa: BLE001 - never let the history push disturb the live view
+                        print(f"history push failed: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
         except IBKRRefused as e:
             print(f"refused: {e}", file=sys.stderr, flush=True)
             return 1

@@ -159,3 +159,20 @@ def test_server_part_for_the_server_page(tmp_path):
     assert len(s["deploys"]) == 15 and s["deploys"][-1].endswith("x29")
     assert s["gap_days"][0]["rth_coverage_pct"] == 59.2 and [g["from"] for g in s["gap_days"][0]["gaps"]] == ["09:30"]
     assert len(json.dumps(s)) < 20000
+
+
+def test_history_payload_for_the_server_page(tmp_path):
+    import json
+    from tradebot.broker import watch as W
+    root, log = tmp_path / "orderflow", tmp_path / "paper-log"
+    files = W.history_files(root, log)
+    assert W.history_payload(files) == {"history": None, "findings": None} and not any(m for _f, m in W.history_stamp(files))
+    (root / "pool").mkdir(parents=True)
+    (root / "pool" / "tracked_history.json").write_text(json.dumps({"days": [{"date": "2026-12-11", "rows": []}]}))
+    s1 = W.history_stamp(files)
+    assert any(m for _f, m in s1)
+    (log / "autolab").mkdir(parents=True)
+    (log / "autolab" / "tape_learnings.json").write_text(json.dumps({"findings": [{"id": "T001"}]}))
+    p = W.history_payload(files)
+    assert p["history"]["days"][0]["date"] == "2026-12-11" and p["findings"]["findings"][0]["id"] == "T001"
+    assert W.history_stamp(files) != s1

@@ -172,4 +172,9 @@ def export(root: Path | str) -> dict:
         n.update(quality.export(root, force, now_ns=time.time_ns()))
     except Exception as e:
         n["quality_error"] = f"{type(e).__name__}: {e}"[:200]
+    try:                                   # tracking history for the dashboard's Server page (history.py)
+        from tradebot.orderflow import history
+        n["history"] = history.export(root)
+    except Exception as e:
+        n["history_error"] = f"{type(e).__name__}: {e}"[:200]
     return n

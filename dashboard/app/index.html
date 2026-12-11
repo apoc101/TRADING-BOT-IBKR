@@ -232,6 +232,28 @@ td.s { font-weight: 700; font-family: var(--f-num); } td.s small { font: 400 11.
 .banner h2 { font-size: 16px; }
 .verdict { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
 .verdict .meter { flex: 1 1 160px; }
+.kbtn { text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.kbtn:hover, .kbtn[aria-expanded="true"] { border-color: var(--accent, var(--accent-ink)); }
+a[data-tk] { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+#tkpanel { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .55); display: flex; justify-content: flex-end; }
+#tkpanel .tkbox { width: min(980px, 100%); height: 100%; background: var(--bg, #0e1116); border-left: var(--bw) solid var(--line); display: flex; flex-direction: column; gap: 10px; padding: 16px; overflow-y: auto; }
+#tkpanel .tkhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+#tkpanel .tkhead h2 { margin: 0; font-size: 1.4rem; }
+#tkpanel .acts { display: flex; gap: 8px; }
+#tkpanel .tkfacts { display: grid; gap: 0; }
+#tkpanel .tkfacts > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: var(--bw) solid var(--line-2); font-size: 13.5px; }
+#tkpanel .tkfacts span { color: var(--ink-3); }
+#tkpanel .tkfacts p { margin: 0; }
+#tkpanel iframe { flex: 1 1 auto; min-height: 520px; width: 100%; border: var(--bw) solid var(--line); border-radius: var(--radius); background: #fff; }
+@media (max-width: 560px) { #tkpanel .tkfacts > div { grid-template-columns: 1fr; gap: 2px; } }
+.hist { display: flex; flex-direction: column; margin-top: .5rem; }
+.hist details { border-bottom: var(--bw) solid var(--line-2); }
+.hist summary { display: grid; grid-template-columns: 70px 64px minmax(0, 1fr) 110px 64px; gap: 10px; align-items: baseline; padding: 9px 0; font-size: 13.5px; cursor: pointer; }
+.hist summary > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist summary > span:nth-child(n+4) { text-align: right; }
+.hist details[open] summary { font-weight: 600; }
+.hist .log { padding: 0 0 8px 12px; }
+@media (max-width: 560px) { .hist summary { grid-template-columns: 56px 50px minmax(0, 1fr) 84px; } .hist summary > span:last-child { display: none; } }
 .checks { display: grid; gap: 0; }
 .checks div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: var(--bw) solid var(--line-2); font-size: 13.5px; }
 .checks div:last-child { border-bottom: 0; }
@@ -359,7 +381,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   const GROUPS = [["Desk", ["overview", "ibkr", "switcher"]], ["Markets", ["scanner", "shorts", "news"]], ["Research", ["trades", "scoring"]], ["Control", ["safety", "server"]]];
   const groupOf = (k) => (GROUPS.find(([, ks]) => ks.includes(k)) || ["Desk"])[0];
   let swq = null;      // live prices for the switcher account's positions: {at, prices: {SYM: {p, t}}} from /api/quotes
-  let data = null, ib = null, ibErr = null, srv = null, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher" };
+  let data = null, ib = null, ibErr = null, srv = null, hist = null, histAt = 0, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher", hp: "week", hf: "all", hm: "", nt: "" };
   // Has the US market opened on the switcher's entry day? Before 09:30 New York there is no open price yet.
   const swOpened = (q) => !!q?.entry_date && new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }).slice(0, 16) >= `${q.entry_date} 09:30`;
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
@@ -388,6 +410,16 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
       if (view() === "server") { const x = await fetch("api/server", { credentials: "same-origin", cache: "no-store" }); if (x.ok) srv = await x.json(); }
     } catch (e) { ibErr = e.message; }
     if (["ibkr", "overview", "server"].includes(view()) && data) render();
+  }
+  // Tracking history for the Server and News pages: changes once a night, so one load every 10 minutes is plenty.
+  async function loadHistory() {
+    if (window.DASH_DATA) { hist = window.DASH_DATA.history || null; return; }
+    if (Date.now() - histAt < 600000 || !["server", "news"].includes(view())) return;
+    histAt = Date.now();
+    try {
+      const r = await fetch("api/history", { credentials: "same-origin", cache: "no-store" });
+      if (r.ok) { hist = await r.json(); if (["server", "news"].includes(view()) && data) render(); }
+    } catch (e) { histAt = 0; }
   }
   // Live prices of the switcher account's open positions (James, 9 Dec 2026): every 30 s in US market hours.
   const usHours = () => {
@@ -1146,6 +1178,8 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     const pc = (v) => v == null ? "–" : pct(v * 100, 1);
     const link = (t, u) => u && /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>` : esc(t);
     const rg = { "risk-on": "up", "risk-off": "down", mixed: "warn" }[m?.regime] || "muted";
+    // tie-in with the order-flow recorder: was this stock being recorded on the day of the story (or the next session)?
+    const recM = recordedMap(), recNote = (x) => { const ds = recM[x.s]; if (!ds || !x.at) return ""; const d0 = String(x.at).slice(0, 10), k = Object.keys(ds).sort().find((dd) => dd >= d0 && new Date(dd) - new Date(d0) <= 3 * 864e5); if (!k) return ""; const r = ds[k]; return ` <a href="#server" title="Recorded by the server on ${k}"><small class="up">recorded${r.hot ? " + Level 2" : ""}</small></a>`; };
     return header("News", sub, d) + `
     ${!q.configured ? `<div class="banner sample">The crawler token is not set, so nothing is being read. Add the secret CRAWLER_BOT_TOKEN to the bot's repository.</div>` : ""}
     ${q.configured && !f.ok ? `<div class="banner bad">Crawler feed not trusted right now: ${esc(f.why || "unknown reason")}.</div>` : ""}
@@ -1186,7 +1220,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     <section class="card"><div class="ch"><h2>Latest signals</h2><span>times UK · newest first</span></div>
       <div class="chips" role="group" aria-label="Filter"><button class="chip" type="button" data-set="nw:all" aria-pressed="${key === "all"}">All ${sig.length}</button><button class="chip" type="button" data-set="nw:ours" aria-pressed="${key === "ours"}">Bot's stocks ${sig.filter((x) => x.ours).length}</button><button class="chip" type="button" data-set="nw:large" aria-pressed="${key === "large"}">$1bn+ companies ${sig.filter(flt.large).length}</button></div>
       ${show.length ? `<div class="tw"><table><thead><tr><th>Time</th><th>Stock</th><th>Kind</th><th>Headline</th><th>Size</th></tr></thead><tbody>${show.slice(0, 60).map((x) =>
-        `<tr><td class="num muted">${dhm(x.at)}</td><td class="s">${esc(x.s)}${x.ours ? ` <small class="botc">bot</small>` : ""}</td><td style="white-space:normal;min-width:130px">${esc(x.label || "–")}${x.first === false ? ` <small class="muted">follow-up</small>` : ""}${x.weak ? ` <small class="muted">${x.weak === "roundup" ? "roundup list, weak" : "named in another company's release, weak"}</small>` : ""}${x.conf ? ` <small class="up">backed by a filing</small>` : ""}${x.halt ? ` <small class="down">${esc(x.halt)}</small>` : ""}${insTxt(x.ins)}</td><td style="white-space:normal;min-width:240px">${link(x.title || "–", x.url)}${(x.warn || []).length ? ` <small class="warn">⚠ ${esc(x.warn.join(", "))}</small>` : ""}</td><td class="num">${esc(capTxt(x.cap) || x.fb || "–")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No signals ${key === "all" ? "stored yet" : "in this group"}.</p>`}
+        `<tr><td class="num muted">${dhm(x.at)}</td><td class="s">${esc(x.s)}${x.ours ? ` <small class="botc">bot</small>` : ""}${recNote(x)}</td><td style="white-space:normal;min-width:130px">${esc(x.label || "–")}${x.first === false ? ` <small class="muted">follow-up</small>` : ""}${x.weak ? ` <small class="muted">${x.weak === "roundup" ? "roundup list, weak" : "named in another company's release, weak"}</small>` : ""}${x.conf ? ` <small class="up">backed by a filing</small>` : ""}${x.halt ? ` <small class="down">${esc(x.halt)}</small>` : ""}${insTxt(x.ins)}</td><td style="white-space:normal;min-width:240px">${link(x.title || "–", x.url)}${(x.warn || []).length ? ` <small class="warn">⚠ ${esc(x.warn.join(", "))}</small>` : ""}</td><td class="num">${esc(capTxt(x.cap) || x.fb || "–")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No signals ${key === "all" ? "stored yet" : "in this group"}.</p>`}
       <details style="margin-top:8px"><summary class="muted" style="font-size:13px;cursor:pointer">Crawler collectors</summary><div class="log">${(q.health?.collectors || []).map((c) => `<div><span style="flex:none;width:140px">${esc(c.name)}</span><span class="${c.status === "ok" ? "up" : c.status === "idle" ? "muted" : "down"}" style="flex:none;width:110px;font-weight:600">${esc(c.status)}</span><p>${c.age != null ? c.age + " min ago" : ""}</p></div>`).join("") || `<p class="empty">None reported.</p>`}${(q.health?.supporting || []).map((c) => `<div><span style="flex:none;width:140px">${esc(c.name)}</span><span class="${c.status === "ok" ? "up" : c.status === "off" ? "muted" : "warn"}" style="flex:none;width:110px;font-weight:600">${esc(c.status)}</span><p>${esc(c.error || "feeds some fields only")}</p></div>`).join("")}</div></details></section>`;
   }
 
@@ -1219,7 +1253,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   const SLOT = { catalyst: "News or gap name", nonews: "Unexplained mover", flex: "Most active", "flex:halt": "Just halted or resumed", "flex:switcher": "Switcher pick", fill: "Filler (no name fits)", score: "Most active" };
   function server(d) {
     const sub = "What the trading server is doing and recording · updates within about 10 seconds of a change, at least every 3 to 10 minutes";
-    if (!ib) return header("Server", sub, d) + `<div class="banner sample">${ibErr ? "Could not load the server's view (" + esc(ibErr) + ")." : "Nothing pushed yet. The server's watcher sends the first snapshot once it is running."}</div>`;
+    if (!ib) return header("Server", sub, d) + `<div class="banner sample">${ibErr ? "Could not load the server's view (" + esc(ibErr) + ")." : "Nothing pushed yet. The server's watcher sends the first snapshot once it is running."}</div>` + historyCard();
     const r = ib.recorder || {}, sv = ib.server || {}, x = sv.recorder || {}, sy = sv.sync || {}, n = (v) => v == null ? "–" : Number(v).toLocaleString("en-GB");
     const age = (Date.now() - new Date(ib.at)) / 1000, stale = age > (r.state === "recording" ? 900 : 3600);
     const ago = age < 90 ? Math.round(age) + " s ago" : age < 5400 ? Math.round(age / 60) + " min ago" : dhm(ib.at);
@@ -1243,19 +1277,20 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     ${r.competing_session ? `<div class="banner bad"><h2>Another IBKR login is taking the market data</h2><span>Log into the IBKR website with your live username and click Log out. The recorder picks the data up again within about 5 minutes.</span></div>` : ""}
     <section class="kpis" aria-label="Server numbers">
       <div class="card kpi"><span class="lbl">Recorder</span><b>${esc(cap(stale ? "no report" : r.state || "–"))}</b><small>${rec ? (tick == null ? "no tick yet" : "last tick " + (tick < 90 ? tick + " s" : Math.round(tick / 60) + " min") + " ago") : "records 9 AM to 1 AM UK, Mon-Fri"}</small></div>
-      <div class="card kpi"><span class="lbl">Names tracked</span><b>${n(r.streaming)}</b><small>${lineFull ? `IBKR's line limit today is ${n(x.line_cap)}` : "room for more"}${(x.line_refused || []).length ? ` · ${x.line_refused.length} waiting` : ""}</small></div>
+      <button type="button" class="card kpi kbtn" data-set="nt:${ui.nt === "1" ? "" : "1"}" aria-expanded="${ui.nt === "1"}" title="Show the stocks being tracked and why"><span class="lbl">Names tracked <span aria-hidden="true">${ui.nt === "1" ? "▴" : "▾"}</span></span><b>${n(r.streaming)}</b><small>${lineFull ? `IBKR's line limit today is ${n(x.line_cap)}` : "room for more"}${(x.line_refused || []).length ? ` · ${x.line_refused.length} waiting` : ""} · ${ui.nt === "1" ? "click to hide the list" : "click to see them and why"}</small></button>
       <div class="card kpi"><span class="lbl">Quote rows a minute</span><b>${n(x.l1_rows_per_min != null ? Math.round(x.l1_rows_per_min) : null)}</b><small>${n(rows.l1)} quotes · ${n(rows.trades)} trades · ${n(rows.depth)} book rows today</small></div>
       <div class="card kpi"><span class="lbl">Holes since ${q.since ? hm(q.since) + " UK" : "start"}</span><b class="${q.missing ? "warn" : ""}">${q.since ? n(q.missing) + " min" : "–"}</b><small>${q.since ? `of ${n(q.minutes)} minutes recorded` : "not recording"}</small></div>
     </section>
+    ${ui.nt === "1" ? `<section class="card" id="tracked"><div class="ch"><h2>Stocks being tracked right now</h2><span>${watching.length} names · ${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(WHY[k] || k)} ${v}`).join(" · ")}</span></div>
+      ${watching.length ? `<div class="tw" style="max-height:460px;overflow-y:auto"><table><thead><tr><th>Stock</th><th>Why it is on the list</th><th>Level 2</th></tr></thead><tbody>${watching.sort(order).map(([s, rs]) =>
+        `<tr><td class="s">${tk(s)}</td><td style="white-space:normal;min-width:240px">${detail(rs)}</td><td>${hot.includes(s) ? `<span class="up">yes</span>` : `<span class="muted">–</span>`}</td></tr>`).join("")}</tbody></table></div>
+        <span class="note">Click a stock for its chart and news from the crawler. The list is rebuilt every 15 minutes from the crawler's news and pre-market gappers, IBKR's scanner, switcher picks and halts. A name can sit in several groups, so the counts add to more than the total.</span>` : `<p class="empty">${rec ? "The list arrives with the server's next update." : "Nothing is tracked outside recording hours."}</p>`}</section>` : ""}
     <section class="card"><div class="ch"><h2>Level 2 slots right now</h2><span>3 books at a time · rule ${esc(x.selection || "before the freeze")} · re-scored every 5 min</span></div>
       ${hot.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Why it holds the slot</th><th>Why it is on the list</th><th>Book from</th></tr></thead><tbody>${hot.map((s) =>
-        `<tr><td class="s">${esc(s)}</td><td>${esc(SLOT[slots[s]] || slots[s] || "Most active")}</td><td style="white-space:normal;min-width:200px">${detail((x.watching || {})[s])}</td><td class="num muted">${esc(((x.depth_venues || {})[s] || []).join(", ") || "–")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No stock holds a Level 2 slot right now.</p>`}
+        `<tr><td class="s">${tk(s)}</td><td>${esc(SLOT[slots[s]] || slots[s] || "Most active")}</td><td style="white-space:normal;min-width:200px">${detail((x.watching || {})[s])}</td><td class="num muted">${esc(((x.depth_venues || {})[s] || []).join(", ") || "–")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No stock holds a Level 2 slot right now.</p>`}
       ${(x.hot_log || []).length ? `<details style="margin-top:.6rem"><summary>Slot changes today (${x.hot_log.filter((e) => e.on).length} names took a slot)</summary><div class="log">${x.hot_log.slice().reverse().map((e) =>
         `<div><span style="flex:none;width:64px" class="muted num">${hm(e.t)}</span><span style="flex:none;width:70px;font-weight:600" class="${e.on ? "up" : "muted"}">${e.on ? "took" : "left"}</span><span><b>${esc(e.symbol)}</b>${e.on ? ` · ${esc(SLOT[e.slot] || e.slot || "most active")}` : ""}</span></div>`).join("")}</div><span class="note">Times are UK. Shows the last 40 changes since the recorder last started.</span></details>` : ""}</section>
-    <section class="card"><div class="ch"><h2>Stocks being tracked</h2><span>${watching.length} names · ${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(WHY[k] || k)} ${v}`).join(" · ")}</span></div>
-      ${watching.length ? `<div class="tw" style="max-height:460px;overflow-y:auto"><table><thead><tr><th>Stock</th><th>Why it is on the list</th><th>Level 2</th></tr></thead><tbody>${watching.sort(order).map(([s, rs]) =>
-        `<tr><td class="s">${esc(s)}</td><td style="white-space:normal;min-width:240px">${detail(rs)}</td><td>${hot.includes(s) ? `<span class="up">yes</span>` : `<span class="muted">–</span>`}</td></tr>`).join("")}</tbody></table></div>
-        <span class="note">The list is rebuilt every 15 minutes from the crawler's news and pre-market gappers, IBKR's scanner, switcher picks and halts. A name can sit in several groups, so the counts add to more than the total.</span>` : `<p class="empty">${rec ? "The list arrives with the server's next update." : "Nothing is tracked outside recording hours."}</p>`}</section>
+    ${historyCard()}
     <div class="cols">
       <div class="stack">
         <section class="card"><div class="ch"><h2>Holes in the recording</h2><span>minutes with no quotes at all</span></div>
@@ -1280,6 +1315,95 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
           <span class="note">Times are UK. Read-only page: nothing here can place an order or change the server.</span></section>
       </div>
     </div>`;
+  }
+
+
+  // ---------- tracking history (James, 11 Dec 2026): what was tracked, when, why, with which news, and what was learned ----------
+  // A tracked stock opens the news crawler's own Ticker analysis page (chart, news, filings) in a side panel.
+  const CRAWLER = "https://stock-crawler.apocf1modding.workers.dev";
+  const tk = (sym) => `<a href="${CRAWLER}/#/ticker/${encodeURIComponent(sym)}" data-tk="${esc(sym)}" title="Chart and news for ${esc(sym)}">${esc(sym)}</a>`;
+  function openTicker(sym) {
+    closeTicker();
+    const x = ib?.server?.recorder || {}, why = (x.watching || {})[sym], slot = (x.hot_slots || {})[sym];
+    const days = (hist?.history?.days || []).filter((dy) => dy.rows.some((r) => r.s === sym));
+    const rows = days.map((dy) => ({ date: dy.date, ...dy.rows.find((r) => r.s === sym) }));
+    const l2 = rows.reduce((a, r) => a + Object.values(r.hot || {}).reduce((p, q) => p + q, 0), 0);
+    const fin = (hist?.findings?.findings || []).filter((f) => (f.symbols || []).includes(sym));
+    const news = rows.flatMap((r) => r.news || []).slice(-3).reverse();
+    const url = `${CRAWLER}/#/ticker/${encodeURIComponent(sym)}`;
+    const el = document.createElement("div");
+    el.id = "tkpanel"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", sym + " detail");
+    el.innerHTML = `<div class="tkbox"><div class="tkhead"><div><h2>${esc(sym)}</h2><span class="muted">${why ? "Tracked now" + (slot ? " · Level 2 slot: " + esc((SLOT[slot] || slot).toLowerCase()) : " · quotes only") : "Not tracked right now"}</span></div>
+        <div class="acts"><a class="chip" href="${url}" target="_blank" rel="noopener">Open in the crawler ↗</a><button class="chip" type="button" id="tkclose">Close</button></div></div>
+      <div class="tkfacts">
+        <div><span>Why it is tracked</span><p>${why ? (why.map((t) => { const [k, ...rest] = String(t).split(" "); return `<small class="botc">${esc(WHY[k] || k)}</small>${rest.length ? " " + esc(rest.join(" ").replace(/ #\d+$/, "")) : ""}`; }).join(" · ") || "carried over from earlier today") : "–"}</p></div>
+        <div><span>Recording history</span><p>${rows.length ? `${rows.length} day${rows.length === 1 ? "" : "s"} recorded (${rows.map((r) => day(r.date, { day: "numeric", month: "short" })).join(", ")})${l2 ? " · " + mins(l2) + " of Level 2" : " · quotes only"}` : "No finished recording day yet"}</p></div>
+        ${rows.some((r) => r.move != null) ? `<div><span>Moves on recorded days</span><p>${rows.filter((r) => r.move != null).map((r) => `${day(r.date, { day: "numeric", month: "short" })} <span class="${cls(r.move)}">${pct(r.move, 1)}</span>`).join(" · ")}</p></div>` : ""}
+        ${news.length ? `<div><span>News while recorded</span><p>${news.map((nw) => `<small class="botc">${esc(nw.label || "news")}</small> ${esc(nw.title || "")}`).join("<br>")}</p></div>` : ""}
+        ${fin.length ? `<div><span>Research it fed</span><p>${fin.map((f) => `${esc(f.title || f.id)} <small class="muted">(${esc((STATUS[f.status] || [f.status])[0])})</small>`).join("<br>")}</p></div>` : ""}
+      </div>
+      <iframe src="${url}" title="${esc(sym)} in the news crawler" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      <span class="note">The chart and news below are the news crawler's own page. If it shows a sign-in or stays blank, use "Open in the crawler".</span></div>`;
+    document.body.appendChild(el);
+    el.addEventListener("click", (e) => { if (e.target === el || e.target.id === "tkclose") closeTicker(); });
+  }
+  function closeTicker() { const el = document.getElementById("tkpanel"); if (el) el.remove(); }
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-tk]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); openTicker(a.dataset.tk); }, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTicker(); });
+  const HP = { week: ["This week", 7], month: ["This month", 31], all: ["All time", 1e6] };
+  const mins = (m) => m == null ? "–" : m < 60 ? m + " min" : Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m";
+  const STATUS = { passed: ["Passed", "ok"], watch: ["Watching", "ok"], lead: ["Lead", "warn"], testing: ["Testing", "idle"], failed: ["Failed", "bad"] };
+  // symbol -> date -> row, for the News page's "recorded" note
+  const recordedMap = () => { const m = {}; (hist?.history?.days || []).forEach((dy) => dy.rows.forEach((r) => { (m[r.s] = m[r.s] || {})[dy.date] = r; })); return m; };
+  function historyCard() {
+    const days = hist?.history?.days || [], fin = hist?.findings?.findings || [];
+    const chips = (k, opts, cur) => `<div class="chips" role="group">${opts.map(([v, l]) => `<button class="chip" type="button" data-set="${k}:${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
+    const key = HP[ui.hp] ? ui.hp : "week";
+    if (!days.length) return `<section class="card"><div class="ch"><h2>History</h2><span>what was tracked, when and why</span></div><p class="empty">No history yet. The server builds it each night after the recording is processed, so the first days appear after the next US close.</p></section>`;
+    const last = days[days.length - 1].date, cut = new Date(new Date(last + "T12:00:00Z") - (HP[key][1] - 1) * 864e5).toISOString().slice(0, 10);
+    const sel = days.filter((x) => x.date >= cut);
+    const by = {};
+    sel.forEach((dy) => dy.rows.forEach((r) => { if (["SPY", "QQQ", "IWM"].includes(r.s)) return; (by[r.s] = by[r.s] || []).push({ date: dy.date, ...r }); }));
+    const tagOf = (w) => String(w).split(" ")[0];
+    const stocks = Object.entries(by).map(([s, rs]) => {
+      const tags = {}; rs.forEach((r) => [...new Set((r.why || []).map(tagOf))].forEach((t) => { tags[t] = (tags[t] || 0) + 1; }));
+      const hot = {}; rs.forEach((r) => Object.entries(r.hot || {}).forEach(([k, v]) => { hot[k] = (hot[k] || 0) + v; }));
+      const mv = rs.filter((r) => r.move != null);
+      return { s, rs, tags, hot, hotMin: Object.values(hot).reduce((a, b) => a + b, 0), min: rs.reduce((a, r) => a + (r.min || 0), 0),
+               news: rs.reduce((a, r) => a + (r.news || []).length, 0), halts: rs.reduce((a, r) => a + (r.halts || 0), 0),
+               move: mv.length ? mv.reduce((a, r) => a + r.move, 0) / mv.length : null,
+               fin: fin.filter((f) => (f.symbols || []).includes(s) && (f.sessions || []).some((x) => rs.some((r) => r.date === x))) };
+    });
+    const flt = { all: () => true, l2: (x) => x.hotMin > 0, news: (x) => x.news > 0 || x.tags.news, halts: (x) => x.halts > 0 || x.tags.halt, nonews: (x) => !x.tags.news && !x.tags.gap && !x.news };
+    const fk = flt[ui.hf] ? ui.hf : "all", show = stocks.filter(flt[fk]).sort((a, b) => b.hotMin - a.hotMin || b.rs.length - a.rs.length || b.min - a.min || a.s.localeCompare(b.s));
+    const capN = ui.hm === "all" ? show.length : 40;
+    const slotTot = {}; stocks.forEach((x) => Object.entries(x.hot).forEach(([k, v]) => { slotTot[k] = (slotTot[k] || 0) + v; }));
+    const slotAll = Object.values(slotTot).reduce((a, b) => a + b, 0);
+    const finSel = fin.filter((f) => (f.date || "") >= cut || (f.sessions || []).some((x) => x >= cut)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const whyTxt = (w) => { const [k, ...rest] = String(w).split(" "); return `<small class="botc">${esc(WHY[k] || k)}</small>${rest.length ? " " + esc(rest.join(" ")) : ""}`; };
+    const dayLine = (r) => `<div><span style="flex:none;width:92px" class="muted num">${day(r.date, { weekday: "short", day: "numeric", month: "short" })}</span><p>
+        ${(r.why || []).map(whyTxt).join(" · ") || `<span class="muted">no reason stored</span>`}
+        <br><span class="muted">Tracked ${esc(r.from || "")}-${esc(r.to || "")} New York (${mins(r.min)})${r.hot ? " · Level 2 " + Object.entries(r.hot).map(([k, v]) => `${mins(v)} as ${esc((SLOT[k] || k).toLowerCase())}`).join(", ") : ""}${r.move != null ? ` · moved <span class="${cls(r.move)}">${pct(r.move, 1)}</span> in regular hours${r.range != null ? `, range ${r.range}%` : ""}` : ""}${r.dv != null ? ` · $${r.dv}m traded` : ""}${r.halts ? ` · ${r.halts} halt${r.halts === 1 ? "" : "s"}` : ""}</span>
+        ${(r.news || []).map((n) => `<br><small class="botc">${esc(n.label || "news")}</small> ${esc(n.title || "")} <small class="muted">${n.at ? dhm(n.at) : ""}</small>`).join("")}</p></div>`;
+    return `<section class="card"><div class="ch"><h2>History</h2>${chips("hp", Object.entries(HP).map(([k, v]) => [k, v[0]]), key)}</div>
+      <section class="kpis" aria-label="History totals">
+        <div class="card kpi"><span class="lbl">Sessions recorded</span><b>${sel.length}</b><small>${day(sel[0].date, { day: "numeric", month: "short" })} to ${day(last, { day: "numeric", month: "short" })}</small></div>
+        <div class="card kpi"><span class="lbl">Stocks tracked</span><b>${stocks.length}</b><small>${stocks.reduce((a, x) => a + x.rs.length, 0)} stock-days · ${stocks.filter((x) => x.hotMin).length} had Level 2</small></div>
+        <div class="card kpi"><span class="lbl">Level 2 time by situation</span><b style="font-size:1rem">${slotAll ? Object.entries(slotTot).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${esc(SLOT[k] || k)} ${Math.round(100 * v / slotAll)}%`).join(" · ") : "–"}</b><small>${mins(slotAll)} of book recorded</small></div>
+        <div class="card kpi"><span class="lbl">Findings in this period</span><b>${finSel.length}</b><small>${finSel.filter((f) => ["passed", "watch"].includes(f.status)).length} holding up · ${finSel.filter((f) => f.status === "failed").length} failed</small></div>
+      </section>
+      <h3 style="margin:1rem 0 .4rem">What was learned</h3>
+      ${finSel.length ? `<div class="log">${finSel.slice(0, ui.hm === "fin" ? 200 : 12).map((f) => { const [l, c] = STATUS[f.status] || [cap(f.status || "note"), "idle"]; return `<div><span style="flex:none;width:92px" class="muted num">${f.date ? day(f.date, { day: "numeric", month: "short" }) : ""}</span><span style="flex:none;width:96px"><span class="pill ${c}" style="padding:2px 8px;font-size:12px">${esc(l)}</span></span><p><b>${esc(f.title || f.id || "")}</b>${f.effect ? ` · ${esc(f.effect)}` : ""}<br><span class="muted">${f.n != null ? Number(f.n).toLocaleString("en-GB") + " stock-sessions" : ""}${(f.sessions || []).length ? ` · ${f.sessions.length} session${f.sessions.length === 1 ? "" : "s"}` : ""}${f.source ? " · " + (f.source === "backfill" ? "past data" : "live recordings") : ""}${f.note ? " · " + esc(f.note) : ""}</span></p></div>`; }).join("")}</div>
+        ${finSel.length > 12 && ui.hm !== "fin" ? `<button class="chip" type="button" data-set="hm:fin" style="margin-top:.4rem;align-self:flex-start">Show all ${finSel.length}</button>` : ""}`
+        : `<p class="empty">${fin.length ? "No findings dated in this period." : "No findings published yet. The research loop's daily order-book read and test results will appear here once it starts publishing them."}</p>`}
+      <span class="note">Findings are patterns across many stocks, not facts about one ticker. Each stock below lists the findings its recordings fed.</span>
+      <h3 style="margin:1rem 0 .4rem">Stocks tracked</h3>
+      ${chips("hf", [["all", `All ${stocks.length}`], ["l2", `Had Level 2 ${stocks.filter(flt.l2).length}`], ["news", `With news ${stocks.filter(flt.news).length}`], ["nonews", `No news or gap ${stocks.filter(flt.nonews).length}`], ["halts", `Halted ${stocks.filter(flt.halts).length}`]], fk)}
+      <div class="hist">${show.slice(0, capN).map((x) => `<details><summary><b class="s">${tk(x.s)}</b><span class="num">${x.rs.length} day${x.rs.length === 1 ? "" : "s"}</span><span>${Object.entries(x.tags).sort((a, b) => b[1] - a[1]).map(([k]) => esc(WHY[k] || k)).join(", ") || "–"}</span><span class="num ${x.hotMin ? "up" : "muted"}">${x.hotMin ? "L2 " + mins(x.hotMin) : "quotes only"}</span><span class="num ${cls(x.move)}">${x.move != null ? pct(x.move, 1) : "–"}</span></summary>
+        <div class="log">${x.rs.slice().reverse().map(dayLine).join("")}
+        ${x.fin.length ? `<div><span style="flex:none;width:92px" class="muted">Fed into</span><p>${x.fin.map((f) => `${esc(f.title || f.id)} <small class="muted">(${esc((STATUS[f.status] || [f.status])[0])})</small>`).join("<br>")}</p></div>` : ""}</div></details>`).join("") || `<p class="empty">No stocks match this filter in the period.</p>`}</div>
+      ${show.length > capN ? `<button class="chip" type="button" data-set="hm:all" style="margin-top:.4rem;align-self:flex-start">Show all ${show.length}</button>` : ""}
+      <span class="note">Sorted by Level 2 time, then days tracked. The move is the average regular-hours move on the days tracked. SPY, QQQ and IWM are always recorded and left out. Updated ${hist.history.updated ? dhm(hist.history.updated) + " UK" : "nightly"}; a day appears after its recording is processed overnight.</span></section>`;
   }
 
   function ibkr(d) {
@@ -1434,11 +1558,13 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, val] = b.dataset.set.split(":"); ui[k] = val; store.set("ui", JSON.stringify(ui)); render(); }));
   }
   try { ui = { ...ui, ...JSON.parse(store.get("ui") || "{}") }; } catch {}
-  addEventListener("hashchange", () => { render(); scrollTo(0, 0); if (["ibkr", "server"].includes(view())) loadIbkr(); });
+  addEventListener("hashchange", () => { render(); scrollTo(0, 0); if (["ibkr", "server"].includes(view())) loadIbkr(); loadHistory(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   render(); load(); loadIbkr();
   setInterval(() => { if (!document.hidden) { load(); if (!["ibkr", "server"].includes(view())) loadIbkr(); } }, 60000);
   setInterval(() => { if (!document.hidden && ["ibkr", "server"].includes(view())) loadIbkr(); }, 10000);
+  setInterval(() => { if (!document.hidden) loadHistory(); }, 60000);
+  loadHistory();
   setInterval(() => { if (!document.hidden) loadQuotes(); }, 30000);
   if ("serviceWorker" in navigator && !window.DASH_DATA && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
