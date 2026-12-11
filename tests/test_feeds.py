@@ -57,3 +57,23 @@ def test_news_tracker_feed(tmp_path):
     r = feeds.news_tracker_review(tmp_path)
     assert "under $300m" in feeds.news_tracker_headlines(r)[0]
     assert "offering" in "\n".join(feeds.news_tracker_report_lines(r))
+
+
+def test_signals_review_reads_the_research_loops_file(tmp_path):
+    from tradebot.analyst import feeds
+    d = tmp_path / "autolab" / "signals"
+    d.mkdir(parents=True)
+    rows = [dict(family="a", tier="main", sym="XX", side=-1, signal_date="2026-12-11", price=5.0, status="new signal", verdict="PROPOSE"),
+            dict(family="b", tier="small", sym="YY", side=1, signal_date="2026-12-11", price=3.0, status="new signal", verdict="FAIL"),
+            dict(family="b", tier="small", sym="TJX", side=1, signal_date="2026-12-11", price=3.0, status="new signal", verdict="FAIL"),
+            dict(family="a", tier="main", sym="ZZ", side=-1, signal_date="2026-12-01", price=9.0, status="open")]
+    rows += [dict(family="a", tier="main", sym=f"S{i}", side=-1, signal_date="2026-11-20", status="closed", net=0.02 if i % 3 else -0.01) for i in range(12)]
+    (d / "latest.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\nnot json\n")
+    r = feeds.signals_review(tmp_path)
+    assert r["counts"] == {"new signal": 2, "open": 1, "closed today": 0, "closed": 12}
+    assert [x["sym"] for x in r["new"]] == ["XX", "YY"] and r["new_promising"] == 1      # TJX never listed
+    a = next(f for f in r["board"] if f["family"] == "a")
+    assert a["closed"] == 12 and a["wins"] == 8 and a["net_pct"] == 1.0
+    assert "2 new signal(s)" in feeds.signals_headlines(r)[0] and "best is a main" in feeds.signals_headlines(r)[1]
+    assert any("| a | main | PROPOSE |" in x for x in feeds.signals_report_lines(r))
+    assert feeds.signals_review(tmp_path / "none") is None
