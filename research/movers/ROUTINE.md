@@ -54,3 +54,12 @@ Each night:
 Rules: TJX is never studied or traded. Penny and micro-float trading is on hold: micro-tier results are
 research only. Assume IBKR Tiered fees everywhere. Shorts need an IBKR margin account and borrow, which
 is often unavailable on micro-floats; always note it.
+
+Rules added 11 Dec (audit "Audit the tape review and research system", James approved):
+- Final-year lock by family: Dec 2025 on has been looked at for the crash-odds short (audit, real-fee re-run).
+  Every new crash-odds version (fee caps, sizing, holds, filters) is judged on 2017-Nov 2025 plus the forward
+  record only (crash_forward.jsonl, with real fees from 8 Dec). Report Dec 2025 on as "seen", never as a test.
+- Survivorship: the shared panel misses most stocks delisted since late 2022 until the research loop's rebuild lands.
+  Treat 2023-25 short results as provisional; re-run the deposit benchmark (crash_short_realfee.py) on the rebuilt panel.
+- Borrow: real IBKR fee history (research-data finra/ibkr_fee_history.csv.gz) and the nightly fee + shares-available
+  files are the only borrow inputs for short tests. The fee model is a fallback for names without history.
