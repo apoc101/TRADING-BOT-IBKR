@@ -6,6 +6,8 @@ daily_review: the "Review strategies against live daily data" loop (paper-log da
   on 5 Dec 2026 for its weekly report to be in the pipeline (email later). It has weekly/latest.json with
   the week's patterns and nightly/latest.json with near-miss signals.
 news_tracker_review: how stocks move after each kind of news (tradebot.newslab.tracker, analysis/news_tracker.json).
+signals_review: the research loop's signals of the day (paper-log autolab/signals/latest.jsonl): every tested idea's
+  new signals, open trades and trades closed in the last 45 days. Audit 11 Dec 2026: the one file the bots read.
 """
 from __future__ import annotations
 
@@ -300,4 +302,101 @@ def switcher_report_lines(r: dict | None) -> list[str]:
     by = rec.get("by_part") or []
     if by:
         L += ["", "Closed so far by strategy: " + "; ".join(f"{x['name']} {x['closed']} at {_f(x['net_pct'])}" for x in by) + "."]
+    return L
+
+
+# ---------- research signals of the day ----------
+GOOD_VERDICTS = ("PROPOSE", "WATCH")
+EXCLUDED = {"TJX"}
+
+
+def _rows(p: Path) -> list[dict]:
+    try:
+        text = p.read_text()
+    except OSError:
+        return []
+    out = []
+    for line in text.splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(r, dict):
+            out.append(r)
+    return out
+
+
+def signals_review(state: Path) -> dict | None:
+    """The research loop's signals file. status "new signal" = on the last close, entered at the next open; "open" =
+    inside its hold; "closed today" / "closed" = exited (kept 45 days). `verdict` and `near_miss` say whether the idea
+    passed, nearly passed or failed (absent in the first files). Records only: nothing here places a trade."""
+    rows = [r for r in _rows(Path(state) / "autolab" / "signals" / "latest.jsonl") if str(r.get("sym", "")).upper() not in EXCLUDED]
+    if not rows:
+        return None
+    has_verdict = any("verdict" in r or "near_miss" in r for r in rows)
+
+    def promising(r):
+        return r.get("verdict") in GOOD_VERDICTS or bool(r.get("near_miss"))
+
+    new = [r for r in rows if r.get("status") == "new signal"]
+    new.sort(key=lambda r: (not promising(r), r.get("verdict") != "PROPOSE", str(r.get("family")), str(r.get("sym"))))
+    fam: dict = {}
+    for r in rows:
+        k = (r.get("family"), r.get("tier"))
+        f = fam.setdefault(k, dict(family=k[0], tier=k[1], verdict=r.get("verdict"), near_miss=bool(r.get("near_miss")),
+                                   new=0, open=0, closed=0, wins=0, net_sum=0.0))
+        st = r.get("status")
+        if st == "new signal":
+            f["new"] += 1
+        elif st == "open":
+            f["open"] += 1
+        elif st in ("closed", "closed today") and isinstance(r.get("net"), (int, float)):
+            f["closed"] += 1
+            f["wins"] += r["net"] > 0
+            f["net_sum"] += r["net"]
+    board = []
+    for f in fam.values():
+        f["net_pct"] = round(100 * f.pop("net_sum") / f["closed"], 2) if f["closed"] else None
+        board.append(f)
+    board.sort(key=lambda f: (-(f["closed"] >= 10), -(f["net_pct"] if f["net_pct"] is not None else -99)))
+    keep = ("family", "tier", "sym", "side", "price", "signal_date", "verdict", "near_miss", "params")
+    return dict(signal_date=max((str(r.get("signal_date") or "") for r in rows), default=None), has_verdict=has_verdict,
+                counts={k: sum(r.get("status") == k for r in rows) for k in ("new signal", "open", "closed today", "closed")},
+                new=[{k: r.get(k) for k in keep} for r in new][:60], new_promising=sum(promising(r) for r in new),
+                ideas_with_new=len({(r.get("family"), r.get("tier")) for r in new}), board=board)
+
+
+def signals_headlines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    c = r["counts"]
+    out = [f"SIGNALS (research loop, records only): {c['new signal']} new signal(s) on the {r['signal_date']} close from "
+           f"{r['ideas_with_new']} idea(s)" + (f", {r['new_promising']} from ideas that passed or nearly passed" if r["has_verdict"] else "")
+           + f"; {c['open']} trades open across all tested ideas."]
+    tested = [f for f in r["board"] if f["closed"] >= 10 and f["net_pct"] is not None]
+    if tested:
+        b = tested[0]
+        out.append(f"SIGNALS forward (last 45 days): best is {b['family']} {b['tier']} at {_f(b['net_pct'])} a trade over {b['closed']} closed "
+                   f"({b['wins']} wins){' [' + b['verdict'] + ']' if b.get('verdict') else ''}.")
+    return out
+
+
+def signals_report_lines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    c = r["counts"]
+    L = ["## Research signals of the day (records only)", "",
+         f"From the research loop's file for the {r['signal_date']} close: {c['new signal']} new, {c['open']} open, "
+         f"{c['closed today']} closed today, {c['closed']} closed in the last 45 days."
+         + ("" if r["has_verdict"] else " This file has no verdicts yet, so failed ideas are listed with the rest."), ""]
+    if r["new"]:
+        L.append("New signals (entered at the next open if an idea were live): " + "; ".join(
+            f"{x['sym']} {'short' if (x.get('side') or 0) < 0 else 'long'} ({x['family']} {x['tier']}"
+            + (f", {x['verdict']}" if x.get("verdict") else "") + (", near miss" if x.get("near_miss") else "") + ")"
+            for x in r["new"][:25]) + ("; ..." if len(r["new"]) > 25 else "") + ".")
+        L.append("")
+    L += ["| Idea | Tier | Verdict | New | Open | Closed (45 d) | Net a trade | Wins |", "|---|---|---|---|---|---|---|---|"]
+    for f in r["board"][:30]:
+        L.append(f"| {f['family']} | {f['tier']} | {f.get('verdict') or ('near miss' if f.get('near_miss') else '-')} | {f['new']} | "
+                 f"{f['open']} | {f['closed']} | {_f(f['net_pct'])} | {f['wins']} |")
     return L
