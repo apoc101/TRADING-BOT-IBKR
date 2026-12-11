@@ -1591,6 +1591,35 @@ def s_momentum_acceleration(mkt, tier, k):
     return _top_k(score, first, ok, k)
 
 
+def s_earn_gapup_from_low(mkt, tier, gap_min):
+    """A results 8-K (item 2.02) day on which the stock gaps up `gap_min`+ at the open while its prior close was within
+    10% of its 252-session low, and closes above the open: buy the next open (a first good report from the lows
+    starts a turnaround that analysts are slow to price)."""
+    ev = filings_8k(mkt, r"2\.02")
+    ev_prev = np.zeros_like(ev); ev_prev[1:] = ev[:-1]
+    c = mkt.df["close"]
+    lo = c.rolling(252, min_periods=240).min().shift(1).to_numpy("float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        near_low = prev_close(mkt) / lo <= 1.10
+        g = np.nan_to_num(gap(mkt)) >= gap_min
+        held = mkt.c > mkt.o
+    return (ev | ev_prev) & near_low & g & held & tier_mask(mkt, tier)
+
+
+def s_close_spike_nonews(mkt, tier, jump):
+    """A stock jumps `jump`+ on 5x its usual volume and closes within 3% of the day's high, with no 8-K that day or the
+    day before and not already up 50% over 20 sessions: short the next open (a news-less closing ramp in a thin
+    stock is usually promotion or a squeeze that reverses)."""
+    news = filings_8k(mkt, r".+")
+    news_prev = np.zeros_like(news); news_prev[1:] = news[:-1]
+    c20 = mkt.df["close"].shift(20).to_numpy("float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        big = (np.nan_to_num(day_ret(mkt)) >= jump) & (np.nan_to_num(vol_ratio(mkt)) >= 5)
+        at_high = mkt.c >= 0.97 * mkt.h
+        not_run = np.nan_to_num(prev_close(mkt) / c20, nan=9) < 1.5
+    return big & at_high & not_run & ~news & ~news_prev & tier_mask(mkt, tier)
+
+
 def s_low_vol(mkt, tier, k):
     """Each week's first session: buy the k stocks with the lowest 60-session volatility of daily returns, among
     stocks with 60 sessions of history (the low-volatility anomaly: Ang et al. 2006, Baker et al. 2011)."""
@@ -2842,6 +2871,17 @@ FAMILIES = [
            "Reason: accelerating trends attract more buyers; risk: blow-off tops. Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_momentum_acceleration, ("k",), added="2026-12-11"),
+    Family("earn_gapup_from_low_long", "SEC 8-K store. On a results day (item 2.02) a stock trading within 10% of its "
+           "1-year low gaps up 5% or 10%+ and closes above the open: buy the next open, hold 20 or 60 days. Reason: a first "
+           "good report from the lows starts a turnaround that analysts price slowly; risk: dead-cat bounce. Long-only.",
+           1, {"gap_min": [0.05, 0.10], "hold": [20, 60], "stop": [None]},
+           s_earn_gapup_from_low, ("gap_min",), added="2026-12-11"),
+    Family("close_spike_nonews_short", "SEC 8-K store plus price. A stock jumps 20% or 40%+ on 5x volume and closes near "
+           "the high with no 8-K that day or the day before (and not already a 20-day runner): short the next open, hold "
+           "3 or 10 days. Reason: news-less closing ramps in thin stocks are promotion or squeezes that give back; risk: "
+           "news lands later. Needs a margin account.",
+           -1, {"jump": [0.20, 0.40], "hold": [3, 10], "stop": [None]},
+           s_close_spike_nonews, ("jump",), borrow={"main": 0.05, "small": 0.20}, added="2026-12-11"),
     Family("high52_proximity_long", "Mainstream momentum, not tested yet in the loop. Each week buy the 10 or 30 "
            "stocks closest to their 52-week high; hold 20 or 40 days. Reason: investors anchor on the 52-week high "
            "and under-react to news that pushes a stock through it (George and Hwang 2004); risk: crowded, and it "
