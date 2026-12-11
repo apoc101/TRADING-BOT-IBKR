@@ -2,9 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-10T05:30:00+00:00 vps-23119a33 python[99128]:     self.ensure()
-2026-12-10T05:30:00+00:00 vps-23119a33 python[99128]:   File "/srv/tradebot/bot/src/tradebot/orderflow/backfill.py", line 124, in ensure
-2026-12-10T05:30:00+00:00 vps-23119a33 python[99128]:     raise RuntimeError("Gateway unreachable")
 2026-12-10T05:30:00+00:00 vps-23119a33 python[99128]: RuntimeError: Gateway unreachable
 2026-12-10T05:30:00+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=exited, status=1/FAILURE
 2026-12-10T05:30:00+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'exit-code'.
@@ -82,3 +79,6 @@ ActiveState=activating
 2026-12-11T05:27:57+00:00 vps-23119a33 python[147796]: 2026-12-11 05:27:57,782 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
 2026-12-11T05:28:05+00:00 vps-23119a33 python[147796]: 2026-12-11 05:28:05,848 INFO Warning 1102, reqId -1: Connectivity between IBKR and Trader Workstation has been restored - data maintained. All data farms are connected: eufarm; euhmds; ushmds; secdefeu.
 2026-12-11T05:28:54+00:00 vps-23119a33 python[147796]: 2026-12-11 05:28:54,554 INFO 2025-01-08|SANA: trades mismatch (None) quotes skipped (None), 1102 requests so far
+2026-12-11T05:46:10+00:00 vps-23119a33 python[147796]: 2026-12-11 05:46:10,193 INFO 2025-01-08|VIR: trades partial (57679) quotes done (24961), 1188 requests so far
+2026-12-11T05:46:33+00:00 vps-23119a33 python[147796]: 2026-12-11 05:46:33,910 INFO 2025-01-08|MYSE: trades empty (0) quotes empty (0), 1190 requests so far
+2026-12-11T05:46:58+00:00 vps-23119a33 python[147796]: 2026-12-11 05:46:58,012 INFO 2025-01-08|SILO: trades empty (0) quotes empty (0), 1192 requests so far
