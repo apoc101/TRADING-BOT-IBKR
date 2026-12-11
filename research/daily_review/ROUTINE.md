@@ -58,17 +58,20 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    with the weeks and pooled numbers. A pattern that holds across weeks goes to the inbox with that
    evidence; one that reversed gets its inbox line's note updated in the report, not re-proposed.
 3c. Show the BAR TO BEAT at the top of the report (check project memory and the movers lab for a newer figure
-   first). Current bar (movers lab, 8 Dec 2026, on real IBKR borrow fees downloaded 8 Dec): about £18,400 on
-   historical data = £2,000 on 1 Jan 2023 plus £250 on the first trading day of each month (£13,750 paid in)
-   to 4 Dec 2026, from the crash-odds short (top-1 walk-forward crash odds 3%+, $5+, $3m+/day, next open,
-   5-day hold, 5% of equity per short, IBKR Tiered); worst fall 26%; the last year is already-seen data; needs
-   margin. It replaces the 5 Dec figure of £36,800, which used estimated borrow (real fees on these picks are
-   about 2.5x the estimate). Per trade on real fees: about +3.1% over 5 days, Dec 2021 to Nov 2025, every year
-   positive; close to nothing in 2019-21. Lead under test in the movers lab (not yet the bar): skip days when
-   the top pick costs over 300%/yr to borrow; worst fall drops from 26% to 9% and the deposit run ends at
-   about £21,400 (£24,200 on 10-day holds). Report it as a lead, not the bar, until it clears the gates.
-   Source: https://claude.ai/artifact/8EeRvcJLFQkXJCm6mB5cZ7 ("Update, 8 December"). Say for each new strategy design whether it could plausibly beat the bar and
-   what would have to be true.
+   first). Current bar (movers lab, 11 Dec 2026, re-run on the shared panel that now includes the 1,168 stocks
+   delisted 2022-26; real IBKR borrow fees where known, about 81% of picks, estimate for the rest): about
+   £13,828 on historical data = £2,000 on 1 Jan 2023 plus £250 on the first trading day of each month (£13,750
+   paid in) to 11 Dec 2026, from the crash-odds short (top-1 walk-forward crash odds 3%+, $5+, $3m+/day, next
+   open, 5-day hold, 5% of equity per short, IBKR Tiered); worst fall 44%; needs margin. 10-day hold version:
+   £19,557, worst fall 29%. Test years only (to Nov 2025): 5-day £13,470, 10-day £12,023. Per trade, Dec 2021 to
+   Nov 2025: +3.0% (5-day), +4.3% (10-day); the account is hurt by squeeze tails (SDOT -900% in June 2026, a
+   seen year). History: £36,800 (5 Dec, estimated borrow) -> £18,400 (8 Dec, real fees, no delisted stocks) ->
+   £13,828 (11 Dec, delisted stocks added). Full output: project files
+   movers-research/benchmark-2026-12-11-delisted-panel.txt. Lead under test in the movers lab (not the bar):
+   skip days when the top pick costs over 300%/yr to borrow; its 8 Dec figures (worst fall 9%, about £21,400)
+   predate the delisted-stocks panel, so quote them only once the movers lab re-runs them. Doc:
+   https://claude.ai/artifact/8EeRvcJLFQkXJCm6mB5cZ7. Say for each new strategy design whether it could
+   plausibly beat the bar and what would have to be true.
 4. DESIGN STRATEGIES (James, 5 Dec: the weekly bot must look for and create strategies from what it sees).
    Turn each promising pattern into a testable rule: entry trigger known at the close (or pre-market),
    universe, side, hold, exit, data needed, why it should work, and which existing idea it might duplicate.
