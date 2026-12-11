@@ -160,6 +160,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | month_end_losers_long@small | 10 | 2.6 |
 | momentum_acceleration_long@main | 0 | 2.4 |
 | momentum_acceleration_long@small | 0 | 2.4 |
+| earn_gapup_from_low_long@main | 0 | 1.7 |
+| earn_gapup_from_low_long@small | 0 | 0.6 |
+| close_spike_nonews_short@main | 2 | 0.4 |
+| close_spike_nonews_short@small | 0 | 0.5 |
 | high52_proximity_long@main | 10 | 10.3 |
 | high52_proximity_long@small | 10 | 10.3 |
 | newsless_reversal_long@main | 10 | 10.3 |
@@ -221,7 +225,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
   - Signal ledger: 0 reclaim signal(s) recorded today, 9 in all.
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
-- Crawler news, 2026-12-08, 2026-12-09, 2026-12-10: news 3406, other news 744, sec-8k 490, insider sell 354, mover 10% 284, sec-6k 283, legal 276, volatility pause 202, 8-K 7.01 170, 8-K 8.01 146, mover 25% 140, insider buy 136
+- Crawler news, 2026-12-09, 2026-12-10, 2026-12-11: news 2321, other news 527, sec-8k 347, insider sell 280, legal 243, sec-6k 189, mover 10% 179, volatility pause 160, insider buy 117, 8-K 7.01 111, 8-K 8.01 109, mover 25% 96
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (24 notes)

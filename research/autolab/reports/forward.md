@@ -30,6 +30,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | buyback_shrink_long | main | 2026-12-05 | -0.33% | 0 | n/a | 0 | - | - |
 | catalyst_8k_long | main | 2026-12-06 | -2.62% | 0 | n/a | 0 | - | - |
 | catalyst_8k_long | small | 2026-12-06 | +0.30% | 0 | n/a | 0 | - | - |
+| close_spike_nonews_short | main | 2026-12-11 | +0.28% | 0 | n/a | 0 | - | - |
+| close_spike_nonews_short | small | 2026-12-11 | -0.13% | 0 | n/a | 0 | - | - |
 | coil_breakout_long | main | 2026-12-05 | -0.48% | 0 | n/a | 0 | - | - |
 | coil_breakout_long | small | 2026-12-05 | -0.11% | 0 | n/a | 0 | - | - |
 | crash_drift_short | main | 2026-12-04 | -1.36% | 0 | n/a | 0 | FRHC, BHF, BKV, COGT, PLAB | - |
@@ -64,6 +66,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | dtc_short | small | 2026-12-06 | -1.74% | 0 | n/a | 0 | - | - |
 | earn_gapdown_rebound_long | main | 2026-12-06 | -0.74% | 0 | n/a | 0 | - | - |
 | earn_gapdown_rebound_long | small | 2026-12-06 | -1.13% | 0 | n/a | 0 | - | - |
+| earn_gapup_from_low_long | main | 2026-12-11 | +1.78% | 0 | n/a | 0 | - | - |
+| earn_gapup_from_low_long | small | 2026-12-11 | +4.78% | 0 | n/a | 0 | - | - |
 | earn_second_leg_long | main | 2026-12-07 | -1.96% | 0 | n/a | 0 | - | - |
 | earn_second_leg_long | small | 2026-12-07 | +0.26% | 0 | n/a | 0 | - | - |
 | earnings_premium_long | main | 2026-12-09 | +0.41% | 0 | n/a | 0 | ACN, AYI, MKC, MU | - |
