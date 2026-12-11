@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 89,
   "external_variants": 872,
-  "loop_ideas": 258,
-  "loop_variants": 2319
+  "loop_ideas": 262,
+  "loop_variants": 2335
  },
  "pass_mark": {
   "min_trades": 300,
@@ -20,35 +20,35 @@
  },
  "round": [
   {
-   "family": "earn_gapup_from_low_long",
+   "family": "low_turnover_momentum_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 275,
-   "oos_net": 0.017820740119820346,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "earn_gapup_from_low_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 222,
-   "oos_net": 0.04779414177915169,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "close_spike_nonews_short",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 90,
-   "oos_net": 0.0027650625147787734,
+   "oos_trades": 758,
+   "oos_net": 0.0016219233974298988,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "close_spike_nonews_short",
+   "family": "low_turnover_momentum_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 97,
-   "oos_net": -0.0012689774118183439,
+   "oos_trades": 1250,
+   "oos_net": 0.0016024312213428061,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "intraday_reversal_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 4144,
+   "oos_net": -0.005670549190016947,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "intraday_reversal_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 2030,
+   "oos_net": -0.02195095138820883,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
