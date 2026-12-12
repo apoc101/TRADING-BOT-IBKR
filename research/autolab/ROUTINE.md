@@ -201,3 +201,11 @@ tests every untested tier.
   dollar-volume fifth on the same day; `worst_fall` = at 5% stakes (20 slots) the account's worst fall is no deeper
   than 25%. Both are stricter only; ideas judged before 11 Dec keep their ledger verdict, and re-runs under the void
   rule record the new verdict in `ledger/amendments.jsonl`.
+
+## Added 12 Dec 2026: where each round's output goes (James chose "small PRs + data branch")
+
+- Ledger and reports: run `python research/autolab/push_data.py "<round>: <ideas and verdicts>"` at the end of every
+  round. It commits `research/autolab/ledger/` and `research/autolab/reports/` to branch `autolab-data`.
+- Code (new Family entries, fixes): keep working on `claude/project-thread-7pm02p`, then copy the changed code files onto a
+  fresh branch from main (`claude/autolab-<topic>-<date>`) and open one small PR. Never open a PR from the work branch
+  itself (it carries ledger/report files that belong on `autolab-data`). One open code PR at a time; add to it until merged.
