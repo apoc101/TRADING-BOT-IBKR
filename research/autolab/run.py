@@ -33,12 +33,17 @@ def main():
     ap.add_argument("--tiers", default="main,small")
     ap.add_argument("--max-age-days", type=float, default=7.0)
     ap.add_argument("--no-publish", action="store_true", help="do not push results to paper-log/autolab/")
+    ap.add_argument("--force-daily", action="store_true", help="re-run the once-per-panel-date jobs anyway")
     a = ap.parse_args()
     sys.stdout.reconfigure(line_buffering=True)   # progress survives a kill
     restore_ledger()
     today = dt.date.today().isoformat()
-    todo = [(f, t) for f in FAMILIES for t in a.tiers.split(",")
-            if (not a.only or f.name in a.only.split(",")) and not already_run(f.name, t)]
+    tiers = a.tiers.split(",")
+    # A bare run tests only ideas with no ledger rows at all; a family already judged on one tier (e.g. the book
+    # families, run with --tiers main) is never extended to another tier unless --only names it (11 Dec slip).
+    todo = [(f, t) for f in FAMILIES for t in tiers
+            if (f.name in a.only.split(",") if a.only else not any(already_run(f.name, x) for x in ("main", "small")))
+            and not already_run(f.name, t)]
     mkt = Market(build_panel(a.max_age_days), funds())
     if not todo:
         print("Nothing new to test: every idea in families.py is already in the ledger.")
@@ -50,24 +55,38 @@ def main():
         print(f"{fam.name:24s} {tier:5s} {r['verdict']:8s} oos trades {r.get('oos_trades', 0):5d} "
               f"net {100 * r.get('oos_net', float('nan')):+.2f}%  stopped at: {r['failed_at']}")
     clear_cache()
-    fwd = run_shadow(mkt)
-    print("forward log:", len(fwd), "ideas,", sum(s["closed_trades"] for s in fwd), "closed trades on new data")
-    clear_cache()
-    ctx = write_context(mkt, today)
-    print("market:", ctx["market"].get("regime"), "| paper trades:", ctx["paper"]["reclaim"]["trades"] + ctx["paper"]["squeeze"]["trades"])
-    try:
-        import scenario_report
-        sc = scenario_report.build(mkt, today)
-        n = sc["now"]
-        print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
-    except Exception as e:
-        print("scenario report skipped:", e)
-    try:                                   # today's switch table for the bot's forward testing and the dashboard
-        import switch_state
-        st = switch_state.build(mkt)
-        print("switcher:", st["cell"], "|", sum(x["on"] for x in st["strategies"]), "strategies on")
-    except Exception as e:
-        print("switch state skipped:", e)
+    # The forward log, market context, scenario report, switcher tables and the day's signals file only change when
+    # the price panel gains a day, so they run once per panel date (audit 11 Dec, James approved), not every round.
+    import json as _json
+    panel_date = str(mkt.dates[-1].date())
+    state_p = Path(__file__).parent / "reports" / "daily_state.json"
+    state = _json.loads(state_p.read_text()) if state_p.exists() else {}
+    if state.get("panel_date") == panel_date and not a.force_daily:
+        print(f"daily jobs: already done for panel date {panel_date} at {state.get('done_at')}; skipped")
+    else:
+        fwd = run_shadow(mkt)
+        print("forward log:", len(fwd), "ideas,", sum(s["closed_trades"] for s in fwd), "closed trades on new data")
+        import shadow as _sh
+        day, n = _sh.write_signals(mkt, [Path(__file__).parent / "reports" / "signals",
+                                         Path("/mnt/project-files/autolab/signals")])
+        print(f"signals file: {n} rows for {day}")
+        clear_cache()
+        ctx = write_context(mkt, today)
+        print("market:", ctx["market"].get("regime"), "| paper trades:", ctx["paper"]["reclaim"]["trades"] + ctx["paper"]["squeeze"]["trades"])
+        try:
+            import scenario_report
+            sc = scenario_report.build(mkt, today)
+            n = sc["now"]
+            print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
+        except Exception as e:
+            print("scenario report skipped:", e)
+        del fwd
+        clear_cache()
+        import gc, subprocess
+        gc.collect()
+        subprocess.run([sys.executable, str(Path(__file__).with_name("switch_tables.py")), str(a.max_age_days)])
+        state_p.parent.mkdir(exist_ok=True)
+        state_p.write_text(_json.dumps({"panel_date": panel_date, "done_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}))
     clear_cache()
     write_reports(today, done)
     mirror_ledger()

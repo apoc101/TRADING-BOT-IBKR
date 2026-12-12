@@ -148,7 +148,7 @@ def render(data: dict) -> str:
     out += ["", "## Older studies (before the loop)", ""]
     out += [f"- {s['date']} {s['study']}: {s.get('ideas')} ideas, {s.get('variants')} versions, {s.get('result')}"
             for s in data["historic"]]
-    out += [f"- {t['date']} movers lab: {t.get('idea')} ({t.get('ideas')} ideas, {t.get('settings')} settings): {t.get('verdict')}"
+    out += [f"- {t.get('date', '')} movers lab: {t.get('idea')} ({t.get('ideas')} ideas, {t.get('settings')} settings): {t.get('verdict')}"
             for t in data["movers"]]
     queued = [b for b in data["backlog"] if str(b.get("status", "")).startswith("queued")]
     out += ["", f"## Backlog still queued ({len(queued)})", ""]

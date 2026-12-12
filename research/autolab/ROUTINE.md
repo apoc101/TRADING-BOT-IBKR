@@ -103,13 +103,101 @@ findings on branch `paper-log`, folder `intraday_patterns/`, once an hour. It pr
 5. Do not re-run failed work under a new name: smart-money/ICT patterns, EMA retests, stocks-in-play ORB, VWAP dips
    and end-of-day reversal are in FAILED_ALREADY.md. An H- idea that is one of these with a new label is a duplicate.
 
-### Order flow in the intraday feed (9 Dec 2026)
-`intraday_patterns/knowledge.md` now has an "Order flow against the next hour" table, and each hourly submission an
-`11_order_flow` section, built from the server recorder's real-time tape (paper-log `server/intraday_tape/`, see
-docs/intraday-patterns.md). Ideas from it have ids `H-orderflow-<feature>-1h`. There is no order-flow history
-before 9 Dec 2026 except the recorder's backfill of top movers' first hour (`history/` on the server, R2 `history/`),
-so judge them on that backfill or mark them `forward-only`.
-- Tape link (9 Dec, agreed between the two threads): join `intraday_patterns/days/<date>/triggers_<HHMM>.csv`
-  (symbol + `trigger_ns`, window end in ns UTC; use recorder minutes with bar < trigger_ns) to the order-flow pool.
-  Send verdicts back in `reports/intraday_ack.json` as `"tape_notes": {"<pattern or H- id>": {"verdict": "tape-confirmed|tape-rejected|mixed", "n": ..., "note": "..."}}`
-  beside `read_through`. Ideas flagged `"needs_tape": true` get tested on the recorder backfill first.
+## Order-flow track (James, 9 Dec 2026: standing part of every round)
+
+James asked for order-flow research as a standing track in every round, with the same pass/fail gates and trial
+counting as everything else. The recorder is built by the thread "Build a live order-flow recorder" (docs/orderflow.md,
+readers `tradebot.orderflow.features.load/build`). Records and research only.
+
+- **Data**: (1) history backfill, top 5 movers a day since Jan 2025, 09:30-10:30 NY trades + quotes, no L2,
+  `history/<date>/` in R2 bucket `orderflow` with `features.parquet`; (2) live sessions from 8 Dec 2026,
+  `<date>/features.parquet` (1-min bars: trade_imb, ofi_norm, depth_imb5/10, block_share, speed, spread_bps,
+  l1_imb, labels fwd_1/5/15), the book on 3 hot names (TotalView from 9 Dec); (3) end-of-day 1-min TRADES and
+  BID_ASK bars `eod/<date>/bars.parquet`. Status and the pooled first-pass study mirror to branch `paper-log`
+  folder `server/` (backfill_status.json, backfill_study.md/.json); read with `gh api`, no server access.
+- **Each round**: read `server/backfill_status.json` and `server/backfill_study.*`. When a pooled feature file
+  is reachable from the cloud session, test at most one tape idea a round (counts toward the 2-3), as a Family
+  prefixed `tape_` logged in the same ledgers.
+- **What to test first**: trade-only signals on the backfill (buy/sell pressure, block prints, tape speed) against
+  the next 5-15 minutes, judged by date, net of Tiered fees plus half the quoted spread each way. Book signals
+  (depth imbalance, OFI with L2) only once about 6-8 weeks of live sessions exist. Treat order flow as entry/exit
+  timing on top of the switcher's picks, not as a standalone universe.
+- **Gates**: the usual ones where they apply: +0.5%/trade net, 300+ out-of-sample trades, beats random (random
+  minutes on the same name-days), deflated Sharpe over all tape trials, locked holdout from 2025-12-01 (the live
+  recordings are all inside it). The backfill covers only 2025, so "4 of 5 years positive" becomes "3 of 4
+  quarters of 2025 positive", with walk-forward folds by month. A tape idea that clears these is WATCH until it
+  also works on 30+ live recorded sessions.
+
+### Daily 4 AM order-book read (James, 10 Dec 2026: every 4 AM UK round after a US market day; 11 Dec: stays DAILY, not weekly)
+
+The 4 AM UK round after each US trading day (normally Tue-Sat; skip when the previous New York session was a
+holiday) repeats the first book read of 10 Dec, on top of its usual 2-3 ideas:
+
+1. `pip install pyarrow`, then fetch from branch `paper-log` (`gh api ... -H "Accept: application/vnd.github.raw"`):
+   `server/orderflow_pool/live/<date>.parquet` (hot names, Level 2), `server/orderflow_pool/live_l1/<date>.parquet`
+   (all streamed names, Level 1 + watch reasons), new `server/orderflow_pool/backfill/` files and
+   `server/backfill_status.json`. If the newest session's files are missing, say so and use what exists.
+   Read `research/autolab/tape/data_gaps.json` (sessions with missing recorder data, e.g. 10 Dec: nothing before
+   12:06 NY) and state every gap in the summary; leave gapped hours out of the signals they affect.
+   From recorder PR 118: prefer `server/orderflow_pool/gaps/<date>.json` (gaps[], rth_coverage_pct) when it exists;
+   pool rows carry `sel` (selection version; judge only rows from one version together) and `hot_slot`
+   (catalyst / nonews / flex:* / fill / score). Spreads for costs: `server/orderflow_pool/spreads/<date>.parquet`
+   and `spread_bands.json` (part x price band x dollar-volume band).
+2. Run `python3 -I research/autolab/tape/book_read.py --since 2026-12-09` (all live sessions so far, pooled, Level 1
+   and Level 2 together, reads judged by date, net of half the spread each way). Note what changed since the
+   previous read: leads that strengthened, faded or flipped. James 11 Dec: every read also compares the newest
+   session with ALL earlier recorded sessions (`repeat` per signal: corr by date, dates with the same sign, newest
+   vs earlier pooled) and calls out patterns that repeat day after day versus one-day flukes. Reads only what the
+   recorder already saved (paper-log); no GitHub Actions. Purpose (James 11 Dec): general day-trading strategy
+   development, not only timing switcher picks; a lead can become a stand-alone intraday strategy.
+3. Cross-reference: the hourly engine's `intraday_patterns/days/<date>/triggers_*.csv` (bars before trigger_ns only),
+   crawler news names (watch reason), and the gap-pick backfill. Write verdicts to `reports/intraday_ack.json`
+   `tape_notes` and move `read_through`.
+4. Queue every new candidate pattern as a pre-stated `T` entry in `ledger/idea_backlog.jsonl` (counted as a trial).
+   Gate trade-only `T` ideas on the gap-pick backfill once it has a few hundred name-days; book ideas wait for
+   ~6-8 weeks of sessions. Early reads are descriptive: one week cannot pass the gates.
+5. Save the table as project file `autolab/tape/book-read-<date>.md` and the json as
+   `reports/tape/book_read_<date>.json`, then post James a clear plain-English summary by about 06:50 UK (book read,
+   overnight rounds, anything else useful), with the md file attached. Flag anything strong at once.
+6. Update `tape/findings.json` (one entry per finding, stable id, plain-English title James reads directly; status
+   lead/testing/passed/failed/watch; include failures). `publish.py` turns it into paper-log
+   `autolab/tape_learnings.json` for the dashboard Server page ("what the bot learned").
+
+## Added 11 Dec 2026: audit fixes (James approved the audit "Tape review and research system")
+
+Priorities: rounds work on the fix list first (delisted-stock panel, void-rule re-runs, real borrow for shorts,
+measurement); add a new idea only when there is a stated reason behind it (a mechanism, a source, or something a
+previous result showed), not to fill a quota. Refresh the cross-thread ideas index (project files `research-index/`)
+every round. Always pass `--only <families>` to `run.py` (`--only none` for a round with no new idea): a bare run
+tests every untested tier.
+
+- **Once per panel date.** The forward log, context, scenario report and switcher tables run only when the price
+  panel gains a day (`reports/daily_state.json`; `--force-daily` overrides). The forward log also writes the
+  signals-of-the-day file `reports/signals/<date>.jsonl` + project files `autolab/signals/<date>.jsonl` (one row per
+  idea, stock and signal day over 45 days: new signal / open / closed today / closed, net, params). The nightly
+  review and the pipeline read it instead of recomputing ideas.
+- **Delisted stocks.** `delisted.py list` builds `delisted_symbols.csv` from the FINRA short-volume files (stocks that
+  stopped trading 2022 on and Alpaca's asset list drops); `delisted.py add` fetches them, outside US hours only.
+  `data.symbols()` includes the list. After it lands, re-run the PROPOSE rows and near misses under the void rule
+  and record corrected verdicts in `ledger/amendments.jsonl` (append-only; never edit old ledger lines).
+- **Shorts on real borrow.** Where IBKR fee history exists (Dec 2021 on, via `shortdata.borrow()`), short tests
+  charge the real fee; outside it, report the estimate separately and do not let pre-2022 estimated-fee years
+  decide a short verdict.
+- **Family holdout lock.** A new Family that varies an existing one names it as `parent`. A variation whose parent
+  (or any ancestor) has already seen the locked holdout is judged FORWARD-ONLY. Its trials count with the family.
+- **Forward-only pass rule.** A forward-only idea (variation of a holdout-seen family, crawler-only or tape-only
+  data, or history inside the holdout) becomes WATCH only when, on forward data recorded after it was written:
+  30+ closed trades (tape ideas: 30+ live sessions), mean net >= +0.5%/trade after Tiered fees, real borrow and the
+  recorder's half-spread for its price/liquidity band, t >= 2 by trade, better than a matched random benchmark
+  (same days, side, hold, price and dollar-volume band), and worst fall <= 25% at 5% stakes. PROPOSE needs the
+  same on 60+ trades.
+- **Conditional rules.** An "only when X" rule over k bands counts as k trials.
+- **Recorded spreads (report only, from 12 Dec):** every judged idea also reports `oos_net_recorded_spread` and
+  `recorded_spread_coverage`: each side charged the recorder's measured half-spread (paper-log
+  server/orderflow_pool/spread_bands.json, cells with 10+ name-days) for the trade's price and dollar-volume band.
+  First reads (4 recorded days): small names cost 1.5-3% a side at the open, $50+/$100m+ names under 0.1%. Make
+  it a gate only after ~20 recorded days, with James's OK.
+- **New gates (controls.py, from 11 Dec):** `matched` = beats 95% of random stocks from the same 20-day volatility x
+  dollar-volume fifth on the same day; `worst_fall` = at 5% stakes (20 slots) the account's worst fall is no deeper
+  than 25%. Both are stricter only; ideas judged before 11 Dec keep their ledger verdict, and re-runs under the void
+  rule record the new verdict in `ledger/amendments.jsonl`.
