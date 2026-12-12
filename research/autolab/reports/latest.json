@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06",
- "headline": "RESEARCH: 3 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE)",
+ "updated": "2026-12-12",
+ "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
-  "external_ideas": 89,
-  "external_variants": 872,
-  "loop_ideas": 87,
-  "loop_variants": 1635
+  "external_ideas": 94,
+  "external_variants": 911,
+  "loop_ideas": 272,
+  "loop_variants": 2366
  },
  "pass_mark": {
   "min_trades": 300,
@@ -15,17 +15,26 @@
   "good_years": 4,
   "random_p": 0.05,
   "dsr": 0.95,
+  "worst_fall_5pct": -0.25,
   "holdout_net": 0.0025,
   "holdout_min_trades": 30
  },
  "round": [
   {
-   "family": "strategy_switch_v3",
+   "family": "residual_momentum_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1605,
-   "oos_net": 0.027255056582950094,
-   "failed_at": "could be luck (deflated Sharpe)"
+   "oos_trades": 693,
+   "oos_net": 0.010387114765508626,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "residual_momentum_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 1089,
+   "oos_net": 0.010279156843526939,
+   "failed_at": "does not beat random stocks of the same volatility and liquidity"
   }
  ],
  "proposals": [
@@ -266,6 +275,586 @@
     "2025": [
      583,
      0.02476753057747768
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_book",
+   "tier": "small",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec: a bot that picks the strategy that suits the market now. 24 already-tested long and short strategies; each is switched on only in the market conditions (VIX band, S&P trend, small-cap movers temperature) where it paid in EARLIER years (band averages shrunk toward the strategy's own average), at most 3 trades a day, best expected first. One idea; shorts need margin.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    }
+   },
+   "oos_trades": 2612,
+   "oos_net": 0.022721018862595567,
+   "random_net": -0.003211671389873008,
+   "dsr": 0.9525803522572651,
+   "account": {
+    "per_year": 0.2327328935709183,
+    "per_week": 0.004031828528007209,
+    "worst_fall": -0.7029567740579313,
+    "taken": 231
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3
+    },
+    "trades": 577,
+    "net": 0.04019094230461181,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     530,
+     0.00776061423176699
+    ],
+    "2022": [
+     511,
+     0.005021421213672718
+    ],
+    "2023": [
+     441,
+     0.03712101170768539
+    ],
+    "2024": [
+     547,
+     0.03580706217816593
+    ],
+    "2025": [
+     583,
+     0.028664494530926815
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v2",
+   "tier": "small",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec: optimise the switcher. Same 24-strategy pool; changes, each for a stated reason: (1) confidence, a strategy is on in a market condition only if a cautious estimate (shrunk average minus one standard error) is positive, and trades are ranked by it; (2) optional stock-level condition (the stock's own volatility vs normal); (3) a strategy with a losing record on earlier years is off everywhere. Max 3 trades a day. One idea; shorts need margin.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    }
+   },
+   "oos_trades": 2474,
+   "oos_net": 0.022779243525966716,
+   "random_net": -0.0043888777647693306,
+   "dsr": 0.958958898338051,
+   "account": {
+    "per_year": 0.3075986905205297,
+    "per_week": 0.005170869082219642,
+    "worst_fall": -0.6696917896510588,
+    "taken": 234
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "score": "mean",
+     "gate": true,
+     "max_day": 3
+    },
+    "trades": 554,
+    "net": 0.043678816872967,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     491,
+     0.01032252217923901
+    ],
+    "2022": [
+     437,
+     0.0022627172314822522
+    ],
+    "2023": [
+     416,
+     0.039117185877286784
+    ],
+    "2024": [
+     547,
+     0.03580706217816593
+    ],
+    "2025": [
+     583,
+     0.02476753057747768
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v5",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec 17:00: 'does it take market conditions into account when selling?' v1 uses conditions only to open trades; each then runs its fixed hold. v5 = v1 plus a condition-aware exit, stated before the run: close an open trade at the close of the first later day whose market condition (VIX band, S&P trend, movers) switches its strategy off, either always ('all') or only if the trade is losing then ('losing'). Reason: a strategy that only pays in some conditions should not be held through the ones where it loses. Max 3 trades a day. One idea; shorts need margin.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    }
+   },
+   "oos_trades": 2612,
+   "oos_net": 0.023214970227214585,
+   "random_net": -0.003211671389873008,
+   "dsr": 0.9845419576367372,
+   "account": {
+    "per_year": 0.3738965169420694,
+    "per_week": 0.006127366666734968,
+    "worst_fall": -0.7269211345781715,
+    "taken": 288
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "exit_off": "losing"
+    },
+    "trades": 577,
+    "net": 0.0303805587311553,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     530,
+     0.006617251772507846
+    ],
+    "2022": [
+     511,
+     0.014734959418835288
+    ],
+    "2023": [
+     441,
+     0.03020966461241615
+    ],
+    "2024": [
+     547,
+     0.032443687804959535
+    ],
+    "2025": [
+     583,
+     0.031786681316710315
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v7",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "James 6 Dec 17:48: compare the signal price with a live price at the open, work out the opportunity again and let a different stock take the slot. v7 = v1 with every candidate's expected net adjusted by its move from the signal close to the open (in the trade's direction, times 0.5 or 1), then re-ranked; best 3 that still clear the bar are taken. Both directions stated before the run: 'minus' (a gap in the trade's favour has used up edge) and 'plus' (it confirms the trade). History uses the opening print. One idea.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    }
+   },
+   "oos_trades": 2253,
+   "oos_net": 0.023945854990692916,
+   "random_net": -0.0032744200006987493,
+   "dsr": 0.9546973270558547,
+   "account": {
+    "per_year": 0.049621674523493864,
+    "per_week": 0.0009317759349685151,
+    "worst_fall": -0.7442660618847448,
+    "taken": 220
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "open_rank": "minus",
+     "open_w": 0.5
+    },
+    "trades": 558,
+    "net": 0.03810419271061349,
+    "from": "2025-12-01",
+    "to": "2026-12-04"
+   },
+   "by_year": {
+    "2021": [
+     472,
+     0.015712890453898135
+    ],
+    "2022": [
+     468,
+     -0.0024241687129611745
+    ],
+    "2023": [
+     323,
+     0.049819750521413096
+    ],
+    "2024": [
+     447,
+     0.035545287033228526
+    ],
+    "2025": [
+     543,
+     0.028890451630179486
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v12",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "The 'more high-% longs' lever for the 2%/week gap (James 6 Dec 23:54), stated before the run: v12 = v1 with the 9 rare-event long parts of rare_events_long_book added to its pool (33 parts), switched on and ranked by the same table, still at most 3 new trades a day. Reason: the account sits three-quarters idle and the pool is short of longs; risk: thin new parts add noise to the table, and they were picked knowing their test results. One idea.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    }
+   },
+   "oos_trades": 2742,
+   "oos_net": 0.023388228807568974,
+   "random_net": -0.0024531760451209743,
+   "dsr": 0.9702946594149922,
+   "account": {
+    "per_year": 0.31304947352341106,
+    "per_week": 0.005251283647400351,
+    "worst_fall": -0.6900724040527098,
+    "taken": 220
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "rare_longs"
+    },
+    "trades": 629,
+    "net": 0.03111620631199499,
+    "from": "2025-12-01",
+    "to": "2026-12-07"
+   },
+   "by_year": {
+    "2021": [
+     561,
+     0.013089142460199765
+    ],
+    "2022": [
+     532,
+     -0.0064406609750992765
+    ],
+    "2023": [
+     470,
+     0.04275469632846999
+    ],
+    "2024": [
+     582,
+     0.044510388224926575
+    ],
+    "2025": [
+     597,
+     0.02380936832101627
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v13",
+   "tier": "main",
+   "verdict": "PROPOSE",
+   "idea": "Follow-up to v12, stated before the run and counted as a new trial: v13 = v1 with ONLY the turnaround-hire part (new_boss_turnaround_long, main and small) added to the pool. Reason: it was the one new part that paid inside v12 (+4 to +7% a trade); risk: that choice was made after seeing v12's results, so the test years flatter it and the holdout has already been used by v12.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    }
+   },
+   "oos_trades": 2650,
+   "oos_net": 0.023493395811879567,
+   "random_net": -0.0027677371565767704,
+   "dsr": 0.9626316488873422,
+   "account": {
+    "per_year": 0.23080962387828774,
+    "per_week": 0.004001681269395485,
+    "worst_fall": -0.6900965818932014,
+    "taken": 234
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "trades": 601,
+    "net": 0.03195760127652367,
+    "from": "2025-12-01",
+    "to": "2026-12-07"
+   },
+   "by_year": {
+    "2021": [
+     545,
+     0.007989608771194062
+    ],
+    "2022": [
+     520,
+     -0.004099433405969909
+    ],
+    "2023": [
+     445,
+     0.04292799056840961
+    ],
+    "2024": [
+     551,
+     0.042564459917914306
+    ],
+    "2025": [
+     589,
+     0.02967554206209063
+    ]
+   }
+  },
+  {
+   "family": "strategy_switch_v13",
+   "tier": "small",
+   "verdict": "PROPOSE",
+   "idea": "Follow-up to v12, stated before the run and counted as a new trial: v13 = v1 with ONLY the turnaround-hire part (new_boss_turnaround_long, main and small) added to the pool. Reason: it was the one new part that paid inside v12 (+4 to +7% a trade); risk: that choice was made after seeing v12's results, so the test years flatter it and the holdout has already been used by v12.",
+   "picks": {
+    "2021": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2022": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2023": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2024": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "2025": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    }
+   },
+   "oos_trades": 2650,
+   "oos_net": 0.023493395811879567,
+   "random_net": -0.0027677371565767704,
+   "dsr": 0.9625513666110677,
+   "account": {
+    "per_year": 0.23080962387828774,
+    "per_week": 0.004001681269395485,
+    "worst_fall": -0.6900965818932014,
+    "taken": 234
+   },
+   "holdout": {
+    "params": {
+     "thr": 0.005,
+     "layers": "vix+spy_trend+movers",
+     "max_day": 3,
+     "extra": "new_boss"
+    },
+    "trades": 601,
+    "net": 0.03195760127652367,
+    "from": "2025-12-01",
+    "to": "2026-12-07"
+   },
+   "by_year": {
+    "2021": [
+     545,
+     0.007989608771194062
+    ],
+    "2022": [
+     520,
+     -0.004099433405969909
+    ],
+    "2023": [
+     445,
+     0.04292799056840961
+    ],
+    "2024": [
+     551,
+     0.042564459917914306
+    ],
+    "2025": [
+     589,
+     0.02967554206209063
     ]
    }
   }
