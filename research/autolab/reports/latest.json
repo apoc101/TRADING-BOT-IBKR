@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 272,
-  "loop_variants": 2366
+  "loop_ideas": 276,
+  "loop_variants": 2382
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,20 +21,36 @@
  },
  "round": [
   {
-   "family": "residual_momentum_long",
+   "family": "friday_results_drift_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 693,
-   "oos_net": 0.010387114765508626,
-   "failed_at": "not steady across years"
+   "oos_trades": 1092,
+   "oos_net": 0.0027072763348490675,
+   "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "residual_momentum_long",
+   "family": "friday_results_drift_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1089,
-   "oos_net": 0.010279156843526939,
-   "failed_at": "does not beat random stocks of the same volatility and liquidity"
+   "oos_trades": 492,
+   "oos_net": 0.004857232502193117,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "preannounce_drop_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 161,
+   "oos_net": -0.002678218275530262,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "preannounce_drop_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 229,
+   "oos_net": -0.010880619290117093,
+   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": [
