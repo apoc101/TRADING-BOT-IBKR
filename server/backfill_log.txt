@@ -2,56 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-11T07:32:54+00:00 vps-23119a33 python[147796]: 2026-12-11 07:32:54,530 INFO 2025-01-14|AIFF: trades mismatch (None) quotes skipped (None), 1720 requests so far
-2026-12-11T07:37:55+00:00 vps-23119a33 python[147796]: 2026-12-11 07:37:55,554 INFO 2025-01-14|PHIO: trades done (16821) quotes done (6786), 1745 requests so far
-2026-12-11T07:48:33+00:00 vps-23119a33 python[147796]: 2026-12-11 07:48:33,582 INFO 2025-01-14|TDUP: trades done (29598) quotes done (21523), 1798 requests so far
-2026-12-11T07:52:10+00:00 vps-23119a33 python[147796]: 2026-12-11 07:52:10,507 INFO 2025-01-14|RILY: trades done (7297) quotes done (9201), 1816 requests so far
-2026-12-11T07:52:34+00:00 vps-23119a33 python[147796]: 2026-12-11 07:52:34,377 INFO 2025-01-14|KULR: trades empty (0) quotes empty (0), 1818 requests so far
-2026-12-11T08:16:39+00:00 vps-23119a33 python[147796]: 2026-12-11 08:16:39,336 INFO 2025-01-15|LAES: trades partial (56312) quotes partial (57675), 1938 requests so far
-2026-12-11T08:27:29+00:00 vps-23119a33 python[147796]: 2026-12-11 08:27:29,362 INFO 2025-01-15|OSTX: trades done (37209) quotes done (13809), 1992 requests so far
-2026-12-11T08:29:53+00:00 vps-23119a33 python[147796]: 2026-12-11 08:29:53,806 INFO 2025-01-15|MASS: trades done (5494) quotes done (5086), 2004 requests so far
-2026-12-11T08:31:18+00:00 vps-23119a33 python[147796]: 2026-12-11 08:31:18,055 INFO 2025-01-15|ARQQ: trades done (4820) quotes done (1021), 2011 requests so far
-2026-12-11T08:31:18+00:00 vps-23119a33 python[147796]: 2026-12-11 08:31:18,055 INFO Disconnecting from 127.0.0.1:4002, 105 kB sent in 1121 messages, 45.6 MB received in 3195 messages, session time 13.3 ks.
-2026-12-11T08:31:18+00:00 vps-23119a33 python[147796]: 2026-12-11 08:31:18,055 INFO Disconnecting
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]: {
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  "time": "2026-12-11T08:31:18+00:00",
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  "items": 44,
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  "requests": 2011,
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  "remaining": 3600,
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  "finished": 79,
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  "eod": {
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:   "error": "ArrowTypeError: Unable to merge: Field open has incompatible types: decimal128(5, 4) vs decimal128(4, 2)"
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  },
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  "study": {
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:   "name_days": 55,
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:   "updated": "2026-12-11T08:31:25+00:00",
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:   "signals": 21
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  },
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  "pool": {
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:   "live": 0,
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:   "live_l1": 0,
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:   "backfill": 17
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]:  }
-2026-12-11T08:31:25+00:00 vps-23119a33 python[147796]: }
-2026-12-11T08:31:26+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Deactivated successfully.
-2026-12-11T08:31:26+00:00 vps-23119a33 systemd[1]: Finished tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
-2026-12-11T08:31:26+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Consumed 51.334s CPU time, 248.4M memory peak, 0B memory swap peak.
-2026-12-12T01:45:14+00:00 vps-23119a33 systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York)...
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,113 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,114 INFO Connected
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,140 INFO Logged on to server version 228
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,157 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,157 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,157 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,157 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,158 INFO API connection ready
-2026-12-12T01:45:15+00:00 vps-23119a33 python[200192]: 2026-12-12 01:45:15,271 INFO Synchronization complete
-2026-12-12T02:47:22+00:00 vps-23119a33 python[200192]: 2026-12-12 02:47:22,041 ERROR Error 200, reqId 468: No security definition has been found for the request, contract: Stock(symbol='OGN', exchange='SMART', currency='USD')
-2026-12-12T02:47:22+00:00 vps-23119a33 python[200192]: 2026-12-12 02:47:22,041 WARNING Unknown contract: Stock(symbol='OGN', exchange='SMART', currency='USD')
-2026-12-12T04:12:38+00:00 vps-23119a33 python[200192]: 2026-12-12 04:12:38,187 ERROR Error 162, reqId 1106: Historical Market Data Service error message:HMDS query returned no data: ARCM@SMART Trades, contract: Stock(conId=292590988, symbol='ARCM', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ARCM', tradingClass='ARCM')
-2026-12-12T04:50:00+00:00 vps-23119a33 python[200192]: 2026-12-12 04:50:00,076 ERROR Peer closed connection.
-2026-12-12T04:50:00+00:00 vps-23119a33 python[200192]: 2026-12-12 04:50:00,080 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-12T04:50:00+00:00 vps-23119a33 python[200192]: 2026-12-12 04:50:00,081 INFO Connected
 2026-12-12T04:50:00+00:00 vps-23119a33 python[200192]: 2026-12-12 04:50:00,091 INFO Logged on to server version 228
 2026-12-12T04:50:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:50:03,525 ERROR Peer closed connection. clientId 61 already in use?
 2026-12-12T04:50:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:50:03,526 INFO Disconnecting
@@ -82,3 +32,53 @@ ActiveState=activating
 2026-12-12T04:55:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:55:03,535 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
 2026-12-12T04:55:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:55:03,535 ERROR Make sure API port on TWS/IBG is open
 2026-12-12T04:55:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:55:03,535 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T04:56:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:56:03,536 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T04:56:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:56:03,536 INFO Disconnecting
+2026-12-12T04:56:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:56:03,537 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T04:56:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:56:03,537 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T04:56:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:56:03,537 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T04:57:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:57:03,537 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T04:57:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:57:03,538 INFO Disconnecting
+2026-12-12T04:57:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:57:03,538 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T04:57:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:57:03,538 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T04:57:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:57:03,538 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T04:58:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:58:03,539 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T04:58:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:58:03,539 INFO Disconnecting
+2026-12-12T04:58:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:58:03,539 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T04:58:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:58:03,540 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T04:58:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:58:03,540 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T04:59:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:59:03,540 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T04:59:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:59:03,541 INFO Disconnecting
+2026-12-12T04:59:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:59:03,541 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T04:59:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:59:03,541 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T04:59:03+00:00 vps-23119a33 python[200192]: 2026-12-12 04:59:03,541 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T05:00:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:00:03,542 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T05:00:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:00:03,544 INFO Disconnecting
+2026-12-12T05:00:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:00:03,544 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T05:00:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:00:03,544 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T05:00:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:00:03,545 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T05:01:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:01:03,545 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T05:01:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:01:03,546 INFO Disconnecting
+2026-12-12T05:01:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:01:03,547 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T05:01:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:01:03,547 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T05:01:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:01:03,547 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T05:02:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:02:03,547 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T05:02:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:02:03,548 INFO Disconnecting
+2026-12-12T05:02:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:02:03,548 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T05:02:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:02:03,548 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T05:02:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:02:03,548 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T05:03:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:03:03,549 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T05:03:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:03:03,549 INFO Disconnecting
+2026-12-12T05:03:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:03:03,549 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T05:03:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:03:03,549 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T05:03:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:03:03,549 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T05:04:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:04:03,550 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T05:04:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:04:03,551 INFO Disconnecting
+2026-12-12T05:04:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:04:03,551 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T05:04:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:04:03,551 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T05:04:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:04:03,551 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-12T05:05:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:05:03,552 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-12T05:05:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:05:03,552 INFO Disconnecting
+2026-12-12T05:05:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:05:03,552 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-12T05:05:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:05:03,552 ERROR Make sure API port on TWS/IBG is open
+2026-12-12T05:05:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:05:03,552 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
