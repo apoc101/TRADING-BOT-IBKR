@@ -145,3 +145,8 @@ Other ideas' trades closed today, by catalyst on the signal day:
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Re-run at 01:45 UK on the research loop's regenerated signals file, which now carries the day's new signals for every idea (80 rows). The same two near-miss signals appear as on the first run, and the other watched ideas' new signals are now listed.
+- Two near-miss short signals: deadcat_short small on MEI (Methode Electronics, a law-firm investigation headline after its drop; easy to borrow, IBKR ~0.4%/yr, 400k shares) and reverse_split_short small on CYPH (no news; Alpaca hard to borrow but IBKR has 650k shares at ~2.1%/yr, the same pattern as RC).
+- Open near misses: RC +19.2%, VIVS -3.3%, MBX gave back its gain to -1.0%.
