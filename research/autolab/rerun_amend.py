@@ -98,7 +98,7 @@ def main():
     am = controls.LEDGER / "amendments.jsonl"
     if am.exists() and not want:          # resume after an interruption (one amendment per idea and day)
         today_s = dt.date.today().isoformat()
-        done = {(r["family"], r["tier"]) for r in map(json.loads, am.read_text().splitlines()) if r["date"] == today_s}
+        done = {(r["family"], r["tier"]) for r in map(json.loads, am.read_text().splitlines()) if r["why"].startswith("void-rule re-run: panel with delisted")}
     todo = [x for x in todo if (x[0], x[1]) not in done]
     # route every simulate through the real-borrow wrapper; collect ledger writes instead of appending them
     import importlib
