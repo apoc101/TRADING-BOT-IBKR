@@ -1548,6 +1548,39 @@ def s_dividend_stop(mkt, tier, kind):
     return out & tier_mask(mkt, tier)
 
 
+def s_dividend_month(mkt, tier, lead):
+    """A regular quarterly payer (4+ ex-dividend steps in the last 300 sessions, last gap 55-70 sessions): `lead`
+    sessions before the next ex-date is expected (last ex-date + the last gap), buy the next open (Hartzmark and
+    Solomon 2013: stocks earn a premium in months they are expected to pay, as income buyers crowd in)."""
+    d = _div_steps(mkt)
+    T, N = d.shape
+    out = np.zeros((T, N), bool)
+    hist = [[] for _ in range(N)]
+    target = np.full(N, -1)
+    for t in range(T):
+        go = np.flatnonzero(target == t)
+        out[t, go] = True
+        for n in np.flatnonzero(d[t]):
+            hist[n].append(t)
+            h = [x for x in hist[n] if t - x <= 300]
+            hist[n] = h
+            target[n] = -1
+            if len(h) >= 4:
+                gap = h[-1] - h[-2]
+                if 55 <= gap <= 70:
+                    target[n] = t + gap - lead
+    return out & tier_mask(mkt, tier)
+
+
+def s_pr_pump_fade(mkt, tier, jump):
+    """A small stock closes `jump`+ up on a day its only 8-K news is a press-release item (7.01 Reg FD or 8.01 other
+    events; no results, deal, financing or officer items that day): short the next open (promotional releases
+    spike thin stocks and fade)."""
+    pr = filings_8k(mkt, r"7\.01|8\.01")
+    hard = filings_8k(mkt, r"1\.01|2\.0[1-4]|3\.0[1-3]|5\.0[1-3]")
+    return pr & ~hard & (np.nan_to_num(day_ret(mkt)) >= jump) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -2899,6 +2932,18 @@ FAMILIES = [
            "the market prices in slowly. Needs a margin account.",
            -1, {"kind": ["omit", "cut"], "hold": [20, 60], "stop": [None]},
            s_dividend_stop, ("kind",), added="2026-12-12"),
+    Family("dividend_month_long", "Web research (Hartzmark and Solomon 2013, 'The Dividend Month Premium'). A regular "
+           "quarterly payer (4+ ex-dividend dates in 300 sessions, last gap 55-70): buy 5 or 15 sessions before the next "
+           "ex-date is expected, hold 10 or 20 days. Reason: dividend-seeking buyers crowd in before predictable "
+           "payouts (price pressure). Different event from the failed dividend initiation and omission tests. Long-only.",
+           1, {"lead": [5, 15], "hold": [10, 20], "stop": [None]},
+           s_dividend_month, ("lead",), added="2026-12-12"),
+    Family("pr_pump_fade_short", "Market-structure idea (promotional press releases in thin stocks). A stock closes 30% "
+           "or 60%+ up on a day its only 8-K is a press-release item (7.01 or 8.01; no results, deal, financing or "
+           "officer change): short the next open, hold 3 or 10 days. Reason: soft-news spikes have no lasting value; "
+           "risk: squeezes and borrow. Needs a margin account.",
+           -1, {"jump": [0.30, 0.60], "hold": [3, 10], "stop": [None]},
+           s_pr_pump_fade, ("jump",), added="2026-12-12"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
