@@ -2,7 +2,7 @@
 
 Net per trade (out-of-sample 2021-Nov 2025, after costs) split by scenario bands that were fixed in advance (see scenarios.py). Reporting only: a band that looks good here is a lead, not a rule. A rule that says "only trade when X" has to be stated first and pass the gates as its own idea. * = under 30 trades, too thin to read.
 
-**Scenario now** (as of 2026-12-10): VIX 20-30 (26.23), S&P trend down, S&P volatility stormy, 20%+ movers normal (3.8/day).
+**Scenario now** (as of 2026-12-11): VIX 20-30 (26.23), S&P trend down, S&P volatility stormy, 20%+ movers normal (3.2/day).
 
 ## Ideas that cleared +0.5%/trade in every one of today's market bands (100+ trades each)
 
