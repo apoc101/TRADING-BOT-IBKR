@@ -75,3 +75,30 @@ Added 10 Dec 2026 after IB Gateway stayed down from midnight New York into the n
   delivers to the address the Resend account was opened with, which is all this needs.
 - Two more findings in regular hours: `recorder_thin` (under 100 quote rows a minute) and `recorder_few_names`
   (under 60 names streaming, or more than 15 refused for lack of data lines).
+
+## Health page, job alerts, 15-minute silence and GitHub minutes (12 Dec 2026)
+
+Approved by James on 12 Dec. All of it is read-only and none of it can place an order.
+
+- **Health page** (dashboard, Control > Health): one line per feed and job with a status (fine, problem, watch,
+  not due at this hour), the current reading and what is checked. It covers the server report, IB Gateway,
+  services, disk, the recorder (state, quote rows a minute, names streaming, holes), the nightly R2 backup and the
+  restore test, Alpaca desk data, the news crawler, both borrow feeds, the research loop's output, the server's
+  15-minute pass and post-day job, the overseer, and GitHub Actions minutes against the 2,000 limit. A strip shows
+  which of the last 21 New York days had an alert open (Worker KV `healthlog`, from 13 Dec).
+- **Job alerts** (`jobFindings` in `worker.js`), only while the server runs the job as `primary`:
+  `pass_stale` (no pass report for 35 minutes between 09:25 and 16:05 New York), `pass_failing`,
+  `postday_missing` (no post-day report by 18:00 New York), `postday_failing`.
+- **Silent server**: in regular US hours on a day the watcher counted as a market day, `server_silent` now opens
+  after 15 minutes without a report and is sent on the first check that sees it (the watcher reports every 3
+  minutes then). Outside those hours the limits are unchanged (20, 50 or 90 minutes, held for two checks).
+- **GitHub minutes** (`ghMinutes`): once an hour the Worker reads the account's Actions minutes for the month from
+  GitHub's billing usage API and keeps them in KV `ghmin`. `actions_minutes` alerts at 90% of 2,000. The API needs
+  the "Plan: read" account permission on the dashboard's `GH_ACTIONS_TOKEN`; without it the page says so and shows
+  this repository's run count for the month instead.
+- **Backup restore test** (`orderflow/backup.py` `restore_test`): with the nightly backup, every 28 days (and the
+  night after a failure) one whole day is downloaded from R2 into a scratch folder, every file's size is checked
+  against R2's listing, every parquet file is opened and counted, files are compared byte for byte with the
+  server's copy when it still has one, and the 1-minute features are rebuilt from the restored ticks. It prefers
+  days already pruned from the server. Result: `orderflow/restore_test.json`, mirrored to paper-log
+  `server/orderflow_restore_test.json`; a failure raises `backup_restore_failed`.
