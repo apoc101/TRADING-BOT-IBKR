@@ -213,6 +213,62 @@ def matched_benchmark(mkt: Market, trades: pd.DataFrame, rule: Rule, mask: np.nd
     return means
 
 
+SPREAD_MIN_NAMEDAYS = 10
+_SPREADS = {}
+
+
+def _spread_bands():
+    """Recorder's spread_bands.json (paper-log server/orderflow_pool/): half-spread by part of day x price band x
+    day dollar-volume band. Cached per process; {} when unreadable."""
+    if "b" not in _SPREADS:
+        try:
+            import subprocess
+            raw = subprocess.run(["gh", "api", "repos/apoc101/trading-bot-ibkr/contents/server/orderflow_pool/"
+                                  "spread_bands.json?ref=paper-log", "-H", "Accept: application/vnd.github.raw"],
+                                 capture_output=True, check=True, timeout=60).stdout
+            d = json.loads(raw)
+            _SPREADS["b"] = {(c["part"], c["price_band"], c["dollar_vol_band"]): c["half_spread_bps_median"] / 1e4
+                             for c in d.get("cells", []) if c.get("name_days", 0) >= SPREAD_MIN_NAMEDAYS}
+            _SPREADS["days"] = d.get("days")
+        except Exception:
+            _SPREADS["b"] = {}
+    return _SPREADS["b"]
+
+
+def _price_band(p):
+    for lo, hi, name in ((1, 2, "1-2"), (2, 5, "2-5"), (5, 10, "5-10"), (10, 20, "10-20"), (20, 50, "20-50")):
+        if lo <= p < hi:
+            return name
+    return "50+" if p >= 50 else None
+
+
+def _dv_band(v):
+    for hi, name in ((1e6, "under 1m"), (3e6, "1-3m"), (5e6, "3-5m"), (2e7, "5-20m"), (1e8, "20-100m")):
+        if v < hi:
+            return name
+    return "100m+"
+
+
+def recorded_spread_net(mkt, trades, rule):
+    """REPORT ONLY (audit item 6, 11 Dec): net per trade if each side costs the recorder's measured half-spread
+    (entry at the open: part "open"; exit: part "mid") for the trade's price and dollar-volume band, where the band
+    has 10+ recorded name-days; elsewhere the rule's flat slip. Returns (mean net, share of trades covered)."""
+    b = _spread_bands()
+    if not b or not len(trades):
+        return None, 0.0
+    ti, ni = trades["ti"].to_numpy(), trades["ni"].to_numpy()
+    px = mkt.rc[ti, ni]
+    dv = mkt.c[ti, ni] * mkt.v[ti, ni]
+    extra, hit = np.zeros(len(trades)), 0
+    for i in range(len(trades)):
+        pb, vb = _price_band(px[i]) if np.isfinite(px[i]) else None, _dv_band(dv[i]) if np.isfinite(dv[i]) else None
+        e, x = b.get(("open", pb, vb)), b.get(("mid", pb, vb))
+        if e is not None or x is not None:
+            hit += 1
+            extra[i] = (e if e is not None else rule.slip) + (x if x is not None else rule.slip) - 2 * rule.slip
+    return float((trades["net"].to_numpy() - extra).mean()), hit / len(trades)
+
+
 # ---------- the test ----------
 def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dict:
     variants = fam.variants()
@@ -301,6 +357,17 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
         g["matched"] = res["matched_p"] <= PASS["random_p"]
     else:
         g["matched"] = True
+    try:                                   # report only until the recorder has ~20 days of spreads
+        nets, cov = [], 0.0
+        for v, grp in oos.groupby("variant"):
+            n, c_ = recorded_spread_net(mkt, grp, sims[v][1])
+            if n is not None:
+                nets.append(n * len(grp)); cov += c_ * len(grp)
+        if nets:
+            res["oos_net_recorded_spread"] = float(sum(nets) / len(oos))
+            res["recorded_spread_coverage"] = float(cov / len(oos))
+    except Exception as e:
+        res["recorded_spread_error"] = str(e)
     a5 = account_sim(oos, slots=20)
     res["account_5pct"] = a5
     g["worst_fall"] = a5["worst_fall"] >= PASS["worst_fall_5pct"]

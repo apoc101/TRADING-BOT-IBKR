@@ -192,6 +192,11 @@ tests every untested tier.
   (same days, side, hold, price and dollar-volume band), and worst fall <= 25% at 5% stakes. PROPOSE needs the
   same on 60+ trades.
 - **Conditional rules.** An "only when X" rule over k bands counts as k trials.
+- **Recorded spreads (report only, from 12 Dec):** every judged idea also reports `oos_net_recorded_spread` and
+  `recorded_spread_coverage`: each side charged the recorder's measured half-spread (paper-log
+  server/orderflow_pool/spread_bands.json, cells with 10+ name-days) for the trade's price and dollar-volume band.
+  First reads (4 recorded days): small names cost 1.5-3% a side at the open, $50+/$100m+ names under 0.1%. Make
+  it a gate only after ~20 recorded days, with James's OK.
 - **New gates (controls.py, from 11 Dec):** `matched` = beats 95% of random stocks from the same 20-day volatility x
   dollar-volume fifth on the same day; `worst_fall` = at 5% stakes (20 slots) the account's worst fall is no deeper
   than 25%. Both are stricter only; ideas judged before 11 Dec keep their ledger verdict, and re-runs under the void
