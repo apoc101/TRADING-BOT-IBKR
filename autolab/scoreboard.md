@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 432 ideas and about 29,963 settings tested (270 ideas / 2358 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 434 ideas and about 29,971 settings tested (272 ideas / 2366 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -274,3 +274,5 @@ Project-wide count: 432 ideas and about 29,963 settings tested (270 ideas / 2358
 | strategy_switch_v14 | small | FAIL | 2603 | +1.27% | -0.30% | 0.37 | +0.06% | could be luck (deflated Sharpe) |
 | strategy_switch_v12 | small | FAIL | 2735 | +2.03% | -0.23% | 0.88 | +0.45% | could be luck (deflated Sharpe) |
 | strategy_switch_v11 | small | FAIL | 2322 | +2.06% | -0.25% | 0.68 | -0.06% | could be luck (deflated Sharpe) |
+| residual_momentum_long | main | FAIL | 693 | +1.04% | +0.62% | 0.01 | +0.04% | not steady across years |
+| residual_momentum_long | small | FAIL | 1089 | +1.03% | -0.08% | 0.01 | -0.09% | does not beat random stocks of the same volatility and liquidity |
