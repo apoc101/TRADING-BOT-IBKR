@@ -17,7 +17,9 @@ from controls import HERE
 REPO = HERE.parents[1]
 FILES = ("latest.json", "scoreboard.md", "proposals.md", "forward.md", "forward.json", "context.md", "context.json",
          "scenarios.json", "scenarios.md", "extended_hours_study.md", "deposit_sim.json", "switch_today.json",
-         "intraday_ack.json")     # the receipt for the hourly intraday pattern engine (docs/intraday-patterns.md)
+         "switch_account.json",
+         "intraday_ack.json",     # the receipt for the hourly intraday pattern engine (docs/intraday-patterns.md)
+         "tape_learnings.json")   # "what the bot learned" for the dashboard Server page (tape/learnings.py)     # the receipt for the hourly intraday pattern engine (docs/intraday-patterns.md)
 
 
 def _run(*args, cwd):
@@ -26,6 +28,12 @@ def _run(*args, cwd):
 
 def publish(today: str) -> bool:
     reports = HERE / "reports"
+    try:                                   # refresh "what the bot learned" (tape findings) for the dashboard
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("tape_learnings", HERE / "tape" / "learnings.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); mod.write()
+    except Exception as e:
+        print("publish: tape learnings skipped:", e)
     rounds = sorted(reports.glob("round-*.md"))
     with tempfile.TemporaryDirectory() as tmp:
         wt = Path(tmp) / "paper-log"
@@ -43,6 +51,11 @@ def publish(today: str) -> bool:
                     shutil.copy(reports / name, dst / name)
             if rounds:
                 shutil.copy(rounds[-1], dst / "last_round.md")
+            sig = sorted((reports / "signals").glob("20*.jsonl"))
+            if sig:                        # signals of the day for the bots (they read paper-log only)
+                (dst / "signals").mkdir(exist_ok=True)
+                shutil.copy(sig[-1], dst / "signals" / sig[-1].name)
+                shutil.copy(sig[-1], dst / "signals" / "latest.jsonl")
             _run("git", "add", "autolab", cwd=wt)
             if not _run("git", "status", "--porcelain", cwd=wt).stdout.strip():
                 print("publish: nothing changed"); _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO); return True

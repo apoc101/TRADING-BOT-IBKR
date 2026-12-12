@@ -39,7 +39,7 @@ def _headers():
             "APCA-API-SECRET-KEY": os.environ["APCA_API_SECRET_KEY"]}
 
 
-def symbols() -> list[str]:
+def symbols(listed_only: bool = False) -> list[str]:
     path = CACHE / "assets.json"
     if not path.exists() or time.time() - path.stat().st_mtime > 7 * 86400:
         assets = []
@@ -52,10 +52,17 @@ def symbols() -> list[str]:
         CACHE.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(assets))
     assets = json.loads(path.read_text())
-    return sorted({a["symbol"] for a in assets
-                   if re.fullmatch(r"[A-Z]{1,5}", a["symbol"])
-                   and a["exchange"] in ("NYSE", "NASDAQ", "AMEX", "ARCA", "BATS")
-                   and a["symbol"] not in EXCLUDE})
+    listed = {a["symbol"] for a in assets
+              if re.fullmatch(r"[A-Z]{1,5}", a["symbol"])
+              and a["exchange"] in ("NYSE", "NASDAQ", "AMEX", "ARCA", "BATS")
+              and a["symbol"] not in EXCLUDE}
+    if listed_only:
+        return sorted(listed)
+    # Stocks delisted since 2022 that Alpaca's list drops (audit 11 Dec; built by delisted.py from FINRA files)
+    dl = Path(__file__).with_name("delisted_symbols.csv")
+    if dl.exists():
+        listed |= set(pd.read_csv(dl)["symbol"].astype(str)) - EXCLUDE
+    return sorted(listed)
 
 
 _FUND = re.compile(r"\b(ETF|ETFs|ETN|ETNs|Fund|ProShares|Direxion|iShares|SPDR|Invesco|VanEck|WisdomTree|"
