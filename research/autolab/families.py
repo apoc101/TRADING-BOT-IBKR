@@ -1419,6 +1419,27 @@ def s_smooth_momentum(mkt, tier, k):
     return _top_k(pos, first, top, k)
 
 
+def s_residual_momentum(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the best 12-1 month RESIDUAL return (daily return minus
+    beta x SPY, beta from the prior 252 sessions), scaled by its residual volatility (Blitz, Huij and Martens 2011:
+    momentum in the stock-specific part of returns, with far smaller crashes than plain momentum)."""
+    def f():
+        c = mkt.df["close"]
+        r = c.pct_change(fill_method=None)
+        m = r["SPY"] if "SPY" in r else r.median(axis=1)
+        mv = m.rolling(252, min_periods=200).var()
+        beta = r.rolling(252, min_periods=200).cov(m).div(mv, axis=0).shift(1)
+        e = r - beta.mul(m, axis=0)
+        es = e.shift(21)
+        score = es.rolling(231, min_periods=200).sum() / (es.rolling(231, min_periods=200).std() * np.sqrt(231))
+        return score.to_numpy("float32")
+    score = _memo(mkt, "residual_mom", f).astype("float64")
+    mo = mkt.dates.to_period("M").to_numpy()
+    first = np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+    base = tier_mask(mkt, tier) & np.isfinite(score)
+    return _top_k(score, first, base, k)
+
+
 def s_long_term_reversal(mkt, tier, k):
     """Each month's first session: buy the k stocks with the worst return from 60 to 12 months back (1,260 to 252
     sessions), among stocks with five years of history that are not still falling (last 12 months positive)
@@ -2865,6 +2886,13 @@ FAMILIES = [
            "intraday leg reverses and eats it. Long-only.",
            1, {"k": [10, 30], "hold": [5, 20], "stop": [None]},
            s_overnight_momentum, ("k",), added="2026-12-10"),
+    Family("residual_momentum_long", "Web research (Blitz, Huij and Martens 2011, residual momentum). Each month buy "
+           "the 10 or 30 stocks with the best 12-1 month stock-specific return (after removing the part explained by "
+           "the S&P 500), scaled by its volatility; hold 20 or 40 days. Reason: investors under-react to firm-specific "
+           "news, and stripping out market moves avoids the momentum crashes that hit plain momentum after sharp "
+           "rebounds. First test on the panel with delisted stocks. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_residual_momentum, ("k",), added="2026-12-12"),
     Family("smooth_momentum_long", "Web research (Da, Gurun and Warachka 2014, 'frog in the pan'). Each month, among "
            "the 100 best 12-1 month performers, buy the 10 or 30 with the highest share of up days; hold 20 or 40 days. "
            "Reason: gains made in many small steps go unnoticed and keep going, unlike jumpy ones; risk: momentum "
