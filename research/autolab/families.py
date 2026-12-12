@@ -1814,6 +1814,26 @@ def s_late_results(mkt, tier, late):
     return (since == late) & (cnt >= 4) & tier_mask(mkt, tier)
 
 
+def s_friday_results_drift(mkt, tier, gap):
+    """A results 8-K (item 2.02) known by a Friday close (Thursday after-hours or Friday filings) and the stock closed
+    `gap`+ up on that Friday: buy Monday's open (DellaVigna and Pollet 2009: Friday news gets less attention, so a
+    smaller first reaction and more drift)."""
+    ev = filings_8k(mkt, r"2\.02")
+    fri = (mkt.dates.dayofweek == 4)
+    return ev & fri[:, None] & (np.nan_to_num(day_ret(mkt)) >= gap) & tier_mask(mkt, tier)
+
+
+def s_preannounce_drop(mkt, tier, drop):
+    """An out-of-cycle results 8-K (item 2.02 filed 15-45 sessions after the previous one, for companies with 4+
+    results filings: a pre-announcement or mid-quarter update) and the stock closed `drop`+ down that day: short
+    the next open (negative pre-announcements drift down; Soffer, Thiagarajan and Walther 2000)."""
+    ev = filings_8k(mkt, r"2\.02")
+    since, cnt = _since_last_results(mkt)
+    prev = np.vstack([np.full((1, mkt.N), np.inf, dtype="float32"), since[:-1]])
+    early = (prev >= 15) & (prev <= 45) & (cnt >= 5)
+    return ev & early & (np.nan_to_num(day_ret(mkt)) <= -drop) & tier_mask(mkt, tier)
+
+
 def s_issuer_tender(mkt, tier):
     """An issuer tender offer for its own shares (Schedule TO-I original, amendments excluded; fund and bank names
     dropped so closed-end fund repurchases don't count), known the session after filing: buy the next open
@@ -2792,6 +2812,20 @@ FAMILIES = [
            "and buying build into reports; risk: the date estimate is rough. Long-only.",
            1, {"lead": [5, 10], "hold": [5, 10], "stop": [None]},
            s_earnings_premium, ("lead",), added="2026-12-09"),
+    Family("friday_results_drift_long", "Web research (DellaVigna and Pollet 2009, 'Investor Inattention and Friday "
+           "Earnings Announcements'). Results 8-K (item 2.02) known by a Friday close and the stock closed 5% or 10%+ up "
+           "that Friday: buy Monday's open, hold 20 or 40 days. Reason: Friday news gets less attention, so the first "
+           "reaction is smaller and more of the move comes later. Differs from the failed earnings-drift tests by "
+           "using only low-attention days. Long-only.",
+           1, {"gap": [0.05, 0.10], "hold": [20, 40], "stop": [None]},
+           s_friday_results_drift, ("gap",), added="2026-12-12"),
+    Family("preannounce_drop_short", "Academic research (Soffer, Thiagarajan and Walther 2000; Kasznik and Lev 1995 on "
+           "pre-announcements). An out-of-cycle results 8-K (item 2.02 filed 15-45 sessions after the previous one, 5+ "
+           "results filings so far) and the stock closed 5% or 10%+ down that day: short the next open, hold 10 or 20 "
+           "days. Reason: companies warn early only when the news is bad and lasting, and the market under-reacts. "
+           "Needs a margin account.",
+           -1, {"drop": [0.05, 0.10], "hold": [10, 20], "stop": [None]},
+           s_preannounce_drop, ("drop",), added="2026-12-12"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
