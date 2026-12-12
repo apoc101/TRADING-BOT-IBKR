@@ -127,8 +127,8 @@ class _Always:
 
 def test_families_with_their_own_simulator_wait_and_errors_stay_per_strategy(tmp_path):
     p = {x["strategy"]: x for x in shadow.plan()}
-    for name in ("ext_volume_gap_fade_short", "smallcap_fade_short_book"):
-        assert p[name]["waiting"], name                        # no fam.signal: never called in the nightly step
+    assert p["ext_volume_gap_fade_short"]["waiting"]            # no fam.signal: never called in the nightly step
+    assert "smallcap_fade_short_book" not in p                  # on the paper step since 12 Dec 2026 (tradebot.shorts.run)
 
     class Broken:
         name = "broken"

@@ -86,10 +86,14 @@ def scan_universe(alp: Alpaca, cfg: dict, rules: dict, today: pd.Timestamp, log=
 
 
 class Squeeze:
+    SUBDIR = "squeeze"            # state folder under the paper log; tradebot.shorts.run reuses this class for other short books
+    STRATEGY = "squeeze"          # name in the fill-quality log
+    EXTRA_COLS: tuple = ()        # position fields a subclass also wants on each closed trade
+
     def __init__(self, state: Path, alp: Alpaca, cfg: dict, pcfg: dict, rules: dict, dry_run=False, now=None):
         self.alp, self.cfg, self.pcfg, self.rules, self.dry = alp, cfg, pcfg, rules, dry_run
         self.root_state = state
-        self.state = state / "squeeze"
+        self.state = state / self.SUBDIR
         self.now = (now or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
         self.today = self.now.normalize().tz_localize(None)
         self.day_dir = self.state / "days" / self.today.date().isoformat()
@@ -176,7 +180,7 @@ class Squeeze:
             o = m
         if o and float(o.get("filled_qty") or 0) > 0:
             at = pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
-            execution.record(self.root_state, date=at.date().isoformat(), time=at.strftime("%H:%M:%S"), strategy="squeeze", sleeve=sleeve,
+            execution.record(self.root_state, date=at.date().isoformat(), time=at.strftime("%H:%M:%S"), strategy=self.STRATEGY, sleeve=sleeve,
                              symbol=sym, side="short" if side == "sell" else "cover", why="entry" if side == "sell" else "exit",
                              qty=int(float(o["filled_qty"])), order_type=execution.order_type(o), fill_price=float(o["filled_avg_price"]),
                              q=q if usable else None)
@@ -186,17 +190,18 @@ class Squeeze:
         px = float(o["filled_avg_price"])
         if reason == "stop":                                              # stop fills have no decision quote: measure against the stop price
             at = pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
-            execution.record(self.root_state, date=at.date().isoformat(), time=at.strftime("%H:%M:%S"), strategy="squeeze", sleeve=p["sleeve"],
+            execution.record(self.root_state, date=at.date().isoformat(), time=at.strftime("%H:%M:%S"), strategy=self.STRATEGY, sleeve=p["sleeve"],
                              symbol=p["symbol"], side="cover", why="stop", qty=p["qty"], order_type="stop", fill_price=px, stop_price=p["stop_price"])
         exit_at = pd.Timestamp(o.get("filled_at") or pd.Timestamp.now(tz="UTC")).tz_convert(NY)
         days = (exit_at.normalize().tz_localize(None) - pd.Timestamp(p["entry_date"])).days + 1
         gross = (p["entry"] - px) * p["qty"]
         fees = logic.fee(p["qty"], p["entry"], self.pcfg, "sell") + logic.fee(p["qty"], px, self.pcfg, "buy")
-        borrow = R.borrow_cost(p["entry"] * p["qty"], days, self.cfg["trade"]["borrow_rate_pct_year"])
+        borrow = R.borrow_cost(p["entry"] * p["qty"], days, p.get("borrow_rate_pct_year") or self.cfg["trade"]["borrow_rate_pct_year"])
         row = dict(sleeve=p["sleeve"], symbol=p["symbol"], entry_date=p["entry_date"], entry_time=p["entry_time"], entry_price=p["entry"],
                    qty=p["qty"], stop_price=p["stop_price"], exit_date=exit_at.date().isoformat(), exit_time=exit_at.strftime("%H:%M:%S"),
                    exit_price=px, exit_reason=reason, days_held=days, gross_usd=round(gross, 2), fees_usd=round(fees, 2),
                    borrow_usd=round(borrow, 2), net_usd=round(gross - fees - borrow, 2), run_pct=p.get("run_pct"), matched_to=p.get("matched_to"))
+        row.update({k: p.get(k) for k in self.EXTRA_COLS})
         self.trades = pd.concat([self.trades, pd.DataFrame([row])], ignore_index=True)
         self.st["positions"] = [x for x in self.st["positions"] if x is not p]
         self.log("exit", **row)
@@ -227,7 +232,7 @@ class Squeeze:
                 if o is None:
                     p["stop_order_id"] = self.place_stop(p)          # keep protected; retry next pass
                     continue
-                self.close(p, o, "day 10 exit")
+                self.close(p, o, p.get("exit_label") or "day 10 exit")
 
     def place_stop(self, p: dict) -> str | None:
         if self.dry:
@@ -269,7 +274,8 @@ class Squeeze:
             lambda: None if info.get("easy_to_borrow") else "hard to borrow at Alpaca (paper can't short it)",
         ])
 
-    def short(self, sleeve: str, sym: str, peak: float | None, stop_pct: float | None, run_pct, matched_to=None) -> dict | None:
+    def short(self, sleeve: str, sym: str, peak: float | None, stop_pct: float | None, run_pct, matched_to=None,
+              hold_days: int | None = None, extra: dict | None = None) -> dict | None:
         tr = self.cfg["trade"]
         q = self.alp.latest([sym])[0].get(sym) or {}
         ref = q.get("bp") or q.get("ap")
@@ -295,7 +301,8 @@ class Squeeze:
         stop = R.stop_price(entry, peak, tr) if peak else round(entry * (1 + stop_pct / 100), 2)
         p = dict(sleeve=sleeve, symbol=sym, qty=int(float(o["filled_qty"])), entry=entry, stop_price=stop, peak=peak,
                  entry_date=self.today.date().isoformat(), entry_time=pd.Timestamp(o["filled_at"]).tz_convert(NY).strftime("%H:%M:%S"),
-                 exit_date=self.trading_day(self.today.date().isoformat(), tr["hold_days"]), run_pct=run_pct, matched_to=matched_to)
+                 exit_date=self.trading_day(self.today.date().isoformat(), hold_days or tr["hold_days"]), run_pct=run_pct, matched_to=matched_to)
+        p.update(extra or {})
         p["stop_order_id"] = self.place_stop(p)
         self.st["positions"].append(p)
         self.log("entry", **{k: p[k] for k in ("sleeve", "symbol", "qty", "entry", "stop_price", "exit_date", "run_pct", "matched_to")},

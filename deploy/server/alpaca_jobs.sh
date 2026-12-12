@@ -181,6 +181,12 @@ if [ "$JOB" = pass ]; then
     step trader 480 "$PY" -m tradebot.paper.run --state "$LOG" --shadow
   fi
   TRADER_OUTCOME=$([ "${ST[trader]}" = 0 ] && echo success || echo failure)
+  # the short book paper runner (fade book; Alpaca paper). Shadow: decisions only, no order leaves the server
+  if [ "$MODE" = primary ]; then
+    step shorts 120 "$PY" -m tradebot.shorts.run --state "$LOG"
+  else
+    step shorts 120 "$PY" -m tradebot.shorts.run --state "$LOG" --shadow
+  fi
   # IBKR borrow fees and availability near the open, once a day (the movers lab's short research; records only)
   hm=$(TZ=America/New_York date +%H%M)
   if [ "$MODE" = primary ] && [ "$hm" -ge 0935 ] && [ "$(cat "$LOG/shortdata/open_snap.txt" 2>/dev/null)" != "$NYDATE" ]; then
@@ -190,8 +196,8 @@ if [ "$JOB" = pass ]; then
     fi
   fi
   step intraday 180 "$PY" -m tradebot.intraday.run --state "$LOG"
-  step situations 60 "$PY" -m tradebot.situation.run --state "$LOG"
-  step book_risk 60 "$PY" -m tradebot.risk.run --state "$LOG"
+  step situations 30 "$PY" -m tradebot.situation.run --state "$LOG"
+  step book_risk 30 "$PY" -m tradebot.risk.run --state "$LOG"
   step overseer 120 "${QUIET[@]}" TRADER_OUTCOME="$TRADER_OUTCOME" "$PY" -m tradebot.overseer.run --state "$LOG"
   OUTCOME=$TRADER_OUTCOME
 else
