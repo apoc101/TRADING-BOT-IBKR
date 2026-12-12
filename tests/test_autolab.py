@@ -90,3 +90,21 @@ def test_other_threads_ideas_raise_the_luck_bar(tmp_path, monkeypatch):
         '{"name": "gone", "path": "/nonexistent/", "last_seen": {"ideas": 5, "variants": 9}}]}' % ext)
     c = controls.counts()
     assert (c["external_ideas"], c["external_variants"]) == (7, 12)
+
+
+def test_refdata_ssr_and_point_in_time_facts(monkeypatch):
+    import refdata
+    m = market(T=60, N=3)
+    m.l[10, 0] = m.c[9, 0] * 0.85            # 15% below the prior close on day 10 -> SSR all of day 11
+    s = refdata.ssr(m)
+    assert s[11, 0] and not s[10, 0]
+    assert refdata.ssr_intraday(m)[10, 0]
+    d = str(m.dates[20].date())
+    tab = pd.DataFrame({"cik": [1, 1], "ticker": [m.cols[1]] * 2, "form": ["10-Q", "10-K"], "fy": [1, 1], "fp": ["Q1", "FY"],
+                        "start": ["2020-01-01", "2020-01-01"], "end": ["2020-03-31", "2020-12-31"],
+                        "filed": [d, str(m.dates[40].date())], "val": [5.0, 30.0]})
+    monkeypatch.setattr(refdata, "facts_table", lambda c: tab.copy())
+    q = refdata.fact(m, "Revenues", period="q")
+    assert np.isnan(q[20, 1]) and q[21, 1] == 5.0 and q[59, 1] == 5.0     # usable only from the next session
+    a = refdata.fact(m, "Revenues", period="a")
+    assert np.isnan(a[40, 1]) and a[41, 1] == 30.0
