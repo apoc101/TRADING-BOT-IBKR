@@ -1489,6 +1489,65 @@ def s_dividend_initiation(mkt, tier):
     return d & hist & (prior == 0) & tier_mask(mkt, tier)
 
 
+def _bitcoin_ret(mkt):
+    """Daily return of a listed bitcoin fund: IBIT from its launch (Jan 2024), BITO before that (Oct 2021 on)."""
+    def f():
+        c = mkt.df["close"]
+        out = np.full(mkt.T, np.nan)
+        for sym in ("BITO", "IBIT"):
+            if sym in c.columns:
+                r = (c[sym] / c[sym].shift(1) - 1).to_numpy("float64")
+                ok = np.isfinite(r)
+                out[ok] = r[ok]
+        return out
+    return _memo(mkt, "btc_ret", f)
+
+
+def s_crypto_laggard(mkt, tier, jump):
+    """Bitcoin fund up `jump`+ today; a stock with a 60-session beta of 1+ and correlation 0.5+ to it (measured to
+    yesterday) rose less than half of beta x the fund's move: buy the next open (slow diffusion to linked stocks)."""
+    b = _bitcoin_ret(mkt)
+    r = day_ret(mkt)
+    R = pd.DataFrame(r)
+    B = pd.Series(b)
+    cov = R.rolling(60, min_periods=45).cov(B).shift(1).to_numpy("float64")
+    var = B.rolling(60, min_periods=45).var().shift(1).to_numpy("float64")
+    corr = R.rolling(60, min_periods=45).corr(B).shift(1).to_numpy("float64")
+    beta = cov / var[:, None]
+    trig = np.nan_to_num(b) >= jump
+    lag = np.nan_to_num(r, nan=9.0) < 0.5 * np.nan_to_num(beta) * np.nan_to_num(b)[:, None]
+    return trig[:, None] & (np.nan_to_num(beta) >= 1) & (np.nan_to_num(corr) >= 0.5) & lag & tier_mask(mkt, tier)
+
+
+def s_dividend_stop(mkt, tier, kind):
+    """A regular dividend payer (3+ ex-dividend steps in the year before) either skips: no step for 110 sessions
+    (kind "omit"), or cuts: today's ex-dividend amount is under half the previous one (kind "cut"). Short the next
+    open (Michaely, Thaler and Womack 1995: prices keep drifting down after omissions and cuts)."""
+    d = _div_steps(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = mkt.rc / mkt.c
+        step = np.full_like(r, np.nan); step[1:] = r[1:] / r[:-1]
+        prev_raw = np.vstack([np.full((1, mkt.N), np.nan), mkt.rc[:-1]])
+        amt = np.where(d, (1 - step) * prev_raw, np.nan)
+    T, N = d.shape
+    out = np.zeros((T, N), bool)
+    last_t = np.full(N, -1); last_amt = np.full(N, np.nan)
+    hist = [[] for _ in range(N)]
+    for t in range(T):
+        if kind == "omit":
+            due = (last_t >= 0) & (t - last_t == 110)
+            for n in np.flatnonzero(due):
+                if sum(1 for x in hist[n] if t - x <= 370) >= 3:
+                    out[t, n] = True
+        hit = np.flatnonzero(d[t])
+        for n in hit:
+            if kind == "cut" and last_t[n] >= 0 and t - last_t[n] <= 130 and np.isfinite(last_amt[n]) \
+                    and sum(1 for x in hist[n] if t - x <= 370) >= 3 and amt[t, n] < 0.5 * last_amt[n]:
+                out[t, n] = True
+            last_t[n] = t; last_amt[n] = amt[t, n]; hist[n].append(t)
+    return out & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -2826,6 +2885,20 @@ FAMILIES = [
            "Needs a margin account.",
            -1, {"drop": [0.05, 0.10], "hold": [10, 20], "stop": [None]},
            s_preannounce_drop, ("drop",), added="2026-12-12"),
+    Family("crypto_laggard_long", "Lead-lag research (Hou 2007; Cohen and Frazzini 2008: news spreads slowly to "
+           "linked stocks). On a day a listed bitcoin fund (BITO, then IBIT) rises 6% or 10%+, buy the next open in "
+           "stocks with a 60-session beta of 1+ and correlation 0.5+ to it that rose less than half of beta x the "
+           "fund's move; hold 3 or 5 days. Reason: crypto-linked stocks (miners, treasuries, exchanges) catch up with "
+           "bitcoin; risk: few trigger days since late 2021. Long-only.",
+           1, {"jump": [0.06, 0.10], "hold": [3, 5], "stop": [None]},
+           s_crypto_laggard, ("jump",), added="2026-12-12"),
+    Family("dividend_stop_short", "Web research (Michaely, Thaler and Womack 1995, dividend omissions; the project's "
+           "initiation test failed, this is the opposite event with a much bigger published drift). A payer with 3+ "
+           "ex-dividend dates in the year before skips one (none for 110 sessions) or halves it (ex-dividend amount under "
+           "half the last): short the next open, hold 20 or 60 days. Reason: stopping a dividend reveals cash trouble "
+           "the market prices in slowly. Needs a margin account.",
+           -1, {"kind": ["omit", "cut"], "hold": [20, 60], "stop": [None]},
+           s_dividend_stop, ("kind",), added="2026-12-12"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
