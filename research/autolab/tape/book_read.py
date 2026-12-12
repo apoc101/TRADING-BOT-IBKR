@@ -231,6 +231,17 @@ def main():
     if gp.exists():
         gaps = json.loads(gp.read_text())
         summary["data_gaps"] = {d: g for d, g in gaps.items() if d in set(map(str, summary.get("dates", [])))} or gaps
+    rec = {}                                # recorder's own gap files (PR 118): preferred over data_gaps.json
+    for d in summary.get("dates", []):
+        b = gh_raw(f"server/orderflow_pool/gaps/{d}.json")
+        if b:
+            try:
+                g = json.loads(b)
+                rec[str(d)] = {"rth_coverage_pct": g.get("rth_coverage_pct"), "gaps": g.get("gaps", [])}
+            except ValueError:
+                pass
+    if rec:
+        summary["recorder_gaps"] = rec
     p.write_text(json.dumps(summary, indent=1, default=float))
     print(json.dumps(summary, indent=1, default=float)[:6000])
 
