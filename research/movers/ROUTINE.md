@@ -67,3 +67,10 @@ Rules added 11 Dec (audit "Audit the tape review and research system", James app
   movers-research/borrow-pull/out/combined_ibkr_fee_history.csv.gz, not the research-data copy.
 - Borrow: real IBKR fee history (research-data finra/ibkr_fee_history.csv.gz) and the nightly fee + shares-available
   files are the only borrow inputs for short tests. The fee model is a fallback for names without history.
+- Squeeze-tail control, tested 12 Dec (crash_short_tail.py, 14 versions, all FAIL the pre-stated bar): buy-to-cover stops at
+  +30/50/100% and sizing down by squeeze odds, 5- and 10-day holds, Dec 2021-Nov 2025 on real fees. Stops cut per-trade
+  net from +2.0% to between -0.8% and +1.0% (most stopped names fall back within the hold). Sizing by squeeze odds
+  trims the worst fall (18% to 13%, 5-day) but ends lower. Don't re-test these as new ideas. Output: project files
+  movers-research/tail-control-2026-12-12.txt.
+- Fee pull 2 (12 Dec): 331 names on borrow_symbols.txt lack IBKR fee history; 86 still trade (fee_pull_2_symbols.txt),
+  the rest are delisted and IBKR no longer serves them, so those keep the fee model.
