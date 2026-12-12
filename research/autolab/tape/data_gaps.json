@@ -1,0 +1,10 @@
+{
+ "2026-12-10": {
+  "what": "IB Gateway down from about 00:00 NY until 11:55 NY (4:55 PM UK). No recorder data at all before then: no Level 1, no Level 2, no tick-by-tick trades or quotes. Streaming resumed 12:06 NY (5:06 PM UK).",
+  "missing": ["pre-market 04:00-09:30 NY", "regular session 09:30-12:06 NY (open hour and the first ~2.5 h)"],
+  "usable_from_ny": "12:06",
+  "backfill": "Nightly 1-min TRADES/BID_ASK eod bars may cover part of the gap; the order book (Level 2) cannot be backfilled.",
+  "effect": "10 Dec counts as an afternoon-only session in book reads: exclude it from open-hour and extended-hours signals (OFI open-hour reversal, ext-hours L1 imbalance, T004/T005); use it only for after-12:06 NY reads.",
+  "source": "James via coordinator, 10 Dec 17:15 UTC"
+ }
+}

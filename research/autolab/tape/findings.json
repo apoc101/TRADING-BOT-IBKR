@@ -1,0 +1,148 @@
+{
+ "_about": "Plain-English titles for order-flow findings, shown on the dashboard Server page via paper-log autolab/tape_learnings.json (built by tape/learnings.py). Keep ids stable; update status/effect in place after each morning book read. status: lead | testing | passed | failed | watch. source: live | backfill. scope: l2 (hot names with Level 2), l1 (all streamed names), backfill, triggers.",
+ "findings": [
+  {
+   "id": "T001",
+   "title": "A burst of very fast trading is usually followed by a dip over the next 5-15 minutes",
+   "status": "lead",
+   "effect": "2 of 3 days: dip after a burst of fast trading on 9 and 11 Dec, the opposite on 10 Dec",
+   "source": "live",
+   "scope": "l2",
+   "note": "Not repeating cleanly yet."
+  },
+  {
+   "id": "T002",
+   "title": "When the order book and the trades lean the same way, price tends to follow for 15 minutes",
+   "status": "lead",
+   "effect": "+0.39% over 15 min before costs, about -0.2% after the spread",
+   "source": "live",
+   "scope": "l2",
+   "note": "Too small to beat the spread on the wide-spread names watched so far."
+  },
+  {
+   "id": "T003",
+   "title": "A book stacked with sellers (asks far heavier than bids) is followed by a fall",
+   "status": "lead",
+   "effect": "-0.39% over 15 min on 3 days (was -0.6% to -1.0% on the first two)",
+   "source": "live",
+   "scope": "l2",
+   "note": "Getting weaker as days are added."
+  },
+  {
+   "id": "T004",
+   "title": "Before and after hours, which side the quotes lean to hints at the next 15 minutes",
+   "status": "lead",
+   "effect": "rank corr +0.16 (t 4.8) on 9 Dec",
+   "source": "live",
+   "scope": "l1",
+   "note": "Spreads are wide outside market hours, so it may not pay after costs."
+  },
+  {
+   "id": "T005",
+   "title": "Heavy buying in the first hour tends to reverse; later in the day it tends to continue",
+   "status": "lead",
+   "effect": "opening hour: strong buyers lag weak buyers by 2.6% over 15 min (backfill)",
+   "source": "backfill",
+   "scope": "backfill",
+   "note": "First backfill days picked movers with hindsight; re-check on gap picks only."
+  },
+  {
+   "id": "T006",
+   "title": "Lots of big block trades are followed by slightly lower prices",
+   "status": "lead",
+   "effect": "-0.47% over 15 min vs +0.08% for few blocks",
+   "source": "live",
+   "scope": "l2",
+   "note": "Weak; testable on the history backfill."
+  },
+  {
+   "id": "T007",
+   "title": "A suddenly wider spread (buyers and sellers stepping back) warned of a fall on day one",
+   "status": "failed",
+   "effect": "the opposite happened: wider spreads were followed by slightly HIGHER prices on all 3 days",
+   "source": "live",
+   "scope": "l1",
+   "note": "Replaced by T012."
+  },
+  {
+   "id": "T008",
+   "title": "Checking the book before an hourly pattern alert did not improve the alert",
+   "status": "lead",
+   "effect": "book agreed with the pattern: next hour -3.8%; disagreed: +2.6% (200 triggers)",
+   "source": "live",
+   "scope": "triggers",
+   "note": "Small directional subset; queued as T015."
+  },
+  {
+   "id": "T009",
+   "title": "Many small (retail-size) trades were followed by a small rise",
+   "status": "lead",
+   "effect": "+0.56% over 15 min, weak (t -0.85)",
+   "source": "live",
+   "scope": "l2",
+   "note": "Low priority."
+  },
+  {
+   "id": "T010",
+   "title": "Splitting every signal by why the stock was watched (news, gap, scanner)",
+   "status": "testing",
+   "effect": "news names behave differently from gap names (see T013)",
+   "source": "live",
+   "scope": "l1"
+  },
+  {
+   "id": "T011",
+   "title": "Quote imbalance predicts the next minute very reliably, but the move is too small to trade alone",
+   "status": "lead",
+   "effect": "next-minute rank corr +0.05 (t 8.3) over 278 stock-days, same direction on all 3 days; holds at 5 min (t 4.5)",
+   "source": "live",
+   "scope": "l1",
+   "note": "The strongest and most repeatable signal so far, but moves of ~0.03% are far smaller than the ~1% spread on these names: timing aid only."
+  },
+  {
+   "id": "T012",
+   "title": "After the spread widens, price has tended to bounce back (paid for supplying liquidity)",
+   "status": "lead",
+   "effect": "rank corr +0.05 at 15 min (t 3.5), same direction on all 3 days, also on Level 2 names (t 3.7)",
+   "source": "live",
+   "scope": "l1",
+   "note": "Repeats day after day. Paying it needs patient limit orders."
+  },
+  {
+   "id": "T013",
+   "title": "On stocks gapping before the open, early buying pressure fades within minutes",
+   "status": "lead",
+   "effect": "buying pressure fades over 15 min on all 3 days (t -2.3); strongest on gap names (corr -0.17)",
+   "source": "live",
+   "scope": "l1",
+   "note": "Repeats; test on the gap-pick backfill."
+  },
+  {
+   "id": "T014",
+   "title": "Seller-heavy book over 15 minutes (second read of T003)",
+   "status": "lead",
+   "effect": "-0.39% over 15 min, 3 days pooled",
+   "source": "live",
+   "scope": "l2",
+   "note": "See T003."
+  },
+  {
+   "id": "L1_RULES",
+   "title": "Simple 'follow the quotes' rules lose money after the spread on every name type so far",
+   "status": "failed",
+   "effect": "all quintile rules negative net at 1, 5 and 15 min",
+   "source": "live",
+   "scope": "l1",
+   "note": "Median spread ~70 bps on the names recorded: costs dominate. Tight-spread names are the place to look."
+  },
+  {
+   "id": "T015",
+   "title": "When the order book agrees with an hourly chart pattern, the pattern tends to fail",
+   "status": "lead",
+   "effect": "next hour -3.8% when the book agreed vs +2.6% when it disagreed (200 triggers, 3 days)",
+   "source": "live",
+   "scope": "triggers",
+   "note": "Pre-stated test; needs 30+ sessions."
+  }
+ ]
+}
