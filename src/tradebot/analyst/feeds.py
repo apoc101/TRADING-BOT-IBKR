@@ -400,3 +400,55 @@ def signals_report_lines(r: dict | None) -> list[str]:
         L.append(f"| {f['family']} | {f['tier']} | {f.get('verdict') or ('near miss' if f.get('near_miss') else '-')} | {f['new']} | "
                  f"{f['open']} | {f['closed']} | {_f(f['net_pct'])} | {f['wins']} |")
     return L
+
+
+# --- Situations and book risk (tradebot.situation, tradebot.risk; records only) ---
+
+def situation_review(state: Path) -> dict | None:
+    """Today's situations by event and each book against the caps (situations/latest.json, risk/book.json)."""
+    sit, risk = _load(Path(state) / "situations" / "latest.json"), _load(Path(state) / "risk" / "book.json")
+    if not sit and not risk:
+        return None
+    held = [r for r in (sit or {}).get("rows") or [] if r.get("source") in ("position", "forward_book", "setup")]
+    return {"date": (sit or {}).get("date"), "cell": (sit or {}).get("cell"), "market": (sit or {}).get("market"),
+            "stocks": (sit or {}).get("stocks", 0),
+            "by_event": {e: len(v) for e, v in ((sit or {}).get("by_event") or {}).items()},
+            "held_in_play": [{k: r.get(k) for k in ("sym", "source", "strategy", "event", "catalyst", "move", "tape")}
+                             for r in held if r.get("event") != "quiet"],
+            "books": {n: {"positions": b.get("positions"), "long": b.get("long"), "short": b.get("short"),
+                          "breaches": b.get("breaches") or []} for n, b in ((risk or {}).get("books") or {}).items()},
+            "enforce": bool((risk or {}).get("enforce")), "clusters_as_of": (risk or {}).get("clusters_as_of")}
+
+
+def situation_headlines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    out = []
+    over = (r["books"].get("forward_account") or {}).get("breaches") or []
+    if over:
+        out.append("BOOK RISK (records only): the forward-test account is over " + ", ".join(
+            f"{b['cap']}{' ' + b['group'] if b['group'] else ''} {b['pct']}% (cap {b['limit']}%)" for b in over) + ".")
+    hot = [h for h in r["held_in_play"] if h["event"] in ("halt_reopen", "offering", "reverse_split", "earnings")]
+    if hot:
+        out.append("SITUATIONS: held or set up today and in a named event: " + ", ".join(f"{h['sym']} ({h['event']})" for h in hot[:8]) + ".")
+    return out
+
+
+def situation_report_lines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    L = ["## Situations and book risk (records only)", ""]
+    if r["stocks"]:
+        L += [f"{r['stocks']} stocks labelled on {r['date']}; market cell {r['cell'] or 'unknown'}. "
+              + ", ".join(f"{e} {n}" for e, n in r["by_event"].items()) + ".", ""]
+    if r["held_in_play"]:
+        L += ["| Stock | Why it is on the list | Strategy | Event | Catalyst | Move | Chart |", "|---|---|---|---|---|---|---|"]
+        L += [f"| {h['sym']} | {h['source']} | {h['strategy'] or ''} | {h['event']} | {h['catalyst']} | {h['move'] or ''} | {h['tape'] or ''} |"
+              for h in r["held_in_play"][:25]] + [""]
+    for name, b in r["books"].items():
+        if not b["positions"]:
+            continue
+        over = "; ".join(f"{x['cap']}{' ' + x['group'] if x['group'] else ''} {x['pct']}% against a cap of {x['limit']}%" for x in b["breaches"])
+        L.append(f"- {name}: {b['positions']} positions, long {b['long']}%, short {b['short']}%. " + (f"Over: {over}." if over else "Inside every cap."))
+    L += ["", "Nothing is blocked: the caps in config/book_risk.yaml are measured only until James switches them on."]
+    return L

@@ -121,6 +121,15 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python -m tradebot.intraday.run --state paper-log
 
+      - name: Situations and book risk (records only, docs/situations.md)
+        # Reads the files this pass already saved: no price request, no order. About a second.
+        if: always() && steps.gate.outputs.ok == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python -m tradebot.situation.run --state paper-log
+          python -m tradebot.risk.run --state paper-log
+
       - name: Overseer (checks the whole model; may switch new trades off, never changes a rule)
         if: always() && steps.gate.outputs.ok == 'true'
         continue-on-error: true

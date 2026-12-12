@@ -156,6 +156,16 @@ jobs:
           git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
           python -m tradebot.pipeline.switcher --state paper-log > /dev/null
 
+      - name: Situations and book risk at the close (records only; rebuilds the moves-together groups once a day)
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          python -m tradebot.situation.run --state paper-log
+          python -m tradebot.risk.run --state paper-log --clusters
+
       - name: News-type tracker (how stocks move after each kind of news; descriptive, records only)
         if: ${{ !inputs.date }}
         continue-on-error: true
