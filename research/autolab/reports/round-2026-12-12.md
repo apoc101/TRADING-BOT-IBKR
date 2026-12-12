@@ -1,82 +1,69 @@
 # Research loop round, 2026-12-12
 
-Project-wide count: 438 ideas and about 29,987 settings tested (276 ideas / 2382 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 442 ideas and about 30,003 settings tested (280 ideas / 2398 settings by this loop, 94 / 911 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| friday_results_drift_long | main | FAIL | 1092 | +0.27% | - | nan | +0.02% | pass mark (+0.5%/trade net) |
-| friday_results_drift_long | small | FAIL | 492 | +0.49% | - | nan | -0.36% | pass mark (+0.5%/trade net) |
-| preannounce_drop_short | main | FAIL | 161 | -0.27% | - | nan | +0.04% | pass mark (+0.5%/trade net) |
-| preannounce_drop_short | small | FAIL | 229 | -1.09% | - | nan | -0.27% | pass mark (+0.5%/trade net) |
+| crypto_laggard_long | main | FAIL | 36 | -3.56% | - | nan | -0.38% | pass mark (+0.5%/trade net) |
+| crypto_laggard_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| dividend_stop_short | main | FAIL | 371 | -1.59% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
+| dividend_stop_short | small | FAIL | 267 | -3.78% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
 
 ## Detail
 
-### friday_results_drift_long (main): FAIL
-Web research (DellaVigna and Pollet 2009, 'Investor Inattention and Friday Earnings Announcements'). Results 8-K (item 2.02) known by a Friday close and the stock closed 5% or 10%+ up that Friday: buy Monday's open, hold 20 or 40 days. Reason: Friday news gets less attention, so the first reaction is smaller and more of the move comes later. Differs from the failed earnings-drift tests by using only low-attention days. Long-only.
+### crypto_laggard_long (main): FAIL
+Lead-lag research (Hou 2007; Cohen and Frazzini 2008: news spreads slowly to linked stocks). On a day a listed bitcoin fund (BITO, then IBIT) rises 6% or 10%+, buy the next open in stocks with a 60-session beta of 1+ and correlation 0.5+ to it that rose less than half of beta x the fund's move; hold 3 or 5 days. Reason: crypto-linked stocks (miners, treasuries, exchanges) catch up with bitcoin; risk: few trigger days since late 2021. Long-only.
 
-By test year (trades, net/trade): 2021: 92 / -5.51%, 2022: 251 / -4.92%, 2023: 217 / +3.46%, 2024: 255 / +3.27%, 2025: 277 / +1.63%
-3-slot ~£1k account: +1.3%/yr, +0.02%/week, worst fall -46%, 77 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +1.83% (41) · normal: +0.58% (546) · hot: -0.37% (495) |
-| 20%+ movers (group heat) | cold: +3.03% (67) · normal: +1.03% (567) · hot: -1.08% (458) |
-| Movers following through | fading: +1.38% (571) · running: -0.95% (521) |
-| VIX | <20: +0.41% (640) · 20-30: +0.59% (425) · 30+: -8.02% (27*) |
-| S&P trend | up: +1.20% (807) · down: -2.37% (285) |
-| S&P volatility vs normal | quiet: +0.71% (353) · normal: -1.01% (561) · stormy: +3.44% (178) |
-
-### friday_results_drift_long (small): FAIL
-Web research (DellaVigna and Pollet 2009, 'Investor Inattention and Friday Earnings Announcements'). Results 8-K (item 2.02) known by a Friday close and the stock closed 5% or 10%+ up that Friday: buy Monday's open, hold 20 or 40 days. Reason: Friday news gets less attention, so the first reaction is smaller and more of the move comes later. Differs from the failed earnings-drift tests by using only low-attention days. Long-only.
-
-By test year (trades, net/trade): 2021: 87 / +1.36%, 2022: 117 / -0.24%, 2023: 107 / +0.75%, 2024: 87 / +0.65%, 2025: 94 / +0.14%
-3-slot ~£1k account: -17.0%/yr, -0.36%/week, worst fall -66%, 108 trades taken.
+By test year (trades, net/trade): 2023: 13 / -3.20%, 2024: 23 / -3.76%
+3-slot ~£1k account: -18.0%/yr, -0.38%/week, worst fall -32%, 31 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: -8.32% (15*) · normal: -0.59% (182) · hot: +1.43% (279) |
-| 20%+ movers (group heat) | cold: +1.93% (10*) · normal: +1.48% (224) · hot: -0.43% (258) |
-| Movers following through | fading: -0.71% (248) · running: +1.70% (244) |
-| VIX | <20: +0.86% (291) · 20-30: -0.82% (187) · 30+: +10.23% (14*) |
-| S&P trend | up: +0.63% (351) · down: +0.12% (141) |
-| S&P volatility vs normal | quiet: -1.17% (157) · normal: +1.65% (254) · stormy: +0.04% (81) |
+| Stock's own volatility | calm: -5.38% (9*) · normal: -4.04% (24*) · hot: +5.78% (3*) |
+| 20%+ movers (group heat) | cold: +2.85% (8*) · normal: -5.01% (22*) · hot: -6.78% (6*) |
+| Movers following through | fading: -4.92% (22*) · running: -1.41% (14*) |
+| VIX | <20: -3.33% (31) · 20-30: -4.96% (5*) · 30+: n/a (0) |
+| S&P trend | up: -3.55% (33) · down: -3.61% (3*) |
+| S&P volatility vs normal | quiet: -0.85% (11*) · normal: -4.55% (23*) · stormy: -6.98% (2*) |
 
-### preannounce_drop_short (main): FAIL
-Academic research (Soffer, Thiagarajan and Walther 2000; Kasznik and Lev 1995 on pre-announcements). An out-of-cycle results 8-K (item 2.02 filed 15-45 sessions after the previous one, 5+ results filings so far) and the stock closed 5% or 10%+ down that day: short the next open, hold 10 or 20 days. Reason: companies warn early only when the news is bad and lasting, and the market under-reacts. Needs a margin account.
+### crypto_laggard_long (small): FAIL
+Lead-lag research (Hou 2007; Cohen and Frazzini 2008: news spreads slowly to linked stocks). On a day a listed bitcoin fund (BITO, then IBIT) rises 6% or 10%+, buy the next open in stocks with a 60-session beta of 1+ and correlation 0.5+ to it that rose less than half of beta x the fund's move; hold 3 or 5 days. Reason: crypto-linked stocks (miners, treasuries, exchanges) catch up with bitcoin; risk: few trigger days since late 2021. Long-only.
 
-By test year (trades, net/trade): 2021: 36 / -0.64%, 2022: 30 / +3.62%, 2023: 24 / -0.72%, 2024: 26 / +2.85%, 2025: 45 / -4.13%
-3-slot ~£1k account: +2.2%/yr, +0.04%/week, worst fall -45%, 100 trades taken.
 
-By scenario (bands fixed in advance; * = under 30 trades):
+### dividend_stop_short (main): FAIL
+Web research (Michaely, Thaler and Womack 1995, dividend omissions; the project's initiation test failed, this is the opposite event with a much bigger published drift). A payer with 3+ ex-dividend dates in the year before skips one (none for 110 sessions) or halves it (ex-dividend amount under half the last): short the next open, hold 20 or 60 days. Reason: stopping a dividend reveals cash trouble the market prices in slowly. Needs a margin account.
 
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: -1.94% (8*) · normal: +0.04% (75) · hot: -0.40% (75) |
-| 20%+ movers (group heat) | cold: -0.40% (22*) · normal: -1.76% (87) · hot: +2.28% (52) |
-| Movers following through | fading: -0.29% (95) · running: -0.24% (66) |
-| VIX | <20: +1.74% (77) · 20-30: -1.68% (74) · 30+: -5.24% (10*) |
-| S&P trend | up: +1.94% (114) · down: -5.63% (47) |
-| S&P volatility vs normal | quiet: +1.43% (52) · normal: +0.55% (75) · stormy: -4.67% (34) |
-
-### preannounce_drop_short (small): FAIL
-Academic research (Soffer, Thiagarajan and Walther 2000; Kasznik and Lev 1995 on pre-announcements). An out-of-cycle results 8-K (item 2.02 filed 15-45 sessions after the previous one, 5+ results filings so far) and the stock closed 5% or 10%+ down that day: short the next open, hold 10 or 20 days. Reason: companies warn early only when the news is bad and lasting, and the market under-reacts. Needs a margin account.
-
-By test year (trades, net/trade): 2021: 32 / -6.82%, 2022: 45 / -3.17%, 2023: 41 / +0.95%, 2024: 46 / +3.55%, 2025: 65 / -1.39%
-3-slot ~£1k account: -13.1%/yr, -0.27%/week, worst fall -60%, 110 trades taken.
+By test year (trades, net/trade): 2021: 71 / -2.34%, 2022: 53 / +0.31%, 2023: 68 / -1.50%, 2024: 82 / -0.95%, 2025: 97 / -2.67%
+3-slot ~£1k account: -10.1%/yr, -0.21%/week, worst fall -50%, 137 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: -1.41% (3*) · normal: -2.45% (111) · hot: +0.23% (115) |
-| 20%+ movers (group heat) | cold: -1.49% (19*) · normal: -0.86% (125) · hot: -1.34% (85) |
-| Movers following through | fading: -1.59% (116) · running: -0.57% (113) |
-| VIX | <20: +1.21% (132) · 20-30: -2.29% (66) · 30+: -8.30% (31) |
-| S&P trend | up: +0.56% (162) · down: -5.07% (67) |
-| S&P volatility vs normal | quiet: -1.82% (75) · normal: +0.99% (104) · stormy: -4.31% (50) |
+| Stock's own volatility | calm: -2.61% (131) · normal: -0.62% (206) · hot: -3.50% (34) |
+| 20%+ movers (group heat) | cold: -0.97% (48) · normal: -1.30% (203) · hot: -2.32% (120) |
+| Movers following through | fading: -0.96% (207) · running: -2.38% (164) |
+| VIX | <20: -0.99% (256) · 20-30: -2.01% (102) · 30+: -9.99% (13*) |
+| S&P trend | up: -1.83% (304) · down: -0.47% (67) |
+| S&P volatility vs normal | quiet: -2.98% (133) · normal: -0.26% (192) · stormy: -3.10% (46) |
+
+### dividend_stop_short (small): FAIL
+Web research (Michaely, Thaler and Womack 1995, dividend omissions; the project's initiation test failed, this is the opposite event with a much bigger published drift). A payer with 3+ ex-dividend dates in the year before skips one (none for 110 sessions) or halves it (ex-dividend amount under half the last): short the next open, hold 20 or 60 days. Reason: stopping a dividend reveals cash trouble the market prices in slowly. Needs a margin account.
+
+By test year (trades, net/trade): 2021: 59 / -7.59%, 2022: 50 / -3.61%, 2023: 58 / -1.54%, 2024: 59 / -4.39%, 2025: 41 / -0.78%
+3-slot ~£1k account: -10.4%/yr, -0.21%/week, worst fall -55%, 64 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -3.36% (128) · normal: -4.44% (115) · hot: -2.83% (24*) |
+| 20%+ movers (group heat) | cold: -5.33% (47) · normal: -1.46% (147) · hot: -7.45% (73) |
+| Movers following through | fading: -3.79% (149) · running: -3.76% (118) |
+| VIX | <20: -2.13% (163) · 20-30: -5.79% (86) · 30+: -9.13% (18*) |
+| S&P trend | up: -3.53% (213) · down: -4.75% (54) |
+| S&P volatility vs normal | quiet: -3.06% (104) · normal: -5.02% (135) · stormy: -0.44% (28*) |

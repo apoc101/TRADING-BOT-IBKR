@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 438 ideas and about 29,987 settings tested (276 ideas / 2382 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 442 ideas and about 30,003 settings tested (280 ideas / 2398 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -280,3 +280,7 @@ Project-wide count: 438 ideas and about 29,987 settings tested (276 ideas / 2382
 | friday_results_drift_long | small | FAIL | 492 | +0.49% | - | nan | -0.36% | pass mark (+0.5%/trade net) |
 | preannounce_drop_short | main | FAIL | 161 | -0.27% | - | nan | +0.04% | pass mark (+0.5%/trade net) |
 | preannounce_drop_short | small | FAIL | 229 | -1.09% | - | nan | -0.27% | pass mark (+0.5%/trade net) |
+| crypto_laggard_long | main | FAIL | 36 | -3.56% | - | nan | -0.38% | pass mark (+0.5%/trade net) |
+| crypto_laggard_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| dividend_stop_short | main | FAIL | 371 | -1.59% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
+| dividend_stop_short | small | FAIL | 267 | -3.78% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
