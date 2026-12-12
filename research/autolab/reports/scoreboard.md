@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 442 ideas and about 30,003 settings tested (280 ideas / 2398 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 446 ideas and about 30,019 settings tested (284 ideas / 2414 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -284,3 +284,7 @@ Project-wide count: 442 ideas and about 30,003 settings tested (280 ideas / 2398
 | crypto_laggard_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
 | dividend_stop_short | main | FAIL | 371 | -1.59% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
 | dividend_stop_short | small | FAIL | 267 | -3.78% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
+| dividend_month_long | main | FAIL | 11677 | +0.40% | - | nan | +0.06% | pass mark (+0.5%/trade net) |
+| dividend_month_long | small | FAIL | 5809 | -0.02% | - | nan | +0.00% | pass mark (+0.5%/trade net) |
+| pr_pump_fade_short | main | FAIL | 51 | +2.51% | +0.34% | 0.03 | +0.16% | too few out-of-sample trades |
+| pr_pump_fade_short | small | FAIL | 100 | +2.40% | -0.80% | 0.10 | +0.26% | too few out-of-sample trades |
