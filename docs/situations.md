@@ -39,8 +39,8 @@ backtest both go through it:
   scenario columns from `scenarios.tag()`. `record.by_situation()` gives net per trade by event (under 30 trades is
   marked thin).
 
-Known gaps: `stock_vol` is blank live (it needs the long price panel; the switcher's nightly step can fill it), and
-`follow` is blank until the research loop publishes it in `autolab/scenarios.json`.
+`stock_vol` and `follow` come from the research loop's `autolab/scenarios.json` (`now`), published from 14 Dec 2026;
+they are blank for a stock or a day the file does not cover.
 
 ## Book risk (`src/tradebot/risk/book.py`, `config/book_risk.yaml`)
 

@@ -51,6 +51,8 @@ def bands(state: Path, date: str) -> dict:
     out = dict(sw.get("conditions") or {})
     out.update({k: v for k, v in now.items() if k in labels.MARKET_LAYERS and v})
     out["as_of"] = now.get("as_of") or sw.get("as_of")
+    sv = now.get("stock_vol")
+    out["stock_vol"] = sv if isinstance(sv, dict) else {}             # {symbol: calm|normal|hot}, from the research loop
     return out
 
 
@@ -172,7 +174,8 @@ def one_pass(state: Path, now: pd.Timestamp | None = None) -> dict:
         halted = bool(c.get("halted")) or bool(len(scan) and sym in scan.index and str(scan.loc[sym].get("halted_24h")).lower() in ("true", "1", "yes"))
         rows.append(record.build(sym, date=date, time=clock, source=source, strategy=strategy, gap=gap, move=move,
                                  rvol=rvol, catalyst=c.get("catalyst"), direction=c.get("direction", ""), halted=halted,
-                                 patterns=pats, bands=b, market_cap=c.get("market_cap")))
+                                 patterns=pats, bands=b, market_cap=c.get("market_cap"),
+                                 stock_vol=str(b["stock_vol"].get(sym) or "")))
     added = record.write(state, date, rows)
     s = record.summary(state, date, now=now.strftime("%Y-%m-%dT%H:%M:%SZ"), bands=b)
     s["added"] = added

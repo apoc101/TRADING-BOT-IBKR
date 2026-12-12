@@ -61,7 +61,8 @@ def _state(tmp_path):
     day = "2026-12-11"
     (tmp_path / "autolab").mkdir()
     (tmp_path / "autolab" / "scenarios.json").write_text(json.dumps({"now": {"as_of": day, "vix": "20-30", "spy_trend": "down",
-                                                                           "spy_vol": "stormy", "movers": "normal"}}))
+                                                                           "spy_vol": "stormy", "movers": "normal", "follow": "fading",
+                                                                           "stock_vol": {"HELD": "hot"}}}))
     d = tmp_path / "days" / day
     d.mkdir(parents=True)
     (d / "premarket.csv").write_text("as_of_ny,symbol,gap_pct\n09:17,GAPR,-6.5\n09:17,FLAT,1.0\n")
@@ -94,6 +95,7 @@ def test_live_step_reads_saved_files_and_logs_only_changes(tmp_path):
     assert rows["MOVR"]["event"] == "halt_reopen" and rows["MOVR"]["tape"] == "bear" and rows["MOVR"]["move"] == "down 10-15%"
     assert rows["HELD"]["event"] == "quiet" and rows["HELD"]["source"] == "position"
     assert rows["HELD"]["cell"] == "20-30|down|normal" and rows["HELD"]["spy_vol"] == "stormy"
+    assert rows["HELD"]["stock_vol"] == "hot" and rows["HELD"]["follow"] == "fading" and rows["OFFR"]["stock_vol"] == ""
     assert s["added"] == 4
     assert run.one_pass(state, now + pd.Timedelta(minutes=15))["added"] == 0          # nothing changed: nothing logged
     with gzip.open(state / "intraday_patterns" / "days" / "2026-12-11" / "obs_1130.csv.gz", "wt") as fh:
