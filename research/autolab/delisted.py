@@ -35,7 +35,7 @@ import pandas as pd
 HERE = Path(__file__).parent
 OUT = HERE / "delisted_symbols.csv"
 FINRA_CACHE = Path.home() / ".cache" / "autolab" / "finra"
-YEARS = range(2022, pd.Timestamp.now().year + 1)
+YEARS = range(2018, pd.Timestamp.now().year + 1)   # 2018+ so earlier issuers of a reused ticker show as gaps
 
 
 def _gh_raw(path: str) -> bytes:
@@ -93,14 +93,24 @@ def build_list(panel_cols: set) -> pd.DataFrame:
     pos = {d: i for i, d in enumerate(sessions)}
     f["s"] = f["date"].map(pos)
     end = sessions[-1]
-    g = f.groupby("symbol").agg(first=("date", "min"), last=("date", "max"), days=("date", "size"),
-                                max_gap=("s", lambda s: int(np.diff(np.sort(s.to_numpy())).max()) if len(s) > 1 else 0))
-    g = g[(g["last"] < end - pd.Timedelta(days=10)) & (g["days"] >= 20) & ~g.index.isin(panel_cols)
-          & ~g.index.isin(EXCLUDE)]
-    log = {"stopped": len(g)}
-    reused = g["max_gap"] >= 60          # thin stocks skip days in the FINRA files; 60+ sessions = new issuer
-    log["reused_dropped"] = int(reused.sum())
-    g = g[~reused]
+    def seg_start(s):
+        """First session of the symbol's LAST run without a 60+ session gap (thin stocks skip a few days in the
+        FINRA files; a 60+ session gap = the ticker passed to a new issuer)."""
+        x = np.sort(s.to_numpy())
+        cut = np.flatnonzero(np.diff(x) >= 60)
+        return int(x[cut[-1] + 1]) if len(cut) else int(x[0])
+    g = f.groupby("symbol").agg(first_any=("date", "min"), last=("date", "max"), s0=("s", seg_start))
+    g["first"] = sessions[g["s0"].to_numpy()]
+    g["days"] = f.merge(g[["s0"]], left_on="symbol", right_index=True).query("s >= s0").groupby("symbol").size()
+    g = g[(g["last"] < end - pd.Timedelta(days=10)) & (g["last"] >= pd.Timestamp("2022-01-01")) & (g["days"] >= 20)
+          & ~g.index.isin(panel_cols) & ~g.index.isin(EXCLUDE)]
+    log = {"stopped_2022_on": len(g)}
+    reused = g["first"] > g["first_any"]
+    log["reused_trimmed_to_last_issuer"] = int(reused.sum())
+    # valid_from: bars before it belong to an earlier issuer (blanked); None = whole history is this issuer
+    # (FINRA starts 2018, so a pre-2018 issuer cannot be seen)
+    g["valid_from"] = [f.date() if r else None for f, r in zip(g["first"], reused)]
+    g = g.drop(columns=["first_any", "s0"])
     obs = _sec_obs()
     obs = obs[obs["ticker"].isin(g.index)]
     m = obs.merge(g[["first", "last"]], left_on="ticker", right_index=True)
@@ -115,7 +125,7 @@ def build_list(panel_cols: set) -> pd.DataFrame:
     g = g[~fund]
     log["kept"] = len(g)
     print("delisted list:", log)
-    g = g.drop(columns="max_gap").reset_index().rename(columns={"index": "symbol"})
+    g = g.reset_index().rename(columns={"index": "symbol"})
     g["first"] = g["first"].dt.date
     g["last"] = g["last"].dt.date
     return g.sort_values("symbol")
@@ -128,7 +138,14 @@ def add_to_panel():
         sys.exit("US market hours: not fetching (paper bots share the Alpaca key)")
     path = CACHE / "panel.pkl"
     panel = pickle.loads(path.read_bytes())
-    syms = [s for s in pd.read_csv(OUT)["symbol"] if s not in panel["close"].columns]
+    lst = pd.read_csv(OUT)
+    vf = {r.symbol: pd.Timestamp(r.valid_from) for r in lst.itertuples() if isinstance(r.valid_from, str)}
+    # earlier issuers of a reused ticker: blank columns already in the panel before valid_from
+    for s, t in vf.items():
+        if s in panel["close"].columns:
+            for k in FIELDS:
+                panel[k].loc[panel[k].index < t - pd.Timedelta(days=5), s] = np.nan
+    syms = [s for s in lst["symbol"] if s not in panel["close"].columns]
     print(f"fetching {len(syms)} delisted symbols (adjusted + raw)", flush=True)
     end = _bars_end()
     adj = _fetch_many(syms, "all", START, end)
@@ -145,11 +162,17 @@ def add_to_panel():
             d2, a2 = raw[s]
             r2 = np.array([row.get(x, -1) for x in d2]); ok2 = r2 >= 0
             col["rclose"][r2[ok2]] = a2[ok2, 3]
+        if s in vf:
+            pre = idx < vf[s] - pd.Timedelta(days=5)
+            for k in FIELDS:
+                col[k][pre] = np.nan
         dv = pd.Series(col["close"] * col["volume"]).rolling(20, min_periods=5).median().max()
         if dv >= 1e6:
             add[s] = col
     print(f"Alpaca served {len(adj)} of {len(syms)}; {len(add)} pass the $1m/day filter", flush=True)
     if not add:
+        if vf:
+            path.write_bytes(pickle.dumps(panel)); save_shared(panel); _prune_shared(str(idx[-1].date()))
         return
     names = sorted(add)
     for k in FIELDS:
@@ -167,10 +190,8 @@ if __name__ == "__main__":
     sys.path.insert(0, str(HERE))
     cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
     if cmd == "list":
-        import pickle
-        from data import CACHE
-        cols = set(pickle.loads((CACHE / "panel.pkl").read_bytes())["close"].columns)
-        build_list(cols).to_csv(OUT, index=False)
+        from data import symbols
+        build_list(set(symbols(listed_only=True))).to_csv(OUT, index=False)   # Alpaca's listed universe, not the panel
         print("written", OUT)
     elif cmd == "add":
         add_to_panel()
