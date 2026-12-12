@@ -1,124 +1,173 @@
 {
- "updated": "2026-12-12T01:51:15+00:00",
+ "updated": "2026-12-12T02:02:09+00:00",
  "findings": [
   {
    "id": "T001",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "A burst of very fast trading is usually followed by a dip over the next 5-15 minutes",
    "status": "lead",
-   "effect": "rank corr -0.19 at 5 min on 9 Dec, weaker on 10 Dec",
-   "n": 20,
+   "effect": "2 of 3 days: dip after a burst of fast trading on 9 and 11 Dec, the opposite on 10 Dec",
+   "n": 36,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [
+    "AGXI",
+    "AIIO",
     "APUS",
     "AVAV",
     "AVXX",
+    "BLLN",
+    "CABO",
     "CNEY",
     "CURR",
     "DTSS",
     "FAMI",
     "GDHG",
+    "GME",
+    "GNLN",
+    "GVH",
     "ICCM",
     "JTAI",
     "LOVE",
     "MBX",
     "MOD",
+    "NACB",
     "NXL",
     "OMSW",
+    "PASW",
+    "PL",
+    "RH",
+    "SFIX",
     "TANH",
     "VNDA",
+    "WNW",
     "XHG",
+    "XTLB",
     "YAAS",
-    "YSXT"
+    "YSXT",
+    "ZSQR"
    ],
    "source": "live",
-   "note": "Before costs. Can be checked on the history backfill once ~300 gap days exist."
+   "note": "Not repeating cleanly yet."
   },
   {
    "id": "T002",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "When the order book and the trades lean the same way, price tends to follow for 15 minutes",
    "status": "lead",
    "effect": "+0.39% over 15 min before costs, about -0.2% after the spread",
-   "n": 20,
+   "n": 36,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [
+    "AGXI",
+    "AIIO",
     "APUS",
     "AVAV",
     "AVXX",
+    "BLLN",
+    "CABO",
     "CNEY",
     "CURR",
     "DTSS",
     "FAMI",
     "GDHG",
+    "GME",
+    "GNLN",
+    "GVH",
     "ICCM",
     "JTAI",
     "LOVE",
     "MBX",
     "MOD",
+    "NACB",
     "NXL",
     "OMSW",
+    "PASW",
+    "PL",
+    "RH",
+    "SFIX",
     "TANH",
     "VNDA",
+    "WNW",
     "XHG",
+    "XTLB",
     "YAAS",
-    "YSXT"
+    "YSXT",
+    "ZSQR"
    ],
    "source": "live",
    "note": "Too small to beat the spread on the wide-spread names watched so far."
   },
   {
    "id": "T003",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "A book stacked with sellers (asks far heavier than bids) is followed by a fall",
    "status": "lead",
-   "effect": "-0.8% to -1.0% over 15 min (9 Dec), -0.6% (9-10 Dec)",
-   "n": 20,
+   "effect": "-0.39% over 15 min on 3 days (was -0.6% to -1.0% on the first two)",
+   "n": 36,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [
+    "AGXI",
+    "AIIO",
     "APUS",
     "AVAV",
     "AVXX",
+    "BLLN",
+    "CABO",
     "CNEY",
     "CURR",
     "DTSS",
     "FAMI",
     "GDHG",
+    "GME",
+    "GNLN",
+    "GVH",
     "ICCM",
     "JTAI",
     "LOVE",
     "MBX",
     "MOD",
+    "NACB",
     "NXL",
     "OMSW",
+    "PASW",
+    "PL",
+    "RH",
+    "SFIX",
     "TANH",
     "VNDA",
+    "WNW",
     "XHG",
+    "XTLB",
     "YAAS",
-    "YSXT"
+    "YSXT",
+    "ZSQR"
    ],
    "source": "live",
-   "note": "Held on the second day. Could work as a 'don't buy now' check or an exit signal."
+   "note": "Getting weaker as days are added."
   },
   {
    "id": "T004",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "Before and after hours, which side the quotes lean to hints at the next 15 minutes",
    "status": "lead",
    "effect": "rank corr +0.16 (t 4.8) on 9 Dec",
-   "n": 285,
+   "n": 433,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [],
    "source": "live",
@@ -138,214 +187,286 @@
   },
   {
    "id": "T006",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "Lots of big block trades are followed by slightly lower prices",
    "status": "lead",
    "effect": "-0.47% over 15 min vs +0.08% for few blocks",
-   "n": 20,
+   "n": 36,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [
+    "AGXI",
+    "AIIO",
     "APUS",
     "AVAV",
     "AVXX",
+    "BLLN",
+    "CABO",
     "CNEY",
     "CURR",
     "DTSS",
     "FAMI",
     "GDHG",
+    "GME",
+    "GNLN",
+    "GVH",
     "ICCM",
     "JTAI",
     "LOVE",
     "MBX",
     "MOD",
+    "NACB",
     "NXL",
     "OMSW",
+    "PASW",
+    "PL",
+    "RH",
+    "SFIX",
     "TANH",
     "VNDA",
+    "WNW",
     "XHG",
+    "XTLB",
     "YAAS",
-    "YSXT"
+    "YSXT",
+    "ZSQR"
    ],
    "source": "live",
    "note": "Weak; testable on the history backfill."
   },
   {
    "id": "T007",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "A suddenly wider spread (buyers and sellers stepping back) warned of a fall on day one",
-   "status": "lead",
-   "effect": "-0.6% over 15 min (9 Dec)",
-   "n": 285,
+   "status": "failed",
+   "effect": "the opposite happened: wider spreads were followed by slightly HIGHER prices on all 3 days",
+   "n": 433,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [],
    "source": "live",
-   "note": "The 10 Dec read pointed the other way (see T012): not settled."
+   "note": "Replaced by T012."
   },
   {
    "id": "T008",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "Checking the book before an hourly pattern alert did not improve the alert",
    "status": "lead",
-   "effect": "book agrees -5.2% vs disagrees -4.7% next hour (30 cases)",
+   "effect": "book agreed with the pattern: next hour -3.8%; disagreed: +2.6% (200 triggers)",
    "n": null,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [],
    "source": "live",
-   "note": "Too few cases so far."
+   "note": "Small directional subset; queued as T015."
   },
   {
    "id": "T009",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "Many small (retail-size) trades were followed by a small rise",
    "status": "lead",
    "effect": "+0.56% over 15 min, weak (t -0.85)",
-   "n": 20,
+   "n": 36,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [
+    "AGXI",
+    "AIIO",
     "APUS",
     "AVAV",
     "AVXX",
+    "BLLN",
+    "CABO",
     "CNEY",
     "CURR",
     "DTSS",
     "FAMI",
     "GDHG",
+    "GME",
+    "GNLN",
+    "GVH",
     "ICCM",
     "JTAI",
     "LOVE",
     "MBX",
     "MOD",
+    "NACB",
     "NXL",
     "OMSW",
+    "PASW",
+    "PL",
+    "RH",
+    "SFIX",
     "TANH",
     "VNDA",
+    "WNW",
     "XHG",
+    "XTLB",
     "YAAS",
-    "YSXT"
+    "YSXT",
+    "ZSQR"
    ],
    "source": "live",
    "note": "Low priority."
   },
   {
    "id": "T010",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "Splitting every signal by why the stock was watched (news, gap, scanner)",
    "status": "testing",
    "effect": "news names behave differently from gap names (see T013)",
-   "n": 285,
+   "n": 433,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [],
    "source": "live"
   },
   {
    "id": "T011",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "Quote imbalance predicts the next minute very reliably, but the move is too small to trade alone",
    "status": "lead",
-   "effect": "rank corr +0.05 (t 7.0) over 177 stock-days; every simple rule loses after the spread",
-   "n": 285,
+   "effect": "next-minute rank corr +0.05 (t 8.3) over 278 stock-days, same direction on all 3 days; holds at 5 min (t 4.5)",
+   "n": 433,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [],
    "source": "live",
-   "note": "Useful only for timing an entry the bot already wants."
+   "note": "The strongest and most repeatable signal so far, but moves of ~0.03% are far smaller than the ~1% spread on these names: timing aid only."
   },
   {
    "id": "T012",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "After the spread widens, price has tended to bounce back (paid for supplying liquidity)",
    "status": "lead",
-   "effect": "rank corr +0.05 to +0.09 (t 2.4-2.7)",
-   "n": 285,
+   "effect": "rank corr +0.05 at 15 min (t 3.5), same direction on all 3 days, also on Level 2 names (t 3.7)",
+   "n": 433,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [],
    "source": "live",
-   "note": "Would need patient limit orders."
+   "note": "Repeats day after day. Paying it needs patient limit orders."
   },
   {
    "id": "T013",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "On stocks gapping before the open, early buying pressure fades within minutes",
    "status": "lead",
-   "effect": "rank corr -0.26 over 24 gap stock-days",
-   "n": 285,
+   "effect": "buying pressure fades over 15 min on all 3 days (t -2.3); strongest on gap names (corr -0.17)",
+   "n": 433,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [],
    "source": "live",
-   "note": "Will be tested on the gap-pick history backfill."
+   "note": "Repeats; test on the gap-pick backfill."
   },
   {
    "id": "T014",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "Seller-heavy book over 15 minutes (second read of T003)",
    "status": "lead",
-   "effect": "-0.61% over 15 min, 334 cases, 15 stock-days",
-   "n": 20,
+   "effect": "-0.39% over 15 min, 3 days pooled",
+   "n": 36,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [
+    "AGXI",
+    "AIIO",
     "APUS",
     "AVAV",
     "AVXX",
+    "BLLN",
+    "CABO",
     "CNEY",
     "CURR",
     "DTSS",
     "FAMI",
     "GDHG",
+    "GME",
+    "GNLN",
+    "GVH",
     "ICCM",
     "JTAI",
     "LOVE",
     "MBX",
     "MOD",
+    "NACB",
     "NXL",
     "OMSW",
+    "PASW",
+    "PL",
+    "RH",
+    "SFIX",
     "TANH",
     "VNDA",
+    "WNW",
     "XHG",
+    "XTLB",
     "YAAS",
-    "YSXT"
+    "YSXT",
+    "ZSQR"
    ],
-   "source": "live"
+   "source": "live",
+   "note": "See T003."
   },
   {
    "id": "L1_RULES",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "title": "Simple 'follow the quotes' rules lose money after the spread on every name type so far",
    "status": "failed",
    "effect": "all quintile rules negative net at 1, 5 and 15 min",
-   "n": 285,
+   "n": 433,
    "sessions": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "symbols": [],
    "source": "live",
    "note": "Median spread ~70 bps on the names recorded: costs dominate. Tight-spread names are the place to look."
+  },
+  {
+   "id": "T015",
+   "date": "2026-12-11",
+   "title": "When the order book agrees with an hourly chart pattern, the pattern tends to fail",
+   "status": "lead",
+   "effect": "next hour -3.8% when the book agreed vs +2.6% when it disagreed (200 triggers, 3 days)",
+   "n": null,
+   "sessions": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+   ],
+   "symbols": [],
+   "source": "live",
+   "note": "Pre-stated test; needs 30+ sessions."
   }
  ]
 }
