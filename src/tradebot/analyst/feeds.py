@@ -452,3 +452,28 @@ def situation_report_lines(r: dict | None) -> list[str]:
         L.append(f"- {name}: {b['positions']} positions, long {b['long']}%, short {b['short']}%. " + (f"Over: {over}." if over else "Inside every cap."))
     L += ["", "Nothing is blocked: the caps in config/book_risk.yaml are measured only until James switches them on."]
     return L
+
+
+# --- Fill simulator (tradebot.fillsim; records only) ---
+
+def fill_sim_review(state: Path) -> dict | None:
+    try:
+        from tradebot import fillsim
+        return fillsim.summary(Path(state))
+    except Exception:                                     # a malformed log must not stop the nightly report
+        return None
+
+
+def fill_sim_report_lines(r: dict | None) -> list[str]:
+    if not r:
+        return []
+    L = ["## Simulated fills on the recorded bid and ask (records only)", "",
+         f"Last 45 days to {r['last_date']}: {r['orders']} decisions, {r['with_quotes']} in stocks the recorder was streaming, "
+         f"{r['filled']} filled ({r['fully_filled']} in full) under the 10% of displayed size cap."]
+    if r["filled"]:
+        L.append(f"Median cost against the mid {_f(r['median_cost_vs_mid_pct'])}, median spread {_f(r['median_spread_pct'])}, "
+                 f"median time to finish {r['median_seconds_to_last']} s."
+                 + (f" The paper broker's fills were kinder by a median {_f(r['paper_kinder_by_pct'])}." if r.get("paper_kinder_by_pct") is not None else ""))
+    for n in r["not_filled"]:
+        L.append(f"- Not filled: {n['date']} {n['symbol']} {n['side']}: {n['reason']}.")
+    return L

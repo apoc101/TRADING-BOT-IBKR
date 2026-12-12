@@ -66,3 +66,18 @@ shows as over the one-stock cap there.
 
 The nightly report has a section "Situations and book risk", and headlines when the forward-test account is over a
 cap or a held stock is in a named event (halt, offering, reverse split, results).
+
+## Fill simulator (`src/tradebot/fillsim.py`)
+
+What a decision would really have filled at, replayed on the order-flow recorder's bid and ask. Rules: buys and
+covers pay the ask, sells and shorts get the bid; one take is at most 10% of the displayed size; a second take needs a
+quote at least 5 seconds later; the order starts 1 second after the decision and gives up after 5 minutes; a resting
+limit order fills only when a print trades through it, capped at 10% of that print; no quote, a halted quote or a
+stock the recorder was not streaming means no fill, with the reason written down.
+
+`python -m tradebot.fillsim --day-dir /srv/tradebot/orderflow/<date> --state paper-log` runs in the server's post-day
+job (the quotes live on the server). It replays the switcher's picks at the open at the account's stake, and every
+logged paper fill at its own time, and appends to `execution/sim_fills.csv`. The column `paper_vs_sim_pct` shows how
+much kinder the paper broker was than the simulation. The reviewer's report summarises the last 45 days.
+
+Only streamed names have quotes (about 55 to 68 a day), so many picks will read "no quotes recorded".

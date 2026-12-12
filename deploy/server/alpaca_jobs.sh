@@ -208,6 +208,8 @@ else
   step switcher 600 env SEC_SHARES="$RD/sec/shares.csv.gz" "$PY" -m tradebot.pipeline.switcher --state "$LOG"
   step situations 60 "$PY" -m tradebot.situation.run --state "$LOG"
   step book_risk 180 "$PY" -m tradebot.risk.run --state "$LOG" --clusters
+  # what the day's decisions would really have filled at, from the recorder's quotes (read-only on its files)
+  step fill_sim 240 "$PY" -m tradebot.fillsim --day-dir "${ORDERFLOW_ROOT:-/srv/tradebot/orderflow}/$NYDATE" --state "$LOG"
   step tracker 360 "$PY" -m tradebot.newslab.tracker --state "$LOG" --sec-shares "$RD/sec/shares.csv.gz"
   step analyst 600 "$PY" -m tradebot.analyst.run --state "$LOG"
   OUTCOME=$([ "${ST[analyst]}" = 0 ] && echo success || echo failure)

@@ -258,6 +258,8 @@ def report(a: dict) -> str:
         out += [""] + feeds.signals_report_lines(a["research_signals"])
     if a.get("situations"):
         out += [""] + feeds.situation_report_lines(a["situations"])
+    if a.get("fill_sim"):
+        out += [""] + feeds.fill_sim_report_lines(a["fill_sim"])
     out += ["", f"## Signal ledger: {led['total']} reclaim signals recorded over {led.get('days', 0)} days", "",
             "Every reclaim at any score, replayed with the bot's exits and costs, next to a random stock bought at the same time.", ""]
     if led["today"]:
@@ -394,6 +396,7 @@ def main() -> int:
     out["switcher"] = feeds.switcher_review(state)                      # strategy switcher forward test (pipeline/switcher.py)
     out["news_tracker"] = feeds.news_tracker_review(state)              # news-type tracker (tradebot.newslab.tracker)
     out["research_signals"] = feeds.signals_review(state)               # research loop's signals of the day (autolab/signals/)
+    out["fill_sim"] = feeds.fill_sim_review(state)                      # fills replayed on the recorder's bid/ask (tradebot.fillsim)
     out["situations"] = feeds.situation_review(state)                   # shared situation labels and book caps (records only)
     out["headlines"] = (headlines(out) + [f"PIPELINE: {x}" for x in out["pipeline"]["suggestions"]]
                         + research.headlines(out["research"]) + feeds.shadow_headlines(out["shadow_strategies"]) + feeds.switcher_headlines(out["switcher"])
