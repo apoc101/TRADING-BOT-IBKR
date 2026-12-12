@@ -51,6 +51,23 @@ is a thin wrapper around this same page (Capacitor), plus push notifications; th
 feed do not need to change. That step needs an Apple Developer account (99 USD a year) and a Mac or
 a cloud build service.
 
+## Look and themes (redesign, 8 Dec 2026)
+
+Two themes, picked by James from five mockups (https://claude.ai/artifact/Cr51pUoCaoJ42cKTa7eioc):
+**Graphite** (default: near-black, blue accent, grouped side menu) and **Terminal** (amber monospace,
+F1 to F9 function-key bar across the top). The button in the top bar switches between them; the
+choice is remembered per device. `?theme=terminal` in the address also works.
+
+- Every colour, font and size is a CSS variable at the top of `dashboard/app/index.html`;
+  `html[data-theme]` picks the theme and `html[data-nav]` the menu layout (`rail` or `top`).
+  A new theme is one variables block plus an entry in `window.THEMES`.
+- Menu groups: Desk (Overview, IBKR paper, Strategy switcher), Markets (Scanner, Squeeze shorts,
+  News), Research (Performance, Scoring), Control (Safety). Phones get a bottom tab bar.
+- Top bar: US session with next open or close, New York and UK clocks, data time, bot status and
+  IBKR link status. Under it, a scrolling tape of the switcher book (each position since entry).
+- Overview leads with the switcher account and the IBKR paper account side by side, then the VWAP
+  reclaim sleeve. The IBKR card is read from `/api/ibkr` once a minute (every 10 s on its own page).
+
 ## Working on it
 
 ```
@@ -94,6 +111,16 @@ is in use (live or evening), which stocks get scored, and today's spread of scor
 every bot pass by `tradebot.scoring.describe` from `config/rulebook.yaml` and `config/paper.yaml`, so
 a changed weight, band or threshold appears by itself, with the time it changed. The wording of each
 check lives in `describe.py`; a test fails if its list of checks stops matching `engine.py`.
+
+## Switcher account positions and live P&L (9 Dec 2026)
+
+James asked for the Overview's switcher account card to show the positions the account actually took, with live gain or loss, and to keep a record.
+
+- The card lists **Positions taken**: stake, entry price, latest price, % in the trade's direction and £ result. The account value at the top is marked live. The signal list is still shown below it.
+- On the day a position opens, the official open isn't known until the step after the close. Until then the entry is Alpaca's IEX opening trade, marked with *.
+- **Every 15-minute pass** (`dashboard.build.live_pnl`) marks each account's positions and adds `account_live` and `account10_live` to `switcher`. In market hours it also appends one row per position to `paper-log/shadow/switch_live.csv`: time, entry, price, %, £ for each account, and both account values. That file is the stored intraday P&L record.
+- **Between passes** the page asks the Worker's `/api/quotes?symbols=` for latest IEX trade prices every 30 seconds. This happens only in US hours, only for signed-in viewers, for at most 25 symbols, and is cached for 20 seconds. The page then recomputes the marks. This needs the repo's `APCA_API_KEY_ID` and `APCA_API_SECRET_KEY` secrets, which "Deploy dashboard" now puts into the Worker. Without them the card shows the 15-minute marks.
+- All figures are before fees and borrow. The step after the close charges those and records official prices.
 
 ## Known gaps
 

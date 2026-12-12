@@ -7,9 +7,12 @@ Stored once on the branch research-data under finra/ and topped up nightly by th
                                avg_daily_volume, days_to_cover
   iborrowdesk.csv.gz           IBKR borrow history per symbol (one-off backfill): symbol, date, fee, rebate, available
   ibkr_borrow_<YYYY-MM>.csv.gz IBKR's own borrow file, one row per symbol per night: date, sym, feerate, rebaterate, available
+  ibkr_fee_history.csv.gz      IBKR's historical FEE_RATE daily bars for ~1,260 short candidates, Dec 2021 on (pulled from
+                               TWS 8 Dec 2026, research/movers/ibkr_borrow_pull.py): date, symbol, fee, fee_high, fee_low
+                               (% a year; no shares-available column). The nightly IBKR files take over from 7 Dec 2026.
 
     from tradebot.data import shortdata
-    fees = shortdata.borrow()            # date, symbol, fee (% a year), available (shares)
+    fees = shortdata.borrow()            # date, symbol, fee (% a year), available (shares) [+ fee_open, available_open]
     si = shortdata.short_interest()      # with the date it became public (settlement + 8 business days)
     sv = shortdata.short_volume(2024)    # from 2024 on
 
@@ -81,10 +84,13 @@ def short_interest(refresh: bool = True) -> pd.DataFrame:
 
 def borrow(refresh: bool = True) -> pd.DataFrame:
     """IBKR borrow fee (% a year) and shares available: iborrowdesk history plus the nightly IBKR files."""
-    parts = []
+    parts, opens = [], []
     hist = _read("iborrowdesk.csv.gz", refresh=False)
     if hist is not None:
         parts.append(hist[["date", "symbol", "fee", "available"]])
+    fh = _read("ibkr_fee_history.csv.gz", refresh=False)
+    if fh is not None:   # real IBKR fee history (no availability); nightly files below win on the same day
+        parts.append(fh.assign(available=float("nan"))[["date", "symbol", "fee", "available"]])
     for n in _files():
         if n.startswith("ibkr_borrow_"):
             x = _read(n, refresh=refresh)
@@ -93,6 +99,11 @@ def borrow(refresh: bool = True) -> pd.DataFrame:
             if "date" not in x.columns:   # a single-day file from the first backfill
                 x["date"] = n[len("ibkr_borrow_"):len("ibkr_borrow_") + 10]
             x = x.rename(columns={"sym": "symbol", "feerate": "fee"})
+            if "snap" in x.columns:   # keep the night ("close") row as the day's value; open snapshot -> extra columns
+                op = x[x.snap == "open"][["date", "symbol", "fee", "available"]].rename(
+                    columns={"fee": "fee_open", "available": "available_open"})
+                opens.append(op)
+                x = x[x.snap.fillna("close") != "open"]
             parts.append(x[["date", "symbol", "fee", "available"]])
     if not parts:
         return pd.DataFrame(columns=["date", "symbol", "fee", "available"])
@@ -100,4 +111,14 @@ def borrow(refresh: bool = True) -> pd.DataFrame:
     df["date"] = pd.to_datetime(df.date.astype(str).str[:10])
     df["fee"] = pd.to_numeric(df.fee, errors="coerce")
     df["available"] = pd.to_numeric(df.available.astype(str).str.replace(">", "", regex=False), errors="coerce")
-    return df.drop_duplicates(["date", "symbol"], keep="last").sort_values(["symbol", "date"]).reset_index(drop=True)
+    df = df.drop_duplicates(["date", "symbol"], keep="last")
+    if opens:   # shares available / fee at the ~09:35 New York snapshot, where taken (from 11 Dec 2026)
+        op = pd.concat(opens, ignore_index=True)
+        op["date"] = pd.to_datetime(op.date.astype(str).str[:10])
+        for c in ("fee_open", "available_open"):
+            op[c] = pd.to_numeric(op[c].astype(str).str.replace(">", "", regex=False), errors="coerce")
+        df = df.merge(op.drop_duplicates(["date", "symbol"], keep="last"), on=["date", "symbol"], how="outer")
+        miss = df.fee.isna() & df.available.isna()   # open taken, night file not in yet: use the open values
+        df.loc[miss, "fee"] = df.loc[miss, "fee_open"]
+        df.loc[miss, "available"] = df.loc[miss, "available_open"]
+    return df.sort_values(["symbol", "date"]).reset_index(drop=True)

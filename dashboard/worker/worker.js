@@ -2,7 +2,8 @@
 // Static files in ../app are served by Cloudflare directly; they hold no data.
 // This script answers /api/*: a password login that sets a signed cookie, and the data,
 // which the GitHub workflow writes into the KV namespace after every bot pass.
-// No Alpaca or GitHub key ever reaches this Worker or the browser.
+// No GitHub key reaches the browser. An Alpaca market-data key may be set as a Worker secret (APCA_API_KEY_ID,
+// APCA_API_SECRET_KEY) for /api/quotes: latest trade prices only, for signed-in viewers, never sent to the browser.
 
 const COOKIE = "bot_session";
 const DAYS = 60;
@@ -18,10 +19,63 @@ export default {
       if (!body) return json({ error: "no data yet" }, 404);
       return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
     }
+    // IBKR paper live view (docs/ibkr.md): the server's watcher pushes a snapshot on every order, fill or decision.
+    if (url.pathname === "/api/ibkr" && req.method === "POST") return ibkrPush(req, env);
+    if (url.pathname === "/api/ibkr" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      const body = await env.DATA.get("ibkr");
+      if (!body) return json({ error: "no data yet" }, 404);
+      return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
+    }
+    // Server page extras: the Alpaca jobs' last runs and any server alert that is open right now.
+    if (url.pathname === "/api/server" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      const [jobs, health] = await Promise.all([env.DATA.get("jobs"), env.DATA.get("health")]);
+      return json({ jobs: JSON.parse(jobs || "{}"), alerts: JSON.parse(health || "{}") }, 200, { "Cache-Control": "no-store" });
+    }
+    // The trading server's Alpaca pass and post-day jobs (docs/server-jobs.md), all with the server's push token.
+    if (url.pathname === "/api/push/dashboard" && req.method === "POST") return serverPush(req, env, "dashboard");
+    if (url.pathname === "/api/push/jobs" && req.method === "POST") return serverPush(req, env, "jobs");
+    if (url.pathname === "/api/push/alert" && req.method === "POST") return serverPush(req, env, "alert");
+    // Server page history: what the recorder tracked each day + the research loop's findings (pushed when they change).
+    if (url.pathname === "/api/push/history" && req.method === "POST") return serverPush(req, env, "history");
+    if (url.pathname === "/api/history" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      const body = await env.DATA.get("history");
+      if (!body) return json({ error: "no data yet" }, 404);
+      return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY } });
+    }
+    // Ticker panel chart: one recorded day of per-stock minute series (price, volume, pressure). Stored and served
+    // as text without parsing (about 2 MB a day), kept 120 days.
+    if (url.pathname === "/api/push/tape" && req.method === "POST") {
+      if (!env.IBKR_PUSH_TOKEN) return json({ error: "IBKR_PUSH_TOKEN not set" }, 503);
+      const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
+      if (!m || !same(await hmac("push", m[1]), await hmac("push", env.IBKR_PUSH_TOKEN))) return json({ error: "bad token" }, 403);
+      const date = url.searchParams.get("date") || "";
+      if (!/^20\d\d-\d\d-\d\d$/.test(date)) return json({ error: "date" }, 400);
+      const body = await req.text();
+      if (body.length > 15000000) return json({ error: "too big" }, 413);
+      if (!body.startsWith('{"date":"' + date + '"')) return json({ error: "not a tape day" }, 400);
+      await env.DATA.put("tape:" + date, body, { expirationTtl: 120 * 86400 });
+      return json({ ok: true });
+    }
+    if (url.pathname === "/api/tape" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      const date = url.searchParams.get("date") || "";
+      if (!/^20\d\d-\d\d-\d\d$/.test(date)) return json({ error: "date" }, 400);
+      const body = await env.DATA.get("tape:" + date, "stream");
+      if (!body) return json({ error: "no chart data for this day" }, 404);
+      return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "private, max-age=3600", ...SECURITY } });
+    }
     // The kill switch (docs/overseer.md): starts the "Bot control" workflow, which writes the halt file every bot reads.
     if (url.pathname === "/api/control" && req.method === "POST") {
       if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
       return control(req, env);
+    }
+    // Live prices for the switcher account's open positions (James, 9 Dec 2026): read-only, at most 25 symbols.
+    if (url.pathname === "/api/quotes" && req.method === "GET") {
+      if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
+      return quotes(url, env);
     }
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(req);
@@ -32,7 +86,19 @@ export default {
   async scheduled(event, env, ctx) {
     // The after-close cron starts the post-day analyst instead (docs/post-day-analysis.md).
     const t = new Date(event.scheduledTime);
-    const analyst = t.getUTCMinutes() === 20 && [20, 21].includes(t.getUTCHours());   // the "20 20,21" cron in wrangler.toml
+    const analyst = t.getUTCMinutes() === 20 && [20, 21, 22].includes(t.getUTCHours());   // the "20 20,21,22" cron in wrangler.toml
+    // 22:20 UTC is only the fallback check for a server post-day run that failed or never came (docs/server-jobs.md)
+    if (analyst && t.getUTCHours() === 22) {
+      let why = null;
+      try { why = serverCovers(JSON.parse((await env.DATA.get("jobs")) || "null"), "post-day-analysis.yml", event.scheduledTime, true); }
+      catch (e) { why = `server jobs check failed (${e})`; }
+      if (why) { console.log(`skip post-day-analysis.yml (late check): ${why}`); return; }
+    }
+    if (event.cron.startsWith("1,6,11,")) {
+      // every 5 minutes, all week: the server health check; the trader only on its old :01/:16/:31/:46 slots
+      ctx.waitUntil(serverHealth(env, event.scheduledTime));
+      if (![1, 16, 31, 46].includes(t.getUTCMinutes())) return;
+    }
     if (!analyst && !inTradingWindow(event.scheduledTime)) {
       console.log(`skip paper-trader.yml (${event.cron}): outside 09:00-16:00 New York`);
       return;
@@ -42,9 +108,128 @@ export default {
 };
 
 const REPO = "apoc101/TRADING-BOT-IBKR";
+const DASHBOARD_URL = "https://bot-dashboard.apocf1modding.workers.dev";
+
+// ---- server health (James, 10 Dec 2026: the IB Gateway was down from midnight New York into the afternoon and
+// nobody noticed). The server's watcher pushes a snapshot to KV "ibkr" at least every 3 min in US hours, 10 min while
+// the recorder records, 30 min otherwise; it can only push while the Gateway answers. So a stale snapshot means the
+// Gateway, the watcher or the whole server is down; the snapshot's recorder part says whether the recorder streams.
+// A problem that lasts 10+ minutes opens a GitHub issue (GitHub emails James) through the "Server alert" workflow;
+// the issue is closed with a note when it clears. The server restarts a dead Gateway itself after 20 minutes
+// (deploy/server/sync.sh), so most alerts should clear on their own soon after.
+function nyClock(ms) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false,
+    weekday: "short", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return { weekday: p.weekday, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
+}
+
+export function healthFindings(snap, now) {
+  const ny = nyClock(now);
+  const weekday = !["Sat", "Sun"].includes(ny.weekday);
+  const recording = weekday && ny.min >= 4 * 60 + 10 && ny.min < 20 * 60;       // recorder hours, 10 min grace
+  const reset = ny.min >= 23 * 60 + 40 || ny.min < 75;                        // IBKR's nightly Gateway reset
+  const out = {};
+  const at = snap && Date.parse(snap.at);
+  const age = at ? Math.round((now - at) / 60000) : null;
+  const limit = recording ? 20 : reset ? 90 : 50;
+  if (age === null || age > limit) {
+    out.server_silent = `The trading server has not reported for ${age ?? "?"} minutes, so IB Gateway, the watcher or `
+      + "the server itself is down. The server restarts a dead Gateway by itself after 20 minutes; if this stays open, "
+      + "it needs a look.";
+    return out;
+  }
+  const r = snap.recorder;
+  if (recording && r) {
+    const tick = r.last_tick_age_s ?? 0;
+    if (r.state !== "recording" || r.connected === false || tick > 900)
+      out.recorder_down = `The order-flow recorder is not recording (state ${r.state}, connected ${r.connected}, `
+        + `last tick ${Math.round(tick / 60)} min ago) during its 04:00-20:00 New York hours.`;
+    const rth = ny.min >= 9 * 60 + 40 && ny.min < 16 * 60;                     // regular hours, 10 min grace
+    const fresh = (r.status_age_s ?? 0) < 600;
+    if (rth && fresh && !out.recorder_down && !r.competing_session) {
+      if (typeof r.l1_rows_per_min === "number" && r.l1_rows_per_min < 100)
+        out.recorder_thin = `The order-flow recorder is connected but only ${r.l1_rows_per_min} quote rows a minute `
+          + "are arriving in regular hours (hundreds to thousands is normal), so today's recording has a hole.";
+      else if ((r.streaming ?? 99) < 60 || (r.line_refused ?? 0) > 15)
+        out.recorder_few_names = `The order-flow recorder is streaming only ${r.streaming} names `
+          + `(${r.line_refused ?? 0} refused for lack of IBKR data lines; about 85 is normal).`;
+    }
+    if (r.competing_session)
+      out.competing_session = "A live IBKR login (TWS, IBKR Mobile or the IBKR website) is taking the market data, "
+        + "so the recorder gets nothing. Log out of it (click Log out on the website).";
+  }
+  return out;
+}
+
+async function serverHealth(env, now) {
+  try {
+    const snap = JSON.parse((await env.DATA.get("ibkr")) || "null");
+    const found = healthFindings(snap, now);
+    const state = JSON.parse((await env.DATA.get("health")) || "{}");
+    let changed = false;
+    for (const [key, msg] of Object.entries(found)) {
+      const s = state[key] || (changed = true, state[key] = { since: now, issued: false });
+      if (!s.issued && now - s.since >= 9 * 60 * 1000) {          // held for two checks
+        if (await sendAlert(env, "open", key, msg)) { s.issued = true; changed = true; }
+      }
+    }
+    for (const key of Object.keys(state)) {
+      if (found[key]) continue;
+      if (!state[key].issued || (await sendAlert(env, "close", key, ""))) { delete state[key]; changed = true; }
+    }
+    if (changed) await env.DATA.put("health", JSON.stringify(state));     // KV writes only on a change
+  } catch (e) {
+    console.log(`server health check failed: ${e}`);
+  }
+}
+
+// An alert goes out two ways and counts as sent if either works: an email straight from the Worker (Resend, needs
+// the secrets RESEND_API_KEY and ALERT_EMAIL; no GitHub Actions minutes, so it still works when those run out) and
+// the "Server alert" workflow, which opens or closes a GitHub issue (GitHub then emails).
+async function sendAlert(env, action, key, message) {
+  const [mail, flow] = await Promise.all([
+    alertEmail(env, action, key, message).catch((e) => (console.log(`alert email failed: ${e}`), false)),
+    alertWorkflow(env, action, key, message).catch((e) => (console.log(`alert workflow failed: ${e}`), false)),
+  ]);
+  return mail || flow;
+}
+
+async function alertEmail(env, action, key, message) {
+  if (!env.RESEND_API_KEY || !env.ALERT_EMAIL) return false;
+  const what = key.replace(/_/g, " ");
+  const text = action === "open"
+    ? `${message}\n\nChecked every 5 minutes by the dashboard. You get one more email when it clears.\n${DASHBOARD_URL}`
+    : `Cleared: ${what} is back to normal.\n${DASHBOARD_URL}`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: env.ALERT_FROM || "Trading server <onboarding@resend.dev>", to: [env.ALERT_EMAIL],
+                           subject: action === "open" ? `Server alert: ${what}` : `Cleared: ${what}`, text }),
+  });
+  console.log(`alert email ${action} ${key}: HTTP ${r.status}`);
+  return r.ok;
+}
+
+async function alertWorkflow(env, action, key, message, kind = "server") {
+  if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${action} ${key} not sent`); return false; }
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/server-alert.yml/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json", "Content-Type": "application/json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-health" },
+    body: JSON.stringify({ ref: "main", inputs: { action, key, message: message.slice(0, 900), kind } }),
+  });
+  console.log(`server alert ${action} ${key}: HTTP ${r.status}`);
+  return r.ok;
+}
 
 async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   if (!env.GH_ACTIONS_TOKEN) { console.log(`GH_ACTIONS_TOKEN not set; ${workflow} not started`); return; }
+  try {
+    const why = serverCovers(JSON.parse((await env.DATA.get("jobs")) || "null"), workflow, scheduledTime);
+    if (why) { console.log(`skip ${workflow} (${cron}): ${why}`); return; }
+  } catch (e) {
+    console.log(`server jobs check failed (${e}); starting ${workflow} on GitHub`);
+  }
   const gh = (path, init = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}${path}`, {
     ...init,
     headers: { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json",
@@ -64,6 +249,87 @@ async function runWorkflow(env, cron, workflow, scheduledTime = Date.now()) {
   }
   const d = await gh("/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" } });
   console.log(`dispatch ${workflow} (${cron}): HTTP ${d.status}${d.ok ? "" : " " + (await d.text()).slice(0, 200)}`);
+}
+
+// ---- the trading server runs the Alpaca pass and the post-day analysis (docs/server-jobs.md) ----------------------
+// Each server run ends with a heartbeat (POST /api/push/jobs, kept in KV "jobs"). While the server's pass is "primary"
+// and has reported in the last 35 minutes, GitHub is not started: the server is doing the job. If it goes quiet (two
+// missed passes), GitHub takes over again by itself. Shadow runs never stand GitHub down.
+// The decision uses the server's report from its PREVIOUS run (at least ~14 minutes old), never a race with the run
+// starting this minute: KV reads can lag a fresh write by up to a minute. The server reports after every run, including
+// a check-in at 08:46 New York before the first pass, so a report under 20 minutes old means it is doing the passes.
+// One missed pass and GitHub runs the next slot. The only overlap left is the slot in which a server that was down
+// comes back; the overseer's broker-against-records check would catch a double order.
+export const SERVER_QUIET_MIN = 20;
+function serverModes(jobs) {           // the modes the server reported last (from whichever job reported last)
+  const p = (jobs && jobs.pass) || {}, d = (jobs && jobs.postday) || {};
+  const t = (x) => Date.parse(x.finished_at || 0) || 0;
+  return (t(d) > t(p) ? d.modes : p.modes) || p.modes || {};
+}
+export function serverPrimary(jobs, want) {
+  return serverModes(jobs)[want] === "primary";
+}
+const nyDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ms));
+export function serverCovers(jobs, workflow, now, late = false) {
+  const want = workflow === "paper-trader.yml" ? "pass" : workflow === "post-day-analysis.yml" ? "postday" : null;
+  if (!want || !jobs || !serverPrimary(jobs, want)) return late ? "no late post-day check unless the server runs it" : null;
+  const age = (x) => (x && x.finished_at ? (now - Date.parse(x.finished_at)) / 60000 : Infinity);
+  const pass = age(jobs.pass);
+  if (want === "pass") {
+    return pass >= 0 && pass < SERVER_QUIET_MIN ? `the trading server runs the pass (last report ${Math.round(pass)} min ago)` : null;
+  }
+  // post-day: the server runs it at 16:20 New York. GitHub runs it only if the server's run failed or never came.
+  const d = jobs.postday || {};
+  const doneToday = d.finished_at && nyDay(Date.parse(d.finished_at)) === nyDay(now);
+  if (doneToday) return d.outcome === "success" || d.ran === false ? "the post-day analysis was done on the trading server today" : null;
+  if (nyClock(now).min < 16 * 60 + 15) return "the trading server runs the post-day analysis at 16:20 New York";
+  // at 16:20 itself the server's run is just starting: stand down while its passes were reporting
+  if (nyClock(now).min < 16 * 60 + 30 && pass >= 0 && pass < 45) return "the trading server is starting the post-day analysis";
+  return null;
+}
+
+const ALERT_KEY = /^[A-Za-z0-9_.:-]{1,80}$/;
+async function serverPush(req, env, what) {
+  if (!env.IBKR_PUSH_TOKEN) return json({ error: "IBKR_PUSH_TOKEN not set" }, 503);
+  const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
+  if (!m || !same(await hmac("push", m[1]), await hmac("push", env.IBKR_PUSH_TOKEN))) return json({ error: "bad token" }, 403);
+  const body = await req.text();
+  if (body.length > (what === "dashboard" ? 20000000 : what === "history" ? 15000000 : 20000)) return json({ error: "too big" }, 413);
+  let b;
+  try { b = JSON.parse(body); } catch { return json({ error: "not JSON" }, 400); }
+  if (what === "dashboard") {
+    await env.DATA.put("latest", body);              // the same key the GitHub runs write (tradebot.dashboard.build)
+    return json({ ok: true });
+  }
+  if (what === "history") {
+    if (!b || typeof b !== "object" || !("history" in b)) return json({ error: "history missing" }, 400);
+    await env.DATA.put("history", body);
+    return json({ ok: true });
+  }
+  if (what === "jobs") {
+    if (!["pass", "postday"].includes(b.job)) return json({ error: "job must be pass or postday" }, 400);
+    const jobs = JSON.parse((await env.DATA.get("jobs")) || "{}");
+    jobs[b.job] = { mode: String(b.mode || ""), ran: !!b.ran, outcome: String(b.outcome || ""), modes: b.modes || {},
+                    finished_at: String(b.finished_at || new Date().toISOString()), duration_s: b.duration_s ?? null };
+    await env.DATA.put("jobs", JSON.stringify(jobs));
+    return json({ ok: true });
+  }
+  // what === "alert": the overseer on the server has no GitHub token, so its issues go through the "Server alert" workflow
+  if (!["open", "close"].includes(b.action) || !ALERT_KEY.test(String(b.key || ""))) return json({ error: "bad alert" }, 400);
+  const ok = await alertWorkflow(env, b.action, b.key, String(b.message || ""), "overseer");
+  return ok ? json({ ok: true }) : json({ error: "GitHub refused the alert workflow" }, 502);
+}
+
+// The server (tradebot.broker.watch) sends "Authorization: Bearer <IBKR_PUSH_TOKEN>". Same token is a Worker secret.
+async function ibkrPush(req, env) {
+  if (!env.IBKR_PUSH_TOKEN) return json({ error: "IBKR_PUSH_TOKEN not set" }, 503);
+  const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
+  if (!m || !same(await hmac("push", m[1]), await hmac("push", env.IBKR_PUSH_TOKEN))) return json({ error: "bad token" }, 403);
+  const body = await req.text();
+  if (body.length > 400000) return json({ error: "too big" }, 413);
+  try { JSON.parse(body); } catch { return json({ error: "not JSON" }, 400); }
+  await env.DATA.put("ibkr", body);      // free plan: 1,000 writes a day; the watcher sends ~150-300 on a trading day
+  return json({ ok: true });
 }
 
 async function control(req, env) {
@@ -106,6 +372,33 @@ function coveredFrom(workflow, scheduledTime) {
   if (t.getUTCMinutes() === 54) return t.getTime() - 6 * 60 * 1000;
   const q = 15 * 60 * 1000;
   return Math.floor(t.getTime() / q) * q;
+}
+
+const QUOTE_CACHE = new Map();     // symbols -> {at, body}: one Alpaca call per 20 seconds per symbol list per isolate
+
+async function quotes(url, env) {
+  if (!env.APCA_API_KEY_ID || !env.APCA_API_SECRET_KEY) return json({ error: "live prices are not set up" }, 503);
+  const syms = [...new Set(String(url.searchParams.get("symbols") || "").toUpperCase().split(",").map((x) => x.trim()))]
+    .filter((x) => /^[A-Z][A-Z0-9.]{0,9}$/.test(x)).slice(0, 25).sort();
+  if (!syms.length) return json({ error: "no symbols" }, 400);
+  const key = syms.join(","), hit = QUOTE_CACHE.get(key);
+  if (hit && Date.now() - hit.at < 20000) return json(hit.body, 200, { "Cache-Control": "no-store" });
+  let r;
+  try {
+    r = await fetch(`https://data.alpaca.markets/v2/stocks/trades/latest?feed=iex&symbols=${encodeURIComponent(key)}`, {
+      headers: { "APCA-API-KEY-ID": env.APCA_API_KEY_ID, "APCA-API-SECRET-KEY": env.APCA_API_SECRET_KEY },
+    });
+  } catch (e) {
+    return json({ error: "price feed unreachable" }, 502);
+  }
+  if (!r.ok) return json({ error: `price feed answered ${r.status}` }, 502);
+  const j = await r.json().catch(() => ({}));
+  const prices = {};
+  for (const [s, t] of Object.entries(j.trades || {})) if (t && typeof t.p === "number") prices[s] = { p: t.p, t: t.t };
+  const body = { at: new Date().toISOString(), feed: "iex", prices };
+  QUOTE_CACHE.set(key, { at: Date.now(), body });
+  if (QUOTE_CACHE.size > 50) QUOTE_CACHE.delete(QUOTE_CACHE.keys().next().value);
+  return json(body, 200, { "Cache-Control": "no-store" });
 }
 
 const SECURITY = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };

@@ -1,0 +1,12 @@
+[Unit]
+Description=IBKR paper pass every 15 minutes in US hours (the bot itself skips closed-market and holiday passes)
+
+[Timer]
+# UTC; covers US winter and summer hours. Same times as the GitHub paper trader.
+OnCalendar=Mon..Fri 13..20:01,16,31,46
+OnCalendar=Mon..Fri 19,20:54
+AccuracySec=10s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

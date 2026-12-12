@@ -55,3 +55,23 @@ to manage. Check that Watch is set to "All Activity" on the repo if no email arr
   it reports the gap on the next run and at the end of the day, not during it. An outside watchdog comes
   with the always-on server (phase 5 of the pipeline plan).
 - It does not close positions. A close-all button is a separate decision.
+
+## Server health check (every 5 minutes)
+
+Added 10 Dec 2026 after IB Gateway stayed down from midnight New York into the next afternoon unnoticed.
+
+- **On the server** (`deploy/server/sync.sh`, every 10 min): if the Gateway's API port has been closed for 20+
+  minutes outside IBKR's nightly reset (23:45-01:15 New York), it restarts `ibgateway` itself, at most once an hour.
+- **Off the server** (dashboard Worker cron, every 5 min, all week, `serverHealth` in `dashboard/worker/worker.js`):
+  reads the watcher's last snapshot (KV `ibkr`). Problems: `server_silent` (no snapshot for 20 min in recorder hours,
+  50 min otherwise, 90 min around the nightly reset), `recorder_down` (not recording, disconnected or no tick for
+  15 min, 04:10-20:00 New York weekdays), `competing_session` (a live IBKR login is taking the data).
+- A problem that lasts two checks (~10 min) starts the "Server alert" workflow, which opens a GitHub issue labelled
+  `server` (GitHub emails the owner). When the check passes again the issue is closed with a note. State in KV
+  `health`, written only on a change.
+- Email straight from the Worker (11 Dec): with the secrets `RESEND_API_KEY` and `ALERT_EMAIL` set (repo secrets, put
+  on the Worker by "Deploy dashboard"), each alert and its all-clear is also emailed through Resend, using no
+  GitHub Actions minutes. An alert counts as sent if either route works. Without a verified domain Resend only
+  delivers to the address the Resend account was opened with, which is all this needs.
+- Two more findings in regular hours: `recorder_thin` (under 100 quote rows a minute) and `recorder_few_names`
+  (under 60 names streaming, or more than 15 refused for lack of data lines).

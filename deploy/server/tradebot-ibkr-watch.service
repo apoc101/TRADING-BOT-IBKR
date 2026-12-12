@@ -1,0 +1,16 @@
+[Unit]
+Description=Trading bot: live IBKR paper view for the dashboard (read-only, client 51)
+After=ibgateway.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tradebot
+EnvironmentFile=/srv/tradebot/.env
+WorkingDirectory=/srv/tradebot/bot
+ExecStart=/srv/tradebot/bot/.venv/bin/python -m tradebot.broker.watch
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

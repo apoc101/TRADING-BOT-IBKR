@@ -29,6 +29,15 @@ import common as C
 LOOK_DAYS = 45          # calendar days of signals to keep re-marking (covers 20-day holds)
 LEDGER = C.OUT / "ledger" / "signals.jsonl"
 AUTOLAB_LEDGER = C.PF / "autolab" / "ledger"
+# Shared signals-of-the-day file the research loop publishes once per panel date (agreed 11 Dec 2026 after the
+# tape/research audit). When it exists the nightly reads it instead of re-running ~180 ideas' signal code and
+# only adds its own columns (news tags, borrow, drift). One JSON row per idea, stock and signal day with at
+# least: family, tier, sym, side, signal_date, price, status (new signal / open / closed today / closed),
+# net, days, entry_date. Missing file = compute here as before.
+SHARED_SIGNALS = C.PF / "autolab" / "signals"
+PROVISIONAL = ("Per-trade figures are PROVISIONAL: the shared price panel still lacks most stocks delisted since "
+               "late 2022, and short results were gated on borrow about 2.5x too cheap. The research loop is "
+               "fixing both (audit, 11 Dec 2026).")
 
 
 def _ideas():
@@ -50,6 +59,32 @@ def _ideas():
                        "since": s["since"], "near_miss": True, "why": s.get("why", "")}
             todo[k].setdefault("backtest_net", None)
     return todo, BY_NAME
+
+
+def _shared_rows(day: dt.date, todo: dict):
+    """Rows from the research loop's signals-of-the-day file, or None when it is missing for this day."""
+    f = SHARED_SIGNALS / f"{day}.jsonl"
+    if not f.exists():
+        return None
+    rows = []
+    for line in f.read_text().splitlines():
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        k = (r.get("family"), r.get("tier"))
+        if k not in todo or not r.get("sym") or r["sym"] in C.NEVER:
+            continue
+        # live only, as in the computed path: signals before the idea entered the ledger were its backtest
+        if str(r.get("signal_date", ""))[:10] < str(todo[k].get("since", ""))[:10]:
+            continue
+        rows.append({"family": k[0], "tier": k[1], "near_miss": bool(todo[k].get("near_miss")),
+                     "side": int(r.get("side", 0)), "signal_date": str(r["signal_date"])[:10], "sym": r["sym"],
+                     "price": r.get("price"), "params": json.dumps(r.get("params", todo[k]["params"])),
+                     "status": r.get("status"), "net": r.get("net"), "days": r.get("days", 0),
+                     "entry_date": r.get("entry_date")})
+    print(f"read {len(rows)} rows from {f}", flush=True)
+    return rows
 
 
 def _movers(day: dt.date) -> dict:
@@ -88,7 +123,12 @@ def main():
     lo = pd.Timestamp(day) - pd.Timedelta(days=LOOK_DAYS)
 
     rows, skipped = [], []
-    for s in todo.values():
+    shared = _shared_rows(day, todo)
+    if shared is not None:
+        rows, todo_loop = shared, {}
+    else:
+        todo_loop = todo
+    for s in todo_loop.values():
         fam = BY_NAME[s["family"]]
         if getattr(fam, "trades", None):
             skipped.append(s["family"])          # intraday families need 5-min data; scored by the loop itself
@@ -101,7 +141,7 @@ def main():
             sig = fam.sig(mkt, tier, p)
             # engine.events() drops signals on the panel's last day (its entry day is not in the data yet),
             # so take earlier days from events() and today's signals straight from the signal array
-            ti, ni = events(mkt, sig, rule.hold, lo=start, hi=pd.Timestamp(day))
+            ti, ni = events(mkt, sig, rule.hold, lo=start, hi=pd.Timestamp(day) + pd.Timedelta(days=1))
         except Exception as e:
             skipped.append(f"{s['family']} ({e.__class__.__name__})")
             continue
@@ -149,6 +189,18 @@ def main():
         for r in df[(df["status"] == "new signal") & (df["side"] < 0) & df["near_miss"]].itertuples():
             if r.sym not in bor:
                 bor[r.sym] = C.borrow(r.sym)
+        # IBKR's own borrow list (fee % a year, shares available), saved nightly by the pipeline
+        ib = {}
+        r_ = subprocess.run(["git", "-C", str(C.REPO), "show", "origin/paper-log:shadow/switch_borrow.json"],
+                            capture_output=True, text=True)
+        if r_.returncode == 0:
+            try:
+                ib = json.loads(r_.stdout).get("ibkr") or {}
+            except json.JSONDecodeError:
+                ib = {}
+        short_new = (df["status"] == "new signal") & (df["side"] < 0)
+        df["ibkr_fee_pct"] = [ib.get(s, [None, None])[0] if sn else None for s, sn in zip(df["sym"], short_new)]
+        df["ibkr_shares"] = [ib.get(s, [None, None])[1] if sn else None for s, sn in zip(df["sym"], short_new)]
         df["borrow"] = [bor.get(s, {}).get("borrow_status") if st == "new signal" and sd_ < 0 else None
                         for s, st, sd_ in zip(df["sym"], df["status"], df["side"])]
         df["easy_to_borrow"] = [bor.get(s, {}).get("easy_to_borrow") if st == "new signal" and sd_ < 0 else None
@@ -164,7 +216,8 @@ def main():
     for r in df.to_dict("records") if len(df) else []:
         k = (r["family"], r["tier"], r["sym"], r["signal_date"])
         old = led.get(k, {})
-        keep = {f: old[f] for f in ("borrow", "easy_to_borrow", "first_seen") if old.get(f) is not None}
+        keep = {f: old[f] for f in ("borrow", "easy_to_borrow", "ibkr_fee_pct", "ibkr_shares", "first_seen")
+                if old.get(f) is not None}
         led[k] = {**r, **keep, "first_seen": old.get("first_seen", str(day)), "updated": str(day)}
     with open(LEDGER, "w") as f:
         for r in led.values():
@@ -184,7 +237,10 @@ def main():
     out = [f"# Nightly strategy review: {day}", "",
            "The research loop's ideas applied to today's real prices and news. Records only, no orders. "
            "Net = after IBKR Tiered fees, slippage and (shorts) borrow, $500 trades, next-open entry. "
-           "* = near miss being watched.", "", f"Market: {mood}", ""]
+           "* = near miss being watched.", "", f"_{PROVISIONAL}_", "",
+           "Signals: " + ("research loop's shared signals-of-the-day file." if shared is not None
+                          else "computed here from the research loop's code (shared file not published yet)."),
+           "", f"Market: {mood}", ""]
 
     def table(sub, cols, title):
         nonlocal out
@@ -203,7 +259,8 @@ def main():
         nm = df[df["near_miss"]]
         out += ["# Near misses (the ideas closest to passing)", ""]
         table(nm[nm["status"] == "new signal"], ["idea", "sym", "side", "price", "news_tag", "headline", "movers_driver",
-                                                 "borrow"], "New signals (would enter at the next open)")
+                                                 "borrow", "ibkr_fee_pct", "ibkr_shares"],
+              "New signals (would enter at the next open; borrow = Alpaca, ibkr_fee_pct = IBKR fee % a year)")
         table(nm[nm["status"] == "closed today"], ["idea", "sym", "signal_date", "days", "net", "news_tag", "headline"],
               "Trades that closed today")
         table(nm[nm["status"] == "open"], ["idea", "sym", "signal_date", "days", "net", "news_tag"],
@@ -262,9 +319,11 @@ def main():
         "date": str(day), "new_signals": int((df["status"] == "new signal").sum()) if len(df) else 0,
         "closed_today": int((df["status"] == "closed today").sum()) if len(df) else 0,
         "open": int((df["status"] == "open").sum()) if len(df) else 0,
-        "near_miss_signals": df[(df["status"] == "new signal") & df["near_miss"]][["family", "tier", "sym", "borrow"]]
+        "near_miss_signals": df[(df["status"] == "new signal") & df["near_miss"]][["family", "tier", "sym", "borrow",
+                                                                              "ibkr_fee_pct", "ibkr_shares"]]
         .to_dict("records") if len(df) else [],
         "live_closed_trades_total": int(len(closed)),
+        "provisional": True, "signals_source": "shared" if shared is not None else "computed",
     }
     js = rep / "latest.json"
     js.write_text(json.dumps(summary, indent=1, default=str))

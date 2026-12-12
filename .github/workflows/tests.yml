@@ -5,6 +5,15 @@ name: Tests
 
 on:
   pull_request:
+    # Skip PRs that touch only the dashboard, docs or other workflows (audit 11 Dec 2026: saves Actions minutes).
+    # research/** is included because the tests import research/autolab.
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "config/**"
+      - "research/**"
+      - "pyproject.toml"
+      - ".github/workflows/tests.yml"
   workflow_dispatch:
 
 concurrency:

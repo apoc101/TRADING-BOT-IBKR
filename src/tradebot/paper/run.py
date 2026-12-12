@@ -646,9 +646,22 @@ def main() -> int:
     ap.add_argument("--state", default=str(ROOT / "data" / "paper"))
     ap.add_argument("--config", default=str(ROOT / "config" / "paper.yaml"))
     ap.add_argument("--dry-run", action="store_true", help="decide and log, but send no orders")
+    ap.add_argument("--shadow", action="store_true",
+                    help="the server's shadow run (docs/server-jobs.md): --dry-run, and no order, change or cancel ever reaches Alpaca")
+    ap.add_argument("--broker", choices=("alpaca", "ibkr"), default="alpaca",
+                    help="where orders go; ibkr = IBKR paper via TWS/IB Gateway, market data still from Alpaca (docs/ibkr.md)")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
-    tr = Trader(Path(a.state), Alpaca(), cfg, load_rulebook(), dry_run=a.dry_run)
+    broker = Alpaca()
+    if a.shadow:
+        from tradebot.paper.alpaca import ShadowAlpaca
+        if a.broker != "alpaca":
+            ap.error("--shadow works with the Alpaca broker only")
+        broker, a.dry_run = ShadowAlpaca(), True
+    if a.broker == "ibkr":
+        from tradebot.broker.ibkr import IBKR, Hybrid
+        broker = Hybrid(broker, IBKR())
+    tr = Trader(Path(a.state), broker, cfg, load_rulebook(), dry_run=a.dry_run)
     try:
         tr.run()
     except Exception as e:  # noqa: BLE001 - always keep the log, then fail the job so it shows red
@@ -656,6 +669,9 @@ def main() -> int:
         tr.save()
         tr.summary()
         return 1
+    finally:
+        if a.broker == "ibkr":
+            broker.orders.close()
     return 0
 
 

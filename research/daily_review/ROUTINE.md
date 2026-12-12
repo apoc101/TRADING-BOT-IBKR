@@ -22,7 +22,12 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    just finished, joins the crawler feed (paper-log crawler/days/) + Alpaca news + movers ledger labels,
    checks Alpaca borrow status on new short signals, updates project files daily-review/ledger/signals.jsonl,
    writes daily-review/nightly/<date>.md + latest.json and pushes them to paper-log `daily_review/`.
-2. Read the report. Add 2-4 lines of judgement at the end of `daily-review/nightly/<date>.md` under
+   If the research loop has published its signals-of-the-day file (project files autolab/signals/<date>.jsonl),
+   nightly.py reads it instead of re-running every idea (agreed after the 11 Dec audit) and only adds news,
+   borrow and drift. The report says which source it used.
+2. Read the report. Per-trade figures stay PROVISIONAL (the panel lacks most delisted stocks since late 2022
+   and shorts were gated on borrow ~2.5x too cheap) until the research loop says both fixes are in; keep the
+   banner and say so in any reply. Add 2-4 lines of judgement at the end of `daily-review/nightly/<date>.md` under
    "## Notes": what news explains wins/losses, any near miss drifting from its backtest, borrow problems.
 3. Reply to James ONLY when: a near miss fires a signal, a near miss closes a trade, a near miss's live
    results drift 2+ points from backtest after 10+ trades, or a short signal is hard to borrow. Otherwise
@@ -52,12 +57,21 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    earlier week (name the week), and keep a short "## Running patterns" list: patterns seen in 2+ weeks,
    with the weeks and pooled numbers. A pattern that holds across weeks goes to the inbox with that
    evidence; one that reversed gets its inbox line's note updated in the report, not re-proposed.
-3c. Show the BAR TO BEAT at the top of the report (James, 5 Dec 2026, "at this moment in time"; check project
-   memory for a newer figure first): £36,800 on historical data = £2,000 on 1 Jan 2023 plus £250 on the
-   first trading day of each month (£13,750 paid in) to 4 Dec 2026, from the movers lab's crash-odds short
-   (top-1 walk-forward crash odds 3%+, $5+, $3m+/day, next open, 5-day hold, 5% of equity per short, IBKR
-   Tiered, estimated borrow; £36,825, worst fall 26%; the last year is already-seen data; needs margin).
-   Say for each new strategy design whether it could plausibly beat that bar and what would have to be true.
+3c. Show the BAR TO BEAT at the top of the report (check project memory and the movers lab for a newer figure
+   first). Current bar (movers lab, 11 Dec 2026, re-run on the shared panel that now includes the 1,168 stocks
+   delisted 2022-26; real IBKR borrow fees where known, about 81% of picks, estimate for the rest): about
+   £13,828 on historical data = £2,000 on 1 Jan 2023 plus £250 on the first trading day of each month (£13,750
+   paid in) to 11 Dec 2026, from the crash-odds short (top-1 walk-forward crash odds 3%+, $5+, $3m+/day, next
+   open, 5-day hold, 5% of equity per short, IBKR Tiered); worst fall 44%; needs margin. 10-day hold version:
+   £19,557, worst fall 29%. Test years only (to Nov 2025): 5-day £13,470, 10-day £12,023. Per trade, Dec 2021 to
+   Nov 2025: +3.0% (5-day), +4.3% (10-day); the account is hurt by squeeze tails (SDOT -900% in June 2026, a
+   seen year). History: £36,800 (5 Dec, estimated borrow) -> £18,400 (8 Dec, real fees, no delisted stocks) ->
+   £13,828 (11 Dec, delisted stocks added). Full output: project files
+   movers-research/benchmark-2026-12-11-delisted-panel.txt. Lead under test in the movers lab (not the bar):
+   skip days when the top pick costs over 300%/yr to borrow; its 8 Dec figures (worst fall 9%, about £21,400)
+   predate the delisted-stocks panel, so quote them only once the movers lab re-runs them. Doc:
+   https://claude.ai/artifact/8EeRvcJLFQkXJCm6mB5cZ7. Say for each new strategy design whether it could
+   plausibly beat the bar and what would have to be true.
 4. DESIGN STRATEGIES (James, 5 Dec: the weekly bot must look for and create strategies from what it sees).
    Turn each promising pattern into a testable rule: entry trigger known at the close (or pre-market),
    universe, side, hold, exit, data needed, why it should work, and which existing idea it might duplicate.
@@ -66,7 +80,13 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    pattern is never evidence by itself. Don't test ideas here (the luck bar counts tests in autolab).
 5. Feedback check: for every earlier inbox line, look up its status in autolab's idea_backlog.jsonl /
    ideas.jsonl and add a "## Where last week's ideas went" table (queued / tested FAIL / near miss / pass).
-   This is how James verifies the findings feed the system.
+   This is how James verifies the findings feed the system. W ideas sit inside the research loop's locked
+   final year, so its normal gates can't judge them (audit, 11 Dec 2026). The loop is writing a pass rule
+   for forward-only ideas: research/autolab/ROUTINE.md, section "Added 11 Dec 2026: audit fixes" (30+ closed
+   forward trades, +0.5%/trade net with real borrow and the recorded half-spread, t >= 2, beats matched random
+   stocks, worst fall <= 25% at 5% stakes; PROPOSE needs the same on 60+). Add a "route" column (gated /
+   forward-only) and show each W idea's forward-only progress (live trades so far, net/trade, how far from
+   the rule; check the autolab ROUTINE for a newer version first).
 6. Crawler gaps (movers with news elsewhere the crawler missed, crawler speed) go in
    daily-review/crawler-feedback.md for the crawler project.
 7. Publish: `python research/daily_review/publish_weekly.py <friday>` pushes report + summary to

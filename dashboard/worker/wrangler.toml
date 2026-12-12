@@ -20,4 +20,8 @@ id = "KV_NAMESPACE_ID"
 [triggers]
 # The third starts the post-day analyst 20 minutes after the close (20:20 UTC in summer, 21:20 in winter;
 # the early winter run finds the market still open and does nothing). worker.js tells it apart by its time.
-crons = ["1,16,31,46 13-20 * * MON-FRI", "54 19,20 * * MON-FRI", "20 20,21 * * MON-FRI"]
+# Its 22:20 UTC run only acts when the trading server runs the post-day analysis and that run failed or never came
+# (docs/server-jobs.md).
+# The first also runs the server health check (worker.js serverHealth) every 5 minutes, all week; the paper trader
+# is started only at :01/:16/:31/:46 inside the window, as before.
+crons = ["1,6,11,16,21,26,31,36,41,46,51,56 * * * *", "54 19,20 * * MON-FRI", "20 20,21,22 * * MON-FRI"]

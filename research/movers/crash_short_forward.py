@@ -53,6 +53,21 @@ def main():
                        sc=round(float(r.sc), 4), p_down15=round(float(r.p_down15), 4), p_up15=round(float(r.p_up15), 4),
                        tier=int(r.tier), raw_close=round(float(r.raw_close), 2))
                   for r in new.itertuples() if (str(r.date.date()), r.symbol) not in have]
+    # real IBKR borrow fee (% a year) and shares available on the decision day, from the shared store (8 Dec)
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+        from tradebot.data import shortdata
+        bf = shortdata.borrow(refresh=True)
+        bf = bf[bf.date >= pd.Timestamp(min(r["date"] for r in rows)) - pd.Timedelta(days=7)].sort_values("date")
+        for r in rows:
+            if "fee_ibkr" in r:
+                continue
+            g = bf[(bf.symbol == r["symbol"]) & (bf.date <= pd.Timestamp(r["date"]))].tail(1)
+            if len(g) and (pd.Timestamp(r["date"]) - g.date.iloc[0]).days <= 4:
+                r["fee_ibkr"] = round(float(g.fee.iloc[0]), 2)
+                r["avail_ibkr"] = None if pd.isna(g.available.iloc[0]) else int(g.available.iloc[0])
+    except Exception as e:  # noqa: BLE001
+        print(f"borrow lookup failed: {e}")
     # fill outcomes where the bars now exist (entry at the next open, cover at the close of day 5 / day 10)
     pos = {dt: i for i, dt in enumerate(dates)}
     col = {s: i for i, s in enumerate(cols)}
@@ -65,6 +80,9 @@ def main():
         for h in (5, 10):
             if f"net{h}" not in r and t + h < len(dates) and np.isfinite(ep) and np.isfinite(C[t + h, n]):
                 r[f"net{h}"] = round(float(1 - C[t + h, n] / ep - fee - BORROW[r["tier"]] * h / 252), 4)
+            if f"net{h}_realfee" not in r and r.get("fee_ibkr") is not None and t + h < len(dates) \
+                    and np.isfinite(ep) and np.isfinite(C[t + h, n]):
+                r[f"net{h}_realfee"] = round(float(1 - C[t + h, n] / ep - fee - r["fee_ibkr"] / 100 * h / 252), 4)
     LEDGER.write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(f"{last_day.date()}: +{len(rows) - len(old)} picks; ledger {len(rows)} rows; "
           f"with 5-day result {sum('net5' in r for r in rows)}")

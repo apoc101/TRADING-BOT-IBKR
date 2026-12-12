@@ -264,21 +264,29 @@ def merge_csv(path: Path, new_path: Path, key: list[str]):
     return len(new)
 
 
-def ibkr_to_month(tmp: Path, store: Path):
-    """Fold today's IBKR borrow file into ibkr_borrow_<YYYY-MM>.csv.gz (date, sym, feerate, rebaterate, available)."""
+def ibkr_to_month(tmp: Path, store: Path, snap: str = "close"):
+    """Fold today's IBKR borrow file into ibkr_borrow_<YYYY-MM>.csv.gz (date, snap, sym, feerate, rebaterate, available).
+    snap is "open" (the ~09:35 New York pass) or "close" (the post-day run); rows written before 11 Dec have no
+    snap and count as "close". Keyed on (date, snap, sym), so the open snapshot never overwrites the night one."""
     import pandas as pd
     for f in sorted(tmp.glob("ibkr_borrow_*.csv.gz")):
         day = f.name[len("ibkr_borrow_"):len("ibkr_borrow_") + 10]
         df = pd.read_csv(f, dtype=str)
         keep = [c for c in ("sym", "feerate", "rebaterate", "available") if c in df.columns]
-        df = df[keep].assign(date=day)
+        df = df[keep].assign(date=day, snap=snap)
         out = tmp / f"_m_{day[:7]}.csv.gz"
         df.to_csv(out, index=False, compression="gzip")
-        n = merge_csv(store / f"ibkr_borrow_{day[:7]}.csv.gz", out, ["date", "sym"])
+        path = store / f"ibkr_borrow_{day[:7]}.csv.gz"
+        if path.exists():   # back-fill snap on rows from before 11 Dec so the key is complete
+            old = pd.read_csv(path, dtype=str)
+            if "snap" not in old.columns or old.snap.isna().any():
+                old["snap"] = old.get("snap", pd.Series(index=old.index, dtype=str)).fillna("close")
+                old.to_csv(path, index=False, compression="gzip")
+        n = merge_csv(path, out, ["date", "snap", "sym"])
         log(f"ibkr month file {day[:7]}: {n} rows")
 
 
-def update(store: Path, parts: set[str]):
+def update(store: Path, parts: set[str], snap: str = "close"):
     """Add only what is new since the last run to the files already in store (research-data finra/)."""
     import pandas as pd
     tmp = store.parent / "_finra_new"
@@ -286,7 +294,7 @@ def update(store: Path, parts: set[str]):
     if "ibkr" in parts:
         try:
             ibkr(tmp)
-            ibkr_to_month(tmp, store)
+            ibkr_to_month(tmp, store, snap)
         except Exception as e:  # noqa: BLE001
             log(f"ibkr update failed: {e}")
     if "shvol" in parts:
@@ -323,9 +331,10 @@ def main():
     ap.add_argument("--from", dest="start", default="2017-01-01")
     ap.add_argument("--symbols", default="research/movers/borrow_symbols.txt")
     ap.add_argument("--update", default="", help="folder holding the existing files: add only new days to them")
+    ap.add_argument("--snap", default="close", choices=["open", "close"], help="IBKR borrow snapshot label (open = ~09:35 NY pass)")
     a = ap.parse_args()
     if a.update:
-        update(Path(a.update), {p.strip() for p in a.parts.split(",")})
+        update(Path(a.update), {p.strip() for p in a.parts.split(",")}, a.snap)
         return
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

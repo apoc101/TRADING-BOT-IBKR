@@ -1,0 +1,48 @@
+# Order-flow recorder settings (docs/orderflow.md). Records only: the recorder never places orders.
+# IBKR limits at the default 100 market data lines: 100 Level 1 lines, 5 tick-by-tick, 3 Level 2 (depth).
+lines: 85                 # Level 1 names streamed at once (15 of the 100 lines kept for the bot and other clients)
+core: [SPY, QQQ, IWM]     # always streamed, for market context
+excluded: [TJX]
+exclude_etps: true        # ETFs/ETNs incl. leveraged and inverse are skipped (account can't trade them yet); core stays
+min_price: 1.0
+hot:
+  # FROZEN DESIGN (docs/orderflow.md "Hot-slot design"). Changing anything in this block, or the rule in
+  # watchlist.pick_strata, needs a new selection label: every hot_on event, status.json and the research pool files
+  # carry it, so research can tell which rule chose a name. tests/test_orderflow.py fails if you forget.
+  selection: "2026-12-11.strata3"
+  strata: [catalyst, nonews, flex]   # slot 1 news/gap name, slot 2 unexplained mover, slot 3 halt > switcher > any
+  halt_window_minutes: 30   # a halt or resume this recent takes the flex slot
+  depth: 3                # Level 2 books. Kept at 3: IBKR enforced 3 on 9 Dec (error 309); after the 10 Dec Gateway
+                          # restart it accepted 6, but the extra books ate the account's lines and only ~52 Level 1
+                          # names fit (32 refused with 101 on 11 Dec). On 309 the recorder lowers this for the day
+  depth_rows: 20          # price levels per side
+  depth_exchange: auto    # SMART | NASDAQ | auto (SMART, switch a name to NASDAQ TotalView direct on warning 2152)
+  tbt_last: 3             # tick-by-tick trade streams
+  tbt_bidask: 2           # tick-by-tick quote streams (3 + 2 = IBKR's default limit of 5)
+  rerank_minutes: 5       # how often the hot set is re-scored from live Level 1 activity
+  min_hold_minutes: 15    # a hot name keeps its slot at least this long (long enough to record a whole episode)
+  switch_ratio: 1.5       # a challenger needs this many times the weakest incumbent's score
+  catalyst_boost: 1.5     # only used by the old rule (no strata): live score x this for news/gap/switcher names
+watchlist:
+  rebuild_minutes: 15     # new crawler signals and scanner names are added through the day
+  news_hours: 20          # crawler news signals this many hours back count as "news names"
+  scanner_codes: [TOP_PERC_GAIN, HOT_BY_VOLUME, TOP_PERC_LOSE]
+  scanner_rows: 25
+session:                  # New York time; extended hours included
+  start: "04:00"
+  end: "20:00"
+flush_seconds: 60         # buffered rows are written to part files this often
+retention_days: 21        # local days kept after a successful backup (R2 keeps everything)
+# Overnight historical ticks for past movers (backfill.py): read-only, own client id, 20:45-03:30 New York
+history:
+  client_id: 61
+  per_day: 5              # per date: top 5 by |opening gap| (gap 20%+, no hindsight) + top 5 by dollar volume
+  clean_gap: 0.20         # gap picks: |gap| at least this (known at 09:30 New York)
+  holdout: "2025-12-01"   # research holdout starts here: fill earlier dates first (gap picks oldest first)
+  since: "2025-01-01"
+  trades: ["09:30", "10:30"]
+  quotes: ["09:30", "10:00"]
+  max_requests: 60        # per stream per name-day (1,000 ticks each)
+  gap_seconds: 12         # 50 historical requests per 10 minutes (IBKR allows 60)
+  stop: "03:30"
+  movers: config/orderflow_movers.csv

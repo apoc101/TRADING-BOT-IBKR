@@ -21,7 +21,8 @@ Each night:
 2b. Run `python -I research/movers/crash_short_forward.py` (added 5 Dec). It appends the day's top 5 crash-prone
    shorts by the frozen score AND by crash odds, with their odds, to `movers-research/crash_forward.jsonl`, and
    fills the 5/10-day short results once the bars exist. This is the clean forward test of "crash odds track
-   profit" (rank-1 picks under 3% crash odds lost in 2022-25). Records only.
+   profit" (rank-1 picks under 3% crash odds lost in 2022-25). Records only. Since 8 Dec each row also gets the real
+   IBKR fee and shares available on the decision day (fee_ibkr, avail_ibkr) and net5/net10_realfee once due.
 3. Judgement step, at most ~10 names a night, biggest first, from "Top unexplained" in `latest.md`:
    - Look for what the script can't see: EDGAR filings for that day and the day before (8-K, 8-K12B,
      S-1/424B resale, 13D/G, Form 4; WebFetch can read sec.gov, bash can't), the company's IR page and
@@ -53,3 +54,16 @@ Each night:
 Rules: TJX is never studied or traded. Penny and micro-float trading is on hold: micro-tier results are
 research only. Assume IBKR Tiered fees everywhere. Shorts need an IBKR margin account and borrow, which
 is often unavailable on micro-floats; always note it.
+
+Rules added 11 Dec (audit "Audit the tape review and research system", James approved):
+- Final-year lock by family: Dec 2025 on has been looked at for the crash-odds short (audit, real-fee re-run).
+  Every new crash-odds version (fee caps, sizing, holds, filters) is judged on 2017-Nov 2025 plus the forward
+  record only (crash_forward.jsonl, with real fees from 8 Dec). Report Dec 2025 on as "seen", never as a test.
+- Survivorship: the shared panel misses most stocks delisted since late 2022 until the research loop's rebuild lands.
+  Treat 2023-25 short results as provisional; re-run the deposit benchmark (crash_short_realfee.py) on the rebuilt panel.
+  DONE 11 Dec: panel now holds 1,168 delisted names; crash_base.parquet rebuilt; benchmark re-run (project files
+  movers-research/benchmark-2026-12-11-delisted-panel.txt): 5-day real fees £13,828 on £13,750 paid in (worst fall 44%),
+  10-day £19,557 (29%). Fee input for crash_short_realfee.py is the RAW pull file (fee_close column):
+  movers-research/borrow-pull/out/combined_ibkr_fee_history.csv.gz, not the research-data copy.
+- Borrow: real IBKR fee history (research-data finra/ibkr_fee_history.csv.gz) and the nightly fee + shares-available
+  files are the only borrow inputs for short tests. The fee model is a fallback for names without history.

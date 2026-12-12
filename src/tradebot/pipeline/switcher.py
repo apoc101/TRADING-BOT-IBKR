@@ -38,7 +38,7 @@ NY = "America/New_York"
 LONG_DAYS = 700                 # calendar days of history: the 1-year-high idea looks back ~380 sessions
 MIN_DOLLAR_VOL, MIN_PRICE = 1e6, 3.0      # the loosest universe any part uses (reverse split: $1m+/day, $3+)
 FUTURE_DAYS = 45                # session dates added ahead, so month-end and year-end ideas know the calendar
-CAND_VERSION = 2                # raised when the bot learns to compute another part: unfixed candidates are then redone
+CAND_VERSION = 3                # raised when the bot learns to compute another part: unfixed candidates are then redone
 MAX_AGE_DAYS = 5                # candidates older than this are never finalised
 NEAR_WIDE = 25                     # the research loop cuts its watch lists at 25 names: a full list means "nearly everything"
 COLS = ["signal_date", "rank", "symbol", "side", "part", "tier", "params", "expected_net_pct", "cell", "source",
@@ -62,7 +62,6 @@ TEXT_COLS = ("signal_date", "borrow_source", "borrow_as_of", "symbol", "side", "
 NOT_WIRED = {
     "crash_odds_short": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
     "ext_volume_gap_fade_short": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
-    "insider_buyback_book_long": "needs a live SEC insider filings feed",
 }
 DEFAULT_BORROW = {"main": 0.03, "small": 0.10}
 
@@ -413,7 +412,7 @@ def squeeze_stop(entry: float, peak: float) -> float:
 
 
 def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None,
-               chain: dict | None = None) -> tuple[list[dict], list[dict], dict]:
+               chain: dict | None = None, insider=None) -> tuple[list[dict], list[dict], dict]:
     """Run every part the bot can compute, at the research loop's settings, and keep today's new signals.
 
     `mkt` includes future session rows; `today_idx` is the last real session. Mirrors the research pool: a part
@@ -423,6 +422,7 @@ def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None,
     The chain is NOT rebuilt from recomputed history each night: past signals of ranked ideas (top-k lists) change
     with today's universe, and a sliding window changes which signals count as kept. `chain` is the stored record of
     kept signals; a part missing from it is started once from a recompute back to the year start.
+    `insider` is the crawler's stored insider buys (insiderbook.buys), for the insiders-and-buybacks book.
     Returns (candidates, one status row per part, the updated chain)."""
     shadow._research_path()
     from engine import events
@@ -445,6 +445,30 @@ def candidates(mkt, today_idx: int, sw: dict, borrow: dict | None = None,
                                   "close": round(float(mkt.c[today_idx, n]), 4),
                                   "dollar_vol_m": round(float(mkt.dollar_vol.iloc[today_idx, n]) / 1e6, 2),
                                   "easy_to_borrow": None if borrow is None else borrow.get(sym)})
+            except Exception as e:                              # noqa: BLE001
+                st["wired"], st["why"] = "error", f"{type(e).__name__}: {e}"
+            continue
+        if name == "insider_buyback_book_long" and isinstance(p, dict):
+            try:                                                # from the crawler's live Form 4 feed (insiderbook.py)
+                from tradebot.pipeline import insiderbook
+                key = f"{name}|{tier}"
+                last = chain.setdefault(key, {})
+                sigs, near = insiderbook.signals(mkt, today_idx, insider, insiderbook.sec_shares())
+                st["why"], st["bot_near"] = insiderbook.WAITING, near
+                for x in sigs:
+                    sym, hold = x["symbol"], int(x["settings"]["hold"])
+                    prev = last.get(sym)
+                    if prev is not None and prev < today and pd.Timestamp(prev) >= lo:
+                        t0 = int(mkt.dates.searchsorted(pd.Timestamp(prev)))
+                        if today_idx < t0 + hold + 1:           # still inside the earlier trade's holding period
+                            continue
+                    last[sym] = today
+                    st["candidates"].append(sym)
+                    cands.append({"strategy": name, "tier": tier, "side": "buy", "symbol": sym, "settings": x["settings"],
+                                  "close": round(float(mkt.c[today_idx, x["n"]]), 4),
+                                  "dollar_vol_m": round(float(mkt.dollar_vol.iloc[today_idx, x["n"]]) / 1e6, 2),
+                                  "easy_to_borrow": None, "insider_value10_usd": x["value10_usd"],
+                                  "market_cap_usd": x["cap_usd"], "cap_source": x["cap_source"], "ret20_pct": x["ret20_pct"]})
             except Exception as e:                              # noqa: BLE001
                 st["wired"], st["why"] = "error", f"{type(e).__name__}: {e}"
             continue
@@ -982,6 +1006,11 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
         bench = {"waiting": f"benchmark account failed tonight: {type(e).__name__}: {e}", "account": None, "signals": 0}
     try:                                                       # the pre-market gap fade: tomorrow's universe, today's cross-check
         from tradebot.pipeline import extfade
+        try:                                                    # today's scan against the crawler's 09:00 list, before
+            from tradebot.crawler.client import Crawler        # the universe moves on to tomorrow's
+            extfade.crawler_check(state, Crawler())
+        except Exception as e:  # noqa: BLE001
+            print(f"pre-market gap fade: crawler check skipped ({type(e).__name__}: {e})")
         extfade.save_universe(state, mkt)
         extfade.compare(state, sw)
     except Exception as e:  # noqa: BLE001 - records only; must not stop the switcher's own step
@@ -1012,7 +1041,13 @@ def nightly(state: Path, now: pd.Timestamp, short_panel: dict, build_long=long_p
         raise RuntimeError("no trading calendar after the last price bar; month-end and year-end ideas would misfire")
     chain = read_chain(state)
     chain = {k: {s_: d for s_, d in v.items() if d < day} for k, v in chain.items()}      # a redo of the same session starts clean
-    cands, parts, chain = candidates(mkt_cal, today_idx, sw, shadow._borrow(state, day), chain)
+    try:                                                       # the crawler's insider buys, for the insiders book
+        from tradebot.pipeline import insiderbook
+        ins = insiderbook.buys(state / "crawler", now)
+    except Exception as e:                                     # noqa: BLE001 - records only
+        print(f"insider book: crawler feed not read ({type(e).__name__}: {e})")
+        ins = None
+    cands, parts, chain = candidates(mkt_cal, today_idx, sw, shadow._borrow(state, day), chain, insider=ins)
     failed = {f"{x['strategy']}|{x['tier']}" for x in parts if x["wired"] == "error"}
     (state / "shadow" / "switch_chain.json").write_text(json.dumps({k: v for k, v in chain.items() if k not in failed}, indent=0, sort_keys=True))
     cand_file = {"signal_date": day, "for_session": str(mkt_cal.dates[today_idx + 1].date()), "made": now.isoformat(),

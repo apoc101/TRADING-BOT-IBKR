@@ -23,7 +23,41 @@ permissions:
   issues: write          # the overseer raises its alerts as issues (docs/overseer.md)
 
 jobs:
+  # GitHub's spare schedule can fire hours late (10 Dec 2026: the 21:25 UTC run started at 08:54 UTC the next
+  # morning, and its overseer step counted "0 of 26 passes" for a day that hadn't opened). A scheduled run goes
+  # ahead only between 16:00 and 23:59 New York on a weekday; started by hand or by the Worker, it always runs.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      ok: ${{ steps.when.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: config/server_jobs.yaml
+          sparse-checkout-cone-mode: false
+      - id: when
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          h=$(TZ=America/New_York date +%H); d=$(TZ=America/New_York date +%u)
+          # the trading server runs it for real (config/server_jobs.yaml "postday: primary", docs/server-jobs.md):
+          # the spare schedule stands down; the Worker starts this only when the server has gone quiet
+          mode=$(sed -n 's/^postday: *\([a-z]*\).*/\1/p' config/server_jobs.yaml 2>/dev/null)
+          start=$(sed -n 's/^start: *\([0-9-]*\).*/\1/p' config/server_jobs.yaml 2>/dev/null)
+          if [ "$EVENT" = schedule ] && [ "$mode" = primary ] && [[ ! "$(TZ=America/New_York date +%F)" < "${start:-0000-00-00}" ]]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: the trading server runs the post-day analysis (config/server_jobs.yaml)" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT" != "schedule" ] || { [ "$h" -ge 16 ] && [ "$d" -le 5 ]; }; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: scheduled run started at $(TZ=America/New_York date '+%a %H:%M') New York, outside 16:00-23:59 on a weekday" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
   analyse:
+    needs: gate
+    if: needs.gate.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:
@@ -117,7 +151,10 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
-        run: python -m tradebot.pipeline.switcher --state paper-log > /dev/null
+        run: |
+          # SEC share counts, for the insiders book's $1bn+ check (the tracker step below reads the same file)
+          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
+          python -m tradebot.pipeline.switcher --state paper-log > /dev/null
 
       - name: News-type tracker (how stocks move after each kind of news; descriptive, records only)
         if: ${{ !inputs.date }}

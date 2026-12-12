@@ -1,0 +1,16 @@
+[Unit]
+Description=Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)
+After=ibgateway.service
+Requires=ibgateway.service
+
+[Service]
+Type=oneshot
+User=tradebot
+WorkingDirectory=/srv/tradebot/bot
+EnvironmentFile=/srv/tradebot/.env
+Environment=ORDERFLOW_ROOT=/srv/tradebot/orderflow
+Environment=ORDERFLOW_PORT=4002
+ExecStart=/srv/tradebot/bot/.venv/bin/python -m tradebot.orderflow.run backfill
+TimeoutStartSec=60h
+Nice=10
+MemoryMax=2G

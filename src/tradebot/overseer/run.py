@@ -104,7 +104,11 @@ def gather(state: Path, alp, cfg: dict, pcfg: dict, scfg: dict, rules: dict, now
 
     # 4. the passes are arriving
     passes = sum(e.get("kind") == "pass" for e in _events(state / "days" / today / "events.jsonl"))
-    if end_of_day:
+    if end_of_day and ny.hour < 16:
+        # not the end of today's session yet (a late or early run): counting now would report a day that hasn't
+        # finished as missed, as the 10 Dec 2026 08:54 UTC run did ("0 of 26 passes"), so coverage is not judged
+        pass
+    elif end_of_day:
         slots = 0
         try:
             cal = alp.calendar(today, today)
@@ -132,7 +136,6 @@ def gather(state: Path, alp, cfg: dict, pcfg: dict, scfg: dict, rules: dict, now
     st["error_streak"] = st.get("error_streak", 0) + 1 if new_err else 0
     if not end_of_day:
         found += C.check_step("paper trader", os.environ.get("TRADER_OUTCOME"))
-        found += C.check_step("squeeze test", os.environ.get("SQUEEZE_OUTCOME"))
 
     # 6. inputs are fresh
     if not end_of_day:
