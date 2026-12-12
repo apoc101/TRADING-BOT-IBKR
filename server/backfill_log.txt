@@ -2,11 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-12T05:50:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:50:03,616 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-12T05:52:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:52:03,617 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-12T05:52:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:52:03,618 INFO Disconnecting
-2026-12-12T05:52:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:52:03,619 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-12T05:52:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:52:03,619 ERROR Make sure API port on TWS/IBG is open
 2026-12-12T05:52:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:52:03,619 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
 2026-12-12T05:54:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:54:03,619 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-12T05:54:03+00:00 vps-23119a33 python[200192]: 2026-12-12 05:54:03,620 INFO Disconnecting
@@ -82,3 +77,8 @@ ActiveState=activating
 2026-12-12T06:17:00+00:00 vps-23119a33 python[214276]: 2026-12-12 06:17:00,905 INFO API connection ready
 2026-12-12T06:17:01+00:00 vps-23119a33 python[214276]: 2026-12-12 06:17:01,135 INFO Synchronization complete
 2026-12-12T06:17:03+00:00 vps-23119a33 python[214276]: 2026-12-12 06:17:03,604 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
+2026-12-12T06:36:54+00:00 vps-23119a33 python[214276]: 2026-12-12 06:36:54,997 INFO 2025-01-07|IMRX: trades partial (57208) quotes done (38419), 100 requests so far
+2026-12-12T06:36:55+00:00 vps-23119a33 python[214276]: 2026-12-12 06:36:55,118 ERROR Error 200, reqId 104: No security definition has been found for the request, contract: Stock(symbol='RGTIW', exchange='SMART', currency='USD')
+2026-12-12T06:36:55+00:00 vps-23119a33 python[214276]: 2026-12-12 06:36:55,118 WARNING Unknown contract: Stock(symbol='RGTIW', exchange='SMART', currency='USD')
+2026-12-12T06:36:55+00:00 vps-23119a33 python[214276]: 2026-12-12 06:36:55,120 INFO 2025-01-15|RGTIW: trades unknown (None) quotes unknown (None), 100 requests so far
+2026-12-12T06:38:07+00:00 vps-23119a33 python[214276]: 2026-12-12 06:38:07,149 INFO 2025-01-16|SEZL: trades done (3815) quotes done (1353), 106 requests so far
