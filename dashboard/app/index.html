@@ -386,13 +386,14 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     news: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>',
     ibkr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0"/></svg>',
     server: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>',
+    lab: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
-  const VIEWS = [["overview", "Overview", "Home"], ["ibkr", "IBKR paper", "IBKR"], ["switcher", "Strategy switcher", "Switcher"], ["scanner", "Scanner", "Scanner"], ["shorts", "Squeeze shorts", "Shorts"], ["news", "News", "News"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"], ["server", "Server", "Server"]];
-  const GROUPS = [["Desk", ["overview", "ibkr", "switcher"]], ["Markets", ["scanner", "shorts", "news"]], ["Research", ["trades", "scoring"]], ["Control", ["safety", "server"]]];
+  const VIEWS = [["overview", "Overview", "Home"], ["ibkr", "IBKR paper", "IBKR"], ["switcher", "Strategy switcher", "Switcher"], ["scanner", "Scanner", "Scanner"], ["shorts", "Shorts", "Shorts"], ["lab", "Research lab", "Lab"], ["news", "News", "News"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"], ["server", "Server", "Server"]];
+  const GROUPS = [["Desk", ["overview", "ibkr", "switcher"]], ["Markets", ["scanner", "shorts", "news"]], ["Research", ["lab", "trades", "scoring"]], ["Control", ["safety", "server"]]];
   const groupOf = (k) => (GROUPS.find(([, ks]) => ks.includes(k)) || ["Desk"])[0];
   let swq = null;      // live prices for the switcher account's positions: {at, prices: {SYM: {p, t}}} from /api/quotes
-  let data = null, ib = null, ibErr = null, srv = null, hist = null, histAt = 0, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", swb: "account", swp: "on", sct: "switcher", sgt: "switcher", hp: "week", hf: "all", hm: "", nt: "" };
+  let data = null, ib = null, ibErr = null, srv = null, hist = null, histAt = 0, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", lab: "near", swb: "account", swp: "on", sct: "switcher", sgt: "switcher", hp: "week", hf: "all", hm: "", nt: "" };
   // Has the US market opened on the switcher's entry day? Before 09:30 New York there is no open price yet.
   const swOpened = (q) => !!q?.entry_date && new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }).slice(0, 16) >= `${q.entry_date} 09:30`;
   const view = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "overview"; };
@@ -1128,7 +1129,103 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   }
 
   // ---------- squeeze shorts: the short-after-squeeze paper test ----------
+  // ---------- shorts: the short book paper runner (the small-cap fade book); the retired squeeze page stays below as squeezeShorts ----------
   function shorts(d) {
+    const q = d.short_book;
+    if (!q) return squeezeShorts(d);
+    const nice = (s) => cap(String(s || "").replace(/_/g, " "));
+    const sub = `${nice(q.strategy)} · the research rule, paper only on Alpaca`;
+    const pos = q.positions || [], tr = q.trades || [], sig = q.signals || [], r = q.rules, t = q.tested || {};
+    const total = Object.values(q.why || {}).reduce((x, y) => x + y, 0);
+    const dm = { day: "numeric", month: "short" };
+    const what = (e) => e.kind === "signal" ? (e.decision === "short" ? "Signal, shorted" : "Signal, skipped") : cap(String(e.kind).replace("_", " "));
+    const detail = (e) => e.why || e.note || (e.kind === "entry" ? `${e.qty} shares at $${e.entry}, hard stop $${e.stop_price}, covers ${e.exit_date}` : e.kind === "exit" ? `${e.exit_reason} at $${e.exit_price}, net ${money(e.net_usd, true)}` : e.kind === "signal" ? `${nice(e.part)}${e.borrow_fee_pct != null ? `, IBKR borrow ${e.borrow_fee_pct}% a year` : ""}` : "");
+    return header("Shorts", sub, d) + `
+    <section class="kpis" aria-label="Short book">
+      <div class="card kpi"><span class="lbl">Paper sleeve</span><b class="${cls(q.balance - q.start)}">${money(q.balance)}</b><small>started ${money(q.start)} · ${q.closed} closed${q.closed ? ` · ${q.wins} won` : ""}${q.avg_pct != null ? " · avg " + pct(q.avg_pct) : ""}</small></div>
+      <div class="card kpi"><span class="lbl">Open shorts</span><b>${pos.length}</b><small>of ${r.max_open} at most · ${r.size_pct}% of the sleeve each</small></div>
+      <div class="card kpi"><span class="lbl">Signals ${q.signals_date ? day(q.signals_date, dm) : "today"}</span><b>${sig.length}</b><small>from research and the pre-market scan</small></div>
+      <div class="card kpi"><span class="lbl">Could be shorted</span><b>${total ? Math.round((q.why.shorted || 0) / total * 100) + "%" : "–"}</b><small>of ${total} signal${total === 1 ? "" : "s"} so far</small></div>
+    </section>
+    <section class="card"><div class="ch"><h2>Today's signals</h2><span>${sig.length} stock${sig.length === 1 ? "" : "s"}</span></div>
+      ${sig.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Part of the book</th><th>Signal day</th><th>Hold</th><th>Price</th><th>IBKR borrow</th></tr></thead><tbody>${sig.map((x) =>
+        `<tr><td class="s">${esc(x.symbol)}</td><td>${esc(nice(x.part))}</td><td class="num">${x.signal_date ? day(x.signal_date, dm) : "–"}</td><td class="num">${x.hold_days ?? "–"} days</td><td class="num">${x.price != null ? "$" + x.price : "–"}</td><td class="num">${x.borrow_fee_pct != null ? x.borrow_fee_pct + "% a year" : "–"}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">No signals. The runner only takes a research signal for the last close, or a pre-market list for today's session.</p>`}
+      <span class="note">Tested by the research loop at ${t.net_pct_per_trade != null ? pct(t.net_pct_per_trade) : "–"} a trade (${esc(t.source || "")}). The runner shorts in the first hour after the US open and covers at 3:45 PM New York on each part's last day. The tested rule has no stop; a hard stop sits at ${r.stop_pct}% above entry. Alpaca paper only lends easy-to-borrow shares, so many small caps are skipped. A real IBKR borrow fee above ${r.max_borrow}% a year is skipped too.</span></section>
+    <div class="cols">
+      <section class="card"><div class="ch"><h2>Open shorts</h2><span>${pos.length}</span></div>
+        ${pos.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Part</th><th>Shares</th><th>Short at</th><th>Hard stop</th><th>Covers</th></tr></thead><tbody>${pos.map((p) =>
+          `<tr><td class="s">${esc(p.symbol)}</td><td>${esc(nice(p.part))}</td><td class="num">${p.qty}</td><td class="num">$${p.entry}</td><td class="num">$${p.stop_price}</td><td class="num">${day(p.exit_date, dm)}</td></tr>`).join("")}</tbody></table></div>`
+          : `<p class="empty">No open shorts.</p>`}</section>
+      <section class="card"><div class="ch"><h2>What happened to each signal</h2><span>all days</span></div>${total ? whyBars(q.why) : `<p class="empty">Nothing yet.</p>`}</section>
+    </div>
+    <section class="card"><div class="ch"><h2>Closed shorts</h2><span>after IBKR fees and borrow</span></div>
+      ${tr.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Part</th><th>Short</th><th>Cover</th><th>Days</th><th>Reason</th><th>Borrow</th><th>Net</th></tr></thead><tbody>${tr.slice().reverse().map((x) =>
+        `<tr><td class="s">${esc(x.symbol)}</td><td>${esc(nice(x.part))}</td><td class="num">$${x.entry_price} <small class="muted">${day(x.entry_date, dm)}</small></td><td class="num">$${x.exit_price}</td><td class="num">${x.days_held}</td><td>${esc(x.exit_reason)}</td><td class="num">${money(x.borrow_usd)}</td><td class="num ${cls(x.net_usd)}">${money(x.net_usd, true)}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">No closed shorts yet. Holds are 3, 5 or 10 trading days.</p>`}</section>
+    <section class="card"><div class="ch"><h2>Decision log</h2><span>times New York</span></div>
+      ${(q.feed || []).length ? `<div class="tw"><table><thead><tr><th>When</th><th>What</th><th>Stock</th><th>Detail</th></tr></thead><tbody>${q.feed.slice().reverse().slice(0, 40).map((e) =>
+        `<tr><td class="num muted">${day(e.date, dm)} ${esc((e.time || "").slice(0, 5))}</td><td>${esc(what(e))}</td><td class="s">${esc(e.symbol || "–")}</td><td style="white-space:normal">${esc(detail(e))}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">Nothing yet. The first signals are acted on after the next US open.</p>`}</section>
+    ${d.squeeze ? `<section class="card"><div class="ch"><h2>Retired: squeeze shorts</h2><span>stopped 11 Dec 2026</span></div><span class="note">The squeeze paper sleeve was retired because it loses money on real IBKR borrow fees. Its rule still feeds the strategy switcher, and its records are kept.</span></section>` : ""}`;
+  }
+
+  // ---------- lab: research near misses followed forward, situations, book risk, simulated fills ----------
+  function lab(d) {
+    const s = d.research_signals, sit = d.situations, fs = d.fill_sim;
+    const nice = (x) => cap(String(x || "").replace(/_/g, " "));
+    const good = (b) => ["PROPOSE", "WATCH"].includes(b.verdict) || b.near_miss;
+    const badge = (b) => b.verdict === "PROPOSE" ? `<span class="up">Proposed</span>` : b.verdict === "WATCH" ? `<span class="botc">Watch</span>` : b.near_miss ? `<span class="warn">Near miss</span>` : `<span class="muted">${b.verdict ? "Failed" : "–"}</span>`;
+    let out = header("Research lab", "Near misses followed forward, the situations stocks are in and the book's exposure · records only", d);
+    if (!s && !sit) return out + `<div class="banner sample">No data yet. This page fills in after the next run.</div>`;
+    if (s) {
+      const c = s.counts, key = ui.lab === "all" ? "all" : "near";
+      const board = (s.board || []).filter((b) => key === "all" || good(b));
+      const fresh = (s.new || []).filter((x) => key === "all" || good(x));
+      const nGood = (s.board || []).filter(good).length;
+      out += `
+    <section class="kpis" aria-label="Research signals">
+      <div class="card kpi"><span class="lbl">New signals</span><b>${c["new signal"]}</b><small>at the ${day(s.signal_date, { day: "numeric", month: "short" })} close · ${s.ideas_with_new} ideas</small></div>
+      <div class="card kpi"><span class="lbl">From near misses</span><b>${s.has_verdict ? s.new_promising : "–"}</b><small>ideas that passed or nearly passed the tests</small></div>
+      <div class="card kpi"><span class="lbl">Open forward trades</span><b>${c.open}</b><small>across every tested idea</small></div>
+      <div class="card kpi"><span class="lbl">Closed, last 45 days</span><b>${c.closed + c["closed today"]}</b><small>${c["closed today"]} closed today</small></div>
+    </section>
+    <section class="card"><div class="ch"><h2>Forward scoreboard</h2><span>last 45 days · after fees</span></div>
+      <div class="chips" role="group" aria-label="Filter"><button class="chip" type="button" data-set="lab:near" aria-pressed="${key === "near"}">Near misses and proposals ${nGood}</button><button class="chip" type="button" data-set="lab:all" aria-pressed="${key === "all"}">Every tested idea ${(s.board || []).length}</button></div>
+      ${board.length ? `<div class="tw"><table><thead><tr><th>Idea</th><th>Size</th><th>Test result</th><th>New</th><th>Open</th><th>Closed</th><th>Won</th><th>Net a trade</th></tr></thead><tbody>${board.slice(0, 80).map((b) =>
+        `<tr><td class="s" style="white-space:normal">${esc(nice(b.family))}</td><td>${esc(b.tier || "")}</td><td>${badge(b)}</td><td class="num">${b.new || ""}</td><td class="num">${b.open || ""}</td><td class="num">${b.closed}</td><td class="num">${b.closed ? Math.round(b.wins / b.closed * 100) + "%" : "–"}</td><td class="num ${cls(b.net_pct)}">${b.net_pct != null ? pct(b.net_pct) : "–"}${b.closed && b.closed < 10 ? ` <small class="muted">few</small>` : ""}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">No idea in this group has forward trades yet.</p>`}
+      <span class="note">Each tested idea keeps producing signals on live data after its test. This is how those signals did, counted from the open after the signal to the idea's own exit. 45 days is short: under 10 closed trades says little. No idea here trades real money.</span></section>
+    <section class="card"><div class="ch"><h2>New signals at the last close</h2><span>${fresh.length} shown</span></div>
+      ${fresh.length ? `<div class="tw"><table><thead><tr><th>Stock</th><th>Side</th><th>Idea</th><th>Size</th><th>Close</th><th>Test result</th></tr></thead><tbody>${fresh.slice(0, 60).map((x) =>
+        `<tr><td class="s">${esc(x.sym)}</td><td>${x.side < 0 ? "Short" : "Long"}</td><td style="white-space:normal">${esc(nice(x.family))}</td><td>${esc(x.tier || "")}</td><td class="num">${x.price != null ? "$" + x.price : "–"}</td><td>${badge(x)}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="empty">None from this group at the last close.</p>`}</section>`;
+    }
+    if (sit) {
+      const ev = Object.entries(sit.by_event || {}), held = sit.held_in_play || [], books = Object.entries(sit.books || {}).filter(([, b]) => b.positions);
+      const BN = { forward_account: "Forward-test account", forward_all: "Every open forward position, 5% each", alpaca_paper: "Alpaca paper", ibkr_paper: "IBKR paper" };
+      out += `
+    <div class="cols">
+      <section class="card"><div class="ch"><h2>Situations today</h2><span>${sit.stocks} stocks · market ${esc((sit.cell || "unknown").replace(/\|/g, " · "))}</span></div>
+        ${ev.length ? whyBars(Object.fromEntries(ev.map(([k, v]) => [nice(k), v]))) : `<p class="empty">Nothing labelled yet today.</p>`}
+        <span class="note">Every stock the bots hold, set up or see moving gets one label: what kind of day it is having, why, how far and what the chart says. Backtests use the same labels.</span></section>
+      <section class="card"><div class="ch"><h2>Book exposure against the caps</h2><span>${sit.enforce ? "caps are on" : "measured only"}</span></div>
+        ${books.length ? `<div class="tw"><table><thead><tr><th>Book</th><th>Positions</th><th>Long</th><th>Short</th><th>Over a cap</th></tr></thead><tbody>${books.map(([k, b]) =>
+          `<tr><td style="white-space:normal">${esc(BN[k] || k)}</td><td class="num">${b.positions}</td><td class="num">${b.long}%</td><td class="num">${b.short}%</td><td style="white-space:normal">${b.breaches.length ? b.breaches.map((x) => `<span class="warn">${esc(nice(x.cap))}${x.group ? " " + esc(x.group) : ""} ${x.pct}% (cap ${x.limit}%)</span>`).join("<br>") : `<span class="up">No</span>`}</td></tr>`).join("")}</tbody></table></div>`
+          : `<p class="empty">No open positions.</p>`}
+        <span class="note">Stakes as a percent of each account. Nothing is blocked: the caps are measured until you switch them on.</span></section>
+    </div>
+    ${held.length ? `<section class="card"><div class="ch"><h2>Held or set up, and in play</h2><span>${held.length}</span></div>
+      <div class="tw"><table><thead><tr><th>Stock</th><th>Strategy</th><th>Situation</th><th>Cause</th><th>Move</th><th>Chart</th></tr></thead><tbody>${held.slice(0, 40).map((h) =>
+        `<tr><td class="s">${esc(h.sym)}</td><td style="white-space:normal">${esc(nice(h.strategy))}</td><td>${esc(nice(h.event))}</td><td>${esc(h.catalyst || "")}</td><td class="num">${esc(h.move || "–")}</td><td>${esc(h.tape || "–")}</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
+    }
+    if (fs) out += `
+    <section class="card"><div class="ch"><h2>Simulated fills on the recorded bid and ask</h2><span>last 45 days</span></div>
+      <p>${fs.orders} decisions, ${fs.with_quotes} in stocks the recorder was streaming, ${fs.filled} filled (${fs.fully_filled} in full) taking at most 10% of the displayed size.${fs.filled ? ` Median cost against the mid ${pct(fs.median_cost_vs_mid_pct, 3)}, median spread ${pct(fs.median_spread_pct, 3, false)}.` : ""}${fs.paper_kinder_by_pct != null ? ` The paper broker's fills were kinder by a median ${pct(fs.paper_kinder_by_pct, 3)}.` : ""}</p></section>`;
+    return out;
+  }
+
+  function squeezeShorts(d) {
     const q = d.squeeze;
     const sub = "Stocks that tripled in 10 days, shorted once the pop stalls · paper only on Alpaca";
     if (!q) return header("Squeeze shorts", sub, d) + `<div class="banner sample">No data yet. The first morning scan runs on the first bot run after the US open (about 2:31 PM UK).</div>`;
@@ -1635,7 +1732,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     $("#topbar").innerHTML = topbar(d);
     $("#tbtn").addEventListener("click", () => { const k = document.documentElement.dataset.theme === "terminal" ? "graphite" : "terminal"; window.setTheme(k); render(); });
     const tp = tape(d); $("#tape").innerHTML = tp; $("#tape").hidden = !tp;
-    const body = { overview, scanner, trades, switcher, shorts, ibkr, news, scoring, safety, server }[v](d);
+    const body = { overview, scanner, trades, switcher, shorts, lab, ibkr, news, scoring, safety, server }[v](d);
     const hs = d.overseer?.halt;
     const halt = hs?.halted ? `<div class="banner bad"><h2>New trades are switched off</h2><span>${esc(hs.reason || "No reason given")}. Switched off by ${esc(hs.by || "unknown")}${hs.at ? ", " + dhm(hs.at) : ""}. Open trades keep their stops and timed exits. <a href="#safety">Switch trading back on under Safety.</a></span></div>` : "";
     $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + halt + body;
