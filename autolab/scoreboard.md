@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 454 ideas and about 30,051 settings tested (292 ideas / 2446 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 458 ideas and about 30,067 settings tested (296 ideas / 2462 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -296,3 +296,7 @@ Project-wide count: 454 ideas and about 30,051 settings tested (292 ideas / 2446
 | post_exdiv_rebound_long | small | FAIL | 438 | -0.44% | - | nan | -0.36% | pass mark (+0.5%/trade net) |
 | short_into_rally_short | main | FAIL | 235 | +2.28% | +0.02% | 0.05 | +0.09% | too few out-of-sample trades |
 | short_into_rally_short | small | FAIL | 437 | +0.29% | - | nan | -0.10% | pass mark (+0.5%/trade net) |
+| daytime_reversal_long | main | FAIL | 583 | +0.00% | - | nan | -0.04% | pass mark (+0.5%/trade net) |
+| daytime_reversal_long | small | FAIL | 1007 | -0.73% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
+| daytime_reversal_short | main | FAIL | 579 | -0.87% | - | nan | -0.17% | pass mark (+0.5%/trade net) |
+| daytime_reversal_short | small | FAIL | 564 | -1.22% | - | nan | -0.96% | pass mark (+0.5%/trade net) |
