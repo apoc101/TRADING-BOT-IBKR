@@ -1581,6 +1581,56 @@ def s_pr_pump_fade(mkt, tier, jump):
     return pr & ~hard & (np.nan_to_num(day_ret(mkt)) >= jump) & tier_mask(mkt, tier)
 
 
+def _month_firsts(mkt):
+    mo = mkt.dates.to_period("M").to_numpy()
+    return np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+
+
+def s_amihud_illiquid(mkt, tier, k):
+    """Each month's first session: buy the k stocks in the tier with the highest Amihud illiquidity (average of
+    |daily return| / dollar volume over the last 63 sessions, known at the prior close) (Amihud 2002: investors
+    demand a premium for holding illiquid stocks)."""
+    def f():
+        dv = mkt.df["close"] * mkt.df["volume"]
+        il = (pd.DataFrame(np.abs(day_ret(mkt))) / dv.where(dv > 0).to_numpy()).rolling(63, min_periods=50).mean()
+        return il.shift(1).to_numpy("float32")
+    score = _memo(mkt, "amihud", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_price_delay(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest price delay over the last 252 sessions (share
+    of their link to the S&P 500 that shows up 1-4 days late: sum of |corr with lagged SPY| over |corr same day| +
+    that sum) (Hou and Moskowitz 2005: slow-to-react stocks earn a premium)."""
+    def f():
+        r = pd.DataFrame(day_ret(mkt))
+        spy = pd.Series(mkt.df["close"]["SPY"].pct_change().to_numpy())
+        firsts = _month_firsts(mkt)
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        for t in firsts:
+            if t < 260:
+                continue
+            w = r.iloc[t - 252:t]
+            m = spy.iloc[t - 252:t].to_numpy()
+            ok = w.notna().sum().to_numpy() >= 200
+            if not ok.any():
+                continue
+            W = w.loc[:, ok].to_numpy("float64")
+            def corr(x):
+                mm = np.where(np.isfinite(x)[:, None] & np.isfinite(W), x[:, None], np.nan)
+                ww = np.where(np.isfinite(mm), W, np.nan)
+                xm = mm - np.nanmean(mm, 0); wm = ww - np.nanmean(ww, 0)
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    return np.nansum(xm * wm, 0) / np.sqrt(np.nansum(xm ** 2, 0) * np.nansum(wm ** 2, 0))
+            c0 = np.abs(corr(m))
+            lag = sum(np.abs(corr(np.r_[np.full(j, np.nan), m[:-j]])) for j in range(1, 5))
+            with np.errstate(invalid="ignore", divide="ignore"):
+                out[t, ok] = lag / (c0 + lag)
+        return out
+    score = _memo(mkt, "price_delay", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -2944,6 +2994,18 @@ FAMILIES = [
            "risk: squeezes and borrow. Needs a margin account.",
            -1, {"jump": [0.30, 0.60], "hold": [3, 10], "stop": [None]},
            s_pr_pump_fade, ("jump",), added="2026-12-12"),
+    Family("amihud_illiquid_long", "Web research (Amihud 2002, 'Illiquidity and stock returns'). Each month buy the 10 "
+           "or 30 stocks in the tier with the highest illiquidity (average |daily return| per dollar traded over 3 "
+           "months); hold 20 or 40 days. Reason: holders of hard-to-trade stocks are paid a premium; the tier floor "
+           "keeps them tradeable at $500. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_amihud_illiquid, ("k",), added="2026-12-13"),
+    Family("price_delay_long", "Web research (Hou and Moskowitz 2005, 'Market Frictions, Price Delay, and the Cross-"
+           "Section of Expected Stock Returns'). Each month buy the 10 or 30 stocks whose link to the S&P 500 shows up "
+           "most with a 1-4 day lag (least attention); hold 20 or 40 days. Reason: neglected stocks absorb news slowly "
+           "and earn a premium. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_price_delay, ("k",), added="2026-12-13"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
