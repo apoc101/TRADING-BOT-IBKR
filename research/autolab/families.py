@@ -1654,6 +1654,39 @@ def s_short_into_rally(mkt, tier, run):
     return (np.nan_to_num(up) >= run) & (ab >= 0.15) & tier_mask(mkt, tier)
 
 
+def _tug_counts(mkt):
+    """[T, N] counts over the last 21 sessions (to the prior close) of days with a positive overnight return and a
+    negative open-to-close return ("pos"), and the reverse ("neg") (Akbas, Boehmer, Jiang and Koch 2022)."""
+    def f():
+        pc = np.vstack([np.full((1, mkt.N), np.nan), mkt.c[:-1]])
+        with np.errstate(invalid="ignore", divide="ignore"):
+            on = mkt.o / pc - 1
+            dy = mkt.c / mkt.o - 1
+        pos = pd.DataFrame(((on > 0.0005) & (dy < -0.0005)).astype("float32"))
+        neg = pd.DataFrame(((on < -0.0005) & (dy > 0.0005)).astype("float32"))
+        ok = pd.DataFrame(np.isfinite(on) & np.isfinite(dy)).astype("float32").rolling(21).sum()
+        return (pos.rolling(21).sum().where(ok >= 19).shift(1).to_numpy("float32"),
+                neg.rolling(21).sum().where(ok >= 19).shift(1).to_numpy("float32"))
+    return _memo(mkt, "tug", f)
+
+
+def s_daytime_reversal(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the most days in the past month of a positive overnight
+    return reversed during the day (Akbas et al. 2022: frequent positive daytime reversals mark stocks whose
+    day traders push against informed overnight buyers, and these earn higher returns the next month)."""
+    pos, neg = _tug_counts(mkt)
+    score = pos.astype("float64") - neg.astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_daytime_reversal_neg(mkt, tier, k):
+    """Each month's first session: short the k stocks with the most days of a negative overnight return reversed
+    upward during the day (the other side of Akbas et al. 2022: these earn lower returns the next month)."""
+    pos, neg = _tug_counts(mkt)
+    score = neg.astype("float64") - pos.astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3042,6 +3075,18 @@ FAMILIES = [
            "against rallies they judge overdone. Uses FINRA daily short volume. Needs a margin account.",
            -1, {"run": [0.20, 0.40], "hold": [5, 10], "stop": [None]},
            s_short_into_rally, ("run",), added="2026-12-13"),
+    Family("daytime_reversal_long", "Web research (Akbas, Boehmer, Jiang and Koch 2022, 'The Intraday Reversal "
+           "Effect: Overnight Returns, Daytime Reversals'). Each month buy the 10 or 30 stocks with the most days in the "
+           "past month where an overnight gain was reversed during the day (minus the opposite days); hold 20 or 40 "
+           "days. Reason: day traders lean against informed overnight buying and lose. Different measure from the "
+           "failed overnight momentum test (counts of reversal days, not return sums). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_daytime_reversal, ("k",), added="2026-12-13"),
+    Family("daytime_reversal_short", "Same paper, other side, stated before the run and counted as its own trial: each "
+           "month short the 10 or 30 stocks with the most days where an overnight loss was reversed upward during the "
+           "day; hold 20 or 40 days. Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_daytime_reversal_neg, ("k",), added="2026-12-13"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
