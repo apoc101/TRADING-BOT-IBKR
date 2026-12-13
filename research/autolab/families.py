@@ -1631,6 +1631,29 @@ def s_price_delay(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_post_exdiv_rebound(mkt, tier, yld):
+    """Today is an ex-dividend date with a dividend of `yld`+ of the prior raw close (from the raw/adjusted ratio step)
+    and the stock closed down on an adjusted basis: buy the next open (dividend-capture holders sell right after the
+    ex-date; that selling pressure fades within days)."""
+    d = _div_steps(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = mkt.rc / mkt.c
+        step = np.full_like(r, np.nan); step[1:] = r[1:] / r[:-1]
+    big = d & (np.nan_to_num(1 - step) >= yld)
+    return big & (np.nan_to_num(day_ret(mkt)) < 0) & tier_mask(mkt, tier)
+
+
+def s_short_into_rally(mkt, tier, run):
+    """Up `run`+ over 5 sessions and the off-exchange short-sale share of volume over those 5 days is 15+ points above
+    its own 60-day norm: short the next open (Diether, Lee and Werner 2009: short sellers lean against rallies and
+    their extra selling predicts the reversal)."""
+    r5, r60 = short_ratio_panel(mkt)
+    ab = np.nan_to_num((r5 - r60).astype("float64"))
+    c = mkt.c
+    up = np.full_like(c, np.nan); up[5:] = c[5:] / c[:-5] - 1
+    return (np.nan_to_num(up) >= run) & (ab >= 0.15) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3006,6 +3029,19 @@ FAMILIES = [
            "and earn a premium. Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_price_delay, ("k",), added="2026-12-13"),
+    Family("post_exdiv_rebound_long", "Market-structure research (dividend-capture selling after the ex-date; Hartzmark "
+           "and Solomon 2013 on dividend-driven price pressure). On an ex-dividend date with a dividend of 1% or 2%+ of the "
+           "price where the stock still closed down after adjusting for the dividend, buy the next open, hold 3 or 5 "
+           "days. Reason: capture traders dump the shares once the dividend is locked in and the price recovers. "
+           "Different event window from the failed pre-dividend test. Long-only.",
+           1, {"yld": [0.01, 0.02], "hold": [3, 5], "stop": [None]},
+           s_post_exdiv_rebound, ("yld",), added="2026-12-13"),
+    Family("short_into_rally_short", "Web research (Diether, Lee and Werner 2009, 'Short-Sale Strategies and Return "
+           "Predictability'). A stock up 20% or 40%+ in 5 sessions while the short-sale share of its volume runs 15+ "
+           "points above its 60-day norm: short the next open, hold 5 or 10 days. Reason: informed short sellers lean "
+           "against rallies they judge overdone. Uses FINRA daily short volume. Needs a margin account.",
+           -1, {"run": [0.20, 0.40], "hold": [5, 10], "stop": [None]},
+           s_short_into_rally, ("run",), added="2026-12-13"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
