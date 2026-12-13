@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 450 ideas and about 30,035 settings tested (288 ideas / 2430 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 454 ideas and about 30,051 settings tested (292 ideas / 2446 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -292,3 +292,7 @@ Project-wide count: 450 ideas and about 30,035 settings tested (288 ideas / 2430
 | amihud_illiquid_long | small | FAIL | 1416 | -3.54% | - | nan | -0.67% | pass mark (+0.5%/trade net) |
 | price_delay_long | main | FAIL | 486 | -0.16% | - | nan | -0.30% | pass mark (+0.5%/trade net) |
 | price_delay_long | small | FAIL | 1156 | -1.53% | - | nan | -0.56% | pass mark (+0.5%/trade net) |
+| post_exdiv_rebound_long | main | FAIL | 1472 | -0.12% | - | nan | -0.08% | pass mark (+0.5%/trade net) |
+| post_exdiv_rebound_long | small | FAIL | 438 | -0.44% | - | nan | -0.36% | pass mark (+0.5%/trade net) |
+| short_into_rally_short | main | FAIL | 235 | +2.28% | +0.02% | 0.05 | +0.09% | too few out-of-sample trades |
+| short_into_rally_short | small | FAIL | 437 | +0.29% | - | nan | -0.10% | pass mark (+0.5%/trade net) |
