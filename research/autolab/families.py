@@ -1489,6 +1489,204 @@ def s_dividend_initiation(mkt, tier):
     return d & hist & (prior == 0) & tier_mask(mkt, tier)
 
 
+def _bitcoin_ret(mkt):
+    """Daily return of a listed bitcoin fund: IBIT from its launch (Jan 2024), BITO before that (Oct 2021 on)."""
+    def f():
+        c = mkt.df["close"]
+        out = np.full(mkt.T, np.nan)
+        for sym in ("BITO", "IBIT"):
+            if sym in c.columns:
+                r = (c[sym] / c[sym].shift(1) - 1).to_numpy("float64")
+                ok = np.isfinite(r)
+                out[ok] = r[ok]
+        return out
+    return _memo(mkt, "btc_ret", f)
+
+
+def s_crypto_laggard(mkt, tier, jump):
+    """Bitcoin fund up `jump`+ today; a stock with a 60-session beta of 1+ and correlation 0.5+ to it (measured to
+    yesterday) rose less than half of beta x the fund's move: buy the next open (slow diffusion to linked stocks)."""
+    b = _bitcoin_ret(mkt)
+    r = day_ret(mkt)
+    R = pd.DataFrame(r)
+    B = pd.Series(b)
+    cov = R.rolling(60, min_periods=45).cov(B).shift(1).to_numpy("float64")
+    var = B.rolling(60, min_periods=45).var().shift(1).to_numpy("float64")
+    corr = R.rolling(60, min_periods=45).corr(B).shift(1).to_numpy("float64")
+    beta = cov / var[:, None]
+    trig = np.nan_to_num(b) >= jump
+    lag = np.nan_to_num(r, nan=9.0) < 0.5 * np.nan_to_num(beta) * np.nan_to_num(b)[:, None]
+    return trig[:, None] & (np.nan_to_num(beta) >= 1) & (np.nan_to_num(corr) >= 0.5) & lag & tier_mask(mkt, tier)
+
+
+def s_dividend_stop(mkt, tier, kind):
+    """A regular dividend payer (3+ ex-dividend steps in the year before) either skips: no step for 110 sessions
+    (kind "omit"), or cuts: today's ex-dividend amount is under half the previous one (kind "cut"). Short the next
+    open (Michaely, Thaler and Womack 1995: prices keep drifting down after omissions and cuts)."""
+    d = _div_steps(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = mkt.rc / mkt.c
+        step = np.full_like(r, np.nan); step[1:] = r[1:] / r[:-1]
+        prev_raw = np.vstack([np.full((1, mkt.N), np.nan), mkt.rc[:-1]])
+        amt = np.where(d, (1 - step) * prev_raw, np.nan)
+    T, N = d.shape
+    out = np.zeros((T, N), bool)
+    last_t = np.full(N, -1); last_amt = np.full(N, np.nan)
+    hist = [[] for _ in range(N)]
+    for t in range(T):
+        if kind == "omit":
+            due = (last_t >= 0) & (t - last_t == 110)
+            for n in np.flatnonzero(due):
+                if sum(1 for x in hist[n] if t - x <= 370) >= 3:
+                    out[t, n] = True
+        hit = np.flatnonzero(d[t])
+        for n in hit:
+            if kind == "cut" and last_t[n] >= 0 and t - last_t[n] <= 130 and np.isfinite(last_amt[n]) \
+                    and sum(1 for x in hist[n] if t - x <= 370) >= 3 and amt[t, n] < 0.5 * last_amt[n]:
+                out[t, n] = True
+            last_t[n] = t; last_amt[n] = amt[t, n]; hist[n].append(t)
+    return out & tier_mask(mkt, tier)
+
+
+def s_dividend_month(mkt, tier, lead):
+    """A regular quarterly payer (4+ ex-dividend steps in the last 300 sessions, last gap 55-70 sessions): `lead`
+    sessions before the next ex-date is expected (last ex-date + the last gap), buy the next open (Hartzmark and
+    Solomon 2013: stocks earn a premium in months they are expected to pay, as income buyers crowd in)."""
+    d = _div_steps(mkt)
+    T, N = d.shape
+    out = np.zeros((T, N), bool)
+    hist = [[] for _ in range(N)]
+    target = np.full(N, -1)
+    for t in range(T):
+        go = np.flatnonzero(target == t)
+        out[t, go] = True
+        for n in np.flatnonzero(d[t]):
+            hist[n].append(t)
+            h = [x for x in hist[n] if t - x <= 300]
+            hist[n] = h
+            target[n] = -1
+            if len(h) >= 4:
+                gap = h[-1] - h[-2]
+                if 55 <= gap <= 70:
+                    target[n] = t + gap - lead
+    return out & tier_mask(mkt, tier)
+
+
+def s_pr_pump_fade(mkt, tier, jump):
+    """A small stock closes `jump`+ up on a day its only 8-K news is a press-release item (7.01 Reg FD or 8.01 other
+    events; no results, deal, financing or officer items that day): short the next open (promotional releases
+    spike thin stocks and fade)."""
+    pr = filings_8k(mkt, r"7\.01|8\.01")
+    hard = filings_8k(mkt, r"1\.01|2\.0[1-4]|3\.0[1-3]|5\.0[1-3]")
+    return pr & ~hard & (np.nan_to_num(day_ret(mkt)) >= jump) & tier_mask(mkt, tier)
+
+
+def _month_firsts(mkt):
+    mo = mkt.dates.to_period("M").to_numpy()
+    return np.flatnonzero(np.r_[True, mo[1:] != mo[:-1]])
+
+
+def s_amihud_illiquid(mkt, tier, k):
+    """Each month's first session: buy the k stocks in the tier with the highest Amihud illiquidity (average of
+    |daily return| / dollar volume over the last 63 sessions, known at the prior close) (Amihud 2002: investors
+    demand a premium for holding illiquid stocks)."""
+    def f():
+        dv = mkt.df["close"] * mkt.df["volume"]
+        il = (pd.DataFrame(np.abs(day_ret(mkt))) / dv.where(dv > 0).to_numpy()).rolling(63, min_periods=50).mean()
+        return il.shift(1).to_numpy("float32")
+    score = _memo(mkt, "amihud", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_price_delay(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest price delay over the last 252 sessions (share
+    of their link to the S&P 500 that shows up 1-4 days late: sum of |corr with lagged SPY| over |corr same day| +
+    that sum) (Hou and Moskowitz 2005: slow-to-react stocks earn a premium)."""
+    def f():
+        r = pd.DataFrame(day_ret(mkt))
+        spy = pd.Series(mkt.df["close"]["SPY"].pct_change().to_numpy())
+        firsts = _month_firsts(mkt)
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        for t in firsts:
+            if t < 260:
+                continue
+            w = r.iloc[t - 252:t]
+            m = spy.iloc[t - 252:t].to_numpy()
+            ok = w.notna().sum().to_numpy() >= 200
+            if not ok.any():
+                continue
+            W = w.loc[:, ok].to_numpy("float64")
+            def corr(x):
+                mm = np.where(np.isfinite(x)[:, None] & np.isfinite(W), x[:, None], np.nan)
+                ww = np.where(np.isfinite(mm), W, np.nan)
+                xm = mm - np.nanmean(mm, 0); wm = ww - np.nanmean(ww, 0)
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    return np.nansum(xm * wm, 0) / np.sqrt(np.nansum(xm ** 2, 0) * np.nansum(wm ** 2, 0))
+            c0 = np.abs(corr(m))
+            lag = sum(np.abs(corr(np.r_[np.full(j, np.nan), m[:-j]])) for j in range(1, 5))
+            with np.errstate(invalid="ignore", divide="ignore"):
+                out[t, ok] = lag / (c0 + lag)
+        return out
+    score = _memo(mkt, "price_delay", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_post_exdiv_rebound(mkt, tier, yld):
+    """Today is an ex-dividend date with a dividend of `yld`+ of the prior raw close (from the raw/adjusted ratio step)
+    and the stock closed down on an adjusted basis: buy the next open (dividend-capture holders sell right after the
+    ex-date; that selling pressure fades within days)."""
+    d = _div_steps(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = mkt.rc / mkt.c
+        step = np.full_like(r, np.nan); step[1:] = r[1:] / r[:-1]
+    big = d & (np.nan_to_num(1 - step) >= yld)
+    return big & (np.nan_to_num(day_ret(mkt)) < 0) & tier_mask(mkt, tier)
+
+
+def s_short_into_rally(mkt, tier, run):
+    """Up `run`+ over 5 sessions and the off-exchange short-sale share of volume over those 5 days is 15+ points above
+    its own 60-day norm: short the next open (Diether, Lee and Werner 2009: short sellers lean against rallies and
+    their extra selling predicts the reversal)."""
+    r5, r60 = short_ratio_panel(mkt)
+    ab = np.nan_to_num((r5 - r60).astype("float64"))
+    c = mkt.c
+    up = np.full_like(c, np.nan); up[5:] = c[5:] / c[:-5] - 1
+    return (np.nan_to_num(up) >= run) & (ab >= 0.15) & tier_mask(mkt, tier)
+
+
+def _tug_counts(mkt):
+    """[T, N] counts over the last 21 sessions (to the prior close) of days with a positive overnight return and a
+    negative open-to-close return ("pos"), and the reverse ("neg") (Akbas, Boehmer, Jiang and Koch 2022)."""
+    def f():
+        pc = np.vstack([np.full((1, mkt.N), np.nan), mkt.c[:-1]])
+        with np.errstate(invalid="ignore", divide="ignore"):
+            on = mkt.o / pc - 1
+            dy = mkt.c / mkt.o - 1
+        pos = pd.DataFrame(((on > 0.0005) & (dy < -0.0005)).astype("float32"))
+        neg = pd.DataFrame(((on < -0.0005) & (dy > 0.0005)).astype("float32"))
+        ok = pd.DataFrame(np.isfinite(on) & np.isfinite(dy)).astype("float32").rolling(21).sum()
+        return (pos.rolling(21).sum().where(ok >= 19).shift(1).to_numpy("float32"),
+                neg.rolling(21).sum().where(ok >= 19).shift(1).to_numpy("float32"))
+    return _memo(mkt, "tug", f)
+
+
+def s_daytime_reversal(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the most days in the past month of a positive overnight
+    return reversed during the day (Akbas et al. 2022: frequent positive daytime reversals mark stocks whose
+    day traders push against informed overnight buyers, and these earn higher returns the next month)."""
+    pos, neg = _tug_counts(mkt)
+    score = pos.astype("float64") - neg.astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_daytime_reversal_neg(mkt, tier, k):
+    """Each month's first session: short the k stocks with the most days of a negative overnight return reversed
+    upward during the day (the other side of Akbas et al. 2022: these earn lower returns the next month)."""
+    pos, neg = _tug_counts(mkt)
+    score = neg.astype("float64") - pos.astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -1812,6 +2010,26 @@ def s_late_results(mkt, tier, late):
     is about 63): short the next open (late reports often hide trouble)."""
     since, cnt = _since_last_results(mkt)
     return (since == late) & (cnt >= 4) & tier_mask(mkt, tier)
+
+
+def s_friday_results_drift(mkt, tier, gap):
+    """A results 8-K (item 2.02) known by a Friday close (Thursday after-hours or Friday filings) and the stock closed
+    `gap`+ up on that Friday: buy Monday's open (DellaVigna and Pollet 2009: Friday news gets less attention, so a
+    smaller first reaction and more drift)."""
+    ev = filings_8k(mkt, r"2\.02")
+    fri = (mkt.dates.dayofweek == 4)
+    return ev & fri[:, None] & (np.nan_to_num(day_ret(mkt)) >= gap) & tier_mask(mkt, tier)
+
+
+def s_preannounce_drop(mkt, tier, drop):
+    """An out-of-cycle results 8-K (item 2.02 filed 15-45 sessions after the previous one, for companies with 4+
+    results filings: a pre-announcement or mid-quarter update) and the stock closed `drop`+ down that day: short
+    the next open (negative pre-announcements drift down; Soffer, Thiagarajan and Walther 2000)."""
+    ev = filings_8k(mkt, r"2\.02")
+    since, cnt = _since_last_results(mkt)
+    prev = np.vstack([np.full((1, mkt.N), np.inf, dtype="float32"), since[:-1]])
+    early = (prev >= 15) & (prev <= 45) & (cnt >= 5)
+    return ev & early & (np.nan_to_num(day_ret(mkt)) <= -drop) & tier_mask(mkt, tier)
 
 
 def s_issuer_tender(mkt, tier):
@@ -2792,6 +3010,83 @@ FAMILIES = [
            "and buying build into reports; risk: the date estimate is rough. Long-only.",
            1, {"lead": [5, 10], "hold": [5, 10], "stop": [None]},
            s_earnings_premium, ("lead",), added="2026-12-09"),
+    Family("friday_results_drift_long", "Web research (DellaVigna and Pollet 2009, 'Investor Inattention and Friday "
+           "Earnings Announcements'). Results 8-K (item 2.02) known by a Friday close and the stock closed 5% or 10%+ up "
+           "that Friday: buy Monday's open, hold 20 or 40 days. Reason: Friday news gets less attention, so the first "
+           "reaction is smaller and more of the move comes later. Differs from the failed earnings-drift tests by "
+           "using only low-attention days. Long-only.",
+           1, {"gap": [0.05, 0.10], "hold": [20, 40], "stop": [None]},
+           s_friday_results_drift, ("gap",), added="2026-12-12"),
+    Family("preannounce_drop_short", "Academic research (Soffer, Thiagarajan and Walther 2000; Kasznik and Lev 1995 on "
+           "pre-announcements). An out-of-cycle results 8-K (item 2.02 filed 15-45 sessions after the previous one, 5+ "
+           "results filings so far) and the stock closed 5% or 10%+ down that day: short the next open, hold 10 or 20 "
+           "days. Reason: companies warn early only when the news is bad and lasting, and the market under-reacts. "
+           "Needs a margin account.",
+           -1, {"drop": [0.05, 0.10], "hold": [10, 20], "stop": [None]},
+           s_preannounce_drop, ("drop",), added="2026-12-12"),
+    Family("crypto_laggard_long", "Lead-lag research (Hou 2007; Cohen and Frazzini 2008: news spreads slowly to "
+           "linked stocks). On a day a listed bitcoin fund (BITO, then IBIT) rises 6% or 10%+, buy the next open in "
+           "stocks with a 60-session beta of 1+ and correlation 0.5+ to it that rose less than half of beta x the "
+           "fund's move; hold 3 or 5 days. Reason: crypto-linked stocks (miners, treasuries, exchanges) catch up with "
+           "bitcoin; risk: few trigger days since late 2021. Long-only.",
+           1, {"jump": [0.06, 0.10], "hold": [3, 5], "stop": [None]},
+           s_crypto_laggard, ("jump",), added="2026-12-12"),
+    Family("dividend_stop_short", "Web research (Michaely, Thaler and Womack 1995, dividend omissions; the project's "
+           "initiation test failed, this is the opposite event with a much bigger published drift). A payer with 3+ "
+           "ex-dividend dates in the year before skips one (none for 110 sessions) or halves it (ex-dividend amount under "
+           "half the last): short the next open, hold 20 or 60 days. Reason: stopping a dividend reveals cash trouble "
+           "the market prices in slowly. Needs a margin account.",
+           -1, {"kind": ["omit", "cut"], "hold": [20, 60], "stop": [None]},
+           s_dividend_stop, ("kind",), added="2026-12-12"),
+    Family("dividend_month_long", "Web research (Hartzmark and Solomon 2013, 'The Dividend Month Premium'). A regular "
+           "quarterly payer (4+ ex-dividend dates in 300 sessions, last gap 55-70): buy 5 or 15 sessions before the next "
+           "ex-date is expected, hold 10 or 20 days. Reason: dividend-seeking buyers crowd in before predictable "
+           "payouts (price pressure). Different event from the failed dividend initiation and omission tests. Long-only.",
+           1, {"lead": [5, 15], "hold": [10, 20], "stop": [None]},
+           s_dividend_month, ("lead",), added="2026-12-12"),
+    Family("pr_pump_fade_short", "Market-structure idea (promotional press releases in thin stocks). A stock closes 30% "
+           "or 60%+ up on a day its only 8-K is a press-release item (7.01 or 8.01; no results, deal, financing or "
+           "officer change): short the next open, hold 3 or 10 days. Reason: soft-news spikes have no lasting value; "
+           "risk: squeezes and borrow. Needs a margin account.",
+           -1, {"jump": [0.30, 0.60], "hold": [3, 10], "stop": [None]},
+           s_pr_pump_fade, ("jump",), added="2026-12-12"),
+    Family("amihud_illiquid_long", "Web research (Amihud 2002, 'Illiquidity and stock returns'). Each month buy the 10 "
+           "or 30 stocks in the tier with the highest illiquidity (average |daily return| per dollar traded over 3 "
+           "months); hold 20 or 40 days. Reason: holders of hard-to-trade stocks are paid a premium; the tier floor "
+           "keeps them tradeable at $500. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_amihud_illiquid, ("k",), added="2026-12-13"),
+    Family("price_delay_long", "Web research (Hou and Moskowitz 2005, 'Market Frictions, Price Delay, and the Cross-"
+           "Section of Expected Stock Returns'). Each month buy the 10 or 30 stocks whose link to the S&P 500 shows up "
+           "most with a 1-4 day lag (least attention); hold 20 or 40 days. Reason: neglected stocks absorb news slowly "
+           "and earn a premium. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_price_delay, ("k",), added="2026-12-13"),
+    Family("post_exdiv_rebound_long", "Market-structure research (dividend-capture selling after the ex-date; Hartzmark "
+           "and Solomon 2013 on dividend-driven price pressure). On an ex-dividend date with a dividend of 1% or 2%+ of the "
+           "price where the stock still closed down after adjusting for the dividend, buy the next open, hold 3 or 5 "
+           "days. Reason: capture traders dump the shares once the dividend is locked in and the price recovers. "
+           "Different event window from the failed pre-dividend test. Long-only.",
+           1, {"yld": [0.01, 0.02], "hold": [3, 5], "stop": [None]},
+           s_post_exdiv_rebound, ("yld",), added="2026-12-13"),
+    Family("short_into_rally_short", "Web research (Diether, Lee and Werner 2009, 'Short-Sale Strategies and Return "
+           "Predictability'). A stock up 20% or 40%+ in 5 sessions while the short-sale share of its volume runs 15+ "
+           "points above its 60-day norm: short the next open, hold 5 or 10 days. Reason: informed short sellers lean "
+           "against rallies they judge overdone. Uses FINRA daily short volume. Needs a margin account.",
+           -1, {"run": [0.20, 0.40], "hold": [5, 10], "stop": [None]},
+           s_short_into_rally, ("run",), added="2026-12-13"),
+    Family("daytime_reversal_long", "Web research (Akbas, Boehmer, Jiang and Koch 2022, 'The Intraday Reversal "
+           "Effect: Overnight Returns, Daytime Reversals'). Each month buy the 10 or 30 stocks with the most days in the "
+           "past month where an overnight gain was reversed during the day (minus the opposite days); hold 20 or 40 "
+           "days. Reason: day traders lean against informed overnight buying and lose. Different measure from the "
+           "failed overnight momentum test (counts of reversal days, not return sums). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_daytime_reversal, ("k",), added="2026-12-13"),
+    Family("daytime_reversal_short", "Same paper, other side, stated before the run and counted as its own trial: each "
+           "month short the 10 or 30 stocks with the most days where an overnight loss was reversed upward during the "
+           "day; hold 20 or 40 days. Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_daytime_reversal_neg, ("k",), added="2026-12-13"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "

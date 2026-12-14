@@ -564,3 +564,58 @@ def test_status_carries_server_page_detail(tmp_path):
     q = st["quiet"]
     # whole minutes since the start: two empty ones in the middle and the last finished one
     assert q["missing"] == 3 and [g["minutes"] for g in q["gaps"]] == [2, 1] and q["minutes"] == 6
+
+
+class DiskS3:
+    """An R2 stand-in that keeps real copies, so a restore can be tested end to end."""
+    def __init__(self, store):
+        self.store = store
+
+    def _p(self, key):
+        return self.store / key
+
+    def head_object(self, Bucket, Key):
+        if not self._p(Key).exists():
+            raise KeyError(Key)
+        return {"ContentLength": self._p(Key).stat().st_size}
+
+    def upload_file(self, path, bucket, key):
+        import shutil
+        self._p(key).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(path, self._p(key))
+
+    def download_file(self, bucket, key, path):
+        import shutil
+        shutil.copy(self._p(key), path)
+
+    def list_objects_v2(self, Bucket, Prefix, Delimiter=None, ContinuationToken=None):
+        files = sorted(f.relative_to(self.store).as_posix() for f in self.store.rglob("*") if f.is_file())
+        files = [k for k in files if k.startswith(Prefix)]
+        if Delimiter:
+            return {"CommonPrefixes": [{"Prefix": p} for p in sorted({Prefix + k[len(Prefix):].split("/")[0] + "/" for k in files})]}
+        return {"Contents": [{"Key": k, "Size": self._p(k).stat().st_size} for k in files]}
+
+
+def test_restore_test_proves_a_backup_is_usable(tmp_path):
+    import json
+    root, s3 = tmp_path / "of", DiskS3(tmp_path / "r2")
+    for day in ("2026-11-01", "2026-12-07"):
+        st = Store(root, day)
+        st.event(1, None, "session_start")
+        for k in range(50):
+            st.add("l1", (1_000_000_000 * (k + 1), "ABC", 9.99, 500.0, 10.01, 300.0, 10.0, 100.0, 1e5 + k, 10.0, 10.0, 9.5, 0.0, 1e6, 1))
+        st.flush()
+    rep = backup.run(root, "2026-12-08", retention_days=21, s3=s3, bucket="b", analyse_days=False)
+    assert not (root / "2026-11-01").exists()                       # pruned: R2 holds the only copy
+    r = json.loads((root / "restore_test.json").read_text())
+    assert rep["restore_test"]["ok"] and r["ok"] and r["day"] == "2026-11-01" and r["only_copy"] and r["problems"] == []
+    assert r["rows"]["l1"] == 50 and r["files"] >= 2 and r["features_rows"] > 0 and r["matches_local"] is None
+    assert not list(root.glob(".restore-*")) and (tmp_path / "r2" / "orderflow" / "2026-11-01").exists()
+    assert not backup.restore_due(root, "2026-12-20") and backup.restore_due(root, "2026-12-08", every=0)
+    assert "restore_test" not in backup.run(root, "2026-12-09", s3=s3, bucket="b", analyse_days=False)
+    # a day still on the server is compared byte for byte; a damaged object is caught and re-tested the next night
+    assert backup.restore_test(root, s3, "b", "2026-12-09", day="2026-12-07")["matches_local"] is True
+    (tmp_path / "r2" / "orderflow" / "2026-12-07" / "l1.parquet").write_bytes(b"broken")
+    bad = backup.restore_test(root, s3, "b", "2026-12-09", day="2026-12-07")
+    assert not bad["ok"] and any("unreadable" in p for p in bad["problems"]) and len(bad["history"]) == 3
+    assert backup.restore_due(root, "2026-12-10") and not backup.restore_due(root, "2026-12-09")

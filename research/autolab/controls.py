@@ -368,6 +368,15 @@ def run_family(mkt: Market, fam, tier: str, mask: np.ndarray, today: str) -> dic
             res["recorded_spread_coverage"] = float(cov / len(oos))
     except Exception as e:
         res["recorded_spread_error"] = str(e)
+    if getattr(fam, "side", 1) < 0 and {"ti", "ni"} <= set(oos.columns):   # report only (data upgrade, 12 Dec)
+        try:
+            import refdata
+            flag = refdata.ssr(mkt)[oos["ti"].to_numpy() + 1, oos["ni"].to_numpy()]
+            res["ssr_entry_share"] = float(flag.mean())
+            if (~flag).any():
+                res["oos_net_no_ssr"] = float(oos["net"].to_numpy()[~flag].mean())
+        except Exception as e:
+            res["ssr_error"] = str(e)
     a5 = account_sim(oos, slots=20)
     res["account_5pct"] = a5
     g["worst_fall"] = a5["worst_fall"] >= PASS["worst_fall_5pct"]

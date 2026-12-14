@@ -255,6 +255,13 @@ a[data-tk] { color: inherit; text-decoration: underline dotted; text-underline-o
 #tkchart .tip b { font-family: var(--f-num); }
 #tkchart .lg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); }
 #tkchart .lg i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.score td:first-child { white-space: normal; min-width: 170px; } .score td.what { white-space: normal; color: var(--ink-2); min-width: 240px; }
+.score .st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+.score .st i { width: 10px; height: 10px; border-radius: 50%; flex: none; } .score .st.ok i { background: var(--up); } .score .st.bad i { background: var(--down); } .score .st.warn i { background: var(--warn); border-radius: 2px; } .score .st.idle i { background: var(--ink-3); opacity: .6; }
+.score tr.grp td { padding-top: 16px; font-size: var(--lbl-size); letter-spacing: var(--lbl-ls); text-transform: var(--lbl-tt); color: var(--ink-3); font-weight: 600; border-bottom: var(--bw) solid var(--line); }
+.days { display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 6px; } @media (max-width: 900px) { .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.days div { border: var(--bw) solid var(--line); border-radius: 8px; padding: 6px 4px; text-align: center; font: 11px var(--f-num); color: var(--ink-3); }
+.days div b { display: block; font-size: 14px; color: var(--ink); } .days div.ok { border-color: var(--up-line); background: var(--up-bg); } .days div.bad { border-color: var(--down-line); background: var(--down-bg); } .days div.na { opacity: .45; }
 .sit td .meter { width: 90px; display: inline-block; vertical-align: middle; margin-right: 6px; } .sit td .meter i { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-pill); }
 @media (max-width: 560px) { #tkpanel .tkfacts > div { grid-template-columns: 1fr; gap: 2px; } }
 .hist { display: flex; flex-direction: column; margin-top: .5rem; }
@@ -385,12 +392,13 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     shorts: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>',
     news: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>',
     ibkr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0"/></svg>',
+    health: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>',
     server: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>',
     lab: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
     safety: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
   };
-  const VIEWS = [["overview", "Overview", "Home"], ["ibkr", "IBKR paper", "IBKR"], ["switcher", "Strategy switcher", "Switcher"], ["scanner", "Scanner", "Scanner"], ["shorts", "Shorts", "Shorts"], ["lab", "Research lab", "Lab"], ["news", "News", "News"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"], ["server", "Server", "Server"]];
-  const GROUPS = [["Desk", ["overview", "ibkr", "switcher"]], ["Markets", ["scanner", "shorts", "news"]], ["Research", ["lab", "trades", "scoring"]], ["Control", ["safety", "server"]]];
+  const VIEWS = [["overview", "Overview", "Home"], ["ibkr", "IBKR paper", "IBKR"], ["switcher", "Strategy switcher", "Switcher"], ["scanner", "Scanner", "Scanner"], ["shorts", "Shorts", "Shorts"], ["lab", "Research lab", "Lab"], ["news", "News", "News"], ["trades", "Performance", "Trades"], ["scoring", "Scoring", "Scoring"], ["safety", "Safety", "Safety"], ["server", "Server", "Server"], ["health", "Health", "Health"]];
+  const GROUPS = [["Desk", ["overview", "ibkr", "switcher"]], ["Markets", ["scanner", "shorts", "news"]], ["Research", ["lab", "trades", "scoring"]], ["Control", ["safety", "server", "health"]]];
   const groupOf = (k) => (GROUPS.find(([, ks]) => ks.includes(k)) || ["Desk"])[0];
   let swq = null;      // live prices for the switcher account's positions: {at, prices: {SYM: {p, t}}} from /api/quotes
   let data = null, ib = null, ibErr = null, srv = null, hist = null, histAt = 0, ui = { scan: "all", live: "live", more: "", hist: "reclaim70", why: "today", sq: "watch", nw: "all", lab: "near", swb: "account", swp: "on", sct: "switcher", sgt: "switcher", hp: "week", hf: "all", hm: "", nt: "" };
@@ -414,14 +422,14 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   }
   // IBKR paper live view: pushed by the server's watcher within ~10 s of any order, fill or decision (docs/ibkr.md).
   async function loadIbkr() {
-    if (window.DASH_DATA) { ib = window.DASH_DATA.ibkr_live || null; srv = window.DASH_DATA.server_extra || null; if (["ibkr", "overview", "server"].includes(view()) && data) render(); return; }
+    if (window.DASH_DATA) { ib = window.DASH_DATA.ibkr_live || null; srv = window.DASH_DATA.server_extra || null; if (["ibkr", "overview", "server", "health"].includes(view()) && data) render(); return; }
     try {
       const r = await fetch("api/ibkr", { credentials: "same-origin", cache: "no-store" });
       if (r.status === 401) return showLogin();
       ib = r.status === 404 ? null : r.ok ? await r.json() : ib; ibErr = r.ok || r.status === 404 ? null : "HTTP " + r.status;
-      if (view() === "server") { const x = await fetch("api/server", { credentials: "same-origin", cache: "no-store" }); if (x.ok) srv = await x.json(); }
+      if (["server", "health"].includes(view())) { const x = await fetch("api/server", { credentials: "same-origin", cache: "no-store" }); if (x.ok) srv = await x.json(); }
     } catch (e) { ibErr = e.message; }
-    if (["ibkr", "overview", "server"].includes(view()) && data) render();
+    if (["ibkr", "overview", "server", "health"].includes(view()) && data) render();
   }
   // Tracking history for the Server and News pages: changes once a night, so one load every 10 minutes is plenty.
   async function loadHistory() {
@@ -1356,6 +1364,90 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   }
 
 
+  // ---------- Health page (James, 12 Dec 2026): one line per feed and job, green or red, with what it reads now ----------
+  const ALERT_TXT = { server_silent: "Server silent", recorder_down: "Recorder down", recorder_thin: "Recorder thin", recorder_few_names: "Recorder few names", competing_session: "IBKR login clash",
+                      pass_stale: "15-minute pass stopped", pass_failing: "15-minute pass failing", postday_missing: "Post-day analysis missing", postday_failing: "Post-day analysis failing",
+                      actions_minutes: "GitHub minutes nearly used", backup_restore_failed: "Backup restore test failed" };
+  function healthPage(d) {
+    const n = (v) => v == null ? "–" : Number(v).toLocaleString("en-GB");
+    const sub = "Every feed and job the bots depend on, checked against what it should be doing right now · updates every minute";
+    const now = Date.now(), r = ib?.recorder || null, sv = ib?.server || {}, sy = sv.sync || {}, x = sv.recorder || {};
+    const minsAgo = (iso) => iso ? Math.round((now - new Date(iso)) / 60000) : null;
+    const ago = (m) => m == null ? "never" : m < 2 ? "just now" : m < 90 ? m + " min ago" : m < 2880 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago";
+    const NYp = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false, weekday: "short", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(now)).map((q) => [q.type, q.value]));
+    const nyMin = (Number(NYp.hour) % 24) * 60 + Number(NYp.minute), wk = !["Sat", "Sun"].includes(NYp.weekday);
+    const open = marketOpen(d), recHours = wk && nyMin >= 250 && nyMin < 1200, rth = wk && nyMin >= 580 && nyMin < 960;
+    const rows = [], add = (grp, name, st, read, what) => rows.push({ grp, name, st, read, what });
+    // --- trading server
+    const sAge = ib ? minsAgo(ib.at) : null, sLim = rth && ib?.us_hours ? 14 : recHours ? 20 : 90;
+    add("Trading server", "Server reporting", sAge == null ? "bad" : sAge > sLim ? "bad" : "ok", sAge == null ? "nothing received" : "last report " + ago(sAge), `The server reports every 3 minutes in US hours and at least every 30 minutes otherwise. Alert after ${rth ? 15 : sLim} minutes of silence.`);
+    add("Trading server", "IB Gateway", sy.gateway_api == null ? "idle" : sy.gateway_api === "up" ? "ok" : (nyMin >= 1420 || nyMin < 75) ? "warn" : "bad", sy.gateway_api == null ? "no reading" : sy.gateway_api === "up" ? "answering" : `down ${sy.gateway_down_min ?? "?"} min`, "The connection to IBKR. It is expected to be down for a while around midnight New York for IBKR's nightly reset; the server restarts it after 20 minutes at other times.");
+    const svc = Object.entries(sy.services || {}).filter(([k]) => !/backfill$/.test(k)), svcBad = svc.filter(([, v]) => v !== "active");
+    add("Trading server", "Services", !svc.length ? "idle" : svcBad.length ? "bad" : "ok", !svc.length ? "no reading" : svcBad.length ? svcBad.map(([k, v]) => `${k.replace("tradebot-", "")} ${v}`).join(", ") : `${svc.length} of ${svc.length} running`, "Gateway, recorder, watcher and the timers for the passes, backups and deploys.");
+    add("Trading server", "Disk space", sy.disk_free_gb == null ? "idle" : sy.disk_free_gb < 10 ? "bad" : sy.disk_free_gb < 20 ? "warn" : "ok", sy.disk_free_gb == null ? "no reading" : sy.disk_free_gb + " GB free", "Recordings are pruned after 21 days once they are safely in the backup. Red under 10 GB.");
+    // --- recorder
+    if (!r) add("Order-flow recorder", "Recorder", "idle", "no reading", "Arrives with the server's report.");
+    else {
+      const rpm = x.l1_rows_per_min ?? r.l1_rows_per_min, recOn = r.state === "recording" && r.connected !== false;
+      add("Order-flow recorder", "Recording", !recHours ? "idle" : r.competing_session ? "bad" : recOn && (r.last_tick_age_s ?? 0) <= 900 ? "ok" : "bad", !recHours ? "outside recording hours" : r.competing_session ? "data taken by another IBKR login" : recOn ? `recording · last tick ${r.last_tick_age_s ?? "?"} s ago` : `not recording (${esc(r.state || "?")})`, "Records 9:00 AM to 1:00 AM UK on US trading days. Red if it stops, loses the connection, or an IBKR login elsewhere takes the data.");
+      add("Order-flow recorder", "Quote rows a minute", !rth || rpm == null ? "idle" : rpm < 100 ? "bad" : rpm < 400 ? "warn" : "ok", rpm == null ? "no reading" : n(Math.round(rpm)) + " a minute" + (rth ? "" : " · judged in regular hours only"), "Hundreds to thousands is normal in regular hours. Under 100 means a hole in today's recording.");
+      const refused = typeof r.line_refused === "number" ? r.line_refused : (r.line_refused || []).length;
+      add("Order-flow recorder", "Stocks streaming", !rth ? "idle" : (r.streaming ?? 0) < 60 || refused > 15 ? "bad" : "ok", `${r.streaming ?? "–"} names · ${(r.hot || []).length} with Level 2${refused ? " · " + refused + " refused" : ""}`, "About 68 names fit IBKR's data lines alongside 3 Level 2 books. Red under 60 in regular hours.");
+      const q = x.quiet;
+      add("Order-flow recorder", "Holes in today's recording", !q || !q.minutes ? "idle" : q.missing > 10 ? "bad" : q.missing > 0 ? "warn" : "ok", !q || !q.minutes ? "no session yet" : `${q.missing} of ${q.minutes} minutes missing`, "Minutes inside the session with no quotes at all. Each hole is listed on the Server page.");
+    }
+    // --- backups
+    const bk = sv.backup, rt = sv.restore;
+    add("Backups", "Nightly backup to Cloudflare R2", !bk ? "idle" : !bk.r2 || (bk.unverified || []).length ? "bad" : "ok", !bk ? "no reading yet" : !bk.r2 ? "R2 not configured" : (bk.unverified || []).length ? `${bk.unverified.length} day(s) not verified` : `through ${day(bk.today, { day: "numeric", month: "short" })} · ${bk.days} days checked`, "Runs 1:30 AM UK. Every file is checked against the size R2 reports before any local copy is pruned.");
+    const rtAge = rt?.at ? Math.round((now - new Date(rt.at + "T12:00:00Z")) / 864e5) : null;
+    add("Backups", "Restore test", !rt ? "idle" : !rt.ok ? "bad" : rtAge > 40 ? "warn" : "ok", !rt ? "first test runs with the next nightly backup" : rt.ok ? `passed ${day(rt.at, { day: "numeric", month: "short" })} on ${day(rt.day, { day: "numeric", month: "short" })} · ${rt.files} files, ${((rt.bytes || 0) / 1e6).toFixed(1)} MB${rt.only_copy ? " · R2 held the only copy" : rt.matches_local ? " · identical to the server's copy" : ""}` : `FAILED ${day(rt.at, { day: "numeric", month: "short" })}: ${esc((rt.problems || []).slice(0, 2).join("; "))}`, "Every 4 weeks one whole day is pulled back from R2, every file opened and counted, and the 1-minute features rebuilt from it. A failure is retried the next night.");
+    // --- market data and feeds
+    const gAge = minsAgo(d.generated_at);
+    add("Data feeds", "Price data (Alpaca desk data)", !open ? "idle" : gAge > 25 ? "bad" : "ok", `updated ${ago(gAge)}${open ? "" : " · market closed"}`, "The 15-minute pass rebuilds prices, scores and the desk pages. Red when more than 25 minutes old while the US market is open.");
+    const nw = d.news, nAge = nw ? minsAgo(nw.fetched_at) : null, nBad = nw && (nw.error || nw.feed?.ok === false || nw.health?.ok === false), coll = (nw?.health?.collectors || []).filter((c) => !["ok", "idle"].includes(c.status));
+    add("Data feeds", "News crawler", !nw ? "idle" : nBad ? "bad" : open && nAge > 40 ? "warn" : "ok", !nw ? "not connected" : nw.error ? esc(nw.error) : `fetched ${ago(nAge)}${coll.length ? " · failing: " + esc(coll.map((c) => c.name).join(", ")) : ` · ${(nw.health?.collectors || []).length} collectors fine`}${(nw.health?.reasons || []).length ? " · " + esc(nw.health.reasons.join("; ")) : ""}`, "The crawler's own health report, read on every pass: its collectors, and whether the feed answered.");
+    const sw = d.switcher || {}, bAge = sw.borrow_live_as_of ? minsAgo(sw.borrow_live_as_of) : null, bDay = sw.borrow_as_of ? Math.round((now - new Date(sw.borrow_as_of + "T21:00:00Z")) / 864e5) : null;
+    add("Data feeds", "Borrow fees (hourly, via crawler)", bAge == null ? "idle" : bAge > (open ? 150 : 4500) ? "bad" : "ok", bAge == null ? "no reading" : "as of " + dhm(sw.borrow_live_as_of) + " UK", "IBKR's shortable list with fees and shares, pulled hourly by the crawler. The switcher skips a short it cannot price. Red when over 2.5 hours old in market hours.");
+    add("Data feeds", "Borrow fees (nightly IBKR file)", bDay == null ? "idle" : bDay > 4 ? "bad" : "ok", bDay == null ? "no reading" : "file of " + day(sw.borrow_as_of, { day: "numeric", month: "short" }), "The fallback when the hourly feed is down. Red when more than 4 days old.");
+    const rs = d.research;
+    if (rs) add("Data feeds", "Research loop output", rs.stale ? "warn" : "ok", `updated ${esc(String(rs.updated || "–"))}`, "The research loop's latest published results, which the switcher's conditions come from.");
+    // --- jobs
+    const jb = (k, label, what, lim) => { const j = (srv?.jobs || {})[k]; if (!j) return add("Jobs", label, "idle", "server has not reported this job (GitHub runs it)", what);
+      const a = minsAgo(j.finished_at), stale = lim(a); add("Jobs", label, j.ran && j.outcome && !["success", "ok"].includes(j.outcome) ? "bad" : stale && j.mode === "primary" ? "bad" : stale ? "idle" : "ok", `${esc(j.mode || "?")} mode · ${j.ran ? esc(j.outcome || "ran") : "checked in"} ${ago(a)}`, what); };
+    jb("pass", "15-minute pass on the server", "Reports after every run in market hours. Red after 35 minutes of silence while the server is the one running it; GitHub then covers the missed slots.", (a) => open && a > 35);
+    jb("postday", "Post-day analysis on the server", "Runs 9:20 PM UK after each session. Red if it has not reported by 11 PM UK.", (a) => wk && nyMin >= 1080 && a > 180);
+    const ov = d.overseer;
+    add("Jobs", "Overseer", !ov ? "idle" : ov.status === "ok" ? "ok" : "bad", !ov ? "no check yet" : `${esc(ov.status || "?")} · checked ${ov.checked_at ? dhm(ov.checked_at) + " UK" : "–"}${(ov.findings || []).length ? " · " + ov.findings.length + " finding(s)" : ""}`, "Checks the broker against the bots' records, stops, the daily loss limit and missed runs. Detail on the Safety page.");
+    // --- GitHub
+    const gh = srv?.github, lim = gh?.limit || 2000, dom = new Date(now).getUTCDate(), dim = new Date(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth() + 1, 0)).getUTCDate();
+    const proj = gh?.minutes != null ? Math.round(gh.minutes / Math.max(dom - 0.5, 0.5) * dim) : null;
+    add("GitHub", "Actions minutes this month", !gh ? "idle" : gh.minutes == null ? "idle" : gh.minutes >= 0.9 * lim ? "bad" : proj > lim ? "warn" : "ok",
+      !gh ? "no reading yet" : gh.minutes == null ? `not readable (${esc(gh.error || "no access")})${gh.runs != null ? ` · ${n(gh.runs)} runs in this repository this month` : ""}` : `<span class="meter" style="width:110px;display:inline-block;vertical-align:middle;margin-right:8px"><i style="display:block;height:100%;width:${Math.min(100, 100 * gh.minutes / lim)}%;background:var(--${gh.minutes >= 0.9 * lim ? "down" : proj > lim ? "warn" : "up"})"></i></span>${n(gh.minutes)} of ${n(lim)} · on course for ${n(proj)} by month end`,
+      gh && gh.minutes == null ? "GitHub only gives the account's minutes to a token with the \"Plan: read\" account permission. Add it to the dashboard's GitHub token and this fills in within the hour." : "Free minutes across the whole account, read hourly from GitHub's billing figures. Amber when the month is on course to pass the limit, red at 90%. When they run out, every workflow stops until the 1st.");
+    const cnt = (st) => rows.filter((q) => q.st === st).length, bad = cnt("bad"), warn = cnt("warn");
+    const alerts = Object.entries(srv?.alerts || {}).filter(([, a]) => a.issued);
+    const stTxt = { ok: "Fine", bad: "Problem", warn: "Watch", idle: "Not due" };
+    let last = "";
+    const body = rows.map((q) => `${q.grp !== last ? ((last = q.grp), `<tr class="grp"><td colspan="4">${q.grp}</td></tr>`) : ""}<tr><td><b>${q.name}</b></td><td><span class="st ${q.st}"><i></i>${stTxt[q.st]}</span></td><td class="num" style="white-space:normal">${q.read}</td><td class="what">${q.what}</td></tr>`).join("");
+    const dl = srv?.days || {}, strip = [];
+    for (let k = 20; k >= 0; k--) { const t = new Date(now - k * 864e5), key = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(t); strip.push([key, dl[key]]); }
+    return header("Health", sub, d) + `
+    ${alerts.map(([k, a]) => `<div class="banner bad"><h2>Open alert: ${esc(ALERT_TXT[k] || k.replace(/_/g, " "))}</h2><span>Open since ${dhm(new Date(a.since).toISOString())} UK.</span></div>`).join("")}
+    <section class="kpis" aria-label="Health totals">
+      <div class="card kpi"><span class="lbl">Right now</span><b class="${bad ? "down" : warn ? "warn" : "up"}">${bad ? bad + " problem" + (bad === 1 ? "" : "s") : warn ? warn + " to watch" : "All fine"}</b><small>${cnt("ok")} fine · ${warn} to watch · ${cnt("idle")} not due right now</small></div>
+      <div class="card kpi"><span class="lbl">Open alerts</span><b>${alerts.length}</b><small>${alerts.length ? esc(alerts.map(([k]) => ALERT_TXT[k] || k).join(", ")) : "an alert opens after a problem lasts about 10 minutes"}</small></div>
+      <div class="card kpi"><span class="lbl">US market</span><b>${open ? "Open" : "Closed"}</b><small>${recHours ? "recorder hours" : "outside recorder hours"} · some checks only apply in market hours</small></div>
+      <div class="card kpi"><span class="lbl">Last server report</span><b>${sAge == null ? "–" : ago(sAge)}</b><small>${ib ? dhm(ib.at) + " UK" : "nothing received"}</small></div>
+    </section>
+    <section class="card"><div class="ch"><h2>Scorecard</h2><span>what each one reads now</span></div>
+      <div class="tw"><table class="score"><thead><tr><th>Feed or job</th><th>Status</th><th>Reading</th><th>What is checked</th></tr></thead><tbody>${body}</tbody></table></div>
+      <span class="note">Green is fine, red is a problem now, amber is worth a look, grey means the check does not apply at this hour (for example the recorder at the weekend). Read-only: nothing here changes a bot or the server.</span></section>
+    <section class="card"><div class="ch"><h2>Last 3 weeks</h2><span>days with an alert</span></div>
+      <div class="days">${strip.map(([k, v]) => `<div class="${v == null ? "na" : v.length ? "bad" : "ok"}" title="${v == null ? "no record" : v.length ? esc(v.map((q) => ALERT_TXT[q] || q).join(", ")) : "no alerts"}"><b>${Number(k.slice(8))}</b>${day(k, { month: "short" })}</div>`).join("")}</div>
+      ${strip.filter(([, v]) => v && v.length).slice(-6).reverse().map(([k, v]) => `<div class="log"><div><span style="flex:none;width:92px" class="muted num">${day(k, { weekday: "short", day: "numeric", month: "short" })}</span><span>${esc(v.map((q) => ALERT_TXT[q] || q).join(", "))}</span></div></div>`).join("")}
+      <span class="note">A day turns red when an alert about the server, recorder, server jobs, backups or GitHub minutes was open on it (New York days). Faded days are from before this record started on 13 December. Price, news and borrow feeds are judged live in the table above and are not in this history yet.</span></section>`;
+  }
+
   // ---------- Server page (James, 11 Dec 2026): what the server is doing and recording, from the watcher's push ----------
   const WHY = { news: "News", gap: "Pre-market gap", scanner: "IBKR scanner", switcher: "Switcher pick", crawler: "Crawler watchlist", halt: "Halt", core: "Index", hot: "Hot slot" };
   const SLOT = { catalyst: "News or gap name", nonews: "Unexplained mover", flex: "Most active", "flex:halt": "Just halted or resumed", "flex:switcher": "Switcher pick", fill: "Filler (no name fits)", score: "Most active" };
@@ -1732,7 +1824,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     $("#topbar").innerHTML = topbar(d);
     $("#tbtn").addEventListener("click", () => { const k = document.documentElement.dataset.theme === "terminal" ? "graphite" : "terminal"; window.setTheme(k); render(); });
     const tp = tape(d); $("#tape").innerHTML = tp; $("#tape").hidden = !tp;
-    const body = { overview, scanner, trades, switcher, shorts, lab, ibkr, news, scoring, safety, server }[v](d);
+    const body = { overview, scanner, trades, switcher, shorts, lab, ibkr, news, scoring, safety, server, health: healthPage }[v](d);
     const hs = d.overseer?.halt;
     const halt = hs?.halted ? `<div class="banner bad"><h2>New trades are switched off</h2><span>${esc(hs.reason || "No reason given")}. Switched off by ${esc(hs.by || "unknown")}${hs.at ? ", " + dhm(hs.at) : ""}. Open trades keep their stops and timed exits. <a href="#safety">Switch trading back on under Safety.</a></span></div>` : "";
     $("#main").innerHTML = (warning ? `<div class="banner bad">${esc(warning)}</div>` : "") + halt + body;
@@ -1749,11 +1841,12 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, val] = b.dataset.set.split(":"); ui[k] = val; store.set("ui", JSON.stringify(ui)); render(); }));
   }
   try { ui = { ...ui, ...JSON.parse(store.get("ui") || "{}") }; } catch {}
-  addEventListener("hashchange", () => { render(); scrollTo(0, 0); if (["ibkr", "server"].includes(view())) loadIbkr(); loadHistory(); });
+  addEventListener("hashchange", () => { render(); scrollTo(0, 0); if (["ibkr", "server", "health"].includes(view())) loadIbkr(); loadHistory(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   render(); load(); loadIbkr();
-  setInterval(() => { if (!document.hidden) { load(); if (!["ibkr", "server"].includes(view())) loadIbkr(); } }, 60000);
+  setInterval(() => { if (!document.hidden) { load(); if (!["ibkr", "server", "health"].includes(view())) loadIbkr(); } }, 60000);
   setInterval(() => { if (!document.hidden && ["ibkr", "server"].includes(view())) loadIbkr(); }, 10000);
+  setInterval(() => { if (!document.hidden && view() === "health") loadIbkr(); }, 60000);
   setInterval(() => { if (!document.hidden) loadHistory(); }, 60000);
   loadHistory();
   setInterval(() => { if (!document.hidden) loadQuotes(); }, 30000);

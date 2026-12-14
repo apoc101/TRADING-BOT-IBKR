@@ -243,3 +243,38 @@ console.log(JSON.stringify([
     (tmp_path / "t.mjs").write_text(js)
     out = subprocess.run(["node", str(tmp_path / "t.mjs")], capture_output=True, text=True, check=True).stdout
     assert json.loads(out) == [True, False, False, False, True, True, True, True, False, False, True, False]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_worker_health_findings_for_jobs_silence_minutes_and_backup(tmp_path):
+    src = (ROOT / "dashboard" / "worker" / "worker.js").read_text()
+    (tmp_path / "w.mjs").write_text(src)
+    js = """
+import * as W from './w.mjs';
+const t = (s) => Date.parse(s); const iso = (ms) => new Date(ms).toISOString();
+const now = t("2026-12-14T16:00:00Z"); // Mon 11:00 NY
+const rec = { state: "recording", connected: true, last_tick_age_s: 1, l1_rows_per_min: 2000, streaming: 68, status_age_s: 5 };
+const snap = (ageMin, extra = {}) => ({ at: iso(now - ageMin * 60000), us_hours: true, recorder: rec, server: {}, ...extra });
+const jobs = (passAge, mode = "primary", pd = null) => ({ pass: { modes: { pass: mode, postday: mode }, finished_at: iso(now - passAge * 60000), ran: true, outcome: "success" }, ...(pd ? { postday: pd } : {}) });
+const k = (x) => Object.keys(x).join(",") || "-";
+const eve = t("2026-12-14T23:30:00Z"); // 18:30 NY
+console.log(JSON.stringify([
+  k(W.healthFindings(snap(2), now, { jobs: jobs(5) })),
+  k(W.healthFindings(snap(16), now)),
+  k(W.healthFindings({ ...snap(16), us_hours: false }, now)),
+  k(W.healthFindings(snap(25), now)),
+  k(W.healthFindings(snap(2), now, { jobs: jobs(40) })),
+  k(W.healthFindings(snap(2), now, { jobs: jobs(40, "shadow") })),
+  k(W.jobFindings({ pass: { modes: { pass: "primary" }, finished_at: iso(now - 60000), ran: true, outcome: "failure" } }, now)),
+  k(W.jobFindings({ pass: { modes: { pass: "primary", postday: "primary" }, finished_at: iso(eve - 3 * 3600000) } }, eve)),
+  k(W.jobFindings({ pass: { modes: { pass: "primary", postday: "primary" }, finished_at: iso(eve - 3 * 3600000) }, postday: { finished_at: iso(eve - 3600000), ran: true, outcome: "success" } }, eve)),
+  k(W.jobFindings(jobs(4000), t("2026-12-12T16:00:00Z"))),
+  k(W.usageFindings({ minutes: 1850 })), k(W.usageFindings({ minutes: 900 })), k(W.usageFindings({ minutes: null })),
+  W.actionsMinutes({ usageItems: [{ product: "Actions", unitType: "Minutes", quantity: 700.4 }, { product: "actions", unitType: "minutes", quantity: 90 }, { product: "Actions", unitType: "GigabyteHours", quantity: 5 }, { product: "Copilot", unitType: "Minutes", quantity: 9 }] }),
+  k(W.healthFindings(snap(2, { server: { restore: { ok: false, day: "2026-11-01", problems: ["l1.parquet: unreadable"] } } }), now))
+]));
+"""
+    (tmp_path / "t.mjs").write_text(js)
+    out = subprocess.run(["node", str(tmp_path / "t.mjs")], capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == ["-", "server_silent", "-", "server_silent", "pass_stale", "-", "pass_failing", "postday_missing",
+                               "-", "-", "actions_minutes", "-", "-", 790, "backup_restore_failed"]

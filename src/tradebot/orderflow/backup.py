@@ -91,6 +91,117 @@ def upload_history(s3, bucket: str, root: Path) -> dict:
     return {"files": n}
 
 
+RESTORE_EVERY_DAYS = 28
+
+
+def backed_up_days(s3, bucket: str, prefix: str = "orderflow") -> list[str]:
+    out, token = [], None
+    while True:
+        kw = {"Bucket": bucket, "Prefix": prefix + "/", "Delimiter": "/"}
+        if token:
+            kw["ContinuationToken"] = token
+        r = s3.list_objects_v2(**kw)
+        out += [p["Prefix"].rstrip("/").split("/")[-1] for p in r.get("CommonPrefixes") or []]
+        token = r.get("NextContinuationToken")
+        if not token:
+            return sorted(d for d in out if DAY.match(d))
+
+
+def restore_due(root: Path, today: str, every: int = RESTORE_EVERY_DAYS) -> bool:
+    """Due when never run, when the last one is `every` days old, or the day after a failed one."""
+    try:
+        last = json.loads((Path(root) / "restore_test.json").read_text())
+        age = (date.fromisoformat(today) - date.fromisoformat(str(last["at"])[:10])).days
+        return age >= (every if last.get("ok") else 1)
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+
+
+def restore_test(root: Path | str, s3, bucket: str, today: str, prefix: str = "orderflow", day: str | None = None) -> dict:
+    """Prove a backup can be used (James, 12 Dec 2026): pull one whole day back from R2 into a scratch folder, check
+    every file arrived at the size R2 lists, open every parquet file and count its rows, compare with the local copy
+    when the day is still on the server (byte for byte), and rebuild the 1-minute features from the restored ticks.
+    Prefers a day already pruned locally (the copy in R2 is then the only one), rotating through them by date.
+    Nothing on the server or in R2 is changed; the scratch folder is removed. Result: <root>/restore_test.json."""
+    import hashlib
+    import shutil
+    import tempfile
+    import time
+    root = Path(root)
+    t0 = time.time()
+    out: dict = {"at": today, "day": day, "ok": False, "problems": []}
+    tmp = Path(tempfile.mkdtemp(prefix=".restore-", dir=root))
+    try:
+        if day is None:
+            have = [d for d in backed_up_days(s3, bucket, prefix) if d < today]
+            if not have:
+                out["problems"].append("no backed-up day found in R2")
+                return out
+            pruned = [d for d in have if not (root / d).exists()]
+            pool_ = pruned or have
+            day = out["day"] = pool_[date.fromisoformat(today).toordinal() // RESTORE_EVERY_DAYS % len(pool_)]
+        out["only_copy"] = not (root / day).exists()
+        objs, token = [], None
+        while True:
+            kw = {"Bucket": bucket, "Prefix": f"{prefix}/{day}/"}
+            if token:
+                kw["ContinuationToken"] = token
+            r = s3.list_objects_v2(**kw)
+            objs += r.get("Contents") or []
+            token = r.get("NextContinuationToken")
+            if not token:
+                break
+        dst = tmp / day
+        dst.mkdir()
+        rows, total, same = {}, 0, None
+        sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()   # noqa: E731
+        for o in objs:
+            name = o["Key"].split("/")[-1]
+            f = dst / name
+            s3.download_file(bucket, o["Key"], str(f))
+            size = f.stat().st_size
+            total += size
+            if size != o.get("Size"):
+                out["problems"].append(f"{name}: {size} bytes restored, R2 lists {o.get('Size')}")
+            if name.endswith(".parquet"):
+                try:
+                    import pyarrow.parquet as pq
+                    rows[name[:-8]] = pq.read_table(f).num_rows       # decodes every column, not only the footer
+                except Exception as e:  # noqa: BLE001
+                    out["problems"].append(f"{name}: unreadable ({type(e).__name__})")
+            local = root / day / name
+            if local.exists():
+                same = (same is not False) and sha(local) == sha(f)
+                if not same:
+                    out["problems"].append(f"{name}: differs from the copy on the server")
+        out.update(files=len(objs), bytes=total, rows=rows, matches_local=same)
+        if not objs:
+            out["problems"].append(f"{day}: no files in R2")
+        elif not any(rows.get(k) for k in ("l1", "trades", "quotes", "depth")):
+            out["problems"].append(f"{day}: no tick rows in the restored files")
+        else:
+            try:
+                from tradebot.orderflow import features
+                out["features_rows"] = int(len(features.build(dst)))
+                if not out["features_rows"]:
+                    out["problems"].append("features could not be rebuilt from the restored ticks (0 rows)")
+            except Exception as e:  # noqa: BLE001
+                out["problems"].append(f"features rebuild failed: {type(e).__name__}: {e}"[:200])
+        out["ok"] = not out["problems"]
+    except Exception as e:  # noqa: BLE001 - a failed test is a result, never a crashed backup
+        out["problems"].append(f"{type(e).__name__}: {e}"[:200])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+        out["seconds"] = round(time.time() - t0, 1)
+        try:
+            prev = json.loads((root / "restore_test.json").read_text()).get("history") or []
+        except (OSError, ValueError, AttributeError):
+            prev = []
+        out["history"] = (prev + [{k: out.get(k) for k in ("at", "day", "ok", "files", "bytes")}])[-12:]
+        (root / "restore_test.json").write_text(json.dumps(out, indent=1))
+    return out
+
+
 def run(root: Path | str, today: str, retention_days: int = 21, s3=None, bucket: str | None = None,
         analyse_days: bool = True) -> dict:
     root = Path(root)
@@ -126,5 +237,8 @@ def run(root: Path | str, today: str, retention_days: int = 21, s3=None, bucket:
             report["history"] = upload_history(s3, bucket, root)
         except Exception as e:
             report["history"] = {"error": f"{type(e).__name__}: {e}"}
+        if restore_due(root, today):
+            r = restore_test(root, s3, bucket, today)
+            report["restore_test"] = {k: r.get(k) for k in ("day", "ok", "problems", "seconds")}
     (root / "backup.json").write_text(json.dumps(report, indent=1))
     return report

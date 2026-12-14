@@ -30,8 +30,9 @@ export default {
     // Server page extras: the Alpaca jobs' last runs and any server alert that is open right now.
     if (url.pathname === "/api/server" && req.method === "GET") {
       if (!(await signedIn(req, env))) return json({ error: "sign in" }, 401);
-      const [jobs, health] = await Promise.all([env.DATA.get("jobs"), env.DATA.get("health")]);
-      return json({ jobs: JSON.parse(jobs || "{}"), alerts: JSON.parse(health || "{}") }, 200, { "Cache-Control": "no-store" });
+      const [jobs, health, gh, days] = await Promise.all(["jobs", "health", "ghmin", "healthlog"].map((k) => env.DATA.get(k)));
+      return json({ jobs: JSON.parse(jobs || "{}"), alerts: JSON.parse(health || "{}"), github: JSON.parse(gh || "null"),
+                    days: JSON.parse(days || "{}") }, 200, { "Cache-Control": "no-store" });
     }
     // The trading server's Alpaca pass and post-day jobs (docs/server-jobs.md), all with the server's push token.
     if (url.pathname === "/api/push/dashboard" && req.method === "POST") return serverPush(req, env, "dashboard");
@@ -123,7 +124,15 @@ function nyClock(ms) {
   return { weekday: p.weekday, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
 }
 
-export function healthFindings(snap, now) {
+export const ACTIONS_LIMIT = 2000;     // GitHub's free Actions minutes a month for a private repository's owner
+// US regular hours by New York's clock, 15 minutes after the open (the watcher reports every 3 minutes then)
+export function marketHours(now) {
+  const ny = nyClock(now);
+  return !["Sat", "Sun"].includes(ny.weekday) && ny.min >= 9 * 60 + 45 && ny.min < 16 * 60;
+}
+
+// extra = { jobs (KV "jobs"), gh (KV "ghmin") }: the server's own jobs and the GitHub minutes reading.
+export function healthFindings(snap, now, extra = {}) {
   const ny = nyClock(now);
   const weekday = !["Sat", "Sun"].includes(ny.weekday);
   const recording = weekday && ny.min >= 4 * 60 + 10 && ny.min < 20 * 60;       // recorder hours, 10 min grace
@@ -131,7 +140,14 @@ export function healthFindings(snap, now) {
   const out = {};
   const at = snap && Date.parse(snap.at);
   const age = at ? Math.round((now - at) / 60000) : null;
-  const limit = recording ? 20 : reset ? 90 : 50;
+  // In regular US hours the watcher reports every 3 minutes, so 15 silent minutes is five missed reports and is
+  // alerted at once (James, 12 Dec 2026); us_hours says the watcher itself counted the day as a market day.
+  const limit = marketHours(now) && snap && snap.us_hours ? 14 : recording ? 20 : reset ? 90 : 50;
+  Object.assign(out, jobFindings(extra.jobs, now, ny, weekday), usageFindings(extra.gh));
+  const rt = snap && snap.server && snap.server.restore;
+  if (rt && rt.ok === false)
+    out.backup_restore_failed = `The monthly restore test of the recordings backup failed for ${rt.day || "a day"}: `
+      + `${(rt.problems || []).slice(0, 2).join("; ") || "no detail"}. It runs again with tonight's backup.`;
   if (age === null || age > limit) {
     out.server_silent = `The trading server has not reported for ${age ?? "?"} minutes, so IB Gateway, the watcher or `
       + "the server itself is down. The server restarts a dead Gateway by itself after 20 minutes; if this stays open, "
@@ -161,15 +177,82 @@ export function healthFindings(snap, now) {
   return out;
 }
 
+// The server's own jobs (docs/server-jobs.md). Only when the server is the one running them ("primary"): then a
+// stopped job means no trading pass or no post-day analysis, and the GitHub fallback costs Actions minutes.
+export function jobFindings(jobs, now, ny = nyClock(now), weekday = !["Sat", "Sun"].includes(ny.weekday)) {
+  const out = {};
+  if (!jobs || !weekday) return out;
+  const modes = serverModes(jobs);
+  const age = (x) => (x && x.finished_at ? Math.round((now - Date.parse(x.finished_at)) / 60000) : null);
+  if (modes.pass === "primary" && ny.min >= 9 * 60 + 25 && ny.min < 16 * 60 + 5) {
+    const a = age(jobs.pass);
+    if (a === null || a > 35)
+      out.pass_stale = `The trading server's 15-minute pass has not reported for ${a ?? "?"} minutes (it reports after `
+        + "every run). GitHub takes over the missed slots, which uses Actions minutes; the server job needs a look.";
+    else if (jobs.pass.ran && jobs.pass.outcome && jobs.pass.outcome !== "success")
+      out.pass_failing = `The trading server's last 15-minute pass ended as "${jobs.pass.outcome}".`;
+  }
+  if (modes.postday === "primary" && ny.min >= 18 * 60) {
+    const d = jobs.postday || {};
+    const today = d.finished_at && nyDay(Date.parse(d.finished_at)) === nyDay(now);
+    if (!today)
+      out.postday_missing = "The trading server's post-day analysis has not reported today (it starts at 16:20 New York).";
+    else if (d.ran && d.outcome && d.outcome !== "success")
+      out.postday_failing = `The trading server's post-day analysis ended as "${d.outcome}" today.`;
+  }
+  return out;
+}
+
+export function usageFindings(gh) {
+  const out = {};
+  if (gh && typeof gh.minutes === "number" && gh.minutes >= 0.9 * ACTIONS_LIMIT)
+    out.actions_minutes = `GitHub Actions has used ${Math.round(gh.minutes)} of the ${ACTIONS_LIMIT} free minutes this month. `
+      + "When they run out, every GitHub workflow stops until the 1st: the fallback trading pass, tests and dashboard deploys.";
+  return out;
+}
+
+// GitHub Actions minutes used this month across the account (billing usage API; the token needs the "Plan: read"
+// account permission), read at most once an hour and kept in KV "ghmin". Without the permission the reading says
+// so and carries this repository's run count instead.
+export function actionsMinutes(usage) {
+  let m = 0;
+  for (const u of (usage && usage.usageItems) || [])
+    if (/actions/i.test(u.product || "") && /minute/i.test(u.unitType || "")) m += Number(u.quantity) || 0;
+  return Math.round(m);
+}
+async function ghMinutes(env, now) {
+  try {
+    const cur = JSON.parse((await env.DATA.get("ghmin")) || "null");
+    if (cur && now - Date.parse(cur.at) < 55 * 60000) return cur;
+    if (!env.GH_ACTIONS_TOKEN) return cur;
+    const t = new Date(now), y = t.getUTCFullYear(), mo = t.getUTCMonth() + 1;
+    const h = { Authorization: `Bearer ${env.GH_ACTIONS_TOKEN}`, Accept: "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bot-dashboard-health" };
+    const out = { at: new Date(now).toISOString(), month: `${y}-${String(mo).padStart(2, "0")}`, limit: ACTIONS_LIMIT, minutes: null, runs: null };
+    const r = await fetch(`https://api.github.com/users/${REPO.split("/")[0]}/settings/billing/usage?year=${y}&month=${mo}`, { headers: h });
+    if (r.ok) out.minutes = actionsMinutes(await r.json());
+    else out.error = `HTTP ${r.status}`;
+    const q = await fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=1&created=%3E%3D${out.month}-01`, { headers: h });
+    if (q.ok) out.runs = (await q.json()).total_count ?? null;
+    await env.DATA.put("ghmin", JSON.stringify(out));
+    return out;
+  } catch (e) {
+    console.log(`GitHub minutes check failed: ${e}`);
+    return null;
+  }
+}
+
 async function serverHealth(env, now) {
   try {
     const snap = JSON.parse((await env.DATA.get("ibkr")) || "null");
-    const found = healthFindings(snap, now);
+    const jobs = JSON.parse((await env.DATA.get("jobs")) || "null");
+    const gh = await ghMinutes(env, now);
+    const found = healthFindings(snap, now, { jobs, gh });
     const state = JSON.parse((await env.DATA.get("health")) || "{}");
     let changed = false;
     for (const [key, msg] of Object.entries(found)) {
       const s = state[key] || (changed = true, state[key] = { since: now, issued: false });
-      if (!s.issued && now - s.since >= 9 * 60 * 1000) {          // held for two checks
+      if (!s.issued && ((key === "server_silent" && marketHours(now)) || now - s.since >= 9 * 60 * 1000)) {          // held for two checks
         if (await sendAlert(env, "open", key, msg)) { s.issued = true; changed = true; }
       }
     }
@@ -178,6 +261,14 @@ async function serverHealth(env, now) {
       if (!state[key].issued || (await sendAlert(env, "close", key, ""))) { delete state[key]; changed = true; }
     }
     if (changed) await env.DATA.put("health", JSON.stringify(state));     // KV writes only on a change
+    // the Health page's day strip: which alerts were open on each New York day (35 days; written on a change only)
+    const log = JSON.parse((await env.DATA.get("healthlog")) || "{}"), dk = nyDay(now), cur = log[dk] || [];
+    const add = Object.keys(state).filter((k) => state[k].issued && !cur.includes(k));
+    if (!log[dk] || add.length) {
+      log[dk] = cur.concat(add);
+      for (const k of Object.keys(log).sort().slice(0, -35)) delete log[k];
+      await env.DATA.put("healthlog", JSON.stringify(log));
+    }
   } catch (e) {
     console.log(`server health check failed: ${e}`);
   }
