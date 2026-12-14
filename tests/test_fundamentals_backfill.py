@@ -65,7 +65,10 @@ def test_sp500_snapshots_spells(tmp_path, monkeypatch):
 
     def fake(url, timeout=0):
         if "api.github.com" in url:
-            return R(js=[{"name": "S&P 500 Historical Components & Changes(01-01-2026).csv"}, {"name": "README.md"}])
+            return R(js=[{"name": "S&P 500 Historical Components & Changes(01-01-2026).csv"}, {"name": "README.md"},
+                        {"name": "S&P 500 Historical Components & Changes.csv"},
+                        {"name": "S&P 500 Historical Components & Changes(12-30-2024).csv"}])
+        assert "01-01-2026" in url or "api.github.com" in url
         return R(text=csvtxt)
     monkeypatch.setattr(requests, "get", fake)
     fb.sp500_snapshots(tmp_path / "sec")
