@@ -154,4 +154,23 @@ def today(mkt) -> dict:
             "vix": "<20" if vix < 20 else "20-30" if vix < 30 else "30+", "vix_level": round(vix, 2),
             "spy_trend": "up" if spy.iloc[-1] >= spy.rolling(200, min_periods=150).mean().iloc[-1] else "down",
             "spy_vol": "quiet" if q < 0.75 else "normal" if q <= 1.5 else "stormy",
-            "movers": "cold" if n20 < 1.5 else "normal" if n20 <= 4 else "hot", "movers_5d_avg": round(float(n20), 1)}
+            "movers": "cold" if n20 < 1.5 else "normal" if n20 <= 4 else "hot", "movers_5d_avg": round(float(n20), 1),
+            **_today_follow_and_stock(mkt)}
+
+
+def _today_follow_and_stock(mkt) -> dict:
+    """The follow and stock_vol layers for the NEXT session (unlagged; asked for by the pipeline thread 12 Dec so live
+    labels aren't blank). stock_vol is a {symbol: band} map for today's main and small tier stocks."""
+    liquid = (mkt.main | mkt.small)
+    dr = day_ret(mkt)
+    mover = np.vstack([np.zeros((1, mkt.N), bool), (liquid & (dr >= 0.10))[:-1]])
+    with np.errstate(invalid="ignore"), __import__("warnings").catch_warnings():
+        __import__("warnings").simplefilter("ignore")
+        ft_daily = pd.Series(np.nanmean(np.where(mover & np.isfinite(dr), dr, np.nan), axis=1))
+    ft = ft_daily.rolling(5, min_periods=3).mean().iloc[-1]
+    ret = pd.DataFrame(dr)
+    q = (ret.rolling(10, min_periods=8).std() / ret.rolling(250, min_periods=120).std()).iloc[-1].to_numpy("float64")
+    band = np.select([q < 0.75, q <= 1.5, q > 1.5], ["calm", "normal", "hot"], default="")
+    sv = {str(mkt.cols[n]): str(band[n]) for n in np.flatnonzero(liquid[-1] & (band != ""))}
+    return {"follow": ("fading" if ft < 0 else "running") if np.isfinite(ft) else "",
+            "follow_5d_avg": round(float(ft) * 100, 2) if np.isfinite(ft) else None, "stock_vol": sv}
