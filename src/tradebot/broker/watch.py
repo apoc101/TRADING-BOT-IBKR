@@ -207,6 +207,19 @@ def server_part(root: Path | None, now: datetime) -> dict | None:
         out["deploys"] = (root.parent / "deploy_state" / "history.log").read_text().splitlines()[-15:]
     except OSError:
         out["deploys"] = []
+    try:                                   # monthly proof that an R2 backup can be restored (orderflow/backup.py)
+        rt = json.loads((root / "restore_test.json").read_text())
+        out["restore"] = {k: rt.get(k) for k in ("at", "day", "ok", "files", "bytes", "rows", "matches_local",
+                                                 "only_copy", "features_rows", "problems", "seconds")}
+    except (OSError, ValueError):
+        out["restore"] = None
+    try:
+        bk = json.loads((root / "backup.json").read_text())
+        dd = bk.get("days") or {}
+        out["backup"] = {"today": bk.get("today"), "r2": bk.get("r2"), "days": len(dd),
+                         "unverified": [k for k, v in dd.items() if v.get("verified") is False]}
+    except (OSError, ValueError):
+        out["backup"] = None
     gaps = sorted((root / "pool" / "gaps").glob("*.json")) if (root / "pool" / "gaps").exists() else []
     out["gap_days"] = []
     for g in gaps[-5:]:
