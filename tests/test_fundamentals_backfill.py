@@ -50,3 +50,28 @@ def test_sp500_spells(tmp_path, monkeypatch):
     fb.sp500(tmp_path / "sec")
     sp = {(r["ticker"], r["start"], r["end"]) for r in csv.DictReader(open(tmp_path / "index" / "sp500_members.csv"))}
     assert sp == {("AAA", "2024-03-01", ""), ("BRK-B", "", ""), ("OLD", "", "2024-03-01")}
+
+
+def test_sp500_snapshots_spells(tmp_path, monkeypatch):
+    import requests
+
+    class R:
+        def __init__(self, js=None, text=""):
+            self._js, self.text = js, text
+
+        def json(self):
+            return self._js
+    csvtxt = 'date,tickers\n2020-01-02,"AAA,BBB"\n2021-03-01,"AAA,CCC"\n2022-05-02,"CCC,BRK.B"\n'
+
+    def fake(url, timeout=0):
+        if "api.github.com" in url:
+            return R(js=[{"name": "S&P 500 Historical Components & Changes(01-01-2026).csv"}, {"name": "README.md"},
+                        {"name": "S&P 500 Historical Components & Changes.csv"},
+                        {"name": "S&P 500 Historical Components & Changes(12-30-2024).csv"}])
+        assert "01-01-2026" in url or "api.github.com" in url
+        return R(text=csvtxt)
+    monkeypatch.setattr(requests, "get", fake)
+    fb.sp500_snapshots(tmp_path / "sec")
+    sp = {(r["ticker"], r["start"], r["end"]) for r in csv.DictReader(open(tmp_path / "index" / "sp500_members.csv"))}
+    assert sp == {("AAA", "2020-01-02", "2022-05-02"), ("BBB", "2020-01-02", "2021-03-01"), ("CCC", "2021-03-01", ""),
+                  ("BRK-B", "2022-05-02", "")}
