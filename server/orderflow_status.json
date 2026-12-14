@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T19:28:28.537440+00:00",
+ "time": "2026-12-14T19:38:32.530426+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -26,7 +26,7 @@
   "CENN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1625.2,
+ "l1_rows_per_min": 1775.2,
  "watching": {
   "ADAG": [
    "gap +15% pm $0.0m",
@@ -38,7 +38,7 @@
   ],
   "AKAN": [
    "gap +25% pm $3.9m",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "ALKT": [
    "switcher near close"
@@ -49,9 +49,6 @@
   "BARK": [
    "news merger-acquisition #28356",
    "crawler watchlist #3"
-  ],
-  "BRIA": [
-   "scanner HOT_BY_VOLUME #14"
   ],
   "CANF": [
    "news fda #27706",
@@ -81,7 +78,7 @@
    "news contract-award #27262"
   ],
   "FISN": [
-   "scanner TOP_PERC_LOSE #18"
+   "hot"
   ],
   "GBX": [
    "switcher near close"
@@ -111,7 +108,7 @@
   ],
   "IZM": [
    "gap +13% pm $0.1m",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "KODK": [
    "gap +13% pm $2.2m",
@@ -151,8 +148,7 @@
   ],
   "ORKA": [
    "gap +12% pm $27.3m",
-   "news clinical-trial #27712",
-   "scanner TOP_PERC_GAIN #22"
+   "news clinical-trial #27712"
   ],
   "PRFX": [
    "news clinical-trial #28570",
@@ -191,6 +187,11 @@
   "TATT": [
    "news merger-acquisition #27757",
    "crawler watchlist #12"
+  ],
+  "TSGB": [
+   "news mover 10% #29493",
+   "crawler watchlist #18",
+   "scanner TOP_PERC_GAIN #12"
   ],
   "TWG": [
    "gap +23% pm $0.6m",
@@ -231,7 +232,7 @@
   "YAAS": [
    "news mover 10% #29189",
    "crawler watchlist #14",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "YMAT": [
    "gap +43% pm $11.4m",
@@ -240,7 +241,7 @@
   "YSXT": [
    "gap +27% pm $28.7m",
    "news mover 10% #28888",
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "ZDGE": [
    "news earnings #27578",
@@ -428,7 +429,7 @@
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 627,
+  "minutes": 637,
   "missing": 0,
   "gaps": []
  },
@@ -447,19 +448,13 @@
   ]
  },
  "rows": {
-  "l1": 1077862,
-  "trades": 1215974,
-  "quotes": 575371,
-  "depth": 2982942,
-  "events": 2205
+  "l1": 1095517,
+  "trades": 1221906,
+  "quotes": 578014,
+  "depth": 3012033,
+  "events": 2218
  },
  "errors": [
-  {
-   "t": 1797269470,
-   "code": 101,
-   "symbol": "CENN",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797270370,
    "code": 101,
@@ -510,6 +505,12 @@
   },
   {
    "t": 1797275775,
+   "code": 101,
+   "symbol": "CENN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797276675,
    "code": 101,
    "symbol": "CENN",
    "msg": "Max number of tickers has been reached"
