@@ -231,7 +231,7 @@ Made with the pool export and mirrored to paper-log `server/orderflow_pool/`:
   (one crossing) and `name_days` per cell. For slippage calibration in the research loop.
 
 Live: `status.json` carries `l1_rows_per_min`; the dashboard's 5-minute health check alerts when it is under 100 in
-regular hours (`recorder_thin`) or when under 60 names stream (`recorder_few_names`).
+regular hours (`recorder_thin`) or when under 45 names stream (`recorder_few_names`; 60 until 14 Dec, lowered because the line limit settles at 55 to 68 with 3 Level 2 books).
 
 ### Deploys and reboots (11 Dec)
 
@@ -285,3 +285,13 @@ heartbeat (3 minutes in US hours, 10 while recording). Read-only.
 - Server page History: "Situations covered" counts stock-days by situation (news, gap, no-news mover, halt, switcher
   pick), how many had Level 2 and for how long, and the average regular-hours move. The bar fills at about 100
   stock-days with Level 2: a rough guide, not a research gate.
+
+## Halts file for research (12 Dec)
+
+`pool/halts/<date>.csv` (paper-log `server/orderflow_pool/halts/`), written once a session has finished and never
+changed after. One row per halt seen in the session: `date, symbol, halted_at, resumed_at` (UTC; `resumed_at` empty
+if still halted at 20:00 New York), `halt_code, reason, news_halt, source` (`crawler` = the market-wide halt feed,
+all US stocks; `ibkr` = IBKR's halted flag on streamed names), `halt_id, seen_delay_minutes, watched`. Sessions from
+9 Dec 2026; older halts must come from the crawler.
+
+The backup restore test is described in `docs/overseer.md`.

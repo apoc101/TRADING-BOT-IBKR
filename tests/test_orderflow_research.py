@@ -450,3 +450,26 @@ def test_tracking_history(tmp_path):
     assert a["news"] == [[mm(3), "clinical-trial", "ABC reports Phase 2 data"]]
     assert all(-100 <= x <= 100 for x in a["i"]) and all(0 <= x <= 100 for x in a["b"] if x is not None) and a["o"][0] > 0
     assert not (tmp_path / "pool" / "tape").exists()        # not mirrored to paper-log
+
+
+def test_halts_file_for_research(tmp_path):
+    from tradebot.orderflow import history as H
+    from tradebot.orderflow.store import Store
+    st = Store(tmp_path, "2026-12-09")
+    t = int(pd.Timestamp("2026-12-09 15:00", tz="UTC").value)
+    st.event(t, "XYZ", "halt", "LUDP", {"halt_id": 7, "reason": "volatility pause", "news_halt": False, "watched": False})
+    st.event(t + 300 * 10**9, "XYZ", "resume", "LUDP", {"halt_id": 7, "watched": True})
+    st.event(t + 60 * 10**9, "NEWS", "halt", "T1", {"halt_id": 8, "reason": "news pending", "news_halt": True})
+    st.event(t + 90 * 10**9, "ABC", "ibkr_halted", "1.0")
+    st.event(t + 150 * 10**9, "ABC", "ibkr_resumed", "0.0")
+    st.flush()
+    assert H.export_halts(tmp_path) == 0                       # the session has not finished yet
+    (tmp_path / "2026-12-09" / "summary.json").write_text("{}")
+    assert H.export_halts(tmp_path) == 1 and H.export_halts(tmp_path) == 0
+    h = pd.read_csv(tmp_path / "pool" / "halts" / "2026-12-09.csv")
+    assert list(h.columns) == H.HALT_COLS and list(h["symbol"]) == ["XYZ", "NEWS", "ABC"]
+    x = h.iloc[0]
+    assert x["halted_at"] == "2026-12-09T15:00:00+00:00" and x["resumed_at"] == "2026-12-09T15:05:00+00:00"
+    assert x["halt_code"] == "LUDP" and x["source"] == "crawler" and bool(x["watched"]) and int(x["halt_id"]) == 7
+    assert pd.isna(h.iloc[1]["resumed_at"]) and bool(h.iloc[1]["news_halt"])
+    assert h.iloc[2]["source"] == "ibkr" and h.iloc[2]["resumed_at"] == "2026-12-09T15:02:30+00:00"

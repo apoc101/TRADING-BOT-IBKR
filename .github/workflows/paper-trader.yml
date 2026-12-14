@@ -80,6 +80,18 @@ jobs:
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
         run: python -m tradebot.paper.run --state paper-log
 
+      - name: Short book paper runner (small-cap fade book, Alpaca paper only, docs/short-books.md)
+        # Shorts the research loop's fade book signals in the first hour and covers on each part's last day.
+        # Outside those moments it reads two saved files and returns. A failure never stops the pass.
+        if: always() && steps.gate.outputs.ok == 'true'
+        id: shorts
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python -m tradebot.shorts.run --state paper-log
+
       # The short-after-squeeze paper sleeve was retired on 11 Dec 2026 (James approved the audit; it is negative on real
       # IBKR borrow fees). Its rules still feed the strategy switcher; its old records stay in paper-log/squeeze/.
 
@@ -120,6 +132,15 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python -m tradebot.intraday.run --state paper-log
+
+      - name: Situations and book risk (records only, docs/situations.md)
+        # Reads the files this pass already saved: no price request, no order. About a second.
+        if: always() && steps.gate.outputs.ok == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python -m tradebot.situation.run --state paper-log
+          python -m tradebot.risk.run --state paper-log
 
       - name: Overseer (checks the whole model; may switch new trades off, never changes a rule)
         if: always() && steps.gate.outputs.ok == 'true'

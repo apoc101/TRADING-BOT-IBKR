@@ -61,6 +61,14 @@ def _realised(trades_csv: Path, date_col: str, today: str, start: dict[str, floa
     return today_net, day_start
 
 
+def _shorts_sleeves() -> dict:
+    """The short book runner's sleeves (config/shorts.yaml); {} if the file is missing."""
+    try:
+        return yaml.safe_load((Path(__file__).resolve().parents[3] / "config" / "shorts.yaml").read_text()).get("sleeves", {})
+    except OSError:
+        return {}
+
+
 def gather(state: Path, alp, cfg: dict, pcfg: dict, scfg: dict, rules: dict, now: pd.Timestamp, st: dict, end_of_day: bool) -> tuple[list[C.Finding], dict]:
     """Run every check. Returns the findings and the facts shown on the dashboard. Updates st (streaks)."""
     ny = now.tz_convert(NY)
@@ -72,6 +80,7 @@ def gather(state: Path, alp, cfg: dict, pcfg: dict, scfg: dict, rules: dict, now
     # 1. broker vs records
     reclaim = _json(state / "state.json", {}).get("positions", [])
     squeeze = _json(state / "squeeze" / "state.json", {}).get("positions", [])
+    squeeze = squeeze + _json(state / "shorts" / "state.json", {}).get("positions", [])     # the short book runner's paper shorts
     expected = C.expected_positions(reclaim, squeeze)
     broker = C.broker_positions(alp.positions() or [])
     diffs = C.reconcile(expected, broker)
@@ -96,7 +105,8 @@ def gather(state: Path, alp, cfg: dict, pcfg: dict, scfg: dict, rules: dict, now
 
     # 3. the daily loss limit held
     net, base = {}, {}
-    for csv, col, sl in ((state / "trades.csv", "date", pcfg["sleeves"]), (state / "squeeze" / "trades.csv", "exit_date", scfg.get("sleeves", {}))):
+    for csv, col, sl in ((state / "trades.csv", "date", pcfg["sleeves"]), (state / "squeeze" / "trades.csv", "exit_date", scfg.get("sleeves", {})),
+                         (state / "shorts" / "trades.csv", "exit_date", _shorts_sleeves())):
         n, b = _realised(csv, col, today, {k: float(v["start_balance_usd"]) for k, v in sl.items()})
         net.update(n)
         base.update(b)
@@ -127,7 +137,8 @@ def gather(state: Path, alp, cfg: dict, pcfg: dict, scfg: dict, rules: dict, now
     # 5. errors in the bots' logs, and steps that failed
     new_err = []
     seen = st.get("errors_seen", {})
-    for name, f in (("trader", state / "days" / today / "events.jsonl"), ("squeeze", state / "squeeze" / "days" / today / "events.jsonl")):
+    for name, f in (("trader", state / "days" / today / "events.jsonl"), ("squeeze", state / "squeeze" / "days" / today / "events.jsonl"),
+                    ("shorts", state / "shorts" / "days" / today / "events.jsonl")):
         errs = [e for e in _events(f) if e.get("kind") == "error"]
         new_err += [f"{name}: {e.get('note') or e}" for e in errs[seen.get(name, 0):]]
         seen[name] = len(errs)

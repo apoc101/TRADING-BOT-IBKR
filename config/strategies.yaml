@@ -101,9 +101,10 @@ strategies:
     tested: {net_pct_per_trade: 4.13, trades_per_year: 40, source: "research loop round 1, 4 Dec 2026"}
     needs: [margin]
   smallcap_fade_short_book:
+    sleeve: fade_book
     side: short
     hold: 5
-    ladder: shadow
+    ladder: paper        # was shadow; James approved a paper runner on 12 Dec 2026 (config/shorts.yaml, docs/short-books.md). Alpaca paper only.
     research: {source: autolab, family: smallcap_fade_short_book, tier: small, params: {ext: 1.0, guard: null, hold: 5}}
     tested: {net_pct_per_trade: 5.96, trades_per_year: 107, source: "research loop PROPOSE 5 Dec 2026 (test 2021-Nov 2025, 535 trades; holdout +0.88% over 191)"}
     needs: [margin, extended_hours_data]
