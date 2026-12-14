@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T23:44:50.108286+00:00",
+ "time": "2026-12-14T23:54:53.584935+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "GNLN",
   "MSAI",
+  "GNLN",
   "FISN"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "GNLN": "catalyst",
   "MSAI": "flex",
+  "GNLN": "catalyst",
   "FISN": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "CENN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 337.5,
+ "l1_rows_per_min": 384.3,
  "watching": {
   "AASE": [
    "news volatility pause #29066",
@@ -129,7 +129,7 @@
   ],
   "LIVE": [
    "news mover 10% #29824",
-   "crawler watchlist #27",
+   "crawler watchlist #26",
    "scanner TOP_PERC_GAIN #14"
   ],
   "MBRX": [
@@ -460,16 +460,16 @@
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 883,
+  "minutes": 893,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "GNLN": [
+  "MSAI": [
    "NASDAQ",
    "IEX"
   ],
-  "MSAI": [
+  "GNLN": [
    "NASDAQ",
    "IEX"
   ],
@@ -479,19 +479,13 @@
   ]
  },
  "rows": {
-  "l1": 1358080,
-  "trades": 1301721,
-  "quotes": 610939,
-  "depth": 3318080,
-  "events": 3054
+  "l1": 1362635,
+  "trades": 1302040,
+  "quotes": 611227,
+  "depth": 3319424,
+  "events": 3070
  },
  "errors": [
-  {
-   "t": 1797282079,
-   "code": 101,
-   "symbol": "CENN",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797283879,
    "code": 101,
@@ -542,6 +536,12 @@
   },
   {
    "t": 1797291082,
+   "code": 101,
+   "symbol": "CENN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797291983,
    "code": 101,
    "symbol": "CENN",
    "msg": "Max number of tickers has been reached"
