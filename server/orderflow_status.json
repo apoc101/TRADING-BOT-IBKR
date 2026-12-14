@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T17:56:13.516164+00:00",
+ "time": "2026-12-14T18:06:20.849021+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "YAAS",
   "GNLN",
-  "CRIS",
   "FISN"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "GNLN": "catalyst",
-  "CRIS": "flex:halt",
+  "YAAS": "catalyst",
+  "GNLN": "flex",
   "FISN": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "CENN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2061.6,
+ "l1_rows_per_min": 2083.0,
  "watching": {
   "ADAG": [
    "gap +15% pm $0.0m",
@@ -75,13 +75,13 @@
   "DGNX": [
    "gap +900% pm $0.0m",
    "news other halt #27293",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "ESLT": [
    "news contract-award #27262"
   ],
   "FISN": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "GBX": [
    "switcher near close"
@@ -92,7 +92,7 @@
   ],
   "GLXG": [
    "news mover 10% #29405",
-   "crawler watchlist #27"
+   "crawler watchlist #28"
   ],
   "GNLN": [
    "gap +74% pm $72.3m",
@@ -151,7 +151,8 @@
   ],
   "ORKA": [
    "gap +12% pm $27.3m",
-   "news clinical-trial #27712"
+   "news clinical-trial #27712",
+   "scanner TOP_PERC_GAIN #25"
   ],
   "PRFX": [
    "news clinical-trial #28570",
@@ -170,7 +171,7 @@
   ],
   "RPGL": [
    "news mover 10% #29205",
-   "crawler watchlist #29",
+   "crawler watchlist #30",
    "scanner TOP_PERC_GAIN #9"
   ],
   "SF": [
@@ -194,7 +195,7 @@
   "TWG": [
    "gap +23% pm $0.6m",
    "news mover 25% #28879",
-   "crawler watchlist #17"
+   "crawler watchlist #18"
   ],
   "UEC": [
    "news news #27929",
@@ -206,8 +207,8 @@
   ],
   "VOGX": [
    "news mover 10% #29167",
-   "crawler watchlist #25",
-   "scanner TOP_PERC_GAIN #6"
+   "crawler watchlist #26",
+   "scanner TOP_PERC_GAIN #7"
   ],
   "WSHP": [
    "gap +11% pm $0.0m",
@@ -220,18 +221,18 @@
   "XLAB": [
    "gap +19% pm $2.7m",
    "news 8-K 1.01 #28865",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "XPON": [
    "gap +24% pm $107.7m",
    "news merger-acquisition #27297",
-   "crawler watchlist #26",
+   "crawler watchlist #27",
    "scanner HOT_BY_VOLUME #3"
   ],
   "YAAS": [
    "news mover 10% #29189",
    "crawler watchlist #13",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "YMAT": [
    "gap +43% pm $11.4m",
@@ -244,7 +245,7 @@
   ],
   "ZDGE": [
    "news earnings #27578",
-   "crawler watchlist #30"
+   "crawler watchlist #31"
   ]
  },
  "hot_log": [
@@ -400,20 +401,32 @@
    "on": true,
    "slot": "flex:halt",
    "score": 24.8
+  },
+  {
+   "t": "2026-12-14T17:56:48+00:00",
+   "symbol": "CRIS",
+   "on": false
+  },
+  {
+   "t": "2026-12-14T17:56:48+00:00",
+   "symbol": "YAAS",
+   "on": true,
+   "slot": "catalyst",
+   "score": 74.69
   }
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 535,
+  "minutes": 545,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "GNLN": [
+  "YAAS": [
    "NASDAQ",
    "IEX"
   ],
-  "CRIS": [
+  "GNLN": [
    "NASDAQ",
    "IEX"
   ],
@@ -423,25 +436,13 @@
   ]
  },
  "rows": {
-  "l1": 904710,
-  "trades": 1145369,
-  "quotes": 550017,
-  "depth": 2770755,
-  "events": 1971
+  "l1": 925346,
+  "trades": 1162302,
+  "quotes": 554451,
+  "depth": 2795930,
+  "events": 1990
  },
  "errors": [
-  {
-   "t": 1797261372,
-   "code": 101,
-   "symbol": "GAUZ",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797261392,
-   "code": 2152,
-   "symbol": "YAAS",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797263165,
    "code": 101,
@@ -486,6 +487,18 @@
   },
   {
    "t": 1797270370,
+   "code": 101,
+   "symbol": "CENN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797271010,
+   "code": 2152,
+   "symbol": "YAAS",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797271271,
    "code": 101,
    "symbol": "CENN",
    "msg": "Max number of tickers has been reached"
