@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T14:31:49.494216+00:00",
+ "time": "2026-12-14T14:41:53.869904+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -8,14 +8,14 @@
  "streaming": 55,
  "hot": [
   "MSAI",
-  "GNLN",
-  "NACB"
+  "NACB",
+  "FISN"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "MSAI": "catalyst",
-  "GNLN": "flex",
-  "NACB": "nonews"
+  "NACB": "flex:halt",
+  "FISN": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -24,7 +24,7 @@
  "depth_slots": 3,
  "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 4568.3,
+ "l1_rows_per_min": 4181.7,
  "watching": {
   "ADAG": [
    "gap +15% pm $0.0m",
@@ -344,11 +344,23 @@
    "on": true,
    "slot": "nonews",
    "score": 29.14
+  },
+  {
+   "t": "2026-12-14T14:36:26+00:00",
+   "symbol": "GNLN",
+   "on": false
+  },
+  {
+   "t": "2026-12-14T14:36:26+00:00",
+   "symbol": "FISN",
+   "on": true,
+   "slot": "nonews",
+   "score": 20.99
   }
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 330,
+  "minutes": 340,
   "missing": 0,
   "gaps": []
  },
@@ -357,29 +369,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "GNLN": [
+  "NACB": [
    "NASDAQ",
    "IEX"
   ],
-  "NACB": [
+  "FISN": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 356240,
-  "trades": 674433,
-  "quotes": 355519,
-  "depth": 1437307,
-  "events": 1330
+  "l1": 400817,
+  "trades": 746881,
+  "quotes": 404111,
+  "depth": 1689963,
+  "events": 1536
  },
  "errors": [
-  {
-   "t": 1797250565,
-   "code": 101,
-   "symbol": "TATT",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797252366,
    "code": 101,
@@ -433,6 +439,12 @@
    "code": 101,
    "symbol": "WSHP",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797258987,
+   "code": 2152,
+   "symbol": "FISN",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
