@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T22:01:04.731451+00:00",
+ "time": "2026-12-14T22:11:38.828709+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "MSAI",
-  "RPGL",
+  "GNLN",
   "FISN"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "MSAI": "flex",
-  "RPGL": "catalyst",
+  "GNLN": "catalyst",
   "FISN": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "CENN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 259.4,
+ "l1_rows_per_min": 303.4,
  "watching": {
   "AASE": [
    "news volatility pause #29066",
@@ -444,11 +444,23 @@
    "on": true,
    "slot": "catalyst",
    "score": 50.43
+  },
+  {
+   "t": "2026-12-14T22:02:15+00:00",
+   "symbol": "RPGL",
+   "on": false
+  },
+  {
+   "t": "2026-12-14T22:02:15+00:00",
+   "symbol": "GNLN",
+   "on": true,
+   "slot": "catalyst",
+   "score": 41.27
   }
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 780,
+  "minutes": 790,
   "missing": 0,
   "gaps": []
  },
@@ -457,7 +469,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "RPGL": [
+  "GNLN": [
    "NASDAQ",
    "IEX"
   ],
@@ -467,25 +479,13 @@
   ]
  },
  "rows": {
-  "l1": 1321630,
-  "trades": 1288349,
-  "quotes": 604940,
-  "depth": 3295789,
-  "events": 2686
+  "l1": 1324383,
+  "trades": 1289054,
+  "quotes": 605307,
+  "depth": 3297512,
+  "events": 2738
  },
  "errors": [
-  {
-   "t": 1797276675,
-   "code": 101,
-   "symbol": "CENN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797277576,
-   "code": 101,
-   "symbol": "CENN",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797278476,
    "code": 101,
@@ -533,6 +533,18 @@
    "code": 101,
    "symbol": "CENN",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797285680,
+   "code": 101,
+   "symbol": "CENN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797285736,
+   "code": 2152,
+   "symbol": "GNLN",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
