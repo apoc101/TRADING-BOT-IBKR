@@ -134,3 +134,49 @@ def test_dry_run_places_nothing(tmp_path, cfgs):
     sb = S.ShortBook(st, alp, *cfgs, load_rulebook(), dry_run=True, now=pd.Timestamp("2026-12-14 09:31", tz=NY))
     sb.run()
     assert alp.orders == {} and sb.st["positions"] == []
+
+
+class SlowAlp(Alp):
+    """Market orders are still "new" when first polled and fill (or cancel) only later, as at the open on 14 Dec 2026."""
+    def __init__(self, px, late_fill=True):
+        super().__init__(px)
+        self.late_fill, self.polls, self.cancelled = late_fill, {}, []
+
+    def latest(self, syms):
+        return {}, {s: {"p": self.px[s]} for s in syms if s in self.px}          # no usable quote: straight to a market order
+
+    def submit(self, **o):
+        r = super().submit(**o)
+        if o["type"] == "market":
+            r.update(status="new", filled_qty="0", filled_avg_price=None)
+        return r
+
+    def cancel(self, oid):
+        self.cancelled.append(oid)
+        o = self.orders[oid]
+        if o["type"] == "market" and o["status"] == "new":
+            if self.late_fill:                                                  # the fill beat the cancel
+                o.update(status="filled", filled_qty=o["qty"], filled_avg_price=self.px[o["symbol"]])
+            else:
+                o["status"] = "canceled"
+        else:
+            super().cancel(oid)
+
+
+def test_a_market_order_that_fills_late_is_never_left_unrecorded(tmp_path, cfgs):
+    now = pd.Timestamp("2026-12-14 09:32", tz=NY)
+    st = state(tmp_path, [sig("AAA")])
+    alp = SlowAlp({"AAA": 10.0})
+    alp.now = now.tz_convert("UTC")
+    sb = S.ShortBook(st, alp, *cfgs, load_rulebook(), now=now)
+    sb.run()
+    [p] = sb.st["positions"]                                                    # the late fill is in the records, with its stop
+    assert (p["symbol"], p["qty"], p["entry"]) == ("AAA", 12, 10.0) and p["stop_order_id"]
+    assert C.expected_positions([], sb.st["positions"]) == {"AAA": -12}
+
+    st2 = state(tmp_path / "b", [sig("AAA")])
+    alp2 = SlowAlp({"AAA": 10.0}, late_fill=False)
+    sb2 = S.ShortBook(st2, alp2, *cfgs, load_rulebook(), now=now)
+    sb2.run()
+    assert sb2.st["positions"] == [] and len(alp2.cancelled) == 1               # no fill: the order is cancelled, not left live
+    assert [o["status"] for o in alp2.orders.values()] == ["canceled"]

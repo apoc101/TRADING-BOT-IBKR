@@ -92,3 +92,16 @@ def test_step_writes_book_file_and_logs_a_breach_once(tmp_path):
     run.one_pass(tmp_path, now + pd.Timedelta(minutes=15))                # same breaches, same day: not logged twice
     assert (tmp_path / "risk" / "breaches.jsonl").read_text().splitlines() == lines
     assert json.loads((tmp_path / "risk" / "book.json").read_text())["clusters_as_of"] == "2026-12-11"
+
+
+def test_sector_for_small_caps_comes_from_sec_industry_codes():
+    from tradebot.risk import sic
+    assert sic.sector(2834) == "Health Care" and sic.sector("7372") == "Information Technology" and sic.sector(6798) == "Real Estate"
+    assert sic.sector(6021) == "Financials" and sic.sector(1311) == "Energy" and sic.sector(2844) == "Consumer Staples"
+    assert sic.sector(None) == "" and sic.sector("x") == "" and sic.sector(9995) == ""
+    m, sp = sic.by_ticker(), book.sectors()
+    assert len(m) > 5000 and "TJX" in m
+    both = [t for t in sp if t in m]
+    assert sum(sp[t] == m[t] for t in both) / len(both) > 0.75           # close enough to the S&P file for a cap
+    got = run.decorate([{"symbol": "AAPL", "side": "buy", "pct": 5}, {"symbol": "FLXS", "side": "buy", "pct": 5}, {"symbol": "ZZZZQ", "side": "buy", "pct": 5}], {})
+    assert [g["sector"] for g in got] == ["Information Technology", "Consumer Discretionary", ""]
