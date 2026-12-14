@@ -159,15 +159,27 @@ def sp500(out: Path) -> None:
 
     html = get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies").text
     tabs = pd.read_html(io.StringIO(html))
-    now = tabs[0]
-    cur = set(now["Symbol"].astype(str).str.replace(".", "-", regex=False).str.upper())
-    ch = tabs[1]
-    ch.columns = ["_".join(str(x) for x in c if not str(x).startswith("Unnamed")).strip("_") if isinstance(c, tuple)
-                  else str(c) for c in ch.columns]
+
+    def flat(df):
+        df = df.copy()
+        df.columns = ["_".join(str(x) for x in c if not str(x).startswith("Unnamed")).strip("_") if isinstance(c, tuple)
+                      else str(c) for c in df.columns]
+        return df
+
+    tabs = [flat(t) for t in tabs]
+    # today's list: the table with a Symbol column; changes: the table with Added and Removed columns (the page has
+    # other small tables, so don't rely on position)
+    now = next(t for t in tabs if any(c.lower() == "symbol" for c in t.columns))
+    sym = next(c for c in now.columns if c.lower() == "symbol")
+    cur = set(now[sym].astype(str).str.replace(".", "-", regex=False).str.upper())
+    ch = next(t for t in tabs if any("added" in c.lower() for c in t.columns) and any("removed" in c.lower() for c in t.columns))
     col = {c.lower(): c for c in ch.columns}
-    dcol = next(c for k, c in col.items() if "date" in k)
-    acol = next(c for k, c in col.items() if k.startswith("added") and "ticker" in k)
-    rcol = next(c for k, c in col.items() if k.startswith("removed") and "ticker" in k)
+    print(f"sp500: change table columns {list(ch.columns)}", flush=True)
+    dcol = next((c for k, c in col.items() if "date" in k), ch.columns[0])
+    acol = next((c for k, c in col.items() if k.startswith("added") and ("ticker" in k or "symbol" in k)),
+                next(c for k, c in col.items() if k.startswith("added")))
+    rcol = next((c for k, c in col.items() if k.startswith("removed") and ("ticker" in k or "symbol" in k)),
+                next(c for k, c in col.items() if k.startswith("removed")))
     why = next((c for k, c in col.items() if "reason" in k), None)
     rows = []
     for _, r in ch.iterrows():
@@ -224,7 +236,10 @@ def main() -> int:
         sic(out, work, m)
         (work / "submissions.zip").unlink(missing_ok=True)
     if "sp500" in parts:
-        sp500(out)
+        try:                                    # a Wikipedia layout change must not lose the SEC parts above
+            sp500(out)
+        except Exception as e:                  # noqa: BLE001
+            print(f"sp500 FAILED (other parts kept): {type(e).__name__}: {e}", flush=True)
     (out / "manifest_fundamentals.json").write_text(json.dumps(dict(
         made=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), parts=sorted(parts), from_year=a.from_year), indent=1))
     return 0
