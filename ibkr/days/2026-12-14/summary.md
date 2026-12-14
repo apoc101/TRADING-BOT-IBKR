@@ -1,6 +1,6 @@
 # Paper trading, 2026-12-14
 
-Updated 13:31 New York.
+Updated 13:46 New York.
 
 | Sleeve | Balance | Today net | Trades today | Open |
 |---|---|---|---|---|
@@ -15,9 +15,10 @@ None.
 
 None.
 
-## Signals: 1
+## Signals: 2
 
 - score 26.0 below 70: 1
+- score 29.0 below 70: 1
 
 ## Rejections, unresolved orders and errors: 0
 
