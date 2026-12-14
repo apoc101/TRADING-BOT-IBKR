@@ -1,11 +1,11 @@
 {
- "time": "2026-12-14T17:46:10.137456+00:00",
+ "time": "2026-12-14T17:56:13.516164+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 56,
+ "streaming": 55,
  "hot": [
   "GNLN",
   "CRIS",
@@ -22,9 +22,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
- "line_cap": 57,
- "l1_rows_per_min": 2019.8,
+ "line_refused": [
+  "CENN"
+ ],
+ "line_cap": 55,
+ "l1_rows_per_min": 2061.6,
  "watching": {
   "ADAG": [
    "gap +15% pm $0.0m",
@@ -32,11 +34,11 @@
   ],
   "AERT": [
    "news mover 10% #29261",
-   "crawler watchlist #38"
+   "crawler watchlist #39"
   ],
   "AKAN": [
    "gap +25% pm $3.9m",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "ALKT": [
    "switcher near close"
@@ -54,10 +56,6 @@
   "CANF": [
    "news fda #27706",
    "crawler watchlist #9"
-  ],
-  "CENN": [
-   "gap +2324% pm $0.0m",
-   "scanner TOP_PERC_LOSE #15"
   ],
   "CHAI": [
    "gap +12% pm $0.0m",
@@ -77,20 +75,20 @@
   "DGNX": [
    "gap +900% pm $0.0m",
    "news other halt #27293",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "ESLT": [
    "news contract-award #27262"
   ],
   "FISN": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "GBX": [
    "switcher near close"
   ],
   "GIBO": [
    "news mover 10% #29132",
-   "crawler watchlist #37"
+   "crawler watchlist #38"
   ],
   "GLXG": [
    "news mover 10% #29405",
@@ -99,7 +97,7 @@
   "GNLN": [
    "gap +74% pm $72.3m",
    "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "HBAN": [
    "news cyber-incident #26773",
@@ -162,7 +160,7 @@
   "PSQL": [
    "gap +16% pm $0.3m",
    "news mover 10% #28880",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "QQQ": [
    "core"
@@ -172,6 +170,7 @@
   ],
   "RPGL": [
    "news mover 10% #29205",
+   "crawler watchlist #29",
    "scanner TOP_PERC_GAIN #9"
   ],
   "SF": [
@@ -203,12 +202,12 @@
   ],
   "VATE": [
    "news mover 10% #29198",
-   "crawler watchlist #40"
+   "crawler watchlist #41"
   ],
   "VOGX": [
    "news mover 10% #29167",
    "crawler watchlist #25",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "WSHP": [
    "gap +11% pm $0.0m",
@@ -221,7 +220,7 @@
   "XLAB": [
    "gap +19% pm $2.7m",
    "news 8-K 1.01 #28865",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "XPON": [
    "gap +24% pm $107.7m",
@@ -232,7 +231,7 @@
   "YAAS": [
    "news mover 10% #29189",
    "crawler watchlist #13",
-   "scanner HOT_BY_VOLUME #5"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "YMAT": [
    "gap +43% pm $11.4m",
@@ -241,11 +240,11 @@
   "YSXT": [
    "gap +27% pm $28.7m",
    "news mover 10% #28888",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "ZDGE": [
    "news earnings #27578",
-   "crawler watchlist #29"
+   "crawler watchlist #30"
   ]
  },
  "hot_log": [
@@ -405,7 +404,7 @@
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 525,
+  "minutes": 535,
   "missing": 0,
   "gaps": []
  },
@@ -424,19 +423,13 @@
   ]
  },
  "rows": {
-  "l1": 885021,
-  "trades": 1143367,
-  "quotes": 548187,
-  "depth": 2759676,
-  "events": 1961
+  "l1": 904710,
+  "trades": 1145369,
+  "quotes": 550017,
+  "depth": 2770755,
+  "events": 1971
  },
  "errors": [
-  {
-   "t": 1797261372,
-   "code": 101,
-   "symbol": "DFSC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797261372,
    "code": 101,
@@ -487,6 +480,12 @@
   },
   {
    "t": 1797269470,
+   "code": 101,
+   "symbol": "CENN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797270370,
    "code": 101,
    "symbol": "CENN",
    "msg": "Max number of tickers has been reached"
