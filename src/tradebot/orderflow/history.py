@@ -98,6 +98,65 @@ def day_history(day_dir: Path | str) -> dict | None:
     return out
 
 
+HALT_COLS = ["date", "symbol", "halted_at", "resumed_at", "halt_code", "reason", "news_halt", "source", "halt_id",
+             "seen_delay_minutes", "watched"]
+
+
+def day_halts(day_dir: Path | str) -> pd.DataFrame:
+    """Every trading halt seen during a recorded session (04:00-20:00 New York), one row per halt: the crawler's
+    market-wide halt feed (all US stocks, tracked or not) plus IBKR's own halted flag on streamed names (source
+    "ibkr"). Times are UTC; resumed_at is empty while a halt is still open at the end of the file."""
+    from tradebot.orderflow import features as F
+    day_dir = Path(day_dir)
+    ev = F.load(day_dir, "events")
+    rows: dict = {}
+    open_ib: dict = {}
+    iso = lambda ts: pd.Timestamp(int(ts), tz="UTC").isoformat(timespec="seconds")   # noqa: E731
+    if len(ev):
+        ev = ev[ev["kind"].isin(["halt", "resume", "ibkr_halted", "ibkr_resumed"])].sort_values("ts")
+    for ts, sym, kind, ref, det in zip(ev["ts"], ev["symbol"], ev["kind"], ev["ref"], ev["detail"]) if len(ev) else []:
+        if kind in ("halt", "resume"):
+            try:
+                d = json.loads(det) if isinstance(det, str) else {}
+            except ValueError:
+                d = {}
+            key = ("c", d.get("halt_id") if d.get("halt_id") is not None else f"{sym}|{ts if kind == 'halt' else ''}")
+            r = rows.setdefault(key, {"date": day_dir.name, "symbol": sym, "halted_at": None, "resumed_at": None,
+                                      "halt_code": ref, "reason": d.get("reason"), "news_halt": d.get("news_halt"),
+                                      "source": "crawler", "halt_id": d.get("halt_id"),
+                                      "seen_delay_minutes": d.get("seen_delay_minutes"), "watched": bool(d.get("watched"))})
+            r["halted_at" if kind == "halt" else "resumed_at"] = iso(ts)
+            r["watched"] = r["watched"] or bool(d.get("watched"))
+        elif kind == "ibkr_halted":
+            open_ib[sym] = rows[("i", sym, int(ts))] = {"date": day_dir.name, "symbol": sym, "halted_at": iso(ts), "resumed_at": None,
+                                                         "halt_code": ref, "reason": None, "news_halt": None, "source": "ibkr",
+                                                         "halt_id": None, "seen_delay_minutes": None, "watched": True}
+        elif sym in open_ib:
+            open_ib.pop(sym)["resumed_at"] = iso(ts)
+    out = pd.DataFrame(list(rows.values()), columns=HALT_COLS)
+    return out.sort_values(["halted_at", "symbol"], na_position="last").reset_index(drop=True)
+
+
+def export_halts(root: Path | str, force: bool = False) -> int:
+    """<root>/pool/halts/<date>.csv for every recorded day (rewritten only while the day's events still grow)."""
+    root = Path(root)
+    out, n = root / "pool" / "halts", 0
+    for d in sorted(root.glob("20??-??-??")):
+        src = next((f for f in (d / "events.parquet", d / "events") if f.exists()), None)
+        dst = out / f"{d.name}.csv"
+        if src is None or not (d / "summary.json").exists():
+            continue                                   # only finished sessions, so a file never changes after
+        if not force and dst.exists():
+            continue
+        h = day_halts(d)
+        out.mkdir(parents=True, exist_ok=True)
+        tmp = dst.with_suffix(".tmp")
+        h.to_csv(tmp, index=False)
+        tmp.rename(dst)
+        n += 1
+    return n
+
+
 TAPE_VERSION = 1
 TAPE_KEEP_DAYS = 60
 

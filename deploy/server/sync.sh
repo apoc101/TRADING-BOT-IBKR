@@ -166,7 +166,7 @@ timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape -
   echo "}}"
 } > /tmp/server_status.json
 install -o tradebot -m 644 /tmp/server_status.json "$D/status.json"
-for f in status.json backup.json; do
+for f in status.json backup.json restore_test.json; do
   [ -f "$OF/$f" ] && install -o tradebot -m 644 "$OF/$f" "$D/orderflow_$f"
 done
 [ -f "$OF/history/status.json" ] && install -o tradebot -m 644 "$OF/history/status.json" "$D/backfill_status.json"
