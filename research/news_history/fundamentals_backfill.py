@@ -153,12 +153,45 @@ def sic(out: Path, work: Path, cik_ticker: dict[int, str]) -> None:
     print(f"sic: {n} companies", flush=True)
 
 
+def sp500_snapshots(out: Path) -> None:
+    """S&P 500 membership from the public dataset github.com/fja05680/sp500 ("S&P 500 Historical Components &
+    Changes" CSV: one row per change date with the full member list), rebuilt into spells. Preferred over Wikipedia
+    because it lists every member on every change date back to 1996."""
+    import requests
+    ls = requests.get("https://api.github.com/repos/fja05680/sp500/contents", timeout=60).json()
+    name = sorted(x["name"] for x in ls if x["name"].startswith("S&P 500 Historical Components") and x["name"].endswith(".csv"))[-1]
+    raw = requests.get("https://raw.githubusercontent.com/fja05680/sp500/master/" + requests.utils.quote(name), timeout=120).text
+    rows = []
+    for r in csv.DictReader(io.StringIO(raw)):
+        d = r.get("date") or r.get("Date")
+        ts = {t.strip().upper().replace(".", "-") for t in (r.get("tickers") or r.get("Tickers") or "").split(",") if t.strip()}
+        if d and ts:
+            rows.append((d[:10], ts))
+    rows.sort()
+    spells, open_ = [], {}
+    prev: set = set()
+    for d, ts in rows:
+        for t in ts - prev:
+            open_[t] = d
+        for t in prev - ts:
+            spells.append((t, open_.pop(t, ""), d))
+        prev = ts
+    spells += [(t, s, "") for t, s in open_.items()]
+    idx = out.parent / "index"
+    idx.mkdir(parents=True, exist_ok=True)
+    with open(idx / "sp500_members.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["ticker", "start", "end"]); w.writerows(sorted(spells))
+    (idx / "sp500_source.txt").write_text(f"github.com/fja05680/sp500 {name}; {len(rows)} snapshot dates {rows[0][0]}..{rows[-1][0]}\n")
+    print(f"sp500: {name}: {len(rows)} dates {rows[0][0]}..{rows[-1][0]}, {len(prev)} members now, {len(spells)} spells", flush=True)
+
+
 def sp500(out: Path) -> None:
-    """Today's S&P 500 list and its change history from Wikipedia, rebuilt into membership spells."""
+    """Today's S&P 500 list and its change history from Wikipedia, rebuilt into membership spells (fallback)."""
     import pandas as pd
 
     html = get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies").text
     tabs = pd.read_html(io.StringIO(html))
+    print("sp500 wikipedia tables:", [list(map(str, t.columns))[:6] for t in tabs], flush=True)
 
     def flat(df):
         df = df.copy()
@@ -236,10 +269,14 @@ def main() -> int:
         sic(out, work, m)
         (work / "submissions.zip").unlink(missing_ok=True)
     if "sp500" in parts:
-        try:                                    # a Wikipedia layout change must not lose the SEC parts above
-            sp500(out)
+        try:                                    # a source failure must not lose the SEC parts above
+            sp500_snapshots(out)
         except Exception as e:                  # noqa: BLE001
-            print(f"sp500 FAILED (other parts kept): {type(e).__name__}: {e}", flush=True)
+            print(f"sp500 snapshots FAILED, trying Wikipedia: {type(e).__name__}: {e}", flush=True)
+            try:
+                sp500(out)
+            except Exception as e2:             # noqa: BLE001
+                print(f"sp500 FAILED (other parts kept): {type(e2).__name__}: {e2}", flush=True)
     (out / "manifest_fundamentals.json").write_text(json.dumps(dict(
         made=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), parts=sorted(parts), from_year=a.from_year), indent=1))
     return 0
