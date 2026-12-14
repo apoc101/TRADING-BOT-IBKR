@@ -425,6 +425,10 @@ def build(state: Path, cfg: dict, rules: dict, now: pd.Timestamp | None = None, 
         daily_review=read_feed(state, "daily_review"),
         news_tracker=read_feed(state, "news_tracker_review"),
         squeeze=squeeze_block(state, now, live),
+        short_book=short_book_block(state),
+        research_signals=read_feed(state, "signals_review"),
+        situations=read_feed(state, "situation_review"),
+        fill_sim=read_feed(state, "fill_sim_review"),
         news=news_block(state, now, set(sc["symbol"]) if scores else set(), rules["universe"]["excluded_symbols"]),
     ))
 
@@ -483,6 +487,55 @@ def news_block(state: Path, now: pd.Timestamp, universe: set, excluded=()) -> di
                   for k, v in sorted(tags.items(), key=lambda kv: (-kv[1]["n_24h"], -kv[1]["n_7d"])) if k not in set(excluded) and v["n_7d"]][:60])
     except Exception as e:  # noqa: BLE001 - the dashboard must never break on the news feed
         return dict(error=f"{type(e).__name__}: {e}"[:200])
+
+
+def short_book_block(state: Path) -> dict | None:
+    """The short book paper runner (tradebot.shorts.run): the book, its sleeve, open and closed shorts, decisions."""
+    try:
+        cfg = yaml.safe_load(open(ROOT / "config" / "shorts.yaml"))
+        root = state / "shorts"
+        book, tr = cfg["book"], cfg["trade"]
+        start = float(cfg["sleeves"][book["sleeve"]]["start_balance_usd"])
+        st = json.loads((root / "state.json").read_text()) if (root / "state.json").exists() else {"positions": []}
+        f = root / "trades.csv"
+        t = pd.read_csv(f) if f.exists() and f.stat().st_size else pd.DataFrame()
+        net = float(pd.to_numeric(t["net_usd"], errors="coerce").sum()) if len(t) else 0.0
+        pcts = (pd.to_numeric(t["net_usd"], errors="coerce") / (pd.to_numeric(t["entry_price"], errors="coerce") * pd.to_numeric(t["qty"], errors="coerce")) * 100) if len(t) else pd.Series(dtype=float)
+        feed, why = [], Counter()
+        days = sorted(p for p in (root / "days").iterdir() if p.is_dir())[-15:] if (root / "days").exists() else []
+        for d in days:
+            ev = d / "events.jsonl"
+            if not ev.exists():
+                continue
+            for line in ev.read_text().splitlines():
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                if e.get("kind") in ("signal", "entry", "exit", "error", "unresolved", "reject"):
+                    feed.append({"date": d.name, **{k: e.get(k) for k in ("time", "kind", "symbol", "part", "decision", "why", "note", "qty", "entry",
+                                                                           "stop_price", "exit_date", "exit_reason", "exit_price", "net_usd", "borrow_fee_pct")
+                                                    if e.get(k) is not None}})
+                if e.get("kind") == "signal":
+                    why["shorted" if e.get("decision") == "short" else (e.get("why") or "skipped").split(" (")[0][:60]] += 1
+        sig = root / "days" / (days[-1].name if days else "") / "signals.csv"
+        today = pd.read_csv(sig).to_dict("records") if days and sig.exists() and sig.stat().st_size > 5 else []
+        return dict(strategy=book["strategy"], sleeve=book["sleeve"], parts=book["parts"], tested=(registry_get(book["strategy"]).get("tested") or {}),
+                    rules=dict(size_pct=tr["size_pct_of_balance"], max_open=tr["max_open"], stop_pct=tr["disaster_stop_pct"],
+                               borrow_rate=tr["borrow_rate_pct_year"], max_borrow=tr.get("max_borrow_pct_year")),
+                    start=start, balance=round(start + net, 2), closed=int(len(t)), avg_pct=None if not len(pcts) else round(float(pcts.mean()), 2),
+                    wins=int((pd.to_numeric(t["net_usd"], errors="coerce") > 0).sum()) if len(t) else 0,
+                    positions=[{k: p.get(k) for k in ("symbol", "qty", "entry", "stop_price", "entry_date", "exit_date", "part", "borrow_rate_pct_year")}
+                               for p in st.get("positions", [])],
+                    trades=t.tail(60).where(t.tail(60).notna(), None).to_dict("records") if len(t) else [],
+                    signals_date=days[-1].name if days else None, signals=today, why=dict(why.most_common()), feed=feed[-80:])
+    except Exception:  # noqa: BLE001 - the dashboard must never break on this
+        return None
+
+
+def registry_get(name: str) -> dict:
+    from tradebot.pipeline import registry
+    return registry.get(name)
 
 
 def squeeze_block(state: Path, now: pd.Timestamp, live: bool = True) -> dict | None:

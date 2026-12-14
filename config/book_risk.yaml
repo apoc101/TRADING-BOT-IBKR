@@ -1,0 +1,21 @@
+# Book-level risk caps (pipeline phase 4). RECORDS ONLY: the bots measure the book against these and log what
+# would have been blocked; nothing is blocked or resized until James switches `enforce` on (a rule change: PR + his OK).
+# Every cap is a percent of the account's value. Shorts count at their stake (the cash at risk if the stock doubles).
+enforce: false
+caps:
+  gross: 100        # long stakes + short stakes
+  long: 80          # all longs together
+  short: 40         # all shorts together
+  name: 10          # one stock
+  sector: 30        # one GICS sector (S&P 500 names only for now; other stocks have no sector yet)
+  strategy: 40      # one strategy (the switcher's parts count separately)
+  situation: 30     # stocks sharing one situation event (offering, no_news_mover_up ...), longs and shorts apart
+  micro: 25         # stocks under $300m
+  cluster: 25       # stocks that move together: net stake in a group whose daily returns correlate above the threshold
+correlation:
+  lookback_days: 60
+  min_days: 30
+  threshold: 0.7
+# The forward-test account holds at most 5 positions of about 5%, so these caps rarely bind on it. The same
+# measurement on every open forward-test position (each counted at one 5% stake) shows what a full book would breach.
+notional_stake_pct: 5
