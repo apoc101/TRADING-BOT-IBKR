@@ -159,7 +159,14 @@ def sp500_snapshots(out: Path) -> None:
     because it lists every member on every change date back to 1996."""
     import requests
     ls = requests.get("https://api.github.com/repos/fja05680/sp500/contents", timeout=60).json()
-    name = sorted(x["name"] for x in ls if x["name"].startswith("S&P 500 Historical Components") and x["name"].endswith(".csv"))[-1]
+    import re
+    from datetime import datetime
+
+    def stamp(n):                                   # newest dated file wins: "...Changes(MM-DD-YYYY).csv"
+        m = re.search(r"\((\d{2})-(\d{2})-(\d{4})\)", n)
+        return datetime(int(m[3]), int(m[1]), int(m[2])) if m else datetime(1900, 1, 1)
+    names = [x["name"] for x in ls if x["name"].startswith("S&P 500 Historical Components") and x["name"].endswith(".csv")]
+    name = max(names, key=stamp)
     raw = requests.get("https://raw.githubusercontent.com/fja05680/sp500/master/" + requests.utils.quote(name), timeout=120).text
     rows = []
     for r in csv.DictReader(io.StringIO(raw)):
