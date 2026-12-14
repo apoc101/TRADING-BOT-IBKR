@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T20:10:13.618988+00:00",
+ "time": "2026-12-14T20:20:17.122716+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "MSAI",
   "YAAS",
+  "MSAI",
   "FISN"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "MSAI": "flex",
   "YAAS": "catalyst",
+  "MSAI": "flex",
   "FISN": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "CENN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1786.8,
+ "l1_rows_per_min": 1922.6,
  "watching": {
   "ADAG": [
    "gap +15% pm $0.0m",
@@ -38,7 +38,7 @@
   ],
   "AKAN": [
    "gap +25% pm $3.9m",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "ALKT": [
    "switcher near close"
@@ -78,7 +78,7 @@
    "news contract-award #27262"
   ],
   "FISN": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "GBX": [
    "switcher near close"
@@ -97,7 +97,7 @@
    "scanner TOP_PERC_GAIN #5"
   ],
   "HBAN": [
-   "news cyber-incident #26773",
+   "news news #29722",
    "switcher new_low_capitulation_long buy"
   ],
   "HVT A": [
@@ -108,7 +108,7 @@
   ],
   "IZM": [
    "gap +13% pm $0.1m",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "KODK": [
    "gap +13% pm $2.2m",
@@ -190,13 +190,13 @@
   ],
   "TSGB": [
    "news mover 10% #29493",
-   "crawler watchlist #18",
-   "scanner TOP_PERC_GAIN #13"
+   "crawler watchlist #18"
   ],
   "TWG": [
    "gap +23% pm $0.6m",
    "news mover 25% #28879",
-   "crawler watchlist #20"
+   "crawler watchlist #20",
+   "scanner TOP_PERC_GAIN #23"
   ],
   "UEC": [
    "news news #27929",
@@ -209,7 +209,7 @@
   "VOGX": [
    "news mover 10% #29167",
    "crawler watchlist #27",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "WSHP": [
    "gap +11% pm $0.0m",
@@ -241,7 +241,7 @@
   "YSXT": [
    "gap +27% pm $28.7m",
    "news mover 10% #28888",
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "ZDGE": [
    "news earnings #27578",
@@ -429,16 +429,16 @@
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 669,
+  "minutes": 679,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "MSAI": [
+  "YAAS": [
    "NASDAQ",
    "IEX"
   ],
-  "YAAS": [
+  "MSAI": [
    "NASDAQ",
    "IEX"
   ],
@@ -448,19 +448,13 @@
   ]
  },
  "rows": {
-  "l1": 1153318,
-  "trades": 1247359,
-  "quotes": 588523,
-  "depth": 3122094,
-  "events": 2261
+  "l1": 1172878,
+  "trades": 1253459,
+  "quotes": 591243,
+  "depth": 3154165,
+  "events": 2273
  },
  "errors": [
-  {
-   "t": 1797271271,
-   "code": 101,
-   "symbol": "CENN",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797272172,
    "code": 101,
@@ -511,6 +505,12 @@
   },
   {
    "t": 1797278476,
+   "code": 101,
+   "symbol": "CENN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797279377,
    "code": 101,
    "symbol": "CENN",
    "msg": "Max number of tickers has been reached"
