@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T13:20:18.122013+00:00",
+ "time": "2026-12-14T13:30:52.219791+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "GNLN",
   "NACB",
-  "XPON"
+  "MSAI"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "GNLN": "nonews",
   "NACB": "flex",
-  "XPON": "catalyst"
+  "MSAI": "catalyst"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "SPRC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1173.6,
+ "l1_rows_per_min": 1405.3,
  "watching": {
   "ADVB": [
    "scanner TOP_PERC_LOSE #6"
@@ -281,11 +281,23 @@
    "on": true,
    "slot": "flex",
    "score": 47.55
+  },
+  {
+   "t": "2026-12-14T13:21:17+00:00",
+   "symbol": "XPON",
+   "on": false
+  },
+  {
+   "t": "2026-12-14T13:21:17+00:00",
+   "symbol": "MSAI",
+   "on": true,
+   "slot": "catalyst",
+   "score": 44.74
   }
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 259,
+  "minutes": 269,
   "missing": 0,
   "gaps": []
  },
@@ -298,25 +310,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "XPON": [
+  "MSAI": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 258889,
-  "trades": 418030,
-  "quotes": 198337,
-  "depth": 740082,
-  "events": 946
+  "l1": 272781,
+  "trades": 467910,
+  "quotes": 221952,
+  "depth": 829634,
+  "events": 966
  },
  "errors": [
-  {
-   "t": 1797242460,
-   "code": 101,
-   "symbol": "XPON",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797243361,
    "code": 101,
@@ -370,6 +376,12 @@
    "code": 101,
    "symbol": "SPRC",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797254478,
+   "code": 2152,
+   "symbol": "MSAI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
