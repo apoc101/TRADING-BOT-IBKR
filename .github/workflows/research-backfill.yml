@@ -2,6 +2,9 @@
 #  - SEC 8-K filings, insider buys and sells, shares outstanding (parts 8k,insider,shares) -> sec/
 #  - short-side data for the movers lab (parts shvol,shortint,ibkr,iborrowdesk) -> finra/: FINRA daily short volume,
 #    FINRA short interest, IBKR's borrow file, iborrowdesk borrow history (research/news_history/finra_backfill.py)
+#  - research data upgrade (parts facts,sic,sp500): XBRL fundamentals incl. shares outstanding and public float ->
+#    sec/facts/, SIC sector codes -> sec/sic.csv.gz, S&P 500 membership history -> index/
+#    (research/news_history/fundamentals_backfill.py)
 # Runs here because sec.gov, FINRA, IBKR's FTP and iborrowdesk are not reachable from the cloud sessions.
 name: Research backfill (SEC history)
 
@@ -12,7 +15,7 @@ on:
         description: "First year to keep"
         default: "2015"
       only:
-        description: "Which parts: 8k,insider,shares and/or shvol,shortint,ibkr,iborrowdesk"
+        description: "Which parts: 8k,insider,shares and/or shvol,shortint,ibkr,iborrowdesk and/or facts,sic,sp500"
         default: "8k,insider,shares"
 
 concurrency:
@@ -33,7 +36,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - run: pip install requests
+      - run: pip install requests pandas lxml
 
       - name: Download and condense
         if: contains(inputs.only, '8k') || contains(inputs.only, 'insider') || contains(inputs.only, 'shares')
@@ -45,12 +48,23 @@ jobs:
         if: contains(inputs.only, 'shvol') || contains(inputs.only, 'shortint') || contains(inputs.only, 'ibkr') || contains(inputs.only, 'iborrowdesk')
         run: python research/news_history/finra_backfill.py --out out_finra --parts "${{ inputs.only }}" --from "${{ inputs.from_year }}-01-01"
 
+      - name: Fundamentals, sector codes, S&P 500 membership
+        if: contains(inputs.only, 'facts') || contains(inputs.only, 'sic') || contains(inputs.only, 'sp500')
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          git fetch --depth 1 origin research-data && git show FETCH_HEAD:sec/tickers_old.csv.gz > "$RUNNER_TEMP/old.csv.gz" || true
+          parts=$(echo "${{ inputs.only }}" | tr ',' '\n' | grep -E '^(facts|sic|sp500)$' | paste -sd, -)
+          python research/news_history/fundamentals_backfill.py --out out_fund/sec --work "$RUNNER_TEMP/fund" \
+            --from-year "${{ inputs.from_year }}" --parts "$parts" --old-tickers "$RUNNER_TEMP/old.csv.gz"
+
       - name: Save to branch research-data
         run: |
           ls -la out out_finra || true
           git fetch --depth 1 origin research-data && git worktree add -B research-data rd FETCH_HEAD || git worktree add --orphan -b research-data rd
           if [ -d out ]; then mkdir -p rd/sec && cp out/* rd/sec/; fi
           if [ -d out_finra ]; then mkdir -p rd/finra && cp out_finra/* rd/finra/; fi
+          if [ -d out_fund ]; then mkdir -p rd/sec rd/index && cp -r out_fund/sec/. rd/sec/ && { [ -d out_fund/index ] && cp -r out_fund/index/. rd/index/ || true; }; fi
           cd rd
           git config user.name "research-backfill"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
