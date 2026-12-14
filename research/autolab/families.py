@@ -1687,6 +1687,45 @@ def s_daytime_reversal_neg(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_gross_profitability(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest gross profit / total assets (latest annual gross
+    profit and latest balance sheet, both known before that session) (Novy-Marx 2013: profitable firms earn more)."""
+    def f():
+        import refdata
+        gp = refdata.fact(mkt, "GrossProfit", period="a")
+        at = refdata.fact(mkt, "Assets")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.where(at > 0, gp / at, np.nan).astype("float32")
+    score = _memo(mkt, "gp_assets", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_cash_runway(mkt, tier, q):
+    """A new quarterly report (first session after a 10-Q/10-K net income filing) shows a loss and cash covering fewer
+    than `q` quarters of that loss: short the next open (firms about to run out of cash raise equity at a discount)."""
+    def f():
+        import refdata
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="q")
+        cash = refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue")
+        new = np.zeros_like(ni, dtype=bool)
+        new[1:] = np.isfinite(ni[1:]) & (ni[1:] != ni[:-1])
+        with np.errstate(invalid="ignore", divide="ignore"):
+            run = np.where(ni < 0, cash / -ni, np.inf)
+        return new, run.astype("float32")
+    new, run = _memo(mkt, "cash_runway", f)
+    return new & (np.nan_to_num(run, nan=np.inf) < q) & tier_mask(mkt, tier)
+
+
+def s_sp500_deletion(mkt, tier):
+    """The first session a stock is no longer in the S&P 500 while it still trades (deleted, not taken over): buy
+    the next open (Chen, Noronha and Singal 2004: deletion selling overshoots and the price recovers)."""
+    import refdata
+    sp = refdata.sp500(mkt)
+    gone = np.zeros_like(sp)
+    gone[1:] = sp[:-1] & ~sp[1:]
+    return gone & np.isfinite(mkt.c) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3087,6 +3126,23 @@ FAMILIES = [
            "day; hold 20 or 40 days. Needs a margin account.",
            -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_daytime_reversal_neg, ("k",), added="2026-12-13"),
+    Family("gross_profitability_long", "New data (SEC XBRL fundamentals). Web research (Novy-Marx 2013, 'The Other Side "
+           "of Value'). Each month buy the 10 or 30 stocks with the highest gross profit / total assets, using only "
+           "filings already public; hold 20 or 40 days. Reason: profitable firms are under-priced relative to their "
+           "future earnings. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_gross_profitability, ("k",), added="2026-12-14"),
+    Family("cash_runway_short", "New data (SEC XBRL fundamentals). When a quarterly report shows a loss and cash "
+           "covering under 1 or 2 quarters of it, short the next open, hold 20 or 40 days. Reason: firms about to run out "
+           "of cash must sell stock at a discount soon (McLean, Pontiff and Watanabe 2009 on financing need; the "
+           "project's dilution shorts reacted to the filing, this front-runs it). Needs a margin account.",
+           -1, {"q": [1, 2], "hold": [20, 40], "stop": [None]},
+           s_cash_runway, ("q",), added="2026-12-14"),
+    Family("sp500_deletion_long", "New data (S&P 500 membership history). Buy the next open after a stock leaves the "
+           "S&P 500 but keeps trading; hold 20 or 60 days. Reason: index funds must sell on the deletion date whatever "
+           "the price, and the overshoot reverses (Chen, Noronha and Singal 2004). Long-only.",
+           1, {"hold": [20, 60], "stop": [None]},
+           s_sp500_deletion, (), added="2026-12-14"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
