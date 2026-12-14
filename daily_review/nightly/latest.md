@@ -173,6 +173,6 @@ Sources: research loop ledger (project files autolab/ledger), crawler feed (pape
 
 
 ## Notes
-- First near-miss trade closed: reverse_split_short small on VIVS, +0.9% net after 5 days. It swung from +3.5% to -9.3% and back with no news. In real life the IBKR borrow fee (~188%/yr, about 0.5% a day) would have taken roughly 2.5 points, turning it into a small loss. That's the case for the borrow-cap lead the movers lab is testing.
+- First near-miss trade closed: reverse_split_short small on VIVS, +0.9% net after 5 days. It swung from +3.5% to -9.3% and back with no news. The net uses the research loop's borrow estimate. At IBKR's actual fee (~188%/yr, about 0.5% a calendar day) the 7 days held would have cost about 3.6%, so in real life it was most likely a loss of 2-3%. That's the case for the borrow-cap lead the movers lab is testing.
 - The other reverse-split shorts are working: RC +25.7% after 4 days (cheap borrow at IBKR), CYPH +6.3% after 1 day. MEI (deadcat_short) is -1.7% and MBX (gap_hold_long) +0.8%.
 - Another down day (SPY -1.1%, QQQ -1.4%). No new near-miss signals.
