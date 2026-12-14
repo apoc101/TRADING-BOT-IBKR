@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T23:24:12.989716+00:00",
+ "time": "2026-12-14T23:34:46.707434+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "MSAI",
   "GNLN",
+  "MSAI",
   "FISN"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "MSAI": "flex",
   "GNLN": "catalyst",
+  "MSAI": "flex",
   "FISN": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "CENN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 478.8,
+ "l1_rows_per_min": 508.4,
  "watching": {
   "AASE": [
    "news volatility pause #29066",
@@ -460,16 +460,16 @@
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 863,
+  "minutes": 873,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "MSAI": [
+  "GNLN": [
    "NASDAQ",
    "IEX"
   ],
-  "GNLN": [
+  "MSAI": [
    "NASDAQ",
    "IEX"
   ],
@@ -479,19 +479,13 @@
   ]
  },
  "rows": {
-  "l1": 1349629,
-  "trades": 1300753,
-  "quotes": 610279,
-  "depth": 3315646,
-  "events": 3022
+  "l1": 1353836,
+  "trades": 1301159,
+  "quotes": 610612,
+  "depth": 3316762,
+  "events": 3043
  },
  "errors": [
-  {
-   "t": 1797281527,
-   "code": 2152,
-   "symbol": "RPGL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797282079,
    "code": 101,
@@ -542,6 +536,12 @@
   },
   {
    "t": 1797290182,
+   "code": 101,
+   "symbol": "CENN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797291082,
    "code": 101,
    "symbol": "CENN",
    "msg": "Max number of tickers has been reached"
