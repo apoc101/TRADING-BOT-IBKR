@@ -88,7 +88,8 @@ def overseer(state: Path, day: str) -> dict | None:
         return None
     found = Counter(f for r in rows for f in r.get("findings", []))
     h = control.status(state)
-    return dict(checks=len(rows), clear=sum(r.get("status") == "ok" for r in rows), alerts=[k for k in found if k.startswith("alert")][:6],
+    still = set(rows[-1].get("findings", []))                  # a finding absent from the day's last check has cleared
+    return dict(cleared=[k for k in found if k not in still], checks=len(rows), clear=sum(r.get("status") == "ok" for r in rows), alerts=[k for k in found if k.startswith("alert")][:6],
                 warnings=[k for k in found if k.startswith("warn")][:6], halted=bool(h.get("halted")),
                 halt_reason=h.get("reason") if h.get("halted") else None, halt_by=h.get("by") if h.get("halted") else None)
 
@@ -169,7 +170,8 @@ def report_lines(p: dict) -> list[str]:
     if s and s["skip_reasons"]:
         out += ["", "Squeeze signals not traded: " + "; ".join(f"{k} ({v})" for k, v in s["skip_reasons"].items()) + "."]
     if o and (o["alerts"] or o["warnings"]):
-        out += [""] + [f"- Overseer {x}" for x in o["alerts"] + o["warnings"]]
+        gone = set(o.get("cleared") or [])
+        out += [""] + [f"- Overseer {x}" + (" (earlier today; cleared by the day's last check)" if x in gone else "") for x in o["alerts"] + o["warnings"]]
     if p.get("unread"):
         out += ["", "Could not read: " + "; ".join(p["unread"])]
     return out + [""]
