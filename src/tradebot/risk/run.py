@@ -7,7 +7,7 @@ Books:
   ibkr_paper        the IBKR paper sleeves (ibkr/state.json)
 
 Each position gets its situation event and size tier from situations/latest.json and its sector from the
-S&P 500 reference file. Stocks that move together come from risk/clusters.json, rebuilt once a day after the
+S&P 500 reference file, or from SEC industry codes for other stocks (tradebot.risk.sic). Stocks that move together come from risk/clusters.json, rebuilt once a day after the
 close with --clusters (one Alpaca daily-bars request for the open names).
 
 Output: <state>/risk/book.json, and a line in risk/breaches.jsonl the first time a book goes over a cap each day.
@@ -74,7 +74,8 @@ def books(state: Path, cfg: dict) -> dict[str, list[dict]]:
 
 
 def decorate(positions: list[dict], situations: dict[str, dict]) -> list[dict]:
-    sec = book.sectors()
+    from tradebot.risk import sic
+    sec = {**sic.by_ticker(), **book.sectors()}           # S&P 500 sectors first; SEC industry codes for the rest
     out = []
     for p in positions:
         s = situations.get(p["symbol"], {})
@@ -128,7 +129,7 @@ def one_pass(state: Path, now: pd.Timestamp | None = None, clusters: bool = Fals
     groups = cl.get("groups") or []
     out = {"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "date": day, "enforce": bool(cfg.get("enforce")),
            "caps": cfg["caps"], "clusters_as_of": cl.get("as_of"), "books": {},
-           "note": "Records only: nothing is blocked or resized. Sector is known for S&P 500 names only."}
+           "note": "Records only: nothing is blocked or resized. Sector: S&P 500 file, else the nearest sector for the SEC industry code (approximate)."}
     seen = {(b.get("date"), b.get("book"), b.get("cap"), b.get("group")) for b in _lines(state / "risk" / "breaches.jsonl")}
     new = []
     for name, positions in bs.items():
