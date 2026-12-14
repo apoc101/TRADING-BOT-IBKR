@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T15:12:34.474765+00:00",
+ "time": "2026-12-14T15:22:44.027696+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "GNLN",
-  "NACB",
+  "YAAS",
   "FISN"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "GNLN": "catalyst",
-  "NACB": "flex:halt",
+  "YAAS": "flex:halt",
   "FISN": "nonews"
  },
  "no_data": [],
@@ -22,16 +22,25 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "DFSC",
+  "GAUZ"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 2962.0,
+ "l1_rows_per_min": 3282.2,
  "watching": {
   "ADAG": [
    "gap +15% pm $0.0m",
    "news sec-6k #27666"
   ],
+  "AERT": [
+   "news mover 10% #29261",
+   "crawler watchlist #28",
+   "scanner TOP_PERC_GAIN #19"
+  ],
   "AKAN": [
-   "gap +25% pm $3.9m"
+   "gap +25% pm $3.9m",
+   "scanner TOP_PERC_GAIN #14"
   ],
   "ALKT": [
    "switcher near close"
@@ -43,15 +52,8 @@
    "news merger-acquisition #28356",
    "crawler watchlist #3"
   ],
-  "BIII": [
-   "news 8-K 1.01 #27870",
-   "scanner HOT_BY_VOLUME #22"
-  ],
-  "BKR": [
-   "news merger-acquisition #26777"
-  ],
   "BRIA": [
-   "scanner HOT_BY_VOLUME #7"
+   "scanner HOT_BY_VOLUME #8"
   ],
   "CANF": [
    "news fda #27706",
@@ -78,13 +80,13 @@
   "DGNX": [
    "gap +900% pm $0.0m",
    "news other halt #27293",
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "ESLT": [
    "news contract-award #27262"
   ],
   "FISN": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "GBX": [
    "switcher near close"
@@ -96,7 +98,7 @@
   "GNLN": [
    "gap +74% pm $72.3m",
    "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #1"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "HBAN": [
    "news cyber-incident #26773",
@@ -110,7 +112,7 @@
   ],
   "IZM": [
    "gap +13% pm $0.1m",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "KODK": [
    "gap +13% pm $2.2m",
@@ -159,13 +161,18 @@
   "PSQL": [
    "gap +16% pm $0.3m",
    "news mover 10% #28880",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "QQQ": [
    "core"
   ],
   "RH": [
    "switcher new_low_capitulation_long buy"
+  ],
+  "RPGL": [
+   "news mover 10% #29205",
+   "crawler watchlist #47",
+   "scanner TOP_PERC_GAIN #8"
   ],
   "SF": [
    "news news #27957",
@@ -180,8 +187,8 @@
   ],
   "STI": [
    "news merger-acquisition #27296",
-   "crawler watchlist #41",
-   "scanner HOT_BY_VOLUME #11"
+   "crawler watchlist #44",
+   "scanner HOT_BY_VOLUME #16"
   ],
   "TATT": [
    "news merger-acquisition #27757",
@@ -190,8 +197,8 @@
   "TWG": [
    "gap +23% pm $0.6m",
    "news mover 25% #28879",
-   "crawler watchlist #16",
-   "scanner TOP_PERC_GAIN #8"
+   "crawler watchlist #17",
+   "scanner TOP_PERC_GAIN #21"
   ],
   "UEC": [
    "news news #27929",
@@ -199,13 +206,11 @@
   ],
   "VATE": [
    "news mover 10% #29198",
-   "crawler watchlist #47",
-   "scanner TOP_PERC_GAIN #15"
+   "crawler watchlist #30"
   ],
   "VOGX": [
    "news mover 10% #29167",
-   "crawler watchlist #48",
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "WSHP": [
    "gap +11% pm $0.0m",
@@ -218,7 +223,7 @@
   "XLAB": [
    "gap +19% pm $2.7m",
    "news 8-K 1.01 #28865",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "XPON": [
    "gap +24% pm $107.7m",
@@ -228,19 +233,19 @@
   ],
   "YAAS": [
    "news mover 10% #29189",
-   "crawler watchlist #17",
+   "crawler watchlist #13",
    "scanner TOP_PERC_GAIN #3"
   ],
   "YMAT": [
    "gap +43% pm $11.4m",
    "news other news #27715",
-   "crawler watchlist #43",
-   "scanner TOP_PERC_GAIN #5"
+   "crawler watchlist #46",
+   "scanner TOP_PERC_GAIN #9"
   ],
   "YSXT": [
    "gap +27% pm $28.7m",
    "news mover 10% #28888",
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #24"
   ],
   "ZDGE": [
    "news earnings #27578",
@@ -376,11 +381,23 @@
    "on": true,
    "slot": "catalyst",
    "score": 72.99
+  },
+  {
+   "t": "2026-12-14T15:16:31+00:00",
+   "symbol": "NACB",
+   "on": false
+  },
+  {
+   "t": "2026-12-14T15:16:31+00:00",
+   "symbol": "YAAS",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 48.83
   }
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 371,
+  "minutes": 381,
   "missing": 0,
   "gaps": []
  },
@@ -389,7 +406,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "NACB": [
+  "YAAS": [
    "NASDAQ",
    "IEX"
   ],
@@ -399,31 +416,13 @@
   ]
  },
  "rows": {
-  "l1": 505920,
-  "trades": 828525,
-  "quotes": 442935,
-  "depth": 2010309,
-  "events": 1638
+  "l1": 536509,
+  "trades": 845052,
+  "quotes": 453074,
+  "depth": 2073589,
+  "events": 1679
  },
  "errors": [
-  {
-   "t": 1797254478,
-   "code": 2152,
-   "symbol": "MSAI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797255060,
-   "code": 101,
-   "symbol": "SPRC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797255961,
-   "code": 101,
-   "symbol": "SPRC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797255969,
    "code": 101,
@@ -465,6 +464,24 @@
    "code": 2152,
    "symbol": "GNLN",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797261372,
+   "code": 101,
+   "symbol": "DFSC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797261372,
+   "code": 101,
+   "symbol": "GAUZ",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797261392,
+   "code": 2152,
+   "symbol": "YAAS",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
