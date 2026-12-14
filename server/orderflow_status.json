@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T14:01:07.546027+00:00",
+ "time": "2026-12-14T14:11:11.270916+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "GNLN",
   "MSAI",
-  "FISN"
+  "NACB"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "GNLN": "flex",
   "MSAI": "catalyst",
-  "FISN": "nonews"
+  "NACB": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "SPRC"
  ],
  "line_cap": 54,
- "l1_rows_per_min": 1359.6,
+ "l1_rows_per_min": 1246.3,
  "watching": {
   "ADAG": [
    "gap +15% pm $0.0m",
@@ -320,11 +320,23 @@
    "on": true,
    "slot": "nonews",
    "score": 10.14
+  },
+  {
+   "t": "2026-12-14T14:01:21+00:00",
+   "symbol": "FISN",
+   "on": false
+  },
+  {
+   "t": "2026-12-14T14:01:21+00:00",
+   "symbol": "NACB",
+   "on": true,
+   "slot": "nonews",
+   "score": 29.14
   }
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 300,
+  "minutes": 310,
   "missing": 0,
   "gaps": []
  },
@@ -337,25 +349,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "FISN": [
+  "NACB": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 309213,
-  "trades": 557256,
-  "quotes": 275748,
-  "depth": 1003887,
-  "events": 1079
+  "l1": 321890,
+  "trades": 588939,
+  "quotes": 298513,
+  "depth": 1116516,
+  "events": 1261
  },
  "errors": [
-  {
-   "t": 1797246962,
-   "code": 101,
-   "symbol": "APWC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797248762,
    "code": 101,
@@ -408,6 +414,12 @@
    "t": 1797255981,
    "code": 2152,
    "symbol": "FISN",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797256883,
+   "code": 2152,
+   "symbol": "NACB",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
