@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T10:24:14.297960+00:00",
+ "time": "2026-12-14T10:34:17.239769+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "NACB",
   "GNLN",
-  "YMAT",
   "XPON"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "NACB": "flex",
   "GNLN": "nonews",
-  "YMAT": "flex",
   "XPON": "catalyst"
  },
  "no_data": [],
@@ -22,17 +22,15 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "ONCO"
- ],
+ "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 958.4,
+ "l1_rows_per_min": 893.7,
  "watching": {
   "ADVB": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "AKAN": [
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "ALKT": [
    "switcher near close"
@@ -49,11 +47,8 @@
   "BRIA": [
    "scanner HOT_BY_VOLUME #2"
   ],
-  "CABO": [
-   "hot"
-  ],
   "CHNR": [
-   "scanner HOT_BY_VOLUME #6"
+   "scanner HOT_BY_VOLUME #5"
   ],
   "CRSP": [
    "news clinical-trial #26771"
@@ -62,20 +57,20 @@
    "switcher reverse_split_short short"
   ],
   "DOCS": [
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "DRIO": [
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "ESLT": [
    "news contract-award #27262",
    "crawler watchlist #3"
   ],
   "FISN": [
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "GAUZ": [
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "GBX": [
    "switcher near close"
@@ -86,6 +81,9 @@
   "GOTU": [
    "news guidance #27232"
   ],
+  "GVAI": [
+   "scanner TOP_PERC_LOSE #9"
+  ],
   "HBAN": [
    "news cyber-incident #26773",
    "switcher new_low_capitulation_long buy"
@@ -94,10 +92,10 @@
    "news news #26797"
   ],
   "HPAI": [
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "INCR": [
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #19"
   ],
   "IWM": [
    "core"
@@ -109,10 +107,10 @@
    "news other news #26769"
   ],
   "JOUT": [
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "KALA": [
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #22"
   ],
   "KURA": [
    "news clinical-trial #26770"
@@ -126,17 +124,17 @@
   "MTX": [
    "switcher near close"
   ],
-  "NA": [
-   "scanner TOP_PERC_GAIN #13"
+  "NACB": [
+   "scanner TOP_PERC_LOSE #1"
   ],
   "NXL": [
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "OMCL": [
    "switcher near close"
   ],
   "PFAI": [
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "PWP": [
    "switcher near close"
@@ -154,7 +152,7 @@
    "switcher insider_buyback_book_long buy"
   ],
   "SPWR": [
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "SPY": [
    "core"
@@ -173,16 +171,16 @@
    "switcher insider_buyback_book_long buy"
   ],
   "UTSI": [
-   "scanner HOT_BY_VOLUME #4"
+   "scanner HOT_BY_VOLUME #6"
   ],
   "VNDA": [
-   "scanner TOP_PERC_LOSE #24"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "VZLA": [
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #19"
   ],
   "WNW": [
-   "scanner HOT_BY_VOLUME #14"
+   "scanner HOT_BY_VOLUME #17"
   ],
   "XPON": [
    "news merger-acquisition #27297",
@@ -190,13 +188,13 @@
    "scanner HOT_BY_VOLUME #1"
   ],
   "YMAT": [
-   "scanner TOP_PERC_GAIN #2"
-  ],
-  "YSXT": [
    "scanner TOP_PERC_GAIN #3"
   ],
+  "YSXT": [
+   "scanner TOP_PERC_GAIN #2"
+  ],
   "ZSQR": [
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #13"
   ]
  },
  "hot_log": [
@@ -256,20 +254,32 @@
    "on": true,
    "slot": "catalyst",
    "score": 22.26
+  },
+  {
+   "t": "2026-12-14T10:31:02+00:00",
+   "symbol": "YMAT",
+   "on": false
+  },
+  {
+   "t": "2026-12-14T10:31:02+00:00",
+   "symbol": "NACB",
+   "on": true,
+   "slot": "flex",
+   "score": 47.55
   }
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 83,
+  "minutes": 93,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "GNLN": [
+  "NACB": [
    "NASDAQ",
    "IEX"
   ],
-  "YMAT": [
+  "GNLN": [
    "NASDAQ",
    "IEX"
   ],
@@ -279,19 +289,13 @@
   ]
  },
  "rows": {
-  "l1": 85775,
-  "trades": 87734,
-  "quotes": 51344,
-  "depth": 144747,
-  "events": 282
+  "l1": 95283,
+  "trades": 94240,
+  "quotes": 55169,
+  "depth": 155934,
+  "events": 293
  },
  "errors": [
-  {
-   "t": 1797238862,
-   "code": 2152,
-   "symbol": "YSXT",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; TXSE; AMEX; CHX; PSX; T24X; MEMX; EDGEA; LTSE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data pe"
-  },
   {
    "t": 1797238862,
    "code": 2152,
@@ -345,6 +349,12 @@
    "code": 2152,
    "symbol": "XPON",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797244263,
+   "code": 2152,
+   "symbol": "NACB",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
