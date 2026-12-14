@@ -1,14 +1,24 @@
 {
- "checked_at": "2026-12-14T14:33:10+00:00",
+ "checked_at": "2026-12-14T14:48:28+00:00",
  "mode": "pass",
- "status": "ok",
- "findings": [],
+ "status": "warn",
+ "findings": [
+  {
+   "key": "reconcile",
+   "level": "warn",
+   "message": "Broker and records differ (check 1 of 2 before acting): CYPH: records say +0 shares, broker holds -14; MEI: records say +0 shares, broker holds -26",
+   "halt": false
+  }
+ ],
  "halt": {
   "halted": false
  },
  "records": {},
- "broker": {},
- "passes_today": 1,
+ "broker": {
+  "CYPH": -14,
+  "MEI": -26
+ },
+ "passes_today": 2,
  "realised_today": {
   "reclaim70": 0.0,
   "random": 0.0,
