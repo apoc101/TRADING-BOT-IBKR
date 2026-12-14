@@ -1,5 +1,5 @@
 {
- "time": "2026-12-14T11:37:08.254405+00:00",
+ "time": "2026-12-14T11:47:11.384043+00:00",
  "state": "recording",
  "day": "2026-12-14",
  "connected": true,
@@ -7,30 +7,32 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "XPON",
   "GNLN",
-  "NACB",
-  "XPON"
+  "NACB"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "XPON": "catalyst",
   "GNLN": "nonews",
-  "NACB": "flex",
-  "XPON": "catalyst"
+  "NACB": "flex"
  },
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "CRMD"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 1032.0,
+ "l1_rows_per_min": 854.1,
  "watching": {
   "ADVB": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "AKAN": [
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "ALKT": [
    "switcher near close"
@@ -56,18 +58,15 @@
   "CYPH": [
    "switcher reverse_split_short short"
   ],
-  "DOCS": [
-   "scanner TOP_PERC_LOSE #8"
-  ],
   "DRIO": [
    "scanner TOP_PERC_LOSE #4"
   ],
   "ESLT": [
    "news contract-award #27262",
-   "crawler watchlist #4"
+   "crawler watchlist #5"
   ],
   "FISN": [
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "GAUZ": [
    "scanner TOP_PERC_LOSE #14"
@@ -92,16 +91,16 @@
    "news news #26797"
   ],
   "HPAI": [
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "INCR": [
-   "scanner HOT_BY_VOLUME #23"
+   "scanner HOT_BY_VOLUME #24"
   ],
   "IWM": [
    "core"
   ],
   "IZM": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "JNJ": [
    "news other news #26769"
@@ -129,16 +128,16 @@
   ],
   "NTHI": [
    "news insider buy #27505",
-   "crawler watchlist #3"
+   "crawler watchlist #4"
   ],
   "NXL": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "OMCL": [
    "switcher near close"
   ],
   "PFAI": [
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "PWP": [
    "switcher near close"
@@ -150,7 +149,7 @@
    "switcher new_low_capitulation_long buy"
   ],
   "SCWO": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "SF": [
    "switcher insider_buyback_book_long buy"
@@ -160,13 +159,14 @@
   ],
   "STI": [
    "news merger-acquisition #27296",
-   "crawler watchlist #2"
+   "crawler watchlist #3",
+   "scanner HOT_BY_VOLUME #25"
   ],
   "TOPS": [
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "TWG": [
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "UEC": [
    "switcher insider_buyback_book_long buy"
@@ -175,18 +175,18 @@
    "scanner HOT_BY_VOLUME #7"
   ],
   "VZLA": [
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "WNW": [
    "scanner HOT_BY_VOLUME #20"
   ],
   "XPON": [
    "news merger-acquisition #27297",
-   "crawler watchlist #1",
+   "crawler watchlist #2",
    "scanner HOT_BY_VOLUME #1"
   ],
   "YMAT": [
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "YSXT": [
    "scanner TOP_PERC_GAIN #3"
@@ -194,8 +194,12 @@
   "ZDAI": [
    "scanner TOP_PERC_LOSE #3"
   ],
+  "ZDGE": [
+   "news earnings #27578",
+   "crawler watchlist #1"
+  ],
   "ZSQR": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #13"
   ]
  },
  "hot_log": [
@@ -271,11 +275,15 @@
  ],
  "quiet": {
   "since": "2026-12-14T09:00:31+00:00",
-  "minutes": 156,
+  "minutes": 166,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
+  "XPON": [
+   "NASDAQ",
+   "IEX"
+  ],
   "GNLN": [
    "NASDAQ",
    "IEX"
@@ -283,26 +291,16 @@
   "NACB": [
    "NASDAQ",
    "IEX"
-  ],
-  "XPON": [
-   "NASDAQ",
-   "IEX"
   ]
  },
  "rows": {
-  "l1": 147505,
-  "trades": 151562,
-  "quotes": 85928,
-  "depth": 255972,
-  "events": 440
+  "l1": 156638,
+  "trades": 176175,
+  "quotes": 94138,
+  "depth": 289250,
+  "events": 452
  },
  "errors": [
-  {
-   "t": 1797240063,
-   "code": 2152,
-   "symbol": "GNLN",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; IBEOS; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; T"
-  },
   {
    "t": 1797240656,
    "code": 101,
@@ -355,6 +353,12 @@
    "t": 1797246962,
    "code": 101,
    "symbol": "APWC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797248762,
+   "code": 101,
+   "symbol": "CRMD",
    "msg": "Max number of tickers has been reached"
   }
  ]
