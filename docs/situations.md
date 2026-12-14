@@ -58,8 +58,9 @@ After the close `--clusters` rebuilds the moves-together groups (one daily-bars 
 - `book.replay(trades, caps)` is the book-level test: it walks a list of historical trades through the caps and
   reports trades taken, final value, worst fall and peak exposure, to compare with no caps.
 
-Limits to know: sector is known for S&P 500 names only (small caps need an industry code from SEC data, not yet
-collected). The paper sleeves are measured against their own small starting balance, so one normal reclaim trade
+Limits to know: sector comes from the S&P 500 file, and for other stocks from SEC industry codes mapped to the
+nearest sector (`tradebot.risk.sic`; it agrees with the S&P file on 81% of S&P names, so treat it as approximate).
+The paper sleeves are measured against their own small starting balance, so one normal reclaim trade
 shows as over the one-stock cap there.
 
 ## Where the reviewer shows it
