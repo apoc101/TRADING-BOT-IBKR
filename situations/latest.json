@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "updated": "2026-12-14T17:17:08Z",
+ "updated": "2026-12-14T17:32:08Z",
  "version": 1,
  "market": {
   "vix": "20-30",
@@ -16,6 +16,7 @@
    "AASE",
    "AGXI",
    "CABO",
+   "CRIS",
    "NACB",
    "SNDX",
    "YAAS",
@@ -50,7 +51,6 @@
   "news_gap_down": [
    "AIIO",
    "BMY",
-   "CRIS",
    "RXST"
   ],
   "no_news_gap_up": [
@@ -327,6 +327,36 @@
     "failed_breakout",
     "higher_highs_lows",
     "vwap_reclaim"
+   ],
+   "halted": true,
+   "tier": "micro",
+   "stock_vol": "",
+   "cell": "20-30|down|normal",
+   "vix": "20-30",
+   "spy_trend": "down",
+   "spy_vol": "stormy",
+   "movers": "normal",
+   "follow": ""
+  },
+  {
+   "v": 1,
+   "date": "2026-12-14",
+   "time": "12:32",
+   "sym": "CRIS",
+   "source": "mover",
+   "strategy": "",
+   "event": "halt_reopen",
+   "catalyst": "filing/other news",
+   "direction": "down",
+   "key": "halt_reopen",
+   "move": "down 15%+",
+   "gap_pct": -29.21,
+   "move_pct": -34.08,
+   "rvol": 2.44,
+   "tape": "bull",
+   "patterns": [
+    "consolidation",
+    "decl_vol_decline"
    ],
    "halted": true,
    "tier": "micro",
@@ -1070,36 +1100,6 @@
    "patterns": [],
    "halted": false,
    "tier": "main",
-   "stock_vol": "",
-   "cell": "20-30|down|normal",
-   "vix": "20-30",
-   "spy_trend": "down",
-   "spy_vol": "stormy",
-   "movers": "normal",
-   "follow": ""
-  },
-  {
-   "v": 1,
-   "date": "2026-12-14",
-   "time": "10:47",
-   "sym": "CRIS",
-   "source": "mover",
-   "strategy": "",
-   "event": "news_gap_down",
-   "catalyst": "filing/other news",
-   "direction": "",
-   "key": "news_gap_down:filing/other news",
-   "move": "down 15%+",
-   "gap_pct": -29.21,
-   "move_pct": -34.08,
-   "rvol": 2.44,
-   "tape": "bull",
-   "patterns": [
-    "consolidation",
-    "decl_vol_decline"
-   ],
-   "halted": false,
-   "tier": "micro",
    "stock_vol": "",
    "cell": "20-30|down|normal",
    "vix": "20-30",
