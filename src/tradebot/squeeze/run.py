@@ -170,10 +170,19 @@ class Squeeze:
                                 client_order_id=self.coid(sleeve, sym, side + "m"))
             m = self.alp.wait_final(m["id"], 30)
             if m["status"] != "filled":
-                self.log("unresolved", sleeve=sleeve, symbol=sym, side=side, status=m["status"])
-                if done == 0:
-                    return None
-                return o
+                # Never leave a live order behind: on 14 Dec 2026 two market shorts filled after this wait and the
+                # records did not know. Cancel it, then read what it really did and keep any shares it got.
+                try:
+                    self.alp.cancel(m["id"])
+                except AlpacaError:
+                    pass
+                m = self.alp.wait_final(m["id"], 10)
+                if m["status"] not in ("filled", "canceled", "expired", "rejected"):
+                    m = self.alp.order(m["id"])
+                got = float(m.get("filled_qty") or 0)
+                self.log("unresolved", sleeve=sleeve, symbol=sym, side=side, status=m["status"], filled_qty=got)
+                if got <= 0:
+                    return o if done else None
             if done:
                 q1, q2 = float(o["filled_qty"]), float(m["filled_qty"])
                 m = dict(m, filled_qty=str(q1 + q2), filled_avg_price=(float(o["filled_avg_price"]) * q1 + float(m["filled_avg_price"]) * q2) / (q1 + q2))
