@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:17:12Z",
+ "updated": "2026-12-14T14:33:09Z",
  "date": "2026-12-14",
  "enforce": false,
  "caps": {
@@ -28,7 +28,12 @@
     "AUGO": 2.49,
     "BHVN": 2.49
    },
-   "sector": {},
+   "sector": {
+    "Health Care": 7.31,
+    "Real Estate": 4.97,
+    "Consumer Staples": 3.1,
+    "Materials": 2.49
+   },
    "strategy": {
     "insider_buyback_book_long": 4.98,
     "reverse_split_short": 4.97,
@@ -83,7 +88,14 @@
     "SF": 5.0
    },
    "sector": {
-    "Consumer Discretionary": 5.0,
+    "Health Care": 35.0,
+    "Materials": 30.0,
+    "Financials": 20.0,
+    "Information Technology": 20.0,
+    "Consumer Staples": 20.0,
+    "Consumer Discretionary": 15.0,
+    "Real Estate": 5.0,
+    "Utilities": 5.0,
     "Industrials": 5.0
    },
    "strategy": {
@@ -116,6 +128,12 @@
      "group": "",
      "pct": 125.0,
      "limit": 80
+    },
+    {
+     "cap": "sector",
+     "group": "Health Care",
+     "pct": 35.0,
+     "limit": 30
     }
    ]
   },
@@ -148,5 +166,5 @@
    "breaches": []
   }
  },
- "note": "Records only: nothing is blocked or resized. Sector is known for S&P 500 names only."
+ "note": "Records only: nothing is blocked or resized. Sector: S&P 500 file, else the nearest sector for the SEC industry code (approximate)."
 }
