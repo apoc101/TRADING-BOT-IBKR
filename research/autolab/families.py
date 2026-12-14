@@ -1726,6 +1726,89 @@ def s_sp500_deletion(mkt, tier):
     return gone & np.isfinite(mkt.c) & tier_mask(mkt, tier)
 
 
+def s_accruals(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the lowest accruals, (annual net income - annual operating
+    cash flow) / total assets, all from filings public before that session (Sloan 1996: earnings made of accruals
+    rather than cash don't last, and the market over-prices them; low-accrual firms earn more)."""
+    def f():
+        import refdata
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        ocf = refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")
+        at = refdata.fact(mkt, "Assets")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.where(at > 0, (ni - ocf) / at, np.nan).astype("float32")
+    acc = _memo(mkt, "accruals", f).astype("float64")
+    score = np.where(np.abs(acc) < 1, -acc, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_industry_momentum(mkt, tier, k):
+    """Each month's first session: rank SIC two-digit industries (5+ stocks in the tier) by the average 126-session
+    return of their stocks to the prior close; buy k stocks from the best industries, best own return first inside an
+    industry (Moskowitz and Grinblatt 1999: industry momentum explains much of stock momentum)."""
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    c = mkt.c
+    r = np.full_like(c, np.nan, dtype="float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r[127:] = c[126:-1] / c[:-127] - 1
+    mask = tier_mask(mkt, tier)
+    score = np.full(c.shape, np.nan)
+    for t in _month_firsts(mkt):
+        ok = mask[t] & np.isfinite(r[t]) & (sec > 0) & (np.abs(r[t]) < 5)
+        if ok.sum() < 50:
+            continue
+        df = pd.DataFrame({"s": sec[ok], "r": r[t][ok]})
+        g = df.groupby("s")["r"].agg(["mean", "size"])
+        g = g[g["size"] >= 5]["mean"]
+        ind = pd.Series(sec).map(g).to_numpy("float64")
+        score[t] = np.where(ok, ind + 1e-4 * np.tanh(r[t]), np.nan)
+    return _top_k(score, _month_firsts(mkt), mask & np.isfinite(score), k)
+
+
+def _sue(mkt):
+    """[T, N]: standardised unexpected earnings on the first session a new quarterly diluted EPS is usable, else NaN.
+    SUE = (EPS - EPS of the same quarter a year earlier) / std of the last 8 such changes (4+ needed); first-filed
+    values only (Foster, Olsen and Shevlin 1984)."""
+    def f():
+        import refdata
+        df = refdata.facts_table("EarningsPerShareDiluted")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals = g["end"].to_numpy(), g["val"].to_numpy("float64")
+            diffs = []
+            for i in range(len(g)):
+                lag = ends[i] - np.timedelta64(365, "D")
+                j = np.flatnonzero(np.abs((ends[:i] - lag) / np.timedelta64(1, "D")) <= 20)
+                if len(j) == 0:
+                    continue
+                d = vals[i] - vals[j[-1]]
+                prev = diffs[-8:]
+                if len(prev) >= 4:
+                    sd = np.std(prev, ddof=1)
+                    if sd > 0:
+                        t = refdata._known_from(mkt, pd.Series([g["filed"].iloc[i]]))[0]
+                        if t < mkt.T:
+                            out[t, col[tk]] = d / sd
+                diffs.append(d)
+        return out
+    return _memo(mkt, "sue", f)
+
+
+def s_sue(mkt, tier, z):
+    """A new quarterly report with SUE of `z` or more: buy the next open (post-earnings announcement drift, Bernard
+    and Thomas 1989; measured from reported EPS, not price gaps)."""
+    s = _sue(mkt).astype("float64")
+    return (np.nan_to_num(s, nan=-np.inf) >= z) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3143,6 +3226,27 @@ FAMILIES = [
            "the price, and the overshoot reverses (Chen, Noronha and Singal 2004). Long-only.",
            1, {"hold": [20, 60], "stop": [None]},
            s_sp500_deletion, (), added="2026-12-14"),
+    Family("accruals_long", "New data (SEC XBRL fundamentals). Web research (Sloan 1996, 'Do Stock Prices Fully "
+           "Reflect Information in Accruals and Cash Flows'). Each month buy the 10 or 30 stocks with the lowest "
+           "(annual net income - annual operating cash flow) / total assets, filings already public; hold 20 or 40 "
+           "days. Reason: profits backed by cash last, profits made of accruals fade, and the market prices both "
+           "alike. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_accruals, ("k",), added="2026-12-14"),
+    Family("industry_momentum_long", "New data (SEC SIC codes). Web research (Moskowitz and Grinblatt 1999, 'Do "
+           "Industries Explain Momentum?'). Each month rank two-digit SIC industries by their stocks' average 6-month "
+           "return and buy 10 or 30 stocks from the top industries (own 6-month return breaks ties); hold 20 or 40 "
+           "days. Reason: news spreads slowly across an industry. Different from the failed stock momentum tests "
+           "(ranks industries, not stocks). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_industry_momentum, ("k",), added="2026-12-14"),
+    Family("sue_drift_long", "New data (SEC XBRL quarterly EPS). Web research (Bernard and Thomas 1989; Foster, Olsen "
+           "and Shevlin 1984). Buy the next open after a quarterly report whose diluted EPS beats the same quarter a "
+           "year earlier by 2 or 3 standard deviations of past changes (SUE); hold 20 or 60 days. Reason: the market "
+           "under-reacts to earnings surprises and the price keeps drifting. Different from the failed earnings-gap "
+           "tests (uses reported EPS, not the price gap). Long-only.",
+           1, {"z": [2, 3], "hold": [20, 60], "stop": [None]},
+           s_sue, ("z",), added="2026-12-14"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
