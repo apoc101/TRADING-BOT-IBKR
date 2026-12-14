@@ -166,9 +166,9 @@ export function healthFindings(snap, now, extra = {}) {
       if (typeof r.l1_rows_per_min === "number" && r.l1_rows_per_min < 100)
         out.recorder_thin = `The order-flow recorder is connected but only ${r.l1_rows_per_min} quote rows a minute `
           + "are arriving in regular hours (hundreds to thousands is normal), so today's recording has a hole.";
-      else if ((r.streaming ?? 99) < 60 || (r.line_refused ?? 0) > 15)
+      else if ((r.streaming ?? 99) < 45 || (r.line_refused ?? 0) > 15)
         out.recorder_few_names = `The order-flow recorder is streaming only ${r.streaming} names `
-          + `(${r.line_refused ?? 0} refused for lack of IBKR data lines; about 85 is normal).`;
+          + `(${r.line_refused ?? 0} refused for lack of IBKR data lines; 55 to 68 is normal with 3 Level 2 books).`;
     }
     if (r.competing_session)
       out.competing_session = "A live IBKR login (TWS, IBKR Mobile or the IBKR website) is taking the market data, "

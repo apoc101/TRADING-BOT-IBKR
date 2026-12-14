@@ -231,7 +231,7 @@ Made with the pool export and mirrored to paper-log `server/orderflow_pool/`:
   (one crossing) and `name_days` per cell. For slippage calibration in the research loop.
 
 Live: `status.json` carries `l1_rows_per_min`; the dashboard's 5-minute health check alerts when it is under 100 in
-regular hours (`recorder_thin`) or when under 60 names stream (`recorder_few_names`).
+regular hours (`recorder_thin`) or when under 45 names stream (`recorder_few_names`; 60 until 14 Dec, lowered because the line limit settles at 55 to 68 with 3 Level 2 books).
 
 ### Deploys and reboots (11 Dec)
 
