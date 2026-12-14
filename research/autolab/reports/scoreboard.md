@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 458 ideas and about 30,067 settings tested (296 ideas / 2462 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 464 ideas and about 30,087 settings tested (302 ideas / 2482 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -300,3 +300,9 @@ Project-wide count: 458 ideas and about 30,067 settings tested (296 ideas / 2462
 | daytime_reversal_long | small | FAIL | 1007 | -0.73% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
 | daytime_reversal_short | main | FAIL | 579 | -0.87% | - | nan | -0.17% | pass mark (+0.5%/trade net) |
 | daytime_reversal_short | small | FAIL | 564 | -1.22% | - | nan | -0.96% | pass mark (+0.5%/trade net) |
+| gross_profitability_long | main | FAIL | 935 | +0.32% | - | nan | +0.02% | pass mark (+0.5%/trade net) |
+| gross_profitability_long | small | FAIL | 1080 | -1.01% | - | nan | -0.34% | pass mark (+0.5%/trade net) |
+| cash_runway_short | main | FAIL | 434 | -4.73% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
+| cash_runway_short | small | FAIL | 899 | -4.30% | - | nan | -0.48% | pass mark (+0.5%/trade net) |
+| sp500_deletion_long | main | FAIL | 51 | +0.70% | +2.74% | 0.00 | -0.07% | too few out-of-sample trades |
+| sp500_deletion_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
