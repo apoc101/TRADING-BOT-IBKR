@@ -1905,6 +1905,33 @@ def s_rd_intensity(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_net_net(mkt, tier, k):
+    """Each month's first session: buy up to k stocks whose current assets minus ALL liabilities exceed their market
+    value (Graham's net-net), most discounted first, with a filing under ~15 months old (Oppenheimer 1986: net-nets
+    out-earned the market by a wide margin)."""
+    import refdata
+    ca = refdata.fact(mkt, "AssetsCurrent")
+    li = refdata.fact(mkt, "Liabilities")
+    mc = _mcap(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ratio = np.where(mc > 0, (ca - li) / mc, np.nan)
+    score = np.where((ratio > 1) & (ratio < 20), ratio, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_earnings_yield(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest earnings yield (latest annual net income /
+    market value, profitable firms only, yield under 50% to drop broken data) (Basu 1977: low price-to-earnings
+    stocks earn more)."""
+    import refdata
+    ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    mc = _mcap(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ey = np.where((mc > 0) & (ni > 0), ni / mc, np.nan)
+    score = np.where(ey < 0.5, ey, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -2683,6 +2710,48 @@ class InsiderBuybackBook(Family):
         return total / w
 
 
+class FundamentalLongBook(Family):
+    """B147: one long-only book of the four accounts-based longs that beat random on their own (14-15 Dec):
+    industry momentum k=30, lowest asset growth k=30, lowest accruals k=30 (all hold 40) and SUE 3+ events (hold
+    60). Settings fixed before the run (no grid, no walk-forward choice); one position per stock per day."""
+    PARTS = (("industry_momentum_long", {"k": 30, "hold": 40, "stop": None}),
+             ("asset_growth_long", {"k": 30, "hold": 40, "stop": None}),
+             ("accruals_long", {"k": 30, "hold": 40, "stop": None}),
+             ("sue_drift_long", {"z": 3, "hold": 60, "stop": None}))
+
+    def _pool(self, mkt, tier):
+        def build():
+            from engine import events, simulate
+            out = []
+            for name, p in self.PARTS:
+                fam = BY_NAME[name]
+                rule = fam.rule(tier, p)
+                sig = fam.sig(mkt, tier, p)
+                ti, ni = events(mkt, sig, rule.hold, DATA_START, "2100-01-01")
+                tr = simulate(mkt, ti, ni, rule)
+                tr["part"] = name; tr["hold"] = rule.hold
+                out.append(tr)
+            df = pd.concat(out, ignore_index=True).drop_duplicates(["entry_date", "sym"])
+            return df.sort_values("entry_date").reset_index(drop=True)
+        return _memo(mkt, ("fund_book_pool", tier), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier)
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        from engine import Rule
+        total = np.zeros(draws); w = 0
+        for hold, g in grp.groupby("hold"):
+            rule = Rule(side=1, hold=int(hold), stop=None, target=None, slip=SLIP[tier], borrow=0.0)
+            total += random_benchmark(mkt, g, rule, tier_mask(mkt, tier), draws) * len(g); w += len(g)
+        return total / w
+
+
 class SqueezeShortLive(Family):
     """The live paper squeeze-short rule, unchanged, re-refereed through the loop's gates with 2021 in the test
     years (audit recommendation 3). Uses src/tradebot/squeeze/rules.py and config/squeeze.yaml directly.
@@ -3361,6 +3430,17 @@ FAMILIES = [
            "spenders look unprofitable and the market under-prices their future. Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_rd_intensity, ("k",), added="2026-12-15"),
+    Family("net_net_long", "New data (SEC XBRL fundamentals). Web research (Graham's net-net; Oppenheimer 1986, "
+           "'Ben Graham's Net Current Asset Values: A Performance Update'). Each month buy up to 10 or 30 stocks whose "
+           "current assets minus all liabilities exceed their market value, most discounted first; hold 20 or 40 "
+           "days. Reason: the market prices them below liquidation value. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_net_net, ("k",), added="2026-12-15"),
+    Family("earnings_yield_long", "New data (SEC XBRL fundamentals). Web research (Basu 1977, low P/E). Each month "
+           "buy the 10 or 30 profitable stocks with the highest annual net income / market value; hold 20 or 40 days. "
+           "Reason: cheap earnings are under-priced because investors over-extrapolate weak growth. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_earnings_yield, ("k",), added="2026-12-15"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
@@ -3811,6 +3891,12 @@ FAMILIES = [
                        "count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses "
                        "the settings its own walk-forward chose for that year. Long-only.",
                        1, {"hold": [20]}, None, (), added="2026-12-05"),
+    FundamentalLongBook("fundamental_long_book", "B147. One long-only book of the four accounts-based longs that "
+                        "beat random alone but fell too hard (industry momentum, slow asset growth, low accruals, "
+                        "earnings surprise): fixed settings k=30 hold 40 (SUE 3+ hold 60), one position per stock. "
+                        "Reason: the parts lost in different years, so pooled they may fall less. Counted as one "
+                        "idea. Long-only.",
+                        1, {"hold": [40]}, None, (), added="2026-12-15"),
     SqueezeShortLive("squeeze_short_live_rule", "The live paper squeeze short, unchanged (close 3x its 10-day low on "
                      "$5m+, $3+, short after 3 days with no new high, stop just above the peak capped at +50%, cover "
                      "day 10, 100%/yr borrow), re-refereed with 2021 in the test years. Needs a margin account.",
