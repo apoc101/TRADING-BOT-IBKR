@@ -41,14 +41,22 @@ LOGF=$STATE/$JOB.log
 STARTED=$(date -u +%FT%TZ)
 echo "== $STARTED $JOB ($MODE)" | tee -a "$LOGF"
 declare -A ST
+FAILNOTE=""
 
 step() {   # step NAME SECONDS command...: runs it, logs it, keeps its exit status for the report
   local name=$1 secs=$2
   shift 2
   echo "-- $(date -u +%T) $name" >> "$LOGF"
-  timeout "$secs" "$@" >> "$LOGF" 2>&1
+  local out; out=$(mktemp)
+  timeout "$secs" "$@" > "$out" 2>&1
   ST[$name]=$?
-  [ "${ST[$name]}" = 0 ] || echo "$name exited ${ST[$name]}" | tee -a "$LOGF"
+  cat "$out" >> "$LOGF"
+  if [ "${ST[$name]}" != 0 ]; then
+    echo "$name exited ${ST[$name]}" | tee -a "$LOGF"
+    # the end of what a failed step printed goes into the run report, so a failure can be read without the server
+    FAILNOTE+="${FAILNOTE:+ | }$name (${ST[$name]}): $(tail -c 400 "$out" | tr '\n\r\t' '   ' | tr -s ' ')"
+  fi
+  rm -f "$out"
   return "${ST[$name]}"
 }
 steps_json() {
@@ -203,7 +211,7 @@ if [ "$JOB" = pass ]; then
 else
   step overseer 180 "${QUIET[@]}" "$PY" -m tradebot.overseer.run --state "$LOG" --end-of-day
   step intraday 240 "$PY" -m tradebot.intraday.run --state "$LOG"
-  step newslab 480 "$PY" -m tradebot.newslab.run --state "$LOG"
+  step newslab 900 "$PY" -m tradebot.newslab.run --state "$LOG"
   step borrow 120 "$PY" -m tradebot.data.borrow --state "$LOG"
   ensure_rd >> "$LOGF" 2>&1 || echo "research-data checkout failed" | tee -a "$LOGF"
   if [ "$MODE" = primary ]; then
@@ -224,15 +232,15 @@ fi
 if [ "$MODE" = primary ]; then
   # the run list the dashboard shows, then the dashboard itself, then the report again with the dashboard's result
   "$PY" -m tradebot.serverjobs record "$JOB" --state "$LOG" --mode "$MODE" --outcome "$OUTCOME" --started "$STARTED" \
-    --steps "$(steps_json)" --no-heartbeat
+    --steps "$(steps_json)" --note "${FAILNOTE:0:1200}" --no-heartbeat
   step dashboard 120 env TRADER_OUTCOME="${TRADER_OUTCOME:-}" "$PY" -m tradebot.dashboard.build --state "$LOG" --publish
   "$PY" -m tradebot.serverjobs record "$JOB" --state "$LOG" --mode "$MODE" --outcome "$OUTCOME" --started "$STARTED" \
-    --steps "$(steps_json)"
+    --steps "$(steps_json)" --note "${FAILNOTE:0:1200}"
   save "$LOG" "$([ "$JOB" = pass ] && echo "Paper log" || echo "Post-day analysis") (server) $(date -u '+%Y-%m-%d %H:%M') UTC"
 else
   step dashboard 120 "$PY" -m tradebot.dashboard.build --state "$LOG" --out "$STATE/shadow_dashboard.json"
   "$PY" -m tradebot.serverjobs record "$JOB" --state "$JOBS" --mode "$MODE" --outcome "$OUTCOME" --started "$STARTED" \
-    --steps "$(steps_json)" --events "$EVENTS" --after "$BEFORE"
+    --steps "$(steps_json)" --note "${FAILNOTE:0:1200}" --events "$EVENTS" --after "$BEFORE"
   save "$JOBS" "server $JOB shadow report $(date -u +%FT%H:%MZ)"
 fi
 echo "== $(date -u +%FT%TZ) $JOB done: $OUTCOME" | tee -a "$LOGF"

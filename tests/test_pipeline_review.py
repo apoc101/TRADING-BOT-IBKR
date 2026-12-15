@@ -55,3 +55,18 @@ def test_review_covers_every_bot_and_only_suggests(tmp_path):
         assert want in text, want
     rep = "\n".join(pipeline.report_lines(p))
     assert "TRADING OFF" in rep and "Squeeze shorts" in rep and "1 of 2 checks clear" in rep
+
+
+def test_a_warning_that_cleared_during_the_day_is_reported_as_cleared(tmp_path):
+    d = tmp_path / "days" / DAY
+    d.mkdir(parents=True)
+    w = "warn: Broker and records differ (check 1 of 2 before acting): AAA"
+    (d / "overseer.jsonl").write_text("\n".join(json.dumps(x) for x in [
+        dict(time="09:47:00", status="warn", findings=[w]), dict(time="10:02:00", status="ok", findings=[])]) + "\n")
+    o = pipeline.overseer(tmp_path, DAY)
+    assert o["cleared"] == [w] and o["warnings"] == [w]
+    rep = "\n".join(pipeline.report_lines(pipeline.review(tmp_path, DAY, [], *cfgs())))
+    assert "cleared by the day's last check" in rep
+    (d / "overseer.jsonl").write_text(json.dumps(dict(time="15:55:00", status="warn", findings=[w])) + "\n")
+    o = pipeline.overseer(tmp_path, DAY)
+    assert o["cleared"] == [] and "cleared by" not in "\n".join(pipeline.report_lines(pipeline.review(tmp_path, DAY, [], *cfgs())))
