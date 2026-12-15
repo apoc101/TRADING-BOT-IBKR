@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T22:10:07.971013+00:00",
+ "time": "2026-12-15T22:20:46.751643+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -18,13 +18,16 @@
   "YSXT": "nonews"
  },
  "no_data": [],
- "last_tick_age_s": 1,
+ "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "CHMG",
+  "FOXX"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 340.3,
+ "l1_rows_per_min": 341.5,
  "watching": {
   "ABBV": [
    "news other news #33005"
@@ -106,7 +109,7 @@
    "crawler watchlist #6"
   ],
   "HBAN": [
-   "news news #32574"
+   "news 8-K 8.01 #35097"
   ],
   "HCACU": [
    "news volatility pause #33525",
@@ -494,7 +497,7 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 789,
+  "minutes": 799,
   "missing": 0,
   "gaps": []
  },
@@ -513,25 +516,13 @@
   ]
  },
  "rows": {
-  "l1": 1560149,
-  "trades": 1518767,
-  "quotes": 699469,
-  "depth": 3764244,
-  "events": 3003
+  "l1": 1562946,
+  "trades": 1520537,
+  "quotes": 700007,
+  "depth": 3767694,
+  "events": 3028
  },
  "errors": [
-  {
-   "t": 1797365770,
-   "code": 101,
-   "symbol": "CHMG",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797366700,
-   "code": 2152,
-   "symbol": "DGNX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797367571,
    "code": 200,
@@ -579,6 +570,18 @@
    "code": 2152,
    "symbol": "PPCB",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797372975,
+   "code": 101,
+   "symbol": "FOXX",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797372975,
+   "code": 101,
+   "symbol": "CHMG",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
