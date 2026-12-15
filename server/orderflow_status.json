@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T16:32:26.551412+00:00",
+ "time": "2026-12-15T16:42:00.102446+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -8,14 +8,14 @@
  "streaming": 55,
  "hot": [
   "PPCB",
-  "YSXT",
-  "JL"
+  "SPWH",
+  "YSXT"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "PPCB": "catalyst",
-  "YSXT": "nonews",
-  "JL": "flex:halt"
+  "SPWH": "flex",
+  "YSXT": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "TSGB"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2611.7,
+ "l1_rows_per_min": 2968.8,
  "watching": {
   "ABBV": [
    "news FDA approval #30134"
@@ -397,11 +397,23 @@
    "on": true,
    "slot": "catalyst",
    "score": 72.55
+  },
+  {
+   "t": "2026-12-15T16:36:15+00:00",
+   "symbol": "JL",
+   "on": false
+  },
+  {
+   "t": "2026-12-15T16:36:15+00:00",
+   "symbol": "SPWH",
+   "on": true,
+   "slot": "flex",
+   "score": 56.66
   }
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 451,
+  "minutes": 461,
   "missing": 0,
   "gaps": []
  },
@@ -410,29 +422,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "YSXT": [
+  "SPWH": [
    "NASDAQ",
    "IEX"
   ],
-  "JL": [
+  "YSXT": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 770638,
-  "trades": 886059,
-  "quotes": 521037,
-  "depth": 2700858,
-  "events": 1958
+  "l1": 796862,
+  "trades": 893513,
+  "quotes": 524310,
+  "depth": 2717152,
+  "events": 1994
  },
  "errors": [
-  {
-   "t": 1797346848,
-   "code": 101,
-   "symbol": "TSGB",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797347165,
    "code": 2152,
@@ -486,6 +492,12 @@
    "code": 101,
    "symbol": "TSGB",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797352576,
+   "code": 2152,
+   "symbol": "SPWH",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
