@@ -1809,6 +1809,102 @@ def s_sue(mkt, tier, z):
     return (np.nan_to_num(s, nan=-np.inf) >= z) & tier_mask(mkt, tier)
 
 
+def _mcap(mkt):
+    """[T, N] market value: latest cover-page shares outstanding x raw close (NaN when either is missing)."""
+    def f():
+        import refdata
+        sh = refdata.fact(mkt, "EntityCommonStockSharesOutstanding")
+        rc = getattr(mkt, "rc", mkt.c)
+        return np.where(sh > 0, sh * rc, np.nan).astype("float64")
+    return _memo(mkt, "mcap_sec", f)
+
+
+def _year_ago(x, lag=252):
+    out = np.full_like(x, np.nan)
+    out[lag:] = x[:-lag]
+    return out
+
+
+def s_asset_growth(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the lowest growth in total assets over the past year (latest
+    balance sheet vs the one known 252 sessions earlier) (Cooper, Gulen and Schill 2008: fast asset growers, often
+    after acquisitions or share sales, under-perform; slow growers out-perform)."""
+    def f():
+        import refdata
+        at = refdata.fact(mkt, "Assets")
+        prev = _year_ago(at)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.where((prev > 0) & (at > 0), at / prev - 1, np.nan).astype("float32")
+    g = _memo(mkt, "asset_growth", f).astype("float64")
+    score = np.where((g > -0.9) & (g < 10), -g, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def _fscore(mkt):
+    """[T, N] Piotroski F-score (0-9) from the latest annual figures vs those known a year earlier, NaN if inputs are
+    missing: ROA>0, CFO>0, ROA up, CFO>NI, leverage down, current ratio up, no new shares, gross margin up,
+    asset turnover up."""
+    def f():
+        import refdata
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        cfo = refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")
+        at = refdata.fact(mkt, "Assets")
+        ltd = np.nan_to_num(refdata.fact(mkt, "long_debt"), nan=0.0)
+        ca = refdata.fact(mkt, "AssetsCurrent")
+        cl = refdata.fact(mkt, "LiabilitiesCurrent")
+        sh = refdata.fact(mkt, "WeightedAverageNumberOfDilutedSharesOutstanding", period="a")
+        gp = refdata.fact(mkt, "GrossProfit", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            roa = ni / at
+            lev = ltd / at
+            cr = ca / cl
+            gm = gp / rev
+            turn = rev / at
+            Y = _year_ago
+            pts = [roa > 0, cfo > 0, roa > Y(roa), cfo > ni, lev <= Y(lev), cr > Y(cr), sh <= Y(sh) * 1.01,
+                   gm > Y(gm), turn > Y(turn)]
+            ok = np.isfinite(roa) & np.isfinite(Y(roa)) & np.isfinite(cfo) & np.isfinite(Y(turn))
+        return np.where(ok, np.sum(pts, axis=0), np.nan).astype("float32")
+    return _memo(mkt, "fscore", f)
+
+
+def s_piotroski(mkt, tier, k):
+    """Each month's first session: among the cheapest fifth of the tier by book-to-market (latest equity / market
+    value), buy the k with the highest F-score, F-score 7+ only (Piotroski 2000: within value stocks, strong
+    accounts separate the winners from the losers)."""
+    import refdata
+    fs = _fscore(mkt).astype("float64")
+    eq = refdata.fact(mkt, "StockholdersEquity")
+    mc = _mcap(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        bm = np.where((eq > 0) & (mc > 0), eq / mc, np.nan)
+    mask = tier_mask(mkt, tier)
+    score = np.full(fs.shape, np.nan)
+    for t in _month_firsts(mkt):
+        ok = mask[t] & np.isfinite(bm[t]) & np.isfinite(fs[t]) & (bm[t] < 20)
+        if ok.sum() < 50:
+            continue
+        cut = np.nanquantile(bm[t][ok], 0.8)
+        good = ok & (bm[t] >= cut) & (fs[t] >= 7)
+        score[t] = np.where(good, fs[t] + 1e-3 * np.tanh(bm[t]), np.nan)
+    return _top_k(score, _month_firsts(mkt), mask & np.isfinite(score), k)
+
+
+def s_rd_intensity(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest annual R&D spending / market value (R&D is
+    expensed, so heavy spenders look unprofitable and are under-priced; Chan, Lakonishok and Sougiannis 2001)."""
+    def f():
+        import refdata
+        rd = refdata.fact(mkt, "ResearchAndDevelopmentExpense", period="a")
+        mc = _mcap(mkt)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.where((rd > 0) & (mc > 0), rd / mc, np.nan).astype("float32")
+    r = _memo(mkt, "rd_mcap", f).astype("float64")
+    score = np.where(r < 5, r, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3247,6 +3343,24 @@ FAMILIES = [
            "tests (uses reported EPS, not the price gap). Long-only.",
            1, {"z": [2, 3], "hold": [20, 60], "stop": [None]},
            s_sue, ("z",), added="2026-12-14"),
+    Family("asset_growth_long", "New data (SEC XBRL fundamentals). Web research (Cooper, Gulen and Schill 2008, "
+           "'Asset Growth and the Cross-Section of Stock Returns'). Each month buy the 10 or 30 stocks whose total "
+           "assets grew least over the past year (filings already public); hold 20 or 40 days. Reason: investors "
+           "over-extrapolate fast growth (acquisitions, share sales) and under-price slow growers. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_asset_growth, ("k",), added="2026-12-15"),
+    Family("piotroski_long", "New data (SEC XBRL fundamentals). Web research (Piotroski 2000, 'Value Investing: The "
+           "Use of Historical Financial Statement Information'). Each month, among the cheapest fifth by book-to-"
+           "market, buy the 10 or 30 with the highest F-score (7+ of 9 accounting tests vs a year earlier); hold 20 or "
+           "40 days. Reason: in cheap stocks, improving accounts mark the ones that recover. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_piotroski, ("k",), added="2026-12-15"),
+    Family("rd_intensity_long", "New data (SEC XBRL fundamentals). Web research (Chan, Lakonishok and Sougiannis "
+           "2001, 'The Stock Market Valuation of Research and Development Expenditures'). Each month buy the 10 or 30 "
+           "stocks with the highest annual R&D / market value; hold 20 or 40 days. Reason: R&D is expensed, so heavy "
+           "spenders look unprofitable and the market under-prices their future. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_rd_intensity, ("k",), added="2026-12-15"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "

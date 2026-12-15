@@ -5,7 +5,7 @@
    "id": "T001",
    "title": "A burst of very fast trading is usually followed by a dip over the next 5-15 minutes",
    "status": "lead",
-   "effect": "2 of 3 days: dip after a burst of fast trading on 9 and 11 Dec, the opposite on 10 Dec",
+   "effect": "3 of 4 days: dip after a burst of fast trading (5-min corr -0.07); Monday weaker (-0.03)",
    "source": "live",
    "scope": "l2",
    "note": "Not repeating cleanly yet."
@@ -14,7 +14,7 @@
    "id": "T002",
    "title": "When the order book and the trades lean the same way, price tends to follow for 15 minutes",
    "status": "lead",
-   "effect": "+0.39% over 15 min before costs, about -0.2% after the spread",
+   "effect": "+0.22% over 15 min before costs, about -1.0% after the spread (4 days)",
    "source": "live",
    "scope": "l2",
    "note": "Too small to beat the spread on the wide-spread names watched so far."
@@ -23,7 +23,7 @@
    "id": "T003",
    "title": "A book stacked with sellers (asks far heavier than bids) is followed by a fall",
    "status": "lead",
-   "effect": "-0.39% over 15 min on 3 days (was -0.6% to -1.0% on the first two)",
+   "effect": "ask-heavy book -0.43% over 15 min vs -0.18% for bid-heavy (4 days); both sides fell",
    "source": "live",
    "scope": "l2",
    "note": "Getting weaker as days are added."
@@ -94,7 +94,7 @@
    "id": "T011",
    "title": "Quote imbalance predicts the next minute very reliably, but the move is too small to trade alone",
    "status": "lead",
-   "effect": "next-minute rank corr +0.05 (t 8.3) over 278 stock-days, same direction on all 3 days; holds at 5 min (t 4.5)",
+   "effect": "next minute rank corr +0.05, t 8.9, same direction on 4 of 4 days (367 stock-days); still loses after costs even on tight-spread names",
    "source": "live",
    "scope": "l1",
    "note": "The strongest and most repeatable signal so far, but moves of ~0.03% are far smaller than the ~1% spread on these names: timing aid only."
@@ -103,7 +103,7 @@
    "id": "T012",
    "title": "After the spread widens, price has tended to bounce back (paid for supplying liquidity)",
    "status": "lead",
-   "effect": "rank corr +0.05 at 15 min (t 3.5), same direction on all 3 days, also on Level 2 names (t 3.7)",
+   "effect": "wider spread -> price higher 15 min later: corr +0.05 (L1, t 4.1) and +0.10 (L2, t 4.4), 4 of 4 days",
    "source": "live",
    "scope": "l1",
    "note": "Repeats day after day. Paying it needs patient limit orders."
@@ -112,7 +112,7 @@
    "id": "T013",
    "title": "On stocks gapping before the open, early buying pressure fades within minutes",
    "status": "lead",
-   "effect": "buying pressure fades over 15 min on all 3 days (t -2.3); strongest on gap names (corr -0.17)",
+   "effect": "buying pressure fades over 15 min: corr -0.04 (t -2.8), 4 of 4 days; strongest on gap names (-0.10 at 5 min)",
    "source": "live",
    "scope": "l1",
    "note": "Repeats; test on the gap-pick backfill."
@@ -139,10 +139,19 @@
    "id": "T015",
    "title": "When the order book agrees with an hourly chart pattern, the pattern tends to fail",
    "status": "lead",
-   "effect": "next hour -3.8% when the book agreed vs +2.6% when it disagreed (200 triggers, 3 days)",
+   "effect": "296 hourly triggers: book agreed with the pattern -> next hour -1.4%; disagreed -> +1.8% (contrarian still holds, smaller)",
    "source": "live",
    "scope": "triggers",
    "note": "Pre-stated test; needs 30+ sessions."
+  },
+  {
+   "id": "T016",
+   "title": "When the deeper order book (5 levels) leans to buyers, price ticks up in the next minute",
+   "status": "lead",
+   "effect": "rank corr +0.025 (t 2.8) on 43 Level 2 stock-days, same direction on 4 of 4 days",
+   "source": "live",
+   "scope": "l2",
+   "note": "Adds to the quote-imbalance signal (T011); too small for the spread alone, tested as a combined timing filter."
   }
  ]
 }
