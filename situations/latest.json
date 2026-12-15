@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-15T19:17:20Z",
+ "updated": "2026-12-15T19:32:12Z",
  "version": 1,
  "market": {
   "vix": "20-30",
@@ -10,7 +10,7 @@
   "follow": "fading"
  },
  "cell": "20-30|down|normal",
- "stocks": 162,
+ "stocks": 163,
  "by_event": {
   "halt_reopen": [
    "ABSI",
@@ -154,6 +154,7 @@
    "AAOI",
    "BBOT",
    "BHVN",
+   "COIN",
    "CSHR",
    "DAKT",
    "FF",
@@ -3889,6 +3890,35 @@
    "rvol": null,
    "tape": "",
    "patterns": [],
+   "halted": false,
+   "tier": "main",
+   "stock_vol": "normal",
+   "cell": "20-30|down|normal",
+   "vix": "20-30",
+   "spy_trend": "down",
+   "spy_vol": "stormy",
+   "movers": "normal",
+   "follow": "fading"
+  },
+  {
+   "v": 1,
+   "date": "2026-12-15",
+   "time": "14:32",
+   "sym": "COIN",
+   "source": "setup",
+   "strategy": "reclaim",
+   "event": "news_no_move",
+   "catalyst": "filing/other news",
+   "direction": "",
+   "key": "news_no_move:filing/other news",
+   "move": "down 0-5%",
+   "gap_pct": -0.87,
+   "move_pct": -3.97,
+   "rvol": 0.73,
+   "tape": "bear",
+   "patterns": [
+    "breakdown_unconfirmed"
+   ],
    "halted": false,
    "tier": "main",
    "stock_vol": "normal",
