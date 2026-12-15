@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T19:15:29.768314+00:00",
+ "time": "2026-12-15T19:26:09.995421+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -22,9 +22,12 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "FOXX",
+  "REED"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 2948.4,
+ "l1_rows_per_min": 2631.3,
  "watching": {
   "ABBV": [
    "news other news #33005"
@@ -45,7 +48,7 @@
   ],
   "AUC": [
    "news volatility pause #33661",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "AUUD": [
    "gap +144% pm $93.1m",
@@ -54,7 +57,7 @@
   ],
   "BDRX": [
    "news news #31343",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "BRUN": [
    "gap +11% pm $0.4m",
@@ -66,7 +69,7 @@
   ],
   "CAN": [
    "news mover 10% #34029",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "CDLX": [
    "news mover 10% #33789",
@@ -88,12 +91,12 @@
   ],
   "DGNX": [
    "gap +13% pm $0.0m",
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "FGC": [
    "news merger-acquisition #31937",
    "crawler watchlist #5",
-   "scanner TOP_PERC_LOSE #20"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "HBAN": [
    "news news #32574",
@@ -105,7 +108,7 @@
   ],
   "HCWB": [
    "crawler watchlist #14",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #24"
   ],
   "IACQ": [
    "news sec-8k #32821",
@@ -127,7 +130,7 @@
   ],
   "JL": [
    "news volatility pause #33743",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "KOD": [
    "gap +11% pm $15.8m",
@@ -164,14 +167,15 @@
    "news mover 10% #33432",
    "crawler watchlist #33"
   ],
+  "MWYN": [
+   "news partnership #32738",
+   "scanner TOP_PERC_LOSE #17"
+  ],
   "NEN": [
    "gap +22% pm $0.1m",
    "news mover 10% #33423",
    "crawler watchlist #11",
    "scanner TOP_PERC_GAIN #11"
-  ],
-  "NEWTO": [
-   "hot"
   ],
   "NWGL": [
    "news mover 10% #33653",
@@ -219,7 +223,7 @@
   "TSGB": [
    "news mover 10% #33893",
    "crawler watchlist #12",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "UCAR": [
    "news other news #31477",
@@ -234,7 +238,7 @@
   ],
   "XPON": [
    "news news #33327",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "XPRO": [
    "news 8-K 1.01 #30785",
@@ -246,7 +250,7 @@
    "scanner TOP_PERC_GAIN #5"
   ],
   "YSXT": [
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #8"
   ]
  },
  "hot_log": [
@@ -490,7 +494,7 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 614,
+  "minutes": 625,
   "missing": 0,
   "gaps": []
  },
@@ -509,31 +513,13 @@
   ]
  },
  "rows": {
-  "l1": 1201032,
-  "trades": 1205788,
-  "quotes": 603564,
-  "depth": 3137051,
-  "events": 2407
+  "l1": 1232365,
+  "trades": 1258470,
+  "quotes": 619595,
+  "depth": 3224984,
+  "events": 2424
  },
  "errors": [
-  {
-   "t": 1797356784,
-   "code": 2152,
-   "symbol": "PPCB",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797358564,
-   "code": 200,
-   "symbol": "NACB OLD",
-   "msg": "No security definition has been found for the request"
-  },
-  {
-   "t": 1797358564,
-   "code": 101,
-   "symbol": "RENT",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797358564,
    "code": 101,
@@ -575,6 +561,24 @@
    "code": 2152,
    "symbol": "NWGL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797362167,
+   "code": 200,
+   "symbol": "NACB OLD",
+   "msg": "No security definition has been found for the request"
+  },
+  {
+   "t": 1797362167,
+   "code": 101,
+   "symbol": "REED",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797362167,
+   "code": 101,
+   "symbol": "FOXX",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
