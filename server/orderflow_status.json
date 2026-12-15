@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T20:27:00.359324+00:00",
+ "time": "2026-12-15T20:37:33.674029+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -7,34 +7,31 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "NWGL",
   "SPWH",
-  "YSXT"
+  "YSXT",
+  "DGNX"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "NWGL": "flex",
   "SPWH": "catalyst",
-  "YSXT": "nonews"
+  "YSXT": "nonews",
+  "DGNX": "flex:halt"
  },
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "CHMG",
-  "FOXX"
- ],
+ "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 2672.2,
+ "l1_rows_per_min": 2802.3,
  "watching": {
   "ABBV": [
    "news other news #33005"
   ],
   "ABSI": [
    "news sec-8k #31954",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "ACCS": [
    "news partnership #33725",
@@ -48,7 +45,7 @@
   ],
   "AUC": [
    "news volatility pause #33661",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "AUUD": [
    "gap +144% pm $93.1m",
@@ -66,7 +63,7 @@
   "CABO": [
    "news mover 10% #33658",
    "crawler watchlist #41",
-   "scanner TOP_PERC_LOSE #20"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "CAN": [
    "news mover 10% #34029",
@@ -93,7 +90,7 @@
   "DGNX": [
    "gap +13% pm $0.0m",
    "news volatility pause #34548",
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "FGC": [
    "news merger-acquisition #31937",
@@ -109,7 +106,7 @@
   ],
   "HCWB": [
    "crawler watchlist #15",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "IACQ": [
    "news sec-8k #32821",
@@ -144,7 +141,7 @@
    "gap +11% pm $0.0m",
    "news mover 10% #33652",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "KYTX": [
    "gap +11% pm $0.6m",
@@ -170,7 +167,7 @@
   ],
   "MWYN": [
    "news partnership #32738",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "NEN": [
    "gap +22% pm $0.1m",
@@ -185,14 +182,13 @@
   "PLAY": [
    "gap +18% pm $1.3m",
    "news mover 10% #33656",
-   "switcher new_low_capitulation_long buy",
-   "scanner TOP_PERC_GAIN #22"
+   "switcher new_low_capitulation_long buy"
   ],
   "PPCB": [
    "gap +40% pm $42.3m",
    "news mover 25% #33422",
    "crawler watchlist #10",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "PVLA": [
    "news clinical-trial #32458",
@@ -215,7 +211,7 @@
   ],
   "SPWH": [
    "gap +102% pm $8.5m",
-   "news 8-K 1.01 #30790",
+   "news mover 100% #33419",
    "scanner TOP_PERC_GAIN #2"
   ],
   "SPY": [
@@ -224,7 +220,7 @@
   "TSGB": [
    "news mover 10% #33893",
    "crawler watchlist #13",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "UCAR": [
    "news other news #31477",
@@ -242,7 +238,6 @@
    "scanner TOP_PERC_LOSE #4"
   ],
   "XPRO": [
-   "news 8-K 1.01 #30785",
    "switcher new_low_capitulation_long buy"
   ],
   "YAAS": [
@@ -251,24 +246,10 @@
    "scanner TOP_PERC_GAIN #5"
   ],
   "YSXT": [
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #7"
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-15T09:00:23+00:00",
-   "symbol": "GMEX",
-   "on": true,
-   "slot": "nonews",
-   "score": 27.84
-  },
-  {
-   "t": "2026-12-15T09:00:23+00:00",
-   "symbol": "PPCB",
-   "on": true,
-   "slot": "flex",
-   "score": 24.06
-  },
   {
    "t": "2026-12-15T10:45:37+00:00",
    "symbol": "GMEX",
@@ -496,19 +477,27 @@
    "on": true,
    "slot": "catalyst",
    "score": 59.24
+  },
+  {
+   "t": "2026-12-15T20:31:39+00:00",
+   "symbol": "NWGL",
+   "on": false
+  },
+  {
+   "t": "2026-12-15T20:31:39+00:00",
+   "symbol": "DGNX",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 10.76
   }
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 686,
+  "minutes": 696,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "NWGL": [
-   "NASDAQ",
-   "IEX"
-  ],
   "SPWH": [
    "NASDAQ",
    "IEX"
@@ -516,22 +505,20 @@
   "YSXT": [
    "NASDAQ",
    "IEX"
+  ],
+  "DGNX": [
+   "NASDAQ",
+   "IEX"
   ]
  },
  "rows": {
-  "l1": 1390024,
-  "trades": 1441914,
-  "quotes": 671086,
-  "depth": 3586010,
-  "events": 2498
+  "l1": 1422338,
+  "trades": 1454922,
+  "quotes": 675506,
+  "depth": 3613567,
+  "events": 2506
  },
  "errors": [
-  {
-   "t": 1797362167,
-   "code": 101,
-   "symbol": "REED",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797362167,
    "code": 101,
@@ -585,6 +572,12 @@
    "code": 101,
    "symbol": "CHMG",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797366700,
+   "code": 2152,
+   "symbol": "DGNX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
