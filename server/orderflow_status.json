@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T14:00:02.128153+00:00",
+ "time": "2026-12-15T14:10:36.223039+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -26,8 +26,13 @@
   "TSGB"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1057.5,
+ "l1_rows_per_min": 1181.5,
  "watching": {
+  "AASE": [
+   "news 8-K 1.01 #32814",
+   "crawler watchlist #26",
+   "scanner TOP_PERC_LOSE #10"
+  ],
   "ABBV": [
    "news FDA approval #30134"
   ],
@@ -60,11 +65,11 @@
   ],
   "BIYA": [
    "news mover 25% #29930",
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "BLIV": [
    "news volatility pause #29911",
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "BMY": [
    "news clinical-trial #29913"
@@ -73,14 +78,14 @@
    "news clinical-trial #29914"
   ],
   "CENN": [
-   "scanner HOT_BY_VOLUME #21"
+   "scanner HOT_BY_VOLUME #23"
   ],
   "CIVB": [
    "news 8-K 8.01 #30067"
   ],
   "CNEY": [
    "gap +10% pm $2.3m",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "CV": [
    "news news #30508"
@@ -95,9 +100,6 @@
   "FGC": [
    "news merger-acquisition #31937",
    "crawler watchlist #1"
-  ],
-  "GAUZ": [
-   "scanner TOP_PERC_LOSE #22"
   ],
   "HBAN": [
    "news news #29722",
@@ -117,7 +119,7 @@
   "KOD": [
    "gap +13% pm $10.7m",
    "news clinical-trial #30074",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "KURA": [
    "switcher new_low_capitulation_long buy"
@@ -130,7 +132,8 @@
   "LFMD": [
    "gap +11% pm $0.0m",
    "news insider buy #30736",
-   "crawler watchlist #13"
+   "crawler watchlist #15",
+   "scanner TOP_PERC_GAIN #17"
   ],
   "LND": [
    "news insider buy #30691"
@@ -171,13 +174,13 @@
   ],
   "PYXS": [
    "news 8-K 8.01 #32589",
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #19"
   ],
   "QQQ": [
    "core"
   ],
   "RBNE": [
-   "scanner HOT_BY_VOLUME #18"
+   "scanner HOT_BY_VOLUME #21"
   ],
   "RLAY": [
    "news clinical-trial #29971"
@@ -188,7 +191,7 @@
    "scanner HOT_BY_VOLUME #4"
   ],
   "SFWL": [
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "SKYD": [
    "news insider buy #29657",
@@ -220,7 +223,7 @@
   ],
   "XPON": [
    "news other news #29848",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "XPRO": [
    "news 8-K 1.01 #30785",
@@ -330,7 +333,7 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 299,
+  "minutes": 309,
   "missing": 0,
   "gaps": []
  },
@@ -349,19 +352,13 @@
   ]
  },
  "rows": {
-  "l1": 277683,
-  "trades": 474120,
-  "quotes": 310913,
-  "depth": 1134637,
-  "events": 1017
+  "l1": 289901,
+  "trades": 482452,
+  "quotes": 318918,
+  "depth": 1167499,
+  "events": 1333
  },
  "errors": [
-  {
-   "t": 1797338740,
-   "code": 101,
-   "symbol": "TSGB",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797339640,
    "code": 200,
@@ -415,6 +412,12 @@
    "code": 2152,
    "symbol": "YAAS",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797343244,
+   "code": 101,
+   "symbol": "TSGB",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
