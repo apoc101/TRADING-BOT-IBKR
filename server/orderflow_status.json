@@ -1,11 +1,11 @@
 {
- "time": "2026-12-15T10:11:11.895405+00:00",
+ "time": "2026-12-15T10:21:14.520565+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 65,
+ "streaming": 61,
  "hot": [
   "SPWH",
   "PPCB",
@@ -22,9 +22,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
- "line_cap": 65,
- "l1_rows_per_min": 743.0,
+ "line_refused": [
+  "LND"
+ ],
+ "line_cap": 61,
+ "l1_rows_per_min": 878.2,
  "watching": {
   "AASE": [
    "news volatility pause #29066",
@@ -41,7 +43,7 @@
   ],
   "AGXI": [
    "news volatility pause #28970",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "ALNY": [
    "news clinical-trial #29923",
@@ -52,10 +54,7 @@
   ],
   "AMTD": [
    "news sec-6k #30001",
-   "scanner TOP_PERC_GAIN #8"
-  ],
-  "ARVN": [
-   "news clinical-trial #28670"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "BARK": [
    "news mover 10% #28905"
@@ -65,7 +64,7 @@
   ],
   "BDRX": [
    "news shelf/registration #30402",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "BMY": [
    "news clinical-trial #29913"
@@ -78,12 +77,6 @@
   ],
   "CIVB": [
    "news merger-acquisition #28825"
-  ],
-  "COAG": [
-   "news clinical-trial #28669"
-  ],
-  "CRVS": [
-   "news clinical-trial #28672"
   ],
   "CV": [
    "news news #30508"
@@ -99,7 +92,7 @@
    "news mover 10% #28906"
   ],
   "ESYN": [
-   "scanner HOT_BY_VOLUME #21"
+   "scanner HOT_BY_VOLUME #23"
   ],
   "EZGO": [
    "scanner TOP_PERC_GAIN #18"
@@ -118,14 +111,14 @@
    "news clinical-trial #29583"
   ],
   "IMNM": [
-   "news clinical-trial #28748",
+   "news news #30521",
    "switcher new_low_capitulation_long buy"
   ],
   "IPW": [
    "scanner HOT_BY_VOLUME #11"
   ],
   "ITP": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "IWM": [
    "core"
@@ -134,7 +127,7 @@
    "news mover 10% #28898"
   ],
   "KTCC": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "KURA": [
    "switcher new_low_capitulation_long buy"
@@ -156,10 +149,10 @@
   ],
   "NEN": [
    "news 13D stake #30149",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "NTHI": [
-   "news news #28767"
+   "news mover 10% #28903"
   ],
   "NXL": [
    "news mover 10% #28884"
@@ -174,7 +167,7 @@
   ],
   "PRFX": [
    "news 13D stake #29315",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "QQQ": [
    "core"
@@ -187,9 +180,6 @@
   ],
   "RLAY": [
    "news clinical-trial #29971"
-  ],
-  "SBFM": [
-   "scanner TOP_PERC_GAIN #10"
   ],
   "SFWL": [
    "scanner TOP_PERC_LOSE #12"
@@ -233,11 +223,11 @@
    "scanner TOP_PERC_LOSE #1"
   ],
   "YQ": [
-   "scanner HOT_BY_VOLUME #19"
+   "scanner HOT_BY_VOLUME #21"
   ],
   "YSXT": [
    "news mover 10% #28888",
-   "scanner HOT_BY_VOLUME #12"
+   "scanner TOP_PERC_LOSE #11"
   ]
  },
  "hot_log": [
@@ -265,7 +255,7 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 70,
+  "minutes": 80,
   "missing": 0,
   "gaps": []
  },
@@ -284,25 +274,13 @@
   ]
  },
  "rows": {
-  "l1": 59835,
-  "trades": 73851,
-  "quotes": 37834,
-  "depth": 175592,
-  "events": 260
+  "l1": 68012,
+  "trades": 86818,
+  "quotes": 54222,
+  "depth": 210024,
+  "events": 270
  },
  "errors": [
-  {
-   "t": 1797325233,
-   "code": 2152,
-   "symbol": "GMEX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IB"
-  },
-  {
-   "t": 1797326111,
-   "code": 101,
-   "symbol": "LND",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797327029,
    "code": 101,
@@ -350,6 +328,18 @@
    "code": 200,
    "symbol": "FULC",
    "msg": "No security definition has been found for the request"
+  },
+  {
+   "t": 1797329733,
+   "code": 200,
+   "symbol": "FULC",
+   "msg": "No security definition has been found for the request"
+  },
+  {
+   "t": 1797329734,
+   "code": 101,
+   "symbol": "LND",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
