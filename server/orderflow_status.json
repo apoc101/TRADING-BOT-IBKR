@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T15:01:02.997835+00:00",
+ "time": "2026-12-15T15:11:06.784670+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "CGTL",
   "AUUD",
-  "ABSI",
   "YSXT"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "CGTL": "flex:halt",
   "AUUD": "catalyst",
-  "ABSI": "flex:halt",
   "YSXT": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "TSGB"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 4336.5,
+ "l1_rows_per_min": 4530.5,
  "watching": {
   "ABBV": [
    "news FDA approval #30134"
@@ -364,20 +364,32 @@
    "on": true,
    "slot": "nonews",
    "score": 20.23
+  },
+  {
+   "t": "2026-12-15T15:06:03+00:00",
+   "symbol": "ABSI",
+   "on": false
+  },
+  {
+   "t": "2026-12-15T15:06:03+00:00",
+   "symbol": "CGTL",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 63.37
   }
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 360,
+  "minutes": 370,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "AUUD": [
+  "CGTL": [
    "NASDAQ",
    "IEX"
   ],
-  "ABSI": [
+  "AUUD": [
    "NASDAQ",
    "IEX"
   ],
@@ -387,19 +399,13 @@
   ]
  },
  "rows": {
-  "l1": 441183,
-  "trades": 715963,
-  "quotes": 453146,
-  "depth": 2209727,
-  "events": 1730
+  "l1": 483876,
+  "trades": 758049,
+  "quotes": 473454,
+  "depth": 2356672,
+  "events": 1766
  },
  "errors": [
-  {
-   "t": 1797342341,
-   "code": 200,
-   "symbol": "NACB",
-   "msg": "No security definition has been found for the request"
-  },
   {
    "t": 1797342343,
    "code": 101,
@@ -453,6 +459,12 @@
    "code": 101,
    "symbol": "TSGB",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797347165,
+   "code": 2152,
+   "symbol": "CGTL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
