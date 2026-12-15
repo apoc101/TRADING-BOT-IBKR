@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T17:34:17.718749+00:00",
+ "time": "2026-12-15T17:44:21.576305+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "YAAS",
-  "PPCB",
+  "AUC",
   "YSXT"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "YAAS": "catalyst",
-  "PPCB": "flex:halt",
+  "AUC": "flex:halt",
   "YSXT": "nonews"
  },
  "no_data": [],
@@ -24,7 +24,7 @@
  "depth_slots": 3,
  "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 2758.5,
+ "l1_rows_per_min": 2789.5,
  "watching": {
   "ABBV": [
    "news other news #33005"
@@ -435,11 +435,23 @@
    "on": true,
    "slot": "catalyst",
    "score": 70.16
+  },
+  {
+   "t": "2026-12-15T17:41:22+00:00",
+   "symbol": "PPCB",
+   "on": false
+  },
+  {
+   "t": "2026-12-15T17:41:22+00:00",
+   "symbol": "AUC",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 18.95
   }
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 513,
+  "minutes": 523,
   "missing": 0,
   "gaps": []
  },
@@ -448,7 +460,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "PPCB": [
+  "AUC": [
    "NASDAQ",
    "IEX"
   ],
@@ -458,19 +470,13 @@
   ]
  },
  "rows": {
-  "l1": 939791,
-  "trades": 1011369,
-  "quotes": 553360,
-  "depth": 2907427,
-  "events": 2106
+  "l1": 968261,
+  "trades": 1050587,
+  "quotes": 562576,
+  "depth": 2949962,
+  "events": 2123
  },
  "errors": [
-  {
-   "t": 1797350450,
-   "code": 101,
-   "symbol": "TSGB",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797350472,
    "code": 2152,
@@ -524,6 +530,12 @@
    "code": 2152,
    "symbol": "YAAS",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797356484,
+   "code": 2152,
+   "symbol": "AUC",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
