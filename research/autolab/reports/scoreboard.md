@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 470 ideas and about 30,111 settings tested (308 ideas / 2506 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 476 ideas and about 30,135 settings tested (314 ideas / 2530 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -312,3 +312,9 @@ Project-wide count: 470 ideas and about 30,111 settings tested (308 ideas / 2506
 | industry_momentum_long | small | FAIL | 864 | +1.28% | -0.57% | 0.03 | +0.18% | not steady across years |
 | sue_drift_long | main | FAIL | 705 | +2.68% | +2.09% | 0.22 | +0.06% | does not beat random stocks |
 | sue_drift_long | small | FAIL | 334 | +1.91% | +1.03% | 0.04 | +0.20% | does not beat random stocks |
+| asset_growth_long | main | FAIL | 1010 | +2.90% | +0.89% | 0.08 | +0.23% | could be luck (deflated Sharpe) |
+| asset_growth_long | small | FAIL | 804 | +4.25% | -0.50% | 0.01 | -0.26% | not steady across years |
+| piotroski_long | main | FAIL | 465 | +1.27% | +0.83% | 0.00 | +0.11% | does not beat random stocks |
+| piotroski_long | small | FAIL | 562 | +1.16% | -0.08% | 0.07 | +0.07% | does not beat random stocks |
+| rd_intensity_long | main | FAIL | 716 | +1.82% | +1.17% | 0.00 | +0.12% | not steady across years |
+| rd_intensity_long | small | FAIL | 435 | -2.62% | - | nan | -0.61% | pass mark (+0.5%/trade net) |
