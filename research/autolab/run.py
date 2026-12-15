@@ -80,7 +80,7 @@ def main():
             print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
         except Exception as e:
             print("scenario report skipped:", e)
-        del fwd
+        del fwd, mkt                   # free the panel before the switcher subprocess loads its own (OOM 15 Dec)
         clear_cache()
         import gc, subprocess
         gc.collect()
