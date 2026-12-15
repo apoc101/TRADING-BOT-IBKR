@@ -1932,6 +1932,73 @@ def s_earnings_yield(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def _revenue_surprise(mkt):
+    """[T, N]: standardised revenue surprise on the first session a new quarterly revenue figure is usable, else NaN.
+    (Revenue - same quarter a year earlier) / std of the last 8 such changes (4+ needed); first-filed values only;
+    the preferred revenue tag per company and quarter (Jegadeesh and Livnat 2006)."""
+    def f():
+        import refdata
+        frames = []
+        for pri, c in enumerate(refdata.ALIASES["revenue"]):
+            try:
+                d = refdata.facts_table(c)
+            except FileNotFoundError:
+                continue
+            d["pri"] = pri
+            frames.append(d)
+        df = pd.concat(frames)
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "pri", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        for tk, g in df.groupby("ticker"):
+            g = g.sort_values("end").reset_index(drop=True)
+            ends, vals = g["end"].to_numpy(), g["val"].to_numpy("float64")
+            diffs = []
+            for i in range(len(g)):
+                lag = ends[i] - np.timedelta64(365, "D")
+                j = np.flatnonzero(np.abs((ends[:i] - lag) / np.timedelta64(1, "D")) <= 20)
+                if len(j) == 0:
+                    continue
+                d = vals[i] - vals[j[-1]]
+                prev = diffs[-8:]
+                if len(prev) >= 4:
+                    sd = np.std(prev, ddof=1)
+                    if sd > 0:
+                        t = refdata._known_from(mkt, pd.Series([g["filed"].iloc[i]]))[0]
+                        if t < mkt.T:
+                            out[t, col[tk]] = d / sd
+                diffs.append(d)
+        return out
+    return _memo(mkt, "rev_surprise", f)
+
+
+def s_revenue_surprise(mkt, tier, z):
+    """A new quarterly report whose revenue beats the same quarter a year earlier by `z`+ standard deviations of past
+    changes: buy the next open (revenue surprises drift like earnings surprises and are harder to manage)."""
+    s = _revenue_surprise(mkt).astype("float64")
+    return (np.nan_to_num(s, nan=-np.inf) >= z) & tier_mask(mkt, tier)
+
+
+def s_shareholder_yield(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest (annual dividends paid + annual buybacks) /
+    market value (Boudoukh, Michaely, Richardson and Roberts 2007: total payout yield predicts returns better than
+    dividend yield alone)."""
+    def f():
+        import refdata
+        dv = np.nan_to_num(refdata.fact(mkt, "PaymentsOfDividends", period="a"), nan=0.0)
+        bb = np.nan_to_num(refdata.fact(mkt, "PaymentsForRepurchaseOfCommonStock", period="a"), nan=0.0)
+        mc = _mcap(mkt)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            y = np.where((mc > 0) & (dv + bb > 0), (dv + bb) / mc, np.nan)
+        return np.where(y < 0.5, y, np.nan).astype("float32")
+    score = _memo(mkt, "payout_yield", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3441,6 +3508,20 @@ FAMILIES = [
            "Reason: cheap earnings are under-priced because investors over-extrapolate weak growth. Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_earnings_yield, ("k",), added="2026-12-15"),
+    Family("revenue_surprise_long", "New data (SEC XBRL quarterly revenue). Web research (Jegadeesh and Livnat 2006, "
+           "'Revenue Surprises and Stock Returns'). Buy the next open after a quarterly report whose revenue beats the "
+           "same quarter a year earlier by 2 or 3 standard deviations of past changes; hold 20 or 60 days. Reason: "
+           "sales are harder to manage than earnings, and the market under-reacts to real demand surprises. Different "
+           "data from the failed EPS surprise test. Long-only.",
+           1, {"z": [2, 3], "hold": [20, 60], "stop": [None]},
+           s_revenue_surprise, ("z",), added="2026-12-15"),
+    Family("shareholder_yield_long", "New data (SEC XBRL cash-flow statement). Web research (Boudoukh, Michaely, "
+           "Richardson and Roberts 2007, 'On the Importance of Measuring Payout Yield'). Each month buy the 10 or 30 "
+           "stocks with the highest (dividends + buybacks paid last year) / market value; hold 20 or 40 days. Reason: "
+           "cash returned is a credible signal of value. Different from the failed share-count test (uses cash paid). "
+           "Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_shareholder_yield, ("k",), added="2026-12-15"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
