@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T10:21:14.520565+00:00",
+ "time": "2026-12-15T10:31:47.293474+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -22,15 +22,13 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "LND"
- ],
+ "line_refused": [],
  "line_cap": 61,
- "l1_rows_per_min": 878.2,
+ "l1_rows_per_min": 830.3,
  "watching": {
   "AASE": [
    "news volatility pause #29066",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "ABBV": [
    "news FDA approval #30134"
@@ -43,18 +41,18 @@
   ],
   "AGXI": [
    "news volatility pause #28970",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "ALNY": [
    "news clinical-trial #29923",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "AMG": [
    "news news #28995"
   ],
   "AMTD": [
    "news sec-6k #30001",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "BARK": [
    "news mover 10% #28905"
@@ -64,7 +62,7 @@
   ],
   "BDRX": [
    "news shelf/registration #30402",
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #19"
   ],
   "BMY": [
    "news clinical-trial #29913"
@@ -76,7 +74,7 @@
    "scanner HOT_BY_VOLUME #9"
   ],
   "CIVB": [
-   "news merger-acquisition #28825"
+   "news 8-K 8.01 #30067"
   ],
   "CV": [
    "news news #30508"
@@ -86,16 +84,16 @@
   ],
   "DCM": [
    "news small insider buy #30580",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "ELUT": [
    "news mover 10% #28906"
   ],
   "ESYN": [
-   "scanner HOT_BY_VOLUME #23"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "EZGO": [
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "GMEX": [
    "scanner HOT_BY_VOLUME #2"
@@ -118,7 +116,7 @@
    "scanner HOT_BY_VOLUME #11"
   ],
   "ITP": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "IWM": [
    "core"
@@ -127,7 +125,7 @@
    "news mover 10% #28898"
   ],
   "KTCC": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "KURA": [
    "switcher new_low_capitulation_long buy"
@@ -149,7 +147,7 @@
   ],
   "NEN": [
    "news 13D stake #30149",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "NTHI": [
    "news mover 10% #28903"
@@ -209,7 +207,7 @@
    "switcher near close"
   ],
   "WCT": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "WTF": [
    "scanner HOT_BY_VOLUME #8"
@@ -223,11 +221,11 @@
    "scanner TOP_PERC_LOSE #1"
   ],
   "YQ": [
-   "scanner HOT_BY_VOLUME #21"
+   "scanner HOT_BY_VOLUME #23"
   ],
   "YSXT": [
    "news mover 10% #28888",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner HOT_BY_VOLUME #12"
   ]
  },
  "hot_log": [
@@ -255,7 +253,7 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 80,
+  "minutes": 90,
   "missing": 0,
   "gaps": []
  },
@@ -274,19 +272,13 @@
   ]
  },
  "rows": {
-  "l1": 68012,
-  "trades": 86818,
-  "quotes": 54222,
-  "depth": 210024,
-  "events": 270
+  "l1": 77257,
+  "trades": 100432,
+  "quotes": 72170,
+  "depth": 246216,
+  "events": 272
  },
  "errors": [
-  {
-   "t": 1797327029,
-   "code": 101,
-   "symbol": "LND",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797327931,
    "code": 101,
@@ -340,6 +332,12 @@
    "code": 101,
    "symbol": "LND",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797330634,
+   "code": 200,
+   "symbol": "FULC",
+   "msg": "No security definition has been found for the request"
   }
  ]
 }
