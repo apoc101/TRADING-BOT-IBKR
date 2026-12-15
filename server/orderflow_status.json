@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T09:50:06.559379+00:00",
+ "time": "2026-12-15T10:00:39.487904+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -22,11 +22,9 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "LND"
- ],
+ "line_refused": [],
  "line_cap": 65,
- "l1_rows_per_min": 755.6,
+ "l1_rows_per_min": 722.2,
  "watching": {
   "AASE": [
    "news volatility pause #29066",
@@ -43,7 +41,7 @@
   ],
   "AGXI": [
    "news volatility pause #28970",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "ALNY": [
    "news clinical-trial #29923",
@@ -54,7 +52,7 @@
   ],
   "AMTD": [
    "news sec-6k #30001",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "ARVN": [
    "news clinical-trial #28670"
@@ -76,7 +74,7 @@
    "news clinical-trial #29914"
   ],
   "CENN": [
-   "scanner HOT_BY_VOLUME #10"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "CIVB": [
    "news merger-acquisition #28825"
@@ -95,16 +93,16 @@
   ],
   "DCM": [
    "news small insider buy #30580",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "ELUT": [
    "news mover 10% #28906"
   ],
   "ESYN": [
-   "scanner HOT_BY_VOLUME #22"
+   "scanner HOT_BY_VOLUME #21"
   ],
   "EZGO": [
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "GMEX": [
    "scanner HOT_BY_VOLUME #2"
@@ -127,7 +125,7 @@
    "scanner HOT_BY_VOLUME #11"
   ],
   "ITP": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "IWM": [
    "core"
@@ -136,7 +134,7 @@
    "news mover 10% #28898"
   ],
   "KTCC": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "KURA": [
    "switcher new_low_capitulation_long buy"
@@ -158,7 +156,7 @@
   ],
   "NEN": [
    "news 13D stake #30149",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "NTHI": [
    "news news #28767"
@@ -169,7 +167,7 @@
   "PLAY": [
    "news earnings #30035",
    "switcher new_low_capitulation_long buy",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "PPCB": [
    "scanner HOT_BY_VOLUME #1"
@@ -191,7 +189,7 @@
    "news clinical-trial #29971"
   ],
   "SBFM": [
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "SFWL": [
    "scanner TOP_PERC_LOSE #12"
@@ -267,7 +265,7 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 49,
+  "minutes": 59,
   "missing": 0,
   "gaps": []
  },
@@ -286,19 +284,13 @@
   ]
  },
  "rows": {
-  "l1": 44835,
-  "trades": 64098,
-  "quotes": 27933,
-  "depth": 145111,
-  "events": 243
+  "l1": 52079,
+  "trades": 68225,
+  "quotes": 32462,
+  "depth": 160396,
+  "events": 246
  },
  "errors": [
-  {
-   "t": 1797325233,
-   "code": 2152,
-   "symbol": "SPWH",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; CHX; NYSENAT; T24X; MEMX; EDGEA; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permis"
-  },
   {
    "t": 1797325233,
    "code": 2152,
@@ -352,6 +344,12 @@
    "code": 101,
    "symbol": "LND",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797328832,
+   "code": 200,
+   "symbol": "FULC",
+   "msg": "No security definition has been found for the request"
   }
  ]
 }
