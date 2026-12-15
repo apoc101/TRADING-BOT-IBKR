@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 464 ideas and about 30,087 settings tested (302 ideas / 2482 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 470 ideas and about 30,111 settings tested (308 ideas / 2506 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -306,3 +306,9 @@ Project-wide count: 464 ideas and about 30,087 settings tested (302 ideas / 2482
 | cash_runway_short | small | FAIL | 899 | -4.30% | - | nan | -0.48% | pass mark (+0.5%/trade net) |
 | sp500_deletion_long | main | FAIL | 51 | +0.70% | +2.74% | 0.00 | -0.07% | too few out-of-sample trades |
 | sp500_deletion_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| accruals_long | main | FAIL | 1177 | +2.56% | +1.04% | 0.01 | +0.04% | could be luck (deflated Sharpe) |
+| accruals_long | small | FAIL | 1047 | +0.02% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
+| industry_momentum_long | main | FAIL | 1204 | +3.53% | +1.33% | 0.08 | +0.50% | could be luck (deflated Sharpe) |
+| industry_momentum_long | small | FAIL | 864 | +1.28% | -0.57% | 0.03 | +0.18% | not steady across years |
+| sue_drift_long | main | FAIL | 705 | +2.68% | +2.09% | 0.22 | +0.06% | does not beat random stocks |
+| sue_drift_long | small | FAIL | 334 | +1.91% | +1.03% | 0.04 | +0.20% | does not beat random stocks |
