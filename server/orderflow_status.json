@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T23:13:03.924139+00:00",
+ "time": "2026-12-15T23:24:07.056418+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "NWGL",
   "PPCB",
-  "SPWH",
   "YSXT"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "NWGL": "catalyst",
   "PPCB": "flex",
-  "SPWH": "catalyst",
   "YSXT": "nonews"
  },
  "no_data": [],
@@ -22,9 +22,12 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "CHMG",
+  "HTB"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 634.2,
+ "l1_rows_per_min": 549.0,
  "watching": {
   "ABBV": [
    "news other news #33005"
@@ -39,13 +42,13 @@
   ],
   "AOMC": [
    "news insider buy #34579",
-   "crawler watchlist #18",
+   "crawler watchlist #20",
    "scanner TOP_PERC_LOSE #23"
   ],
   "ATPC": [
    "gap +31% pm $38.5m",
    "news delayed-reaction #31857",
-   "crawler watchlist #16",
+   "crawler watchlist #18",
    "scanner HOT_BY_VOLUME #4"
   ],
   "AUC": [
@@ -166,7 +169,7 @@
   "NEN": [
    "gap +22% pm $0.1m",
    "news mover 10% #33423",
-   "crawler watchlist #14",
+   "crawler watchlist #16",
    "scanner TOP_PERC_GAIN #15"
   ],
   "NWGL": [
@@ -185,7 +188,7 @@
   ],
   "PVLA": [
    "news clinical-trial #32458",
-   "crawler watchlist #13"
+   "crawler watchlist #14"
   ],
   "QQQ": [
    "core"
@@ -221,7 +224,7 @@
   ],
   "TSGB": [
    "news mover 10% #33893",
-   "crawler watchlist #15"
+   "crawler watchlist #17"
   ],
   "UCAR": [
    "news other news #31477",
@@ -252,18 +255,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-15T12:15:45+00:00",
-   "symbol": "YSXT",
-   "on": false
-  },
-  {
-   "t": "2026-12-15T12:15:45+00:00",
-   "symbol": "PPCB",
-   "on": true,
-   "slot": "nonews",
-   "score": 26.02
-  },
   {
    "t": "2026-12-15T12:20:45+00:00",
    "symbol": "SPWH",
@@ -491,20 +482,32 @@
    "on": true,
    "slot": "flex",
    "score": 44.61
+  },
+  {
+   "t": "2026-12-15T23:16:55+00:00",
+   "symbol": "SPWH",
+   "on": false
+  },
+  {
+   "t": "2026-12-15T23:16:55+00:00",
+   "symbol": "NWGL",
+   "on": true,
+   "slot": "catalyst",
+   "score": 46.36
   }
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 852,
+  "minutes": 863,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "PPCB": [
+  "NWGL": [
    "NASDAQ",
    "IEX"
   ],
-  "SPWH": [
+  "PPCB": [
    "NASDAQ",
    "IEX"
   ],
@@ -514,31 +517,13 @@
   ]
  },
  "rows": {
-  "l1": 1580728,
-  "trades": 1527333,
-  "quotes": 701086,
-  "depth": 3784861,
-  "events": 3331
+  "l1": 1586663,
+  "trades": 1530790,
+  "quotes": 702458,
+  "depth": 3790752,
+  "events": 3358
  },
  "errors": [
-  {
-   "t": 1797367571,
-   "code": 101,
-   "symbol": "DFSC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797367902,
-   "code": 2152,
-   "symbol": "NWGL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797369373,
-   "code": 101,
-   "symbol": "AOMC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797371174,
    "code": 200,
@@ -580,6 +565,24 @@
    "code": 101,
    "symbol": "HTB",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797376578,
+   "code": 101,
+   "symbol": "HTB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797376578,
+   "code": 101,
+   "symbol": "CHMG",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797376616,
+   "code": 2152,
+   "symbol": "NWGL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
