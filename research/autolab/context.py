@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 from controls import HERE, LEDGER, _append
-from families import BY_NAME, FAMILIES
+from families import BY_NAME, FAMILIES, clear_cache
 
 REPO = HERE.parents[1]
 VAULT_DIRS = [Path("/home/user/trading-bot-vault"), Path("/mnt/project-files/obsidian-vault-seed/")]
@@ -77,6 +77,7 @@ def market_state(mkt) -> dict:
                 continue
             usual = float(per_day[-252:].mean() * 5)
             offer[f"{fam.name}@{tier}"] = {"last_5_days": int(per_day[-5:].sum()), "usual_5_days": round(usual, 1)}
+        clear_cache()   # ~300 families' memoised arrays at once ran out of memory (14 Dec)
     out["signals_on_offer"] = offer
     return out
 
