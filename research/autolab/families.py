@@ -1999,6 +1999,66 @@ def s_shareholder_yield(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_industry_leadlag(mkt, tier, k):
+    """Every 5th session: in each SIC two-digit industry with 5+ large ($20m+/day) stocks and 5+ stocks in the tier,
+    take the large stocks' average 5-session return; in the 3 industries where it is highest (and positive), buy the
+    k tier stocks that rose least over the same 5 sessions (Hou 2007: big firms lead small firms in the same
+    industry because news reaches the small ones slowly)."""
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    c = mkt.c
+    r5 = np.full_like(c, np.nan, dtype="float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r5[6:] = c[5:-1] / c[:-6] - 1          # to the prior close
+    big = mkt.main
+    mask = tier_mask(mkt, tier)
+    rows = np.arange(260, mkt.T, 5)
+    score = np.full(c.shape, np.nan)
+    for t in rows:
+        okb = big[t] & np.isfinite(r5[t]) & (sec > 0) & (np.abs(r5[t]) < 1)
+        okf = mask[t] & np.isfinite(r5[t]) & (sec > 0) & (np.abs(r5[t]) < 1)
+        db = pd.DataFrame({"s": sec[okb], "r": r5[t][okb]}).groupby("s")["r"].agg(["mean", "size"])
+        nf = pd.Series(sec[okf]).value_counts()
+        db = db[(db["size"] >= 5) & (db["mean"] > 0)]
+        db = db[db.index.isin(nf[nf >= 5].index)]
+        if db.empty:
+            continue
+        top = db["mean"].nlargest(3).index
+        pick = okf & np.isin(sec, top)
+        score[t] = np.where(pick, -r5[t], np.nan)
+    return _top_k(score, rows, mask & np.isfinite(score), k)
+
+
+def s_peer_surprise(mkt, tier, digits):
+    """The session after a $20m+/day company's quarterly EPS beats a year earlier by 3+ standard deviations (SUE),
+    buy the tier stocks in the same SIC industry (`digits` digits) that have not reported in the last 45 sessions,
+    up to 10 by dollar volume (Foster 1981; Thomas and Zhang 2008: one firm's good results raise the outlook for
+    its peers, and peers' prices catch up slowly)."""
+    def f():
+        import refdata
+        eps = refdata.fact(mkt, "EarningsPerShareDiluted", period="q")
+        new = np.zeros(eps.shape, dtype=bool)
+        new[1:] = np.isfinite(eps[1:]) & (eps[1:] != eps[:-1])
+        idx = np.where(new, np.arange(mkt.T)[:, None], -10 ** 6).astype("int64")
+        last = np.maximum.accumulate(idx, axis=0)
+        return np.arange(mkt.T)[:, None] - last >= 45
+    quiet = _memo(mkt, "eps_quiet45", f)
+    import refdata
+    sec = refdata.sector(mkt, digits)
+    sue = np.nan_to_num(_sue(mkt).astype("float64"), nan=-np.inf)
+    lead = (sue >= 3) & mkt.main
+    dv = np.nan_to_num(mkt.c * mkt.v)
+    mask = tier_mask(mkt, tier)
+    sig = np.zeros(mkt.c.shape, dtype=bool)
+    for t in np.flatnonzero(lead.any(axis=1)):
+        inds = set(sec[lead[t]]) - {0}
+        for s in inds:
+            peers = np.flatnonzero(mask[t] & quiet[t] & (sec == s) & ~lead[t])
+            if len(peers):
+                sig[t, peers[np.argsort(-dv[t, peers])[:10]]] = True
+    return sig
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3522,6 +3582,19 @@ FAMILIES = [
            "Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_shareholder_yield, ("k",), added="2026-12-15"),
+    Family("industry_leadlag_long", "New data (SEC SIC codes). Web research (Hou 2007, 'Industry Information "
+           "Diffusion and the Lead-lag Effect in Stock Returns'). Every week find the 3 industries whose large stocks "
+           "rose most over 5 sessions and buy the 10 or 30 stocks of the tier in them that rose least; hold 5 or 10 "
+           "days. Reason: industry news reaches big firms first and smaller ones later. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 10], "stop": [None]},
+           s_industry_leadlag, ("k",), added="2026-12-15"),
+    Family("peer_surprise_long", "New data (SEC XBRL EPS + SIC codes). Web research (Foster 1981; Thomas and Zhang "
+           "2008, 'Overreaction to Intra-industry Information Transfers?'). The session after a large company "
+           "reports a big earnings beat (SUE 3+), buy up to 10 same-industry peers (3- or 4-digit SIC) that have not "
+           "reported yet; hold 10 or 20 days. Reason: one firm's results carry news about its peers, priced in "
+           "slowly. Long-only.",
+           1, {"digits": [3, 4], "hold": [10, 20], "stop": [None]},
+           s_peer_surprise, ("digits",), added="2026-12-15"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
