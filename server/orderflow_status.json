@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T19:36:13.662108+00:00",
+ "time": "2026-12-15T19:46:17.707458+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -7,31 +7,33 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "NWGL",
   "PPCB",
-  "YSXT"
+  "YSXT",
+  "NWGL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "NWGL": "flex",
   "PPCB": "catalyst",
-  "YSXT": "nonews"
+  "YSXT": "nonews",
+  "NWGL": "flex"
  },
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "RENT"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 2560.5,
+ "l1_rows_per_min": 2744.1,
  "watching": {
   "ABBV": [
    "news other news #33005"
   ],
   "ABSI": [
    "news sec-8k #31954",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "ACCS": [
    "news partnership #33725",
@@ -45,7 +47,7 @@
   ],
   "AUC": [
    "news volatility pause #33661",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "AUUD": [
    "gap +144% pm $93.1m",
@@ -62,11 +64,12 @@
   ],
   "CABO": [
    "news mover 10% #33658",
-   "crawler watchlist #41"
+   "crawler watchlist #41",
+   "scanner TOP_PERC_LOSE #22"
   ],
   "CAN": [
    "news mover 10% #34029",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "CDLX": [
    "news mover 10% #33789",
@@ -88,12 +91,11 @@
   ],
   "DGNX": [
    "gap +13% pm $0.0m",
-   "scanner TOP_PERC_LOSE #22"
+   "scanner TOP_PERC_LOSE #21"
   ],
   "FGC": [
    "news merger-acquisition #31937",
-   "crawler watchlist #5",
-   "scanner TOP_PERC_LOSE #20"
+   "crawler watchlist #5"
   ],
   "HBAN": [
    "news news #32574",
@@ -104,8 +106,7 @@
    "scanner TOP_PERC_LOSE #2"
   ],
   "HCWB": [
-   "crawler watchlist #14",
-   "scanner TOP_PERC_GAIN #13"
+   "crawler watchlist #14"
   ],
   "IACQ": [
    "news sec-8k #32821",
@@ -127,7 +128,7 @@
   ],
   "JL": [
    "news volatility pause #33743",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "KOD": [
    "gap +11% pm $15.8m",
@@ -140,7 +141,7 @@
    "gap +11% pm $0.0m",
    "news mover 10% #33652",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "KYTX": [
    "gap +11% pm $0.6m",
@@ -166,13 +167,13 @@
   ],
   "MWYN": [
    "news partnership #32738",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "NEN": [
    "gap +22% pm $0.1m",
    "news mover 10% #33423",
    "crawler watchlist #11",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "NWGL": [
    "news mover 10% #33653",
@@ -182,13 +183,13 @@
    "gap +18% pm $1.3m",
    "news mover 10% #33656",
    "switcher new_low_capitulation_long buy",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "PPCB": [
    "gap +40% pm $42.3m",
    "news mover 25% #33422",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "PVLA": [
    "news clinical-trial #32458",
@@ -212,7 +213,7 @@
   "SPWH": [
    "gap +102% pm $8.5m",
    "news 8-K 1.01 #30790",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "SPY": [
    "core"
@@ -220,7 +221,7 @@
   "TSGB": [
    "news mover 10% #33893",
    "crawler watchlist #12",
-   "scanner TOP_PERC_GAIN #24"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "UCAR": [
    "news other news #31477",
@@ -235,7 +236,7 @@
   ],
   "XPON": [
    "news news #33327",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "XPRO": [
    "news 8-K 1.01 #30785",
@@ -244,10 +245,10 @@
   "YAAS": [
    "news volatility pause #33664",
    "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "YSXT": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #6"
   ]
  },
  "hot_log": [
@@ -491,15 +492,11 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 635,
+  "minutes": 645,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "NWGL": [
-   "NASDAQ",
-   "IEX"
-  ],
   "PPCB": [
    "NASDAQ",
    "IEX"
@@ -507,28 +504,20 @@
   "YSXT": [
    "NASDAQ",
    "IEX"
+  ],
+  "NWGL": [
+   "NASDAQ",
+   "IEX"
   ]
  },
  "rows": {
-  "l1": 1257704,
-  "trades": 1282966,
-  "quotes": 627449,
-  "depth": 3274872,
-  "events": 2437
+  "l1": 1282723,
+  "trades": 1306039,
+  "quotes": 630369,
+  "depth": 3322979,
+  "events": 2452
  },
  "errors": [
-  {
-   "t": 1797358587,
-   "code": 2152,
-   "symbol": "NEWTO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797360365,
-   "code": 200,
-   "symbol": "NACB OLD",
-   "msg": "No security definition has been found for the request"
-  },
   {
    "t": 1797360365,
    "code": 101,
@@ -576,6 +565,18 @@
    "code": 200,
    "symbol": "NACB OLD",
    "msg": "No security definition has been found for the request"
+  },
+  {
+   "t": 1797363968,
+   "code": 200,
+   "symbol": "NACB OLD",
+   "msg": "No security definition has been found for the request"
+  },
+  {
+   "t": 1797363969,
+   "code": 101,
+   "symbol": "RENT",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
