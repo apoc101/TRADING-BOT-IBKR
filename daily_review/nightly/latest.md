@@ -175,3 +175,8 @@ Other ideas' trades closed today, by catalyst on the signal day:
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Second near-miss trade closed: reverse_split_short small on RC, +29.4% net after 5 days. IBKR borrow was cheap (~0.67%/yr, 200k shares), so the real result would be about the same. Together with VIVS (+0.9% on the loop's estimate, likely a loss at its ~188%/yr fee), the reverse-split short is 2 for 2 on paper, and the borrow fee is what separates a real winner from a paper one.
+- Open: CYPH +8.3% (reverse_split_short, IBKR ~2.1%/yr), MBX +3.9% (gap_hold_long), MEI -3.9% (deadcat_short).
+- Third down day in a row (SPY -1.3%, IWM -1.3%). No new near-miss signals.
