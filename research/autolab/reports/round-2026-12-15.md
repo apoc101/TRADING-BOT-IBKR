@@ -1,118 +1,82 @@
 # Research loop round, 2026-12-15
 
-Project-wide count: 476 ideas and about 30,135 settings tested (314 ideas / 2530 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 481 ideas and about 30,152 settings tested (319 ideas / 2547 settings by this loop, 94 / 911 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| asset_growth_long | main | FAIL | 1010 | +2.90% | +0.89% | 0.08 | +0.23% | could be luck (deflated Sharpe) |
-| asset_growth_long | small | FAIL | 804 | +4.25% | -0.50% | 0.01 | -0.26% | not steady across years |
-| piotroski_long | main | FAIL | 465 | +1.27% | +0.83% | 0.00 | +0.11% | does not beat random stocks |
-| piotroski_long | small | FAIL | 562 | +1.16% | -0.08% | 0.07 | +0.07% | does not beat random stocks |
-| rd_intensity_long | main | FAIL | 716 | +1.82% | +1.17% | 0.00 | +0.12% | not steady across years |
-| rd_intensity_long | small | FAIL | 435 | -2.62% | - | nan | -0.61% | pass mark (+0.5%/trade net) |
+| net_net_long | main | FAIL | 127 | +4.24% | +1.51% | 0.00 | +0.47% | too few out-of-sample trades |
+| net_net_long | small | FAIL | 149 | -2.59% | - | nan | -0.52% | pass mark (+0.5%/trade net) |
+| earnings_yield_long | main | FAIL | 1013 | +2.13% | +1.02% | 0.09 | +0.12% | does not beat random stocks of the same volatility and liquidity |
+| earnings_yield_long | small | FAIL | 1073 | +0.92% | -0.30% | 0.03 | +0.04% | could be luck (deflated Sharpe) |
 
 ## Detail
 
-### asset_growth_long (main): FAIL
-New data (SEC XBRL fundamentals). Web research (Cooper, Gulen and Schill 2008, 'Asset Growth and the Cross-Section of Stock Returns'). Each month buy the 10 or 30 stocks whose total assets grew least over the past year (filings already public); hold 20 or 40 days. Reason: investors over-extrapolate fast growth (acquisitions, share sales) and under-price slow growers. Long-only.
+### net_net_long (main): FAIL
+New data (SEC XBRL fundamentals). Web research (Graham's net-net; Oppenheimer 1986, 'Ben Graham's Net Current Asset Values: A Performance Update'). Each month buy up to 10 or 30 stocks whose current assets minus all liabilities exceed their market value, most discounted first; hold 20 or 40 days. Reason: the market prices them below liquidation value. Long-only.
 
-By test year (trades, net/trade): 2021: 210 / +1.53%, 2022: 201 / +1.09%, 2023: 203 / +1.31%, 2024: 207 / +5.74%, 2025: 189 / +4.93%
-3-slot ~£1k account: +12.9%/yr, +0.23%/week, worst fall -48%, 87 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +2.75% (490) · normal: +3.10% (435) · hot: +1.23% (77) |
-| 20%+ movers (group heat) | cold: +5.45% (112) · normal: +3.70% (657) · hot: -0.49% (241) |
-| Movers following through | fading: +3.25% (565) · running: +2.45% (445) |
-| VIX | <20: +1.49% (653) · 20-30: +7.73% (281) · 30+: -2.88% (76) |
-| S&P trend | up: +2.14% (835) · down: +6.52% (175) |
-| S&P volatility vs normal | quiet: +3.93% (387) · normal: +1.74% (510) · stormy: +4.56% (113) |
-
-### asset_growth_long (small): FAIL
-New data (SEC XBRL fundamentals). Web research (Cooper, Gulen and Schill 2008, 'Asset Growth and the Cross-Section of Stock Returns'). Each month buy the 10 or 30 stocks whose total assets grew least over the past year (filings already public); hold 20 or 40 days. Reason: investors over-extrapolate fast growth (acquisitions, share sales) and under-price slow growers. Long-only.
-
-By test year (trades, net/trade): 2021: 225 / +2.34%, 2022: 214 / -1.48%, 2023: 77 / +3.43%, 2024: 87 / -6.81%, 2025: 201 / +17.60%
-3-slot ~£1k account: -12.4%/yr, -0.26%/week, worst fall -83%, 96 trades taken.
+By test year (trades, net/trade): 2022: 26 / -5.95%, 2023: 30 / +6.36%, 2024: 27 / +11.95%, 2025: 44 / +4.08%
+3-slot ~£1k account: +27.5%/yr, +0.47%/week, worst fall -38%, 93 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +1.50% (386) · normal: +10.14% (321) · hot: -4.25% (76) |
-| 20%+ movers (group heat) | cold: -8.04% (91) · normal: +8.35% (493) · hot: +0.17% (220) |
-| Movers following through | fading: +5.71% (512) · running: +1.70% (292) |
-| VIX | <20: -1.70% (455) · 20-30: +16.34% (259) · 30+: -0.43% (90) |
-| S&P trend | up: -0.01% (621) · down: +18.73% (183) |
-| S&P volatility vs normal | quiet: +3.40% (268) · normal: -1.58% (414) · stormy: +25.92% (122) |
+| Stock's own volatility | calm: +1.75% (55) · normal: +8.40% (61) · hot: -7.13% (9*) |
+| 20%+ movers (group heat) | cold: +2.40% (14*) · normal: +1.66% (86) · hot: +13.42% (27*) |
+| Movers following through | fading: +5.76% (73) · running: +2.18% (54) |
+| VIX | <20: +2.40% (75) · 20-30: +7.75% (46) · 30+: +0.35% (6*) |
+| S&P trend | up: +6.11% (95) · down: -1.30% (32) |
+| S&P volatility vs normal | quiet: +3.79% (35) · normal: +6.16% (69) · stormy: -0.83% (23*) |
 
-### piotroski_long (main): FAIL
-New data (SEC XBRL fundamentals). Web research (Piotroski 2000, 'Value Investing: The Use of Historical Financial Statement Information'). Each month, among the cheapest fifth by book-to-market, buy the 10 or 30 with the highest F-score (7+ of 9 accounting tests vs a year earlier); hold 20 or 40 days. Reason: in cheap stocks, improving accounts mark the ones that recover. Long-only.
+### net_net_long (small): FAIL
+New data (SEC XBRL fundamentals). Web research (Graham's net-net; Oppenheimer 1986, 'Ben Graham's Net Current Asset Values: A Performance Update'). Each month buy up to 10 or 30 stocks whose current assets minus all liabilities exceed their market value, most discounted first; hold 20 or 40 days. Reason: the market prices them below liquidation value. Long-only.
 
-By test year (trades, net/trade): 2021: 104 / +3.10%, 2022: 98 / -1.85%, 2023: 87 / +3.41%, 2024: 82 / +0.53%, 2025: 94 / +1.17%
-3-slot ~£1k account: +5.8%/yr, +0.11%/week, worst fall -39%, 144 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +1.77% (193) · normal: +0.64% (236) · hot: +2.44% (35) |
-| 20%+ movers (group heat) | cold: +0.15% (57) · normal: +0.63% (282) · hot: +3.23% (126) |
-| Movers following through | fading: +1.32% (287) · running: +1.20% (178) |
-| VIX | <20: +0.67% (280) · 20-30: +1.00% (150) · 30+: +7.26% (35) |
-| S&P trend | up: +1.44% (371) · down: +0.61% (94) |
-| S&P volatility vs normal | quiet: +1.97% (165) · normal: +1.32% (239) · stormy: -0.80% (61) |
-
-### piotroski_long (small): FAIL
-New data (SEC XBRL fundamentals). Web research (Piotroski 2000, 'Value Investing: The Use of Historical Financial Statement Information'). Each month, among the cheapest fifth by book-to-market, buy the 10 or 30 with the highest F-score (7+ of 9 accounting tests vs a year earlier); hold 20 or 40 days. Reason: in cheap stocks, improving accounts mark the ones that recover. Long-only.
-
-By test year (trades, net/trade): 2021: 203 / +1.51%, 2022: 75 / -0.87%, 2023: 151 / +0.30%, 2024: 72 / +2.30%, 2025: 61 / +3.24%
-3-slot ~£1k account: +3.5%/yr, +0.07%/week, worst fall -40%, 102 trades taken.
+By test year (trades, net/trade): 2022: 51 / -6.83%, 2023: 29 / +1.24%, 2024: 34 / +1.18%, 2025: 35 / -3.24%
+3-slot ~£1k account: -23.8%/yr, -0.52%/week, worst fall -69%, 74 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +2.21% (297) · normal: +0.44% (228) · hot: -2.90% (34) |
-| 20%+ movers (group heat) | cold: +2.08% (50) · normal: +0.16% (373) · hot: +3.50% (139) |
-| Movers following through | fading: +1.36% (323) · running: +0.88% (239) |
-| VIX | <20: +0.10% (366) · 20-30: +2.43% (154) · 30+: +5.73% (42) |
-| S&P trend | up: +1.01% (490) · down: +2.12% (72) |
-| S&P volatility vs normal | quiet: +0.53% (278) · normal: +1.93% (245) · stormy: +0.75% (39) |
+| Stock's own volatility | calm: -4.03% (76) · normal: -2.21% (58) · hot: -0.78% (11*) |
+| 20%+ movers (group heat) | cold: -3.64% (25*) · normal: -0.79% (96) · hot: -7.79% (28*) |
+| Movers following through | fading: -4.99% (79) · running: +0.12% (70) |
+| VIX | <20: -4.45% (80) · 20-30: +0.54% (58) · 30+: -5.53% (11*) |
+| S&P trend | up: -4.38% (102) · down: +1.31% (47) |
+| S&P volatility vs normal | quiet: +2.75% (40) · normal: -8.01% (73) · stormy: +2.47% (36) |
 
-### rd_intensity_long (main): FAIL
-New data (SEC XBRL fundamentals). Web research (Chan, Lakonishok and Sougiannis 2001, 'The Stock Market Valuation of Research and Development Expenditures'). Each month buy the 10 or 30 stocks with the highest annual R&D / market value; hold 20 or 40 days. Reason: R&D is expensed, so heavy spenders look unprofitable and the market under-prices their future. Long-only.
+### earnings_yield_long (main): FAIL
+New data (SEC XBRL fundamentals). Web research (Basu 1977, low P/E). Each month buy the 10 or 30 profitable stocks with the highest annual net income / market value; hold 20 or 40 days. Reason: cheap earnings are under-priced because investors over-extrapolate weak growth. Long-only.
 
-By test year (trades, net/trade): 2021: 77 / -3.27%, 2022: 72 / -5.13%, 2023: 209 / +4.75%, 2024: 78 / +3.33%, 2025: 280 / +2.40%
-3-slot ~£1k account: +6.5%/yr, +0.12%/week, worst fall -62%, 109 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +1.65% (324) · normal: +3.52% (325) · hot: -5.74% (61) |
-| 20%+ movers (group heat) | cold: -1.53% (62) · normal: +3.40% (469) · hot: -1.07% (185) |
-| Movers following through | fading: -0.25% (422) · running: +4.78% (294) |
-| VIX | <20: +1.98% (465) · 20-30: +2.81% (226) · 30+: -10.08% (25*) |
-| S&P trend | up: +1.48% (586) · down: +3.35% (130) |
-| S&P volatility vs normal | quiet: +1.70% (301) · normal: +1.85% (324) · stormy: +2.08% (91) |
-
-### rd_intensity_long (small): FAIL
-New data (SEC XBRL fundamentals). Web research (Chan, Lakonishok and Sougiannis 2001, 'The Stock Market Valuation of Research and Development Expenditures'). Each month buy the 10 or 30 stocks with the highest annual R&D / market value; hold 20 or 40 days. Reason: R&D is expensed, so heavy spenders look unprofitable and the market under-prices their future. Long-only.
-
-By test year (trades, net/trade): 2021: 68 / -8.94%, 2022: 94 / -4.02%, 2023: 95 / -0.51%, 2024: 82 / -2.75%, 2025: 96 / +1.24%
-3-slot ~£1k account: -27.2%/yr, -0.61%/week, worst fall -85%, 93 trades taken.
+By test year (trades, net/trade): 2021: 212 / +4.60%, 2022: 207 / -1.14%, 2023: 205 / +2.87%, 2024: 204 / +2.15%, 2025: 185 / +2.14%
+3-slot ~£1k account: +6.3%/yr, +0.12%/week, worst fall -44%, 87 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: -4.82% (210) · normal: +0.11% (195) · hot: -4.48% (29*) |
-| 20%+ movers (group heat) | cold: -2.12% (55) · normal: -2.41% (279) · hot: -3.47% (101) |
-| Movers following through | fading: -5.80% (264) · running: +2.28% (171) |
-| VIX | <20: -3.23% (267) · 20-30: +0.21% (136) · 30+: -9.54% (32) |
-| S&P trend | up: -4.26% (344) · down: +3.57% (91) |
-| S&P volatility vs normal | quiet: -2.96% (142) · normal: -3.48% (233) · stormy: +1.51% (60) |
+| Stock's own volatility | calm: +3.53% (418) · normal: +1.80% (520) · hot: -3.32% (71) |
+| 20%+ movers (group heat) | cold: +0.86% (136) · normal: +1.52% (622) · hot: +4.31% (255) |
+| Movers following through | fading: +2.85% (591) · running: +1.14% (422) |
+| VIX | <20: +1.52% (608) · 20-30: +4.45% (314) · 30+: -1.76% (91) |
+| S&P trend | up: +2.32% (811) · down: +1.40% (202) |
+| S&P volatility vs normal | quiet: +3.75% (400) · normal: +1.45% (485) · stormy: -0.33% (128) |
+
+### earnings_yield_long (small): FAIL
+New data (SEC XBRL fundamentals). Web research (Basu 1977, low P/E). Each month buy the 10 or 30 profitable stocks with the highest annual net income / market value; hold 20 or 40 days. Reason: cheap earnings are under-priced because investors over-extrapolate weak growth. Long-only.
+
+By test year (trades, net/trade): 2021: 321 / +1.22%, 2022: 209 / -2.02%, 2023: 213 / +1.80%, 2024: 238 / +1.36%, 2025: 92 / +3.38%
+3-slot ~£1k account: +2.3%/yr, +0.04%/week, worst fall -56%, 124 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +2.29% (506) · normal: +0.46% (497) · hot: -7.01% (58) |
+| 20%+ movers (group heat) | cold: +0.65% (118) · normal: +0.90% (681) · hot: +1.09% (274) |
+| Movers following through | fading: +1.14% (633) · running: +0.61% (440) |
+| VIX | <20: +0.34% (661) · 20-30: +1.92% (321) · 30+: +1.61% (91) |
+| S&P trend | up: +1.17% (904) · down: -0.40% (169) |
+| S&P volatility vs normal | quiet: +0.78% (419) · normal: +1.29% (549) · stormy: -0.48% (105) |

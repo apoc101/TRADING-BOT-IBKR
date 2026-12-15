@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 314,
-  "loop_variants": 2530
+  "loop_ideas": 319,
+  "loop_variants": 2547
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,52 +21,36 @@
  },
  "round": [
   {
-   "family": "asset_growth_long",
+   "family": "net_net_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1010,
-   "oos_net": 0.028956307639478464,
-   "failed_at": "could be luck (deflated Sharpe)"
+   "oos_trades": 127,
+   "oos_net": 0.04240938415862302,
+   "failed_at": "too few out-of-sample trades"
   },
   {
-   "family": "asset_growth_long",
+   "family": "net_net_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 804,
-   "oos_net": 0.04253908429554942,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "piotroski_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 465,
-   "oos_net": 0.012721702622769402,
-   "failed_at": "does not beat random stocks"
-  },
-  {
-   "family": "piotroski_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 562,
-   "oos_net": 0.01156193846732472,
-   "failed_at": "does not beat random stocks"
-  },
-  {
-   "family": "rd_intensity_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 716,
-   "oos_net": 0.018173364646603518,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "rd_intensity_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 435,
-   "oos_net": -0.026212322603155855,
+   "oos_trades": 149,
+   "oos_net": -0.025873877664778448,
    "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "earnings_yield_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 1013,
+   "oos_net": 0.021344588888323305,
+   "failed_at": "does not beat random stocks of the same volatility and liquidity"
+  },
+  {
+   "family": "earnings_yield_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 1073,
+   "oos_net": 0.009199741383229173,
+   "failed_at": "could be luck (deflated Sharpe)"
   }
  ],
  "proposals": [
