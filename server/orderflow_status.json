@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T19:56:20.638937+00:00",
+ "time": "2026-12-15T20:06:24.357482+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -22,18 +22,16 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "RENT"
- ],
+ "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 2554.4,
+ "l1_rows_per_min": 2865.6,
  "watching": {
   "ABBV": [
    "news other news #33005"
   ],
   "ABSI": [
    "news sec-8k #31954",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "ACCS": [
    "news partnership #33725",
@@ -47,7 +45,7 @@
   ],
   "AUC": [
    "news volatility pause #33661",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "AUUD": [
    "gap +144% pm $93.1m",
@@ -65,7 +63,7 @@
   "CABO": [
    "news mover 10% #33658",
    "crawler watchlist #41",
-   "scanner TOP_PERC_LOSE #22"
+   "scanner TOP_PERC_LOSE #24"
   ],
   "CAN": [
    "news mover 10% #34029",
@@ -91,7 +89,7 @@
   ],
   "DGNX": [
    "gap +13% pm $0.0m",
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "FGC": [
    "news merger-acquisition #31937",
@@ -106,7 +104,8 @@
    "scanner TOP_PERC_LOSE #2"
   ],
   "HCWB": [
-   "crawler watchlist #14"
+   "crawler watchlist #14",
+   "scanner TOP_PERC_GAIN #17"
   ],
   "IACQ": [
    "news sec-8k #32821",
@@ -167,7 +166,7 @@
   ],
   "MWYN": [
    "news partnership #32738",
-   "scanner TOP_PERC_LOSE #23"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "NEN": [
    "gap +22% pm $0.1m",
@@ -182,8 +181,7 @@
   "PLAY": [
    "gap +18% pm $1.3m",
    "news mover 10% #33656",
-   "switcher new_low_capitulation_long buy",
-   "scanner TOP_PERC_GAIN #22"
+   "switcher new_low_capitulation_long buy"
   ],
   "PPCB": [
    "gap +40% pm $42.3m",
@@ -208,7 +206,7 @@
   ],
   "SMHI": [
    "gap +14% pm $1.5m",
-   "news 8-K 8.01 #30724"
+   "news mover 10% #33429"
   ],
   "SPWH": [
    "gap +102% pm $8.5m",
@@ -221,7 +219,7 @@
   "TSGB": [
    "news mover 10% #33893",
    "crawler watchlist #12",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "UCAR": [
    "news other news #31477",
@@ -492,7 +490,7 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 655,
+  "minutes": 665,
   "missing": 0,
   "gaps": []
  },
@@ -511,19 +509,13 @@
   ]
  },
  "rows": {
-  "l1": 1309058,
-  "trades": 1350494,
-  "quotes": 645710,
-  "depth": 3402811,
-  "events": 2457
+  "l1": 1335019,
+  "trades": 1382638,
+  "quotes": 654164,
+  "depth": 3472936,
+  "events": 2474
  },
  "errors": [
-  {
-   "t": 1797360365,
-   "code": 101,
-   "symbol": "RENT",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797360365,
    "code": 101,
@@ -577,6 +569,12 @@
    "code": 101,
    "symbol": "RENT",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797364869,
+   "code": 200,
+   "symbol": "NACB OLD",
+   "msg": "No security definition has been found for the request"
   }
  ]
 }
