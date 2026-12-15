@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T23:44:12.697579+00:00",
+ "time": "2026-12-15T23:54:20.589776+00:00",
  "state": "recording",
  "day": "2026-12-15",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "PPCB",
   "NWGL",
+  "PPCB",
   "YSXT"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "PPCB": "flex",
   "NWGL": "catalyst",
+  "PPCB": "flex",
   "YSXT": "nonews"
  },
  "no_data": [],
@@ -22,9 +22,12 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "CHMG",
+  "HTB"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 448.2,
+ "l1_rows_per_min": 537.0,
  "watching": {
   "ABBV": [
    "news other news #33005"
@@ -90,7 +93,7 @@
   ],
   "DFSC": [
    "news sec-6k #31542",
-   "crawler watchlist #40",
+   "crawler watchlist #41",
    "scanner TOP_PERC_GAIN #13"
   ],
   "DGNX": [
@@ -151,14 +154,14 @@
   "LFMD": [
    "gap +12% pm $0.0m",
    "news insider buy #32587",
-   "crawler watchlist #39"
+   "crawler watchlist #40"
   ],
   "MRK": [
    "news clinical-trial #31871"
   ],
   "MTNB": [
    "news mover 10% #33432",
-   "crawler watchlist #46"
+   "crawler watchlist #47"
   ],
   "MWYN": [
    "news partnership #32738"
@@ -200,7 +203,7 @@
   ],
   "SCNX": [
    "news buyback #32838",
-   "crawler watchlist #47",
+   "crawler watchlist #48",
    "scanner HOT_BY_VOLUME #14"
   ],
   "SLTE": [
@@ -229,7 +232,7 @@
   ],
   "VNCE": [
    "news earnings #31922",
-   "crawler watchlist #43"
+   "crawler watchlist #44"
   ],
   "XPON": [
    "news news #33327",
@@ -495,16 +498,16 @@
  ],
  "quiet": {
   "since": "2026-12-15T09:00:02+00:00",
-  "minutes": 883,
+  "minutes": 893,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "PPCB": [
+  "NWGL": [
    "NASDAQ",
    "IEX"
   ],
-  "NWGL": [
+  "PPCB": [
    "NASDAQ",
    "IEX"
   ],
@@ -514,25 +517,13 @@
   ]
  },
  "rows": {
-  "l1": 1598927,
-  "trades": 1541376,
-  "quotes": 707313,
-  "depth": 3807516,
-  "events": 3396
+  "l1": 1604666,
+  "trades": 1544412,
+  "quotes": 708741,
+  "depth": 3812758,
+  "events": 3425
  },
  "errors": [
-  {
-   "t": 1797371174,
-   "code": 200,
-   "symbol": "NACB OLD",
-   "msg": "No security definition has been found for the request"
-  },
-  {
-   "t": 1797371174,
-   "code": 101,
-   "symbol": "FOXX",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797371175,
    "code": 101,
@@ -580,6 +571,18 @@
    "code": 2152,
    "symbol": "NWGL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797378378,
+   "code": 101,
+   "symbol": "HTB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797378378,
+   "code": 101,
+   "symbol": "CHMG",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
