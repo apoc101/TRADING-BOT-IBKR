@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 319,
-  "loop_variants": 2547
+  "loop_ideas": 323,
+  "loop_variants": 2563
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,36 +21,36 @@
  },
  "round": [
   {
-   "family": "net_net_long",
+   "family": "revenue_surprise_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 127,
-   "oos_net": 0.04240938415862302,
-   "failed_at": "too few out-of-sample trades"
+   "oos_trades": 2897,
+   "oos_net": 0.021348651207589168,
+   "failed_at": "does not beat random stocks"
   },
   {
-   "family": "net_net_long",
+   "family": "revenue_surprise_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 149,
-   "oos_net": -0.025873877664778448,
-   "failed_at": "pass mark (+0.5%/trade net)"
+   "oos_trades": 1794,
+   "oos_net": 0.017176860711598924,
+   "failed_at": "not steady across years"
   },
   {
-   "family": "earnings_yield_long",
+   "family": "shareholder_yield_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1013,
-   "oos_net": 0.021344588888323305,
+   "oos_trades": 979,
+   "oos_net": 0.018928162415411922,
    "failed_at": "does not beat random stocks of the same volatility and liquidity"
   },
   {
-   "family": "earnings_yield_long",
+   "family": "shareholder_yield_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1073,
-   "oos_net": 0.009199741383229173,
-   "failed_at": "could be luck (deflated Sharpe)"
+   "oos_trades": 363,
+   "oos_net": 0.017849170174869727,
+   "failed_at": "does not beat random stocks"
   }
  ],
  "proposals": [
