@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 481 ideas and about 30,152 settings tested (319 ideas / 2547 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 485 ideas and about 30,168 settings tested (323 ideas / 2563 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -323,3 +323,7 @@ Project-wide count: 481 ideas and about 30,152 settings tested (319 ideas / 2547
 | net_net_long | small | FAIL | 149 | -2.59% | - | nan | -0.52% | pass mark (+0.5%/trade net) |
 | earnings_yield_long | main | FAIL | 1013 | +2.13% | +1.02% | 0.09 | +0.12% | does not beat random stocks of the same volatility and liquidity |
 | earnings_yield_long | small | FAIL | 1073 | +0.92% | -0.30% | 0.03 | +0.04% | could be luck (deflated Sharpe) |
+| revenue_surprise_long | main | FAIL | 2897 | +2.13% | +2.65% | 0.01 | +0.08% | does not beat random stocks |
+| revenue_surprise_long | small | FAIL | 1794 | +1.72% | +1.39% | 0.00 | +0.08% | not steady across years |
+| shareholder_yield_long | main | FAIL | 979 | +1.89% | +0.97% | 0.03 | +0.05% | does not beat random stocks of the same volatility and liquidity |
+| shareholder_yield_long | small | FAIL | 363 | +1.78% | +0.22% | 0.03 | +0.06% | does not beat random stocks |
