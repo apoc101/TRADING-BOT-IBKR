@@ -80,13 +80,14 @@ def main():
             print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
         except Exception as e:
             print("scenario report skipped:", e)
-        del fwd, mkt                   # free the panel before the switcher subprocess loads its own (OOM 15 Dec)
-        clear_cache()
-        import gc, subprocess
-        gc.collect()
-        subprocess.run([sys.executable, str(Path(__file__).with_name("switch_tables.py")), str(a.max_age_days)])
-        state_p.parent.mkdir(exist_ok=True)
-        state_p.write_text(_json.dumps({"panel_date": panel_date, "done_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}))
+        # The panel and caches stay in this process's memory even after del (OOM kills 14-16 Dec), so hand the rest
+        # to a fresh process: os.execv replaces this one, then switch tables, the daily-state stamp and publish run.
+        write_reports(today, done)
+        mirror_ledger()
+        import os
+        sys.stdout.flush()
+        os.execv(sys.executable, [sys.executable, str(Path(__file__).with_name("daily_finish.py")), panel_date,
+                                  today, str(a.max_age_days)] + (["--no-publish"] if a.no_publish else []))
     clear_cache()
     write_reports(today, done)
     mirror_ledger()
