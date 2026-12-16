@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T16:53:07.745823+00:00",
+ "time": "2026-12-16T17:03:11.150547+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -22,11 +22,9 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "CLYD"
- ],
+ "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 2925.7,
+ "l1_rows_per_min": 2618.9,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -45,11 +43,11 @@
   ],
   "ANNX": [
    "news clinical-trial #34606",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "AOMC": [
    "gap +12% pm $0.0m",
-   "news insider buy #34579"
+   "news expansion #35334"
   ],
   "ASTC": [
    "gap +11% pm $0.0m",
@@ -70,7 +68,7 @@
   ],
   "CUVL": [
    "news news #36114",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "EXK": [
    "gap +16% pm $16.3m",
@@ -90,12 +88,12 @@
   "GGR": [
    "news mover 10% #38492",
    "crawler watchlist #19",
-   "scanner HOT_BY_VOLUME #8"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "GVAI": [
    "news mover 10% #38431",
    "crawler watchlist #18",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "GWRE": [
    "news merger-acquisition #36139"
@@ -134,7 +132,7 @@
   ],
   "LAES": [
    "news offering #35822",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "LBGJ": [
    "news mover 10% #38500",
@@ -219,13 +217,12 @@
   ],
   "XAIR": [
    "news mover 10% #38620",
-   "crawler watchlist #23",
-   "scanner TOP_PERC_GAIN #20"
+   "crawler watchlist #23"
   ],
   "XENE": [
    "gap +25% pm $44.4m",
    "news clinical-trial #36863",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "XPRO": [
    "news 13D stake #34638",
@@ -465,7 +462,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 472,
+  "minutes": 482,
   "missing": 0,
   "gaps": []
  },
@@ -484,19 +481,13 @@
   ]
  },
  "rows": {
-  "l1": 801409,
-  "trades": 350603,
-  "quotes": 242603,
-  "depth": 833633,
-  "events": 1837
+  "l1": 829606,
+  "trades": 355710,
+  "quotes": 244357,
+  "depth": 860355,
+  "events": 1846
  },
  "errors": [
-  {
-   "t": 1797431494,
-   "code": 2152,
-   "symbol": "NWGL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797432383,
    "code": 101,
@@ -550,6 +541,12 @@
    "code": 2152,
    "symbol": "NWGL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797440486,
+   "code": 101,
+   "symbol": "CLYD",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
