@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:03:18+00:00",
+ "updated": "2026-12-16T16:03:04+00:00",
  "findings": [
   {
    "id": "T001",
@@ -443,7 +443,7 @@
    "id": "T011",
    "date": "2026-12-15",
    "title": "Quote imbalance predicts the next minute very reliably, but the move is too small to trade alone",
-   "status": "lead",
+   "status": "failed",
    "effect": "next minute rank corr +0.05, t 11.2, same direction on 5 of 5 days (461 stock-days); 5 min t 7.5 (5 of 5); still loses after costs even on tight-spread names",
    "n": 689,
    "sessions": [
@@ -455,7 +455,7 @@
    ],
    "symbols": [],
    "source": "live",
-   "note": "The strongest and most repeatable signal so far, but moves of ~0.03% are far smaller than the ~1% spread on these names: timing aid only."
+   "note": "Tested as stand-alone quick trades 16 Dec (thread 'Test quote imbalance quick trades', 2,451 trials, 9-15 Dec): FAIL. The move is 3-10% of the spread; limit orders fill less when the book leans your way. Kept only as an entry-timing aid. Re-test needs raw ticks or 30+ sessions."
   },
   {
    "id": "T012",
@@ -669,7 +669,7 @@
     "ZSQR"
    ],
    "source": "live",
-   "note": "Adds to the quote-imbalance signal (T011); too small for the spread alone, tested as a combined timing filter."
+   "note": "As a filter on quote-imbalance quick trades it did not help (16 Dec test). Stays a timing lead only."
   }
  ]
 }
