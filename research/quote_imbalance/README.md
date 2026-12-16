@@ -11,3 +11,10 @@ Run in order from this folder: `sim.py` (builds `grid.pkl`), then `1_edge_vs_spr
 
 `trade.py` holds the trade simulator: market or resting-limit entry, market or resting-limit exit,
 one position per stock at a time, Tiered fees on a fixed stake.
+
+## Wider scan (16 Dec 2026)
+
+`feat.py` adds price, SPY-relative, Level 2, tape and news-tag features to `grid.pkl` (writes `feat.pkl`).
+`5_wide_scan.py` runs 2,160 versions (nothing passes). `frozen.py` + `thresholds.json` hold five frozen
+candidates; `forward.py x` scores them on sessions after 15 Dec using the saved cut-offs (rebuild the grid
+with the new dates in `load.py` first).
