@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 327,
-  "loop_variants": 2579
+  "loop_ideas": 331,
+  "loop_variants": 2595
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,36 +21,36 @@
  },
  "round": [
   {
-   "family": "revenue_surprise_long",
+   "family": "first_profit_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 2897,
-   "oos_net": 0.021348651207589168,
-   "failed_at": "does not beat random stocks"
+   "oos_trades": 316,
+   "oos_net": 0.027687189669962635,
+   "failed_at": "could be luck (deflated Sharpe)"
   },
   {
-   "family": "revenue_surprise_long",
+   "family": "first_profit_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1794,
-   "oos_net": 0.017176860711598924,
-   "failed_at": "not steady across years"
+   "oos_trades": 277,
+   "oos_net": 0.04393715572676152,
+   "failed_at": "too few out-of-sample trades"
   },
   {
-   "family": "shareholder_yield_long",
+   "family": "zombie_short",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 979,
-   "oos_net": 0.018928162415411922,
-   "failed_at": "does not beat random stocks of the same volatility and liquidity"
+   "oos_trades": 906,
+   "oos_net": -0.016462650716821802,
+   "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "shareholder_yield_long",
+   "family": "zombie_short",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 363,
-   "oos_net": 0.017849170174869727,
-   "failed_at": "does not beat random stocks"
+   "oos_trades": 343,
+   "oos_net": -0.03159733546999147,
+   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": [
