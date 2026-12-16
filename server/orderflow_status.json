@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T13:49:11.216813+00:00",
+ "time": "2026-12-16T13:59:44.933181+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -8,14 +8,14 @@
  "streaming": 55,
  "hot": [
   "LIDR",
-  "AUUD",
-  "CGTL"
+  "HCAI",
+  "PPCB"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "LIDR": "catalyst",
-  "AUUD": "flex",
-  "CGTL": "nonews"
+  "HCAI": "flex",
+  "PPCB": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -27,7 +27,7 @@
   "GNSS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1232.2,
+ "l1_rows_per_min": 1206.5,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -375,11 +375,35 @@
    "on": true,
    "slot": "catalyst",
    "score": 89.09
+  },
+  {
+   "t": "2026-12-16T13:56:31+00:00",
+   "symbol": "AUUD",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T13:56:31+00:00",
+   "symbol": "CGTL",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T13:56:31+00:00",
+   "symbol": "HCAI",
+   "on": true,
+   "slot": "flex",
+   "score": 39.55
+  },
+  {
+   "t": "2026-12-16T13:56:31+00:00",
+   "symbol": "PPCB",
+   "on": true,
+   "slot": "nonews",
+   "score": 10.1
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 288,
+  "minutes": 298,
   "missing": 0,
   "gaps": []
  },
@@ -388,35 +412,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "AUUD": [
+  "HCAI": [
    "NASDAQ",
    "IEX"
   ],
-  "CGTL": [
+  "PPCB": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 214200,
-  "trades": 76282,
-  "quotes": 50964,
-  "depth": 178798,
-  "events": 1012
+  "l1": 227164,
+  "trades": 91427,
+  "quotes": 65440,
+  "depth": 231221,
+  "events": 1031
  },
  "errors": [
-  {
-   "t": 1797423376,
-   "code": 101,
-   "symbol": "EXK",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797423992,
-   "code": 2152,
-   "symbol": "RITR",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; TXSE; PEARL; CHX; NYSENAT; IBEOS; T24X; PSX; EARLY; LTSE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown mark"
-  },
   {
    "t": 1797424276,
    "code": 101,
@@ -463,6 +475,18 @@
    "t": 1797428790,
    "code": 2152,
    "symbol": "LIDR",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797429392,
+   "code": 2152,
+   "symbol": "HCAI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797429392,
+   "code": 2152,
+   "symbol": "PPCB",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
