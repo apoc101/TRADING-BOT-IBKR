@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T12:46:20.566773+00:00",
+ "time": "2026-12-16T12:57:23.612289+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "AUUD",
   "NXL",
-  "RITR"
+  "CGTL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "AUUD": "flex",
   "NXL": "catalyst",
-  "RITR": "nonews"
+  "CGTL": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "XENE"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 685.0,
+ "l1_rows_per_min": 784.8,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -317,11 +317,23 @@
    "on": true,
    "slot": "nonews",
    "score": 4.62
+  },
+  {
+   "t": "2026-12-16T12:46:22+00:00",
+   "symbol": "RITR",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T12:46:22+00:00",
+   "symbol": "CGTL",
+   "on": true,
+   "slot": "nonews",
+   "score": 7.43
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 225,
+  "minutes": 236,
   "missing": 0,
   "gaps": []
  },
@@ -334,25 +346,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "RITR": [
+  "CGTL": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 156759,
-  "trades": 59983,
-  "quotes": 40000,
-  "depth": 124714,
-  "events": 709
+  "l1": 164781,
+  "trades": 62499,
+  "quotes": 41747,
+  "depth": 131111,
+  "events": 727
  },
  "errors": [
-  {
-   "t": 1797418585,
-   "code": 2152,
-   "symbol": "TPET",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: AMEX; IBEOS; NYSENAT; T24X; EDGEA; EARLY; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissi"
-  },
   {
    "t": 1797419486,
    "code": 2152,
@@ -406,6 +412,12 @@
    "code": 101,
    "symbol": "XENE",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797425184,
+   "code": 2152,
+   "symbol": "CGTL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
