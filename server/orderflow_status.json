@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T23:33:38.843443+00:00",
+ "time": "2026-12-16T23:43:42.214352+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "SKIL",
   "LIDR",
-  "ANNX"
+  "BYND"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "SKIL": "flex",
   "LIDR": "catalyst",
-  "ANNX": "nonews"
+  "BYND": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "CSAI"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 493.3,
+ "l1_rows_per_min": 387.9,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -248,18 +248,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-16T11:41:17+00:00",
-   "symbol": "CISS",
-   "on": false
-  },
-  {
-   "t": "2026-12-16T11:41:17+00:00",
-   "symbol": "CGTL",
-   "on": true,
-   "slot": "nonews",
-   "score": 7.97
-  },
   {
    "t": "2026-12-16T12:26:21+00:00",
    "symbol": "CGTL",
@@ -487,11 +475,23 @@
    "on": true,
    "slot": "nonews",
    "score": 6.12
+  },
+  {
+   "t": "2026-12-16T23:42:31+00:00",
+   "symbol": "ANNX",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T23:42:31+00:00",
+   "symbol": "BYND",
+   "on": true,
+   "slot": "nonews",
+   "score": 6.36
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 872,
+  "minutes": 882,
   "missing": 0,
   "gaps": []
  },
@@ -504,25 +504,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "ANNX": [
+  "BYND": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1533646,
-  "trades": 553940,
-  "quotes": 360557,
-  "depth": 1528048,
-  "events": 3035
+  "l1": 1538175,
+  "trades": 554413,
+  "quotes": 361036,
+  "depth": 1530044,
+  "events": 3063
  },
  "errors": [
-  {
-   "t": 1797456703,
-   "code": 101,
-   "symbol": "CSAI",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797458494,
    "code": 101,
@@ -576,6 +570,12 @@
    "code": 101,
    "symbol": "CSAI",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797464553,
+   "code": 2152,
+   "symbol": "BYND",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
