@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T21:09:46.322855+00:00",
+ "time": "2026-12-16T21:19:49.667041+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "SKIL",
   "LIDR",
-  "MB",
   "ANNX"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "SKIL": "flex",
   "LIDR": "catalyst",
-  "MB": "flex:halt",
   "ANNX": "nonews"
  },
  "no_data": [],
@@ -22,11 +22,9 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "TMCR"
- ],
+ "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 872.8,
+ "l1_rows_per_min": 803.9,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -99,7 +97,7 @@
   "GGR": [
    "news mover 10% #38492",
    "crawler watchlist #27",
-   "scanner HOT_BY_VOLUME #12"
+   "scanner HOT_BY_VOLUME #13"
   ],
   "GVAI": [
    "news mover 10% #38431",
@@ -181,7 +179,7 @@
    "crawler watchlist #39"
   ],
   "PRAX": [
-   "news news #37420"
+   "news 8-K 8.01 #39252"
   ],
   "QQQ": [
    "core"
@@ -242,18 +240,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-16T10:56:14+00:00",
-   "symbol": "CISS",
-   "on": false
-  },
-  {
-   "t": "2026-12-16T10:56:14+00:00",
-   "symbol": "TPET",
-   "on": true,
-   "slot": "nonews",
-   "score": 3.67
-  },
   {
    "t": "2026-12-16T11:11:15+00:00",
    "symbol": "NWGL",
@@ -481,20 +467,32 @@
    "on": true,
    "slot": "flex:halt",
    "score": 33.3
+  },
+  {
+   "t": "2026-12-16T21:17:17+00:00",
+   "symbol": "MB",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T21:17:17+00:00",
+   "symbol": "SKIL",
+   "on": true,
+   "slot": "flex",
+   "score": 66.32
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 728,
+  "minutes": 738,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "LIDR": [
+  "SKIL": [
    "NASDAQ",
    "IEX"
   ],
-  "MB": [
+  "LIDR": [
    "NASDAQ",
    "IEX"
   ],
@@ -504,19 +502,13 @@
   ]
  },
  "rows": {
-  "l1": 1465404,
-  "trades": 530982,
-  "quotes": 347944,
-  "depth": 1484417,
-  "events": 2355
+  "l1": 1473625,
+  "trades": 535130,
+  "quotes": 349972,
+  "depth": 1490579,
+  "events": 2426
  },
  "errors": [
-  {
-   "t": 1797444097,
-   "code": 101,
-   "symbol": "TMCR",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797445896,
    "code": 101,
@@ -570,6 +562,12 @@
    "code": 101,
    "symbol": "TMCR",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797455838,
+   "code": 2152,
+   "symbol": "SKIL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
