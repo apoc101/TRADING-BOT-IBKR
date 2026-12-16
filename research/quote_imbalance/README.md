@@ -18,3 +18,5 @@ one position per stock at a time, Tiered fees on a fixed stake.
 `5_wide_scan.py` runs 2,160 versions (nothing passes). `frozen.py` + `thresholds.json` hold five frozen
 candidates; `forward.py x` scores them on sessions after 15 Dec using the saved cut-offs (rebuild the grid
 with the new dates in `load.py` first).
+
+`6_breakouts.py`: 8,640 breakout versions (opening range, N-minute and day highs/lows, VWAP, tight base) with confirmations; adds frozen C6/C7.
