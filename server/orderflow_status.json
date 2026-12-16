@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T16:12:12.407435+00:00",
+ "time": "2026-12-16T16:22:15.552976+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -22,25 +22,27 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "GVAI"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 3355.5,
+ "l1_rows_per_min": 3308.3,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
-   "crawler watchlist #28"
+   "crawler watchlist #29"
   ],
   "ACN": [
    "news merger-acquisition #35883"
   ],
   "ALAR": [
    "gap +18% pm $0.1m",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "ALKS": [
    "gap +16% pm $14.1m",
    "news clinical-trial #36850",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "ANNX": [
    "news clinical-trial #34606",
@@ -56,7 +58,7 @@
   ],
   "AUUD": [
    "news offering #37642",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "BLBD": [
    "switcher insider_buyback_book_long buy"
@@ -106,8 +108,8 @@
   "HCAI": [
    "gap +60% pm $64.5m",
    "news other news #36513",
-   "crawler watchlist #2",
-   "scanner TOP_PERC_GAIN #3"
+   "crawler watchlist #3",
+   "scanner TOP_PERC_GAIN #4"
   ],
   "HTB": [
    "news merger-acquisition #34892"
@@ -141,7 +143,7 @@
   ],
   "LIDR": [
    "gap +106% pm $111.2m",
-   "crawler watchlist #40",
+   "crawler watchlist #41",
    "scanner TOP_PERC_GAIN #1"
   ],
   "LMND": [
@@ -169,7 +171,7 @@
   ],
   "PIII": [
    "news mover 10% #38515",
-   "crawler watchlist #26"
+   "crawler watchlist #27"
   ],
   "PPCB": [
    "hot"
@@ -185,8 +187,8 @@
   ],
   "SKIL": [
    "news mover 10% #38237",
-   "crawler watchlist #6",
-   "scanner TOP_PERC_GAIN #4"
+   "crawler watchlist #7",
+   "scanner TOP_PERC_GAIN #3"
   ],
   "SPY": [
    "core"
@@ -217,13 +219,12 @@
   ],
   "WOR": [
    "gap +14% pm $0.9m",
-   "news earnings #34728",
-   "scanner TOP_PERC_GAIN #23"
+   "news earnings #34728"
   ],
   "XENE": [
    "gap +25% pm $44.4m",
    "news clinical-trial #36863",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "XPRO": [
    "news 13D stake #34638",
@@ -231,7 +232,8 @@
   ],
   "YMAT": [
    "gap +20% pm $8.1m",
-   "news mover 10% #38236"
+   "news mover 10% #38236",
+   "scanner TOP_PERC_GAIN #19"
   ]
  },
  "hot_log": [
@@ -439,7 +441,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 431,
+  "minutes": 441,
   "missing": 0,
   "gaps": []
  },
@@ -458,19 +460,13 @@
   ]
  },
  "rows": {
-  "l1": 677287,
-  "trades": 328138,
-  "quotes": 229274,
-  "depth": 760905,
-  "events": 1767
+  "l1": 709558,
+  "trades": 335743,
+  "quotes": 234131,
+  "depth": 784572,
+  "events": 1777
  },
  "errors": [
-  {
-   "t": 1797429392,
-   "code": 2152,
-   "symbol": "HCAI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797429392,
    "code": 2152,
@@ -524,6 +520,12 @@
    "code": 2152,
    "symbol": "NWGL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797437785,
+   "code": 101,
+   "symbol": "GVAI",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
