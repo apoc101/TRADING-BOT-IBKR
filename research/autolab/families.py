@@ -2155,6 +2155,52 @@ def s_inventory_glut(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_debt_paydown(mkt, tier, k):
+    """Each month's first session: buy the k stocks whose long-term debt fell most over the past year (25%+ cut,
+    debt at least 10% of assets a year ago) while annual operating cash flow is positive (deleveraging funded by
+    operations, not distress: lower default risk the market prices slowly)."""
+    def f():
+        import refdata
+        d = refdata.fact(mkt, "long_debt")
+        at = refdata.fact(mkt, "Assets")
+        cfo = refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")
+        Y = _year_ago
+        with np.errstate(invalid="ignore", divide="ignore"):
+            cut = 1 - d / Y(d)
+            ok = (Y(d) >= 0.1 * Y(at)) & (cut >= 0.25) & (cut <= 1) & (cfo > 0)
+        return np.where(ok, cut, np.nan).astype("float32")
+    score = _memo(mkt, "debt_paydown", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_industry_relative_dip(mkt, tier, drop):
+    """A profitable stock (latest annual net income > 0) falls `drop`+ over 10 sessions while its SIC two-digit
+    industry (5+ tier stocks) is flat or up over the same span: buy the next open (Da, Liu and Schaumburg 2014:
+    reversals come from the stock-specific part of a move; profitable firms make an overreaction more likely)."""
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    c = mkt.c
+    r10 = np.full_like(c, np.nan, dtype="float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r10[10:] = c[10:] / c[:-10] - 1
+    mask = tier_mask(mkt, tier)
+    sig = np.zeros(c.shape, dtype=bool)
+    codes = np.unique(sec[sec > 0])
+    for s in codes:
+        cols = np.flatnonzero(sec == s)
+        sub = np.where(mask[:, cols] & np.isfinite(r10[:, cols]) & (np.abs(r10[:, cols]) < 1), r10[:, cols], np.nan)
+        n = np.isfinite(sub).sum(axis=1)
+        with np.errstate(invalid="ignore"):
+            ind = np.where(n >= 5, np.nanmean(sub, axis=1), np.nan)
+        hit = (np.nan_to_num(r10[:, cols], nan=0) <= -drop) & (np.nan_to_num(ind, nan=-1)[:, None] >= 0) \
+              & mask[:, cols] & (np.nan_to_num(ni[:, cols]) > 0)
+        sig[:, cols] |= hit
+    first = sig.copy()
+    first[1:] &= ~sig[:-1]                    # first day of a dip only
+    return first
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3718,6 +3764,19 @@ FAMILIES = [
            "means demand is weaker than reported profits show. Needs a margin account.",
            -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_inventory_glut, ("k",), added="2026-12-16"),
+    Family("debt_paydown_long", "New data (SEC XBRL fundamentals). Each month buy the 10 or 30 stocks that cut "
+           "long-term debt most (25%+ in a year, debt 10%+ of assets before) while operating cash flow stays positive; "
+           "hold 20 or 40 days. Reason: deleveraging from operations lowers default risk and frees cash for owners, "
+           "which the market prices slowly. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_debt_paydown, ("k",), added="2026-12-16"),
+    Family("industry_relative_dip_long", "New data (SEC SIC codes + accounts). Web research (Da, Liu and Schaumburg 2014, "
+           "'A Closer Look at the Short-Term Return Reversal'). Buy the next open when a profitable stock falls 10% or "
+           "15%+ over 10 sessions while its industry is flat or up; hold 5 or 10 days. Reason: a drop that is not the "
+           "industry's is more likely an overreaction to stock-specific noise. Different from the failed plain dip "
+           "and reversal tests (needs the industry to hold up and the firm to be profitable). Long-only.",
+           1, {"drop": [0.10, 0.15], "hold": [5, 10], "stop": [None]},
+           s_industry_relative_dip, ("drop",), added="2026-12-16"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
