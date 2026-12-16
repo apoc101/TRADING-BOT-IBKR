@@ -2059,6 +2059,53 @@ def s_peer_surprise(mkt, tier, digits):
     return sig
 
 
+def s_first_profit(mkt, tier, n):
+    """The session a quarterly report shows a profit (net income > 0) after `n`+ straight quarterly losses: buy the
+    next open (a first profit moves a company from 'cash burner' to 'earner' and widens the buyer pool; analysts and
+    funds that screen on profitability arrive over the following weeks)."""
+    def f():
+        import refdata
+        df = refdata.facts_table("NetIncomeLoss")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.zeros((mkt.T, mkt.N), dtype="int16")      # losses before this profit, at its known session
+        for tk, g in df.groupby("ticker"):
+            vals = g["val"].to_numpy("float64"); filed = g["filed"].to_numpy()
+            run = 0
+            for i in range(len(g)):
+                if vals[i] > 0 and run > 0:
+                    t = refdata._known_from(mkt, pd.Series([filed[i]]))[0]
+                    if t < mkt.T:
+                        out[t, col[tk]] = min(run, 999)
+                run = run + 1 if vals[i] < 0 else 0
+        return out
+    runs = _memo(mkt, "first_profit", f)
+    return (runs >= n) & tier_mask(mkt, tier)
+
+
+def s_zombie(mkt, tier, k):
+    """Each month's first session: short the k stocks whose latest annual operating income covers less than their
+    annual interest expense (interest cover < 1) and whose debt is at least 30% of assets: 'zombie' firms living on
+    refinancing (Banerjee and Hofmann 2018)."""
+    def f():
+        import refdata
+        oi = refdata.fact(mkt, "OperatingIncomeLoss", period="a")
+        ie = refdata.fact(mkt, "InterestExpense", period="a")
+        ltd = refdata.fact(mkt, "long_debt")
+        at = refdata.fact(mkt, "Assets")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            cover = np.where(ie > 0, oi / ie, np.nan)
+            lev = np.where(at > 0, ltd / at, np.nan)
+        return np.where((cover < 1) & (lev >= 0.3), -cover, np.nan).astype("float32")
+    score = _memo(mkt, "zombie", f).astype("float64")
+    score = np.where(np.isfinite(score) & (score < 1e3), score, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3595,6 +3642,20 @@ FAMILIES = [
            "slowly. Long-only.",
            1, {"digits": [3, 4], "hold": [10, 20], "stop": [None]},
            s_peer_surprise, ("digits",), added="2026-12-15"),
+    Family("first_profit_long", "New data (SEC XBRL quarterly net income). Buy the next open after a quarterly "
+           "report shows a profit following 4 or 8+ straight quarterly losses; hold 20 or 60 days. Reason: crossing "
+           "into profit opens the stock to funds and screens that require earnings, and that buying arrives slowly. "
+           "Different from the failed earnings-gap and turnaround-hire tests (uses the accounts, not a price gap or "
+           "a filing type). Long-only.",
+           1, {"n": [4, 8], "hold": [20, 60], "stop": [None]},
+           s_first_profit, ("n",), added="2026-12-16"),
+    Family("zombie_short", "New data (SEC XBRL fundamentals). Web research (Banerjee and Hofmann 2018, 'The Rise of "
+           "Zombie Firms'). Each month short the 10 or 30 stocks whose annual operating income is below their interest "
+           "bill and whose debt is 30%+ of assets, worst cover first; hold 20 or 40 days. Reason: firms that cannot "
+           "pay interest from operations depend on refinancing, which gets dearer while rates stay high. Different "
+           "from the failed cash-runway short (debt cover, not cash). Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_zombie, ("k",), added="2026-12-16"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
