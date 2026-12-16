@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T11:03:14.789603+00:00",
+ "time": "2026-12-16T11:13:17.799626+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 61,
  "hot": [
   "NXL",
-  "NWGL",
+  "AUUD",
   "TPET"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "NXL": "catalyst",
-  "NWGL": "flex",
+  "AUUD": "flex",
   "TPET": "nonews"
  },
  "no_data": [],
@@ -24,7 +24,7 @@
  "depth_slots": 3,
  "line_refused": [],
  "line_cap": 61,
- "l1_rows_per_min": 630.1,
+ "l1_rows_per_min": 636.1,
  "watching": {
   "ACN": [
    "news merger-acquisition #34039"
@@ -289,11 +289,23 @@
    "on": true,
    "slot": "nonews",
    "score": 3.67
+  },
+  {
+   "t": "2026-12-16T11:11:15+00:00",
+   "symbol": "NWGL",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T11:11:15+00:00",
+   "symbol": "AUUD",
+   "on": true,
+   "slot": "flex",
+   "score": 28.6
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 122,
+  "minutes": 132,
   "missing": 0,
   "gaps": []
  },
@@ -302,7 +314,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "NWGL": [
+  "AUUD": [
    "NASDAQ",
    "IEX"
   ],
@@ -312,19 +324,13 @@
   ]
  },
  "rows": {
-  "l1": 84490,
-  "trades": 43148,
-  "quotes": 28063,
-  "depth": 74166,
-  "events": 298
+  "l1": 91057,
+  "trades": 44995,
+  "quotes": 29190,
+  "depth": 78765,
+  "events": 352
  },
  "errors": [
-  {
-   "t": 1797412547,
-   "code": 101,
-   "symbol": "GNSS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797412572,
    "code": 2152,
@@ -378,6 +384,12 @@
    "code": 2152,
    "symbol": "TPET",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: AMEX; IBEOS; NYSENAT; T24X; EDGEA; EARLY; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissi"
+  },
+  {
+   "t": 1797419486,
+   "code": 2152,
+   "symbol": "AUUD",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; TXSE; PEARL; T24X; EARLY; EDGEA; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions "
   }
  ]
 }
