@@ -1,11 +1,11 @@
 {
- "time": "2026-12-16T12:15:06.603713+00:00",
+ "time": "2026-12-16T12:25:10.274955+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 60,
+ "streaming": 58,
  "hot": [
   "AUUD",
   "NXL",
@@ -22,9 +22,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
- "line_cap": 60,
- "l1_rows_per_min": 823.8,
+ "line_refused": [
+  "EXK"
+ ],
+ "line_cap": 58,
+ "l1_rows_per_min": 818.4,
  "watching": {
   "ACN": [
    "news merger-acquisition #34039"
@@ -34,7 +36,7 @@
    "scanner TOP_PERC_LOSE #2"
   ],
   "ANPA": [
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "AUUD": [
    "news mover 25% #34236"
@@ -46,31 +48,28 @@
    "switcher insider_buyback_book_long buy"
   ],
   "BYND": [
-   "news mover 10% #34014",
+   "news mover 25% #34567",
    "switcher extension_short short"
   ],
   "CAI": [
    "news news #34471"
   ],
   "CGTL": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "CIIT": [
    "news expansion #35108",
-   "scanner TOP_PERC_LOSE #23"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "CISS": [
-   "scanner HOT_BY_VOLUME #13"
+   "scanner HOT_BY_VOLUME #14"
   ],
   "CLB": [
    "switcher near close"
   ],
   "CMCT": [
    "news partnership #35885",
-   "crawler watchlist #1"
-  ],
-  "CTMX": [
-   "news clinical-trial #33966"
+   "crawler watchlist #2"
   ],
   "ELVR": [
    "news sec-6k #34716"
@@ -80,7 +79,7 @@
   ],
   "FRMM": [
    "news 8-K 1.01 #34632",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "GIXI": [
    "news sec-6k #34627"
@@ -89,7 +88,7 @@
    "news fda #34054"
   ],
   "GWAV": [
-   "scanner HOT_BY_VOLUME #22"
+   "scanner HOT_BY_VOLUME #23"
   ],
   "GWRE": [
    "news merger-acquisition #36139"
@@ -118,14 +117,14 @@
    "switcher near close"
   ],
   "KALA": [
-   "scanner TOP_PERC_GAIN #25"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "KTCC": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "LAES": [
    "news news #34084",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "LMND": [
    "news insider buy #34050",
@@ -140,26 +139,22 @@
   ],
   "NWGL": [
    "news mover 50% #34100",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "NXL": [
    "news delayed-reaction #34933",
    "scanner TOP_PERC_GAIN #2"
-  ],
-  "PFE": [
-   "news news #33973"
   ],
   "PLAY": [
    "news mover 25% #34053",
    "switcher near close"
   ],
   "PPCB": [
-   "news volatility pause #34126",
-   "scanner TOP_PERC_LOSE #22"
+   "news volatility pause #34126"
   ],
   "PRAX": [
    "news news halt #35368",
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "PSNY": [
    "news news #36279"
@@ -168,22 +163,22 @@
    "core"
   ],
   "RACC": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #19"
   ],
   "REED": [
    "news mover 25% #34046"
   ],
   "RITR": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "RKLB": [
    "news merger-acquisition #34729"
   ],
   "SEV": [
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "SIGA": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "SPY": [
    "core"
@@ -208,18 +203,18 @@
    "news 8-K 1.01 #34800"
   ],
   "VCIG": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "VNDA": [
    "news news #35274"
   ],
   "WOR": [
    "news earnings #34728",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "XPON": [
-   "news other news #34018",
-   "scanner TOP_PERC_LOSE #14"
+   "news sec-8k #34754",
+   "scanner TOP_PERC_LOSE #10"
   ],
   "XPRO": [
    "news 13D stake #34638",
@@ -323,7 +318,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 194,
+  "minutes": 204,
   "missing": 0,
   "gaps": []
  },
@@ -342,19 +337,13 @@
   ]
  },
  "rows": {
-  "l1": 132471,
-  "trades": 55187,
-  "quotes": 36493,
-  "depth": 109728,
-  "events": 546
+  "l1": 140445,
+  "trades": 56955,
+  "quotes": 37650,
+  "depth": 113933,
+  "events": 564
  },
  "errors": [
-  {
-   "t": 1797416170,
-   "code": 101,
-   "symbol": "CVI",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797417070,
    "code": 101,
@@ -405,6 +394,12 @@
   },
   {
    "t": 1797421573,
+   "code": 101,
+   "symbol": "EXK",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797423376,
    "code": 101,
    "symbol": "EXK",
    "msg": "Max number of tickers has been reached"
