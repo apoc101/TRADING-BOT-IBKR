@@ -2201,6 +2201,37 @@ def s_industry_relative_dip(mkt, tier, drop):
     return first
 
 
+def s_sp500_addition(mkt, tier):
+    """The first session a stock is an S&P 500 member after trading as a non-member for 60+ sessions: short that day's
+    open (signal set the day before, which is public: additions are announced about a week ahead) (Patel and Welch
+    2017; Greenwood and Sammon 2022: the inclusion pop now reverses after the effective date)."""
+    import refdata
+    sp = refdata.sp500(mkt)
+    was_out = pd.DataFrame((~sp & np.isfinite(mkt.c)).astype("int8")).rolling(60).sum().to_numpy() >= 60
+    sig = np.zeros_like(sp)
+    sig[:-1] = sp[1:] & was_out[:-1]          # day before the first member session
+    return sig & tier_mask(mkt, tier)
+
+
+def s_margin_expansion(mkt, tier, k):
+    """Each month's first session: buy the k stocks whose annual gross margin rose most versus the year before (at
+    least 3 points, profitable, revenue growing) (Lev and Thiagarajan 1993: gross margin gains signal pricing power
+    the market prices late)."""
+    def f():
+        import refdata
+        gp = refdata.fact(mkt, "GrossProfit", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        Y = _year_ago
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gm = gp / rev
+            d = gm - Y(gm)
+            ok = (rev > 0) & (Y(rev) > 0) & (rev > Y(rev)) & (ni > 0) & (d >= 0.03) & (d < 0.5) & (gm < 1)
+        return np.where(ok, d, np.nan).astype("float32")
+    score = _memo(mkt, "margin_expansion", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3777,6 +3808,19 @@ FAMILIES = [
            "and reversal tests (needs the industry to hold up and the firm to be profitable). Long-only.",
            1, {"drop": [0.10, 0.15], "hold": [5, 10], "stop": [None]},
            s_industry_relative_dip, ("drop",), added="2026-12-16"),
+    Family("sp500_addition_short", "New data (S&P 500 membership history). Web research (Greenwood and Sammon 2022, "
+           "'The Disappearing Index Effect'). Short at the open of the first day a stock is in the S&P 500 (the "
+           "addition is public a week before); hold 20 or 40 days. Reason: index funds buy at the close before, and the "
+           "pre-inclusion run-up has reversed after the effective date in recent years. Needs a margin account.",
+           -1, {"hold": [20, 40], "stop": [None]},
+           s_sp500_addition, (), added="2026-12-16"),
+    Family("margin_expansion_long", "New data (SEC XBRL fundamentals). Web research (Lev and Thiagarajan 1993, "
+           "'Fundamental Information Analysis'). Each month buy the 10 or 30 profitable, growing stocks whose annual "
+           "gross margin rose most (3+ points) versus the year before; hold 20 or 40 days. Reason: widening margins "
+           "show pricing power that analysts and prices catch up with slowly. Different from the failed gross "
+           "profitability level test (uses the change). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_margin_expansion, ("k",), added="2026-12-16"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
