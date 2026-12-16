@@ -1,11 +1,11 @@
 {
- "time": "2026-12-16T11:44:27.088287+00:00",
+ "time": "2026-12-16T11:54:30.488815+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 61,
+ "streaming": 60,
  "hot": [
   "AUUD",
   "NXL",
@@ -22,9 +22,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
- "line_cap": 61,
- "l1_rows_per_min": 620.0,
+ "line_refused": [
+  "EXK"
+ ],
+ "line_cap": 60,
+ "l1_rows_per_min": 601.7,
  "watching": {
   "ACN": [
    "news merger-acquisition #34039"
@@ -35,9 +37,6 @@
   ],
   "ANPA": [
    "scanner TOP_PERC_GAIN #17"
-  ],
-  "ATPC": [
-   "news mover 10% #33936"
   ],
   "AUUD": [
    "news mover 50% #33943"
@@ -60,7 +59,7 @@
   ],
   "CIIT": [
    "news expansion #35108",
-   "scanner TOP_PERC_LOSE #22"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "CISS": [
    "scanner HOT_BY_VOLUME #12"
@@ -121,14 +120,14 @@
    "switcher near close"
   ],
   "KALA": [
-   "scanner TOP_PERC_GAIN #24"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "KTCC": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "LAES": [
    "news news #34084",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "LMND": [
    "news insider buy #34050",
@@ -143,7 +142,7 @@
   ],
   "NWGL": [
    "news mover 50% #34100",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "NXL": [
    "news delayed-reaction #34933",
@@ -158,7 +157,7 @@
   ],
   "PPCB": [
    "news mover 100% #33950",
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "PRAX": [
    "news news halt #35368",
@@ -171,13 +170,13 @@
    "core"
   ],
   "RACC": [
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "REED": [
    "news mover 25% #34046"
   ],
   "RITR": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "RKLB": [
    "news merger-acquisition #34729"
@@ -186,7 +185,7 @@
    "scanner TOP_PERC_GAIN #19"
   ],
   "SIGA": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "SPY": [
    "core"
@@ -211,18 +210,18 @@
    "news 8-K 1.01 #34800"
   ],
   "VCIG": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "VNDA": [
    "news news #35274"
   ],
   "WOR": [
    "news earnings #34728",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "XPON": [
    "news other news #34018",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "XPRO": [
    "news 13D stake #34638",
@@ -326,7 +325,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 163,
+  "minutes": 173,
   "missing": 0,
   "gaps": []
  },
@@ -345,19 +344,13 @@
   ]
  },
  "rows": {
-  "l1": 109728,
-  "trades": 50254,
-  "quotes": 32802,
-  "depth": 95480,
-  "events": 435
+  "l1": 115919,
+  "trades": 51138,
+  "quotes": 33528,
+  "depth": 99085,
+  "events": 459
  },
  "errors": [
-  {
-   "t": 1797415268,
-   "code": 101,
-   "symbol": "VOGX",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797416170,
    "code": 101,
@@ -411,6 +404,12 @@
    "code": 2152,
    "symbol": "CGTL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: TXSE; AMEX; PEARL; CHX; IBEOS; PSX; T24X; EARLY; EDGEA; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - T"
+  },
+  {
+   "t": 1797421573,
+   "code": 101,
+   "symbol": "EXK",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
