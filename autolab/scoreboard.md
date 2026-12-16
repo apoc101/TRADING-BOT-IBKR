@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 489 ideas and about 30,184 settings tested (327 ideas / 2579 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 493 ideas and about 30,200 settings tested (331 ideas / 2595 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -331,3 +331,7 @@ Project-wide count: 489 ideas and about 30,184 settings tested (327 ideas / 2579
 | industry_leadlag_long | small | FAIL | 2206 | -0.34% | - | nan | -0.35% | pass mark (+0.5%/trade net) |
 | peer_surprise_long | main | FAIL | 2652 | +1.42% | +0.91% | 0.19 | +0.05% | could be luck (deflated Sharpe) |
 | peer_surprise_long | small | FAIL | 2410 | +0.91% | +0.74% | 0.02 | -0.13% | not steady across years |
+| first_profit_long | main | FAIL | 316 | +2.77% | +1.06% | 0.01 | +0.03% | could be luck (deflated Sharpe) |
+| first_profit_long | small | FAIL | 277 | +4.39% | +0.48% | 0.00 | +0.25% | too few out-of-sample trades |
+| zombie_short | main | FAIL | 906 | -1.65% | - | nan | -0.68% | pass mark (+0.5%/trade net) |
+| zombie_short | small | FAIL | 343 | -3.16% | - | nan | -0.82% | pass mark (+0.5%/trade net) |
