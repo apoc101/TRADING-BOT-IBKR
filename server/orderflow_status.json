@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T17:54:58.107913+00:00",
+ "time": "2026-12-16T18:05:07.677592+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -22,13 +22,15 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "TMCR"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 2166.0,
+ "l1_rows_per_min": 2549.7,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
-   "crawler watchlist #33"
+   "crawler watchlist #34"
   ],
   "ACN": [
    "news merger-acquisition #35883"
@@ -75,11 +77,11 @@
   ],
   "CMCT": [
    "news partnership #35885",
-   "crawler watchlist #13"
+   "crawler watchlist #14"
   ],
   "CUVL": [
    "news news #36114",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "EXK": [
    "gap +16% pm $16.3m",
@@ -88,20 +90,24 @@
   "FLNG": [
    "switcher near close"
   ],
+  "FRVO": [
+   "news legal #35366",
+   "scanner TOP_PERC_GAIN #17"
+  ],
   "GDHG": [
    "gap +17% pm $13.5m",
    "news delayed-reaction #36402",
-   "crawler watchlist #26"
+   "crawler watchlist #27"
   ],
   "GGR": [
    "news mover 10% #38492",
-   "crawler watchlist #21",
+   "crawler watchlist #22",
    "scanner HOT_BY_VOLUME #9"
   ],
   "GVAI": [
    "news mover 10% #38431",
-   "crawler watchlist #20",
-   "scanner TOP_PERC_GAIN #9"
+   "crawler watchlist #21",
+   "scanner TOP_PERC_GAIN #11"
   ],
   "GWRE": [
    "news merger-acquisition #36139"
@@ -140,11 +146,11 @@
   ],
   "LAES": [
    "news offering #35822",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "LBGJ": [
    "news mover 10% #38500",
-   "crawler watchlist #25"
+   "crawler watchlist #26"
   ],
   "LIDR": [
    "gap +106% pm $111.2m",
@@ -161,17 +167,17 @@
   "MB": [
    "gap +13% pm $0.2m",
    "news mover 10% #38234",
-   "crawler watchlist #22",
+   "crawler watchlist #23",
    "scanner TOP_PERC_GAIN #3"
   ],
   "NXL": [
    "gap +27% pm $17.1m",
    "news mover 25% #38229",
-   "scanner TOP_PERC_LOSE #22"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "PIII": [
    "news mover 10% #38515",
-   "crawler watchlist #32"
+   "crawler watchlist #33"
   ],
   "PRAX": [
    "news news halt #35368"
@@ -199,7 +205,7 @@
    "news partnership #35596"
   ],
   "TLX": [
-   "news fda #35062"
+   "news sec-6k #35198"
   ],
   "TMC": [
    "gap +11% pm $1.5m",
@@ -218,17 +224,13 @@
   ],
   "XAIR": [
    "news mover 10% #38620",
-   "crawler watchlist #10",
-   "scanner TOP_PERC_GAIN #7"
+   "crawler watchlist #11",
+   "scanner TOP_PERC_GAIN #8"
   ],
   "XENE": [
    "gap +25% pm $44.4m",
    "news clinical-trial #36863",
-   "scanner TOP_PERC_GAIN #17"
-  ],
-  "XPON": [
-   "news 8-K 7.01 #35069",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "XPRO": [
    "switcher near close"
@@ -484,7 +486,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 533,
+  "minutes": 544,
   "missing": 0,
   "gaps": []
  },
@@ -503,19 +505,13 @@
   ]
  },
  "rows": {
-  "l1": 957496,
-  "trades": 386509,
-  "quotes": 262522,
-  "depth": 982353,
-  "events": 1943
+  "l1": 984235,
+  "trades": 400190,
+  "quotes": 271395,
+  "depth": 1028189,
+  "events": 1966
  },
  "errors": [
-  {
-   "t": 1797435982,
-   "code": 101,
-   "symbol": "XAIR",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797436605,
    "code": 2152,
@@ -568,6 +564,12 @@
    "t": 1797442295,
    "code": 101,
    "symbol": "SXTP",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797444097,
+   "code": 101,
+   "symbol": "TMCR",
    "msg": "Max number of tickers has been reached"
   }
  ]
