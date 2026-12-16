@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T10:00:53.797971+00:00",
+ "time": "2026-12-16T10:10:56.651275+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -22,9 +22,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "VOGX"
+ ],
  "line_cap": 67,
- "l1_rows_per_min": 695.0,
+ "l1_rows_per_min": 643.1,
  "watching": {
   "ACN": [
    "news merger-acquisition #34039"
@@ -41,7 +43,7 @@
   ],
   "AUUD": [
    "news news #33337",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "AVLN": [
    "news news #35270"
@@ -65,7 +67,7 @@
   ],
   "CGTL": [
    "news mover 25% #33760",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "CHGA": [
    "scanner TOP_PERC_GAIN #16"
@@ -95,7 +97,7 @@
   ],
   "FRMM": [
    "news 8-K 1.01 #34632",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "GIXI": [
    "news sec-6k #34627"
@@ -136,7 +138,7 @@
    "switcher near close"
   ],
   "KALA": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "KTCC": [
    "scanner TOP_PERC_GAIN #6"
@@ -161,7 +163,7 @@
   ],
   "NWGL": [
    "news mover 10% #33653",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "NXL": [
    "news news #33338",
@@ -180,7 +182,7 @@
   ],
   "PRAX": [
    "news news halt #35368",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "PSNY": [
    "news news #36279"
@@ -195,7 +197,7 @@
    "news mover 10% #33856"
   ],
   "RITR": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "RKLB": [
    "news merger-acquisition #34729"
@@ -205,7 +207,7 @@
    "scanner TOP_PERC_GAIN #17"
   ],
   "SIGA": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "SPY": [
    "core"
@@ -233,7 +235,7 @@
    "news 8-K 1.01 #34800"
   ],
   "VCIG": [
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "VNDA": [
    "news news #35274"
@@ -288,7 +290,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 59,
+  "minutes": 69,
   "missing": 0,
   "gaps": []
  },
@@ -307,11 +309,11 @@
   ]
  },
  "rows": {
-  "l1": 46170,
-  "trades": 31877,
-  "quotes": 19741,
-  "depth": 51724,
-  "events": 242
+  "l1": 52542,
+  "trades": 33652,
+  "quotes": 20664,
+  "depth": 55589,
+  "events": 261
  },
  "errors": [
   {
@@ -352,6 +354,12 @@
   },
   {
    "t": 1797414346,
+   "code": 101,
+   "symbol": "VOGX",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797415268,
    "code": 101,
    "symbol": "VOGX",
    "msg": "Max number of tickers has been reached"
