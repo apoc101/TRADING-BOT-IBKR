@@ -2106,6 +2106,55 @@ def s_zombie(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_early_filer(mkt, tier, days):
+    """The session a quarterly report (10-Q net income) becomes usable, when the company filed it `days`+ days sooner
+    after the quarter end than it filed the same quarter a year earlier: buy the next open (Chambers and Penman 1984;
+    Givoly and Palmon 1982: good news is released early, bad news late)."""
+    def f():
+        import refdata
+        df = refdata.facts_table("NetIncomeLoss")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"]); df["filed"] = pd.to_datetime(df["filed"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        df["lag"] = (df["filed"] - df["end"]).dt.days
+        df = df[(df["lag"] > 0) & (df["lag"] < 120)]
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")     # days sooner than a year earlier
+        for tk, g in df.groupby("ticker"):
+            ends, lags, filed = g["end"].to_numpy(), g["lag"].to_numpy(), g["filed"]
+            for i in range(len(g)):
+                j = np.flatnonzero(np.abs((ends[:i] - (ends[i] - np.timedelta64(365, "D"))) / np.timedelta64(1, "D")) <= 20)
+                if len(j):
+                    t = refdata._known_from(mkt, filed.iloc[[i]])[0]
+                    if t < mkt.T:
+                        out[t, col[tk]] = lags[j[-1]] - lags[i]
+        return out
+    sooner = _memo(mkt, "filing_sooner", f).astype("float64")
+    return (np.nan_to_num(sooner, nan=-999) >= days) & tier_mask(mkt, tier)
+
+
+def s_inventory_glut(mkt, tier, k):
+    """Each month's first session: short the k stocks whose inventory grew most faster than their sales over the
+    past year (inventory growth minus annual revenue growth, 20 points or more; inventory 10%+ of assets) (Thomas
+    and Zhang 2002: inventory building up ahead of sales signals weak demand and coming write-downs)."""
+    def f():
+        import refdata
+        inv = refdata.fact(mkt, "InventoryNet")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        at = refdata.fact(mkt, "Assets")
+        Y = _year_ago
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gi = inv / Y(inv) - 1
+            gr = rev / Y(rev) - 1
+            gap = gi - gr
+            ok = (inv > 0) & (Y(inv) > 0) & (rev > 0) & (Y(rev) > 0) & (inv >= 0.1 * at) & (gap >= 0.2) & (gap < 10)
+        return np.where(ok, gap, np.nan).astype("float32")
+    score = _memo(mkt, "inventory_glut", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3656,6 +3705,19 @@ FAMILIES = [
            "from the failed cash-runway short (debt cover, not cash). Needs a margin account.",
            -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_zombie, ("k",), added="2026-12-16"),
+    Family("early_filer_long", "New data (SEC XBRL filing dates). Web research (Chambers and Penman 1984, 'Timeliness "
+           "of Reporting and the Stock Price Reaction to Earnings Announcements'). Buy the next open after a company "
+           "files its quarterly report 7 or 14+ days sooner after quarter end than it did a year earlier; hold 20 or "
+           "40 days. Reason: managers release good news early and hold bad news back. Different from the failed "
+           "late-results short (8-K results timing, short side). Long-only.",
+           1, {"days": [7, 14], "hold": [20, 40], "stop": [None]},
+           s_early_filer, ("days",), added="2026-12-16"),
+    Family("inventory_glut_short", "New data (SEC XBRL fundamentals). Web research (Thomas and Zhang 2002, 'Inventory "
+           "Changes and Future Returns'). Each month short the 10 or 30 stocks whose inventory grew 20+ points faster "
+           "than sales over the year (inventory 10%+ of assets); hold 20 or 40 days. Reason: unsold stock piling up "
+           "means demand is weaker than reported profits show. Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_inventory_glut, ("k",), added="2026-12-16"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
