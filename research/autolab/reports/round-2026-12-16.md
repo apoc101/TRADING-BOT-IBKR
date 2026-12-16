@@ -1,82 +1,82 @@
 # Research loop round, 2026-12-16
 
-Project-wide count: 493 ideas and about 30,200 settings tested (331 ideas / 2595 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 497 ideas and about 30,216 settings tested (335 ideas / 2611 settings by this loop, 94 / 911 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| first_profit_long | main | FAIL | 316 | +2.77% | +1.06% | 0.01 | +0.03% | could be luck (deflated Sharpe) |
-| first_profit_long | small | FAIL | 277 | +4.39% | +0.48% | 0.00 | +0.25% | too few out-of-sample trades |
-| zombie_short | main | FAIL | 906 | -1.65% | - | nan | -0.68% | pass mark (+0.5%/trade net) |
-| zombie_short | small | FAIL | 343 | -3.16% | - | nan | -0.82% | pass mark (+0.5%/trade net) |
+| early_filer_long | main | FAIL | 866 | +0.00% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| early_filer_long | small | FAIL | 583 | -1.80% | - | nan | -0.13% | pass mark (+0.5%/trade net) |
+| inventory_glut_short | main | FAIL | 1145 | -1.61% | - | nan | -0.42% | pass mark (+0.5%/trade net) |
+| inventory_glut_short | small | FAIL | 421 | -0.54% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
 
 ## Detail
 
-### first_profit_long (main): FAIL
-New data (SEC XBRL quarterly net income). Buy the next open after a quarterly report shows a profit following 4 or 8+ straight quarterly losses; hold 20 or 60 days. Reason: crossing into profit opens the stock to funds and screens that require earnings, and that buying arrives slowly. Different from the failed earnings-gap and turnaround-hire tests (uses the accounts, not a price gap or a filing type). Long-only.
+### early_filer_long (main): FAIL
+New data (SEC XBRL filing dates). Web research (Chambers and Penman 1984, 'Timeliness of Reporting and the Stock Price Reaction to Earnings Announcements'). Buy the next open after a company files its quarterly report 7 or 14+ days sooner after quarter end than it did a year earlier; hold 20 or 40 days. Reason: managers release good news early and hold bad news back. Different from the failed late-results short (8-K results timing, short side). Long-only.
 
-By test year (trades, net/trade): 2021: 98 / +0.07%, 2022: 39 / +1.42%, 2023: 47 / +5.83%, 2024: 60 / +4.04%, 2025: 72 / +4.12%
-3-slot ~£1k account: +1.4%/yr, +0.03%/week, worst fall -35%, 87 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +2.37% (89) · normal: +2.80% (161) · hot: +2.67% (64) |
-| 20%+ movers (group heat) | cold: -3.90% (12*) · normal: +4.89% (131) · hot: +1.62% (173) |
-| Movers following through | fading: +1.90% (195) · running: +4.16% (121) |
-| VIX | <20: +2.25% (225) · 20-30: +3.58% (77) · 30+: +6.67% (14*) |
-| S&P trend | up: +2.52% (267) · down: +4.12% (49) |
-| S&P volatility vs normal | quiet: -0.62% (120) · normal: +5.14% (155) · stormy: +3.71% (41) |
-
-### first_profit_long (small): FAIL
-New data (SEC XBRL quarterly net income). Buy the next open after a quarterly report shows a profit following 4 or 8+ straight quarterly losses; hold 20 or 60 days. Reason: crossing into profit opens the stock to funds and screens that require earnings, and that buying arrives slowly. Different from the failed earnings-gap and turnaround-hire tests (uses the accounts, not a price gap or a filing type). Long-only.
-
-By test year (trades, net/trade): 2021: 87 / -0.91%, 2022: 45 / +9.30%, 2023: 43 / +4.02%, 2024: 51 / +4.25%, 2025: 51 / +9.57%
-3-slot ~£1k account: +13.7%/yr, +0.25%/week, worst fall -41%, 52 trades taken.
+By test year (trades, net/trade): 2021: 336 / -0.22%, 2022: 180 / -6.14%, 2023: 6 / -3.71%, 2024: 141 / +2.65%, 2025: 203 / +4.09%
+3-slot ~£1k account: -3.2%/yr, -0.06%/week, worst fall -40%, 89 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +2.69% (82) · normal: +5.73% (133) · hot: +6.84% (53) |
-| 20%+ movers (group heat) | cold: +0.89% (7*) · normal: +0.80% (95) · hot: +6.49% (175) |
-| Movers following through | fading: +3.21% (159) · running: +5.99% (118) |
-| VIX | <20: +1.38% (179) · 20-30: +11.62% (86) · 30+: -2.39% (12*) |
-| S&P trend | up: +2.23% (216) · down: +12.07% (61) |
-| S&P volatility vs normal | quiet: -4.31% (117) · normal: +9.61% (123) · stormy: +14.58% (37) |
+| Stock's own volatility | calm: +1.90% (251) · normal: -0.73% (471) · hot: -0.16% (141) |
+| 20%+ movers (group heat) | cold: -2.82% (65) · normal: +1.30% (414) · hot: -0.91% (387) |
+| Movers following through | fading: +0.84% (529) · running: -1.31% (337) |
+| VIX | <20: +1.01% (527) · 20-30: -1.72% (290) · 30+: -0.68% (49) |
+| S&P trend | up: +1.19% (651) · down: -3.59% (215) |
+| S&P volatility vs normal | quiet: +2.11% (297) · normal: -1.46% (429) · stormy: +0.01% (140) |
 
-### zombie_short (main): FAIL
-New data (SEC XBRL fundamentals). Web research (Banerjee and Hofmann 2018, 'The Rise of Zombie Firms'). Each month short the 10 or 30 stocks whose annual operating income is below their interest bill and whose debt is 30%+ of assets, worst cover first; hold 20 or 40 days. Reason: firms that cannot pay interest from operations depend on refinancing, which gets dearer while rates stay high. Different from the failed cash-runway short (debt cover, not cash). Needs a margin account.
+### early_filer_long (small): FAIL
+New data (SEC XBRL filing dates). Web research (Chambers and Penman 1984, 'Timeliness of Reporting and the Stock Price Reaction to Earnings Announcements'). Buy the next open after a company files its quarterly report 7 or 14+ days sooner after quarter end than it did a year earlier; hold 20 or 40 days. Reason: managers release good news early and hold bad news back. Different from the failed late-results short (8-K results timing, short side). Long-only.
 
-By test year (trades, net/trade): 2021: 312 / -1.42%, 2022: 278 / +2.14%, 2023: 66 / -6.96%, 2024: 192 / -5.52%, 2025: 58 / -2.13%
-3-slot ~£1k account: -29.7%/yr, -0.68%/week, worst fall -86%, 103 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: -1.43% (454) · normal: -2.47% (393) · hot: +2.15% (59) |
-| 20%+ movers (group heat) | cold: -0.34% (137) · normal: -2.09% (532) · hot: -1.40% (237) |
-| Movers following through | fading: -0.77% (578) · running: -3.18% (328) |
-| VIX | <20: -0.26% (519) · 20-30: -3.52% (289) · 30+: -3.45% (98) |
-| S&P trend | up: -1.55% (704) · down: -1.99% (202) |
-| S&P volatility vs normal | quiet: -0.84% (318) · normal: -2.86% (457) · stormy: +0.66% (131) |
-
-### zombie_short (small): FAIL
-New data (SEC XBRL fundamentals). Web research (Banerjee and Hofmann 2018, 'The Rise of Zombie Firms'). Each month short the 10 or 30 stocks whose annual operating income is below their interest bill and whose debt is 30%+ of assets, worst cover first; hold 20 or 40 days. Reason: firms that cannot pay interest from operations depend on refinancing, which gets dearer while rates stay high. Different from the failed cash-runway short (debt cover, not cash). Needs a margin account.
-
-By test year (trades, net/trade): 2021: 73 / -0.77%, 2022: 70 / -6.11%, 2023: 66 / -2.83%, 2024: 68 / -0.65%, 2025: 66 / -5.60%
-3-slot ~£1k account: -35.0%/yr, -0.82%/week, worst fall -91%, 62 trades taken.
+By test year (trades, net/trade): 2021: 244 / -1.23%, 2022: 201 / -5.57%, 2023: 115 / +3.43%, 2024: 13 / -1.32%, 2025: 10 / -0.41%
+3-slot ~£1k account: -6.7%/yr, -0.13%/week, worst fall -53%, 66 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: -1.68% (200) · normal: -7.23% (120) · hot: -1.63% (17*) |
-| 20%+ movers (group heat) | cold: -7.58% (41) · normal: -3.27% (226) · hot: -0.45% (76) |
-| Movers following through | fading: -0.92% (191) · running: -5.98% (152) |
-| VIX | <20: -2.47% (216) · 20-30: -6.15% (98) · 30+: +1.76% (29*) |
-| S&P trend | up: -3.64% (283) · down: -0.90% (60) |
-| S&P volatility vs normal | quiet: -3.61% (126) · normal: -4.33% (178) · stormy: +3.63% (39) |
+| Stock's own volatility | calm: -2.27% (175) · normal: -2.97% (303) · hot: +2.70% (97) |
+| 20%+ movers (group heat) | cold: -1.86% (28*) · normal: +1.98% (329) · hot: -7.29% (226) |
+| Movers following through | fading: -1.23% (285) · running: -2.34% (298) |
+| VIX | <20: -0.74% (315) · 20-30: -3.76% (201) · 30+: -0.85% (67) |
+| S&P trend | up: -0.78% (372) · down: -3.59% (211) |
+| S&P volatility vs normal | quiet: -1.89% (252) · normal: -0.28% (235) · stormy: -5.25% (96) |
+
+### inventory_glut_short (main): FAIL
+New data (SEC XBRL fundamentals). Web research (Thomas and Zhang 2002, 'Inventory Changes and Future Returns'). Each month short the 10 or 30 stocks whose inventory grew 20+ points faster than sales over the year (inventory 10%+ of assets); hold 20 or 40 days. Reason: unsold stock piling up means demand is weaker than reported profits show. Needs a margin account.
+
+By test year (trades, net/trade): 2021: 312 / -0.10%, 2022: 284 / +1.15%, 2023: 256 / -3.21%, 2024: 200 / -4.61%, 2025: 93 / -4.29%
+3-slot ~£1k account: -19.5%/yr, -0.42%/week, worst fall -75%, 134 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -1.44% (469) · normal: -1.96% (592) · hot: +0.12% (79) |
+| 20%+ movers (group heat) | cold: -1.97% (156) · normal: -1.55% (736) · hot: -1.56% (253) |
+| Movers following through | fading: -0.38% (662) · running: -3.30% (483) |
+| VIX | <20: -0.58% (695) · 20-30: -3.79% (351) · 30+: -1.16% (99) |
+| S&P trend | up: -1.16% (905) · down: -3.33% (240) |
+| S&P volatility vs normal | quiet: -1.11% (443) · normal: -2.31% (557) · stormy: -0.46% (145) |
+
+### inventory_glut_short (small): FAIL
+New data (SEC XBRL fundamentals). Web research (Thomas and Zhang 2002, 'Inventory Changes and Future Returns'). Each month short the 10 or 30 stocks whose inventory grew 20+ points faster than sales over the year (inventory 10%+ of assets); hold 20 or 40 days. Reason: unsold stock piling up means demand is weaker than reported profits show. Needs a margin account.
+
+By test year (trades, net/trade): 2021: 77 / +0.17%, 2022: 72 / +0.27%, 2023: 93 / +0.29%, 2024: 86 / +1.03%, 2025: 93 / -4.05%
+3-slot ~£1k account: -7.4%/yr, -0.15%/week, worst fall -53%, 115 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -0.99% (175) · normal: -0.43% (209) · hot: +1.83% (34) |
+| 20%+ movers (group heat) | cold: -2.11% (47) · normal: +0.22% (266) · hot: -1.74% (108) |
+| Movers following through | fading: -0.59% (245) · running: -0.47% (176) |
+| VIX | <20: +0.89% (267) · 20-30: -5.50% (131) · 30+: +11.02% (23*) |
+| S&P trend | up: +0.43% (347) · down: -5.09% (74) |
+| S&P volatility vs normal | quiet: -1.40% (150) · normal: +0.43% (224) · stormy: -2.47% (47) |

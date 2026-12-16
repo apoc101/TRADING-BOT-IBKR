@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 331,
-  "loop_variants": 2595
+  "loop_ideas": 335,
+  "loop_variants": 2611
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,35 +21,35 @@
  },
  "round": [
   {
-   "family": "first_profit_long",
+   "family": "early_filer_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 316,
-   "oos_net": 0.027687189669962635,
-   "failed_at": "could be luck (deflated Sharpe)"
-  },
-  {
-   "family": "first_profit_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 277,
-   "oos_net": 0.04393715572676152,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "zombie_short",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 906,
-   "oos_net": -0.016462650716821802,
+   "oos_trades": 866,
+   "oos_net": 2.8346901570996823e-05,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "zombie_short",
+   "family": "early_filer_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 343,
-   "oos_net": -0.03159733546999147,
+   "oos_trades": 583,
+   "oos_net": -0.01795863713435912,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "inventory_glut_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 1145,
+   "oos_net": -0.016124207612910064,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "inventory_glut_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 421,
+   "oos_net": -0.005433796361459351,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
