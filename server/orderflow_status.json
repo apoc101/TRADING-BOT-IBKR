@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T19:38:13.684738+00:00",
+ "time": "2026-12-16T19:48:47.529642+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -7,26 +7,24 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "SKIL",
   "LIDR",
-  "ANNX",
-  "TRIB"
+  "ANNX"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "SKIL": "flex",
   "LIDR": "catalyst",
-  "ANNX": "nonews",
-  "TRIB": "flex:halt"
+  "ANNX": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "TMCR"
- ],
+ "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 2371.6,
+ "l1_rows_per_min": 2238.7,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -38,7 +36,7 @@
   ],
   "AGXI": [
    "news other news #36848",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "ALAR": [
    "gap +18% pm $0.1m"
@@ -46,7 +44,7 @@
   "ALKS": [
    "gap +16% pm $14.1m",
    "news clinical-trial #36850",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "ANNX": [
    "scanner TOP_PERC_LOSE #2"
@@ -66,7 +64,7 @@
   ],
   "BYND": [
    "switcher extension_short short",
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "CANG": [
    "news mover 10% #38240",
@@ -81,7 +79,7 @@
   ],
   "CUVL": [
    "news news #36114",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "EXK": [
    "gap +16% pm $16.3m",
@@ -107,7 +105,7 @@
   "GVAI": [
    "news mover 10% #38431",
    "crawler watchlist #22",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "GWRE": [
    "news merger-acquisition #36139"
@@ -143,7 +141,7 @@
   ],
   "LAES": [
    "news offering #35822",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "LBGJ": [
    "news mover 10% #38500",
@@ -152,7 +150,7 @@
   "LIDR": [
    "gap +106% pm $111.2m",
    "crawler watchlist #48",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #1"
   ],
   "LMND": [
    "switcher insider_buyback_book_long buy"
@@ -174,7 +172,7 @@
   "NXL": [
    "gap +27% pm $17.1m",
    "news mover 25% #38229",
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #21"
   ],
   "PIII": [
    "news mover 10% #38515",
@@ -193,7 +191,7 @@
   "SKIL": [
    "news mover 10% #38237",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #1"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "SPY": [
    "core"
@@ -203,7 +201,7 @@
   ],
   "SXTP": [
    "news shelf/registration #38215",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "TGEN": [
    "gap +18% pm $5.2m",
@@ -232,7 +230,7 @@
   ],
   "XPON": [
    "news insider sell #35673",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "XPRO": [
    "switcher near close"
@@ -243,18 +241,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-16T09:16:01+00:00",
-   "symbol": "EUDA",
-   "on": false
-  },
-  {
-   "t": "2026-12-16T09:16:01+00:00",
-   "symbol": "TPET",
-   "on": true,
-   "slot": "nonews",
-   "score": 5.28
-  },
   {
    "t": "2026-12-16T10:31:11+00:00",
    "symbol": "TPET",
@@ -482,15 +468,31 @@
    "on": true,
    "slot": "flex:halt",
    "score": 17.13
+  },
+  {
+   "t": "2026-12-16T19:42:08+00:00",
+   "symbol": "TRIB",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T19:42:08+00:00",
+   "symbol": "SKIL",
+   "on": true,
+   "slot": "flex",
+   "score": 58.98
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 637,
+  "minutes": 647,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
+  "SKIL": [
+   "NASDAQ",
+   "IEX"
+  ],
   "LIDR": [
    "NASDAQ",
    "IEX"
@@ -498,26 +500,16 @@
   "ANNX": [
    "NASDAQ",
    "IEX"
-  ],
-  "TRIB": [
-   "NASDAQ",
-   "IEX"
   ]
  },
  "rows": {
-  "l1": 1216806,
-  "trades": 475574,
-  "quotes": 321349,
-  "depth": 1317580,
-  "events": 2184
+  "l1": 1243399,
+  "trades": 482153,
+  "quotes": 325538,
+  "depth": 1340308,
+  "events": 2193
  },
  "errors": [
-  {
-   "t": 1797439009,
-   "code": 2152,
-   "symbol": "NWGL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797440486,
    "code": 101,
@@ -571,6 +563,12 @@
    "code": 101,
    "symbol": "TMCR",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797450129,
+   "code": 2152,
+   "symbol": "SKIL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
