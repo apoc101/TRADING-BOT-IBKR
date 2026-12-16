@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T13:07:27.406738+00:00",
+ "time": "2026-12-16T13:18:30.919955+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -22,31 +22,35 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "TRIB"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 1003.3,
+ "l1_rows_per_min": 958.8,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
-   "crawler watchlist #5",
-   "scanner TOP_PERC_LOSE #11"
+   "crawler watchlist #6",
+   "scanner TOP_PERC_LOSE #14"
   ],
   "ACN": [
    "news merger-acquisition #35883"
   ],
+  "AGRZ": [
+   "news 13D stake #34690",
+   "scanner TOP_PERC_LOSE #11"
+  ],
   "ALKS": [
    "news clinical-trial #36850",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "ANNX": [
    "news clinical-trial #34606",
    "scanner TOP_PERC_LOSE #2"
   ],
-  "ANPA": [
-   "scanner TOP_PERC_GAIN #25"
-  ],
   "AUUD": [
-   "news mover 25% #34236"
+   "news mover 25% #34236",
+   "scanner TOP_PERC_LOSE #1"
   ],
   "AVLN": [
    "news news #35270"
@@ -72,17 +76,21 @@
   ],
   "CMCT": [
    "news partnership #35885",
-   "crawler watchlist #2"
+   "crawler watchlist #3"
   ],
   "ELVR": [
    "news sec-6k #34716"
+  ],
+  "EXK": [
+   "news merger-acquisition #36614",
+   "scanner TOP_PERC_GAIN #12"
   ],
   "FLNG": [
    "switcher near close"
   ],
   "FRMM": [
    "news 8-K 1.01 #34632",
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "GIXI": [
    "news sec-6k #34627"
@@ -113,15 +121,19 @@
   "IWM": [
    "core"
   ],
+  "JBL": [
+   "news earnings #37304",
+   "scanner TOP_PERC_GAIN #6"
+  ],
   "JILL": [
    "switcher near close"
   ],
   "KTCC": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "LAES": [
    "news offering #35822",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "LMND": [
    "switcher insider_buyback_book_long buy"
@@ -134,7 +146,8 @@
    "news merger-acquisition #34823"
   ],
   "NWGL": [
-   "news mover 100% #34276"
+   "news mover 100% #34276",
+   "scanner TOP_PERC_LOSE #6"
   ],
   "NXL": [
    "news delayed-reaction #34933",
@@ -156,14 +169,11 @@
   "QQQ": [
    "core"
   ],
-  "RACC": [
-   "scanner TOP_PERC_LOSE #23"
-  ],
   "RKLB": [
    "news merger-acquisition #34729"
   ],
   "SIGA": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "SPY": [
    "core"
@@ -173,13 +183,10 @@
   ],
   "TGEN": [
    "news partnership #35596",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "TLX": [
    "news fda #35062"
-  ],
-  "TPET": [
-   "scanner HOT_BY_VOLUME #22"
   ],
   "TULP": [
    "news 8-K 1.01 #35164"
@@ -188,21 +195,22 @@
    "news 8-K 1.01 #34800"
   ],
   "VCIG": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "VNDA": [
    "news news #35274"
   ],
   "WOR": [
    "news earnings #34728",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "XENE": [
    "news clinical-trial #36863",
    "scanner TOP_PERC_GAIN #5"
   ],
   "XPON": [
-   "news sec-8k #34754"
+   "news sec-8k #34754",
+   "scanner TOP_PERC_LOSE #15"
   ],
   "XPRO": [
    "news 13D stake #34638",
@@ -342,7 +350,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 246,
+  "minutes": 257,
   "missing": 0,
   "gaps": []
  },
@@ -361,19 +369,13 @@
   ]
  },
  "rows": {
-  "l1": 174618,
-  "trades": 68873,
-  "quotes": 45921,
-  "depth": 151095,
-  "events": 855
+  "l1": 185879,
+  "trades": 72270,
+  "quotes": 47584,
+  "depth": 162675,
+  "events": 908
  },
  "errors": [
-  {
-   "t": 1797419772,
-   "code": 101,
-   "symbol": "EXK",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797420087,
    "code": 2152,
@@ -427,6 +429,12 @@
    "code": 2152,
    "symbol": "ANNX",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797426980,
+   "code": 101,
+   "symbol": "TRIB",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
