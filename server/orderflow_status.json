@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T17:03:11.150547+00:00",
+ "time": "2026-12-16T17:13:14.514892+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "LIDR",
-  "GVAI",
+  "SKIL",
   "NWGL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "LIDR": "catalyst",
-  "GVAI": "flex:halt",
+  "SKIL": "flex",
   "NWGL": "nonews"
  },
  "no_data": [],
@@ -24,7 +24,7 @@
  "depth_slots": 3,
  "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 2618.9,
+ "l1_rows_per_min": 2692.6,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -458,11 +458,23 @@
    "on": true,
    "slot": "nonews",
    "score": 8.72
+  },
+  {
+   "t": "2026-12-16T17:06:51+00:00",
+   "symbol": "GVAI",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T17:06:51+00:00",
+   "symbol": "SKIL",
+   "on": true,
+   "slot": "flex",
+   "score": 36.52
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 482,
+  "minutes": 492,
   "missing": 0,
   "gaps": []
  },
@@ -471,7 +483,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "GVAI": [
+  "SKIL": [
    "NASDAQ",
    "IEX"
   ],
@@ -481,19 +493,13 @@
   ]
  },
  "rows": {
-  "l1": 829606,
-  "trades": 355710,
-  "quotes": 244357,
-  "depth": 860355,
-  "events": 1846
+  "l1": 856416,
+  "trades": 359471,
+  "quotes": 246159,
+  "depth": 872714,
+  "events": 1875
  },
  "errors": [
-  {
-   "t": 1797432383,
-   "code": 101,
-   "symbol": "CUVL",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797434182,
    "code": 101,
@@ -547,6 +553,12 @@
    "code": 101,
    "symbol": "CLYD",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797440813,
+   "code": 2152,
+   "symbol": "SKIL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
