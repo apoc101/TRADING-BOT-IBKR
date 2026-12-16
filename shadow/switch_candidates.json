@@ -1,58 +1,100 @@
 {
- "signal_date": "2026-12-15",
- "for_session": "2026-12-16",
- "made": "2026-12-15T21:33:15.369274+00:00",
+ "signal_date": "2026-12-16",
+ "for_session": "2026-12-17",
+ "made": "2026-12-16T21:49:07.539106+00:00",
  "version": 3,
  "candidates": [
   {
-   "strategy": "insider_buyback_book_long",
-   "tier": "main",
+   "strategy": "gap_hold_long",
+   "tier": "small",
    "side": "buy",
-   "symbol": "BLBD",
+   "symbol": "WOR",
    "settings": {
-    "hold": 10,
-    "stop": 0.15,
-    "part": "news_insider_buy_dip_long"
+    "g": 0.1,
+    "hold": 20,
+    "stop": null
    },
-   "close": 38.13,
-   "dollar_vol_m": 35.68,
-   "easy_to_borrow": null,
-   "insider_value10_usd": 136388,
-   "market_cap_usd": 1194257409,
-   "cap_source": "sec shares",
-   "ret20_pct": -30.4
+   "close": 64.95,
+   "dollar_vol_m": 12.81,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "new_low_capitulation_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ALKT",
+   "settings": {
+    "d": 0.05,
+    "vr": 2,
+    "hold": 20,
+    "stop": null
+   },
+   "close": 11.2,
+   "dollar_vol_m": 17.57,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "new_low_capitulation_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "DFH",
+   "settings": {
+    "d": 0.05,
+    "vr": 2,
+    "hold": 20,
+    "stop": null
+   },
+   "close": 6.47,
+   "dollar_vol_m": 10.02,
+   "easy_to_borrow": null
   },
   {
    "strategy": "insider_buyback_book_long",
    "tier": "main",
    "side": "buy",
-   "symbol": "LMND",
+   "symbol": "BG",
    "settings": {
     "hold": 20,
     "part": "news_insider_buy_long"
    },
-   "close": 37.81,
-   "dollar_vol_m": 50.7,
+   "close": 86.35,
+   "dollar_vol_m": 119.31,
    "easy_to_borrow": null,
-   "insider_value10_usd": 1010240,
-   "market_cap_usd": 2946201208,
+   "insider_value10_usd": 219817,
+   "market_cap_usd": 16591615455,
    "cap_source": "sec shares",
-   "ret20_pct": -15.0
+   "ret20_pct": -9.7
   },
   {
-   "strategy": "extension_short",
-   "tier": "small",
-   "side": "short",
-   "symbol": "BYND",
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "TEAM",
    "settings": {
-    "jump": 0.15,
-    "run": 1.0,
-    "hold": 5,
-    "stop": null
+    "hold": 20,
+    "part": "news_insider_buy_long"
    },
-   "close": 10.69,
-   "dollar_vol_m": 12.11,
-   "easy_to_borrow": false
+   "close": 122.45,
+   "dollar_vol_m": 416.45,
+   "easy_to_borrow": null,
+   "insider_value10_usd": 16232998,
+   "market_cap_usd": 32363107159,
+   "cap_source": "crawler",
+   "ret20_pct": -13.1
+  },
+  {
+   "strategy": "gap_hold_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "JBL",
+   "settings": {
+    "g": 0.2,
+    "hold": 20,
+    "stop": 0.1
+   },
+   "close": 287.42,
+   "dollar_vol_m": 276.92,
+   "easy_to_borrow": null
   }
  ],
  "parts": [
@@ -98,7 +140,9 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "WOR"
+   ],
    "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap)."
   },
   {
@@ -170,7 +214,10 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "ALKT",
+    "DFH"
+   ],
    "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only."
   },
   {
@@ -180,92 +227,85 @@
    "wired": "bot",
    "why": "buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run",
    "candidates": [
-    "BLBD",
-    "LMND"
+    "BG",
+    "TEAM"
    ],
    "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
    "bot_near": [
     {
-     "symbol": "BBCI",
-     "value10_usd": 550672,
-     "cap_usd": null,
-     "cap_source": null,
+     "symbol": "BRSL",
+     "value10_usd": 3943800,
+     "cap_usd": 1629345662,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "BZUN",
+     "value10_usd": 260724,
+     "cap_usd": 1070304022,
+     "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     },
     {
      "symbol": "CAPL",
-     "value10_usd": 195066,
+     "value10_usd": 402996,
      "cap_usd": 639402021,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     },
     {
-     "symbol": "CHMG",
-     "value10_usd": 487108,
-     "cap_usd": 335089619,
+     "symbol": "FISI",
+     "value10_usd": 160423,
+     "cap_usd": 672508107,
      "cap_source": "sec shares",
      "why": "outside the main size tier"
     },
     {
-     "symbol": "COFS",
-     "value10_usd": 197669,
-     "cap_usd": 466523368,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
-    },
-    {
-     "symbol": "EQBK",
-     "value10_usd": 229883,
-     "cap_usd": 855320561,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
-    },
-    {
-     "symbol": "GROV",
-     "value10_usd": 123847,
-     "cap_usd": 24622691,
+     "symbol": "KLXE",
+     "value10_usd": 178750,
+     "cap_usd": 111003258,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     },
     {
      "symbol": "LFMD",
-     "value10_usd": 150070,
+     "value10_usd": 300590,
      "cap_usd": 73467432,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     },
     {
-     "symbol": "NTB",
-     "value10_usd": 363300,
-     "cap_usd": 2010196632,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
-    },
-    {
      "symbol": "OPAL",
-     "value10_usd": 248872,
+     "value10_usd": 268386,
      "cap_usd": 153810590,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     },
     {
-     "symbol": "TISI",
-     "value10_usd": 1211721,
-     "cap_usd": 126910575,
+     "symbol": "RBCAA",
+     "value10_usd": 46345351,
+     "cap_usd": 1667859375,
+     "cap_source": "crawler",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "USCB",
+     "value10_usd": 140300,
+     "cap_usd": 309990096,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "VANI",
+     "value10_usd": 1681971,
+     "cap_usd": 131696900,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     },
     {
      "symbol": "WSBK",
-     "value10_usd": 119463,
+     "value10_usd": 132459,
      "cap_usd": 133853414,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "YSG",
-     "value10_usd": 613336,
-     "cap_usd": 9611448540,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     }
@@ -286,7 +326,9 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "JBL"
+   ],
    "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap)."
   },
   {
@@ -322,9 +364,7 @@
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "BYND"
-   ],
+   "candidates": [],
    "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account."
   },
   {
@@ -365,18 +405,16 @@
   }
  ],
  "near_close": {
-  "IQMX": 12.3,
-  "MAMA": 8.89,
-  "CLB": 7.41,
-  "FLNG": 19.13,
-  "INR": 10.11,
-  "JILL": 9.72,
-  "MBUU": 17.82,
-  "IMNM": 13.82,
-  "KURA": 6.62,
-  "PLAY": 6.05,
-  "XPRO": 9.73,
-  "BHF": 28.72,
-  "MICC": 20.55
+  "CCS": 43.61,
+  "CPS": 16.82,
+  "DFH": 6.47,
+  "FLNG": 20.26,
+  "JILL": 10.31,
+  "KRUS": 19.24,
+  "PWP": 10.16,
+  "ROCK": 23.85,
+  "VRTS": 97.34,
+  "XPEL": 35.08,
+  "BYND": 8.15
  }
 }

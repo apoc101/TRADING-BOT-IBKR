@@ -1,4 +1,4 @@
-# Shadow strategies (2026-12-15)
+# Shadow strategies (2026-12-16)
 
 Records only. Shadow strategies never trade; promotion to paper needs a PR and James's OK.
 
@@ -7,7 +7,7 @@ Records only. Shadow strategies never trade; promotion to paper needs a PR and J
 | news_insider_buy_long | main | buy | waiting: waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding) | - | 0 | - | 0 | +1.06% | - | - |
 | news_insider_buy_dip_long | main | buy | waiting: waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding) | - | 0 | - | 0 | +1.59% | - | - |
 | buyback_shrink_long | small | buy | waiting: waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding) | - | 0 | - | 0 | - | - | - |
-| gap_hold_long | main | buy | running | 2026-12-09 | 0 | - | 0 | +3.13% | MBX | - |
+| gap_hold_long | main | buy | running | 2026-12-09 | 0 | - | 0 | +3.13% | JBL, MBX | JBL |
 | reverse_split_short | small | short | running | 2026-12-07 | 1 | +0.89% | 1 | +8.31% | - | - |
 | news_8k_dilution_short | small | short | waiting: waiting for a live SEC filings feed (insider Form 4s, 8-K items, shares outstanding) | - | 0 | - | 0 | +6.12% | - | - |
 | ext_volume_gap_fade_short | small | short | waiting: ext_volume_gap_fade_short uses its own simulator and data, which the nightly step can't run yet | - | 0 | - | 0 | - | - | - |
