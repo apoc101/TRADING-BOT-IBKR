@@ -1,43 +1,43 @@
 {
- "fetched_at": "2026-12-16T14:02:01.449304+00:00",
+ "fetched_at": "2026-12-16T14:17:04.856622+00:00",
  "configured": true,
  "health": {
   "ok": true,
   "reasons": [],
-  "generated_at": "2026-12-16T14:02:01.699Z",
-  "last_tick_at": "2026-12-16T14:01:26.315Z",
+  "generated_at": "2026-12-16T14:17:05.014Z",
+  "last_tick_at": "2026-12-16T14:16:26.318Z",
   "session_open": true,
   "paused": false,
   "collectors": [
    {
     "name": "sec-feed",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:01:26.315Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-16T14:13:26.278Z",
+    "age_minutes": 4,
     "max_age_minutes": 20,
-    "last_error": null
+    "last_error": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=&company=&dateb=&owner=include&count=100&output=atom&start=0 returned HTTP 429 three times (SEC rate limit); SEC jobs pause until 14:20 UTC"
    },
    {
     "name": "news-prnewswire",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:00:26.294Z",
-    "age_minutes": 2,
+    "last_ok_at": "2026-12-16T14:16:26.318Z",
+    "age_minutes": 1,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "news-businesswire",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:00:26.294Z",
-    "age_minutes": 2,
+    "last_ok_at": "2026-12-16T14:16:26.318Z",
+    "age_minutes": 1,
     "max_age_minutes": 20,
     "last_error": null
    },
    {
     "name": "movers",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:01:26.315Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-16T14:15:26.248Z",
+    "age_minutes": 2,
     "max_age_minutes": 30,
     "last_error": null
    }
@@ -47,7 +47,7 @@
     "name": "calendar-earnings",
     "status": "ok",
     "last_ok_at": "2026-12-16T13:00:26.309Z",
-    "age_minutes": 62,
+    "age_minutes": 77,
     "max_age_minutes": 2880,
     "last_error": null
    },
@@ -55,15 +55,15 @@
     "name": "prices",
     "status": "ok",
     "last_ok_at": "2026-12-16T00:18:26.315Z",
-    "age_minutes": 824,
+    "age_minutes": 839,
     "max_age_minutes": 5760,
     "last_error": null
    },
    {
     "name": "signal-outcomes",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:01:26.315Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-16T14:11:26.299Z",
+    "age_minutes": 6,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -71,14 +71,14 @@
     "name": "daily-outcomes",
     "status": "ok",
     "last_ok_at": "2026-12-16T01:23:26.351Z",
-    "age_minutes": 759,
+    "age_minutes": 774,
     "max_age_minutes": 5760,
     "last_error": null
    },
    {
     "name": "signal-stamps",
     "status": "ok",
-    "last_ok_at": "2026-12-16T13:57:26.302Z",
+    "last_ok_at": "2026-12-16T14:12:26.326Z",
     "age_minutes": 5,
     "max_age_minutes": 5760,
     "last_error": null
@@ -87,7 +87,7 @@
     "name": "premarket-gaps",
     "status": "ok",
     "last_ok_at": "2026-12-15T14:43:26.303Z",
-    "age_minutes": 1399,
+    "age_minutes": 1414,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -95,7 +95,7 @@
     "name": "premarket-gaps-0800",
     "status": "ok",
     "last_ok_at": "2026-12-16T13:43:26.253Z",
-    "age_minutes": 19,
+    "age_minutes": 34,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -103,7 +103,7 @@
     "name": "signal-export",
     "status": "ok",
     "last_ok_at": "2026-12-16T05:46:26.299Z",
-    "age_minutes": 496,
+    "age_minutes": 511,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -111,7 +111,7 @@
     "name": "sec-float",
     "status": "ok",
     "last_ok_at": "2026-12-16T12:37:26.243Z",
-    "age_minutes": 85,
+    "age_minutes": 100,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -119,22 +119,22 @@
     "name": "gov-fda-adcomm",
     "status": "ok",
     "last_ok_at": "2026-12-16T13:51:26.318Z",
-    "age_minutes": 11,
+    "age_minutes": 26,
     "max_age_minutes": 360,
     "last_error": null
    },
    {
     "name": "gov-fda-approvals",
     "status": "ok",
-    "last_ok_at": "2026-12-16T13:45:26.324Z",
-    "age_minutes": 17,
+    "last_ok_at": "2026-12-16T14:15:26.248Z",
+    "age_minutes": 2,
     "max_age_minutes": 360,
     "last_error": null
    },
    {
     "name": "gov-ctgov",
     "status": "ok",
-    "last_ok_at": "2026-12-16T13:49:26.321Z",
+    "last_ok_at": "2026-12-16T14:04:26.239Z",
     "age_minutes": 13,
     "max_age_minutes": 360,
     "last_error": null
@@ -151,7 +151,7 @@
     "name": "gov-sam-awards",
     "status": "ok",
     "last_ok_at": "2026-12-16T12:04:26.326Z",
-    "age_minutes": 118,
+    "age_minutes": 133,
     "max_age_minutes": 5760,
     "last_error": null
    },
@@ -159,46 +159,46 @@
     "name": "news-globenewswire",
     "status": "off",
     "last_ok_at": "2026-12-04T00:40:26.320Z",
-    "age_minutes": 18082,
+    "age_minutes": 18097,
     "max_age_minutes": 90,
     "last_error": "No globenewswire.xml in apoc101/news-relay yet: run the \"News relay\" workflow there under Actions"
    },
    {
     "name": "news-stocktitan",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:00:26.294Z",
-    "age_minutes": 2,
+    "last_ok_at": "2026-12-16T14:16:26.318Z",
+    "age_minutes": 1,
     "max_age_minutes": 90,
     "last_error": null
    },
    {
     "name": "news-newsfile",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:01:26.315Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-16T14:15:26.248Z",
+    "age_minutes": 2,
     "max_age_minutes": 90,
     "last_error": null
    },
    {
     "name": "news-benzinga",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:01:26.315Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-16T14:15:26.248Z",
+    "age_minutes": 2,
     "max_age_minutes": 30,
     "last_error": null
    },
    {
     "name": "halts",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:01:26.315Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-16T14:15:26.248Z",
+    "age_minutes": 2,
     "max_age_minutes": 30,
     "last_error": null
    },
    {
     "name": "borrow",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:01:26.315Z",
+    "last_ok_at": "2026-12-16T14:16:26.318Z",
     "age_minutes": 1,
     "max_age_minutes": 180,
     "last_error": null
@@ -206,16 +206,16 @@
    {
     "name": "delayed-watch",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:01:26.315Z",
-    "age_minutes": 1,
+    "last_ok_at": "2026-12-16T14:15:26.248Z",
+    "age_minutes": 2,
     "max_age_minutes": 30,
     "last_error": null
    },
    {
     "name": "sec-profiles",
     "status": "ok",
-    "last_ok_at": "2026-12-16T14:00:26.294Z",
-    "age_minutes": 2,
+    "last_ok_at": "2026-12-16T14:12:26.326Z",
+    "age_minutes": 5,
     "max_age_minutes": 5760,
     "last_error": null
    }
@@ -223,7 +223,7 @@
   "earnings_dates_ok": true
  },
  "market": {
-  "generated_at": "2026-12-16T14:02:04.383Z",
+  "generated_at": "2026-12-16T14:17:06.760Z",
   "date": "2026-12-16",
   "regime": "risk-off",
   "indexes": [
@@ -267,14 +267,14 @@
  },
  "themes": {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T14:02:04.511Z",
+  "generated_at": "2026-12-16T14:17:06.867Z",
   "movers": 0,
   "hot": [],
   "themes": []
  },
  "watchlist": {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T14:02:04.628Z",
+  "generated_at": "2026-12-16T14:17:06.946Z",
   "count": 31,
   "items": [
    {
@@ -551,6 +551,37 @@
    },
    {
     "rank": 10,
+    "ticker": "MTVA",
+    "score": 4.5,
+    "shares": 6742889,
+    "bucket": "under 10M",
+    "catalysts": [
+     {
+      "label": "clinical-trial",
+      "title": "MetaVia Announces Additional Phase 1 Part 3B Data Selected for an Oral Presentation at MASH-TAG 2027, Demonstrating the Potential of DA-1726 to Reduce Liver Fat Beyond Weight Loss Alone",
+      "url": "https://www.stocktitan.net/news/MTVA/meta-via-announces-additional-phase-1-part-3b-data-selected-for-an-ybd1la12q3ee.html",
+      "strength": 3.5,
+      "weight": 3,
+      "trust": "medium",
+      "confirmed": true
+     }
+    ],
+    "move": null,
+    "attention": 0,
+    "flags": [
+     "offering (30d)",
+     "unregistered share sale (30d)"
+    ],
+    "parts": {
+     "catalyst": 3.5,
+     "float": 3,
+     "move": 0,
+     "attention": 0,
+     "dilution": -2
+    }
+   },
+   {
+    "rank": 11,
     "ticker": "ACET",
     "score": 4,
     "shares": 9361596,
@@ -578,7 +609,7 @@
     }
    },
    {
-    "rank": 11,
+    "rank": 12,
     "ticker": "BRN",
     "score": 4,
     "shares": 14660873,
@@ -606,7 +637,7 @@
     }
    },
    {
-    "rank": 12,
+    "rank": 13,
     "ticker": "RNTZ",
     "score": 4,
     "shares": 18750000,
@@ -634,7 +665,7 @@
     }
    },
    {
-    "rank": 13,
+    "rank": 14,
     "ticker": "RH",
     "score": 4,
     "shares": 18933791,
@@ -662,7 +693,7 @@
     }
    },
    {
-    "rank": 14,
+    "rank": 15,
     "ticker": "BSEM",
     "score": 4,
     "shares": 19178631,
@@ -687,37 +718,6 @@
      "move": 0,
      "attention": 0,
      "dilution": 0
-    }
-   },
-   {
-    "rank": 15,
-    "ticker": "MTVA",
-    "score": 4,
-    "shares": 6742889,
-    "bucket": "under 10M",
-    "catalysts": [
-     {
-      "label": "clinical-trial",
-      "title": "MetaVia Announces Additional Phase 1 Part 3B Data Selected for an Oral Presentation at MASH-TAG 2027, Demonstrating the Potential of DA-1726 to Reduce Liver Fat Beyond Weight Loss Alone",
-      "url": "https://www.stocktitan.net/news/MTVA/meta-via-announces-additional-phase-1-part-3b-data-selected-for-an-ybd1la12q3ee.html",
-      "strength": 3,
-      "weight": 3,
-      "trust": "medium",
-      "confirmed": false
-     }
-    ],
-    "move": null,
-    "attention": 0,
-    "flags": [
-     "offering (30d)",
-     "unregistered share sale (30d)"
-    ],
-    "parts": {
-     "catalyst": 3,
-     "float": 3,
-     "move": 0,
-     "attention": 0,
-     "dilution": -2
     }
    },
    {
@@ -29131,7 +29131,7 @@
   ]
  },
  "borrow_changes_at": "2026-12-16T14:02:01.449304+00:00",
- "new_signals": 683,
+ "new_signals": 247,
  "backfilled": 0,
  "errors": [],
  "shape_problems": [],
@@ -29237,10 +29237,10 @@
   },
   {
    "day": "2026-12-16",
-   "wire_releases": 526,
+   "wire_releases": 761,
    "median_min": 2.0,
    "p90_min": 2.0,
-   "within_5_min_pct": 99.4,
+   "within_5_min_pct": 99.2,
    "incomplete": false
   }
  ]
