@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T15:10:45.457940+00:00",
+ "time": "2026-12-16T15:21:24.099422+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -22,29 +22,30 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "SER"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 3879.7,
+ "l1_rows_per_min": 3598.0,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
-   "crawler watchlist #24"
+   "crawler watchlist #25"
   ],
   "ACN": [
    "news merger-acquisition #35883"
   ],
   "ALAR": [
    "gap +18% pm $0.1m",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "ALKS": [
    "gap +16% pm $14.1m",
-   "news clinical-trial #36850",
-   "scanner TOP_PERC_GAIN #19"
+   "news clinical-trial #36850"
   ],
   "ANNX": [
    "news clinical-trial #34606",
-   "scanner TOP_PERC_LOSE #1"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "AOMC": [
    "gap +12% pm $0.0m",
@@ -56,7 +57,7 @@
   ],
   "AUUD": [
    "news offering #37642",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "BLBD": [
    "switcher insider_buyback_book_long buy"
@@ -89,12 +90,12 @@
   "GDHG": [
    "gap +17% pm $13.5m",
    "news delayed-reaction #36402",
-   "crawler watchlist #18"
+   "crawler watchlist #19"
   ],
   "GGR": [
    "news mover 10% #38492",
-   "crawler watchlist #41",
-   "scanner TOP_PERC_GAIN #22"
+   "crawler watchlist #43",
+   "scanner TOP_PERC_GAIN #6"
   ],
   "GWRE": [
    "news merger-acquisition #36139"
@@ -134,11 +135,16 @@
   ],
   "LAES": [
    "news offering #35822",
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #8"
+  ],
+  "LBGJ": [
+   "news mover 10% #38500",
+   "crawler watchlist #18",
+   "scanner TOP_PERC_GAIN #17"
   ],
   "LIDR": [
    "gap +106% pm $111.2m",
-   "crawler watchlist #31",
+   "crawler watchlist #35",
    "scanner TOP_PERC_GAIN #2"
   ],
   "LMND": [
@@ -151,14 +157,15 @@
   "MB": [
    "gap +13% pm $0.2m",
    "news mover 10% #38234",
-   "crawler watchlist #32",
+   "crawler watchlist #16",
    "scanner TOP_PERC_GAIN #1"
   ],
   "MPC": [
    "news merger-acquisition #34823"
   ],
   "NWGL": [
-   "news volatility pause #34487"
+   "news volatility pause #34487",
+   "scanner TOP_PERC_LOSE #18"
   ],
   "NXL": [
    "gap +27% pm $17.1m",
@@ -166,8 +173,7 @@
   ],
   "PIII": [
    "news mover 10% #38515",
-   "crawler watchlist #22",
-   "scanner TOP_PERC_GAIN #9"
+   "crawler watchlist #23"
   ],
   "PPCB": [
    "hot"
@@ -183,7 +189,7 @@
   ],
   "SKIL": [
    "news mover 10% #38237",
-   "crawler watchlist #7",
+   "crawler watchlist #6",
    "scanner TOP_PERC_GAIN #3"
   ],
   "SPY": [
@@ -205,7 +211,7 @@
   ],
   "TRIB": [
    "news other news #35131",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #1"
   ],
   "TULP": [
    "news 8-K 1.01 #35164"
@@ -215,17 +221,12 @@
   ],
   "WOR": [
    "gap +14% pm $0.9m",
-   "news earnings #34728",
-   "scanner TOP_PERC_GAIN #24"
+   "news earnings #34728"
   ],
   "XENE": [
    "gap +25% pm $44.4m",
    "news clinical-trial #36863",
    "scanner TOP_PERC_GAIN #8"
-  ],
-  "XPON": [
-   "news sec-8k #34754",
-   "scanner TOP_PERC_LOSE #18"
   ],
   "XPRO": [
    "news 13D stake #34638",
@@ -417,7 +418,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 369,
+  "minutes": 380,
   "missing": 0,
   "gaps": []
  },
@@ -436,19 +437,13 @@
   ]
  },
  "rows": {
-  "l1": 455352,
-  "trades": 263051,
-  "quotes": 181449,
-  "depth": 605556,
-  "events": 1599
+  "l1": 498790,
+  "trades": 283279,
+  "quotes": 194616,
+  "depth": 641515,
+  "events": 1646
  },
  "errors": [
-  {
-   "t": 1797426980,
-   "code": 101,
-   "symbol": "TRIB",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797428781,
    "code": 101,
@@ -501,6 +496,12 @@
    "t": 1797432383,
    "code": 101,
    "symbol": "CUVL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797434182,
+   "code": 101,
+   "symbol": "SER",
    "msg": "Max number of tickers has been reached"
   }
  ]
