@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T16:22:15.552976+00:00",
+ "time": "2026-12-16T16:32:25.411326+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "LIDR",
-  "NWGL",
+  "GVAI",
   "PPCB"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "LIDR": "catalyst",
-  "NWGL": "flex:halt",
+  "GVAI": "flex:halt",
   "PPCB": "nonews"
  },
  "no_data": [],
@@ -23,26 +23,26 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "GVAI"
+  "CLYD"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 3308.3,
+ "l1_rows_per_min": 2614.7,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
-   "crawler watchlist #29"
+   "crawler watchlist #32"
   ],
   "ACN": [
    "news merger-acquisition #35883"
   ],
   "ALAR": [
    "gap +18% pm $0.1m",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "ALKS": [
    "gap +16% pm $14.1m",
    "news clinical-trial #36850",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "ANNX": [
    "news clinical-trial #34606",
@@ -55,10 +55,6 @@
   "ASTC": [
    "gap +11% pm $0.0m",
    "news 8-K 5.02 #35145"
-  ],
-  "AUUD": [
-   "news offering #37642",
-   "scanner TOP_PERC_LOSE #2"
   ],
   "BLBD": [
    "switcher insider_buyback_book_long buy"
@@ -76,7 +72,7 @@
   ],
   "CUVL": [
    "news news #36114",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "EXK": [
    "gap +16% pm $16.3m",
@@ -91,12 +87,17 @@
   "GDHG": [
    "gap +17% pm $13.5m",
    "news delayed-reaction #36402",
-   "crawler watchlist #22"
+   "crawler watchlist #24"
   ],
   "GGR": [
    "news mover 10% #38492",
-   "crawler watchlist #17",
+   "crawler watchlist #19",
    "scanner HOT_BY_VOLUME #8"
+  ],
+  "GVAI": [
+   "news mover 10% #38431",
+   "crawler watchlist #16",
+   "scanner TOP_PERC_GAIN #7"
   ],
   "GWRE": [
    "news merger-acquisition #36139"
@@ -135,15 +136,15 @@
   ],
   "LAES": [
    "news offering #35822",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "LBGJ": [
    "news mover 10% #38500",
-   "crawler watchlist #20"
+   "crawler watchlist #22"
   ],
   "LIDR": [
    "gap +106% pm $111.2m",
-   "crawler watchlist #41",
+   "crawler watchlist #44",
    "scanner TOP_PERC_GAIN #1"
   ],
   "LMND": [
@@ -156,7 +157,7 @@
   "MB": [
    "gap +13% pm $0.2m",
    "news mover 10% #38234",
-   "crawler watchlist #18",
+   "crawler watchlist #20",
    "scanner TOP_PERC_GAIN #2"
   ],
   "MPC": [
@@ -171,7 +172,7 @@
   ],
   "PIII": [
    "news mover 10% #38515",
-   "crawler watchlist #27"
+   "crawler watchlist #31"
   ],
   "PPCB": [
    "hot"
@@ -219,7 +220,8 @@
   ],
   "WOR": [
    "gap +14% pm $0.9m",
-   "news earnings #34728"
+   "news earnings #34728",
+   "scanner TOP_PERC_GAIN #25"
   ],
   "XENE": [
    "gap +25% pm $44.4m",
@@ -233,7 +235,7 @@
   "YMAT": [
    "gap +20% pm $8.1m",
    "news mover 10% #38236",
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #22"
   ]
  },
  "hot_log": [
@@ -437,11 +439,23 @@
    "on": true,
    "slot": "flex:halt",
    "score": 13.81
+  },
+  {
+   "t": "2026-12-16T16:31:47+00:00",
+   "symbol": "NWGL",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T16:31:47+00:00",
+   "symbol": "GVAI",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 24.41
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 441,
+  "minutes": 451,
   "missing": 0,
   "gaps": []
  },
@@ -450,7 +464,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "NWGL": [
+  "GVAI": [
    "NASDAQ",
    "IEX"
   ],
@@ -460,25 +474,13 @@
   ]
  },
  "rows": {
-  "l1": 709558,
-  "trades": 335743,
-  "quotes": 234131,
-  "depth": 784572,
-  "events": 1777
+  "l1": 738138,
+  "trades": 340688,
+  "quotes": 237685,
+  "depth": 796053,
+  "events": 1799
  },
  "errors": [
-  {
-   "t": 1797429392,
-   "code": 2152,
-   "symbol": "PPCB",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797430580,
-   "code": 101,
-   "symbol": "AOMC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797430580,
    "code": 101,
@@ -526,6 +528,18 @@
    "code": 101,
    "symbol": "GVAI",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797438692,
+   "code": 101,
+   "symbol": "CLYD",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797438708,
+   "code": 2152,
+   "symbol": "GVAI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
