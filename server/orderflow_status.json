@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T14:09:52.925283+00:00",
+ "time": "2026-12-16T14:19:56.869538+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -22,21 +22,24 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "AOMC",
+  "TMC"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 1364.1,
+ "l1_rows_per_min": 1170.8,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
-   "crawler watchlist #10",
-   "scanner TOP_PERC_LOSE #6"
+   "crawler watchlist #11",
+   "scanner TOP_PERC_LOSE #7"
   ],
   "ACN": [
    "news merger-acquisition #35883"
   ],
   "AGRZ": [
    "news 13D stake #34690",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "ALAR": [
    "gap +13% pm $0.0m",
@@ -45,14 +48,14 @@
   "ALKS": [
    "gap +15% pm $7.8m",
    "news clinical-trial #36850",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #25"
   ],
   "ANNX": [
    "news clinical-trial #34606",
    "scanner TOP_PERC_LOSE #2"
   ],
   "AUUD": [
-   "news mover 25% #34236",
+   "news offering #37642",
    "scanner TOP_PERC_LOSE #1"
   ],
   "BLBD": [
@@ -61,9 +64,6 @@
   "BYND": [
    "news mover 25% #34567",
    "switcher extension_short short"
-  ],
-  "CGTL": [
-   "scanner TOP_PERC_LOSE #11"
   ],
   "CIIT": [
    "news expansion #35108"
@@ -84,16 +84,19 @@
    "switcher near close"
   ],
   "FRMM": [
-   "news 8-K 1.01 #34632",
-   "scanner TOP_PERC_GAIN #25"
+   "news 8-K 1.01 #34632"
   ],
   "GDHG": [
    "gap +14% pm $13.0m",
    "news delayed-reaction #36402",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "GIXI": [
    "news sec-6k #34627"
+  ],
+  "GNSS": [
+   "gap +10% pm $0.2m",
+   "news earnings #34804"
   ],
   "GRAL": [
    "news sec-8k #34953"
@@ -103,7 +106,7 @@
   ],
   "GYRE": [
    "gap +17% pm $1.7m",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "HCAI": [
    "gap +53% pm $52.3m",
@@ -133,7 +136,7 @@
   "JBL": [
    "gap +15% pm $86.8m",
    "news earnings #37304",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "JILL": [
    "switcher near close"
@@ -164,12 +167,12 @@
   ],
   "NWGL": [
    "news mover 100% #34276",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "NXL": [
    "gap +24% pm $15.2m",
    "news delayed-reaction #34933",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "PLAY": [
    "switcher near close"
@@ -179,7 +182,7 @@
   ],
   "PRAX": [
    "news news halt #35368",
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "QQQ": [
    "core"
@@ -196,7 +199,7 @@
   "TGEN": [
    "gap +18% pm $3.8m",
    "news partnership #35596",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "TLX": [
    "news fda #35062"
@@ -210,16 +213,16 @@
   "WOR": [
    "gap +15% pm $0.4m",
    "news earnings #34728",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "XENE": [
    "gap +20% pm $24.5m",
    "news clinical-trial #36863",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "XPON": [
    "news sec-8k #34754",
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "XPRO": [
    "news 13D stake #34638",
@@ -227,7 +230,7 @@
   ],
   "YMAT": [
    "gap +13% pm $7.9m",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #14"
   ]
  },
  "hot_log": [
@@ -399,7 +402,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 308,
+  "minutes": 318,
   "missing": 0,
   "gaps": []
  },
@@ -418,25 +421,13 @@
   ]
  },
  "rows": {
-  "l1": 239662,
-  "trades": 128789,
-  "quotes": 90033,
-  "depth": 319875,
-  "events": 1265
+  "l1": 251858,
+  "trades": 146320,
+  "quotes": 103672,
+  "depth": 364484,
+  "events": 1294
  },
  "errors": [
-  {
-   "t": 1797424276,
-   "code": 101,
-   "symbol": "ACET",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797425178,
-   "code": 101,
-   "symbol": "XENE",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797425184,
    "code": 2152,
@@ -484,6 +475,18 @@
    "code": 2152,
    "symbol": "PPCB",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797430580,
+   "code": 101,
+   "symbol": "AOMC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797430580,
+   "code": 101,
+   "symbol": "TMC",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
