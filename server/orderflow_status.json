@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T16:32:25.411326+00:00",
+ "time": "2026-12-16T16:42:29.086739+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "LIDR",
   "GVAI",
-  "PPCB"
+  "NWGL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "LIDR": "catalyst",
   "GVAI": "flex:halt",
-  "PPCB": "nonews"
+  "NWGL": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "CLYD"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2614.7,
+ "l1_rows_per_min": 2913.3,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -451,11 +451,23 @@
    "on": true,
    "slot": "flex:halt",
    "score": 24.41
+  },
+  {
+   "t": "2026-12-16T16:36:48+00:00",
+   "symbol": "PPCB",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T16:36:48+00:00",
+   "symbol": "NWGL",
+   "on": true,
+   "slot": "nonews",
+   "score": 8.72
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 451,
+  "minutes": 461,
   "missing": 0,
   "gaps": []
  },
@@ -468,25 +480,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "PPCB": [
+  "NWGL": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 738138,
-  "trades": 340688,
-  "quotes": 237685,
-  "depth": 796053,
-  "events": 1799
+  "l1": 767259,
+  "trades": 345038,
+  "quotes": 240247,
+  "depth": 810201,
+  "events": 1829
  },
  "errors": [
-  {
-   "t": 1797430580,
-   "code": 101,
-   "symbol": "TMC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797431494,
    "code": 2152,
@@ -540,6 +546,12 @@
    "code": 2152,
    "symbol": "GVAI",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797439009,
+   "code": 2152,
+   "symbol": "NWGL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
