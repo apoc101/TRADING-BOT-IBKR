@@ -183,3 +183,8 @@ Other ideas' trades closed today, by catalyst on the signal day:
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Near-miss signal: gap_hold_long main on JBL (Jabil, $287). It gapped up on its first-quarter results and held the gain to the close. An earnings gap in a large, liquid stock is the cleanest kind of setup for this idea. It's a long, so no borrow is needed.
+- Open: CYPH +7.8% (reverse_split_short), MBX +4.8% (gap_hold_long, day 5 of 20), MEI -3.8% (deadcat_short).
+- A rebound day after three down days (SPY +1.1%, QQQ +2.0%, VIXY -3.7%).
