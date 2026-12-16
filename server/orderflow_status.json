@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T22:31:47.395176+00:00",
+ "time": "2026-12-16T22:42:20.760294+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "SKIL",
   "LIDR",
-  "ANNX"
+  "BYND"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "SKIL": "flex",
   "LIDR": "catalyst",
-  "ANNX": "nonews"
+  "BYND": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "CSAI"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 381.7,
+ "l1_rows_per_min": 329.5,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -248,18 +248,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-16T11:11:15+00:00",
-   "symbol": "NWGL",
-   "on": false
-  },
-  {
-   "t": "2026-12-16T11:11:15+00:00",
-   "symbol": "AUUD",
-   "on": true,
-   "slot": "flex",
-   "score": 28.6
-  },
   {
    "t": "2026-12-16T11:21:16+00:00",
    "symbol": "TPET",
@@ -487,11 +475,23 @@
    "on": true,
    "slot": "flex",
    "score": 66.32
+  },
+  {
+   "t": "2026-12-16T22:32:25+00:00",
+   "symbol": "ANNX",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T22:32:25+00:00",
+   "symbol": "BYND",
+   "on": true,
+   "slot": "nonews",
+   "score": 12.75
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 810,
+  "minutes": 821,
   "missing": 0,
   "gaps": []
  },
@@ -504,25 +504,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "ANNX": [
+  "BYND": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1507592,
-  "trades": 549922,
-  "quotes": 357622,
-  "depth": 1517146,
-  "events": 2718
+  "l1": 1511034,
+  "trades": 550652,
+  "quotes": 358024,
+  "depth": 1518631,
+  "events": 2822
  },
  "errors": [
-  {
-   "t": 1797450129,
-   "code": 2152,
-   "symbol": "SKIL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797451299,
    "code": 101,
@@ -576,6 +570,12 @@
    "code": 101,
    "symbol": "CSAI",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797460347,
+   "code": 2152,
+   "symbol": "BYND",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
