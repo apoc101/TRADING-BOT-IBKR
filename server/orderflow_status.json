@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T20:19:27.755812+00:00",
+ "time": "2026-12-16T20:29:31.046855+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "SKIL",
   "LIDR",
+  "MB",
   "ANNX"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "SKIL": "flex",
   "LIDR": "catalyst",
+  "MB": "flex:halt",
   "ANNX": "nonews"
  },
  "no_data": [],
@@ -24,7 +24,7 @@
  "depth_slots": 3,
  "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 2434.8,
+ "l1_rows_per_min": 2635.3,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -241,18 +241,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-16T10:31:11+00:00",
-   "symbol": "TPET",
-   "on": false
-  },
-  {
-   "t": "2026-12-16T10:31:11+00:00",
-   "symbol": "CISS",
-   "on": true,
-   "slot": "nonews",
-   "score": 6.86
-  },
   {
    "t": "2026-12-16T10:56:14+00:00",
    "symbol": "CISS",
@@ -480,20 +468,32 @@
    "on": true,
    "slot": "flex",
    "score": 58.98
+  },
+  {
+   "t": "2026-12-16T20:22:11+00:00",
+   "symbol": "SKIL",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T20:22:11+00:00",
+   "symbol": "MB",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 33.3
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 678,
+  "minutes": 688,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "SKIL": [
+  "LIDR": [
    "NASDAQ",
    "IEX"
   ],
-  "LIDR": [
+  "MB": [
    "NASDAQ",
    "IEX"
   ],
@@ -503,19 +503,13 @@
   ]
  },
  "rows": {
-  "l1": 1319948,
-  "trades": 498850,
-  "quotes": 335111,
-  "depth": 1416276,
-  "events": 2221
+  "l1": 1346433,
+  "trades": 506031,
+  "quotes": 338834,
+  "depth": 1438697,
+  "events": 2238
  },
  "errors": [
-  {
-   "t": 1797440813,
-   "code": 2152,
-   "symbol": "SKIL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797441414,
    "code": 2152,
@@ -569,6 +563,12 @@
    "code": 101,
    "symbol": "NWGL",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797452533,
+   "code": 2152,
+   "symbol": "MB",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
