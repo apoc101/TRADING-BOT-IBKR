@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T10:52:11.107674+00:00",
+ "time": "2026-12-16T11:03:14.789603+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -9,24 +9,22 @@
  "hot": [
   "NXL",
   "NWGL",
-  "CISS"
+  "TPET"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "NXL": "catalyst",
   "NWGL": "flex",
-  "CISS": "nonews"
+  "TPET": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "CVI"
- ],
+ "line_refused": [],
  "line_cap": 61,
- "l1_rows_per_min": 500.4,
+ "l1_rows_per_min": 630.1,
  "watching": {
   "ACN": [
    "news merger-acquisition #34039"
@@ -36,7 +34,7 @@
    "scanner TOP_PERC_LOSE #2"
   ],
   "ANPA": [
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "ATPC": [
    "news mover 10% #33936"
@@ -60,12 +58,12 @@
    "news news #34471"
   ],
   "CGTL": [
-   "news volatility pause #33785",
-   "scanner TOP_PERC_LOSE #7"
+   "news volatility pause #33876",
+   "scanner TOP_PERC_LOSE #9"
   ],
   "CIIT": [
    "news expansion #35108",
-   "scanner TOP_PERC_LOSE #22"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "CISS": [
    "scanner HOT_BY_VOLUME #12"
@@ -88,7 +86,7 @@
   ],
   "FRMM": [
    "news 8-K 1.01 #34632",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "GIXI": [
    "news sec-6k #34627"
@@ -126,10 +124,10 @@
    "switcher near close"
   ],
   "KALA": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #25"
   ],
   "KTCC": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "LAES": [
    "news news #34084",
@@ -163,7 +161,7 @@
   ],
   "PPCB": [
    "news mover 50% #33884",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "PRAX": [
    "news news halt #35368",
@@ -176,22 +174,22 @@
    "core"
   ],
   "RACC": [
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "REED": [
    "news mover 10% #33856"
   ],
   "RITR": [
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "RKLB": [
    "news merger-acquisition #34729"
   ],
   "SEV": [
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "SIGA": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "SPY": [
    "core"
@@ -207,7 +205,7 @@
    "news fda #35062"
   ],
   "TPET": [
-   "scanner HOT_BY_VOLUME #6"
+   "scanner HOT_BY_VOLUME #7"
   ],
   "TULP": [
    "news 8-K 1.01 #35164"
@@ -216,18 +214,18 @@
    "news 8-K 1.01 #34800"
   ],
   "VCIG": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "VNDA": [
    "news news #35274"
   ],
   "WOR": [
    "news earnings #34728",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "XPON": [
    "news other news #34018",
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "XPRO": [
    "news 13D stake #34638",
@@ -279,11 +277,23 @@
    "on": true,
    "slot": "nonews",
    "score": 6.86
+  },
+  {
+   "t": "2026-12-16T10:56:14+00:00",
+   "symbol": "CISS",
+   "on": false
+  },
+  {
+   "t": "2026-12-16T10:56:14+00:00",
+   "symbol": "TPET",
+   "on": true,
+   "slot": "nonews",
+   "score": 3.67
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 111,
+  "minutes": 122,
   "missing": 0,
   "gaps": []
  },
@@ -296,25 +306,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "CISS": [
+  "TPET": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 78048,
-  "trades": 41112,
-  "quotes": 26585,
-  "depth": 69118,
-  "events": 290
+  "l1": 84490,
+  "trades": 43148,
+  "quotes": 28063,
+  "depth": 74166,
+  "events": 298
  },
  "errors": [
-  {
-   "t": 1797411670,
-   "code": 2152,
-   "symbol": "EUDA",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NY"
-  },
   {
    "t": 1797412547,
    "code": 101,
@@ -368,6 +372,12 @@
    "code": 101,
    "symbol": "CVI",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797418585,
+   "code": 2152,
+   "symbol": "TPET",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: AMEX; IBEOS; NYSENAT; T24X; EDGEA; EARLY; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissi"
   }
  ]
 }
