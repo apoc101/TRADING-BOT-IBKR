@@ -27,10 +27,10 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | auditor_change_short | small | 2026-12-08 | -1.49% | 0 | n/a | 0 | - | - |
 | bear_market_leader_long | main | 2026-12-08 | -1.56% | 0 | n/a | 0 | BAH, CACI, NDAQ, NTSK, RPD, FWONA, LH, MBX | - |
 | bear_market_leader_long | small | 2026-12-08 | -0.79% | 0 | n/a | 0 | CRTO, MANU, QNST, SENS, AWR, MTW, SAFT, SWIM | - |
-| bear_rally_fade_short | main | 2026-12-07 | -0.61% | 1 | -31.13% | 0 | AVAV, PL, VSEC, BHF | - |
+| bear_rally_fade_short | main | 2026-12-07 | -0.61% | 3 | -6.08% | 2 | VSEC, BHF, ORCL | - |
 | bear_rally_fade_short | small | 2026-12-07 | -1.21% | 0 | n/a | 0 | BIOA, GLUE, JACK, MATW, VNDA, CAL, QFIN, PSQL | - |
 | borrow_squeeze_long | main | 2026-12-09 | -0.61% | 0 | n/a | 0 | - | - |
-| borrow_squeeze_long | small | 2026-12-09 | -3.30% | 0 | n/a | 0 | WYFI | - |
+| borrow_squeeze_long | small | 2026-12-09 | -3.30% | 1 | +13.52% | 1 | - | - |
 | breadth_thrust_long | main | 2026-12-10 | -0.15% | 0 | n/a | 0 | - | - |
 | breadth_thrust_long | small | 2026-12-10 | +0.12% | 0 | n/a | 0 | - | - |
 | buyback_shrink_long | main | 2026-12-05 | -0.33% | 0 | n/a | 0 | - | - |
@@ -52,7 +52,7 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | crash_odds_more_short | small | 2026-12-06 | +8.60% | 0 | n/a | 0 | - | - |
 | crash_odds_realfee_cap_short | main | 2026-12-08 | +4.16% | 0 | n/a | 0 | - | - |
 | crash_odds_realfee_cap_short | small | 2026-12-08 | +1.54% | 0 | n/a | 0 | - | - |
-| crash_odds_short | small | 2026-12-05 | +3.91% | 1 | -25.78% | 0 | - | - |
+| crash_odds_short | small | 2026-12-05 | +3.91% | 1 | -22.83% | 0 | - | - |
 | crash_odds_short_v2 | main | 2026-12-06 | +5.76% | 0 | n/a | 0 | - | - |
 | crash_odds_short_v2 | small | 2026-12-05 | +3.24% | 0 | n/a | 0 | - | - |
 | crash_reclaim_long | main | 2026-12-10 | +0.57% | 0 | n/a | 0 | - | - |
@@ -63,6 +63,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | daytime_reversal_short | main | 2026-12-13 | -0.87% | 0 | n/a | 0 | - | - |
 | daytime_reversal_short | small | 2026-12-13 | -1.22% | 0 | n/a | 0 | - | - |
 | deadcat_short | main | 2026-12-04 | -0.61% | 0 | n/a | 0 | VSXY | - |
+| debt_paydown_long | main | 2026-12-16 | +1.53% | 0 | n/a | 0 | - | - |
+| debt_paydown_long | small | 2026-12-16 | +0.21% | 0 | n/a | 0 | - | - |
 | default_short | main | 2026-12-07 | -0.77% | 0 | n/a | 0 | - | - |
 | default_short | small | 2026-12-07 | +0.49% | 0 | n/a | 0 | - | - |
 | delisting_notice_short | main | 2026-12-06 | -4.36% | 0 | n/a | 0 | - | - |
@@ -75,14 +77,16 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | dilution_short | small | 2026-12-05 | -0.78% | 0 | n/a | 0 | - | - |
 | dividend_initiation_long | main | 2026-12-10 | +0.66% | 0 | n/a | 0 | - | - |
 | dividend_initiation_long | small | 2026-12-10 | -0.44% | 0 | n/a | 0 | - | - |
-| dividend_month_long | main | 2026-12-12 | +0.40% | 0 | n/a | 0 | APH, HLNE, SGHC | - |
-| dividend_month_long | small | 2026-12-12 | -0.02% | 0 | n/a | 0 | - | - |
+| dividend_month_long | main | 2026-12-12 | +0.40% | 0 | n/a | 0 | APH, HLNE, SGHC, CRM, CVBF | - |
+| dividend_month_long | small | 2026-12-12 | -0.02% | 0 | n/a | 0 | BFC, JILL | - |
 | dividend_stop_short | main | 2026-12-12 | -1.59% | 0 | n/a | 0 | - | - |
 | dividend_stop_short | small | 2026-12-12 | -3.78% | 0 | n/a | 0 | PMT | - |
 | down_resilience_long | main | 2026-12-11 | -1.29% | 0 | n/a | 0 | - | - |
 | down_resilience_long | small | 2026-12-11 | -1.39% | 0 | n/a | 0 | - | - |
 | dtc_short | main | 2026-12-06 | -0.51% | 0 | n/a | 0 | - | - |
 | dtc_short | small | 2026-12-06 | -1.74% | 0 | n/a | 0 | - | - |
+| early_filer_long | main | 2026-12-16 | +0.00% | 0 | n/a | 0 | - | - |
+| early_filer_long | small | 2026-12-16 | -1.80% | 0 | n/a | 0 | - | - |
 | earn_gapdown_rebound_long | main | 2026-12-06 | -0.74% | 0 | n/a | 0 | - | - |
 | earn_gapdown_rebound_long | small | 2026-12-06 | -1.13% | 0 | n/a | 0 | - | - |
 | earn_gapup_from_low_long | main | 2026-12-11 | +1.78% | 0 | n/a | 0 | - | - |
@@ -90,22 +94,24 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | earn_second_leg_long | main | 2026-12-07 | -1.96% | 0 | n/a | 0 | - | - |
 | earn_second_leg_long | small | 2026-12-07 | +0.26% | 0 | n/a | 0 | - | - |
 | earnings_premium_long | main | 2026-12-09 | +0.41% | 0 | n/a | 0 | ACN, AYI, MKC, MU, NKE, WSBC, LW, RPM | - |
-| earnings_premium_long | small | 2026-12-09 | +0.50% | 0 | n/a | 0 | PRGS, APOG | - |
+| earnings_premium_long | small | 2026-12-09 | +0.50% | 0 | n/a | 0 | PRGS, APOG, WS | - |
 | earnings_yield_long | main | 2026-12-15 | +2.13% | 0 | n/a | 0 | - | - |
 | earnings_yield_long | small | 2026-12-15 | +0.92% | 0 | n/a | 0 | - | - |
 | exec_exit_short | main | 2026-12-06 | -1.86% | 0 | n/a | 0 | - | - |
 | exec_exit_short | small | 2026-12-06 | -1.45% | 0 | n/a | 0 | - | - |
 | ext_volume_gap_fade_short | main | 2026-12-05 | +1.72% | 2 | -8.63% | 1 | - | - |
 | ext_volume_gap_long | main | 2026-12-05 | -1.19% | 1 | +19.71% | 1 | - | - |
-| ext_volume_gap_long | small | 2026-12-05 | -1.44% | 0 | n/a | 0 | - | - |
-| ext_volume_gapdown_rebound_long | main | 2026-12-05 | -0.20% | 4 | -11.94% | 0 | - | - |
+| ext_volume_gap_long | small | 2026-12-05 | -1.44% | 1 | -10.55% | 0 | - | - |
+| ext_volume_gapdown_rebound_long | main | 2026-12-05 | -0.20% | 5 | -3.22% | 1 | - | - |
 | ext_volume_gapdown_rebound_long | small | 2026-12-05 | -1.70% | 2 | +12.17% | 2 | - | - |
 | extension_short | main | 2026-12-05 | +0.45% | 0 | n/a | 0 | - | - |
-| extension_short | small | 2026-12-05 | -0.27% | 0 | n/a | 0 | - | - |
+| extension_short | small | 2026-12-05 | -0.27% | 0 | n/a | 0 | BYND | - |
 | fee_collapse_long | main | 2026-12-09 | -2.88% | 0 | n/a | 0 | - | - |
 | fee_collapse_long | small | 2026-12-09 | +4.29% | 0 | n/a | 0 | - | - |
 | first_new_high_long | main | 2026-12-05 | +1.23% | 0 | n/a | 0 | - | - |
 | first_new_high_long | small | 2026-12-05 | -1.09% | 0 | n/a | 0 | CRTO, MICC | - |
+| first_profit_long | main | 2026-12-16 | +2.77% | 0 | n/a | 0 | - | - |
+| first_profit_long | small | 2026-12-16 | +4.39% | 0 | n/a | 0 | - | - |
 | follow_through_long | main | 2026-12-05 | -0.21% | 3 | +8.14% | 2 | - | - |
 | follow_through_long | small | 2026-12-05 | -1.24% | 4 | +1.59% | 2 | - | - |
 | foreign_ipo_short | small | 2026-12-09 | +21.81% | 0 | n/a | 0 | - | - |
@@ -122,13 +128,15 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | gross_profitability_long | main | 2026-12-14 | +0.32% | 0 | n/a | 0 | - | - |
 | gross_profitability_long | small | 2026-12-14 | -1.01% | 0 | n/a | 0 | - | - |
 | high52_proximity_long | main | 2026-12-09 | +0.09% | 0 | n/a | 0 | ADT, AHR, BRZE, CRTO, RYTM, SLAB, VRDN, VSTS | - |
-| high52_proximity_long | small | 2026-12-09 | -0.20% | 0 | n/a | 0 | AWR, CHA, CHT, DDI, FENC, MICC, PERI, SGHT | - |
+| high52_proximity_long | small | 2026-12-09 | -0.20% | 0 | n/a | 0 | AWR, CHA, CHT, DDI, FENC, MICC, PERI, RCEL | - |
 | impairment_short | main | 2026-12-08 | -2.66% | 0 | n/a | 0 | - | - |
 | impairment_short | small | 2026-12-08 | -3.22% | 0 | n/a | 0 | - | - |
 | industry_leadlag_long | main | 2026-12-15 | +0.48% | 0 | n/a | 0 | - | - |
 | industry_leadlag_long | small | 2026-12-15 | -0.34% | 0 | n/a | 0 | - | - |
 | industry_momentum_long | main | 2026-12-14 | +3.53% | 0 | n/a | 0 | - | - |
 | industry_momentum_long | small | 2026-12-14 | +1.28% | 0 | n/a | 0 | - | - |
+| industry_relative_dip_long | main | 2026-12-16 | -0.01% | 0 | n/a | 0 | - | - |
+| industry_relative_dip_long | small | 2026-12-16 | -0.91% | 0 | n/a | 0 | - | - |
 | inplay_crash_short | main | 2026-12-05 | +1.47% | 0 | n/a | 0 | - | - |
 | inplay_crash_short | small | 2026-12-05 | +0.69% | 0 | n/a | 0 | - | - |
 | insider_after_offering_long | main | 2026-12-10 | -1.93% | 0 | n/a | 0 | - | - |
@@ -143,12 +151,14 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | insider_crowded_long | small | 2026-12-06 | -2.03% | 0 | n/a | 0 | - | - |
 | insider_sell_cluster_short | main | 2026-12-08 | +1.97% | 0 | n/a | 0 | - | - |
 | insider_sell_cluster_short | small | 2026-12-08 | -0.41% | 0 | n/a | 0 | - | - |
-| intraday_condition_entry_long | main | 2026-12-06 | -0.08% | 4 | -10.23% | 2 | - | - |
-| intraday_condition_entry_long | small | 2026-12-06 | -1.14% | 3 | +1.82% | 1 | - | - |
-| intraday_gap_entry_long | main | 2026-12-06 | -0.23% | 3 | -6.11% | 0 | - | - |
+| intraday_condition_entry_long | main | 2026-12-06 | -0.08% | 5 | -11.10% | 1 | - | - |
+| intraday_condition_entry_long | small | 2026-12-06 | -1.14% | 1 | -13.26% | 0 | - | - |
+| intraday_gap_entry_long | main | 2026-12-06 | -0.23% | 4 | -4.98% | 1 | - | - |
 | intraday_gap_entry_long | small | 2026-12-06 | -0.32% | 0 | n/a | 0 | - | - |
 | intraday_reversal_long | main | 2026-12-11 | -0.57% | 0 | n/a | 0 | AAOI, AEHR, APLD, ASTS, BETA, BMNR, CAI, CRCL | - |
 | intraday_reversal_long | small | 2026-12-11 | -2.20% | 0 | n/a | 0 | AOUT, ARQQ, BKSY, BLSM, CAL, CHPT, CTEV, CTGO | - |
+| inventory_glut_short | main | 2026-12-16 | -1.61% | 0 | n/a | 0 | - | - |
+| inventory_glut_short | small | 2026-12-16 | -0.54% | 0 | n/a | 0 | - | - |
 | ipo_base_breakout_long | main | 2026-12-05 | -6.72% | 0 | n/a | 0 | - | - |
 | ipo_base_breakout_long | small | 2026-12-05 | -5.27% | 0 | n/a | 0 | LYCA, BRVE | - |
 | ipo_breakdown_short | main | 2026-12-05 | -3.10% | 0 | n/a | 0 | - | - |
@@ -161,16 +171,16 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | issuer_tender_long | small | 2026-12-09 | +9.70% | 0 | n/a | 0 | - | - |
 | late_results_short | main | 2026-12-09 | -0.90% | 0 | n/a | 0 | BNAI, TOL, NDSN | - |
 | late_results_short | small | 2026-12-09 | -0.23% | 0 | n/a | 0 | - | - |
-| leader_pullback_long | main | 2026-12-07 | -0.91% | 0 | n/a | 0 | ECO, PD, RBRK, MBX, LIFE, ACHC | - |
+| leader_pullback_long | main | 2026-12-07 | -0.91% | 0 | n/a | 0 | ECO, PD, RBRK, MBX, LIFE, ACHC, OKTA | - |
 | leader_pullback_long | small | 2026-12-07 | -0.08% | 0 | n/a | 0 | SMWB, SPT | - |
-| leader_shock_long | main | 2026-12-07 | -0.27% | 3 | -3.83% | 1 | RPD, NWL, URI, GME | - |
+| leader_shock_long | main | 2026-12-07 | -0.27% | 4 | -0.55% | 2 | NWL, URI, GME | - |
 | leader_shock_long | small | 2026-12-07 | -1.96% | 0 | n/a | 0 | - | - |
 | lev_etf_panic_long | main | 2026-12-07 | +0.77% | 2 | -7.73% | 0 | - | - |
 | lev_etf_panic_long | small | 2026-12-07 | +0.17% | 1 | -16.38% | 0 | - | - |
 | lev_etf_trend_dip_long | main | 2026-12-07 | +4.30% | 1 | -7.25% | 0 | - | - |
-| lev_etf_trend_dip_long | small | 2026-12-07 | +1.60% | 0 | n/a | 0 | - | - |
+| lev_etf_trend_dip_long | small | 2026-12-07 | +1.60% | 0 | n/a | 0 | CURE | - |
 | lockup_short | main | 2026-12-04 | +2.06% | 0 | n/a | 0 | DPC, BSP, MBGL | - |
-| lockup_short | small | 2026-12-04 | -0.99% | 0 | n/a | 0 | SIND, MFP | - |
+| lockup_short | small | 2026-12-04 | -0.99% | 0 | n/a | 0 | SIND, MFP, LIME | - |
 | long_term_reversal_long | main | 2026-12-10 | +2.59% | 0 | n/a | 0 | - | - |
 | long_term_reversal_long | small | 2026-12-10 | +1.04% | 0 | n/a | 0 | - | - |
 | lottery_short | main | 2026-12-05 | +0.13% | 0 | n/a | 0 | - | - |
@@ -180,9 +190,11 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | low_turnover_momentum_long | small | 2026-12-11 | +0.16% | 0 | n/a | 0 | - | - |
 | low_vol_long | main | 2026-12-09 | +1.03% | 0 | n/a | 0 | ARCC, ATO, BWIN, CMS, CZR, DUK, ENB, EVRG | - |
 | low_vol_long | small | 2026-12-09 | +0.37% | 0 | n/a | 0 | ARX, BBN, BIT, BTT, BTZ, NXP, QNBC, RNW | - |
+| margin_expansion_long | main | 2026-12-16 | +1.58% | 0 | n/a | 0 | - | - |
+| margin_expansion_long | small | 2026-12-16 | +1.66% | 0 | n/a | 0 | - | - |
 | momentum_acceleration_long | main | 2026-12-11 | +1.77% | 0 | n/a | 0 | - | - |
 | momentum_acceleration_long | small | 2026-12-11 | +1.39% | 0 | n/a | 0 | - | - |
-| month_end_losers_long | main | 2026-12-11 | -1.06% | 0 | n/a | 0 | AAOI, ACMR, APLD, ASST, BHF, BIRK, BKV, BLBD | - |
+| month_end_losers_long | main | 2026-12-11 | -1.06% | 0 | n/a | 0 | AAOI, ABSI, APLD, ASAN, ASST, BHF, BIRK, BKV | - |
 | month_end_losers_long | small | 2026-12-11 | -2.08% | 0 | n/a | 0 | BLSM, CYPH, DFH, GLSI, GRRR, HOV, IMNM, JILL | - |
 | net_net_long | main | 2026-12-15 | +4.24% | 0 | n/a | 0 | - | - |
 | net_net_long | small | 2026-12-15 | -2.59% | 0 | n/a | 0 | - | - |
@@ -204,12 +216,12 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | peer_surprise_long | small | 2026-12-15 | +0.91% | 0 | n/a | 0 | - | - |
 | piotroski_long | main | 2026-12-15 | +1.27% | 0 | n/a | 0 | - | - |
 | piotroski_long | small | 2026-12-15 | +1.16% | 0 | n/a | 0 | - | - |
-| post_exdiv_rebound_long | main | 2026-12-13 | -0.12% | 0 | n/a | 0 | EMN, PAGS, SGHC | - |
-| post_exdiv_rebound_long | small | 2026-12-13 | -0.44% | 0 | n/a | 0 | - | - |
+| post_exdiv_rebound_long | main | 2026-12-13 | -0.12% | 0 | n/a | 0 | EMN, PAGS, SGHC, ARCC, ARR, BBY, BCE, CNQ | - |
+| post_exdiv_rebound_long | small | 2026-12-13 | -0.44% | 0 | n/a | 0 | TSLX, VTS | - |
 | pr_pump_fade_short | main | 2026-12-12 | +2.51% | 0 | n/a | 0 | - | - |
 | pr_pump_fade_short | small | 2026-12-12 | +2.40% | 0 | n/a | 0 | - | - |
-| pre_holiday_long | main | 2026-12-10 | -0.29% | 30 | -1.75% | 5 | - | - |
-| pre_holiday_long | small | 2026-12-10 | -0.28% | 10 | -0.78% | 1 | - | - |
+| pre_holiday_long | main | 2026-12-10 | -0.29% | 30 | +0.78% | 21 | - | - |
+| pre_holiday_long | small | 2026-12-10 | -0.28% | 10 | -0.71% | 2 | - | - |
 | preannounce_drop_short | main | 2026-12-12 | -0.27% | 0 | n/a | 0 | - | - |
 | preannounce_drop_short | small | 2026-12-12 | -1.09% | 0 | n/a | 0 | - | - |
 | premarket_gap_fade_intraday_short | main | 2026-12-07 | +1.37% | 1 | +4.18% | 1 | - | - |
@@ -222,8 +234,8 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | quiet_catalyst_long | small | 2026-12-08 | +0.56% | 0 | n/a | 0 | - | - |
 | quiet_period_long | main | 2026-12-10 | -0.52% | 0 | n/a | 0 | - | - |
 | quiet_period_long | small | 2026-12-10 | -1.88% | 0 | n/a | 0 | VVVV, WWB, TXR | - |
-| rare_events_long_book | main | 2026-12-08 | +4.01% | 5 | -2.79% | 2 | - | - |
-| rare_events_long_book | small | 2026-12-11 | +4.01% | 0 | n/a | 0 | - | - |
+| rare_events_long_book | main | 2026-12-08 | +4.01% | 6 | +0.36% | 3 | - | - |
+| rare_events_long_book | small | 2026-12-11 | +4.01% | 1 | +3.20% | 1 | - | - |
 | rd_intensity_long | main | 2026-12-15 | +1.82% | 0 | n/a | 0 | - | - |
 | rd_intensity_long | small | 2026-12-15 | -2.62% | 0 | n/a | 0 | - | - |
 | registration_spike_short | main | 2026-12-08 | +10.31% | 0 | n/a | 0 | - | - |
@@ -252,45 +264,46 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | shelf_takedown_absorbed_long | main | 2026-12-10 | +0.62% | 0 | n/a | 0 | - | - |
 | shelf_takedown_absorbed_long | small | 2026-12-10 | -0.60% | 0 | n/a | 0 | - | - |
 | short_capitulation_long | main | 2026-12-08 | +1.31% | 0 | n/a | 0 | RH, XE, AI, PLAB, BIRK, QTWO, BLDR, CVI | - |
-| short_capitulation_long | small | 2026-12-08 | +0.16% | 0 | n/a | 0 | CHPT, DAKT, CRSR | - |
+| short_capitulation_long | small | 2026-12-08 | +0.16% | 0 | n/a | 0 | CHPT, DAKT, CRSR, FG | - |
 | short_into_rally_short | main | 2026-12-13 | +2.28% | 0 | n/a | 0 | - | - |
 | short_into_rally_short | small | 2026-12-13 | +0.29% | 0 | n/a | 0 | - | - |
 | short_ratio_low_long | main | 2026-12-06 | -0.14% | 0 | n/a | 0 | ASH, EZPW, FLYW, GL, HIW, KNTK, LIND, MWH | - |
 | short_ratio_low_long | small | 2026-12-06 | -0.24% | 0 | n/a | 0 | AEBI, AMTB, CAE, CENT, CLB, CLDT, CWBC, EROK | - |
-| si_breakout_long | main | 2026-12-07 | +0.65% | 0 | n/a | 0 | RYTM | - |
+| si_breakout_long | main | 2026-12-07 | +0.65% | 0 | n/a | 0 | RYTM, KOD, RLAY | - |
 | si_breakout_long | small | 2026-12-07 | -0.62% | 0 | n/a | 0 | MATW, VNDA, IRD | - |
 | si_cover_long | main | 2026-12-06 | -2.03% | 0 | n/a | 0 | - | - |
 | si_cover_long | small | 2026-12-06 | -0.23% | 0 | n/a | 0 | - | - |
-| smallcap_fade_short_book | main | 2026-12-05 | +0.03% | 4 | -9.67% | 1 | - | - |
-| smallcap_fade_short_book | small | 2026-12-05 | +5.96% | 4 | +8.68% | 3 | - | - |
+| smallcap_fade_short_book | main | 2026-12-05 | +0.03% | 4 | -8.25% | 1 | - | - |
+| smallcap_fade_short_book | small | 2026-12-05 | +5.96% | 4 | +8.58% | 3 | - | - |
 | smooth_momentum_long | main | 2026-12-10 | +1.56% | 0 | n/a | 0 | - | - |
 | smooth_momentum_long | small | 2026-12-10 | +1.89% | 0 | n/a | 0 | - | - |
+| sp500_addition_short | main | 2026-12-16 | -0.48% | 0 | n/a | 0 | - | - |
 | sp500_deletion_long | main | 2026-12-14 | +0.70% | 0 | n/a | 0 | - | - |
 | spike_raise_short | main | 2026-12-06 | +1.01% | 0 | n/a | 0 | - | - |
 | spike_raise_short | small | 2026-12-06 | +0.40% | 0 | n/a | 0 | - | - |
-| squeeze_short_live_rule | small | 2026-12-05 | +4.22% | 3 | +0.09% | 2 | - | - |
+| squeeze_short_live_rule | small | 2026-12-05 | +4.22% | 3 | -0.36% | 2 | - | - |
 | stock_deal_acquirer_short | main | 2026-12-08 | -1.38% | 0 | n/a | 0 | - | - |
 | stock_deal_acquirer_short | small | 2026-12-08 | -3.32% | 0 | n/a | 0 | - | - |
-| stocks_in_play_orb | main | 2026-12-05 | -0.67% | 22 | -1.16% | 4 | - | - |
+| stocks_in_play_orb | main | 2026-12-05 | -0.67% | 25 | -0.81% | 5 | - | - |
 | stocks_in_play_orb | small | 2026-12-05 | -0.87% | 2 | -1.98% | 0 | - | - |
 | strategy_switch_book | main | 2026-12-06 | +2.27% | 10 | +3.08% | 6 | - | - |
 | strategy_switch_book | small | 2026-12-06 | +2.27% | 10 | +3.08% | 6 | - | - |
-| strategy_switch_v10 | main | 2026-12-07 | +2.20% | 7 | +2.68% | 3 | - | - |
-| strategy_switch_v11 | main | 2026-12-07 | +2.31% | 13 | +0.58% | 6 | - | - |
-| strategy_switch_v11 | small | 2026-12-11 | +2.06% | 7 | +0.69% | 3 | - | - |
-| strategy_switch_v12 | main | 2026-12-08 | +2.34% | 11 | +3.57% | 7 | - | - |
-| strategy_switch_v12 | small | 2026-12-11 | +2.03% | 5 | +2.17% | 3 | - | - |
-| strategy_switch_v13 | main | 2026-12-08 | +2.35% | 9 | +4.64% | 6 | - | - |
-| strategy_switch_v13 | small | 2026-12-08 | +2.35% | 9 | +4.64% | 6 | - | - |
-| strategy_switch_v14 | main | 2026-12-08 | +1.26% | 9 | +4.64% | 6 | - | - |
-| strategy_switch_v14 | small | 2026-12-11 | +1.27% | 5 | +2.17% | 3 | - | - |
-| strategy_switch_v2 | main | 2026-12-06 | +2.28% | 9 | +3.79% | 6 | - | - |
-| strategy_switch_v2 | small | 2026-12-06 | +2.28% | 9 | +3.79% | 6 | - | - |
-| strategy_switch_v3 | main | 2026-12-06 | +2.73% | 11 | +1.49% | 7 | - | - |
-| strategy_switch_v3 | small | 2026-12-06 | +2.73% | 11 | +1.49% | 7 | - | - |
-| strategy_switch_v4 | main | 2026-12-06 | +1.83% | 11 | +0.46% | 6 | - | - |
-| strategy_switch_v4 | small | 2026-12-06 | +1.98% | 11 | +0.46% | 6 | - | - |
-| strategy_switch_v5 | main | 2026-12-06 | +2.32% | 10 | +1.16% | 4 | - | - |
+| strategy_switch_v10 | main | 2026-12-07 | +2.20% | 7 | +2.49% | 3 | - | - |
+| strategy_switch_v11 | main | 2026-12-07 | +2.31% | 12 | +3.42% | 7 | - | - |
+| strategy_switch_v11 | small | 2026-12-11 | +2.06% | 7 | +1.72% | 4 | - | - |
+| strategy_switch_v12 | main | 2026-12-08 | +2.34% | 12 | +4.77% | 8 | - | - |
+| strategy_switch_v12 | small | 2026-12-11 | +2.03% | 6 | +2.32% | 4 | - | - |
+| strategy_switch_v13 | main | 2026-12-08 | +2.35% | 9 | +4.93% | 6 | - | - |
+| strategy_switch_v13 | small | 2026-12-08 | +2.35% | 9 | +4.93% | 6 | - | - |
+| strategy_switch_v14 | main | 2026-12-08 | +1.26% | 9 | +4.93% | 6 | - | - |
+| strategy_switch_v14 | small | 2026-12-11 | +1.27% | 5 | +2.15% | 3 | - | - |
+| strategy_switch_v2 | main | 2026-12-06 | +2.28% | 9 | +3.58% | 6 | - | - |
+| strategy_switch_v2 | small | 2026-12-06 | +2.28% | 9 | +3.58% | 6 | - | - |
+| strategy_switch_v3 | main | 2026-12-06 | +2.73% | 11 | +1.31% | 7 | - | - |
+| strategy_switch_v3 | small | 2026-12-06 | +2.73% | 11 | +1.31% | 7 | - | - |
+| strategy_switch_v4 | main | 2026-12-06 | +1.83% | 11 | +0.73% | 6 | - | - |
+| strategy_switch_v4 | small | 2026-12-06 | +1.98% | 11 | +0.73% | 6 | - | - |
+| strategy_switch_v5 | main | 2026-12-06 | +2.32% | 10 | +0.89% | 4 | - | - |
 | strategy_switch_v6 | main | 2026-12-06 | +2.19% | 10 | +3.08% | 6 | - | - |
 | strategy_switch_v7 | main | 2026-12-06 | +2.39% | 10 | +3.08% | 6 | - | - |
 | strategy_switch_v8 | main | 2026-12-06 | +1.72% | 10 | +3.08% | 6 | - | - |
@@ -300,10 +313,10 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | tax_loss_rebound_long | main | 2026-12-05 | +0.52% | 0 | n/a | 0 | - | - |
 | tax_loss_rebound_long | small | 2026-12-05 | -0.05% | 0 | n/a | 0 | - | - |
 | tender_target_long | main | 2026-12-08 | -1.00% | 0 | n/a | 0 | - | - |
-| theme_laggard_long | main | 2026-12-06 | -0.78% | 0 | n/a | 0 | APLD, CORZ, GLXY, HUT, WULF, AAL, CPA, DAL | - |
-| theme_laggard_long | small | 2026-12-06 | -0.98% | 0 | n/a | 0 | AERO, WLFC | - |
-| turn_of_month_momentum_long | main | 2026-12-08 | +0.72% | 0 | n/a | 0 | AMLX, ANF, APPN, AVAH, BRBR, BRZE, BWIN, CDNA | - |
-| turn_of_month_momentum_long | small | 2026-12-08 | +0.82% | 0 | n/a | 0 | ARDT, BMBL, CARL, CBLL, CLMB, COAG, CRCT, DCTH | - |
+| theme_laggard_long | main | 2026-12-06 | -0.78% | 5 | -9.64% | 0 | AAL, CPA, DAL, GPGI, LTM, LUV, RCL, SKYW | - |
+| theme_laggard_long | small | 2026-12-06 | -0.98% | 0 | n/a | 0 | AERO, WLFC, TECX | - |
+| turn_of_month_momentum_long | main | 2026-12-08 | +0.72% | 0 | n/a | 0 | AMLX, AVAH, BRBR, BRZE, BWIN, FIGS, GCT, GDYN | - |
+| turn_of_month_momentum_long | small | 2026-12-08 | +0.82% | 0 | n/a | 0 | ARDT, BBNX, BMBL, CARL, CBLL, CLMB, COAG, CRCT | - |
 | up_streak_long | main | 2026-12-10 | -0.71% | 0 | n/a | 0 | - | - |
 | up_streak_long | small | 2026-12-10 | -1.42% | 0 | n/a | 0 | - | - |
 | upsized_ipo_long | main | 2026-12-09 | -2.35% | 0 | n/a | 0 | - | - |
@@ -316,3 +329,5 @@ Every idea the loop has tested, scored on data that arrived after it was tested.
 | washout_leaders_long | small | 2026-12-07 | +12.47% | 0 | n/a | 0 | - | - |
 | washout_long | main | 2026-12-04 | +0.24% | 0 | n/a | 0 | ALHC, AZTA, OSCR, UI, AMN, ERAS, NAMS, PBLS | - |
 | washout_long | small | 2026-12-04 | -1.45% | 0 | n/a | 0 | - | - |
+| zombie_short | main | 2026-12-16 | -1.65% | 0 | n/a | 0 | - | - |
+| zombie_short | small | 2026-12-16 | -3.16% | 0 | n/a | 0 | - | - |

@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 501 ideas and about 30,232 settings tested (339 ideas / 2627 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 505 ideas and about 30,244 settings tested (343 ideas / 2639 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -343,3 +343,7 @@ Project-wide count: 501 ideas and about 30,232 settings tested (339 ideas / 2627
 | debt_paydown_long | small | FAIL | 661 | +0.21% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
 | industry_relative_dip_long | main | FAIL | 3899 | -0.01% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
 | industry_relative_dip_long | small | FAIL | 1044 | -0.91% | - | nan | -0.58% | pass mark (+0.5%/trade net) |
+| sp500_addition_short | main | FAIL | 81 | -0.48% | - | nan | -0.01% | pass mark (+0.5%/trade net) |
+| sp500_addition_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| margin_expansion_long | main | FAIL | 926 | +1.58% | +0.92% | 0.05 | +0.01% | does not beat random stocks |
+| margin_expansion_long | small | FAIL | 389 | +1.66% | -0.13% | 0.06 | +0.23% | not steady across years |

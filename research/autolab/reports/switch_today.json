@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-16",
  "conditions": {
   "vix": "20-30",
   "spy_trend": "down",
@@ -76,14 +76,14 @@
    "near": null,
    "borrow_flat_per_year": 0.15,
    "on": true,
-   "expected_net": 0.0655,
+   "expected_net": 0.0623,
    "past_trades_in_these_conditions": 18,
-   "own_average": 0.0537,
+   "own_average": 0.0479,
    "confidence": {
-    "expected_net": 0.0655,
+    "expected_net": 0.0623,
     "past_trades": 18,
-    "spread": 0.2815,
-    "lower_bound": 0.0249,
+    "spread": 0.2798,
+    "lower_bound": 0.0219,
     "stake_expected_gain": 0.1,
     "stake_with_evidence_floor": 0.05,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -124,7 +124,9 @@
     "hold": 20,
     "stop": null
    },
-   "signals": [],
+   "signals": [
+    "WOR"
+   ],
    "near": [],
    "borrow_flat_per_year": 0.0,
    "on": true,
@@ -169,32 +171,6 @@
    }
   },
   {
-   "strategy": "crash_odds_short",
-   "tier": "small",
-   "side": "short",
-   "settings": {
-    "min_odds": 0.05,
-    "hold": 10,
-    "stop": null
-   },
-   "signals": null,
-   "near": null,
-   "borrow_flat_per_year": 0.5,
-   "on": true,
-   "expected_net": 0.0284,
-   "past_trades_in_these_conditions": 58,
-   "own_average": 0.0501,
-   "confidence": {
-    "expected_net": 0.0284,
-    "past_trades": 58,
-    "spread": 0.3155,
-    "lower_bound": -0.0052,
-    "stake_expected_gain": 0.071,
-    "stake_with_evidence_floor": 0.071,
-    "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
-   }
-  },
-  {
    "strategy": "ext_volume_gap_fade_short",
    "tier": "small",
    "side": "short",
@@ -220,6 +196,32 @@
     "lower_bound": -0.0079,
     "stake_expected_gain": 0.0688,
     "stake_with_evidence_floor": 0.05,
+    "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
+   }
+  },
+  {
+   "strategy": "crash_odds_short",
+   "tier": "small",
+   "side": "short",
+   "settings": {
+    "min_odds": 0.05,
+    "hold": 10,
+    "stop": null
+   },
+   "signals": null,
+   "near": null,
+   "borrow_flat_per_year": 0.5,
+   "on": true,
+   "expected_net": 0.0237,
+   "past_trades_in_these_conditions": 58,
+   "own_average": 0.0439,
+   "confidence": {
+    "expected_net": 0.0237,
+    "past_trades": 58,
+    "spread": 0.315,
+    "lower_bound": -0.0099,
+    "stake_expected_gain": 0.0592,
+    "stake_with_evidence_floor": 0.0592,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
    }
   },
@@ -315,7 +317,9 @@
     "stop": null
    },
    "signals": [],
-   "near": [],
+   "near": [
+    "AG"
+   ],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": 0.0032,
@@ -341,18 +345,16 @@
     "hold": 20,
     "stop": null
    },
-   "signals": [],
+   "signals": [
+    "ALKT",
+    "DFH"
+   ],
    "near": [
-    "CCS",
-    "CPS",
-    "DFH",
-    "FLNG",
-    "JILL",
-    "KRUS",
-    "PWP",
-    "ROCK",
-    "VRTS",
-    "XPEL"
+    "CTGO",
+    "GBX",
+    "GOOS",
+    "IE",
+    "LAND"
    ],
    "borrow_flat_per_year": 0.0,
    "on": false,
@@ -382,7 +384,7 @@
    "on": false,
    "expected_net": -0.0007,
    "past_trades_in_these_conditions": 419,
-   "own_average": 0.0103,
+   "own_average": 0.0102,
    "confidence": {
     "expected_net": -0.0007,
     "past_trades": 419,
@@ -431,8 +433,12 @@
     "hold": 20,
     "stop": 0.1
    },
-   "signals": [],
-   "near": [],
+   "signals": [
+    "JBL"
+   ],
+   "near": [
+    "EXK"
+   ],
    "borrow_flat_per_year": 0.0,
    "on": false,
    "expected_net": -0.0029,
@@ -464,7 +470,7 @@
    "on": false,
    "expected_net": -0.0054,
    "past_trades_in_these_conditions": 78,
-   "own_average": 0.0114,
+   "own_average": 0.0115,
    "confidence": {
     "expected_net": -0.0054,
     "past_trades": 78,
@@ -516,13 +522,13 @@
    "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
-   "expected_net": -0.0084,
+   "expected_net": -0.0085,
    "past_trades_in_these_conditions": 58,
-   "own_average": 0.0052,
+   "own_average": 0.0051,
    "confidence": {
-    "expected_net": -0.0084,
+    "expected_net": -0.0085,
     "past_trades": 58,
-    "spread": 0.2573,
+    "spread": 0.2572,
     "lower_bound": -0.0359,
     "stake_expected_gain": 0.025,
     "stake_with_evidence_floor": 0.025,
@@ -539,9 +545,7 @@
     "hold": 5,
     "stop": null
    },
-   "signals": [
-    "BYND"
-   ],
+   "signals": [],
    "near": [],
    "borrow_flat_per_year": 0.3,
    "on": false,
@@ -571,14 +575,14 @@
    "near": [],
    "borrow_flat_per_year": 0.2,
    "on": false,
-   "expected_net": -0.0249,
+   "expected_net": -0.0246,
    "past_trades_in_these_conditions": 100,
-   "own_average": 0.0139,
+   "own_average": 0.0152,
    "confidence": {
-    "expected_net": -0.0249,
+    "expected_net": -0.0246,
     "past_trades": 100,
-    "spread": 0.2899,
-    "lower_bound": -0.0503,
+    "spread": 0.2867,
+    "lower_bound": -0.0497,
     "stake_expected_gain": 0.025,
     "stake_with_evidence_floor": 0.025,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -665,7 +669,7 @@
   "note": "odds from the research loop's refit of the movers crash model; the movers lab's own refit can pick differently"
  },
  "ext_signals": {
-  "entry_date": "2026-12-14",
+  "entry_date": "2026-12-15",
   "rule": "before the open check; ext_ratio >= ext and pm_gap >= gap at the switch table settings, tier from the previous close",
   "small": [],
   "main": [],
