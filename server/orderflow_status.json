@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T20:45:46.839373+00:00",
+ "time": "2026-12-17T20:55:50.418705+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -22,9 +22,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "TRIB"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 2830.9,
+ "l1_rows_per_min": 4057.8,
  "watching": {
   "ACET": [
    "gap +14% pm $0.0m",
@@ -71,7 +73,7 @@
   ],
   "DLHC": [
    "news mover 25% #42994",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "ELRY": [
    "gap +11% pm $0.0m",
@@ -87,7 +89,7 @@
   "EUDA": [
    "news mover 25% #42849",
    "crawler watchlist #12",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "FGC": [
    "news buyback #40863",
@@ -98,7 +100,7 @@
   ],
   "HCAI": [
    "news news #40198",
-   "scanner TOP_PERC_LOSE #23"
+   "scanner TOP_PERC_LOSE #21"
   ],
   "HIND": [
    "news other news #41809",
@@ -121,8 +123,7 @@
    "switcher near close"
   ],
   "LICN": [
-   "news earnings #42223",
-   "scanner TOP_PERC_LOSE #10"
+   "news earnings #42223"
   ],
   "MDCX": [
    "news clinical-trial #41592"
@@ -131,7 +132,7 @@
    "gap +15% pm $0.4m",
    "news 8-K 1.01 #41141",
    "crawler watchlist #4",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "MLGO": [
    "gap +17% pm $0.6m",
@@ -139,7 +140,7 @@
    "scanner TOP_PERC_GAIN #4"
   ],
   "MLKN": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "MRNA": [
    "gap +22% pm $1550.2m",
@@ -154,8 +155,7 @@
   ],
   "NCT": [
    "news mover 25% #43405",
-   "crawler watchlist #18",
-   "scanner TOP_PERC_GAIN #24"
+   "crawler watchlist #18"
   ],
   "NSRX": [
    "gap +15% pm $0.0m"
@@ -164,7 +164,7 @@
    "gap +41% pm $17.6m",
    "news mover 25% #42585",
    "crawler watchlist #2",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "PMN": [
    "news mover 25% #43172",
@@ -209,11 +209,11 @@
   "TMCR": [
    "gap +11% pm $0.0m",
    "news mover 10% #42819",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "UPB": [
    "news clinical-trial #41220",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "VBIO": [
    "news other news #41902",
@@ -226,7 +226,7 @@
   ],
   "WOLF": [
    "news 8-K 1.01 #42503",
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "WOR": [
    "switcher gap_hold_long buy"
@@ -238,7 +238,7 @@
   "XPON": [
    "gap +25% pm $8.6m",
    "news delayed-reaction #40862",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #8"
   ]
  },
  "hot_log": [
@@ -485,7 +485,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 704,
+  "minutes": 714,
   "missing": 0,
   "gaps": []
  },
@@ -504,19 +504,13 @@
   ]
  },
  "rows": {
-  "l1": 1174212,
-  "trades": 686674,
-  "quotes": 384920,
-  "depth": 2334549,
-  "events": 2527
+  "l1": 1205850,
+  "trades": 706556,
+  "quotes": 394666,
+  "depth": 2398968,
+  "events": 2540
  },
  "errors": [
-  {
-   "t": 1797533199,
-   "code": 101,
-   "symbol": "ELRY",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797533236,
    "code": 2152,
@@ -570,6 +564,12 @@
    "code": 2152,
    "symbol": "VBIO",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797540401,
+   "code": 101,
+   "symbol": "TRIB",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
