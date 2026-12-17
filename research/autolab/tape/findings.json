@@ -5,10 +5,10 @@
    "id": "T001",
    "title": "A burst of very fast trading is usually followed by a dip over the next 5-15 minutes",
    "status": "lead",
-   "effect": "4 of 5 days: lower prices after a burst of fast trading (5-min corr -0.07, t -2.5); Tuesday the strongest day yet",
+   "effect": "5 of 6 days: lower prices after a burst of fast trading (5-min corr -0.06, t -2.8)",
    "source": "live",
    "scope": "l2",
-   "note": "Getting firmer as days are added."
+   "note": "Now repeating on most days."
   },
   {
    "id": "T002",
@@ -50,7 +50,7 @@
    "id": "T006",
    "title": "Lots of big block trades are followed by slightly lower prices",
    "status": "lead",
-   "effect": "4 of 5 days: lower prices after heavy block prints (15-min corr -0.05, t -2.0)",
+   "effect": "5 of 6 days: lower prices after heavy block prints (5-min corr -0.04, t -2.6)",
    "source": "live",
    "scope": "l2",
    "note": "Weak; testable on the history backfill."
@@ -103,7 +103,7 @@
    "id": "T012",
    "title": "After the spread widens, price has tended to bounce back (paid for supplying liquidity)",
    "status": "lead",
-   "effect": "wider spread -> price higher 15 min later: corr +0.05 (L1, t 4.3) and +0.08 (L2, t 4.1), 5 of 5 days",
+   "effect": "wider spread -> price higher 15 min later: corr +0.04 (L1, t 4.4) and +0.07 (L2, t 3.9), 6 of 6 days",
    "source": "live",
    "scope": "l1",
    "note": "Repeats day after day. Paying it needs patient limit orders."
@@ -112,7 +112,7 @@
    "id": "T013",
    "title": "On stocks gapping before the open, early buying pressure fades within minutes",
    "status": "lead",
-   "effect": "buying pressure fades over 15 min: corr -0.03 (t -1.8), 4 of 5 days (Tuesday opposite); gap names -0.10 at 5 min",
+   "effect": "buying pressure fades over 15 min: corr -0.03 (t -2.5), 5 of 6 days; gap names -0.15 at 5 min (strongest yet)",
    "source": "live",
    "scope": "l1",
    "note": "Weaker on 15 Dec."
@@ -139,16 +139,16 @@
    "id": "T015",
    "title": "When the order book agrees with an hourly chart pattern, the pattern tends to fail",
    "status": "lead",
-   "effect": "392 hourly triggers: book agreed with the pattern -> next hour -1.9%; disagreed -> +0.7%",
+   "effect": "485 hourly triggers: book agreed with the pattern -> next hour -0.8%; disagreed -> +0.1% (gap shrinking)",
    "source": "live",
    "scope": "triggers",
-   "note": "Pre-stated test; needs 30+ sessions."
+   "note": "Contrarian effect fading as days are added."
   },
   {
    "id": "T016",
    "title": "When the deeper order book (5 levels) leans to buyers, price ticks up in the next minute",
    "status": "lead",
-   "effect": "rank corr +0.03 (t 3.6) on 56 Level 2 stock-days, same direction on 5 of 5 days",
+   "effect": "rank corr +0.03 (t 3.8) on 72 Level 2 stock-days, same direction on 6 of 6 days",
    "source": "live",
    "scope": "l2",
    "note": "As a filter on quote-imbalance quick trades it did not help (16 Dec test). Stays a timing lead only."
