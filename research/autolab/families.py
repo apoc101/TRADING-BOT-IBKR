@@ -2307,6 +2307,41 @@ def s_dividend_capture(mkt, tier, rate):
     return sig & tier_mask(mkt, tier)
 
 
+def s_sp500_candidate(mkt, tier, k):
+    """First session of February, May, August and November (about a month before each quarterly S&P 500 change is
+    announced): buy the k biggest stocks by market value that are not in the index and meet its profit test (latest
+    annual and latest quarterly net income both positive; quarterly filers only, so foreign 20-F filers drop out).
+    The committee draws additions from this list, and index funds must buy them."""
+    import refdata
+    sp = refdata.sp500(mkt)
+    ni_a = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    ni_q = refdata.fact(mkt, "NetIncomeLoss", period="q")
+    mc = _mcap(mkt)
+    score = np.where(~sp & (np.nan_to_num(ni_a) > 0) & (np.nan_to_num(ni_q) > 0) & (mc > 0), mc, np.nan)
+    firsts = _month_firsts(mkt)
+    rows = firsts[np.isin(mkt.dates[firsts].month, (2, 5, 8, 11))]
+    return _top_k(score, rows, tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_dividend_raise(mkt, tier, k):
+    """Each month's first session: among profitable companies whose annual dividends paid are 10%+ above the figure
+    known a year earlier and take 60% or less of annual net income, buy the k with the biggest increase (a raise the
+    company can afford signals management's confidence in future earnings; Lintner 1956, Benartzi, Michaely and
+    Thaler 1997 on dividend changes)."""
+    def f():
+        import refdata
+        dv = refdata.fact(mkt, "PaymentsOfDividends", period="a")
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        prev = _year_ago(dv)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            g = dv / prev - 1
+            pay = dv / ni
+        ok = (prev > 0) & (dv > 0) & (ni > 0) & (pay <= 0.6) & (g >= 0.10) & (g <= 2.0)
+        return np.where(ok, g, np.nan).astype("float32")
+    score = _memo(mkt, "dividend_raise", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3925,6 +3960,20 @@ FAMILIES = [
            "Long-only.",
            1, {"rate": [0.6, 0.8], "hold": [3, 5], "stop": [None]},
            s_dividend_capture, ("rate",), added="2026-12-17"),
+    Family("sp500_candidate_long", "New data (S&P 500 membership history, SEC shares and net income). About a month "
+           "before each quarterly index change, buy the 10 or 20 biggest profitable stocks not yet in the S&P 500; hold "
+           "30 or 45 days. Reason: additions are drawn from this short list and index funds must buy them. Different "
+           "from the failed addition short and deletion long (those trade after the change). Membership list ends "
+           "18 Aug 2026. Long-only.",
+           1, {"k": [10, 20], "hold": [30, 45], "stop": [None]},
+           s_sp500_candidate, ("k",), added="2026-12-17"),
+    Family("dividend_raise_long", "New data (SEC XBRL dividends paid and net income). Each month buy the 20 or 40 "
+           "profitable stocks with the biggest affordable dividend increase (annual dividends up 10%+ on a year "
+           "earlier, payout 60% or less of profit); hold 20 or 40 days. Reason: a raise the company can afford signals "
+           "confidence in earnings. Different from the failed initiation, dividend-month, capture and payout-yield "
+           "tests (this is the change in the dividend). Long-only.",
+           1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_dividend_raise, ("k",), added="2026-12-17"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "

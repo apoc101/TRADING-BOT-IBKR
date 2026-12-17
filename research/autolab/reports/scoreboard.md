@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 513 ideas and about 30,312 settings tested (351 ideas / 2707 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 517 ideas and about 30,414 settings tested (355 ideas / 2809 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -355,3 +355,7 @@ Project-wide count: 513 ideas and about 30,312 settings tested (351 ideas / 2707
 | growth_dip_long | small | FAIL | 393 | -0.76% | - | nan | -0.24% | pass mark (+0.5%/trade net) |
 | dividend_capture_long | main | FAIL | 12392 | -0.14% | - | nan | -0.08% | pass mark (+0.5%/trade net) |
 | dividend_capture_long | small | FAIL | 1244 | -0.28% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
+| sp500_candidate_long | main | FAIL | 400 | +1.18% | +0.75% | 0.02 | +0.07% | not steady across years |
+| sp500_candidate_long | small | FAIL | 320 | +1.49% | +1.08% | 0.01 | +0.05% | not steady across years |
+| dividend_raise_long | main | FAIL | 1237 | +1.82% | +0.92% | 0.09 | +0.17% | does not beat random stocks of the same volatility and liquidity |
+| dividend_raise_long | small | FAIL | 1013 | +0.74% | -0.07% | 0.02 | +0.02% | not steady across years |
