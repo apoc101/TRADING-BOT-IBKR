@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T00:45:03.752347+00:00",
+ "time": "2026-12-17T00:55:07.560145+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -26,14 +26,14 @@
   "CSAI"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 523.2,
+ "l1_rows_per_min": 464.1,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
    "scanner TOP_PERC_LOSE #14"
   ],
   "ACN": [
-   "news merger-acquisition #35883"
+   "news news #39028"
   ],
   "AGXI": [
    "news other news #36848",
@@ -493,7 +493,7 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 944,
+  "minutes": 954,
   "missing": 0,
   "gaps": []
  },
@@ -512,19 +512,13 @@
   ]
  },
  "rows": {
-  "l1": 1570335,
-  "trades": 557112,
-  "quotes": 363696,
-  "depth": 1541581,
-  "events": 3212
+  "l1": 1575330,
+  "trades": 557543,
+  "quotes": 364127,
+  "depth": 1543339,
+  "events": 3233
  },
  "errors": [
-  {
-   "t": 1797462997,
-   "code": 101,
-   "symbol": "CSAI",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797463898,
    "code": 101,
@@ -578,6 +572,12 @@
    "code": 2152,
    "symbol": "ANNX",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797468401,
+   "code": 101,
+   "symbol": "CSAI",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
