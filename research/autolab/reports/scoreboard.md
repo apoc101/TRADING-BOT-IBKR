@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 517 ideas and about 30,414 settings tested (355 ideas / 2809 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 523 ideas and about 30,438 settings tested (361 ideas / 2833 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -359,3 +359,9 @@ Project-wide count: 517 ideas and about 30,414 settings tested (355 ideas / 2809
 | sp500_candidate_long | small | FAIL | 320 | +1.49% | +1.08% | 0.01 | +0.05% | not steady across years |
 | dividend_raise_long | main | FAIL | 1237 | +1.82% | +0.92% | 0.09 | +0.17% | does not beat random stocks of the same volatility and liquidity |
 | dividend_raise_long | small | FAIL | 1013 | +0.74% | -0.07% | 0.02 | +0.02% | not steady across years |
+| book_to_market_long | main | FAIL | 787 | +2.93% | +1.22% | 0.05 | +0.15% | could be luck (deflated Sharpe) |
+| book_to_market_long | small | FAIL | 1387 | +1.46% | +0.16% | 0.02 | +0.14% | could be luck (deflated Sharpe) |
+| eps_streak_long | main | FAIL | 604 | +1.60% | +1.19% | 0.01 | +0.06% | does not beat random stocks |
+| eps_streak_long | small | FAIL | 418 | -0.26% | - | nan | -0.05% | pass mark (+0.5%/trade net) |
+| eps_streak_break_short | main | FAIL | 467 | -2.83% | - | nan | -0.34% | pass mark (+0.5%/trade net) |
+| eps_streak_break_short | small | FAIL | 194 | -3.39% | - | nan | -0.55% | pass mark (+0.5%/trade net) |
