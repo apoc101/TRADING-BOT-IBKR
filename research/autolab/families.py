@@ -2263,6 +2263,50 @@ def s_cash_rich_low(mkt, tier, cover):
     return first & (np.nan_to_num(cov) >= cover) & (np.nan_to_num(ni) > 0) & tier_mask(mkt, tier)
 
 
+def s_growth_dip(mkt, tier, k):
+    """Each month's first session: among stocks whose latest quarterly revenue is 30%+ above the quarter known a year
+    earlier, with positive quarterly gross profit, that close 40%+ under their 1-year high, buy the k fastest growers
+    (growth at a discount: the price fall is often a re-rating of the whole group, while the business keeps growing)."""
+    def f():
+        import refdata
+        rev = refdata.fact(mkt, "revenue", period="q")
+        gp = refdata.fact(mkt, "GrossProfit", period="q")
+        prev = _year_ago(rev)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            g = np.where((prev > 0) & (rev > 0) & (np.nan_to_num(gp) > 0), rev / prev - 1, np.nan)
+        return g.astype("float32")
+    g = _memo(mkt, "rev_growth_gp", f).astype("float64")
+    c = mkt.df["close"]
+    dd = (c / c.rolling(252, min_periods=200).max() - 1).to_numpy("float64")
+    score = np.where((g >= 0.3) & (g < 20) & (dd <= -0.4), g, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_dividend_capture(mkt, tier, rate):
+    """Two sessions before an ex-dividend date (ex-dates are announced weeks ahead), flag stocks with 4+ earlier
+    ex-dates whose raw price got back to the pre-ex close within 5 sessions at least `rate` of the time; the trade buys
+    the next open (the last day with the dividend) and holds through the ex-date (dividend capture, filtered to names
+    whose price has made up the dividend before)."""
+    d = _div_steps(mkt)
+    rc = mkt.rc
+    sig = np.zeros(d.shape, bool)
+    for j in np.flatnonzero(d.sum(axis=0) >= 5):
+        ev = np.flatnonzero(d[:, j])
+        rec = []
+        for t in ev:
+            w = rc[t:t + 5, j]
+            base = rc[t - 1, j] if t >= 1 else np.nan
+            rec.append(bool(np.isfinite(base) and np.isfinite(w).any() and np.nanmax(w) >= base))
+        for i, t in enumerate(ev):
+            st = t - 2
+            if st < 0:
+                continue
+            past = [r for te, r in zip(ev[:i], rec[:i]) if te + 5 <= st]
+            if len(past) >= 4 and np.mean(past) >= rate:
+                sig[st, j] = True
+    return sig & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3866,6 +3910,21 @@ FAMILIES = [
            "Long-only.",
            1, {"cover": [0.3, 0.5], "hold": [20, 40], "stop": [None]},
            s_cash_rich_low, ("cover",), added="2026-12-17"),
+    Family("growth_dip_long", "New data (SEC XBRL quarterly revenue and gross profit). Each month buy the 10 or 20 "
+           "stocks with the fastest revenue growth (30%+ vs a year earlier, gross profit positive) among those 40%+ "
+           "below their 1-year high; hold 20 or 40 days. Reason: growth stocks get sold as a group in de-ratings while "
+           "the business keeps growing. Different from the failed revenue-surprise (no price fall needed) and cash-rich "
+           "low (cash cover, fresh low) tests. Long-only.",
+           1, {"k": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_growth_dip, ("k",), added="2026-12-17"),
+    Family("dividend_capture_long", "Backlog B075 (James 7 Dec, Alphanume Strategy Lab). Buy the open of the last "
+           "day before an ex-dividend date in stocks whose price recovered the dividend within 5 sessions at 60% or "
+           "80%+ of their 4+ earlier ex-dates; hold 3 or 5 days (prices adjusted for the dividend, so the payout counts). "
+           "Reason: names that reliably make up the ex-date drop pay the dividend nearly free. Different from the failed "
+           "dividend-month (weeks before, no recovery filter) and post-ex rebound tests. Ignores US withholding tax. "
+           "Long-only.",
+           1, {"rate": [0.6, 0.8], "hold": [3, 5], "stop": [None]},
+           s_dividend_capture, ("rate",), added="2026-12-17"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
