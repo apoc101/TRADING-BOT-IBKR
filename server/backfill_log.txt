@@ -2,21 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-16T06:19:36+00:00 vps-23119a33 systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York)...
-2026-12-16T06:19:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:19:37,086 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-16T06:19:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:19:37,086 INFO Disconnecting
-2026-12-16T06:19:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:19:37,086 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-16T06:19:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:19:37,086 ERROR Make sure API port on TWS/IBG is open
-2026-12-16T06:19:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:19:37,086 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-16T06:20:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:37,088 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-16T06:20:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:37,090 INFO Connected
-2026-12-16T06:20:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:37,110 INFO Logged on to server version 228
-2026-12-16T06:20:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:37,153 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-2026-12-16T06:20:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:37,153 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
-2026-12-16T06:20:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:37,154 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
-2026-12-16T06:20:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:37,154 INFO API connection ready
-2026-12-16T06:20:37+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:37,378 INFO Synchronization complete
-2026-12-16T06:20:40+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:40,718 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
 2026-12-16T06:20:40+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:40,923 ERROR Error 162, reqId 4: Historical Market Data Service error message:HMDS query returned no data: STM@SMART Trades, contract: Stock(conId=12460, symbol='STM', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='STM', tradingClass='STM')
 2026-12-16T06:20:51+00:00 vps-23119a33 python[171980]: 2026-12-16 06:20:51,541 ERROR Error 162, reqId 5: Historical Market Data Service error message:HMDS query returned no data: STM@SMART Bid, contract: Stock(conId=12460, symbol='STM', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='STM', tradingClass='STM')
 2026-12-16T06:21:03+00:00 vps-23119a33 python[171980]: 2026-12-16 06:21:03,617 ERROR Error 162, reqId 7: Historical Market Data Service error message:HMDS query returned no data: CMCT@SMART Trades, contract: Stock(conId=874768797, symbol='CMCT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CMCT', tradingClass='SCM')
@@ -82,3 +67,18 @@ ActiveState=activating
 2026-12-17T01:45:13+00:00 vps-23119a33 python[216609]: 2026-12-17 01:45:13,114 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
 2026-12-17T01:45:13+00:00 vps-23119a33 python[216609]: 2026-12-17 01:45:13,115 INFO API connection ready
 2026-12-17T01:45:13+00:00 vps-23119a33 python[216609]: 2026-12-17 01:45:13,328 INFO Synchronization complete
+2026-12-17T04:50:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:50:00,217 ERROR Peer closed connection.
+2026-12-17T04:50:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:50:00,220 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-17T04:50:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:50:00,220 INFO Disconnecting
+2026-12-17T04:50:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:50:00,220 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-17T04:50:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:50:00,220 ERROR Make sure API port on TWS/IBG is open
+2026-12-17T04:50:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:50:00,220 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-17T04:51:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:00,221 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-17T04:51:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:00,223 INFO Connected
+2026-12-17T04:51:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:00,228 INFO Logged on to server version 228
+2026-12-17T04:51:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:00,271 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
+2026-12-17T04:51:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:00,271 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
+2026-12-17T04:51:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:00,271 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+2026-12-17T04:51:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:00,272 INFO API connection ready
+2026-12-17T04:51:00+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:00,492 INFO Synchronization complete
+2026-12-17T04:51:03+00:00 vps-23119a33 python[216609]: 2026-12-17 04:51:03,131 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
