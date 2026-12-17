@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 355,
-  "loop_variants": 2809
+  "loop_ideas": 361,
+  "loop_variants": 2833
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,36 +21,52 @@
  },
  "round": [
   {
-   "family": "sp500_candidate_long",
+   "family": "book_to_market_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 400,
-   "oos_net": 0.011761502291034334,
-   "failed_at": "not steady across years"
+   "oos_trades": 787,
+   "oos_net": 0.029254623557317894,
+   "failed_at": "could be luck (deflated Sharpe)"
   },
   {
-   "family": "sp500_candidate_long",
+   "family": "book_to_market_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 320,
-   "oos_net": 0.014924250166051065,
-   "failed_at": "not steady across years"
+   "oos_trades": 1387,
+   "oos_net": 0.014610156761139298,
+   "failed_at": "could be luck (deflated Sharpe)"
   },
   {
-   "family": "dividend_raise_long",
+   "family": "eps_streak_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1237,
-   "oos_net": 0.01817847996953429,
-   "failed_at": "does not beat random stocks of the same volatility and liquidity"
+   "oos_trades": 604,
+   "oos_net": 0.01603135913732941,
+   "failed_at": "does not beat random stocks"
   },
   {
-   "family": "dividend_raise_long",
+   "family": "eps_streak_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1013,
-   "oos_net": 0.00738295414886067,
-   "failed_at": "not steady across years"
+   "oos_trades": 418,
+   "oos_net": -0.00264693415149402,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "eps_streak_break_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 467,
+   "oos_net": -0.02832726202554486,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "eps_streak_break_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 194,
+   "oos_net": -0.033896689109718436,
+   "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
  "proposals": [
