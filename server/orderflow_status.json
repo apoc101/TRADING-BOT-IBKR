@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T22:07:20.617899+00:00",
+ "time": "2026-12-17T22:17:23.978018+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -26,7 +26,7 @@
   "ROCK"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 533.1,
+ "l1_rows_per_min": 373.0,
  "watching": {
   "ACET": [
    "gap +14% pm $0.0m",
@@ -490,7 +490,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 786,
+  "minutes": 796,
   "missing": 0,
   "gaps": []
  },
@@ -509,19 +509,13 @@
   ]
  },
  "rows": {
-  "l1": 1288700,
-  "trades": 783353,
-  "quotes": 429115,
-  "depth": 2616078,
-  "events": 3011
+  "l1": 1293107,
+  "trades": 786093,
+  "quotes": 430395,
+  "depth": 2622621,
+  "events": 3033
  },
  "errors": [
-  {
-   "t": 1797535942,
-   "code": 2152,
-   "symbol": "XHG",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797536802,
    "code": 101,
@@ -574,6 +568,12 @@
    "t": 1797544004,
    "code": 101,
    "symbol": "EML",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797545797,
+   "code": 101,
+   "symbol": "ROCK",
    "msg": "Max number of tickers has been reached"
   }
  ]
