@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-17T20:47:30.639173+00:00",
+ "generated_at": "2026-12-17T20:54:55.863829+00:00",
  "log_day": "2026-12-17",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-17T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-17T15:47:18-05:00",
+  "last_pass_at": "2026-12-17T15:54:51-05:00",
   "last_bar": 24,
   "last_error": null,
   "runs": [
+   {
+    "id": 50155297049,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-17T20:54:12Z",
+    "updated_at": "2026-12-17T20:54:17Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50155297049"
+   },
    {
     "id": 50153836450,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-17T20:46:35Z",
-    "updated_at": "2026-12-17T20:46:45Z",
+    "updated_at": "2026-12-17T20:47:38Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50153836450"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-17T16:46:35Z",
     "updated_at": "2026-12-17T16:47:25Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50105200113"
-   },
-   {
-    "id": 50101990200,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-17T16:31:35Z",
-    "updated_at": "2026-12-17T16:32:23Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50101990200"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-17T15:47:00-05:00",
+  "as_of": "2026-12-17T15:54:00-05:00",
   "min_score": 70,
   "stocks": 490,
   "live_qualifying": 30,
@@ -3833,8 +3833,8 @@
     "lv": 1.03,
     "st": "w",
     "t": false,
-    "n": 1,
-    "nl": "news",
+    "n": 2,
+    "nl": "news; insider sell",
     "op": null,
     "tr": null
    },
@@ -6494,7 +6494,7 @@
     "lv": -0.22,
     "st": "w",
     "t": false,
-    "n": 8,
+    "n": 9,
     "nl": "insider sell; news; legal",
     "op": null,
     "tr": null
@@ -8674,6 +8674,10 @@
    {
     "at": "2026-12-17T15:47:18-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-17T15:54:51-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8814,6 +8818,11 @@
    },
    {
     "at": "2026-12-17T15:47:18-05:00",
+    "bar": 24,
+    "open": 0
+   },
+   {
+    "at": "2026-12-17T15:54:51-05:00",
     "bar": 24,
     "open": 0
    }
@@ -8979,7 +8988,7 @@
   },
   {
    "date": "2026-12-17",
-   "passes": 28,
+   "passes": 29,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -21047,11 +21056,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-17T20:47:29+00:00",
+  "checked_at": "2026-12-17T20:54:54+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 28,
+  "passes_today": 29,
   "open_trades": 2,
   "halt": {
    "halted": false
@@ -23145,8 +23154,8 @@
     "open_pct": 4.6,
     "sessions_held": 18,
     "sessions_left": 2,
-    "now": 9.615,
-    "now_pct": 7.79,
+    "now": 9.6,
+    "now_pct": 7.62,
     "n": 1,
     "nl": "news"
    },
@@ -23170,8 +23179,8 @@
     "open_pct": -15.64,
     "sessions_held": 8,
     "sessions_left": 2,
-    "now": 16.99,
-    "now_pct": -35.59,
+    "now": 16.575,
+    "now_pct": -32.28,
     "n": 8,
     "nl": "sec-8k, listing notice, 8-K 8.01, news, mover 10%, mover 25%",
     "nw": "listing notice"
@@ -23196,8 +23205,8 @@
     "open_pct": 21.19,
     "sessions_held": 18,
     "sessions_left": 2,
-    "now": 15.595,
-    "now_pct": 28.83,
+    "now": 15.58,
+    "now_pct": 28.71,
     "n": 6,
     "nl": "dividend, sec-6k, news, other news"
    },
@@ -23221,8 +23230,8 @@
     "open_pct": 15.88,
     "sessions_held": 18,
     "sessions_left": 2,
-    "now": 21.585,
-    "now_pct": 22.43
+    "now": 21.58,
+    "now_pct": 22.4
    },
    {
     "symbol": "SLGL",
@@ -23269,8 +23278,8 @@
     "open_pct": -6.95,
     "sessions_held": 38,
     "sessions_left": 2,
-    "now": 169.26,
-    "now_pct": -8.09,
+    "now": 169.505,
+    "now_pct": -7.95,
     "n": 1,
     "nl": "news"
    },
@@ -23294,8 +23303,8 @@
     "open_pct": -2.25,
     "sessions_held": 17,
     "sessions_left": 3,
-    "now": 11.585,
-    "now_pct": 0.3,
+    "now": 11.455,
+    "now_pct": -0.82,
     "n": 4,
     "nl": "news, sec-6k"
    },
@@ -23342,10 +23351,10 @@
     "open_pct": -3.09,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 7.8,
-    "now_pct": -41.82,
+    "now": 7.77,
+    "now_pct": -41.27,
     "flag": "large move since the last close; check for a split before trusting the live result",
-    "pnl10_gbp": -62.26,
+    "pnl10_gbp": -61.44,
     "n": 16,
     "nl": "legal, news, mover 10%, mover 25%, dividend, other news"
    },
@@ -23369,8 +23378,8 @@
     "open_pct": -21.45,
     "sessions_held": 32,
     "sessions_left": 8,
-    "now": 56.97,
-    "now_pct": -22.8,
+    "now": 57.725,
+    "now_pct": -21.78,
     "n": 3,
     "nl": "sec-8k, 8-K 5.07, news"
    },
@@ -23394,8 +23403,8 @@
     "open_pct": -5.25,
     "sessions_held": 32,
     "sessions_left": 8,
-    "now": 28.54,
-    "now_pct": -5.21,
+    "now": 28.625,
+    "now_pct": -4.93,
     "n": 2,
     "nl": "news"
    },
@@ -23419,8 +23428,8 @@
     "open_pct": -3.1,
     "sessions_held": 32,
     "sessions_left": 8,
-    "now": 11.56,
-    "now_pct": -3.1
+    "now": 11.555,
+    "now_pct": -3.14
    },
    {
     "symbol": "SMMT",
@@ -23442,8 +23451,8 @@
     "open_pct": 13.11,
     "sessions_held": 12,
     "sessions_left": 8,
-    "now": 23.565,
-    "now_pct": 17.88,
+    "now": 23.425,
+    "now_pct": 17.18,
     "n": 1,
     "nl": "news"
    },
@@ -23467,8 +23476,8 @@
     "open_pct": -3.69,
     "sessions_held": 30,
     "sessions_left": 10,
-    "now": 151.975,
-    "now_pct": -1.73
+    "now": 151.77,
+    "now_pct": -1.86
    },
    {
     "symbol": "DEO",
@@ -23490,8 +23499,8 @@
     "open_pct": 0.94,
     "sessions_held": 28,
     "sessions_left": 12,
-    "now": 98.2,
-    "now_pct": 0.01,
+    "now": 98.22,
+    "now_pct": 0.03,
     "n": 2,
     "nl": "news"
    },
@@ -23516,11 +23525,11 @@
     "sessions_held": 6,
     "sessions_left": 14,
     "acct_pct": -7.28,
-    "now": 66.83,
-    "now_pct": -5.54,
-    "acct_now_pct": -5.54,
-    "pnl_gbp": -2.77,
-    "pnl10_gbp": -2.77,
+    "now": 66.62,
+    "now_pct": -5.84,
+    "acct_now_pct": -5.84,
+    "pnl_gbp": -2.92,
+    "pnl10_gbp": -2.92,
     "n": 2,
     "nl": "insider sell, news"
    },
@@ -23545,11 +23554,11 @@
     "sessions_held": 6,
     "sessions_left": 14,
     "acct_pct": -10.7,
-    "now": 14.125,
-    "now_pct": -5.58,
-    "acct_now_pct": -5.58,
-    "pnl_gbp": -2.79,
-    "pnl10_gbp": -2.79,
+    "now": 14.065,
+    "now_pct": -5.98,
+    "acct_now_pct": -5.98,
+    "pnl_gbp": -2.99,
+    "pnl10_gbp": -2.99,
     "n": 2,
     "nl": "news, FDA adcomm scheduled"
    },
@@ -23574,11 +23583,11 @@
     "sessions_held": 5,
     "sessions_left": 15,
     "acct_pct": -0.93,
-    "now": 9.875,
-    "now_pct": 7.98,
-    "acct_now_pct": 7.98,
-    "pnl_gbp": 4.98,
-    "pnl10_gbp": 4.98,
+    "now": 9.89,
+    "now_pct": 8.15,
+    "acct_now_pct": 8.15,
+    "pnl_gbp": 5.09,
+    "pnl10_gbp": 5.09,
     "n": 1,
     "nl": "insider buy"
    },
@@ -23603,11 +23612,11 @@
     "sessions_held": 5,
     "sessions_left": 15,
     "acct_pct": 5.01,
-    "now": 81.68,
-    "now_pct": 2.74,
-    "acct_now_pct": 2.74,
-    "pnl_gbp": 2.66,
-    "pnl10_gbp": 2.66,
+    "now": 80.69,
+    "now_pct": 1.49,
+    "acct_now_pct": 1.49,
+    "pnl_gbp": 1.44,
+    "pnl10_gbp": 1.44,
     "n": 13,
     "nl": "offering, news, sec-8k, 13D stake, 8-K 1.01, 8-K 8.01",
     "nw": "offering"
@@ -23656,9 +23665,9 @@
     "open_pct": 0.21,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 14.32,
-    "now_pct": -1.85,
-    "pnl10_gbp": -3.17,
+    "now": 14.38,
+    "now_pct": -1.44,
+    "pnl10_gbp": -2.47,
     "n": 6,
     "nl": "sec-8k, 8-K 5.04, insider buy"
    },
@@ -23682,9 +23691,9 @@
     "open_pct": -5.92,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 19.205,
-    "now_pct": -6.86,
-    "pnl10_gbp": -12.95,
+    "now": 19.32,
+    "now_pct": -6.3,
+    "pnl10_gbp": -11.89,
     "n": 1,
     "nl": "news"
    },
@@ -23708,9 +23717,9 @@
     "open_pct": 9.04,
     "sessions_held": 3,
     "sessions_left": 17,
-    "now": 10.24,
-    "now_pct": -1.69,
-    "pnl10_gbp": -1.69,
+    "now": 10.31,
+    "now_pct": -2.38,
+    "pnl10_gbp": -2.37,
     "n": 2,
     "nl": "other halt, news"
    },
@@ -23759,8 +23768,8 @@
     "open_pct": -3.35,
     "sessions_held": 15,
     "sessions_left": 25,
-    "now": 51.785,
-    "now_pct": -3.45,
+    "now": 51.725,
+    "now_pct": -3.56,
     "n": 11,
     "nl": "news, trial results posted, trial completed"
    },
@@ -23784,8 +23793,8 @@
     "open_pct": -2.03,
     "sessions_held": 12,
     "sessions_left": 28,
-    "now": 12.665,
-    "now_pct": -0.9
+    "now": 12.68,
+    "now_pct": -0.78
    },
    {
     "symbol": "YEXT",
@@ -23807,8 +23816,8 @@
     "open_pct": -6.28,
     "sessions_held": 12,
     "sessions_left": 28,
-    "now": 7.18,
-    "now_pct": -6.02
+    "now": 7.185,
+    "now_pct": -5.96
    },
    {
     "symbol": "JJSF",
@@ -23830,8 +23839,8 @@
     "open_pct": -6.95,
     "sessions_held": 19,
     "sessions_left": 41,
-    "now": 91.38,
-    "now_pct": -7.08
+    "now": 91.51,
+    "now_pct": -6.95
    },
    {
     "symbol": "WOR",
@@ -23849,11 +23858,11 @@
     "stake10_gbp": 171.63,
     "entry": 65.81,
     "entry_live": true,
-    "now": 64.92,
-    "now_pct": -1.35,
-    "acct_now_pct": -1.35,
-    "pnl_gbp": -2.33,
-    "pnl10_gbp": -2.32,
+    "now": 65.21,
+    "now_pct": -0.91,
+    "acct_now_pct": -0.91,
+    "pnl_gbp": -1.57,
+    "pnl10_gbp": -1.56,
     "n": 7,
     "nl": "dividend, earnings, sec-8k, 8-K 2.02, 8-K 8.01, news"
    }
@@ -24281,8 +24290,8 @@
     "stake_floor_pct": 8.54,
     "stage": "pick",
     "rank": 1,
-    "now": 64.92,
-    "move_pct": -0.05,
+    "now": 65.21,
+    "move_pct": 0.4,
     "n": 7,
     "nl": "dividend, earnings, sec-8k, 8-K 2.02, 8-K 8.01, news"
    }
@@ -24317,20 +24326,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2028.73,
-   "since_start_gbp": 28.73,
-   "today_gbp": 4.46,
+   "value_gbp": 2028.03,
+   "since_start_gbp": 28.03,
+   "today_gbp": 3.76,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-17T15:47:30.140300-05:00"
+   "at": "2026-12-17T15:54:55.345660-05:00"
   },
   "account10_live": {
-   "value_gbp": 1946.8,
-   "since_start_gbp": -53.2,
-   "today_gbp": -62.96,
+   "value_gbp": 1947.99,
+   "since_start_gbp": -52.01,
+   "today_gbp": -61.77,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-17T15:47:30.140300-05:00"
+   "at": "2026-12-17T15:54:55.345660-05:00"
   },
   "news_feeds": [
    {
@@ -24488,6 +24497,19 @@
     "url": "https://www.stocktitan.net/news/BGL/blue-gold-limited-nasdaq-bgl-bglww-announces-1-for-20-reverse-jht742awyg0r.html",
     "cap": 2447407,
     "value": null
+   },
+   {
+    "s": "EML",
+    "kind": "Insider bought $10,000+",
+    "part": "insider_buyback_book_long",
+    "side": "buy",
+    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
+    "on": false,
+    "at": "2026-12-17T20:50:26.415Z",
+    "title": "EML director Scott Peggy bought 774 shares at about $32.51",
+    "url": "https://www.sec.gov/Archives/edgar/data/31107/000003110726000052/0000031107-26-000052-index.htm",
+    "cap": 191776650,
+    "value": 25163
    },
    {
     "s": "EQBK",
@@ -24839,19 +24861,6 @@
     "url": "https://www.sec.gov/Archives/edgar/data/818972/000151028126000547/0001510281-26-000547-index.htm",
     "cap": null,
     "value": 24774
-   },
-   {
-    "s": "BUSE",
-    "kind": "Insider bought $10,000+",
-    "part": "insider_buyback_book_long",
-    "side": "buy",
-    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
-    "on": false,
-    "at": "2026-12-17T00:26:26.274Z",
-    "title": "BUSE  Jensen Karen M bought 5,000 shares at about $24.20",
-    "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000090/0000314489-26-000090-index.htm",
-    "cap": 2107545406,
-    "value": 121000
    }
   ]
  },
@@ -29898,7 +29907,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-17T20:47:07.794055+00:00",
+  "fetched_at": "2026-12-17T20:54:40.527605+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -29912,22 +29921,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -30142,7 +30151,7 @@
     "listed": 83,
     "up_10": 83,
     "up_25": 69,
-    "up_50": 16,
+    "up_50": 17,
     "up_100": 6,
     "low_float": 38
    }
@@ -30309,7 +30318,7 @@
     {
      "theme": "other",
      "movers": 62,
-     "avg": 35.5,
+     "avg": 35.8,
      "low_float": 27,
      "tickers": [
       {
@@ -30363,14 +30372,14 @@
        "low_float": false
       },
       {
+       "ticker": "ORKT",
+       "percent_change": 50,
+       "low_float": true
+      },
+      {
        "ticker": "OPTU",
        "percent_change": 41,
        "low_float": false
-      },
-      {
-       "ticker": "EPSM",
-       "percent_change": 34,
-       "low_float": true
       }
      ]
     }
@@ -30459,6 +30468,15 @@
        "url": "https://www.stocktitan.net/news/CLRO/clear-one-provides-update-on-pending-merger-with-xb7jxjpms1zf.html"
       }
      ]
+    },
+    {
+     "s": "ORKT",
+     "score": 6,
+     "shares": 5839770,
+     "bucket": "under 10M",
+     "move": 50.38,
+     "flags": [],
+     "catalysts": []
     },
     {
      "s": "FRD",
@@ -30686,13 +30704,19 @@
      ]
     },
     {
-     "s": "ORKT",
+     "s": "EML",
      "score": 5,
-     "shares": 5839770,
+     "shares": 6023136,
      "bucket": "under 10M",
-     "move": 27.8,
+     "move": null,
      "flags": [],
-     "catalysts": []
+     "catalysts": [
+      {
+       "label": "insider buy",
+       "title": "EML director Scott Peggy bought 774 shares at about $32.51",
+       "url": "https://www.sec.gov/Archives/edgar/data/31107/000003110726000052/0000031107-26-000052-index.htm"
+      }
+     ]
     },
     {
      "s": "STG",
@@ -30700,15 +30724,6 @@
      "shares": 6701698,
      "bucket": "under 10M",
      "move": 26.62,
-     "flags": [],
-     "catalysts": []
-    },
-    {
-     "s": "SVRN",
-     "score": 5,
-     "shares": 7504982,
-     "bucket": "under 10M",
-     "move": 27.3,
      "flags": [],
      "catalysts": []
     }
@@ -31310,6 +31325,213 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-17T20:53:26.326Z",
+    "s": "ORKT",
+    "label": "mover 50%",
+    "title": "ORKT up 50% at $1, 5.8M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3734533,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-17T20:52:26.403Z",
+    "s": "WABC",
+    "label": "buyback",
+    "title": "Westamerica Bancorporation Announces Stock Repurchase Plan",
+    "url": "https://www.stocktitan.net/news/WABC/westamerica-bancorporation-announces-stock-repurchase-2rtlpxs3m3zi.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1265041147,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-17T20:50:26.415Z",
+    "s": "NVDA",
+    "label": "legal",
+    "title": "NVDA Deadline: NVDA Investors Have Opportunity to Lead NVIDIA Corporation Securities Fraud Lawsuit",
+    "url": "https://www.prnewswire.com/news-releases/nvda-deadline-nvda-investors-have-opportunity-to-lead-nvidia-corporation-securities-fraud-lawsuit-302971004.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3013680000000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-17T20:50:26.415Z",
+    "s": "EML",
+    "label": "insider buy",
+    "title": "EML director Scott Peggy bought 774 shares at about $32.51",
+    "url": "https://www.sec.gov/Archives/edgar/data/31107/000003110726000052/0000031107-26-000052-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 191776650,
+    "ins": {
+     "role": "director",
+     "roles": [
+      "director"
+     ],
+     "owner": "Scott Peggy",
+     "transaction_code": "P",
+     "shares": 774,
+     "price": 32.51,
+     "value_usd": 25163,
+     "shares_after": 28032,
+     "trade_dates": [
+      "2026-12-16"
+     ],
+     "filed_at": "2026-12-17T20:48:38.000Z",
+     "planned_10b5_1": false,
+     "value": 25163,
+     "pct_of_holding": 0.0276
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-17T20:50:26.415Z",
+    "s": "MRVL",
+    "label": "insider sell",
+    "title": "MRVL Chairman of the Board and CEO MURPHY MATTHEW J sold 7,500 shares at about $152.10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000162828026080036/0001628280-26-080036-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 139765530000,
+    "ins": {
+     "role": "Chairman of the Board and CEO",
+     "roles": [
+      "director",
+      "officer"
+     ],
+     "owner": "MURPHY MATTHEW J",
+     "transaction_code": "S",
+     "shares": 7500,
+     "price": 152.1,
+     "value_usd": 1140750,
+     "shares_after": 763363,
+     "trade_dates": [
+      "2026-12-15"
+     ],
+     "filed_at": "2026-12-17T20:46:32.000Z",
+     "planned_10b5_1": true,
+     "value": 1140750,
+     "pct_of_holding": 0.0097
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-17T20:50:26.415Z",
+    "s": "RBC",
+    "label": "insider sell",
+    "title": "RBC director Stewart Edward sold 4,000 shares at about $519.52",
+    "url": "https://www.sec.gov/Archives/edgar/data/1324948/000131097926000002/0001310979-26-000002-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 16113685678,
+    "ins": {
+     "role": "director",
+     "roles": [
+      "director"
+     ],
+     "owner": "Stewart Edward",
+     "transaction_code": "S",
+     "shares": 4000,
+     "price": 519.5213,
+     "value_usd": 2078085,
+     "shares_after": 17337,
+     "trade_dates": [
+      "2026-12-16"
+     ],
+     "filed_at": "2026-12-17T20:47:45.000Z",
+     "planned_10b5_1": false,
+     "value": 2078085,
+     "pct_of_holding": 0.1875
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-17T20:50:26.415Z",
+    "s": "BCBP",
+    "label": "8-K 5.02",
+    "title": "BCBP 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+    "url": "https://www.sec.gov/Archives/edgar/data/1228454/000119312526501217/0001193125-26-501217-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 246937131,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-17T20:48:26.420Z",
+    "s": "BCBP",
+    "label": "sec-8k",
+    "title": "BCBP filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1228454/000119312526501217/0001193125-26-501217-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 246937131,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-17T20:45:26.477Z",
     "s": "SMJF",
@@ -33647,162 +33869,27 @@
     "halt": "volatility trading pause",
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-17T19:05:26.380Z",
-    "s": "FLY",
-    "label": "news",
-    "title": "Morgan Stanley Adjusts Firefly Aerospace Price Target to $26",
-    "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-firefly-aerospace-pt-to-26-from-37-maintains-equalweight-rating-ce7850ddda8af721",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 3065841762,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-17T19:05:26.380Z",
-    "s": "JEF",
-    "label": "news",
-    "title": "Jefferies Adjusts Price Target for The Progressive Corporation",
-    "url": "https://www.marketscreener.com/news/jefferies-adjusts-price-target-on-progressive-to-230-from-231-ce7850ddd88df320",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 9067357269,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-17T19:05:26.380Z",
-    "s": "JEF",
-    "label": "news",
-    "title": "Jefferies Adjusts Price Target for Arthur J. Gallagher & Co.",
-    "url": "https://www.marketscreener.com/news/jefferies-co-adjusts-arthur-j-gallagher-price-target-to-327-from-319-ce7850ddd88df321",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 9067357269,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-17T19:05:26.380Z",
-    "s": "SFM",
-    "label": "news",
-    "title": "Stiller's Soda Launches in Sprouts Farmers Market Stores",
-    "url": "https://www.bevnet.com/news/2026/distribution-stillers-does-sprouts-cwench-extends-u-s-footprint",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 4637456888,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-17T19:05:26.380Z",
-    "s": "GM",
-    "label": "news",
-    "title": "General Motors Expands Energy Pass Charging Network with Red E Sites",
-    "url": "https://www.marketscreener.com/news/general-motors-energy-pass-adds-red-e-fast-charging-sites-ce7850dddd88f121",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 69635004869,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-17T19:05:26.380Z",
-    "s": "TMUS",
-    "label": "news",
-    "title": "Morgan Stanley Adjusts T-Mobile US Price Target to $180 From $196",
-    "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-t-mobile-us-price-target-to-180-from-196-ce7850ddda8cf424",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 170998371137,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-17T19:05:26.380Z",
-    "s": "MH",
-    "label": "news",
-    "title": "McGraw Hill Announces Prepayment of $50 Million Term Loan Principal",
-    "url": "https://www.marketscreener.com/news/mcgraw-hill-reveals-prepayment-of-50-million-term-loan-principal-ce7850dddb81fe20",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 2471916377,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-17T19:05:26.380Z",
-    "s": "CRC",
-    "label": "news",
-    "title": "UBS Adjusts California Resources Price Target to $56 From $61, Maintains Buy Rating",
-    "url": "https://www.marketscreener.com/news/ubs-adjusts-california-resources-price-target-to-56-from-61-maintains-buy-rating-ce7850dddb8cf323",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 3825872349,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 8628,
+  "signals_3d": 8636,
   "ours": [
+   {
+    "s": "NVDA",
+    "n_24h": 9,
+    "n_7d": 37,
+    "labels": [
+     "insider sell",
+     "news",
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "NVDA Deadline: NVDA Investors Have Opportunity to Lead NVIDIA Corporation Securities Fraud Lawsuit",
+    "latest_at": "2026-12-17T20:50:26.415Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/nvda-deadline-nvda-investors-have-opportunity-to-lead-nvidia-corporation-securities-fraud-lawsuit-302971004.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
    {
     "s": "GS",
     "n_24h": 9,
@@ -33848,23 +33935,6 @@
     "latest": "ServiceNow (NOW) Faces Securities Class Action Amid Surprise cRPO Sequential Growth Slowdown, $42 Billion Market Value Erased",
     "latest_at": "2026-12-17T20:38:26.355Z",
     "latest_url": "https://www.prnewswire.com/news-releases/servicenow-now-faces-securities-class-action-amid-surprise-crpo-sequential-growth-slowdown-42-billion-market-value-erased-302971128.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "NVDA",
-    "n_24h": 8,
-    "n_7d": 36,
-    "labels": [
-     "insider sell",
-     "news",
-     "legal"
-    ],
-    "warnings": [],
-    "latest": "NVDA ALERT: Hagens Berman Updates NVIDIA Corporation (NASDAQ: NVDA) Investors on New Reporting Regarding Extended Payment Terms Amid Securit",
-    "latest_at": "2026-12-17T20:44:26.262Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/nvda-alert-hagens-berman-updates-nvidia-corporation-nasdaq-nvda-investors-on-new-reporting-regarding-extended-payment-terms-amid-securities-class-action-and-regulatory-scrutiny-302971130.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
