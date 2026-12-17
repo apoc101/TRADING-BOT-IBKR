@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-17",
  "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 302,
-  "loop_variants": 2482
+  "loop_ideas": 351,
+  "loop_variants": 2707
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,52 +21,36 @@
  },
  "round": [
   {
-   "family": "gross_profitability_long",
+   "family": "growth_dip_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 935,
-   "oos_net": 0.003213815500149134,
+   "oos_trades": 554,
+   "oos_net": 0.0018705818368808724,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "gross_profitability_long",
+   "family": "growth_dip_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1080,
-   "oos_net": -0.010060937479599467,
+   "oos_trades": 393,
+   "oos_net": -0.007647066320301974,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "cash_runway_short",
+   "family": "dividend_capture_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 434,
-   "oos_net": -0.04728312658473132,
+   "oos_trades": 12392,
+   "oos_net": -0.001386989906439499,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "cash_runway_short",
+   "family": "dividend_capture_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 899,
-   "oos_net": -0.04302042828853663,
+   "oos_trades": 1244,
+   "oos_net": -0.0028348127893886295,
    "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "sp500_deletion_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 51,
-   "oos_net": 0.007003410668872445,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "sp500_deletion_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 0,
-   "oos_net": null,
-   "failed_at": "walk-forward (too few trades to choose settings)"
   }
  ],
  "proposals": [

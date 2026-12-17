@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 464 ideas and about 30,087 settings tested (302 ideas / 2482 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 513 ideas and about 30,312 settings tested (351 ideas / 2707 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -306,3 +306,52 @@ Project-wide count: 464 ideas and about 30,087 settings tested (302 ideas / 2482
 | cash_runway_short | small | FAIL | 899 | -4.30% | - | nan | -0.48% | pass mark (+0.5%/trade net) |
 | sp500_deletion_long | main | FAIL | 51 | +0.70% | +2.74% | 0.00 | -0.07% | too few out-of-sample trades |
 | sp500_deletion_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| accruals_long | main | FAIL | 1177 | +2.56% | +1.04% | 0.01 | +0.04% | could be luck (deflated Sharpe) |
+| accruals_long | small | FAIL | 1047 | +0.02% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
+| industry_momentum_long | main | FAIL | 1204 | +3.53% | +1.33% | 0.08 | +0.50% | could be luck (deflated Sharpe) |
+| industry_momentum_long | small | FAIL | 864 | +1.28% | -0.57% | 0.03 | +0.18% | not steady across years |
+| sue_drift_long | main | FAIL | 705 | +2.68% | +2.09% | 0.22 | +0.06% | does not beat random stocks |
+| sue_drift_long | small | FAIL | 334 | +1.91% | +1.03% | 0.04 | +0.20% | does not beat random stocks |
+| asset_growth_long | main | FAIL | 1010 | +2.90% | +0.89% | 0.08 | +0.23% | could be luck (deflated Sharpe) |
+| asset_growth_long | small | FAIL | 804 | +4.25% | -0.50% | 0.01 | -0.26% | not steady across years |
+| piotroski_long | main | FAIL | 465 | +1.27% | +0.83% | 0.00 | +0.11% | does not beat random stocks |
+| piotroski_long | small | FAIL | 562 | +1.16% | -0.08% | 0.07 | +0.07% | does not beat random stocks |
+| rd_intensity_long | main | FAIL | 716 | +1.82% | +1.17% | 0.00 | +0.12% | not steady across years |
+| rd_intensity_long | small | FAIL | 435 | -2.62% | - | nan | -0.61% | pass mark (+0.5%/trade net) |
+| fundamental_long_book | main | FAIL | 3697 | +2.79% | +1.20% | 0.12 | +0.31% | could be luck (deflated Sharpe) |
+| net_net_long | main | FAIL | 127 | +4.24% | +1.51% | 0.00 | +0.47% | too few out-of-sample trades |
+| net_net_long | small | FAIL | 149 | -2.59% | - | nan | -0.52% | pass mark (+0.5%/trade net) |
+| earnings_yield_long | main | FAIL | 1013 | +2.13% | +1.02% | 0.09 | +0.12% | does not beat random stocks of the same volatility and liquidity |
+| earnings_yield_long | small | FAIL | 1073 | +0.92% | -0.30% | 0.03 | +0.04% | could be luck (deflated Sharpe) |
+| revenue_surprise_long | main | FAIL | 2897 | +2.13% | +2.65% | 0.01 | +0.08% | does not beat random stocks |
+| revenue_surprise_long | small | FAIL | 1794 | +1.72% | +1.39% | 0.00 | +0.08% | not steady across years |
+| shareholder_yield_long | main | FAIL | 979 | +1.89% | +0.97% | 0.03 | +0.05% | does not beat random stocks of the same volatility and liquidity |
+| shareholder_yield_long | small | FAIL | 363 | +1.78% | +0.22% | 0.03 | +0.06% | does not beat random stocks |
+| industry_leadlag_long | main | FAIL | 5273 | +0.48% | - | nan | -0.09% | pass mark (+0.5%/trade net) |
+| industry_leadlag_long | small | FAIL | 2206 | -0.34% | - | nan | -0.35% | pass mark (+0.5%/trade net) |
+| peer_surprise_long | main | FAIL | 2652 | +1.42% | +0.91% | 0.19 | +0.05% | could be luck (deflated Sharpe) |
+| peer_surprise_long | small | FAIL | 2410 | +0.91% | +0.74% | 0.02 | -0.13% | not steady across years |
+| first_profit_long | main | FAIL | 316 | +2.77% | +1.06% | 0.01 | +0.03% | could be luck (deflated Sharpe) |
+| first_profit_long | small | FAIL | 277 | +4.39% | +0.48% | 0.00 | +0.25% | too few out-of-sample trades |
+| zombie_short | main | FAIL | 906 | -1.65% | - | nan | -0.68% | pass mark (+0.5%/trade net) |
+| zombie_short | small | FAIL | 343 | -3.16% | - | nan | -0.82% | pass mark (+0.5%/trade net) |
+| early_filer_long | main | FAIL | 866 | +0.00% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| early_filer_long | small | FAIL | 583 | -1.80% | - | nan | -0.13% | pass mark (+0.5%/trade net) |
+| inventory_glut_short | main | FAIL | 1145 | -1.61% | - | nan | -0.42% | pass mark (+0.5%/trade net) |
+| inventory_glut_short | small | FAIL | 421 | -0.54% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
+| debt_paydown_long | main | FAIL | 990 | +1.53% | +0.77% | 0.09 | +0.28% | does not beat random stocks |
+| debt_paydown_long | small | FAIL | 661 | +0.21% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
+| industry_relative_dip_long | main | FAIL | 3899 | -0.01% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
+| industry_relative_dip_long | small | FAIL | 1044 | -0.91% | - | nan | -0.58% | pass mark (+0.5%/trade net) |
+| sp500_addition_short | main | FAIL | 81 | -0.48% | - | nan | -0.01% | pass mark (+0.5%/trade net) |
+| sp500_addition_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| margin_expansion_long | main | FAIL | 926 | +1.58% | +0.92% | 0.05 | +0.01% | does not beat random stocks |
+| margin_expansion_long | small | FAIL | 389 | +1.66% | -0.13% | 0.06 | +0.23% | not steady across years |
+| loss_debt_raise_short | main | FAIL | 360 | -0.57% | - | nan | -0.46% | pass mark (+0.5%/trade net) |
+| loss_debt_raise_short | small | FAIL | 355 | -0.82% | - | nan | +0.08% | pass mark (+0.5%/trade net) |
+| cash_rich_low_long | main | FAIL | 70 | +6.34% | +4.75% | 0.11 | +0.13% | too few out-of-sample trades |
+| cash_rich_low_long | small | FAIL | 82 | +5.08% | +2.06% | 0.09 | +0.15% | too few out-of-sample trades |
+| growth_dip_long | main | FAIL | 554 | +0.19% | - | nan | -0.17% | pass mark (+0.5%/trade net) |
+| growth_dip_long | small | FAIL | 393 | -0.76% | - | nan | -0.24% | pass mark (+0.5%/trade net) |
+| dividend_capture_long | main | FAIL | 12392 | -0.14% | - | nan | -0.08% | pass mark (+0.5%/trade net) |
+| dividend_capture_long | small | FAIL | 1244 | -0.28% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
