@@ -1,21 +1,21 @@
 {
- "time": "2026-12-17T09:29:19.503331+00:00",
+ "time": "2026-12-17T09:39:21.949302+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 66,
+ "streaming": 65,
  "hot": [
   "AMIX",
   "RZAI",
-  "SYY"
+  "HCAI"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "AMIX": "catalyst",
   "RZAI": "nonews",
-  "SYY": "flex:halt"
+  "HCAI": "flex"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -25,8 +25,8 @@
  "line_refused": [
   "ROCK"
  ],
- "line_cap": 66,
- "l1_rows_per_min": 743.2,
+ "line_cap": 65,
+ "l1_rows_per_min": 863.2,
  "watching": {
   "ADVB": [
    "scanner TOP_PERC_GAIN #12"
@@ -46,7 +46,7 @@
    "news merger-acquisition #39256"
   ],
   "APP": [
-   "news 8-K 1.01 #37726"
+   "news news #38407"
   ],
   "ARGX": [
    "news merger-acquisition #39223"
@@ -66,9 +66,6 @@
   "BG": [
    "news insider buy #39404",
    "switcher insider_buyback_book_long buy"
-  ],
-  "BNTX": [
-   "news trial stopped #37731"
   ],
   "BX": [
    "news merger-acquisition #37934"
@@ -95,13 +92,13 @@
    "switcher new_low_capitulation_long buy"
   ],
   "DRIO": [
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "DTSS": [
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "ECOR": [
-   "news 8-K 1.01 #37728"
+   "news mover 25% #39195"
   ],
   "ESOA": [
    "news merger-acquisition #39425"
@@ -115,21 +112,21 @@
   ],
   "GGR": [
    "news mover 10% #38492",
-   "scanner HOT_BY_VOLUME #19"
+   "scanner HOT_BY_VOLUME #20"
   ],
   "GIB": [
    "news merger-acquisition #40624"
   ],
   "HCAI": [
    "news other news #37997",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "HKPD": [
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "INLF": [
    "news expansion #37943",
-   "scanner HOT_BY_VOLUME #11"
+   "scanner HOT_BY_VOLUME #13"
   ],
   "IWM": [
    "core"
@@ -140,35 +137,34 @@
   ],
   "LIDR": [
    "news mover 100% #38227",
-   "scanner HOT_BY_VOLUME #10"
+   "scanner HOT_BY_VOLUME #11"
   ],
   "MB": [
    "news mover 10% #38234",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "MICC": [
    "news merger-acquisition #38895"
   ],
   "MLKN": [
    "news earnings #39257",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "NAC": [
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "NBIX": [
    "news clinical-trial #37807"
   ],
   "NUS": [
    "news sec-8k #39393",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "NVS": [
    "news news #38601"
   ],
   "NWGL": [
-   "news volatility pause #38223",
-   "scanner TOP_PERC_LOSE #18"
+   "news volatility pause #38223"
   ],
   "NXGL": [
    "news 8-K 1.01 #39395",
@@ -197,7 +193,7 @@
    "core"
   ],
   "SQNS": [
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "STIM": [
    "news fda #37830"
@@ -207,7 +203,7 @@
   ],
   "TARA": [
    "news offering #39219",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "TEAM": [
    "news insider buy #39410",
@@ -218,17 +214,17 @@
   ],
   "TRIB": [
    "news volatility pause #38504",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "TSGB": [
    "news 8-K 5.02 #39961",
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "TTC": [
    "news earnings #37811"
   ],
   "TULP": [
-   "scanner HOT_BY_VOLUME #3"
+   "scanner HOT_BY_VOLUME #5"
   ],
   "TXG": [
    "news partnership #37927"
@@ -245,7 +241,7 @@
   ],
   "XAIR": [
    "news mover 10% #38620",
-   "scanner HOT_BY_VOLUME #21"
+   "scanner TOP_PERC_LOSE #23"
   ]
  },
  "hot_log": [
@@ -281,11 +277,23 @@
    "on": true,
    "slot": "flex:halt",
    "score": 0.0
+  },
+  {
+   "t": "2026-12-17T09:31:12+00:00",
+   "symbol": "SYY",
+   "on": false
+  },
+  {
+   "t": "2026-12-17T09:31:12+00:00",
+   "symbol": "HCAI",
+   "on": true,
+   "slot": "flex",
+   "score": 10.94
   }
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 28,
+  "minutes": 38,
   "missing": 0,
   "gaps": []
  },
@@ -298,17 +306,17 @@
    "NASDAQ",
    "IEX"
   ],
-  "SYY": [
+  "HCAI": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 25157,
-  "trades": 29539,
-  "quotes": 21944,
-  "depth": 48408,
-  "events": 214
+  "l1": 33027,
+  "trades": 33606,
+  "quotes": 25197,
+  "depth": 55942,
+  "events": 230
  },
  "errors": [
   {
@@ -340,6 +348,18 @@
    "code": 2152,
    "symbol": "SYY",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; IBEOS; T24X; MEMX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: AMEX; TXSE; PEARL; CHX; NYSE"
+  },
+  {
+   "t": 1797499860,
+   "code": 101,
+   "symbol": "ROCK",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797499883,
+   "code": 2152,
+   "symbol": "HCAI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; TXSE; CHX; EDGEA; ISE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: AMEX; PEARL; IBEOS; NYSE"
   }
  ]
 }
