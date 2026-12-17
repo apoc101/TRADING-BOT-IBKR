@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T17:51:26.390771+00:00",
+ "time": "2026-12-17T18:00:59.859489+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "WIMI",
-  "VBIO",
+  "MWYN",
   "MLKN"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "WIMI": "catalyst",
-  "VBIO": "flex",
+  "MWYN": "flex:halt",
   "MLKN": "nonews"
  },
  "no_data": [],
@@ -27,7 +27,7 @@
   "XHG"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1990.1,
+ "l1_rows_per_min": 2344.8,
  "watching": {
   "AGRZ": [
    "news partnership #41209",
@@ -442,11 +442,23 @@
    "on": true,
    "slot": "flex",
    "score": 63.35
+  },
+  {
+   "t": "2026-12-17T17:57:09+00:00",
+   "symbol": "VBIO",
+   "on": false
+  },
+  {
+   "t": "2026-12-17T17:57:09+00:00",
+   "symbol": "MWYN",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 40.06
   }
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 530,
+  "minutes": 539,
   "missing": 0,
   "gaps": []
  },
@@ -455,7 +467,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "VBIO": [
+  "MWYN": [
    "NASDAQ",
    "IEX"
   ],
@@ -465,19 +477,13 @@
   ]
  },
  "rows": {
-  "l1": 821105,
-  "trades": 501584,
-  "quotes": 282282,
-  "depth": 1380423,
-  "events": 2076
+  "l1": 837993,
+  "trades": 511705,
+  "quotes": 289239,
+  "depth": 1419270,
+  "events": 2087
  },
  "errors": [
-  {
-   "t": 1797522396,
-   "code": 101,
-   "symbol": "ACET",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797524196,
    "code": 101,
@@ -531,6 +537,12 @@
    "code": 101,
    "symbol": "XHG",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797530230,
+   "code": 2152,
+   "symbol": "MWYN",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
