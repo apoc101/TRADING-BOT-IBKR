@@ -197,3 +197,8 @@ Other ideas' trades closed today, by catalyst on the signal day:
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- **Squeeze hit a near-miss short:** deadcat_short small on MEI (Methode Electronics) is -42.7% after 4 days. The news explains it: Methode agreed to sell its Hetronic business to Allgon for about $100m and declared a dividend. A company-specific asset sale landed on a stock the rule treated as a dead-cat bounce. This idea has no stop (the backtest's worst fall was 38%), so it rides the full 10-day hold. It's a live example of the short-side tail risk the bar-to-beat re-run flagged, and a case for the "skip on M&A or asset-sale news" filter proposed on 12 Dec.
+- Near-miss signal: gap_hold_long main on WOLF (Wolfspeed, $29.58). It gapped and held on a $600m strategic collaboration with Micron. The same day's 8-K 3.02 (unregistered share sale) is likely Micron's investment, which is why the tagger chose "offering". The real catalyst is the deal.
+- JBL (gap_hold_long, yesterday's signal) +5.5% on day 1. CYPH reverse_split_short turned to -4.2%. A big up day for the market (SPY +3.3%, QQQ +4.5%, VIXY -9.4%) hurt all the shorts.
