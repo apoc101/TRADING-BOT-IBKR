@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T18:11:11.410153+00:00",
+ "time": "2026-12-17T18:21:44.908971+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -22,9 +22,12 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "ACET",
+  "XHG"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 2011.9,
+ "l1_rows_per_min": 2158.9,
  "watching": {
   "AGRZ": [
    "news partnership #41209",
@@ -36,12 +39,11 @@
   "AMIX": [
    "gap +15% pm $13.0m",
    "news other news #40054",
-   "crawler watchlist #36",
-   "scanner HOT_BY_VOLUME #24"
+   "crawler watchlist #36"
   ],
   "AUC": [
    "news mover 25% #43242",
-   "scanner TOP_PERC_GAIN #25"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "AUUD": [
    "news 8-K 1.01 #40019"
@@ -65,7 +67,7 @@
   "DLHC": [
    "news mover 25% #42994",
    "crawler watchlist #47",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "ESCA": [
    "news merger-acquisition #40979",
@@ -77,7 +79,7 @@
   "EUDA": [
    "news mover 25% #42849",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "FABC": [
    "gap +17% pm $0.0m"
@@ -91,7 +93,7 @@
   ],
   "FMND": [
    "news volatility pause #43288",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "HCAI": [
    "news news #40198"
@@ -115,7 +117,7 @@
   "LICN": [
    "news earnings #42223",
    "crawler watchlist #49",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "MDCX": [
    "news clinical-trial #41592"
@@ -129,10 +131,10 @@
   "MLGO": [
    "gap +17% pm $0.6m",
    "news other news #42242",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "MLKN": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "MRNA": [
    "gap +22% pm $1550.2m",
@@ -158,7 +160,7 @@
    "gap +41% pm $17.6m",
    "news mover 25% #42585",
    "crawler watchlist #2",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "PMN": [
    "news mover 25% #43172",
@@ -181,14 +183,15 @@
   "SKIL": [
    "news mover 10% #42818",
    "crawler watchlist #22",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "SPY": [
    "core"
   ],
   "STG": [
    "news mover 25% #43249",
-   "crawler watchlist #17"
+   "crawler watchlist #17",
+   "scanner TOP_PERC_GAIN #21"
   ],
   "SWMR": [
    "news 8-K 1.01 #40996",
@@ -203,14 +206,14 @@
   "TMCR": [
    "gap +11% pm $0.0m",
    "news mover 10% #42819",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "TSGB": [
    "news 8-K 5.02 #39961"
   ],
   "UPB": [
    "news clinical-trial #41220",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "VBIO": [
    "news other news #41902",
@@ -223,7 +226,7 @@
   ],
   "WOLF": [
    "news 8-K 1.01 #42503",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "WOR": [
    "switcher gap_hold_long buy"
@@ -231,10 +234,10 @@
   "XPON": [
    "gap +25% pm $8.6m",
    "news delayed-reaction #40862",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "YMAT": [
-   "news listing notice #39573"
+   "news sec-6k #41048"
   ]
  },
  "hot_log": [
@@ -454,7 +457,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 550,
+  "minutes": 560,
   "missing": 0,
   "gaps": []
  },
@@ -473,25 +476,13 @@
   ]
  },
  "rows": {
-  "l1": 858751,
-  "trades": 527683,
-  "quotes": 299014,
-  "depth": 1458374,
-  "events": 2122
+  "l1": 881853,
+  "trades": 550760,
+  "quotes": 311297,
+  "depth": 1513751,
+  "events": 2137
  },
  "errors": [
-  {
-   "t": 1797524196,
-   "code": 101,
-   "symbol": "SKIL",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797525422,
-   "code": 2152,
-   "symbol": "MWYN",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797525998,
    "code": 101,
@@ -539,6 +530,18 @@
    "code": 2152,
    "symbol": "MWYN",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797531399,
+   "code": 101,
+   "symbol": "ACET",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797531400,
+   "code": 101,
+   "symbol": "XHG",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
