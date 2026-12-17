@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 509 ideas and about 30,260 settings tested (347 ideas / 2655 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 513 ideas and about 30,312 settings tested (351 ideas / 2707 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -351,3 +351,7 @@ Project-wide count: 509 ideas and about 30,260 settings tested (347 ideas / 2655
 | loss_debt_raise_short | small | FAIL | 355 | -0.82% | - | nan | +0.08% | pass mark (+0.5%/trade net) |
 | cash_rich_low_long | main | FAIL | 70 | +6.34% | +4.75% | 0.11 | +0.13% | too few out-of-sample trades |
 | cash_rich_low_long | small | FAIL | 82 | +5.08% | +2.06% | 0.09 | +0.15% | too few out-of-sample trades |
+| growth_dip_long | main | FAIL | 554 | +0.19% | - | nan | -0.17% | pass mark (+0.5%/trade net) |
+| growth_dip_long | small | FAIL | 393 | -0.76% | - | nan | -0.24% | pass mark (+0.5%/trade net) |
+| dividend_capture_long | main | FAIL | 12392 | -0.14% | - | nan | -0.08% | pass mark (+0.5%/trade net) |
+| dividend_capture_long | small | FAIL | 1244 | -0.28% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
