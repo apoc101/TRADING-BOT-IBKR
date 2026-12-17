@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-17T04:06:00+00:00",
+ "updated": "2026-12-17T09:43:45+00:00",
  "findings": [
   {
    "id": "T001",
    "date": "2026-12-16",
    "title": "A burst of very fast trading is usually followed by a dip over the next 5-15 minutes",
-   "status": "lead",
+   "status": "failed",
    "effect": "5 of 6 days: lower prices after a burst of fast trading (5-min corr -0.06, t -2.8)",
    "n": 79,
    "sessions": [
@@ -84,7 +84,7 @@
     "ZSQR"
    ],
    "source": "live",
-   "note": "Now repeating on most days."
+   "note": "Now repeating on most days. Backfill test 17 Dec (121 gap stock-days, Jan-Feb 2025): short after fast tape loses -1.1 to -1.2% a trade after spread + fees; gross move only -0.1 to -0.2%."
   },
   {
    "id": "T002",
@@ -279,19 +279,19 @@
    "id": "T005",
    "date": "2026-12-10",
    "title": "Heavy buying in the first hour tends to reverse; later in the day it tends to continue",
-   "status": "lead",
+   "status": "failed",
    "effect": "opening hour: strong buyers lag weak buyers by 2.6% over 15 min (backfill)",
    "n": null,
    "sessions": [],
    "symbols": [],
    "source": "backfill",
-   "note": "First backfill days picked movers with hindsight; re-check on gap picks only."
+   "note": "First backfill days picked movers with hindsight; re-check on gap picks only. Backfill test 17 Dec: both sides lose after costs (short -0.71%, long -1.28% a trade)."
   },
   {
    "id": "T006",
    "date": "2026-12-16",
    "title": "Lots of big block trades are followed by slightly lower prices",
-   "status": "lead",
+   "status": "failed",
    "effect": "5 of 6 days: lower prices after heavy block prints (5-min corr -0.04, t -2.6)",
    "n": 79,
    "sessions": [
@@ -370,7 +370,7 @@
     "ZSQR"
    ],
    "source": "live",
-   "note": "Weak; testable on the history backfill."
+   "note": "Weak; testable on the history backfill. Backfill test 17 Dec: block-print fade short loses -1.10% a trade; gross -0.07%."
   },
   {
    "id": "T007",
@@ -414,7 +414,7 @@
    "id": "T009",
    "date": "2026-12-16",
    "title": "Many small (retail-size) trades were followed by a small rise",
-   "status": "lead",
+   "status": "failed",
    "effect": "+0.56% over 15 min, weak (t -0.85)",
    "n": 79,
    "sessions": [
@@ -493,7 +493,7 @@
     "ZSQR"
    ],
    "source": "live",
-   "note": "Low priority."
+   "note": "Low priority. Backfill test 17 Dec: small-prints long loses -1.61% a trade."
   },
   {
    "id": "T010",
@@ -555,7 +555,7 @@
    "id": "T013",
    "date": "2026-12-16",
    "title": "On stocks gapping before the open, early buying pressure fades within minutes",
-   "status": "lead",
+   "status": "failed",
    "effect": "buying pressure fades over 15 min: corr -0.03 (t -2.5), 5 of 6 days; gap names -0.15 at 5 min (strongest yet)",
    "n": 808,
    "sessions": [
@@ -568,7 +568,7 @@
    ],
    "symbols": [],
    "source": "live",
-   "note": "Weaker on 15 Dec."
+   "note": "Weaker on 15 Dec. Backfill test 17 Dec: gap-name OFI fade loses -1.14% a trade (305 trades, t -4.5) and the gross move had the opposite sign to the live days."
   },
   {
    "id": "T014",
