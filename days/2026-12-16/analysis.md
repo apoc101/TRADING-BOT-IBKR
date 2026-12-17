@@ -1,6 +1,6 @@
 # Post-day analysis, 2026-12-16
 
-Written 16 Dec 2026 21:52 UK.
+Written 17 Dec 2026 01:35 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -35,9 +35,10 @@ Written 16 Dec 2026 21:52 UK.
 - SWITCHER account: £2,024 on £2,000 paid in (+24 since the forward test began on 4 Dec), 4 of 5 slots in use; full record 28 open, 13 closed at +3.88% a trade.
 - SWITCHER 10-slot account (recorded only): £2,010 (+10 since 4 Dec), 9 of 10 slots in use, against £2,024 for the 5-slot account.
 - WEEKLY PATTERNS: week ['2026-12-07', '2026-12-11']; indexes SPY -0.0313016, QQQ -0.0211488, IWM -0.0455039; moves with no news 57%
+- DAILY REVIEW: 1 near-miss signal(s) on 2026-12-16: JBL
 - NEWS TRACKER (descriptive): biggest differences within a news type: offering, own_history big movers before (5%+): -5.8% d5 vs -1.8% for the type (508 events); offering, price under $5: -5.5% d5 vs -1.8% for the type (988 events); offering, size under $300m: -5.4% d5 vs -1.8% for the type (960 events)
-- SIGNALS (research loop, records only): 57 new signal(s) on the 2026-12-15 close from 24 idea(s), 0 from ideas that passed or nearly passed; 4120 trades open across all tested ideas.
-- SIGNALS forward (last 45 days): best is inplay_crash_short main at +8.14% a trade over 16 closed (9 wins) [FAIL].
+- SIGNALS (research loop, records only): 75 new signal(s) on the 2026-12-16 close from 28 idea(s), 1 from ideas that passed or nearly passed; 4257 trades open across all tested ideas.
+- SIGNALS forward (last 45 days): best is inplay_crash_short main at +6.37% a trade over 17 closed (9 wins) [FAIL].
 - SITUATIONS: held or set up today and in a named event: JBL (earnings).
 
 ## Scorecard (real paper trades, IBKR Tiered fees taken off)
@@ -66,12 +67,12 @@ Nothing needs your attention from the other bots.
 | Setup and decision (reclaim) | 4 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | no fills recorded yet |
-| Overseer | 29 of 29 checks clear |
+| Overseer | 30 of 30 checks clear |
 
 
 ## News lab: what prices did after each kind of news
 
-24406 of 25349 stored signals measured over 10 day(s) from 2026-12-03; 11205 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+24406 of 26022 stored signals measured over 10 day(s) from 2026-12-03; 11205 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
@@ -120,7 +121,7 @@ By market mood (next day, against SPY): market up over 5 days +37.60% over 1963 
 
 RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
 
-Ideas tested project-wide: 501. Last publish 2026-12-16.
+Ideas tested project-wide: 505. Last publish 2026-12-16.
 
 | Proposal | Tier | Test trades | Net/trade | Status |
 |---|---|---|---|---|
@@ -146,15 +147,15 @@ Near misses followed on new data (records only):
 | gap_hold_long | main | +3.13% | 0 |  | 0 |
 | lottery_short | small | +2.42% | 0 |  | 0 |
 | reverse_split_short | small | +8.31% | 2 | +15.15% | 0 |
-| smallcap_fade_short_book | small | +5.96% | 4 | +8.68% | 0 |
+| smallcap_fade_short_book | small | +5.96% | 4 | +8.58% | 0 |
 | strategy_switch_book | main | +2.27% | 10 | +3.08% | 0 |
 | strategy_switch_book | small | +2.27% | 10 | +3.08% | 0 |
-| strategy_switch_v12 | main | +2.34% | 11 | +3.57% | 0 |
-| strategy_switch_v13 | main | +2.35% | 9 | +4.64% | 0 |
-| strategy_switch_v13 | small | +2.35% | 9 | +4.64% | 0 |
-| strategy_switch_v2 | main | +2.28% | 9 | +3.79% | 0 |
-| strategy_switch_v2 | small | +2.28% | 9 | +3.79% | 0 |
-| strategy_switch_v5 | main | +2.32% | 10 | +1.16% | 0 |
+| strategy_switch_v12 | main | +2.34% | 12 | +4.77% | 0 |
+| strategy_switch_v13 | main | +2.35% | 9 | +4.93% | 0 |
+| strategy_switch_v13 | small | +2.35% | 9 | +4.93% | 0 |
+| strategy_switch_v2 | main | +2.28% | 9 | +3.58% | 0 |
+| strategy_switch_v2 | small | +2.28% | 9 | +3.58% | 0 |
+| strategy_switch_v5 | main | +2.32% | 10 | +0.89% | 0 |
 | strategy_switch_v7 | main | +2.39% | 10 | +3.08% | 0 |
 
 ## Shadow strategies (research near misses on live data, records only)
@@ -185,7 +186,7 @@ Week ['2026-12-07', '2026-12-11'].
 - Moves with no news: 0.575
 - Themes: accelerating, resumes, flight, halt, bringing, momentum
 
-Nightly (2026-12-15): 57 new signals, 44 closed, 507 open, 139 closed in total.
+Nightly (2026-12-16): 75 new signals, 48 closed, 555 open, 187 closed in total.
 
 Ideas sent to the research loop so far: 6.
 
@@ -245,7 +246,7 @@ Closed so far by strategy: crash_odds_short 3 at +18.19%; deadcat_short 3 at +0.
 | filing/other news | 79328 | +0.03% | -0.07% | -0.09% | -0.58% |
 | earnings | 25350 | -0.03% | -0.11% | -0.10% | -0.64% |
 | contract/deal | 20647 | +0.24% | +0.08% | -0.17% | -0.70% |
-| m&a | 8648 | +0.30% | -0.01% | -0.27% | -1.07% |
+| m&a | 8648 | +0.31% | -0.01% | -0.27% | -1.07% |
 | analyst up | 8400 | +0.67% | +0.66% | -0.06% | -0.24% |
 | ai/tech theme | 7531 | +0.22% | -0.06% | -0.19% | -0.97% |
 | fda/clinical | 5880 | +0.07% | -0.30% | -0.27% | -0.99% |
@@ -268,65 +269,67 @@ Biggest differences within a type (30+ events, shrunk toward the type average):
 
 ## Research signals of the day (records only)
 
-From the research loop's file for the 2026-12-15 close: 57 new, 4120 open, 198 closed today, 4857 closed in the last 45 days.
+From the research loop's file for the 2026-12-16 close: 75 new, 4257 open, 157 closed today, 5360 closed in the last 45 days.
 
-New signals (entered at the next open if an idea were live): EGG long (bear_market_leader_long small, FAIL); IRD long (bear_market_leader_long small, FAIL); KOD long (bear_market_leader_long main, FAIL); PRTH long (bear_market_leader_long small, FAIL); RLAY long (bear_market_leader_long main, FAIL); XERS long (bear_market_leader_long main, FAIL); BYND short (bear_rally_fade_short small, FAIL); HSAI short (bear_rally_fade_short small, FAIL); ORCL short (bear_rally_fade_short main, FAIL); PLAY short (bear_rally_fade_short small, FAIL); ABSI short (crash_drift_short main, FAIL); BFC long (dividend_month_long small, FAIL); CRM long (dividend_month_long main, FAIL); CVBF long (dividend_month_long main, FAIL); JILL long (dividend_month_long small, FAIL); NEOG long (earnings_premium_long main, FAIL); PENG long (earnings_premium_long main, FAIL); STZ long (earnings_premium_long main, FAIL); WS long (earnings_premium_long small, FAIL); BYND short (extension_short small, FAIL); CURE long (lev_etf_trend_dip_long small, FAIL); LIME short (lockup_short small, FAIL); ARCC long (post_exdiv_rebound_long main, FAIL); ARR long (post_exdiv_rebound_long main, FAIL); BBY long (post_exdiv_rebound_long main, FAIL); ....
+New signals (entered at the next open if an idea were live): JBL long (gap_hold_long main, FAIL, near miss); ALKS long (bear_market_leader_long main, FAIL); HAE long (bear_market_leader_long main, FAIL); ORKA long (bear_market_leader_long main, FAIL); PVLA long (bear_market_leader_long main, FAIL); WOR long (bear_market_leader_long small, FAIL); EXK short (bear_rally_fade_short main, FAIL); JBL short (bear_rally_fade_short main, FAIL); ALKS short (close_spike_nonews_short main, FAIL); CINF long (dividend_month_long main, FAIL); GTY long (dividend_month_long small, FAIL); INVH long (dividend_month_long main, FAIL); LAMR long (dividend_month_long main, FAIL); SHIP long (dividend_month_long small, FAIL); ANGO long (earnings_premium_long small, FAIL); APLD long (earnings_premium_long main, FAIL); HELE long (earnings_premium_long small, FAIL); LEVI long (earnings_premium_long main, FAIL); PEP long (earnings_premium_long main, FAIL); VVVV short (foreign_ipo_short small, FAIL); PRAX long (gap_down_reclaim_long main, FAIL); WOR long (gap_hold_long small, FAIL); AMRX long (leader_pullback_long main, FAIL); CERT long (leader_pullback_long main, FAIL); CRL long (leader_pullback_long main, FAIL); ....
 
 | Idea | Tier | Verdict | New | Open | Closed (45 d) | Net a trade | Wins |
 |---|---|---|---|---|---|---|---|
-| inplay_crash_short | main | FAIL | 0 | 1 | 16 | +8.14% | 9 |
+| inplay_crash_short | main | FAIL | 0 | 0 | 17 | +6.37% | 9 |
 | inplay_crash_short | small | FAIL | 0 | 0 | 22 | +5.48% | 12 |
 | new_low_capitulation_long | main | FAIL | 0 | 12 | 23 | +5.02% | 11 |
 | crash_drift_short | small | FAIL | 0 | 1 | 20 | +4.76% | 12 |
+| inventory_glut_short | main | FAIL | 0 | 3 | 10 | +4.57% | 7 |
 | deadcat_short | main | FAIL | 0 | 2 | 27 | +4.16% | 18 |
 | overnight_momentum_long | main | FAIL | 0 | 22 | 16 | +3.65% | 9 |
 | daytime_reversal_short | main | FAIL | 0 | 9 | 10 | +3.52% | 4 |
 | dtc_short | small | FAIL | 0 | 17 | 30 | +3.46% | 21 |
 | rs_crash_day_long | main | FAIL | 0 | 23 | 59 | +3.40% | 36 |
-| cash_runway_short | small | FAIL | 0 | 4 | 57 | +2.84% | 33 |
-| leader_shock_long | main | FAIL | 0 | 4 | 19 | +2.52% | 11 |
+| leader_shock_long | main | FAIL | 0 | 3 | 20 | +2.86% | 12 |
+| cash_runway_short | small | FAIL | 0 | 2 | 59 | +2.54% | 33 |
 | accruals_long | main | FAIL | 0 | 5 | 30 | +2.10% | 15 |
 | rd_intensity_long | small | FAIL | 0 | 5 | 10 | +2.00% | 5 |
 | earnings_yield_long | small | FAIL | 0 | 1 | 10 | +1.97% | 4 |
 | leader_pullback_long | small | FAIL | 0 | 7 | 11 | +1.96% | 7 |
 | dtc_short | main | FAIL | 0 | 20 | 30 | +1.57% | 18 |
-| volume_quiet_long | main | FAIL | 2 | 84 | 45 | +1.08% | 27 |
-| theme_laggard_long | main | FAIL | 1 | 13 | 551 | +0.99% | 301 |
+| pre_holiday_long | main | FAIL | 0 | 0 | 60 | +1.56% | 46 |
+| volume_quiet_long | main | FAIL | 6 | 83 | 48 | +0.95% | 29 |
+| theme_laggard_long | main | FAIL | 10 | 9 | 556 | +0.89% | 301 |
 | rs_crash_day_long | small | FAIL | 0 | 9 | 39 | +0.48% | 19 |
-| short_capitulation_long | small | FAIL | 4 | 4 | 36 | +0.31% | 18 |
-| theme_laggard_long | small | FAIL | 1 | 2 | 225 | +0.30% | 107 |
-| pre_holiday_long | main | FAIL | 0 | 0 | 60 | +0.29% | 30 |
-| pre_holiday_long | small | FAIL | 0 | 0 | 20 | +0.08% | 7 |
+| short_capitulation_long | small | FAIL | 6 | 5 | 36 | +0.31% | 18 |
+| theme_laggard_long | small | FAIL | 2 | 3 | 225 | +0.30% | 107 |
+| post_exdiv_rebound_long | small | FAIL | 0 | 2 | 10 | +0.17% | 5 |
+| pre_holiday_long | small | FAIL | 0 | 0 | 20 | +0.12% | 8 |
 | follow_through_long | main | FAIL | 0 | 0 | 388 | +0.02% | 195 |
 | dividend_stop_short | main | FAIL | 0 | 2 | 10 | -0.02% | 5 |
-| leader_pullback_long | main | FAIL | 0 | 21 | 18 | -0.03% | 10 |
-| short_capitulation_long | main | FAIL | 5 | 12 | 38 | -0.17% | 19 |
-| lottery_short | main | FAIL | 0 | 0 | 10 | -0.29% | 5 |
-| crash_drift_short | main | FAIL | 1 | 16 | 61 | -0.31% | 35 |
-| overnight_momentum_long | small | FAIL | 0 | 8 | 44 | -0.37% | 17 |
+| leader_pullback_long | main | FAIL | 3 | 21 | 18 | -0.03% | 10 |
+| crash_drift_short | main | FAIL | 0 | 15 | 63 | -0.04% | 37 |
+| short_capitulation_long | main | FAIL | 4 | 17 | 39 | -0.19% | 19 |
 
 ## Situations and book risk (records only)
 
-210 stocks labelled on 2026-12-16; market cell 20-30|down|normal. halt_reopen 6, offering 7, earnings 7, news_gap_up 23, news_gap_down 4, no_news_gap_up 13, no_news_gap_down 2, news_mover_up 10, news_mover_down 8, no_news_mover_up 32, no_news_mover_down 31, news_no_move 26, quiet 41.
+210 stocks labelled on 2026-12-16; market cell 20-30|down|normal. halt_reopen 6, offering 8, earnings 7, news_gap_up 22, news_gap_down 4, no_news_gap_up 13, no_news_gap_down 2, news_mover_up 13, news_mover_down 8, no_news_mover_up 29, no_news_mover_down 31, news_no_move 28, quiet 39.
 
 | Stock | Why it is on the list | Strategy | Event | Catalyst | Move | Chart |
 |---|---|---|---|---|---|---|
 | JBL | setup | gap_hold_long | earnings | earnings | up 15%+ |  |
-| TER | setup | reclaim | news_gap_up | filing/other news | up 5-10% |  |
-| FICO | setup | reclaim | no_news_mover_up | no news | up 5-10% | mixed |
+| TER | setup | reclaim | news_gap_up | analyst | up 5-10% |  |
+| FICO | setup | reclaim | news_mover_up | contract/deal | up 5-10% | mixed |
 | APP | setup | reclaim | news_no_move | m&a | up 0-5% |  |
 | CYPH | forward_book | reverse_split_short | news_no_move | filing/other news |  |  |
 | DAKT | forward_book | new_low_capitulation_long | news_no_move | filing/other news |  |  |
 | ELE | forward_book | new_low_capitulation_long | news_no_move | guidance |  |  |
 | HAS | forward_book | first_new_high_long | news_no_move | contract/deal | up 0-5% |  |
 | MAMA | forward_book | new_low_capitulation_long | news_no_move | insider/stake |  |  |
+| MBX | forward_book | gap_hold_long | news_no_move | insider/stake |  |  |
 | MEI | forward_book | deadcat_short | news_no_move | buyback/dividend |  |  |
 | ORCL | setup | reclaim | news_no_move | fda/clinical | up 0-5% |  |
+| SF | forward_book | insider_buyback_book_long | news_no_move | analyst |  |  |
 | SMMT | forward_book | gap_hold_long | news_no_move | guidance |  |  |
 | SNY | forward_book | first_new_high_long | news_no_move | m&a | down 0-5% | mixed |
 
 - forward_account: 4 positions, long 12.81%, short 0%. Inside every cap.
-- forward_all: 28 positions, long 120.0%, short 20.0%. Over: gross 140.0% against a cap of 100%; long 120.0% against a cap of 80%.
+- forward_all: 28 positions, long 120.0%, short 20.0%. Over: gross 140.0% against a cap of 100%; long 120.0% against a cap of 80%; situation news_no_move (long) 35.0% against a cap of 30%.
 
 Nothing is blocked: the caps in config/book_risk.yaml are measured only until James switches them on.
 
