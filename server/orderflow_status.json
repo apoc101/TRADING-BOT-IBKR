@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T00:24:27.876275+00:00",
+ "time": "2026-12-17T00:35:00.892399+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "SKIL",
   "LIDR",
+  "SKIL",
   "BYND"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "SKIL": "flex",
   "LIDR": "catalyst",
+  "SKIL": "flex",
   "BYND": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "CSAI"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 453.5,
+ "l1_rows_per_min": 575.0,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -40,7 +40,8 @@
    "scanner TOP_PERC_LOSE #13"
   ],
   "ALAR": [
-   "gap +18% pm $0.1m"
+   "gap +18% pm $0.1m",
+   "news mover 10% #38463"
   ],
   "ALKS": [
    "gap +16% pm $14.1m",
@@ -51,7 +52,9 @@
    "scanner TOP_PERC_LOSE #3"
   ],
   "AOMC": [
-   "gap +12% pm $0.0m"
+   "gap +12% pm $0.0m",
+   "news insider buy #40106",
+   "crawler watchlist #18"
   ],
   "ASTC": [
    "gap +11% pm $0.0m",
@@ -78,7 +81,7 @@
   ],
   "CMCT": [
    "news partnership #35885",
-   "crawler watchlist #19"
+   "crawler watchlist #20"
   ],
   "CUPR": [
    "news merger-acquisition #37820",
@@ -107,12 +110,12 @@
   "GDHG": [
    "gap +17% pm $13.5m",
    "news delayed-reaction #36402",
-   "crawler watchlist #44"
+   "crawler watchlist #46"
   ],
   "GGR": [
    "news mover 10% #38492",
-   "crawler watchlist #36",
-   "scanner HOT_BY_VOLUME #13"
+   "crawler watchlist #38",
+   "scanner HOT_BY_VOLUME #12"
   ],
   "GVAI": [
    "news 8-K 1.01 #40023",
@@ -145,7 +148,7 @@
   ],
   "LBGJ": [
    "news mover 10% #38500",
-   "crawler watchlist #41"
+   "crawler watchlist #43"
   ],
   "LIDR": [
    "gap +106% pm $111.2m",
@@ -157,7 +160,7 @@
   "MB": [
    "gap +13% pm $0.2m",
    "news mover 10% #38234",
-   "crawler watchlist #37",
+   "crawler watchlist #39",
    "scanner TOP_PERC_GAIN #3"
   ],
   "MICC": [
@@ -490,16 +493,16 @@
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 923,
+  "minutes": 934,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "SKIL": [
+  "LIDR": [
    "NASDAQ",
    "IEX"
   ],
-  "LIDR": [
+  "SKIL": [
    "NASDAQ",
    "IEX"
   ],
@@ -509,19 +512,13 @@
   ]
  },
  "rows": {
-  "l1": 1559005,
-  "trades": 556200,
-  "quotes": 362742,
-  "depth": 1537558,
-  "events": 3182
+  "l1": 1564828,
+  "trades": 556786,
+  "quotes": 363313,
+  "depth": 1539672,
+  "events": 3196
  },
  "errors": [
-  {
-   "t": 1797462097,
-   "code": 101,
-   "symbol": "CSAI",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797462451,
    "code": 2152,
@@ -575,6 +572,12 @@
    "code": 2152,
    "symbol": "BYND",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797467500,
+   "code": 101,
+   "symbol": "CSAI",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
