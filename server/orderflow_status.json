@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T11:43:06.352314+00:00",
+ "time": "2026-12-17T11:53:10.289383+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -22,9 +22,12 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "FGC",
+  "MEI"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 530.2,
+ "l1_rows_per_min": 669.6,
  "watching": {
   "ADVB": [
    "scanner TOP_PERC_GAIN #18"
@@ -62,7 +65,7 @@
    "switcher near close"
   ],
   "CETX": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "CPS": [
    "switcher near close"
@@ -77,7 +80,7 @@
    "scanner TOP_PERC_GAIN #3"
   ],
   "DTSS": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "ECOR": [
    "news mover 25% #39195"
@@ -92,14 +95,14 @@
   ],
   "FAC": [
    "news news #39706",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "FLNG": [
    "switcher near close"
   ],
   "FMND": [
    "news volatility pause #39203",
-   "scanner TOP_PERC_LOSE #20"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "GIB": [
    "news merger-acquisition #40624"
@@ -109,10 +112,10 @@
    "scanner TOP_PERC_LOSE #2"
   ],
   "HKPD": [
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "INLF": [
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #17"
   ],
   "IWM": [
    "core"
@@ -125,7 +128,7 @@
   ],
   "MB": [
    "news volatility pause #38643",
-   "scanner HOT_BY_VOLUME #15"
+   "scanner HOT_BY_VOLUME #14"
   ],
   "MICC": [
    "news merger-acquisition #38895"
@@ -139,14 +142,14 @@
   ],
   "NUS": [
    "news sec-8k #39393",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "NVS": [
-   "news news #38601"
+   "news news #40777"
   ],
   "NWGL": [
    "news volatility pause #38654",
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "NXGL": [
    "news 8-K 1.01 #39395",
@@ -184,11 +187,11 @@
   ],
   "TRIB": [
    "news volatility pause #38975",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "TSGB": [
    "news 8-K 5.02 #39961",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "TULP": [
    "scanner HOT_BY_VOLUME #5"
@@ -203,8 +206,8 @@
    "news merger-acquisition #39374"
   ],
   "XAIR": [
-   "news mover 10% #38620",
-   "scanner TOP_PERC_LOSE #24"
+   "news mover 25% #38846",
+   "scanner TOP_PERC_LOSE #19"
   ],
   "XPON": [
    "news delayed-reaction #40862",
@@ -296,7 +299,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 162,
+  "minutes": 172,
   "missing": 0,
   "gaps": []
  },
@@ -315,25 +318,13 @@
   ]
  },
  "rows": {
-  "l1": 117149,
-  "trades": 100503,
-  "quotes": 73807,
-  "depth": 168588,
-  "events": 417
+  "l1": 123614,
+  "trades": 102810,
+  "quotes": 75113,
+  "depth": 173835,
+  "events": 450
  },
  "errors": [
-  {
-   "t": 1797499883,
-   "code": 2152,
-   "symbol": "HCAI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; TXSE; CHX; EDGEA; ISE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: AMEX; PEARL; IBEOS; NYSE"
-  },
-  {
-   "t": 1797500760,
-   "code": 101,
-   "symbol": "XPON",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797501661,
    "code": 101,
@@ -380,6 +371,18 @@
    "t": 1797506185,
    "code": 101,
    "symbol": "SWMR",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797507985,
+   "code": 101,
+   "symbol": "MEI",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797507985,
+   "code": 101,
+   "symbol": "FGC",
    "msg": "Max number of tickers has been reached"
   }
  ]
