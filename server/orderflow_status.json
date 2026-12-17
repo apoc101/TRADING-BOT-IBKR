@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T21:36:03.814356+00:00",
+ "time": "2026-12-17T21:46:44.207103+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -22,9 +22,12 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "EML",
+  "ROCK"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 843.7,
+ "l1_rows_per_min": 710.8,
  "watching": {
   "ACET": [
    "gap +14% pm $0.0m",
@@ -39,15 +42,14 @@
   ],
   "AMIX": [
    "gap +15% pm $13.0m",
-   "news news #42463",
-   "crawler watchlist #49"
+   "news news #42463"
   ],
   "AUUD": [
    "news partnership #41231"
   ],
   "BBGI": [
    "news mover 25% #43558",
-   "crawler watchlist #26"
+   "crawler watchlist #27"
   ],
   "BG": [
    "switcher insider_buyback_book_long buy"
@@ -101,7 +103,7 @@
   ],
   "IAM": [
    "news partnership #41841",
-   "crawler watchlist #36"
+   "crawler watchlist #39"
   ],
   "IWM": [
    "core"
@@ -112,7 +114,7 @@
   ],
   "JILL": [
    "news 8-K 1.01 #41241",
-   "crawler watchlist #43",
+   "crawler watchlist #46",
    "switcher near close"
   ],
   "MDCX": [
@@ -138,14 +140,14 @@
   ],
   "MWYN": [
    "news other news #41828",
-   "crawler watchlist #40"
+   "crawler watchlist #43"
   ],
   "NAC": [
    "gap +30% pm $0.0m"
   ],
   "NCT": [
    "news mover 25% #43405",
-   "crawler watchlist #23"
+   "crawler watchlist #24"
   ],
   "NEWTO": [
    "news volatility pause #43051",
@@ -162,12 +164,12 @@
   ],
   "PMN": [
    "news mover 25% #43172",
-   "crawler watchlist #33"
+   "crawler watchlist #34"
   ],
   "PPCB": [
    "gap +19% pm $8.5m",
    "news mover 25% #42586",
-   "crawler watchlist #38"
+   "crawler watchlist #41"
   ],
   "PWP": [
    "switcher near close"
@@ -188,11 +190,11 @@
   ],
   "STG": [
    "news mover 25% #43249",
-   "crawler watchlist #30"
+   "crawler watchlist #31"
   ],
   "SWMR": [
    "news 8-K 1.01 #40996",
-   "crawler watchlist #46"
+   "crawler watchlist #49"
   ],
   "TARA": [
    "news offering #40450"
@@ -484,7 +486,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 755,
+  "minutes": 765,
   "missing": 0,
   "gaps": []
  },
@@ -503,25 +505,13 @@
   ]
  },
  "rows": {
-  "l1": 1269824,
-  "trades": 767857,
-  "quotes": 422096,
-  "depth": 2575661,
-  "events": 2870
+  "l1": 1276972,
+  "trades": 774604,
+  "quotes": 425179,
+  "depth": 2592499,
+  "events": 2903
  },
  "errors": [
-  {
-   "t": 1797535000,
-   "code": 101,
-   "symbol": "NCT",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797535040,
-   "code": 2152,
-   "symbol": "VBIO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797535942,
    "code": 2152,
@@ -568,6 +558,18 @@
    "t": 1797542203,
    "code": 101,
    "symbol": "NEWTO",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797544004,
+   "code": 101,
+   "symbol": "ROCK",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797544004,
+   "code": 101,
+   "symbol": "EML",
    "msg": "Max number of tickers has been reached"
   }
  ]
