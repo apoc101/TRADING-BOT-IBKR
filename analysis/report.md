@@ -1,6 +1,6 @@
-# Post-day analysis, 2026-12-16
+# Post-day analysis, 2026-12-17
 
-Written 17 Dec 2026 01:35 UK.
+Written 17 Dec 2026 21:38 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -16,7 +16,7 @@ Written 17 Dec 2026 01:35 UK.
 
 - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 3 week(s). Too early to judge (3 of 8 weeks).
 - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
-- Signal ledger: 4 reclaim signal(s) recorded today, 16 in all.
+- Signal ledger: 0 reclaim signal(s) recorded today, 16 in all.
 - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
 - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
 - RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
@@ -30,16 +30,16 @@ Written 17 Dec 2026 01:35 UK.
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v12 main, +2.34%/trade on 2742 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v13 main, +2.35%/trade on 2650 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v13 small, +2.35%/trade on 2650 test trades
-- SHADOW: new setups tonight (records only, not traded): gap_hold_long JBL
-- SWITCHER (records only): conditions VIX 20-30, S&P trend down, movers normal; 10 of 24 strategies on; 1 pick(s) lined up for the next open: WOR buy (gap_hold_long small).
-- SWITCHER account: £2,024 on £2,000 paid in (+24 since the forward test began on 4 Dec), 4 of 5 slots in use; full record 28 open, 13 closed at +3.88% a trade.
-- SWITCHER 10-slot account (recorded only): £2,010 (+10 since 4 Dec), 9 of 10 slots in use, against £2,024 for the 5-slot account.
+- SHADOW: new setups tonight (records only, not traded): gap_hold_long WOLF
+- SWITCHER (records only): conditions VIX 20-30, S&P trend down, movers normal; 10 of 24 strategies on; no new picks.
+- SWITCHER account: £2,033 on £2,000 paid in (+33 since the forward test began on 4 Dec), 5 of 5 slots in use; full record 29 open, 13 closed at +3.88% a trade.
+- SWITCHER 10-slot account (recorded only): £1,954 (-46 since 4 Dec), 10 of 10 slots in use, against £2,033 for the 5-slot account.
 - WEEKLY PATTERNS: week ['2026-12-07', '2026-12-11']; indexes SPY -0.0313016, QQQ -0.0211488, IWM -0.0455039; moves with no news 57%
 - DAILY REVIEW: 1 near-miss signal(s) on 2026-12-16: JBL
-- NEWS TRACKER (descriptive): biggest differences within a news type: offering, own_history big movers before (5%+): -5.8% d5 vs -1.8% for the type (508 events); offering, price under $5: -5.5% d5 vs -1.8% for the type (988 events); offering, size under $300m: -5.4% d5 vs -1.8% for the type (960 events)
+- NEWS TRACKER (descriptive): biggest differences within a news type: offering, own_history big movers before (5%+): -5.8% d5 vs -1.9% for the type (521 events); offering, price under $5: -5.7% d5 vs -1.9% for the type (1003 events); offering, size under $300m: -5.6% d5 vs -1.8% for the type (974 events)
 - SIGNALS (research loop, records only): 75 new signal(s) on the 2026-12-16 close from 28 idea(s), 1 from ideas that passed or nearly passed; 4257 trades open across all tested ideas.
 - SIGNALS forward (last 45 days): best is inplay_crash_short main at +6.37% a trade over 17 closed (9 wins) [FAIL].
-- SITUATIONS: held or set up today and in a named event: JBL (earnings).
+- SITUATIONS: held or set up today and in a named event: WOLF (offering), MBX (earnings), MEI (earnings).
 
 ## Scorecard (real paper trades, IBKR Tiered fees taken off)
 
@@ -53,8 +53,7 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 ## Plumbing
 
 - Passes run: 26 of 25
-- Live signals seen by the bot: 4, bought 0
-  - skipped, score N below N: 4
+- Live signals seen by the bot: 0, bought 0
 - Problems: none
 
 ## The whole pipeline
@@ -64,7 +63,7 @@ Nothing needs your attention from the other bots.
 | Bot | Today |
 |---|---|
 | Crawler | healthy |
-| Setup and decision (reclaim) | 4 setups, 0 buy decisions, 0 filled |
+| Setup and decision (reclaim) | 0 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | no fills recorded yet |
 | Overseer | 30 of 30 checks clear |
@@ -72,56 +71,56 @@ Nothing needs your attention from the other bots.
 
 ## News lab: what prices did after each kind of news
 
-24406 of 26022 stored signals measured over 10 day(s) from 2026-12-03; 11205 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+27338 of 28129 stored signals measured over 11 day(s) from 2026-12-03; 12751 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
-| news | 4254 | -0.03% | -0.14% (3710) | -0.53% (1473) | 46% | 0.28% | yes |
-| other news | 830 | -0.06% | -0.18% (716) | -0.64% (309) | 45% | 0.28% | yes |
-| insider sell | 636 | -0.13% | -0.38% (559) | -0.25% (256) | 44% | 0.28% | yes |
-| sec 8k | 520 | -0.03% | +0.09% (435) | -0.73% (200) | 48% | 0.28% | yes |
-| legal | 196 | +0.15% | +0.14% (174) | -0.39% (72) | 44% | 0.28% | yes |
-| 8 k 7.01 | 183 | -0.08% | +0.07% (146) | -2.46% (71) | 46% | 0.28% | yes |
-| 8 k 5.02 | 176 | -0.26% | -0.02% (158) | -0.46% (71) | 48% | 0.28% | yes |
-| sec 6k | 173 | +0.06% | +0.25% (145) | +0.79% (42) | 54% | 0.28% | yes |
-| 8 k 8.01 | 162 | +0.54% | +0.43% (139) | -0.43% (67) | 52% | 0.28% | yes |
-| dividend | 118 | -0.09% | -0.05% (101) | -0.79% (41) | 48% | 0.28% | yes |
-| product launch | 110 | -0.28% | -0.19% (100) | -1.87% (45) | 50% | 0.28% | yes |
-| insider buy | 97 | +0.09% | -0.17% (81) | -2.97% (25) | 43% | 0.28% | yes |
-| 8 k 1.01 | 64 | -0.34% | -0.06% (53) | -1.74% (27) | 47% | 0.28% | yes |
-| merger acquisition | 62 | -0.51% | -0.17% (47) | -2.11% (27) | 53% | 0.28% | yes |
-| offering | 61 | +0.41% | +0.69% (55) | -2.58% (19) | 58% | 0.28% | yes |
+| news | 4830 | -0.07% | -0.21% (4253) | -0.85% (2000) | 44% | 0.28% | yes |
+| other news | 947 | -0.11% | -0.34% (830) | -1.11% (432) | 42% | 0.28% | yes |
+| insider sell | 762 | -0.19% | -0.31% (636) | -0.49% (342) | 43% | 0.28% | yes |
+| sec 8k | 579 | -0.10% | -0.20% (519) | -0.77% (253) | 44% | 0.28% | yes |
+| legal | 218 | +0.15% | +0.20% (196) | -0.11% (94) | 43% | 0.28% | yes |
+| 8 k 7.01 | 199 | +0.03% | -0.23% (183) | -2.34% (86) | 41% | 0.28% | yes |
+| 8 k 5.02 | 196 | -0.36% | -0.24% (176) | -0.77% (86) | 45% | 0.28% | yes |
+| sec 6k | 196 | -0.01% | +0.05% (173) | +0.31% (65) | 50% | 0.28% | yes |
+| 8 k 8.01 | 173 | +0.42% | +0.17% (161) | +0.01% (90) | 48% | 0.27% | yes |
+| dividend | 127 | -0.10% | -0.18% (118) | -1.32% (58) | 43% | 0.28% | yes |
+| product launch | 122 | -0.31% | -0.36% (110) | -1.94% (61) | 47% | 0.28% | yes |
+| insider buy | 116 | +0.04% | -0.00% (97) | -2.82% (37) | 45% | 0.28% | yes |
+| merger acquisition | 75 | -0.45% | -0.67% (62) | -2.24% (32) | 47% | 0.28% | yes |
+| 8 k 1.01 | 71 | -0.35% | -0.55% (64) | -1.14% (31) | 42% | 0.28% | yes |
+| offering | 71 | -0.06% | +1.18% (61) | +0.71% (28) | 61% | 0.28% | yes |
 
 **Every stock the crawler covers**
 
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
-| news | 7081 | -0.22% | +0.03% (6296) | +0.35% (2822) | 46% | 0.50% | yes |
-| other news | 1923 | -0.25% | +0.44% (1689) | +5.76% (834) | 46% | 0.84% | yes |
-| sec 8k | 1458 | -0.57% | +11.36% (1275) | +29.47% (612) | 46% | 1.05% | yes |
-| insider sell | 1076 | -0.27% | -0.46% (968) | -0.71% (525) | 45% | 0.37% | yes |
-| sec 6k | 789 | -0.21% | +7.02% (697) | +36.66% (342) | 51% | 1.15% | yes |
-| mover 10% | 779 | +0.54% | +2.88% (705) | +19.51% (302) | 41% | 1.60% | yes |
-| insider buy | 460 | -0.13% | +0.08% (390) | -1.18% (172) | 46% | 0.61% | yes |
-| 8 k 7.01 | 458 | -0.82% | +43.59% (402) | +75.67% (195) | 42% | 1.02% | yes |
-| mover 25% | 452 | +0.76% | +3.57% (405) | +13.11% (210) | 36% | 1.61% | yes |
-| 8 k 8.01 | 439 | -0.41% | +0.36% (367) | +9.66% (178) | 47% | 0.85% | yes |
-| legal | 430 | -0.43% | -1.13% (383) | -2.37% (192) | 42% | 0.74% | yes |
-| 8 k 5.02 | 372 | -1.31% | -2.47% (337) | -3.24% (166) | 43% | 0.79% | yes |
-| offering | 271 | -1.24% | -3.72% (241) | +26.14% (111) | 44% | 1.72% | yes |
-| 8 k 1.01 | 223 | -0.42% | -1.37% (196) | +11.33% (96) | 44% | 1.23% | yes |
-| volatility pause | 217 | +2.71% | -1.69% (202) | -7.51% (97) | 43% | 0.67% | yes |
+| news | 7955 | -0.23% | -0.03% (7079) | +0.62% (3648) | 45% | 0.52% | yes |
+| other news | 2157 | -0.22% | +0.11% (1922) | +4.77% (1094) | 44% | 0.88% | yes |
+| sec 8k | 1615 | -0.65% | +9.89% (1454) | +24.72% (775) | 44% | 1.07% | yes |
+| insider sell | 1245 | -0.28% | -0.39% (1076) | -0.77% (655) | 44% | 0.37% | yes |
+| sec 6k | 882 | -0.22% | +5.74% (789) | +33.36% (432) | 48% | 1.27% | yes |
+| mover 10% | 814 | +0.48% | +2.69% (777) | +25.07% (396) | 42% | 1.59% | yes |
+| insider buy | 532 | +0.12% | +0.12% (459) | -1.64% (219) | 46% | 0.64% | yes |
+| mover 25% | 519 | +0.64% | +3.35% (451) | +22.00% (261) | 37% | 1.57% | yes |
+| 8 k 7.01 | 502 | -0.95% | +38.46% (456) | +60.60% (248) | 41% | 1.00% | yes |
+| 8 k 8.01 | 481 | -0.62% | +0.06% (436) | +6.73% (229) | 43% | 0.85% | yes |
+| legal | 474 | -0.27% | -0.81% (430) | -2.00% (237) | 43% | 0.75% | yes |
+| 8 k 5.02 | 413 | -1.33% | -2.41% (371) | -3.65% (203) | 41% | 0.78% | yes |
+| offering | 298 | -1.27% | -3.83% (271) | +19.34% (148) | 42% | 1.94% | yes |
+| 8 k 1.01 | 253 | -0.87% | -0.22% (223) | +9.18% (119) | 45% | 1.17% | yes |
+| volatility pause | 238 | +1.95% | -2.20% (217) | -4.58% (124) | 42% | 0.67% | yes |
 
-By market mood (next day, against SPY): market up over 5 days +37.60% over 1963 events; market down over 5 days -0.62% over 19738 events.
+By market mood (next day, against SPY): market up over 5 days +37.60% over 1963 events; market down over 5 days -0.68% over 22424 events.
 
 
 ## Research loop (nightly, proposals only)
 
 RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
 
-Ideas tested project-wide: 505. Last publish 2026-12-16.
+Ideas tested project-wide: 517. Last publish 2026-12-17.
 
 | Proposal | Tier | Test trades | Net/trade | Status |
 |---|---|---|---|---|
@@ -160,11 +159,11 @@ Near misses followed on new data (records only):
 
 ## Shadow strategies (research near misses on live data, records only)
 
-As of 2026-12-16: 3 running, 5 waiting for data or code.
+As of 2026-12-17: 3 running, 5 waiting for data or code.
 
 | Strategy | Tier | Side | Forward trades | Net/trade | Wins | Backtest | Open | New tonight |
 |---|---|---|---|---|---|---|---|---|
-| gap_hold_long | main | buy | 0 | - | 0 | +3.13% | JBL, MBX | JBL |
+| gap_hold_long | main | buy | 0 | - | 0 | +3.13% | JBL, MBX, WOLF | WOLF |
 | reverse_split_short | small | short | 1 | +0.89% | 1 | +8.31% | - | - |
 | deadcat_short | small | short | 0 | - | 0 | +4.13% | - | - |
 
@@ -192,80 +191,81 @@ Ideas sent to the research loop so far: 6.
 
 ## Strategy switcher (forward test, records only)
 
-Signals from the 2026-12-16 close. Conditions: VIX 20-30, S&P trend down, movers normal (older research table).
+Signals from the 2026-12-17 close. Conditions: VIX 20-30, S&P trend down, movers normal (older research table).
 
-Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result, 5 open at most): £2,024 on £2,000 paid in, +24 since 4 Dec, 4 of 5 slots in use.
+Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result, 5 open at most): £2,033 on £2,000 paid in, +33 since 4 Dec, 5 of 5 slots in use.
 
-10-slot account (recorded only; same start, picks, stakes and skips, up to 10 open): £2,010, +10 since 4 Dec, 9 of 10 slots in use, 1 closed.
+10-slot account (recorded only; same start, picks, stakes and skips, up to 10 open): £1,954, -46 since 4 Dec, 10 of 10 slots in use, 1 closed.
 
-Full record (every pick, no cap): started with 27 positions; 28 open, 13 closed at +3.88% a trade (8 wins); picks made live: 14, closed 2 at +13.43%.
+Full record (every pick, no cap): started with 27 positions; 29 open, 13 closed at +3.88% a trade (8 wins); picks made live: 15, closed 2 at +13.43%.
 
-Picks for the next open: WOR buy from gap_hold_long small (expected +3.42%).
+Picks for the next open: none.
 
 | Stock | Side | Strategy | Entered | Open result | Sessions left | Account |
 |---|---|---|---|---|---|---|
-| BBAR | buy | new_low_capitulation_long small | 2026-11-20 | +4.60% | 2 |  |
-| BNAI | short | crash_odds_short small | 2026-12-07 | -15.64% | 2 |  |
-| ELE | buy | new_low_capitulation_long small | 2026-11-20 | +21.19% | 2 |  |
-| SA | buy | new_low_capitulation_long small | 2026-11-20 | +15.88% | 2 |  |
-| SLGL | short | squeeze_short_live_rule small | 2026-12-07 | -9.85% | 2 |  |
-| WCN | buy | first_new_high_long main | 2026-10-23 | -6.95% | 2 |  |
-| IPX | buy | new_low_capitulation_long small | 2026-11-23 | -2.25% | 3 |  |
-| MSBT | buy | new_low_capitulation_long small | 2026-11-23 | -31.76% | 3 |  |
-| MEI | short | deadcat_short small | 2026-12-14 | -3.09% | 7 |  |
-| FLXS | buy | buyback_shrink_long small | 2026-11-02 | -21.45% | 8 |  |
-| MD | buy | buyback_shrink_long small | 2026-11-02 | -5.25% | 8 |  |
-| NOMD | buy | buyback_shrink_long small | 2026-11-02 | -3.10% | 8 |  |
-| SMMT | buy | gap_hold_long main | 2026-12-01 | +13.11% | 8 |  |
-| DD | buy | first_new_high_long main | 2026-11-04 | -3.69% | 10 |  |
-| DEO | buy | first_new_high_long main | 2026-11-06 | +0.94% | 12 |  |
-| AUGO | buy | insider_buyback_book_long main | 2026-12-09 | -7.28% | 14 | yes |
-| BHVN | buy | insider_buyback_book_long main | 2026-12-09 | -10.70% | 14 | yes |
-| MAMA | buy | new_low_capitulation_long small | 2026-12-10 | -0.93% | 15 | yes |
-| MBX | buy | gap_hold_long main | 2026-12-10 | +5.01% | 15 | yes |
-| ASIX | buy | new_low_capitulation_long small | 2026-12-11 | -4.73% | 16 |  |
-| DAKT | buy | new_low_capitulation_long small | 2026-12-11 | +0.21% | 16 |  |
-| MATW | buy | gap_hold_long small | 2026-12-11 | -5.92% | 16 |  |
-| CYPH | short | reverse_split_short main | 2026-12-14 | +9.04% | 17 |  |
-| SF | buy | insider_buyback_book_long main | 2026-12-14 | -1.09% | 17 |  |
-| SNY | buy | first_new_high_long main | 2026-11-25 | -3.35% | 25 |  |
-| CARS | buy | insider_buyback_book_long main | 2026-12-01 | -2.03% | 28 |  |
-| YEXT | buy | insider_buyback_book_long main | 2026-12-01 | -6.28% | 28 |  |
-| JJSF | buy | first_new_high_long small | 2026-11-19 | -6.95% | 41 |  |
+| BBAR | buy | new_low_capitulation_long small | 2026-11-20 | +7.62% | 1 |  |
+| BNAI | short | crash_odds_short small | 2026-12-07 | -28.57% | 1 |  |
+| ELE | buy | new_low_capitulation_long small | 2026-11-20 | +28.95% | 1 |  |
+| SA | buy | new_low_capitulation_long small | 2026-11-20 | +21.84% | 1 |  |
+| SLGL | short | squeeze_short_live_rule small | 2026-12-07 | -15.30% | 1 |  |
+| WCN | buy | first_new_high_long main | 2026-10-23 | -8.01% | 1 |  |
+| IPX | buy | new_low_capitulation_long small | 2026-11-23 | -0.26% | 2 |  |
+| MSBT | buy | new_low_capitulation_long small | 2026-11-23 | -28.28% | 2 |  |
+| MEI | short | deadcat_short small | 2026-12-14 | -42.00% | 6 |  |
+| FLXS | buy | buyback_shrink_long small | 2026-11-02 | -21.57% | 7 |  |
+| MD | buy | buyback_shrink_long small | 2026-11-02 | -5.01% | 7 |  |
+| NOMD | buy | buyback_shrink_long small | 2026-11-02 | -3.60% | 7 |  |
+| SMMT | buy | gap_hold_long main | 2026-12-01 | +17.26% | 7 |  |
+| DD | buy | first_new_high_long main | 2026-11-04 | -1.64% | 9 |  |
+| DEO | buy | first_new_high_long main | 2026-11-06 | +0.00% | 11 |  |
+| AUGO | buy | insider_buyback_book_long main | 2026-12-09 | -5.68% | 13 | yes |
+| BHVN | buy | insider_buyback_book_long main | 2026-12-09 | -5.68% | 13 | yes |
+| MAMA | buy | new_low_capitulation_long small | 2026-12-10 | +7.93% | 14 | yes |
+| MBX | buy | gap_hold_long main | 2026-12-10 | +1.65% | 14 | yes |
+| ASIX | buy | new_low_capitulation_long small | 2026-12-11 | +0.00% | 15 |  |
+| DAKT | buy | new_low_capitulation_long small | 2026-12-11 | -1.23% | 15 |  |
+| MATW | buy | gap_hold_long small | 2026-12-11 | -6.11% | 15 |  |
+| CYPH | short | reverse_split_short main | 2026-12-14 | -2.78% | 16 |  |
+| SF | buy | insider_buyback_book_long main | 2026-12-14 | +0.87% | 16 |  |
+| WOR | buy | gap_hold_long small | 2026-12-17 | +1.66% | 19 | yes |
+| SNY | buy | first_new_high_long main | 2026-11-25 | -3.57% | 24 |  |
+| CARS | buy | insider_buyback_book_long main | 2026-12-01 | -0.78% | 27 |  |
+| YEXT | buy | insider_buyback_book_long main | 2026-12-01 | -5.89% | 27 |  |
+| JJSF | buy | first_new_high_long small | 2026-11-19 | -7.33% | 40 |  |
 
-Not computed by the bot yet: crash_odds_short main (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); crash_odds_short small (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short small (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)); ext_volume_gap_fade_short main (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)).
+Not computed by the bot yet: crash_odds_short main (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short small (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)); crash_odds_short small (needs the crash-odds model; taken from the research loop's own signals when they are for the same day); ext_volume_gap_fade_short main (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)).
 
 Closed so far by strategy: crash_odds_short 3 at +18.19%; deadcat_short 3 at +0.38%; ext_volume_gap_fade_short 1 at +15.14%; first_new_high_long 2 at +14.74%; gap_hold_long 1 at +9.18%; reverse_split_short 3 at -19.68%.
 
 ## News-type tracker (how stocks move after each kind of news; descriptive)
 
-202,283 stock-days with news since 2026-04-29, excess over SPY. Full tables: analysis/news_tracker.md.
+203,794 stock-days with news since 2026-04-29, excess over SPY. Full tables: analysis/news_tracker.md.
 
 | Tag | Events | Gap at open | First day | Next day | 5 days |
 |---|---|---|---|---|---|
-| filing/other news | 79328 | +0.03% | -0.07% | -0.09% | -0.58% |
-| earnings | 25350 | -0.03% | -0.11% | -0.10% | -0.64% |
-| contract/deal | 20647 | +0.24% | +0.08% | -0.17% | -0.70% |
-| m&a | 8648 | +0.31% | -0.01% | -0.27% | -1.07% |
-| analyst up | 8400 | +0.67% | +0.66% | -0.06% | -0.24% |
-| ai/tech theme | 7531 | +0.22% | -0.06% | -0.19% | -0.97% |
-| fda/clinical | 5880 | +0.07% | -0.30% | -0.27% | -0.99% |
-| guidance up | 5660 | +0.30% | +0.37% | -0.08% | -0.18% |
-| offering | 4102 | -1.12% | -1.42% | -0.65% | -1.85% |
-| legal | 3969 | -0.13% | -0.21% | +0.01% | -0.13% |
-| buyback/dividend | 3893 | +0.34% | +0.29% | -0.03% | -0.35% |
-| analyst down | 3706 | -0.85% | -0.84% | -0.07% | +0.06% |
+| filing/other news | 79979 | +0.03% | -0.07% | -0.09% | -0.59% |
+| earnings | 25444 | -0.03% | -0.11% | -0.11% | -0.64% |
+| contract/deal | 20809 | +0.24% | +0.08% | -0.17% | -0.71% |
+| m&a | 8726 | +0.30% | -0.02% | -0.25% | -1.11% |
+| analyst up | 8454 | +0.67% | +0.66% | -0.06% | -0.24% |
+| ai/tech theme | 7590 | +0.23% | -0.03% | -0.18% | -0.96% |
+| fda/clinical | 5929 | +0.06% | -0.30% | -0.28% | -1.00% |
+| guidance up | 5672 | +0.30% | +0.37% | -0.09% | -0.18% |
+| offering | 4162 | -1.14% | -1.45% | -0.68% | -1.87% |
+| legal | 4029 | -0.12% | -0.19% | +0.04% | -0.13% |
+| buyback/dividend | 3911 | +0.33% | +0.28% | -0.05% | -0.37% |
+| analyst down | 3738 | -0.86% | -0.84% | -0.07% | +0.04% |
 
 Biggest differences within a type (30+ events, shrunk toward the type average):
 
-- offering, own_history big movers before (5%+): -5.84% (x_d5) vs -1.85% for the type, 508 events
-- offering, price under $5: -5.53% (x_d5) vs -1.85% for the type, 988 events
-- offering, size under $300m: -5.44% (x_d5) vs -1.78% for the type, 960 events
-- ai/tech theme, price under $5: -4.48% (x_d5) vs -0.97% for the type, 1424 events
-- ai/tech theme, size under $300m: -4.26% (x_d5) vs -0.91% for the type, 1208 events
-- ai/tech theme, traded_value under $3m/day: -4.03% (x_d5) vs -0.97% for the type, 1415 events
-- ai/tech theme, own_history big movers before (5%+): -4.00% (x_d5) vs -0.97% for the type, 788 events
-- contract/deal, price under $5: -3.55% (x_d5) vs -0.70% for the type, 3092 events
+- offering, own_history big movers before (5%+): -5.83% (x_d5) vs -1.87% for the type, 521 events
+- offering, price under $5: -5.69% (x_d5) vs -1.87% for the type, 1003 events
+- offering, size under $300m: -5.62% (x_d5) vs -1.82% for the type, 974 events
+- ai/tech theme, price under $5: -4.46% (x_d5) vs -0.96% for the type, 1444 events
+- ai/tech theme, size under $300m: -4.26% (x_d5) vs -0.91% for the type, 1225 events
+- ai/tech theme, traded_value under $3m/day: -4.00% (x_d5) vs -0.96% for the type, 1436 events
+- offering, run_up_20d down 15%+: -4.82% (x_d5) vs -1.92% for the type, 710 events
+- offering, traded_value under $3m/day: -4.79% (x_d5) vs -1.91% for the type, 1277 events
 
 ## Research signals of the day (records only)
 
@@ -308,28 +308,23 @@ New signals (entered at the next open if an idea were live): JBL long (gap_hold_
 
 ## Situations and book risk (records only)
 
-210 stocks labelled on 2026-12-16; market cell 20-30|down|normal. halt_reopen 6, offering 8, earnings 7, news_gap_up 22, news_gap_down 4, no_news_gap_up 13, no_news_gap_down 2, news_mover_up 13, news_mover_down 8, no_news_mover_up 29, no_news_mover_down 31, news_no_move 28, quiet 39.
+208 stocks labelled on 2026-12-17; market cell 20-30|down|normal. halt_reopen 8, offering 7, earnings 9, news_gap_up 13, no_news_gap_up 13, no_news_gap_down 2, news_mover_up 30, news_mover_down 2, no_news_mover_up 79, no_news_mover_down 6, news_no_move 9, quiet 30.
 
 | Stock | Why it is on the list | Strategy | Event | Catalyst | Move | Chart |
 |---|---|---|---|---|---|---|
-| JBL | setup | gap_hold_long | earnings | earnings | up 15%+ |  |
-| TER | setup | reclaim | news_gap_up | analyst | up 5-10% |  |
-| FICO | setup | reclaim | news_mover_up | contract/deal | up 5-10% | mixed |
-| APP | setup | reclaim | news_no_move | m&a | up 0-5% |  |
-| CYPH | forward_book | reverse_split_short | news_no_move | filing/other news |  |  |
-| DAKT | forward_book | new_low_capitulation_long | news_no_move | filing/other news |  |  |
-| ELE | forward_book | new_low_capitulation_long | news_no_move | guidance |  |  |
-| HAS | forward_book | first_new_high_long | news_no_move | contract/deal | up 0-5% |  |
-| MAMA | forward_book | new_low_capitulation_long | news_no_move | insider/stake |  |  |
-| MBX | forward_book | gap_hold_long | news_no_move | insider/stake |  |  |
-| MEI | forward_book | deadcat_short | news_no_move | buyback/dividend |  |  |
-| ORCL | setup | reclaim | news_no_move | fda/clinical | up 0-5% |  |
+| WOLF | setup | gap_hold_long | offering | offering |  |  |
+| MBX | forward_book | gap_hold_long | earnings | earnings |  |  |
+| MEI | forward_book | deadcat_short | earnings | earnings | up 15%+ | mixed |
+| BNAI | forward_book | crash_odds_short | news_mover_up | filing/other news | up 15%+ | bear |
+| BBAR | forward_book | new_low_capitulation_long | news_no_move | analyst |  |  |
+| ELE | forward_book | new_low_capitulation_long | news_no_move | filing/other news |  |  |
+| IPX | forward_book | new_low_capitulation_long | news_no_move | fda/clinical |  |  |
+| MD | forward_book | buyback_shrink_long | news_no_move | filing/other news |  |  |
 | SF | forward_book | insider_buyback_book_long | news_no_move | analyst |  |  |
-| SMMT | forward_book | gap_hold_long | news_no_move | guidance |  |  |
-| SNY | forward_book | first_new_high_long | news_no_move | m&a | down 0-5% | mixed |
+| SNY | forward_book | first_new_high_long | news_no_move | fda/clinical |  |  |
 
-- forward_account: 4 positions, long 12.81%, short 0%. Inside every cap.
-- forward_all: 28 positions, long 120.0%, short 20.0%. Over: gross 140.0% against a cap of 100%; long 120.0% against a cap of 80%; situation news_no_move (long) 35.0% against a cap of 30%.
+- forward_account: 5 positions, long 21.26%, short 0%. Inside every cap.
+- forward_all: 29 positions, long 125.0%, short 20.0%. Over: gross 145.0% against a cap of 100%; long 125.0% against a cap of 80%; sector Materials 35.0% against a cap of 30%.
 
 Nothing is blocked: the caps in config/book_risk.yaml are measured only until James switches them on.
 
@@ -337,12 +332,7 @@ Nothing is blocked: the caps in config/book_risk.yaml are measured only until Ja
 
 Every reclaim at any score, replayed with the bot's exits and costs, next to a random stock bought at the same time.
 
-| Today | Evening score | Live score | Buy bar | Deepest drop | Result after costs | Random stock | Bot did |
-|---|---|---|---|---|---|---|---|
-| APP | 29 | 29 | 19 | -3.08% | +0.73% | -0.62% | skip (score 29.0 below 70) |
-| FICO | 20 | 20 | 6 | -2.99% | +1.79% | +1.79% | skip (score 20.0 below 70) |
-| ORCL | 20 | 20 | 19 | -3.96% | +1.26% | +0.07% | skip (score 20.0 below 70) |
-| TER | 10 | 10 | 18 | -2.56% | +1.76% | +0.15% | skip (score 10.0 below 70) |
+No reclaim signals today.
 
 | Score band (all days so far) | Signals | Avg after costs | Wins | Random | Edge over random |
 |---|---|---|---|---|---|
