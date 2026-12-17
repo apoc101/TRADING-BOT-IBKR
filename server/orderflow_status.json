@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T23:10:10.251555+00:00",
+ "time": "2026-12-17T23:20:19.141614+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "BDRX",
   "WIMI",
-  "VBIO",
   "BNKK"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "BDRX": "catalyst",
   "WIMI": "flex:halt",
-  "VBIO": "catalyst",
   "BNKK": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "ROCK"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 700.5,
+ "l1_rows_per_min": 706.6,
  "watching": {
   "ACET": [
    "gap +14% pm $0.0m",
@@ -108,7 +108,7 @@
   ],
   "IAM": [
    "news partnership #41841",
-   "crawler watchlist #39"
+   "crawler watchlist #40"
   ],
   "IVF": [
    "news buyback #42232",
@@ -122,7 +122,7 @@
   ],
   "JILL": [
    "news 8-K 1.01 #41241",
-   "crawler watchlist #47"
+   "crawler watchlist #48"
   ],
   "LVO": [
    "news earnings #43077",
@@ -151,7 +151,7 @@
   ],
   "MWYN": [
    "news other news #41828",
-   "crawler watchlist #43"
+   "crawler watchlist #44"
   ],
   "NAC": [
    "gap +30% pm $0.0m"
@@ -175,12 +175,12 @@
   ],
   "PMN": [
    "news mover 25% #43172",
-   "crawler watchlist #34"
+   "crawler watchlist #35"
   ],
   "PPCB": [
    "gap +19% pm $8.5m",
    "news mover 25% #42586",
-   "crawler watchlist #41"
+   "crawler watchlist #42"
   ],
   "QQQ": [
    "core"
@@ -198,11 +198,10 @@
   ],
   "STG": [
    "news mover 25% #43249",
-   "crawler watchlist #30"
+   "crawler watchlist #31"
   ],
   "SWMR": [
-   "news 8-K 1.01 #40996",
-   "crawler watchlist #50"
+   "news 8-K 1.01 #40996"
   ],
   "TARA": [
    "news offering #40450"
@@ -247,18 +246,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-17T10:21:15+00:00",
-   "symbol": "HCAI",
-   "on": false
-  },
-  {
-   "t": "2026-12-17T10:21:15+00:00",
-   "symbol": "MLKN",
-   "on": true,
-   "slot": "flex",
-   "score": 11.22
-  },
   {
    "t": "2026-12-17T10:41:20+00:00",
    "symbol": "MLKN",
@@ -486,20 +473,32 @@
    "on": true,
    "slot": "catalyst",
    "score": 70.35
+  },
+  {
+   "t": "2026-12-17T23:17:42+00:00",
+   "symbol": "VBIO",
+   "on": false
+  },
+  {
+   "t": "2026-12-17T23:17:42+00:00",
+   "symbol": "BDRX",
+   "on": true,
+   "slot": "catalyst",
+   "score": 61.6
   }
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 849,
+  "minutes": 859,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "WIMI": [
+  "BDRX": [
    "NASDAQ",
    "IEX"
   ],
-  "VBIO": [
+  "WIMI": [
    "NASDAQ",
    "IEX"
   ],
@@ -509,25 +508,13 @@
   ]
  },
  "rows": {
-  "l1": 1316899,
-  "trades": 810055,
-  "quotes": 441338,
-  "depth": 2664123,
-  "events": 3327
+  "l1": 1324843,
+  "trades": 814960,
+  "quotes": 443871,
+  "depth": 2673654,
+  "events": 3350
  },
  "errors": [
-  {
-   "t": 1797538602,
-   "code": 101,
-   "symbol": "ROCK",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797538947,
-   "code": 2152,
-   "symbol": "VBIO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797540401,
    "code": 101,
@@ -575,6 +562,18 @@
    "code": 101,
    "symbol": "ROCK",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797549399,
+   "code": 101,
+   "symbol": "ROCK",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797549463,
+   "code": 2152,
+   "symbol": "BDRX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
