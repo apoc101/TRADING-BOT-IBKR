@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T01:34:45Z",
- "date": "2026-12-16",
+ "updated": "2026-12-17T14:02:15Z",
+ "date": "2026-12-17",
  "enforce": false,
  "caps": {
   "gross": 100,
@@ -16,40 +16,41 @@
  "clusters_as_of": "2026-12-16",
  "books": {
   "forward_account": {
-   "positions": 4,
-   "gross": 12.81,
-   "long": 12.81,
+   "positions": 5,
+   "gross": 21.35,
+   "long": 21.35,
    "short": 0,
-   "net": 12.81,
+   "net": 21.35,
    "name": {
+    "WOR": 8.54,
     "MBX": 4.79,
     "MAMA": 3.08,
     "AUGO": 2.47,
     "BHVN": 2.47
    },
    "sector": {
+    "Materials": 11.01,
     "Health Care": 7.26,
-    "Consumer Staples": 3.08,
-    "Materials": 2.47
+    "Consumer Staples": 3.08
    },
    "strategy": {
+    "gap_hold_long": 13.33,
     "insider_buyback_book_long": 4.94,
-    "gap_hold_long": 4.79,
     "new_low_capitulation_long": 3.08
    },
    "situation": {
-    "news_no_move (long)": 7.87
+    "news_no_move (long)": 4.79
    },
    "micro": 0,
    "cluster": {},
    "breaches": []
   },
   "forward_all": {
-   "positions": 28,
-   "gross": 140.0,
-   "long": 120.0,
+   "positions": 29,
+   "gross": 145.0,
+   "long": 125.0,
    "short": 20.0,
-   "net": 100.0,
+   "net": 105.0,
    "name": {
     "BBAR": 5.0,
     "BNAI": 5.0,
@@ -78,10 +79,11 @@
     "SNY": 5.0,
     "CARS": 5.0,
     "YEXT": 5.0,
-    "JJSF": 5.0
+    "JJSF": 5.0,
+    "WOR": 5.0
    },
    "sector": {
-    "Materials": 30.0,
+    "Materials": 35.0,
     "Health Care": 30.0,
     "Financials": 20.0,
     "Information Technology": 20.0,
@@ -94,18 +96,18 @@
     "new_low_capitulation_long": 40.0,
     "first_new_high_long": 25.0,
     "insider_buyback_book_long": 25.0,
+    "gap_hold_long": 20.0,
     "buyback_shrink_long": 15.0,
-    "gap_hold_long": 15.0,
     "crash_odds_short": 5.0,
     "squeeze_short_live_rule": 5.0,
     "deadcat_short": 5.0,
     "reverse_split_short": 5.0
    },
    "situation": {
-    "news_no_move (long)": 35.0,
-    "news_no_move (short)": 10.0
+    "news_no_move (long)": 25.0,
+    "news_no_move (short)": 5.0
    },
-   "micro": 10.0,
+   "micro": 5.0,
    "cluster": {
     "AUGO+ELE": 10.0,
     "SLGL+SMMT": 0.0
@@ -114,18 +116,18 @@
     {
      "cap": "gross",
      "group": "",
-     "pct": 140.0,
+     "pct": 145.0,
      "limit": 100
     },
     {
      "cap": "long",
      "group": "",
-     "pct": 120.0,
+     "pct": 125.0,
      "limit": 80
     },
     {
-     "cap": "situation",
-     "group": "news_no_move (long)",
+     "cap": "sector",
+     "group": "Materials",
      "pct": 35.0,
      "limit": 30
     }

@@ -1,13 +1,13 @@
 {
  "signal_date": "2026-12-16",
- "research_as_of": "2026-12-15",
+ "research_as_of": "2026-12-16",
  "conditions": {
   "vix": "20-30",
   "spy_trend": "down",
   "movers": "normal"
  },
  "cell": "20-30|down|normal",
- "stale_conditions": true,
+ "stale_conditions": false,
  "max_new": 3,
  "picks": [
   {
@@ -24,17 +24,22 @@
    "dollar_vol_m": 12.81,
    "easy_to_borrow": null,
    "expected_net_pct": 3.42,
-   "sizing": {
-    "conf_past_trades": 90,
-    "conf_spread_pct": 18.92,
-    "conf_lower_bound_pct": 1.69,
-    "stake_gain_pct": 8.54,
-    "stake_floor_pct": 8.54,
-    "conf_source": "research"
-   },
    "borrow_flat_per_year": 0.0,
    "source": "bot",
-   "rank": 1
+   "rank": 1,
+   "conf_past_trades": 90,
+   "conf_spread_pct": 18.92,
+   "conf_lower_bound_pct": 1.69,
+   "stake_gain_pct": 8.54,
+   "stake_floor_pct": 8.54,
+   "conf_source": "research",
+   "stake_gain_gbp": 172.87,
+   "stake_floor_gbp": 172.87,
+   "stake_flat_gbp": 101.21,
+   "account": true,
+   "stake_gbp": 172.87,
+   "account10": true,
+   "stake10_gbp": 171.63
   }
  ],
  "skipped": [],
@@ -63,8 +68,9 @@
     "stake_floor_pct": 5.0,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "squeeze_short_live_rule",
@@ -100,7 +106,7 @@
    "candidates": [],
    "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.",
    "on": true,
-   "expected_net_pct": 6.55,
+   "expected_net_pct": 6.23,
    "past_trades": 18,
    "settings": {
     "min_odds": 0.05,
@@ -109,8 +115,8 @@
    },
    "sizing": {
     "conf_past_trades": 18,
-    "conf_spread_pct": 28.15,
-    "conf_lower_bound_pct": 2.49,
+    "conf_spread_pct": 27.98,
+    "conf_lower_bound_pct": 2.19,
     "stake_gain_pct": 10.0,
     "stake_floor_pct": 5.0,
     "conf_source": "research"
@@ -142,8 +148,9 @@
     "stake_floor_pct": 5.0,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "gap_hold_long",
@@ -171,8 +178,11 @@
     "stake_floor_pct": 8.54,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": [
+    "WOR"
+   ]
   },
   {
    "strategy": "deadcat_short",
@@ -199,35 +209,9 @@
     "stake_floor_pct": 7.55,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
-  },
-  {
-   "strategy": "crash_odds_short",
-   "tier": "small",
-   "side": "short",
-   "wired": "not wired",
-   "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
-   "candidates": [],
-   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.",
-   "on": true,
-   "expected_net_pct": 2.84,
-   "past_trades": 58,
-   "settings": {
-    "min_odds": 0.05,
-    "hold": 10,
-    "stop": null
-   },
-   "sizing": {
-    "conf_past_trades": 58,
-    "conf_spread_pct": 31.55,
-    "conf_lower_bound_pct": -0.52,
-    "stake_gain_pct": 7.1,
-    "stake_floor_pct": 7.1,
-    "conf_source": "research"
-   },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "ext_volume_gap_fade_short",
@@ -260,6 +244,33 @@
    "near_wide": false
   },
   {
+   "strategy": "crash_odds_short",
+   "tier": "small",
+   "side": "short",
+   "wired": "not wired",
+   "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
+   "candidates": [],
+   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account.",
+   "on": true,
+   "expected_net_pct": 2.37,
+   "past_trades": 58,
+   "settings": {
+    "min_odds": 0.05,
+    "hold": 10,
+    "stop": null
+   },
+   "sizing": {
+    "conf_past_trades": 58,
+    "conf_spread_pct": 31.5,
+    "conf_lower_bound_pct": -0.99,
+    "stake_gain_pct": 5.92,
+    "stake_floor_pct": 5.92,
+    "conf_source": "research"
+   },
+   "near": null,
+   "near_wide": false
+  },
+  {
    "strategy": "extension_short",
    "tier": "main",
    "side": "short",
@@ -284,8 +295,9 @@
     "stake_floor_pct": 4.96,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "buyback_shrink_long",
@@ -312,8 +324,9 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "first_new_high_long",
@@ -340,8 +353,9 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "new_low_capitulation_long",
@@ -368,8 +382,11 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [
+    "AG"
+   ],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "new_low_capitulation_long",
@@ -399,8 +416,18 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [
+    "CTGO",
+    "GBX",
+    "GOOS",
+    "IE",
+    "LAND"
+   ],
+   "near_wide": false,
+   "research_signals": [
+    "ALKT",
+    "DFH"
+   ]
   },
   {
    "strategy": "insider_buyback_book_long",
@@ -565,8 +592,13 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [
+    "EXK"
+   ],
+   "near_wide": false,
+   "research_signals": [
+    "JBL"
+   ]
   },
   {
    "strategy": "buyback_shrink_long",
@@ -593,8 +625,9 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "deadcat_short",
@@ -621,8 +654,9 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "first_new_high_long",
@@ -633,7 +667,7 @@
    "candidates": [],
    "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only.",
    "on": false,
-   "expected_net_pct": -0.84,
+   "expected_net_pct": -0.85,
    "past_trades": 58,
    "settings": {
     "vr": 2.5,
@@ -643,14 +677,15 @@
    },
    "sizing": {
     "conf_past_trades": 58,
-    "conf_spread_pct": 25.73,
+    "conf_spread_pct": 25.72,
     "conf_lower_bound_pct": -3.59,
     "stake_gain_pct": 2.5,
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "extension_short",
@@ -677,8 +712,9 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "lottery_short",
@@ -689,7 +725,7 @@
    "candidates": [],
    "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.",
    "on": false,
-   "expected_net_pct": -2.49,
+   "expected_net_pct": -2.46,
    "past_trades": 100,
    "settings": {
     "k": 10,
@@ -698,14 +734,15 @@
    },
    "sizing": {
     "conf_past_trades": 100,
-    "conf_spread_pct": 28.99,
-    "conf_lower_bound_pct": -5.03,
+    "conf_spread_pct": 28.67,
+    "conf_lower_bound_pct": -4.97,
     "stake_gain_pct": 2.5,
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "lottery_short",
@@ -731,8 +768,9 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "tax_loss_rebound_long",
@@ -751,8 +789,9 @@
     "hold": 10
    },
    "sizing": null,
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   },
   {
    "strategy": "tax_loss_rebound_long",
@@ -771,12 +810,15 @@
     "hold": 10
    },
    "sizing": null,
-   "near": null,
-   "near_wide": false
+   "near": [],
+   "near_wide": false,
+   "research_signals": []
   }
  ],
- "agreement": null,
- "spare": [],
+ "agreement": {
+  "parts_checked": 18,
+  "same": 18
+ },
  "opportunities": [
   {
    "symbol": "WOR",
@@ -793,9 +835,28 @@
   }
  ],
  "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule",
- "finalized": false,
- "borrow_as_of": "2026-12-16",
- "borrow_live_as_of": null,
+ "benchmark": {
+  "waiting": null,
+  "account": {
+   "value_gbp": 1957.71,
+   "paid_in_gbp": 2000,
+   "start_value_gbp": 2000,
+   "since_start_gbp": -42.29,
+   "open": 0,
+   "max_open": 5,
+   "stake_pct": 5,
+   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+   "carried_in": 0,
+   "closed": 1,
+   "closed_new": 1,
+   "passed_over": []
+  },
+  "signals": 1,
+  "open": []
+ },
+ "finalized": true,
+ "finalized_at": "2026-12-17 09:02",
+ "entry_date": "2026-12-17",
  "book": [
   {
    "symbol": "BBAR",
@@ -1388,37 +1449,36 @@
    "open_pct": -6.95,
    "sessions_held": 19,
    "sessions_left": 41
+  },
+  {
+   "symbol": "WOR",
+   "side": "buy",
+   "part": "gap_hold_long",
+   "tier": "small",
+   "source": "bot",
+   "expected_net_pct": 3.42,
+   "hold": 20,
+   "entry_date": "2026-12-17",
+   "note": "entered at today's open",
+   "account": true,
+   "stake_gbp": 172.87,
+   "account10": true,
+   "stake10_gbp": 171.63
   }
  ],
  "book_as_of": "2026-12-16",
- "benchmark": {
-  "waiting": null,
-  "account": {
-   "value_gbp": 1957.71,
-   "paid_in_gbp": 2000,
-   "start_value_gbp": 2000,
-   "since_start_gbp": -42.29,
-   "open": 0,
-   "max_open": 5,
-   "stake_pct": 5,
-   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
-   "carried_in": 0,
-   "closed": 1,
-   "closed_new": 1,
-   "passed_over": []
-  },
-  "signals": 1,
-  "open": []
- },
- "updated": "2026-12-16T21:49:07.539106+00:00",
+ "borrow_as_of": "2026-12-16",
+ "borrow_live_as_of": null,
+ "finalized_late": false,
+ "updated": "2026-12-17T09:02:07.466732-05:00",
  "record": {
   "since": "2026-10-12",
-  "setups": 41,
+  "setups": 42,
   "started_with": 27,
-  "new_picks": 14,
+  "new_picks": 15,
   "new_closed": 2,
   "new_net_pct": 13.43,
-  "open": 28,
+  "open": 29,
   "closed": 13,
   "net_pct": 3.88,
   "wins": 8,
@@ -1685,7 +1745,7 @@
   "paid_in_gbp": 2000,
   "start_value_gbp": 2000,
   "since_start_gbp": 24.27,
-  "open": 4,
+  "open": 5,
   "max_open": 5,
   "stake_pct": 5,
   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
@@ -1772,7 +1832,7 @@
   "paid_in_gbp": 2000,
   "start_value_gbp": 2000,
   "since_start_gbp": 9.76,
-  "open": 9,
+  "open": 10,
   "max_open": 10,
   "stake_pct": 5,
   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
