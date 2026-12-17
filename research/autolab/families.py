@@ -2232,6 +2232,37 @@ def s_margin_expansion(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_loss_debt_raise(mkt, tier, q):
+    """A new direct financial obligation (8-K item 2.03: notes, credit lines, convertibles) filed by a company whose
+    latest annual net loss is larger than `q` of its cash: short the next open (loss-makers that borrow against a
+    thin cash pile are usually funding losses with convertibles that later convert into stock)."""
+    import refdata
+    ev = filings_8k(mkt, r"2\.03")
+    ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    cash = refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        burn = np.where((ni < 0) & (cash > 0), -ni / cash, np.nan)
+    return ev & (np.nan_to_num(burn) >= q) & tier_mask(mkt, tier)
+
+
+def s_cash_rich_low(mkt, tier, cover):
+    """A profitable stock (latest annual net income > 0) closes at a new 1-year low while its cash covers `cover`+ of
+    its market value: buy the next open (a cash cushion limits the downside of a capitulation low; Graham-style
+    margin of safety timed to the selling climax)."""
+    import refdata
+    cash = refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue")
+    li = refdata.fact(mkt, "Liabilities")
+    ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    mc = _mcap(mkt)
+    c = mkt.df["close"]
+    low = (c <= c.rolling(252, min_periods=200).min()).to_numpy(bool)
+    first = low.copy()
+    first[1:] &= ~low[:-1]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        cov = np.where((mc > 0) & (cash > 0), (cash - 0.5 * np.nan_to_num(li)) / mc, np.nan)
+    return first & (np.nan_to_num(cov) >= cover) & (np.nan_to_num(ni) > 0) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3821,6 +3852,20 @@ FAMILIES = [
            "profitability level test (uses the change). Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_margin_expansion, ("k",), added="2026-12-16"),
+    Family("loss_debt_raise_short", "SEC 8-K store (item 2.03, not tested before) + XBRL accounts. Short the next "
+           "open after a company files a new debt obligation while its yearly net loss is 50% or 100%+ of its cash; "
+           "hold 10 or 20 days. Reason: loss-makers borrowing on a thin cash pile usually issue convertibles that "
+           "turn into stock sold into the market. Different from the failed cash-runway short (needs the financing "
+           "event). Needs a margin account.",
+           -1, {"q": [0.5, 1.0], "hold": [10, 20], "stop": [None]},
+           s_loss_debt_raise, ("q",), added="2026-12-17"),
+    Family("cash_rich_low_long", "New data (SEC XBRL cash, liabilities, net income). Buy the next open after a "
+           "profitable stock first closes at a 1-year low while cash minus half its liabilities is 30% or 50%+ of its "
+           "market value; hold 20 or 40 days. Reason: a big cash cushion caps the downside of a selling climax. "
+           "Different from the failed net-net and 52-week-low tests (needs both the cash cover and the fresh low). "
+           "Long-only.",
+           1, {"cover": [0.3, 0.5], "hold": [20, 40], "stop": [None]},
+           s_cash_rich_low, ("cover",), added="2026-12-17"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
