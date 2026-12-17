@@ -2342,6 +2342,69 @@ def s_dividend_raise(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_book_to_market(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest book-to-market ratio (latest stockholders' equity
+    / market value, equity positive, ratio under 5) (Fama and French 1992: high book-to-market stocks earn more)."""
+    def f():
+        import refdata
+        be = refdata.fact(mkt, "StockholdersEquity")
+        mc = _mcap(mkt)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            bm = np.where((be > 0) & (mc > 0), be / mc, np.nan)
+        return np.where(bm < 5, bm, np.nan).astype("float32")
+    score = _memo(mkt, "book_to_market", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def _eps_streak(mkt):
+    """[T, N] int16 at the session a quarterly diluted EPS becomes usable: +s when it is the s-th straight quarter above
+    the same quarter a year earlier, -s when it falls short after s straight rises, 0 elsewhere. First-filed values
+    only; fourth quarters are not reported separately, so a streak counts the quarters that are."""
+    def f():
+        import refdata
+        df = refdata.facts_table("EarningsPerShareDiluted")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.zeros((mkt.T, mkt.N), dtype="int16")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals, filed = g["end"].to_numpy(), g["val"].to_numpy("float64"), g["filed"]
+            run = 0
+            for i in range(len(g)):
+                lag = ends[i] - np.timedelta64(365, "D")
+                j = np.flatnonzero(np.abs((ends[:i] - lag) / np.timedelta64(1, "D")) <= 20)
+                if len(j) == 0:
+                    run = 0
+                    continue
+                up = vals[i] > vals[j[-1]]
+                mark = run + 1 if up else -run
+                if mark:
+                    t = refdata._known_from(mkt, pd.Series([filed.iloc[i]]))[0]
+                    if t < mkt.T:
+                        out[t, col[tk]] = max(min(mark, 999), -999)
+                run = run + 1 if up else 0
+        return out
+    return _memo(mkt, "eps_streak", f)
+
+
+def s_eps_streak(mkt, tier, n):
+    """The session a quarterly report makes it exactly `n` straight quarters of diluted EPS above the same quarter a
+    year earlier: buy the next open (Barth, Elliott and Finn 1999: strings of rising earnings earn a growing
+    premium while they last)."""
+    return (_eps_streak(mkt) == n) & tier_mask(mkt, tier)
+
+
+def s_eps_streak_break(mkt, tier, n):
+    """The session a quarterly report shows diluted EPS below the same quarter a year earlier after `n`+ straight
+    rises: short the next open (the premium for an earnings string is lost when it breaks, and the re-rating takes
+    weeks)."""
+    return (_eps_streak(mkt) <= -n) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3974,6 +4037,23 @@ FAMILIES = [
            "tests (this is the change in the dividend). Long-only.",
            1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
            s_dividend_raise, ("k",), added="2026-12-17"),
+    Family("book_to_market_long", "New data (SEC XBRL stockholders' equity, shares). Web research (Fama and French "
+           "1992). Each month buy the 20 or 40 stocks with the highest book value to market value; hold 20 or 40 days. "
+           "Reason: the classic value premium. Different from the failed earnings-yield and net-net tests (book value, "
+           "not profit or liquidation value). Long-only.",
+           1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_book_to_market, ("k",), added="2026-12-17"),
+    Family("eps_streak_long", "New data (SEC XBRL quarterly EPS). Web research (Barth, Elliott and Finn 1999). Buy the "
+           "next open after a report makes it exactly 4 or 6 straight quarters of EPS above the year-ago quarter; hold "
+           "20 or 40 days. Reason: strings of rising earnings earn a growing premium. Different from the failed "
+           "earnings-surprise drift (size of one surprise) and first-profit tests. Long-only.",
+           1, {"n": [4, 6], "hold": [20, 40], "stop": [None]},
+           s_eps_streak, ("n",), added="2026-12-17"),
+    Family("eps_streak_break_short", "New data (SEC XBRL quarterly EPS). Short the next open after a report shows EPS "
+           "below the year-ago quarter following 4 or 6+ straight rises; hold 20 or 40 days. Reason: the premium for an "
+           "earnings string is lost when it breaks and the re-rating takes weeks. Needs a margin account.",
+           -1, {"n": [4, 6], "hold": [20, 40], "stop": [None]},
+           s_eps_streak_break, ("n",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-17"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
