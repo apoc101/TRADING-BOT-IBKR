@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T10:31:11.872347+00:00",
+ "time": "2026-12-17T10:41:14.396396+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -22,9 +22,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "XPON"
+ ],
  "line_cap": 56,
- "l1_rows_per_min": 860.7,
+ "l1_rows_per_min": 752.5,
  "watching": {
   "ADVB": [
    "scanner TOP_PERC_GAIN #14"
@@ -273,7 +275,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 90,
+  "minutes": 100,
   "missing": 0,
   "gaps": []
  },
@@ -292,19 +294,13 @@
   ]
  },
  "rows": {
-  "l1": 68733,
-  "trades": 58601,
-  "quotes": 44479,
-  "depth": 107129,
-  "events": 269
+  "l1": 75817,
+  "trades": 64667,
+  "quotes": 49401,
+  "depth": 114802,
+  "events": 275
  },
  "errors": [
-  {
-   "t": 1797498081,
-   "code": 2152,
-   "symbol": "AMIX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; TXSE; AMEX; PEARL; CHX; IBEOS; T24X; MEMX; EARLY; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market "
-  },
   {
    "t": 1797498081,
    "code": 2152,
@@ -358,6 +354,12 @@
    "code": 2152,
    "symbol": "MLKN",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; U"
+  },
+  {
+   "t": 1797503480,
+   "code": 101,
+   "symbol": "XPON",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
