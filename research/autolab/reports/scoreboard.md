@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 505 ideas and about 30,244 settings tested (343 ideas / 2639 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 509 ideas and about 30,260 settings tested (347 ideas / 2655 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -347,3 +347,7 @@ Project-wide count: 505 ideas and about 30,244 settings tested (343 ideas / 2639
 | sp500_addition_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
 | margin_expansion_long | main | FAIL | 926 | +1.58% | +0.92% | 0.05 | +0.01% | does not beat random stocks |
 | margin_expansion_long | small | FAIL | 389 | +1.66% | -0.13% | 0.06 | +0.23% | not steady across years |
+| loss_debt_raise_short | main | FAIL | 360 | -0.57% | - | nan | -0.46% | pass mark (+0.5%/trade net) |
+| loss_debt_raise_short | small | FAIL | 355 | -0.82% | - | nan | +0.08% | pass mark (+0.5%/trade net) |
+| cash_rich_low_long | main | FAIL | 70 | +6.34% | +4.75% | 0.11 | +0.13% | too few out-of-sample trades |
+| cash_rich_low_long | small | FAIL | 82 | +5.08% | +2.06% | 0.09 | +0.15% | too few out-of-sample trades |

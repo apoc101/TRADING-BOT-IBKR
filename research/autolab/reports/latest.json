@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 343,
-  "loop_variants": 2639
+  "loop_ideas": 347,
+  "loop_variants": 2655
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,36 +21,36 @@
  },
  "round": [
   {
-   "family": "debt_paydown_long",
+   "family": "loss_debt_raise_short",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 990,
-   "oos_net": 0.015312568222516294,
-   "failed_at": "does not beat random stocks"
-  },
-  {
-   "family": "debt_paydown_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 661,
-   "oos_net": 0.0021118368941623806,
+   "oos_trades": 360,
+   "oos_net": -0.005666241205737846,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "industry_relative_dip_long",
+   "family": "loss_debt_raise_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 355,
+   "oos_net": -0.008237515119393359,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "cash_rich_low_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 3899,
-   "oos_net": -0.00011298595139103242,
-   "failed_at": "pass mark (+0.5%/trade net)"
+   "oos_trades": 70,
+   "oos_net": 0.06341938755650618,
+   "failed_at": "too few out-of-sample trades"
   },
   {
-   "family": "industry_relative_dip_long",
+   "family": "cash_rich_low_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 1044,
-   "oos_net": -0.009082238998156845,
-   "failed_at": "pass mark (+0.5%/trade net)"
+   "oos_trades": 82,
+   "oos_net": 0.05075288571477543,
+   "failed_at": "too few out-of-sample trades"
   }
  ],
  "proposals": [
