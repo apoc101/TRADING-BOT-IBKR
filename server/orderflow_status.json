@@ -1,21 +1,21 @@
 {
- "time": "2026-12-17T10:41:14.396396+00:00",
+ "time": "2026-12-17T10:51:17.562299+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 56,
+ "streaming": 55,
  "hot": [
   "RZAI",
   "AMIX",
-  "MLKN"
+  "HCAI"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "RZAI": "nonews",
   "AMIX": "catalyst",
-  "MLKN": "flex"
+  "HCAI": "flex"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -23,13 +23,13 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "XPON"
+  "FGC"
  ],
- "line_cap": 56,
- "l1_rows_per_min": 752.5,
+ "line_cap": 55,
+ "l1_rows_per_min": 658.1,
  "watching": {
   "ADVB": [
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "ALKT": [
    "switcher new_low_capitulation_long buy"
@@ -40,9 +40,6 @@
   ],
   "ANDE": [
    "news merger-acquisition #39256"
-  ],
-  "APP": [
-   "news news #38407"
   ],
   "ARGX": [
    "news merger-acquisition #39223"
@@ -67,7 +64,7 @@
    "switcher near close"
   ],
   "CETX": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "CPS": [
    "switcher near close"
@@ -92,21 +89,21 @@
   ],
   "FAC": [
    "news news #39706",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "FLNG": [
    "switcher near close"
   ],
   "GGR": [
    "news mover 10% #38492",
-   "scanner HOT_BY_VOLUME #24"
+   "scanner HOT_BY_VOLUME #25"
   ],
   "GIB": [
    "news merger-acquisition #40624"
   ],
   "HCAI": [
-   "news mover 50% #38228",
-   "scanner TOP_PERC_LOSE #2"
+   "news news #40198",
+   "scanner TOP_PERC_LOSE #4"
   ],
   "HKPD": [
    "scanner TOP_PERC_LOSE #6"
@@ -118,15 +115,13 @@
    "core"
   ],
   "JBL": [
-   "news mover 10% #38231",
    "switcher gap_hold_long buy"
   ],
   "LIDR": [
-   "news mover 100% #38227",
    "scanner HOT_BY_VOLUME #11"
   ],
   "MB": [
-   "news mover 10% #38234",
+   "news volatility pause #38519",
    "scanner HOT_BY_VOLUME #18"
   ],
   "MICC": [
@@ -134,13 +129,10 @@
   ],
   "MLKN": [
    "news earnings #39257",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "NAC": [
    "scanner TOP_PERC_GAIN #3"
-  ],
-  "NBIX": [
-   "news news #38321"
   ],
   "NUS": [
    "news sec-8k #39393",
@@ -150,7 +142,7 @@
    "news news #38601"
   ],
   "NWGL": [
-   "news volatility pause #38223"
+   "news volatility pause #38486"
   ],
   "NXGL": [
    "news 8-K 1.01 #39395",
@@ -179,7 +171,7 @@
   ],
   "TARA": [
    "news offering #39219",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "TEAM": [
    "news insider buy #39410",
@@ -194,7 +186,7 @@
   ],
   "TSGB": [
    "news 8-K 5.02 #39961",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "TULP": [
    "scanner HOT_BY_VOLUME #5"
@@ -212,6 +204,10 @@
   "XAIR": [
    "news mover 10% #38620",
    "scanner TOP_PERC_LOSE #21"
+  ],
+  "XPON": [
+   "news delayed-reaction #40862",
+   "scanner HOT_BY_VOLUME #2"
   ]
  },
  "hot_log": [
@@ -271,11 +267,23 @@
    "on": true,
    "slot": "flex",
    "score": 11.22
+  },
+  {
+   "t": "2026-12-17T10:41:20+00:00",
+   "symbol": "MLKN",
+   "on": false
+  },
+  {
+   "t": "2026-12-17T10:41:20+00:00",
+   "symbol": "HCAI",
+   "on": true,
+   "slot": "flex",
+   "score": 10.38
   }
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 100,
+  "minutes": 110,
   "missing": 0,
   "gaps": []
  },
@@ -288,31 +296,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "MLKN": [
+  "HCAI": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 75817,
-  "trades": 64667,
-  "quotes": 49401,
-  "depth": 114802,
-  "events": 275
+  "l1": 82661,
+  "trades": 69528,
+  "quotes": 53371,
+  "depth": 121020,
+  "events": 286
  },
  "errors": [
-  {
-   "t": 1797498081,
-   "code": 2152,
-   "symbol": "RZAI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NY"
-  },
-  {
-   "t": 1797498961,
-   "code": 101,
-   "symbol": "ROCK",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797498983,
    "code": 2152,
@@ -359,6 +355,18 @@
    "t": 1797503480,
    "code": 101,
    "symbol": "XPON",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797504091,
+   "code": 2152,
+   "symbol": "HCAI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; "
+  },
+  {
+   "t": 1797504385,
+   "code": 101,
+   "symbol": "FGC",
    "msg": "Max number of tickers has been reached"
   }
  ]
