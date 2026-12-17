@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T11:11:26.601001+00:00",
+ "time": "2026-12-17T11:22:00.213637+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -22,19 +22,21 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "SWMR"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 716.0,
+ "l1_rows_per_min": 634.2,
  "watching": {
   "ADVB": [
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "ALKT": [
    "switcher new_low_capitulation_long buy"
   ],
   "AMIX": [
    "news other news #40054",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #1"
   ],
   "ANDE": [
    "news merger-acquisition #39256"
@@ -43,7 +45,8 @@
    "news merger-acquisition #39223"
   ],
   "AUUD": [
-   "news 8-K 1.01 #40019"
+   "news 8-K 1.01 #40019",
+   "scanner TOP_PERC_LOSE #7"
   ],
   "AWK": [
    "news merger-acquisition #39373"
@@ -62,7 +65,7 @@
    "switcher near close"
   ],
   "CETX": [
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "CPS": [
    "switcher near close"
@@ -74,20 +77,25 @@
    "switcher new_low_capitulation_long buy"
   ],
   "DRIO": [
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "DTSS": [
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "ECOR": [
    "news mover 25% #39195"
   ],
+  "ESCA": [
+   "news merger-acquisition #40979",
+   "crawler watchlist #1"
+  ],
   "ESOA": [
-   "news merger-acquisition #39425"
+   "news merger-acquisition #39425",
+   "crawler watchlist #4"
   ],
   "FAC": [
    "news news #39706",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "FLNG": [
    "switcher near close"
@@ -118,8 +126,8 @@
    "scanner HOT_BY_VOLUME #10"
   ],
   "MB": [
-   "news volatility pause #38519",
-   "scanner HOT_BY_VOLUME #19"
+   "news volatility pause #38584",
+   "scanner HOT_BY_VOLUME #17"
   ],
   "MICC": [
    "news merger-acquisition #38895"
@@ -129,11 +137,11 @@
    "scanner TOP_PERC_LOSE #4"
   ],
   "NAC": [
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "NUS": [
    "news sec-8k #39393",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "NVS": [
    "news news #38601"
@@ -155,7 +163,7 @@
    "news 13D stake #40144"
   ],
   "RZAI": [
-   "scanner TOP_PERC_GAIN #1"
+   "scanner HOT_BY_VOLUME #1"
   ],
   "RZLT": [
    "news clinical-trial #39267"
@@ -164,7 +172,7 @@
    "core"
   ],
   "SQNS": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "TARA": [
    "news offering #39219",
@@ -174,16 +182,13 @@
    "news insider buy #39410",
    "switcher insider_buyback_book_long buy"
   ],
-  "TENX": [
-   "news clinical-trial #38553"
-  ],
   "TRIB": [
    "news volatility pause #38975",
    "scanner TOP_PERC_LOSE #5"
   ],
   "TSGB": [
    "news 8-K 5.02 #39961",
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "TULP": [
    "scanner HOT_BY_VOLUME #5"
@@ -198,8 +203,7 @@
    "news merger-acquisition #39374"
   ],
   "XAIR": [
-   "news mover 10% #38620",
-   "scanner TOP_PERC_LOSE #25"
+   "news mover 10% #38620"
   ],
   "XPON": [
    "news delayed-reaction #40862",
@@ -291,7 +295,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 130,
+  "minutes": 141,
   "missing": 0,
   "gaps": []
  },
@@ -310,19 +314,13 @@
   ]
  },
  "rows": {
-  "l1": 95987,
-  "trades": 81385,
-  "quotes": 62620,
-  "depth": 140638,
-  "events": 337
+  "l1": 103687,
+  "trades": 89421,
+  "quotes": 70427,
+  "depth": 152766,
+  "events": 351
  },
  "errors": [
-  {
-   "t": 1797499860,
-   "code": 101,
-   "symbol": "ROCK",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797499883,
    "code": 2152,
@@ -376,6 +374,12 @@
    "code": 2152,
    "symbol": "XPON",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797506185,
+   "code": 101,
+   "symbol": "SWMR",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
