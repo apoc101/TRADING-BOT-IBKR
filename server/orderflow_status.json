@@ -1,11 +1,11 @@
 {
- "time": "2026-12-17T09:39:21.949302+00:00",
+ "time": "2026-12-17T09:50:01.138795+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 65,
+ "streaming": 60,
  "hot": [
   "AMIX",
   "RZAI",
@@ -23,20 +23,17 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "ROCK"
+  "XPON"
  ],
- "line_cap": 65,
- "l1_rows_per_min": 863.2,
+ "line_cap": 60,
+ "l1_rows_per_min": 835.6,
  "watching": {
   "ADVB": [
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "ALKT": [
    "news news #37983",
    "switcher new_low_capitulation_long buy"
-  ],
-  "ALOY": [
-   "scanner TOP_PERC_GAIN #13"
   ],
   "AMIX": [
    "news other news #40054",
@@ -77,16 +74,13 @@
    "scanner TOP_PERC_GAIN #8"
   ],
   "CLBT": [
-   "news merger-acquisition #37806"
+   "news sec-6k #37870"
   ],
   "CPS": [
    "switcher near close"
   ],
   "CRTO": [
    "news news #38760"
-  ],
-  "CUPR": [
-   "news merger-acquisition #37820"
   ],
   "DFH": [
    "switcher new_low_capitulation_long buy"
@@ -119,7 +113,7 @@
   ],
   "HCAI": [
    "news other news #37997",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "HKPD": [
    "scanner TOP_PERC_LOSE #8"
@@ -148,13 +142,13 @@
   ],
   "MLKN": [
    "news earnings #39257",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "NAC": [
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "NBIX": [
-   "news clinical-trial #37807"
+   "news news #38321"
   ],
   "NUS": [
    "news sec-8k #39393",
@@ -164,7 +158,8 @@
    "news news #38601"
   ],
   "NWGL": [
-   "news volatility pause #38223"
+   "news volatility pause #38223",
+   "scanner TOP_PERC_LOSE #22"
   ],
   "NXGL": [
    "news 8-K 1.01 #39395",
@@ -181,7 +176,7 @@
    "news partnership #37857"
   ],
   "RSVR": [
-   "news merger-acquisition #37804"
+   "news 13D stake #40144"
   ],
   "RZAI": [
    "scanner HOT_BY_VOLUME #1"
@@ -195,15 +190,9 @@
   "SQNS": [
    "scanner TOP_PERC_LOSE #9"
   ],
-  "STIM": [
-   "news fda #37830"
-  ],
-  "SYY": [
-   "news merger-acquisition #37816"
-  ],
   "TARA": [
    "news offering #39219",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "TEAM": [
    "news insider buy #39410",
@@ -214,14 +203,11 @@
   ],
   "TRIB": [
    "news volatility pause #38504",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "TSGB": [
    "news 8-K 5.02 #39961",
-   "scanner TOP_PERC_LOSE #13"
-  ],
-  "TTC": [
-   "news earnings #37811"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "TULP": [
    "scanner HOT_BY_VOLUME #5"
@@ -240,8 +226,7 @@
    "news merger-acquisition #39374"
   ],
   "XAIR": [
-   "news mover 10% #38620",
-   "scanner TOP_PERC_LOSE #23"
+   "news mover 10% #38620"
   ]
  },
  "hot_log": [
@@ -293,7 +278,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 38,
+  "minutes": 49,
   "missing": 0,
   "gaps": []
  },
@@ -312,11 +297,11 @@
   ]
  },
  "rows": {
-  "l1": 33027,
-  "trades": 33606,
-  "quotes": 25197,
-  "depth": 55942,
-  "events": 230
+  "l1": 40943,
+  "trades": 37561,
+  "quotes": 28281,
+  "depth": 63668,
+  "events": 240
  },
  "errors": [
   {
@@ -360,6 +345,12 @@
    "code": 2152,
    "symbol": "HCAI",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; TXSE; CHX; EDGEA; ISE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: AMEX; PEARL; IBEOS; NYSE"
+  },
+  {
+   "t": 1797500760,
+   "code": 101,
+   "symbol": "XPON",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
