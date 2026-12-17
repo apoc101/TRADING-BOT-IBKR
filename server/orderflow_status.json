@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T00:35:00.892399+00:00",
+ "time": "2026-12-17T00:45:03.752347+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -7,15 +7,15 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "LIDR",
   "SKIL",
-  "BYND"
+  "LIDR",
+  "ANNX"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "LIDR": "catalyst",
   "SKIL": "flex",
-  "BYND": "nonews"
+  "LIDR": "catalyst",
+  "ANNX": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "CSAI"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 575.0,
+ "l1_rows_per_min": 523.2,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
@@ -250,18 +250,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-16T13:06:24+00:00",
-   "symbol": "NXL",
-   "on": false
-  },
-  {
-   "t": "2026-12-16T13:06:24+00:00",
-   "symbol": "ANNX",
-   "on": true,
-   "slot": "catalyst",
-   "score": 27.4
-  },
   {
    "t": "2026-12-16T13:46:29+00:00",
    "symbol": "ANNX",
@@ -489,42 +477,48 @@
    "on": true,
    "slot": "nonews",
    "score": 9.97
+  },
+  {
+   "t": "2026-12-17T00:42:37+00:00",
+   "symbol": "BYND",
+   "on": false
+  },
+  {
+   "t": "2026-12-17T00:42:37+00:00",
+   "symbol": "ANNX",
+   "on": true,
+   "slot": "nonews",
+   "score": 15.75
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 934,
+  "minutes": 944,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "LIDR": [
-   "NASDAQ",
-   "IEX"
-  ],
   "SKIL": [
    "NASDAQ",
    "IEX"
   ],
-  "BYND": [
+  "LIDR": [
+   "NASDAQ",
+   "IEX"
+  ],
+  "ANNX": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1564828,
-  "trades": 556786,
-  "quotes": 363313,
-  "depth": 1539672,
-  "events": 3196
+  "l1": 1570335,
+  "trades": 557112,
+  "quotes": 363696,
+  "depth": 1541581,
+  "events": 3212
  },
  "errors": [
-  {
-   "t": 1797462451,
-   "code": 2152,
-   "symbol": "ANNX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797462997,
    "code": 101,
@@ -578,6 +572,12 @@
    "code": 101,
    "symbol": "CSAI",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797468158,
+   "code": 2152,
+   "symbol": "ANNX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
