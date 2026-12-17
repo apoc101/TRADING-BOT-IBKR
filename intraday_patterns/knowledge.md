@@ -1,6 +1,6 @@
 # Intraday pattern knowledge base
 
-33 days, 27172 recorded rows. Updated 2026-12-16T21:37 UTC.
+34 days, 27363 recorded rows. Updated 2026-12-17T15:47 UTC.
 Live observations from delayed bars. Nothing here has passed the research loop's gates.
 
 ## Patterns (move after the pattern, against stocks that moved the same amount without it)
@@ -129,37 +129,37 @@ Live observations from delayed bars. Nothing here has passed the research loop's
 
 | After (min) | Move so far | Stocks | Days | Rest of hour mean % | t by day | Ended 15%+ same way % | Gave back half % |
 |---|---|---|---|---|---|---|---|
-| 15 | down 0-5% | 330580 | 33 | -0.03 | -0.94 | 0.0 | 37.0 |
-| 15 | down 10-15% | 319 | 33 | -1.06 | -1.54 | 34.2 | 14.4 |
-| 15 | down 15%+ | 164 | 30 | -2.69 | -2.03 | 73.8 | 15.2 |
-| 15 | down 5-10% | 1926 | 33 | -0.32 | -0.57 | 5.1 | 16.3 |
-| 15 | up 0-5% | 337075 | 33 | -0.05 | -1.67 | 0.0 | 45.1 |
-| 15 | up 10-15% | 312 | 33 | -0.93 | -1.02 | 22.1 | 22.4 |
-| 15 | up 15%+ | 156 | 33 | -0.46 | -0.6 | 59.0 | 30.8 |
-| 15 | up 5-10% | 1804 | 33 | -0.52 | -2.74 | 4.2 | 22.7 |
-| 30 | down 0-5% | 284608 | 33 | -0.05 | -1.96 | 0.0 | 30.4 |
-| 30 | down 10-15% | 416 | 33 | 0.01 | 0.9 | 23.1 | 10.8 |
-| 30 | down 15%+ | 283 | 33 | -1.3 | -1.95 | 80.2 | 7.1 |
-| 30 | down 5-10% | 2529 | 33 | -0.33 | -0.87 | 2.3 | 10.1 |
-| 30 | up 0-5% | 282826 | 33 | -0.06 | -1.86 | 0.0 | 38.5 |
-| 30 | up 10-15% | 390 | 33 | -0.57 | -2.18 | 18.2 | 13.1 |
-| 30 | up 15%+ | 246 | 33 | 0.28 | -0.32 | 69.5 | 13.4 |
-| 30 | up 5-10% | 2661 | 33 | -0.24 | -2.22 | 2.4 | 14.4 |
-| 45 | down 0-5% | 291871 | 33 | -0.03 | -1.58 | 0.0 | 22.6 |
-| 45 | down 10-15% | 536 | 33 | -0.39 | -1.46 | 16.2 | 3.0 |
-| 45 | down 15%+ | 367 | 33 | -0.72 | -1.32 | 83.7 | 3.5 |
-| 45 | down 5-10% | 3373 | 33 | -0.16 | -0.3 | 0.5 | 3.5 |
-| 45 | up 0-5% | 278914 | 33 | -0.03 | -1.79 | 0.0 | 28.8 |
-| 45 | up 10-15% | 505 | 33 | -0.15 | -0.95 | 15.4 | 5.5 |
-| 45 | up 15%+ | 333 | 33 | -0.3 | -0.84 | 73.6 | 10.5 |
-| 45 | up 5-10% | 3222 | 33 | -0.22 | -2.72 | 0.7 | 5.1 |
+| 15 | down 0-5% | 331552 | 34 | -0.03 | -0.29 | 0.0 | 37.0 |
+| 15 | down 10-15% | 320 | 34 | -1.06 | -1.58 | 34.1 | 14.4 |
+| 15 | down 15%+ | 165 | 31 | -2.61 | -1.74 | 73.3 | 15.8 |
+| 15 | down 5-10% | 1948 | 34 | -0.29 | -0.28 | 5.1 | 16.4 |
+| 15 | up 0-5% | 339053 | 34 | -0.05 | -1.05 | 0.0 | 44.9 |
+| 15 | up 10-15% | 318 | 34 | -0.98 | -1.21 | 22.0 | 22.3 |
+| 15 | up 15%+ | 165 | 34 | -0.65 | -0.69 | 58.8 | 30.3 |
+| 15 | up 5-10% | 1852 | 34 | -0.45 | -2.17 | 4.5 | 22.2 |
+| 30 | down 0-5% | 285321 | 34 | -0.05 | -1.36 | 0.0 | 30.5 |
+| 30 | down 10-15% | 418 | 34 | 0.03 | 1.1 | 23.0 | 10.8 |
+| 30 | down 15%+ | 285 | 34 | -1.09 | -0.78 | 80.0 | 7.7 |
+| 30 | down 5-10% | 2549 | 34 | -0.31 | -0.5 | 2.3 | 10.2 |
+| 30 | up 0-5% | 285009 | 34 | -0.05 | -1.71 | 0.0 | 38.3 |
+| 30 | up 10-15% | 400 | 34 | -0.5 | -1.85 | 19.2 | 13.0 |
+| 30 | up 15%+ | 258 | 34 | 0.2 | -0.38 | 69.4 | 13.2 |
+| 30 | up 5-10% | 2755 | 34 | -0.24 | -2.23 | 2.3 | 14.1 |
+| 45 | down 0-5% | 292496 | 34 | -0.03 | -1.57 | 0.0 | 22.6 |
+| 45 | down 10-15% | 538 | 34 | -0.37 | -0.8 | 16.2 | 3.0 |
+| 45 | down 15%+ | 368 | 34 | -0.6 | 0.49 | 83.7 | 3.8 |
+| 45 | down 5-10% | 3387 | 34 | -0.16 | -0.3 | 0.5 | 3.5 |
+| 45 | up 0-5% | 281203 | 34 | -0.03 | -1.93 | 0.0 | 28.8 |
+| 45 | up 10-15% | 517 | 34 | -0.17 | -1.05 | 15.1 | 5.4 |
+| 45 | up 15%+ | 349 | 34 | -0.33 | -0.89 | 74.2 | 10.3 |
+| 45 | up 5-10% | 3348 | 34 | -0.23 | -2.86 | 0.7 | 5.0 |
 
 ## The research loop's tape verdicts per pattern (joined at each trigger)
 
 - H-breakdown_unconfirmed-mid-2h: {"verdict": "mixed", "n": 3, "note": "3 streamed cases 9-10 Dec, book agreed (ask-heavy) on all 3, next hour -5%; too few to confirm"}
 - rvol_high: {"verdict": "mixed", "n": 7, "note": "9 Dec: 7 streamed cases, next hour -4.1% on average, book did not lean with the move in any; tape speed was high (our fast-tape reads tend to precede lower prices)."}
 - vol_contraction: {"verdict": "mixed", "n": 4, "note": "9 Dec: 4 cases, next hour -1.6%, book neutral."}
-- _all: {"verdict": "mixed", "n": 392, "note": "16 Dec read (9-15 Dec): 392 hourly triggers on streamed names. Book agreed with a directional pattern -> next hour -1.9%; disagreed -> +0.7%. Contrarian reading holds (T015 queued)."}
+- _all: {"verdict": "mixed", "n": 485, "note": "17 Dec read (9-16 Dec): 485 hourly triggers on streamed names. Book agreed with a directional pattern -> next hour -0.8%; disagreed -> +0.1%. The contrarian gap (was -3.8/+2.6 on 12 Dec) is shrinking as days are added."}
 - failed_breakout: {"verdict": "mixed", "n": 10, "note": "book agreed on 4 of 10; next hour +4.3%; too few"}
 - continuation_up: {"verdict": "mixed", "n": 10, "note": "book agreed on 6 of 10; next hour -6.4% on average; too few"}
 
@@ -180,27 +180,27 @@ Live observations from delayed bars. Nothing here has passed the research loop's
 
 | Group | Feature | Cases | Case median | Control median | Gap (sd) |
 |---|---|---|---|---|---|
-| down 10%+ in the next hour | range_pct | 330 | 0.1894 | 0.0113 | 18.89 |
-| up 10%+ in the next hour | range_pct | 411 | 0.1379 | 0.0113 | 13.43 |
-| down 10%+ in the next hour | rvol | 328 | 4.4651 | 0.7063 | 8.58 |
-| down 10%+ in the next hour | dist_day_high | 330 | -0.1343 | -0.0151 | -7.28 |
-| up 10%+ in the next hour | dist_day_high | 411 | -0.0793 | -0.0151 | -3.92 |
-| up 10%+ in the next hour | rvol | 409 | 2.08 | 0.7063 | 3.14 |
-| up 10%+ in the next hour | day_ret_open | 411 | 0.0413 | -0.0021 | 2.25 |
-| down 10%+ in the next hour | vwap_dist | 330 | -0.0173 | -0.0006 | -2.11 |
+| down 10%+ in the next hour | range_pct | 330 | 0.1894 | 0.0113 | 18.75 |
+| up 10%+ in the next hour | range_pct | 411 | 0.1379 | 0.0113 | 13.33 |
+| down 10%+ in the next hour | rvol | 328 | 4.4651 | 0.7053 | 8.6 |
+| down 10%+ in the next hour | dist_day_high | 330 | -0.1343 | -0.015 | -7.3 |
+| up 10%+ in the next hour | dist_day_high | 411 | -0.0793 | -0.015 | -3.93 |
+| up 10%+ in the next hour | rvol | 409 | 2.08 | 0.7053 | 3.14 |
+| up 10%+ in the next hour | day_ret_open | 411 | 0.0413 | -0.002 | 2.25 |
+| down 10%+ in the next hour | vwap_dist | 330 | -0.0173 | -0.0006 | -2.12 |
 | down 10%+ in the next hour | gap | 328 | 0.0066 | 0.0 | 0.55 |
 | up 10%+ in the next hour | gap | 409 | 0.0064 | 0.0 | 0.54 |
 | up 10%+ in the next hour | dollar_vol_vs_prior | 272 | 0.5947 | 0.9444 | -0.48 |
 | down 10%+ in the next hour | range_vs_prior | 214 | 0.6672 | 0.5547 | 0.37 |
 | down 10%+ in the next hour | dollar_vol_vs_prior | 214 | 0.7085 | 0.9444 | -0.33 |
-| down 10%+ in the next hour | flow | 330 | -0.0745 | 0.0088 | -0.3 |
-| up 10%+ in the next hour | win_dollar_vol | 411 | 1016422.4908 | 3717155.9162 | -0.27 |
-| up 10%+ in the next hour | volshare_15m | 410 | 0.2628 | 0.2386 | 0.24 |
+| down 10%+ in the next hour | flow | 330 | -0.0745 | 0.0095 | -0.3 |
+| up 10%+ in the next hour | win_dollar_vol | 411 | 1016422.4908 | 3722085.0969 | -0.27 |
+| up 10%+ in the next hour | volshare_15m | 410 | 0.2628 | 0.2387 | 0.24 |
 | up 10%+ in the next hour | vwap_dist | 411 | 0.0012 | -0.0006 | 0.22 |
-| down 10%+ in the next hour | day_ret_open | 330 | 0.0019 | -0.0021 | 0.21 |
-| down 10%+ in the next hour | volshare_15m | 330 | 0.2589 | 0.2386 | 0.2 |
+| down 10%+ in the next hour | day_ret_open | 330 | 0.0019 | -0.002 | 0.21 |
+| down 10%+ in the next hour | volshare_15m | 330 | 0.2589 | 0.2387 | 0.2 |
 | up 10%+ in the next hour | range_vs_prior | 272 | 0.6124 | 0.5547 | 0.19 |
-| down 10%+ in the next hour | win_dollar_vol | 330 | 1809926.9553 | 3717155.9162 | -0.19 |
-| down 10%+ in the next hour | close_loc | 330 | 0.4147 | 0.4705 | -0.14 |
+| down 10%+ in the next hour | win_dollar_vol | 330 | 1809926.9553 | 3722085.0969 | -0.19 |
+| down 10%+ in the next hour | close_loc | 330 | 0.4147 | 0.4706 | -0.14 |
 | up 10%+ in the next hour | above_vwap_share | 411 | 0.5 | 0.4167 | 0.11 |
 | down 10%+ in the next hour | above_vwap_share | 330 | 0.3333 | 0.4167 | -0.11 |
