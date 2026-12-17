@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T21:16:27.162110+00:00",
+ "time": "2026-12-17T21:26:30.615694+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -22,17 +22,18 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "NEWTO"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 1064.9,
+ "l1_rows_per_min": 937.6,
  "watching": {
   "ACET": [
    "gap +14% pm $0.0m",
    "news news #42429"
   ],
   "AGRZ": [
-   "news partnership #41209",
-   "scanner TOP_PERC_LOSE #5"
+   "news partnership #41209"
   ],
   "ALKT": [
    "switcher new_low_capitulation_long buy"
@@ -40,14 +41,14 @@
   "AMIX": [
    "gap +15% pm $13.0m",
    "news news #42463",
-   "crawler watchlist #44"
+   "crawler watchlist #47"
   ],
   "AUUD": [
    "news partnership #41231"
   ],
   "BBGI": [
    "news mover 25% #43558",
-   "crawler watchlist #22"
+   "crawler watchlist #25"
   ],
   "BG": [
    "switcher insider_buyback_book_long buy"
@@ -71,7 +72,7 @@
   ],
   "DLHC": [
    "news mover 25% #42994",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "ELRY": [
    "gap +11% pm $0.0m",
@@ -97,11 +98,11 @@
    "switcher near close"
   ],
   "HCAI": [
-   "news news #40198"
+   "news other news #41260"
   ],
   "IAM": [
    "news partnership #41841",
-   "crawler watchlist #32"
+   "crawler watchlist #35"
   ],
   "IWM": [
    "core"
@@ -112,11 +113,12 @@
   ],
   "JILL": [
    "news 8-K 1.01 #41241",
-   "crawler watchlist #39",
+   "crawler watchlist #42",
    "switcher near close"
   ],
   "LICN": [
-   "news earnings #42223"
+   "news earnings #42223",
+   "scanner TOP_PERC_LOSE #25"
   ],
   "MDCX": [
    "news clinical-trial #41592"
@@ -133,7 +135,7 @@
    "scanner HOT_BY_VOLUME #4"
   ],
   "MLKN": [
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "MRNA": [
    "gap +22% pm $1550.2m",
@@ -141,14 +143,14 @@
   ],
   "MWYN": [
    "news other news #41828",
-   "crawler watchlist #36"
+   "crawler watchlist #39"
   ],
   "NAC": [
    "gap +30% pm $0.0m"
   ],
   "NCT": [
    "news mover 25% #43405",
-   "crawler watchlist #20"
+   "crawler watchlist #22"
   ],
   "NSRX": [
    "gap +15% pm $0.0m"
@@ -161,12 +163,12 @@
   ],
   "PMN": [
    "news mover 25% #43172",
-   "crawler watchlist #29"
+   "crawler watchlist #32"
   ],
   "PPCB": [
    "gap +19% pm $8.5m",
    "news mover 25% #42586",
-   "crawler watchlist #34"
+   "crawler watchlist #37"
   ],
   "PWP": [
    "switcher near close"
@@ -187,11 +189,11 @@
   ],
   "STG": [
    "news mover 25% #43249",
-   "crawler watchlist #26"
+   "crawler watchlist #29"
   ],
   "SWMR": [
    "news 8-K 1.01 #40996",
-   "crawler watchlist #41"
+   "crawler watchlist #44"
   ],
   "TARA": [
    "news offering #40450"
@@ -223,7 +225,7 @@
   ],
   "WOLF": [
    "news 8-K 1.01 #42503",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "WOR": [
    "switcher gap_hold_long buy"
@@ -482,7 +484,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 735,
+  "minutes": 745,
   "missing": 0,
   "gaps": []
  },
@@ -501,19 +503,13 @@
   ]
  },
  "rows": {
-  "l1": 1251952,
-  "trades": 746010,
-  "quotes": 412999,
-  "depth": 2517003,
-  "events": 2680
+  "l1": 1261030,
+  "trades": 756392,
+  "quotes": 417299,
+  "depth": 2547911,
+  "events": 2779
  },
  "errors": [
-  {
-   "t": 1797533236,
-   "code": 2152,
-   "symbol": "MWYN",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797535000,
    "code": 101,
@@ -566,6 +562,12 @@
    "t": 1797540401,
    "code": 101,
    "symbol": "TRIB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797542203,
+   "code": 101,
+   "symbol": "NEWTO",
    "msg": "Max number of tickers has been reached"
   }
  ]
