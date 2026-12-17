@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T00:14:24.694730+00:00",
+ "time": "2026-12-17T00:24:27.876275+00:00",
  "state": "recording",
  "day": "2026-12-16",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "SKIL",
   "LIDR",
-  "ANNX"
+  "BYND"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "SKIL": "flex",
   "LIDR": "catalyst",
-  "ANNX": "nonews"
+  "BYND": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,18 +26,18 @@
   "CSAI"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 539.4,
+ "l1_rows_per_min": 453.5,
  "watching": {
   "ACET": [
    "news 8-K 8.01 #36880",
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "ACN": [
    "news merger-acquisition #35883"
   ],
   "AGXI": [
    "news other news #36848",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "ALAR": [
    "gap +18% pm $0.1m"
@@ -66,7 +66,7 @@
    "scanner TOP_PERC_LOSE #4"
   ],
   "BYND": [
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "CANG": [
    "news mover 10% #38240",
@@ -141,7 +141,7 @@
   ],
   "LAES": [
    "news news #36278",
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "LBGJ": [
    "news mover 10% #38500",
@@ -164,7 +164,8 @@
    "news merger-acquisition #38895"
   ],
   "MYND": [
-   "gap +14% pm $0.0m"
+   "gap +14% pm $0.0m",
+   "scanner TOP_PERC_LOSE #25"
   ],
   "NWGL": [
    "news volatility pause #38223",
@@ -214,7 +215,7 @@
   ],
   "TMC": [
    "gap +11% pm $1.5m",
-   "news other news #36847"
+   "news insider buy #40065"
   ],
   "TMCR": [
    "news news #38078",
@@ -246,18 +247,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-16T12:46:22+00:00",
-   "symbol": "RITR",
-   "on": false
-  },
-  {
-   "t": "2026-12-16T12:46:22+00:00",
-   "symbol": "CGTL",
-   "on": true,
-   "slot": "nonews",
-   "score": 7.43
-  },
   {
    "t": "2026-12-16T13:06:24+00:00",
    "symbol": "NXL",
@@ -485,11 +474,23 @@
    "on": true,
    "slot": "nonews",
    "score": 18.59
+  },
+  {
+   "t": "2026-12-17T00:22:35+00:00",
+   "symbol": "ANNX",
+   "on": false
+  },
+  {
+   "t": "2026-12-17T00:22:35+00:00",
+   "symbol": "BYND",
+   "on": true,
+   "slot": "nonews",
+   "score": 9.97
   }
  ],
  "quiet": {
   "since": "2026-12-16T09:00:37+00:00",
-  "minutes": 913,
+  "minutes": 923,
   "missing": 0,
   "gaps": []
  },
@@ -502,31 +503,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "ANNX": [
+  "BYND": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1553724,
-  "trades": 555669,
-  "quotes": 362139,
-  "depth": 1534561,
-  "events": 3158
+  "l1": 1559005,
+  "trades": 556200,
+  "quotes": 362742,
+  "depth": 1537558,
+  "events": 3182
  },
  "errors": [
-  {
-   "t": 1797460347,
-   "code": 2152,
-   "symbol": "BYND",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797461196,
-   "code": 101,
-   "symbol": "CSAI",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797462097,
    "code": 101,
@@ -574,6 +563,18 @@
    "code": 2152,
    "symbol": "ANNX",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797466599,
+   "code": 101,
+   "symbol": "CSAI",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797466956,
+   "code": 2152,
+   "symbol": "BYND",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
