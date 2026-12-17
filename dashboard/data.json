@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-17T18:17:14.289911+00:00",
+ "generated_at": "2026-12-17T18:18:04.867647+00:00",
  "log_day": "2026-12-17",
  "market": {
   "is_open": true,
@@ -8,17 +8,17 @@
   "next_close": "2026-12-17T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-17T13:17:10-05:00",
+  "last_pass_at": "2026-12-17T13:17:59-05:00",
   "last_bar": 14,
   "last_error": null,
   "runs": [
    {
     "id": 50124108360,
-    "status": "pending",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "started_at": "2026-12-17T18:17:08Z",
-    "updated_at": "2026-12-17T18:17:09Z",
+    "updated_at": "2026-12-17T18:17:24Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50124108360"
    },
    {
@@ -27,7 +27,7 @@
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-17T18:16:35Z",
-    "updated_at": "2026-12-17T18:16:40Z",
+    "updated_at": "2026-12-17T18:17:21Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50123992535"
    },
    {
@@ -8622,6 +8622,10 @@
    {
     "at": "2026-12-17T13:17:10-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-17T13:17:59-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8702,6 +8706,11 @@
    },
    {
     "at": "2026-12-17T13:17:10-05:00",
+    "bar": 14,
+    "open": 0
+   },
+   {
+    "at": "2026-12-17T13:17:59-05:00",
     "bar": 14,
     "open": 0
    }
@@ -8867,7 +8876,7 @@
   },
   {
    "date": "2026-12-17",
-   "passes": 16,
+   "passes": 17,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -20935,11 +20944,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-17T18:17:13+00:00",
+  "checked_at": "2026-12-17T18:18:02+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 16,
+  "passes_today": 17,
   "open_trades": 2,
   "halt": {
    "halted": false
@@ -23205,8 +23214,8 @@
     "open_pct": -31.76,
     "sessions_held": 17,
     "sessions_left": 3,
-    "now": 13.29,
-    "now_pct": -27.73
+    "now": 13.27,
+    "now_pct": -27.84
    },
    {
     "symbol": "MEI",
@@ -23228,10 +23237,10 @@
     "open_pct": -3.09,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 8.105,
-    "now_pct": -47.36,
+    "now": 8.13,
+    "now_pct": -47.82,
     "flag": "large move since the last close; check for a split before trusting the live result",
-    "pnl10_gbp": -70.51,
+    "pnl10_gbp": -71.19,
     "n": 16,
     "nl": "legal, news, mover 10%, mover 25%, dividend, other news"
    },
@@ -23376,8 +23385,8 @@
     "open_pct": 0.94,
     "sessions_held": 28,
     "sessions_left": 12,
-    "now": 98.14,
-    "now_pct": -0.05,
+    "now": 98.16,
+    "now_pct": -0.03,
     "n": 2,
     "nl": "news"
    },
@@ -23431,11 +23440,11 @@
     "sessions_held": 6,
     "sessions_left": 14,
     "acct_pct": -10.7,
-    "now": 14.41,
-    "now_pct": -3.68,
-    "acct_now_pct": -3.68,
-    "pnl_gbp": -1.84,
-    "pnl10_gbp": -1.84,
+    "now": 14.39,
+    "now_pct": -3.81,
+    "acct_now_pct": -3.81,
+    "pnl_gbp": -1.91,
+    "pnl10_gbp": -1.91,
     "n": 2,
     "nl": "news, FDA adcomm scheduled"
    },
@@ -23489,11 +23498,11 @@
     "sessions_held": 5,
     "sessions_left": 15,
     "acct_pct": 5.01,
-    "now": 82.1,
-    "now_pct": 3.26,
-    "acct_now_pct": 3.26,
-    "pnl_gbp": 3.16,
-    "pnl10_gbp": 3.16,
+    "now": 82.33,
+    "now_pct": 3.55,
+    "acct_now_pct": 3.55,
+    "pnl_gbp": 3.44,
+    "pnl10_gbp": 3.44,
     "n": 13,
     "nl": "offering, news, sec-8k, 13D stake, 8-K 1.01, 8-K 8.01",
     "nw": "offering"
@@ -24203,20 +24212,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2030.75,
-   "since_start_gbp": 30.75,
-   "today_gbp": 6.48,
+   "value_gbp": 2030.96,
+   "since_start_gbp": 30.96,
+   "today_gbp": 6.69,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-17T13:17:13.723022-05:00"
+   "at": "2026-12-17T13:18:04.319185-05:00"
   },
   "account10_live": {
-   "value_gbp": 1942.61,
-   "since_start_gbp": -57.39,
-   "today_gbp": -67.15,
+   "value_gbp": 1942.14,
+   "since_start_gbp": -57.86,
+   "today_gbp": -67.62,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-17T13:17:13.723022-05:00"
+   "at": "2026-12-17T13:18:04.319185-05:00"
   },
   "news_feeds": [
    {
@@ -29773,7 +29782,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-17T18:16:59.388005+00:00",
+  "fetched_at": "2026-12-17T18:17:47.825817+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -29802,7 +29811,7 @@
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 0
     }
    ],
    "supporting": [
