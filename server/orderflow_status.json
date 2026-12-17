@@ -1,5 +1,5 @@
 {
- "time": "2026-12-17T17:10:11.085033+00:00",
+ "time": "2026-12-17T17:20:14.989166+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -8,27 +8,30 @@
  "streaming": 55,
  "hot": [
   "WIMI",
-  "RZAI",
-  "MWYN"
+  "MWYN",
+  "RZAI"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "WIMI": "catalyst",
-  "RZAI": "nonews",
-  "MWYN": "flex:halt"
+  "MWYN": "flex:halt",
+  "RZAI": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "ACET",
+  "UPB"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 2067.9,
+ "l1_rows_per_min": 2431.7,
  "watching": {
   "AGRZ": [
    "news partnership #41209",
-   "scanner HOT_BY_VOLUME #7"
+   "scanner HOT_BY_VOLUME #6"
   ],
   "ALKT": [
    "switcher new_low_capitulation_long buy"
@@ -37,10 +40,7 @@
    "gap +15% pm $13.0m",
    "news other news #40054",
    "crawler watchlist #34",
-   "scanner HOT_BY_VOLUME #18"
-  ],
-  "ARGX": [
-   "news merger-acquisition #39223"
+   "scanner HOT_BY_VOLUME #19"
   ],
   "AUUD": [
    "news 8-K 1.01 #40019"
@@ -79,7 +79,7 @@
   "EUDA": [
    "news mover 25% #42849",
    "crawler watchlist #7",
-   "scanner HOT_BY_VOLUME #11"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "FABC": [
    "gap +17% pm $0.0m"
@@ -92,7 +92,7 @@
    "switcher near close"
   ],
   "FMND": [
-   "scanner TOP_PERC_LOSE #24"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "HCAI": [
    "news news #40198",
@@ -101,7 +101,7 @@
   "HIND": [
    "news other news #41809",
    "crawler watchlist #39",
-   "scanner HOT_BY_VOLUME #24"
+   "scanner HOT_BY_VOLUME #25"
   ],
   "IWM": [
    "core"
@@ -118,7 +118,7 @@
   "LICN": [
    "news earnings #42223",
    "crawler watchlist #46",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "MDCX": [
    "news clinical-trial #41592"
@@ -132,11 +132,10 @@
   "MLGO": [
    "gap +17% pm $0.6m",
    "news other news #42242",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner HOT_BY_VOLUME #2"
   ],
   "MLKN": [
-   "news earnings #39257",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "MRNA": [
    "gap +22% pm $1550.2m",
@@ -157,7 +156,7 @@
   ],
   "NXGL": [
    "news 8-K 1.01 #39395",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "OCC": [
    "gap +41% pm $17.6m",
@@ -165,11 +164,15 @@
    "crawler watchlist #2",
    "scanner TOP_PERC_GAIN #3"
   ],
+  "PMN": [
+   "news mover 25% #43172",
+   "crawler watchlist #18",
+   "scanner TOP_PERC_GAIN #17"
+  ],
   "PPCB": [
    "gap +19% pm $8.5m",
    "news mover 25% #42586",
-   "crawler watchlist #25",
-   "scanner TOP_PERC_GAIN #19"
+   "crawler watchlist #25"
   ],
   "PWP": [
    "switcher near close"
@@ -196,7 +199,7 @@
    "crawler watchlist #31"
   ],
   "TARA": [
-   "news offering #39219"
+   "news offering #40450"
   ],
   "TEAM": [
    "news insider buy #39410",
@@ -204,8 +207,8 @@
   ],
   "TMCR": [
    "gap +11% pm $0.0m",
-   "news sec-6k #39300",
-   "scanner TOP_PERC_GAIN #11"
+   "news mover 10% #42819",
+   "scanner TOP_PERC_GAIN #12"
   ],
   "TSGB": [
    "news 8-K 5.02 #39961"
@@ -221,7 +224,7 @@
   ],
   "WOLF": [
    "news 8-K 1.01 #42503",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "WOR": [
    "switcher gap_hold_long buy"
@@ -235,8 +238,7 @@
    "scanner HOT_BY_VOLUME #12"
   ],
   "YMAT": [
-   "news listing notice #39573",
-   "scanner TOP_PERC_LOSE #14"
+   "news listing notice #39573"
   ]
  },
  "hot_log": [
@@ -420,7 +422,7 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 489,
+  "minutes": 499,
   "missing": 0,
   "gaps": []
  },
@@ -429,35 +431,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "RZAI": [
+  "MWYN": [
    "NASDAQ",
    "IEX"
   ],
-  "MWYN": [
+  "RZAI": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 731780,
-  "trades": 476285,
-  "quotes": 267361,
-  "depth": 1296087,
-  "events": 2007
+  "l1": 755841,
+  "trades": 482821,
+  "quotes": 270036,
+  "depth": 1319183,
+  "events": 2024
  },
  "errors": [
-  {
-   "t": 1797518794,
-   "code": 101,
-   "symbol": "BNAI",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797520312,
-   "code": 2152,
-   "symbol": "EUDA",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797520595,
    "code": 101,
@@ -504,6 +494,18 @@
    "t": 1797525998,
    "code": 101,
    "symbol": "UPB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797527798,
+   "code": 101,
+   "symbol": "UPB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797527798,
+   "code": 101,
+   "symbol": "ACET",
    "msg": "Max number of tickers has been reached"
   }
  ]
