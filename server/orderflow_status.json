@@ -1,11 +1,11 @@
 {
- "time": "2026-12-18T09:23:40.109869+00:00",
+ "time": "2026-12-18T09:33:42.825504+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 65,
+ "streaming": 61,
  "hot": [
   "BDRX",
   "CGTL",
@@ -23,10 +23,11 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
+  "ACRS",
   "YHC"
  ],
- "line_cap": 65,
- "l1_rows_per_min": 1095.7,
+ "line_cap": 61,
+ "l1_rows_per_min": 845.2,
  "watching": {
   "AG": [
    "switcher near close"
@@ -36,7 +37,7 @@
   ],
   "AKA": [
    "news insider buy #44679",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "ALKT": [
    "news insider sell #44668",
@@ -49,7 +50,7 @@
    "news merger-acquisition #43030"
   ],
   "ARQQ": [
-   "news sec-6k #41994"
+   "news offering #43762"
   ],
   "BDRX": [
    "news other news #44125",
@@ -75,28 +76,22 @@
    "news fda #43659"
   ],
   "CGTL": [
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "CHMI": [
    "news merger-acquisition #43017"
   ],
-  "CLRO": [
-   "news 8-K 7.01 #41997"
-  ],
   "CNEY": [
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "COCH": [
    "news clinical-trial #42506"
-  ],
-  "CRE": [
-   "scanner TOP_PERC_GAIN #6"
   ],
   "CTGO": [
    "switcher near close"
   ],
   "CUPR": [
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "DBCA": [
    "news merger-acquisition #44498"
@@ -105,7 +100,7 @@
    "news fda #42088"
   ],
   "DSY": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "ELDN": [
    "news 8-K 1.02 #44608",
@@ -128,7 +123,7 @@
    "news merger-acquisition #44539"
   ],
   "HOLO": [
-   "scanner HOT_BY_VOLUME #9"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "IE": [
    "news insider buy #44805",
@@ -144,15 +139,11 @@
    "news news #43499",
    "switcher near close"
   ],
-  "KTCC": [
-   "scanner TOP_PERC_LOSE #11"
-  ],
   "KXIN": [
    "news volatility pause #43347"
   ],
   "LIS": [
-   "news offering #42555",
-   "scanner TOP_PERC_GAIN #14"
+   "news offering #42555"
   ],
   "MASK": [
    "scanner TOP_PERC_LOSE #1"
@@ -164,15 +155,14 @@
    "switcher new_low_capitulation_long buy"
   ],
   "MOBX": [
-   "news 8-K 8.01 #42538",
-   "scanner TOP_PERC_GAIN #24"
+   "news 8-K 8.01 #42538"
   ],
   "MYGN": [
    "news clinical-trial #42093"
   ],
   "NBTX": [
    "news other news #44368",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "NMRK": [
    "news merger-acquisition #42128"
@@ -188,7 +178,7 @@
   ],
   "PMAX": [
    "news 13D stake #44913",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "PRGS": [
    "news earnings #43807",
@@ -204,12 +194,9 @@
   "QUBT": [
    "news merger-acquisition #44069"
   ],
-  "REED": [
-   "scanner TOP_PERC_GAIN #5"
-  ],
   "RNAZ": [
    "news mover 25% #43175",
-   "scanner HOT_BY_VOLUME #10"
+   "scanner HOT_BY_VOLUME #12"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520",
@@ -280,7 +267,7 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 22,
+  "minutes": 32,
   "missing": 0,
   "gaps": []
  },
@@ -299,11 +286,11 @@
   ]
  },
  "rows": {
-  "l1": 21217,
-  "trades": 30051,
-  "quotes": 18264,
-  "depth": 70560,
-  "events": 211
+  "l1": 30298,
+  "trades": 46482,
+  "quotes": 25455,
+  "depth": 95256,
+  "events": 220
  },
  "errors": [
   {
@@ -341,6 +328,12 @@
    "code": 2152,
    "symbol": "CGTL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; NYSENAT; EARLY; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: TXSE; CHX; IBEOS; "
+  },
+  {
+   "t": 1797586251,
+   "code": 101,
+   "symbol": "ACRS",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
