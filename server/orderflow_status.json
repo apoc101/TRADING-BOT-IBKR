@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T19:31:02.357453+00:00",
+ "time": "2026-12-18T19:41:05.658619+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -7,15 +7,15 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "BDRX",
   "JUNS",
-  "BGLC",
-  "PMAX"
+  "BGLC"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "BDRX": "flex",
   "JUNS": "catalyst",
-  "BGLC": "nonews",
-  "PMAX": "flex:halt"
+  "BGLC": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2260.5,
+ "l1_rows_per_min": 2240.0,
  "watching": {
   "AG": [
    "switcher near close"
@@ -51,7 +51,12 @@
   "BDRX": [
    "gap +84% pm $17.6m",
    "news mover 50% #47055",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
+  ],
+  "BESS": [
+   "news other news #46791",
+   "crawler watchlist #15",
+   "scanner TOP_PERC_GAIN #18"
   ],
   "BGLC": [
    "crawler watchlist #7",
@@ -79,8 +84,8 @@
   "CGTL": [
    "gap +23% pm $15.7m",
    "news mover 25% #47057",
-   "crawler watchlist #36",
-   "scanner TOP_PERC_GAIN #11"
+   "crawler watchlist #37",
+   "scanner TOP_PERC_GAIN #10"
   ],
   "CNEY": [
    "gap +42% pm $13.0m",
@@ -96,11 +101,11 @@
   ],
   "ELDN": [
    "news 8-K 1.01 #45738",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "ELWT": [
    "news mover 25% #47757",
-   "crawler watchlist #17"
+   "crawler watchlist #19"
   ],
   "EUDA": [
    "news mover 10% #47311",
@@ -123,7 +128,7 @@
   "INHD": [
    "news mover 10% #47601",
    "crawler watchlist #10",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "IWM": [
    "core"
@@ -138,11 +143,11 @@
   ],
   "LFS": [
    "news earnings #46698",
-   "crawler watchlist #37"
+   "crawler watchlist #38"
   ],
   "LIS": [
    "news insider buy #46713",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "MLKN": [
    "switcher new_low_capitulation_long buy"
@@ -150,15 +155,15 @@
   "MOBX": [
    "gap +19% pm $7.6m",
    "news mover 10% #47058",
-   "crawler watchlist #15",
-   "scanner TOP_PERC_GAIN #14"
+   "crawler watchlist #16",
+   "scanner TOP_PERC_GAIN #13"
   ],
   "NBTX": [
    "scanner TOP_PERC_LOSE #1"
   ],
   "NTHI": [
    "news fda #46571",
-   "crawler watchlist #16"
+   "crawler watchlist #17"
   ],
   "NVO": [
    "news news #45266"
@@ -166,18 +171,19 @@
   "OMSW": [
    "gap +167% pm $107.5m",
    "news mover 50% #47053",
-   "crawler watchlist #40"
+   "crawler watchlist #41"
   ],
   "OPHC": [
    "news 8-K 7.01 #44655"
   ],
   "PMAX": [
-   "news 13D stake #44913"
+   "news 13D stake #44913",
+   "scanner TOP_PERC_LOSE #21"
   ],
   "PPCB": [
    "gap +10% pm $0.4m",
    "news mover 10% #47063",
-   "crawler watchlist #29"
+   "crawler watchlist #31"
   ],
   "PRGS": [
    "scanner TOP_PERC_LOSE #12"
@@ -196,9 +202,6 @@
    "news 8-K 1.01 #45747",
    "crawler watchlist #11"
   ],
-  "SDOT": [
-   "news 8-K 8.01 #44520"
-  ],
   "SER": [
    "gap +18% pm $8.0m",
    "news other news #44541",
@@ -216,7 +219,7 @@
   "TREO": [
    "gap +11% pm $0.0m",
    "news mover 10% #47322",
-   "crawler watchlist #49"
+   "crawler watchlist #50"
   ],
   "TROO": [
    "gap +16% pm $0.7m",
@@ -232,7 +235,7 @@
   "XHLD": [
    "gap +11% pm $0.1m",
    "news mover 10% #47284",
-   "crawler watchlist #46"
+   "crawler watchlist #47"
   ],
   "ZNB": [
    "gap +776% pm $0.0m",
@@ -444,15 +447,31 @@
    "on": true,
    "slot": "flex:halt",
    "score": 13.34
+  },
+  {
+   "t": "2026-12-18T19:37:03+00:00",
+   "symbol": "PMAX",
+   "on": false
+  },
+  {
+   "t": "2026-12-18T19:37:03+00:00",
+   "symbol": "BDRX",
+   "on": true,
+   "slot": "flex",
+   "score": 66.11
   }
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 630,
+  "minutes": 640,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
+  "BDRX": [
+   "NASDAQ",
+   "IEX"
+  ],
   "JUNS": [
    "NASDAQ",
    "IEX"
@@ -460,32 +479,16 @@
   "BGLC": [
    "NASDAQ",
    "IEX"
-  ],
-  "PMAX": [
-   "NASDAQ",
-   "IEX"
   ]
  },
  "rows": {
-  "l1": 1092290,
-  "trades": 1076144,
-  "quotes": 478239,
-  "depth": 2507965,
-  "events": 2017
+  "l1": 1113173,
+  "trades": 1082605,
+  "quotes": 481785,
+  "depth": 2528438,
+  "events": 2030
  },
  "errors": [
-  {
-   "t": 1797615982,
-   "code": 101,
-   "symbol": "YHC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797616882,
-   "code": 101,
-   "symbol": "YHC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797617783,
    "code": 101,
@@ -533,6 +536,18 @@
    "code": 101,
    "symbol": "YHC",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797622286,
+   "code": 101,
+   "symbol": "YHC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797622624,
+   "code": 2152,
+   "symbol": "BDRX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
