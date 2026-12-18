@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 361,
-  "loop_variants": 2833
+  "loop_ideas": 365,
+  "loop_variants": 2849
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,51 +21,35 @@
  },
  "round": [
   {
-   "family": "book_to_market_long",
+   "family": "low_noa_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 787,
-   "oos_net": 0.029254623557317894,
-   "failed_at": "could be luck (deflated Sharpe)"
-  },
-  {
-   "family": "book_to_market_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 1387,
-   "oos_net": 0.014610156761139298,
-   "failed_at": "could be luck (deflated Sharpe)"
-  },
-  {
-   "family": "eps_streak_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 604,
-   "oos_net": 0.01603135913732941,
-   "failed_at": "does not beat random stocks"
-  },
-  {
-   "family": "eps_streak_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 418,
-   "oos_net": -0.00264693415149402,
+   "oos_trades": 704,
+   "oos_net": -0.008438914215573613,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "eps_streak_break_short",
-   "tier": "main",
+   "family": "low_noa_long",
+   "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 467,
-   "oos_net": -0.02832726202554486,
+   "oos_trades": 881,
+   "oos_net": -0.013005100455545116,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "eps_streak_break_short",
+   "family": "margin_trough_long",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 635,
+   "oos_net": 0.00902282088766346,
+   "failed_at": "not steady across years"
+  },
+  {
+   "family": "margin_trough_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 194,
-   "oos_net": -0.033896689109718436,
+   "oos_trades": 677,
+   "oos_net": 0.0038076193890844824,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
