@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T13:53:50.814571+00:00",
+ "time": "2026-12-18T14:03:31.939036+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "BDRX",
   "TKLF",
-  "GOGO"
+  "HOLO"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "BDRX": "catalyst",
   "TKLF": "flex",
-  "GOGO": "nonews"
+  "HOLO": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 751.9,
+ "l1_rows_per_min": 855.2,
  "watching": {
   "AG": [
    "switcher near close"
@@ -35,7 +35,8 @@
    "news merger-acquisition #44017"
   ],
   "AKA": [
-   "news insider buy #44679"
+   "news insider buy #44679",
+   "scanner TOP_PERC_GAIN #23"
   ],
   "ALKT": [
    "news insider sell #44668",
@@ -83,21 +84,21 @@
    "switcher near close"
   ],
   "CUPR": [
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "DBCA": [
    "news merger-acquisition #44498"
   ],
   "DSY": [
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "ELDN": [
    "news 8-K 1.01 #45738",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "FEDU": [
    "news earnings #45472",
-   "crawler watchlist #8"
+   "crawler watchlist #10"
   ],
   "FXNC": [
    "news merger-acquisition #43972"
@@ -106,7 +107,7 @@
    "switcher near close"
   ],
   "GOGO": [
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "GTE": [
    "news merger-acquisition #44539"
@@ -116,7 +117,7 @@
    "scanner TOP_PERC_LOSE #5"
   ],
   "HOLO": [
-   "scanner HOT_BY_VOLUME #15"
+   "scanner HOT_BY_VOLUME #18"
   ],
   "IE": [
    "news insider buy #44805",
@@ -160,7 +161,7 @@
   ],
   "PRGS": [
    "news earnings #43807",
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "PWP": [
    "news news #44294",
@@ -174,10 +175,10 @@
   ],
   "RDAC": [
    "news 8-K 1.01 #45747",
-   "crawler watchlist #1"
+   "crawler watchlist #2"
   ],
   "RNAZ": [
-   "scanner HOT_BY_VOLUME #23"
+   "scanner HOT_BY_VOLUME #25"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520"
@@ -199,7 +200,7 @@
   "TKLF": [
    "gap +78% pm $78.8m",
    "news sec-6k #46677",
-   "crawler watchlist #14",
+   "crawler watchlist #16",
    "scanner HOT_BY_VOLUME #1"
   ],
   "TPG": [
@@ -208,7 +209,7 @@
   "TROO": [
    "gap +13% pm $0.3m",
    "news other news #45446",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "WOLF": [
    "news news #44304",
@@ -288,11 +289,23 @@
    "on": true,
    "slot": "nonews",
    "score": 5.17
+  },
+  {
+   "t": "2026-12-18T14:01:27+00:00",
+   "symbol": "GOGO",
+   "on": false
+  },
+  {
+   "t": "2026-12-18T14:01:27+00:00",
+   "symbol": "HOLO",
+   "on": true,
+   "slot": "nonews",
+   "score": 4.07
   }
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 292,
+  "minutes": 302,
   "missing": 0,
   "gaps": []
  },
@@ -305,31 +318,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "GOGO": [
+  "HOLO": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 230499,
-  "trades": 404913,
-  "quotes": 184085,
-  "depth": 700544,
-  "events": 787
+  "l1": 237994,
+  "trades": 409899,
+  "quotes": 193086,
+  "depth": 736442,
+  "events": 841
  },
  "errors": [
-  {
-   "t": 1797595270,
-   "code": 101,
-   "symbol": "YHC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797596171,
-   "code": 101,
-   "symbol": "YHC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797597071,
    "code": 101,
@@ -377,6 +378,18 @@
    "code": 2152,
    "symbol": "GOGO",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797602475,
+   "code": 101,
+   "symbol": "YHC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797602488,
+   "code": 2152,
+   "symbol": "HOLO",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
