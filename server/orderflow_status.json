@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T12:13:39.976125+00:00",
+ "time": "2026-12-18T12:23:42.847827+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "BDRX",
   "TKLF",
+  "BDRX",
   "CNEY"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "BDRX": "catalyst",
   "TKLF": "nonews",
+  "BDRX": "catalyst",
   "CNEY": "flex"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 991.4,
+ "l1_rows_per_min": 838.8,
  "watching": {
   "AG": [
    "switcher near close"
@@ -36,7 +36,7 @@
   ],
   "AKA": [
    "news insider buy #44679",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "ALKT": [
    "news insider sell #44668",
@@ -84,17 +84,21 @@
    "switcher near close"
   ],
   "CUPR": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "DBCA": [
    "news merger-acquisition #44498"
   ],
   "DSY": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "ELDN": [
    "news 8-K 1.01 #45738",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
+  ],
+  "FEDU": [
+   "news earnings #45472",
+   "crawler watchlist #2"
   ],
   "FXNC": [
    "news merger-acquisition #43972"
@@ -103,7 +107,7 @@
    "switcher near close"
   ],
   "GOGO": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "GTE": [
    "news merger-acquisition #44539"
@@ -130,10 +134,7 @@
   ],
   "LIS": [
    "news offering #43711",
-   "scanner TOP_PERC_GAIN #9"
-  ],
-  "MASK": [
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "MLKN": [
    "switcher new_low_capitulation_long buy"
@@ -153,11 +154,11 @@
   ],
   "PMAX": [
    "news 13D stake #44913",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "PRGS": [
    "news earnings #43807",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "PWP": [
    "news news #44294",
@@ -175,11 +176,11 @@
   ],
   "RNAZ": [
    "news mover 25% #43175",
-   "scanner HOT_BY_VOLUME #15"
+   "scanner HOT_BY_VOLUME #17"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520",
-   "scanner HOT_BY_VOLUME #18"
+   "scanner HOT_BY_VOLUME #19"
   ],
   "SER": [
    "news other news #44541",
@@ -187,7 +188,7 @@
   ],
   "SNTI": [
    "news mover 25% #43577",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "SOBO": [
    "news merger-acquisition #44176"
@@ -196,15 +197,15 @@
    "core"
   ],
   "TKLF": [
-   "crawler watchlist #4",
+   "crawler watchlist #6",
    "scanner HOT_BY_VOLUME #1"
   ],
   "TPG": [
    "news merger-acquisition #43795"
   ],
   "TROO": [
-   "news partnership #43071",
-   "scanner TOP_PERC_GAIN #12"
+   "news other news #45446",
+   "scanner TOP_PERC_GAIN #18"
   ],
   "WOLF": [
    "news news #44304",
@@ -264,16 +265,16 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 192,
+  "minutes": 202,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "BDRX": [
+  "TKLF": [
    "NASDAQ",
    "IEX"
   ],
-  "TKLF": [
+  "BDRX": [
    "NASDAQ",
    "IEX"
   ],
@@ -283,19 +284,13 @@
   ]
  },
  "rows": {
-  "l1": 142842,
-  "trades": 198773,
-  "quotes": 98187,
-  "depth": 365850,
-  "events": 461
+  "l1": 152324,
+  "trades": 249749,
+  "quotes": 111733,
+  "depth": 407670,
+  "events": 476
  },
  "errors": [
-  {
-   "t": 1797588950,
-   "code": 200,
-   "symbol": "IRDM",
-   "msg": "No security definition has been found for the request"
-  },
   {
    "t": 1797588951,
    "code": 101,
@@ -346,6 +341,12 @@
   },
   {
    "t": 1797595270,
+   "code": 101,
+   "symbol": "YHC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797596171,
    "code": 101,
    "symbol": "YHC",
    "msg": "Max number of tickers has been reached"
