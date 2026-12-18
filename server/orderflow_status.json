@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T13:43:47.081840+00:00",
+ "time": "2026-12-18T13:53:50.814571+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "BDRX",
   "TKLF",
-  "CGTL"
+  "GOGO"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "BDRX": "catalyst",
   "TKLF": "flex",
-  "CGTL": "nonews"
+  "GOGO": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 794.6,
+ "l1_rows_per_min": 751.9,
  "watching": {
   "AG": [
    "switcher near close"
@@ -35,8 +35,7 @@
    "news merger-acquisition #44017"
   ],
   "AKA": [
-   "news insider buy #44679",
-   "scanner TOP_PERC_GAIN #23"
+   "news insider buy #44679"
   ],
   "ALKT": [
    "news insider sell #44668",
@@ -49,8 +48,9 @@
    "news offering #43762"
   ],
   "BDRX": [
+   "gap +80% pm $12.9m",
    "news other news #44125",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "BIRK": [
    "news legal #44807",
@@ -69,25 +69,27 @@
    "news fda #43659"
   ],
   "CGTL": [
+   "gap +25% pm $15.2m",
    "scanner HOT_BY_VOLUME #3"
   ],
   "CHMI": [
    "news sec-8k #43939"
   ],
   "CNEY": [
-   "scanner TOP_PERC_GAIN #4"
+   "gap +40% pm $10.6m",
+   "scanner TOP_PERC_GAIN #5"
   ],
   "CTGO": [
    "switcher near close"
   ],
   "CUPR": [
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "DBCA": [
    "news merger-acquisition #44498"
   ],
   "DSY": [
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "ELDN": [
    "news 8-K 1.01 #45738",
@@ -114,7 +116,7 @@
    "scanner TOP_PERC_LOSE #5"
   ],
   "HOLO": [
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #15"
   ],
   "IE": [
    "news insider buy #44805",
@@ -134,7 +136,7 @@
    "news volatility pause #43347"
   ],
   "LIS": [
-   "news offering #43711"
+   "news insider buy #46713"
   ],
   "MLKN": [
    "switcher new_low_capitulation_long buy"
@@ -158,7 +160,7 @@
   ],
   "PRGS": [
    "news earnings #43807",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "PWP": [
    "news news #44294",
@@ -175,12 +177,13 @@
    "crawler watchlist #1"
   ],
   "RNAZ": [
-   "scanner HOT_BY_VOLUME #22"
+   "scanner HOT_BY_VOLUME #23"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520"
   ],
   "SER": [
+   "gap +13% pm $6.1m",
    "news other news #44541",
    "scanner HOT_BY_VOLUME #2"
   ],
@@ -194,16 +197,18 @@
    "core"
   ],
   "TKLF": [
+   "gap +78% pm $78.8m",
    "news sec-6k #46677",
-   "crawler watchlist #12",
+   "crawler watchlist #14",
    "scanner HOT_BY_VOLUME #1"
   ],
   "TPG": [
    "news merger-acquisition #43795"
   ],
   "TROO": [
+   "gap +13% pm $0.3m",
    "news other news #45446",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "WOLF": [
    "news news #44304",
@@ -271,11 +276,23 @@
    "on": true,
    "slot": "nonews",
    "score": 16.89
+  },
+  {
+   "t": "2026-12-18T13:46:25+00:00",
+   "symbol": "CGTL",
+   "on": false
+  },
+  {
+   "t": "2026-12-18T13:46:25+00:00",
+   "symbol": "GOGO",
+   "on": true,
+   "slot": "nonews",
+   "score": 5.17
   }
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 282,
+  "minutes": 292,
   "missing": 0,
   "gaps": []
  },
@@ -288,31 +305,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "CGTL": [
+  "GOGO": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 222308,
-  "trades": 399192,
-  "quotes": 175208,
-  "depth": 664158,
-  "events": 769
+  "l1": 230499,
+  "trades": 404913,
+  "quotes": 184085,
+  "depth": 700544,
+  "events": 787
  },
  "errors": [
-  {
-   "t": 1797594370,
-   "code": 101,
-   "symbol": "YHC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797594376,
-   "code": 2152,
-   "symbol": "TKLF",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797595270,
    "code": 101,
@@ -360,6 +365,18 @@
    "code": 2152,
    "symbol": "CGTL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797601574,
+   "code": 101,
+   "symbol": "YHC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797601586,
+   "code": 2152,
+   "symbol": "GOGO",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
