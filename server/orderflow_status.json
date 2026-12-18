@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T10:53:39.543440+00:00",
+ "time": "2026-12-18T11:03:42.105665+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -8,14 +8,14 @@
  "streaming": 55,
  "hot": [
   "BDRX",
-  "CGTL",
-  "CNEY"
+  "CNEY",
+  "CGTL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "BDRX": "catalyst",
-  "CGTL": "nonews",
-  "CNEY": "flex"
+  "CNEY": "flex",
+  "CGTL": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 590.7,
+ "l1_rows_per_min": 801.6,
  "watching": {
   "AG": [
    "switcher near close"
@@ -36,7 +36,7 @@
   ],
   "AKA": [
    "news insider buy #44679",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "ALKT": [
    "news insider sell #44668",
@@ -75,7 +75,7 @@
    "news fda #43659"
   ],
   "CGTL": [
-   "scanner TOP_PERC_GAIN #2"
+   "scanner HOT_BY_VOLUME #2"
   ],
   "CHMI": [
    "news merger-acquisition #43017"
@@ -99,9 +99,6 @@
    "news 8-K 1.02 #44608",
    "scanner TOP_PERC_LOSE #10"
   ],
-  "FRD": [
-   "news merger-acquisition #42895"
-  ],
   "FXNC": [
    "news merger-acquisition #43972"
   ],
@@ -115,7 +112,7 @@
    "news merger-acquisition #44539"
   ],
   "HOLO": [
-   "scanner TOP_PERC_GAIN #6"
+   "scanner HOT_BY_VOLUME #10"
   ],
   "IE": [
    "news insider buy #44805",
@@ -135,8 +132,7 @@
    "news volatility pause #43347"
   ],
   "LIS": [
-   "news mover 25% #43064",
-   "scanner TOP_PERC_GAIN #23"
+   "news mover 25% #43064"
   ],
   "MASK": [
    "scanner TOP_PERC_LOSE #2"
@@ -162,7 +158,7 @@
   ],
   "PMAX": [
    "news 13D stake #44913",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "PRGS": [
    "news earnings #43807",
@@ -180,11 +176,11 @@
   ],
   "RNAZ": [
    "news mover 25% #43175",
-   "scanner HOT_BY_VOLUME #19"
+   "scanner HOT_BY_VOLUME #20"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520",
-   "scanner HOT_BY_VOLUME #18"
+   "scanner HOT_BY_VOLUME #19"
   ],
   "SER": [
    "news other news #44541",
@@ -198,6 +194,10 @@
   ],
   "TPG": [
    "news merger-acquisition #43795"
+  ],
+  "TROO": [
+   "news partnership #43071",
+   "scanner TOP_PERC_GAIN #17"
   ],
   "VEL": [
    "news merger-acquisition #42995"
@@ -248,7 +248,7 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 112,
+  "minutes": 122,
   "missing": 0,
   "gaps": []
  },
@@ -257,29 +257,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "CGTL": [
+  "CNEY": [
    "NASDAQ",
    "IEX"
   ],
-  "CNEY": [
+  "CGTL": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 84908,
-  "trades": 101361,
-  "quotes": 58432,
-  "depth": 223510,
-  "events": 267
+  "l1": 91144,
+  "trades": 106067,
+  "quotes": 62717,
+  "depth": 238208,
+  "events": 286
  },
  "errors": [
-  {
-   "t": 1797584473,
-   "code": 2152,
-   "symbol": "CNEY",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: IBEOS; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; T"
-  },
   {
    "t": 1797585352,
    "code": 101,
@@ -330,6 +324,12 @@
   },
   {
    "t": 1797590768,
+   "code": 101,
+   "symbol": "YHC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797591668,
    "code": 101,
    "symbol": "YHC",
    "msg": "Max number of tickers has been reached"
