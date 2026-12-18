@@ -49,3 +49,5 @@ Big movers (+15% on 2x volume) where Alpaca news, an SEC 8-K or a manual check f
 | 2026-12-14 | BIYA | crypto 'Ark Plan' update (date to confirm) | [link](https://www.quiverquant.com/news/Baiya+International+Group+%28BIYA%29+rockets+on+crypto+%E2%80%9CArk+Plan%E2%80%9D+update+and+BNB+selection) | foreign issuer PR not covered |
 | 2026-12-15 | PPCB | $5m share buyback after reverse split (date to confirm) | [link](https://stocktwits.com/news-articles/markets/equity/why-is-ppcb-stock-surging-share-buyback/cZKTwMdR72n) | wire item not matched |
 | 2026-12-16 | SKIL | fiscal Q3 2027 results, raised EBITDA outlook (date to confirm) | [link](https://finviz.com/news/431950/skillsoft-reports-financial-results-for-the-third-quarter-of-fiscal-2027) | earnings release not matched |
+| 2026-12-18 | CABO | court ruling / default fears eased (date to confirm) | [link](https://www.quiverquant.com/news/Cable+One+stock+rockets+as+court+setback+lifts+and+default+fears+ease) | legal news not covered |
+| 2026-12-18 | ZDGE | fiscal Q1 2027 results | [link](https://finviz.com/news/432995/zedge-reports-first-quarter-fiscal-2027-results) | earnings release not matched |
