@@ -4,17 +4,17 @@
   {
    "id": "T001",
    "title": "A burst of very fast trading is usually followed by a dip over the next 5-15 minutes",
-   "status": "lead",
-   "effect": "5 of 6 days: lower prices after a burst of fast trading (5-min corr -0.06, t -2.8)",
+   "status": "failed",
+   "effect": "5-min rank corr -0.05 (t -2.6), 15-min -0.07 (t -2.5) on 80 stock-days, same direction on 6 of 7 days",
    "source": "live",
    "scope": "l2",
-   "note": "Now repeating on most days."
+   "note": "Now repeating on most days. Backfill test 17 Dec (121 gap stock-days, Jan-Feb 2025): short after fast tape loses -1.1 to -1.2% a trade after spread + fees; gross move only -0.1 to -0.2%."
   },
   {
    "id": "T002",
    "title": "When the order book and the trades lean the same way, price tends to follow for 15 minutes",
    "status": "lead",
-   "effect": "+0.25% over 15 min before costs, about -0.95% after the spread (5 days)",
+   "effect": "+0.25% gross over 5-15 min, -0.96% after the spread (3,683 cases)",
    "source": "live",
    "scope": "l2",
    "note": "Too small to beat the spread on the wide-spread names watched so far."
@@ -40,20 +40,20 @@
   {
    "id": "T005",
    "title": "Heavy buying in the first hour tends to reverse; later in the day it tends to continue",
-   "status": "lead",
+   "status": "failed",
    "effect": "opening hour: strong buyers lag weak buyers by 2.6% over 15 min (backfill)",
    "source": "backfill",
    "scope": "backfill",
-   "note": "First backfill days picked movers with hindsight; re-check on gap picks only."
+   "note": "First backfill days picked movers with hindsight; re-check on gap picks only. Backfill test 17 Dec: both sides lose after costs (short -0.71%, long -1.28% a trade)."
   },
   {
    "id": "T006",
    "title": "Lots of big block trades are followed by slightly lower prices",
-   "status": "lead",
-   "effect": "5 of 6 days: lower prices after heavy block prints (5-min corr -0.04, t -2.6)",
+   "status": "failed",
+   "effect": "15-min rank corr -0.04 (t -2.4) on 59 stock-days, same direction on 6 of 7 days",
    "source": "live",
    "scope": "l2",
-   "note": "Weak; testable on the history backfill."
+   "note": "Weak; testable on the history backfill. Backfill test 17 Dec: block-print fade short loses -1.10% a trade; gross -0.07%."
   },
   {
    "id": "T007",
@@ -76,11 +76,11 @@
   {
    "id": "T009",
    "title": "Many small (retail-size) trades were followed by a small rise",
-   "status": "lead",
+   "status": "failed",
    "effect": "+0.56% over 15 min, weak (t -0.85)",
    "source": "live",
    "scope": "l2",
-   "note": "Low priority."
+   "note": "Low priority. Backfill test 17 Dec: small-prints long loses -1.61% a trade."
   },
   {
    "id": "T010",
@@ -94,7 +94,7 @@
    "id": "T011",
    "title": "Quote imbalance predicts the next minute very reliably, but the move is too small to trade alone",
    "status": "failed",
-   "effect": "next minute rank corr +0.05, t 11.2, same direction on 5 of 5 days (461 stock-days); 5 min t 7.5 (5 of 5); still loses after costs even on tight-spread names",
+   "effect": "rank corr +0.05 (t 13.3 at 1 min, t 9.4 at 5 min) on 632 Level 1 stock-days, same direction on 7 of 7 days",
    "source": "live",
    "scope": "l1",
    "note": "Tested as stand-alone quick trades 16 Dec (thread 'Test quote imbalance quick trades', 2,451 trials, 9-15 Dec): FAIL. The move is 3-10% of the spread; limit orders fill less when the book leans your way. Kept only as an entry-timing aid. Re-test needs raw ticks or 30+ sessions."
@@ -103,7 +103,7 @@
    "id": "T012",
    "title": "After the spread widens, price has tended to bounce back (paid for supplying liquidity)",
    "status": "lead",
-   "effect": "wider spread -> price higher 15 min later: corr +0.04 (L1, t 4.4) and +0.07 (L2, t 3.9), 6 of 6 days",
+   "effect": "rank corr +0.04 on Level 1 (t 4.5) and +0.07 on Level 2 (t 4.5) over 15 min, same direction on 7 of 7 days",
    "source": "live",
    "scope": "l1",
    "note": "Repeats day after day. Paying it needs patient limit orders."
@@ -111,11 +111,11 @@
   {
    "id": "T013",
    "title": "On stocks gapping before the open, early buying pressure fades within minutes",
-   "status": "lead",
-   "effect": "buying pressure fades over 15 min: corr -0.03 (t -2.5), 5 of 6 days; gap names -0.15 at 5 min (strongest yet)",
+   "status": "failed",
+   "effect": "15-min rank corr -0.03 (t -2.3), 6 of 7 days; on gap names -0.09 at 5 min (was -0.15)",
    "source": "live",
    "scope": "l1",
-   "note": "Weaker on 15 Dec."
+   "note": "Weaker on 15 Dec. Backfill test 17 Dec: gap-name OFI fade loses -1.14% a trade (305 trades, t -4.5) and the gross move had the opposite sign to the live days."
   },
   {
    "id": "T014",
@@ -139,7 +139,7 @@
    "id": "T015",
    "title": "When the order book agrees with an hourly chart pattern, the pattern tends to fail",
    "status": "lead",
-   "effect": "485 hourly triggers: book agreed with the pattern -> next hour -0.8%; disagreed -> +0.1% (gap shrinking)",
+   "effect": "579 hourly triggers: book agreed -> next hour -0.4%; disagreed -> +1.0%",
    "source": "live",
    "scope": "triggers",
    "note": "Contrarian effect fading as days are added."
@@ -148,7 +148,7 @@
    "id": "T016",
    "title": "When the deeper order book (5 levels) leans to buyers, price ticks up in the next minute",
    "status": "lead",
-   "effect": "rank corr +0.03 (t 3.8) on 72 Level 2 stock-days, same direction on 6 of 6 days",
+   "effect": "rank corr +0.03 (t 4.4) on 88 Level 2 stock-days, same direction on 7 of 7 days",
    "source": "live",
    "scope": "l2",
    "note": "As a filter on quote-imbalance quick trades it did not help (16 Dec test). Stays a timing lead only."
