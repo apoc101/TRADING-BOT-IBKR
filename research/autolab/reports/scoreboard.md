@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 535 ideas and about 30,482 settings tested (373 ideas / 2877 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 539 ideas and about 30,498 settings tested (377 ideas / 2893 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -377,3 +377,7 @@ Project-wide count: 535 ideas and about 30,482 settings tested (373 ideas / 2877
 | revenue_inflection_long | small | FAIL | 343 | +2.86% | +0.60% | 0.01 | +0.16% | could be luck (deflated Sharpe) |
 | receivables_bloat_short | main | FAIL | 896 | -2.90% | - | nan | -0.77% | pass mark (+0.5%/trade net) |
 | receivables_bloat_short | small | FAIL | 367 | -1.96% | - | nan | -0.50% | pass mark (+0.5%/trade net) |
+| tax_momentum_long | main | FAIL | 1861 | +2.76% | +1.46% | 0.04 | +0.13% | could be luck (deflated Sharpe) |
+| tax_momentum_long | small | FAIL | 1690 | +1.68% | -0.08% | 0.07 | +0.20% | could be luck (deflated Sharpe) |
+| deferred_revenue_growth_long | main | FAIL | 440 | +1.13% | +1.17% | 0.00 | -0.19% | not steady across years |
+| deferred_revenue_growth_long | small | FAIL | 755 | +1.99% | +1.14% | 0.00 | -0.17% | not steady across years |
