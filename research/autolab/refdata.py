@@ -40,6 +40,9 @@ _MEMO: dict = {}
 ALIASES = {
     "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
     "long_debt": ["LongTermDebt", "LongTermDebtNoncurrent"],
+    "deferred_revenue": ["ContractWithCustomerLiabilityCurrent", "DeferredRevenueCurrent",
+                         "ContractWithCustomerLiability", "DeferredRevenue"],
+    "cost_of_sales": ["CostOfRevenue", "CostOfGoodsAndServicesSold"],
 }
 
 
