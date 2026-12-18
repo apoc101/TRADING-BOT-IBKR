@@ -1,11 +1,11 @@
 {
- "time": "2026-12-18T10:23:31.724511+00:00",
+ "time": "2026-12-18T10:33:34.378070+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 56,
+ "streaming": 55,
  "hot": [
   "BDRX",
   "CGTL",
@@ -23,11 +23,11 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "SNTI",
+  "TROO",
   "YHC"
  ],
- "line_cap": 56,
- "l1_rows_per_min": 604.3,
+ "line_cap": 55,
+ "l1_rows_per_min": 601.3,
  "watching": {
   "AG": [
    "switcher near close"
@@ -37,7 +37,7 @@
   ],
   "AKA": [
    "news insider buy #44679",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "ALKT": [
    "news insider sell #44668",
@@ -94,7 +94,7 @@
    "news merger-acquisition #44498"
   ],
   "DSY": [
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "ELDN": [
    "news 8-K 1.02 #44608",
@@ -116,7 +116,7 @@
    "news merger-acquisition #44539"
   ],
   "HOLO": [
-   "scanner HOT_BY_VOLUME #8"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "IE": [
    "news insider buy #44805",
@@ -136,7 +136,8 @@
    "news volatility pause #43347"
   ],
   "LIS": [
-   "news offering #42555"
+   "news mover 25% #43064",
+   "scanner TOP_PERC_GAIN #16"
   ],
   "MASK": [
    "scanner TOP_PERC_LOSE #2"
@@ -147,12 +148,9 @@
   "MLKN": [
    "switcher new_low_capitulation_long buy"
   ],
-  "MOBX": [
-   "news 8-K 8.01 #42538"
-  ],
   "NBTX": [
    "news other news #44368",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #1"
   ],
   "NVO": [
    "news fda #44211"
@@ -165,7 +163,7 @@
   ],
   "PMAX": [
    "news 13D stake #44913",
-   "scanner TOP_PERC_LOSE #1"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "PRGS": [
    "news earnings #43807",
@@ -183,11 +181,11 @@
   ],
   "RNAZ": [
    "news mover 25% #43175",
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #17"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520",
-   "scanner HOT_BY_VOLUME #15"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "SER": [
    "news other news #44541",
@@ -251,7 +249,7 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 82,
+  "minutes": 92,
   "missing": 0,
   "gaps": []
  },
@@ -270,19 +268,13 @@
   ]
  },
  "rows": {
-  "l1": 67111,
-  "trades": 91831,
-  "quotes": 49998,
-  "depth": 196275,
-  "events": 253
+  "l1": 73039,
+  "trades": 96675,
+  "quotes": 54095,
+  "depth": 210939,
+  "events": 259
  },
  "errors": [
-  {
-   "t": 1797584464,
-   "code": 2152,
-   "symbol": "BDRX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797584464,
    "code": 2152,
@@ -335,6 +327,12 @@
    "t": 1797588951,
    "code": 101,
    "symbol": "SNTI",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797589851,
+   "code": 101,
+   "symbol": "TROO",
    "msg": "Max number of tickers has been reached"
   }
  ]
