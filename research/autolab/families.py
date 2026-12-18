@@ -2514,6 +2514,68 @@ def s_holder_selldown(mkt, tier):
     return ev & traded & ((prior - back) == 0) & tier_mask(mkt, tier)
 
 
+def s_receivables_bloat(mkt, tier, k):
+    """Each month's first session: short the k non-financial stocks whose trade receivables grew most faster than
+    their sales over the past year (receivables growth minus annual revenue growth, 20 points or more; receivables
+    10%+ of assets) (Abarbanell and Bushee 1997, 1998: receivables running ahead of sales point to sales booked
+    early or customers paying late, and earnings disappoint later)."""
+    def f():
+        import refdata
+        rec = refdata.fact(mkt, "AccountsReceivableNetCurrent")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        at = refdata.fact(mkt, "Assets")
+        Y = _year_ago
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gap = (rec / Y(rec) - 1) - (rev / Y(rev) - 1)
+            ok = ((rec > 0) & (Y(rec) > 0) & (rev > 0) & (Y(rev) > 0) & (rec >= 0.1 * at) & (gap >= 0.2) & (gap < 10)
+                  & ~fin[None, :] & (sec > 0)[None, :])
+        return np.where(ok, gap, np.nan).astype("float32")
+    score = _memo(mkt, "receivables_bloat", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_revenue_inflection(mkt, tier, n):
+    """The session a quarterly report shows revenue 2%+ above the same quarter a year earlier after `n`+ straight
+    quarters below it: buy the next open (a business that has stopped shrinking gets re-rated from 'in decline' to
+    'recovering', and estimates built on the old trend are too low). First-filed values only; fourth quarters are
+    not reported separately, so the run counts the quarters that are. Changes beyond +/-100% are ignored as deals
+    or tag changes."""
+    def f():
+        import refdata
+        df = pd.concat([refdata.facts_table(c).assign(pri=i) for i, c in enumerate(refdata.ALIASES["revenue"])])
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed", "pri"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.zeros((mkt.T, mkt.N), dtype="int16")      # straight declines before this rise, at its known session
+        day = np.timedelta64(1, "D")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals, filed = g["end"].to_numpy(), g["val"].to_numpy("float64"), g["filed"]
+            run = 0
+            for i in range(len(g)):
+                j = np.flatnonzero(np.abs((ends[:i] - (ends[i] - 365 * day)) / day) <= 20)
+                if len(j) == 0 or not vals[j[-1]] > 0:
+                    run = 0
+                    continue
+                ch = vals[i] / vals[j[-1]] - 1
+                if abs(ch) > 1:
+                    run = 0
+                    continue
+                if ch >= 0.02 and run > 0:
+                    t = refdata._known_from(mkt, pd.Series([filed.iloc[i]]))[0]
+                    if t < mkt.T:
+                        out[t, col[tk]] = min(run, 999)
+                run = run + 1 if ch < 0 else 0
+        return out
+    runs = _memo(mkt, "revenue_inflection", f)
+    return (runs >= n) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4191,6 +4253,20 @@ FAMILIES = [
            "tests (those were new shares sold by the company). Needs a margin account.",
            -1, {"hold": [20, 40], "stop": [None]},
            s_holder_selldown, (), borrow={"main": 0.03, "small": 0.10}, added="2026-12-18"),
+    Family("revenue_inflection_long", "New data (SEC XBRL quarterly revenue). Buy the next open after a quarterly "
+           "report where revenue is 2%+ above the same quarter a year earlier after 3 or 4 straight quarters below it; "
+           "hold 20 or 60 days. Reason: a business that has stopped shrinking gets re-rated, and forecasts built on the "
+           "old trend are too low. Different from the failed first-profit (earnings turning positive) and revenue "
+           "surprise (size of one beat) tests: this is the turn in the sales trend. Long-only.",
+           1, {"n": [3, 4], "hold": [20, 60], "stop": [None]},
+           s_revenue_inflection, ("n",), added="2026-12-18"),
+    Family("receivables_bloat_short", "New data (SEC XBRL receivables, not used before). Web research (Abarbanell and "
+           "Bushee 1997, 1998). Each month short the 10 or 30 non-financial stocks whose receivables grew 20+ points "
+           "faster than sales over the year (receivables 10%+ of assets); hold 20 or 40 days. Reason: receivables "
+           "running ahead of sales point to sales booked early or customers paying late. Same shape as the failed "
+           "inventory test but a different account and cause. Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_receivables_bloat, ("k",), added="2026-12-18"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
