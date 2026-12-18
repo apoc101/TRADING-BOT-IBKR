@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T17:16:37.656873+00:00",
+ "time": "2026-12-18T17:27:11.281370+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "JUNS",
   "AZI",
-  "HOLO"
+  "PRGS"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "JUNS": "catalyst",
   "AZI": "flex:halt",
-  "HOLO": "nonews"
+  "PRGS": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2269.3,
+ "l1_rows_per_min": 2237.9,
  "watching": {
   "AG": [
    "switcher near close"
@@ -390,11 +390,23 @@
    "on": true,
    "slot": "flex:halt",
    "score": 54.23
+  },
+  {
+   "t": "2026-12-18T17:16:46+00:00",
+   "symbol": "HOLO",
+   "on": false
+  },
+  {
+   "t": "2026-12-18T17:16:46+00:00",
+   "symbol": "PRGS",
+   "on": true,
+   "slot": "nonews",
+   "score": 18.28
   }
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 495,
+  "minutes": 506,
   "missing": 0,
   "gaps": []
  },
@@ -407,25 +419,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "HOLO": [
+  "PRGS": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 776790,
-  "trades": 940008,
-  "quotes": 410179,
-  "depth": 2038606,
-  "events": 1685
+  "l1": 803379,
+  "trades": 954059,
+  "quotes": 416726,
+  "depth": 2098533,
+  "events": 1703
  },
  "errors": [
-  {
-   "t": 1797606977,
-   "code": 101,
-   "symbol": "YHC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797607897,
    "code": 2152,
@@ -479,6 +485,12 @@
    "code": 101,
    "symbol": "YHC",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797614208,
+   "code": 2152,
+   "symbol": "PRGS",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
