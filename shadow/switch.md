@@ -1,35 +1,38 @@
 # Strategy switcher (forward test, records only)
 
-Signals from 2026-12-17. Conditions: VIX 20-30, S&P trend down, movers normal (from an older research file).
+Signals from 2026-12-18. Conditions: VIX 20-30, S&P trend down, movers hot (from an older research file).
 
-Picks for the next open: none.
+Picks for the next open:
 
+1. BEP (buy) from first_new_high_long main, expected +5.41%
+2. CSCO (buy) from first_new_high_long main, expected +5.41%
+3. MLYS (buy) from new_low_capitulation_long small, expected +1.76%
 
-Record (started on 2026-12-04 with 27 positions already held): 13 closed at +3.88% a trade, 29 open; picks made live: 15, closed 2 at +13.43%.
+Record (started on 2026-12-04 with 27 positions already held): 19 closed at +1.82% a trade, 26 open; picks made live: 18, closed 4 at -9.50%.
 
 | Strategy | Tier | Side | On | Expected | Source | Candidates |
 |---|---|---|---|---|---|---|
-| reverse_split_short | main | short | ON | +11.21% | bot | - |
-| squeeze_short_live_rule | small | short | ON | +7.24% | bot | - |
-| crash_odds_short | main | short | ON | +6.23% | not wired (needs the crash-odds model; taken from the research loop's own signals when they are for the same day) | - |
-| reverse_split_short | small | short | ON | +4.30% | bot | - |
-| gap_hold_long | small | long | ON | +3.42% | bot | - |
-| deadcat_short | small | short | ON | +3.02% | bot | - |
-| ext_volume_gap_fade_short | small | short | ON | +2.75% | not wired (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)) | - |
-| crash_odds_short | small | short | ON | +2.37% | not wired (needs the crash-odds model; taken from the research loop's own signals when they are for the same day) | - |
-| extension_short | main | short | ON | +1.99% | bot | - |
-| buyback_shrink_long | small | long | ON | +0.96% | bot | - |
-| first_new_high_long | main | long | off | +0.40% | bot | - |
-| new_low_capitulation_long | main | long | off | +0.32% | bot | - |
-| new_low_capitulation_long | small | long | off | -0.07% | bot | MLKN, PWP |
-| insider_buyback_book_long | main | long | off | -0.07% | bot (buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run) | - |
-| ext_volume_gap_fade_short | main | short | off | -0.19% | not wired (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)) | - |
-| gap_hold_long | main | long | off | -0.29% | bot | WOLF |
-| buyback_shrink_long | main | long | off | -0.54% | bot | - |
-| deadcat_short | main | short | off | -0.62% | bot | BIRK |
-| first_new_high_long | small | long | off | -0.85% | bot | - |
-| extension_short | small | short | off | -1.31% | bot | - |
-| lottery_short | small | short | off | -2.46% | bot | - |
-| lottery_short | main | short | off | -2.77% | bot | - |
+| reverse_split_short | main | short | ON | +9.13% | bot | - |
+| squeeze_short_live_rule | small | short | ON | +8.72% | bot | - |
+| first_new_high_long | main | long | ON | +5.41% | bot | BEP, CSCO |
+| crash_odds_short | main | short | ON | +5.03% | not wired (needs the crash-odds model; taken from the research loop's own signals when they are for the same day) | - |
+| ext_volume_gap_fade_short | small | short | ON | +3.60% | not wired (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)) | - |
+| extension_short | main | short | ON | +3.04% | bot | - |
+| gap_hold_long | small | long | ON | +2.59% | bot | - |
+| deadcat_short | small | short | ON | +2.44% | bot | - |
+| gap_hold_long | main | long | ON | +2.38% | bot | - |
+| crash_odds_short | small | short | ON | +2.31% | not wired (needs the crash-odds model; taken from the research loop's own signals when they are for the same day) | - |
+| new_low_capitulation_long | small | long | ON | +1.76% | bot | MLYS, WGO |
+| reverse_split_short | small | short | off | +0.26% | bot | - |
+| ext_volume_gap_fade_short | main | short | off | +0.17% | not wired (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)) | - |
+| extension_short | small | short | off | +0.12% | bot | - |
+| new_low_capitulation_long | main | long | off | +0.10% | bot | - |
+| first_new_high_long | small | long | off | -0.81% | bot | - |
+| deadcat_short | main | short | off | -1.84% | bot | - |
+| insider_buyback_book_long | main | long | off | -2.44% | bot (buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run) | - |
+| lottery_short | main | short | off | - | bot | - |
+| lottery_short | small | short | off | - | bot | - |
 | tax_loss_rebound_long | main | long | off | - | bot | - |
 | tax_loss_rebound_long | small | long | off | - | bot | - |
+| buyback_shrink_long | main | long | off | - | bot | - |
+| buyback_shrink_long | small | long | off | - | bot | - |
