@@ -1,21 +1,21 @@
 {
- "time": "2026-12-18T09:43:45.315780+00:00",
+ "time": "2026-12-18T09:53:23.669225+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 61,
+ "streaming": 59,
  "hot": [
   "BDRX",
-  "CGTL",
-  "CNEY"
+  "CNEY",
+  "CGTL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "BDRX": "catalyst",
-  "CGTL": "nonews",
-  "CNEY": "flex"
+  "CNEY": "flex",
+  "CGTL": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -23,11 +23,11 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "ACRS",
+  "SNTI",
   "YHC"
  ],
- "line_cap": 61,
- "l1_rows_per_min": 708.3,
+ "line_cap": 59,
+ "l1_rows_per_min": 696.9,
  "watching": {
   "AG": [
    "switcher near close"
@@ -37,7 +37,7 @@
   ],
   "AKA": [
    "news insider buy #44679",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "ALKT": [
    "news insider sell #44668",
@@ -91,20 +91,17 @@
    "switcher near close"
   ],
   "CUPR": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "DBCA": [
    "news merger-acquisition #44498"
   ],
-  "DRTS": [
-   "news fda #42088"
-  ],
   "DSY": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "ELDN": [
    "news 8-K 1.02 #44608",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "FRD": [
    "news merger-acquisition #42895"
@@ -117,13 +114,13 @@
   ],
   "GOGO": [
    "news news #42321",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "GTE": [
    "news merger-acquisition #44539"
   ],
   "HOLO": [
-   "scanner TOP_PERC_GAIN #6"
+   "scanner HOT_BY_VOLUME #7"
   ],
   "IE": [
    "news insider buy #44805",
@@ -157,12 +154,9 @@
   "MOBX": [
    "news 8-K 8.01 #42538"
   ],
-  "MYGN": [
-   "news clinical-trial #42093"
-  ],
   "NBTX": [
    "news other news #44368",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "NMRK": [
    "news merger-acquisition #42128"
@@ -178,11 +172,11 @@
   ],
   "PMAX": [
    "news 13D stake #44913",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "PRGS": [
    "news earnings #43807",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "PWP": [
    "news news #44294",
@@ -196,11 +190,11 @@
   ],
   "RNAZ": [
    "news mover 25% #43175",
-   "scanner HOT_BY_VOLUME #12"
+   "scanner HOT_BY_VOLUME #13"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520",
-   "scanner HOT_BY_VOLUME #11"
+   "scanner HOT_BY_VOLUME #12"
   ],
   "SER": [
    "news other news #44541",
@@ -267,7 +261,7 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 42,
+  "minutes": 52,
   "missing": 0,
   "gaps": []
  },
@@ -276,21 +270,21 @@
    "NASDAQ",
    "IEX"
   ],
-  "CGTL": [
+  "CNEY": [
    "NASDAQ",
    "IEX"
   ],
-  "CNEY": [
+  "CGTL": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 38025,
-  "trades": 56643,
-  "quotes": 29890,
-  "depth": 113826,
-  "events": 224
+  "l1": 44967,
+  "trades": 65242,
+  "quotes": 33923,
+  "depth": 131375,
+  "events": 232
  },
  "errors": [
   {
@@ -333,6 +327,12 @@
    "t": 1797586251,
    "code": 101,
    "symbol": "ACRS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797587152,
+   "code": 101,
+   "symbol": "SNTI",
    "msg": "Max number of tickers has been reached"
   }
  ]
