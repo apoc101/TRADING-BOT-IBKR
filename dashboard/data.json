@@ -1,24 +1,33 @@
 {
  "version": 1,
- "generated_at": "2026-12-18T14:17:15.315518+00:00",
+ "generated_at": "2026-12-18T14:32:10.014984+00:00",
  "log_day": "2026-12-18",
  "market": {
-  "is_open": false,
-  "next_open": "2026-12-18T09:30:00-05:00",
+  "is_open": true,
+  "next_open": "2026-12-21T09:30:00-05:00",
   "next_close": "2026-12-18T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-17T15:54:51-05:00",
-  "last_bar": 24,
+  "last_pass_at": "2026-12-18T09:32:06-05:00",
+  "last_bar": -1,
   "last_error": null,
   "runs": [
+   {
+    "id": 50316190091,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-18T14:31:35Z",
+    "updated_at": "2026-12-18T14:31:44Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50316190091"
+   },
    {
     "id": 50313447105,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-18T14:16:35Z",
-    "updated_at": "2026-12-18T14:16:45Z",
+    "updated_at": "2026-12-18T14:17:22Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50313447105"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-17T18:01:35Z",
     "updated_at": "2026-12-17T18:02:22Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50120870671"
-   },
-   {
-    "id": 50117845483,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-17T17:46:35Z",
-    "updated_at": "2026-12-17T17:47:39Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50117845483"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -1086,9 +1086,19 @@
    {
     "at": "2026-12-18T09:17:11-05:00",
     "kind": "premarket"
+   },
+   {
+    "at": "2026-12-18T09:32:06-05:00",
+    "kind": "switcher_recheck"
    }
   ],
-  "passes": []
+  "passes": [
+   {
+    "at": "2026-12-18T09:32:06-05:00",
+    "bar": -1,
+    "open": 0
+   }
+  ]
  },
  "safety_events": [
   {
@@ -1263,7 +1273,7 @@
   },
   {
    "date": "2026-12-18",
-   "passes": 0,
+   "passes": 1,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -13543,11 +13553,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-17T23:41:50+00:00",
-  "mode": "end of day",
+  "checked_at": "2026-12-18T14:32:08+00:00",
+  "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 29,
+  "passes_today": 1,
   "open_trades": 2,
   "halt": {
    "halted": false
@@ -15700,8 +15710,8 @@
     "open_pct": -28.57,
     "sessions_held": 9,
     "sessions_left": 1,
-    "now": 16.185,
-    "now_pct": -29.17,
+    "now": 16.545,
+    "now_pct": -32.04,
     "n": 9,
     "nl": "sec-8k, listing notice, 8-K 8.01, news, mover 10%, mover 25%",
     "nw": "listing notice"
@@ -15799,8 +15809,8 @@
     "open_pct": -8.01,
     "sessions_held": 39,
     "sessions_left": 1,
-    "now": 169.365,
-    "now_pct": -8.03,
+    "now": 170.13,
+    "now_pct": -7.61,
     "n": 1,
     "nl": "news"
    },
@@ -15872,9 +15882,9 @@
     "open_pct": -42.0,
     "sessions_held": 4,
     "sessions_left": 6,
-    "now": 7.83,
-    "now_pct": -42.36,
-    "pnl10_gbp": -63.07,
+    "now": 8.74,
+    "now_pct": -58.91,
+    "pnl10_gbp": -87.71,
     "n": 14,
     "nl": "mover 10%, mover 25%, dividend, other news, investor-event, sec-8k"
    },
@@ -15898,8 +15908,8 @@
     "open_pct": -21.57,
     "sessions_held": 33,
     "sessions_left": 7,
-    "now": 57.725,
-    "now_pct": -21.78,
+    "now": 56.935,
+    "now_pct": -22.85,
     "n": 1,
     "nl": "news"
    },
@@ -15948,8 +15958,8 @@
     "open_pct": -3.6,
     "sessions_held": 33,
     "sessions_left": 7,
-    "now": 11.51,
-    "now_pct": -3.52
+    "now": 11.56,
+    "now_pct": -3.1
    },
    {
     "symbol": "SMMT",
@@ -15971,8 +15981,8 @@
     "open_pct": 17.26,
     "sessions_held": 13,
     "sessions_left": 7,
-    "now": 23.44,
-    "now_pct": 17.26,
+    "now": 23.735,
+    "now_pct": 18.73,
     "n": 1,
     "nl": "news"
    },
@@ -16132,11 +16142,11 @@
     "sessions_held": 6,
     "sessions_left": 14,
     "acct_pct": 1.65,
-    "now": 80.77,
-    "now_pct": 1.59,
-    "acct_now_pct": 1.59,
-    "pnl_gbp": 1.54,
-    "pnl10_gbp": 1.54,
+    "now": 80.52,
+    "now_pct": 1.28,
+    "acct_now_pct": 1.28,
+    "pnl_gbp": 1.24,
+    "pnl10_gbp": 1.24,
     "n": 12,
     "nl": "news, offering, sec-8k, 13D stake, 8-K 1.01, 8-K 8.01",
     "nw": "offering"
@@ -16161,9 +16171,9 @@
     "open_pct": 0.0,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 12.9,
-    "now_pct": 0.0,
-    "pnl10_gbp": 0.0
+    "now": 12.965,
+    "now_pct": 0.5,
+    "pnl10_gbp": 0.86
    },
    {
     "symbol": "DAKT",
@@ -16235,9 +16245,9 @@
     "open_pct": -2.78,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 10.34,
-    "now_pct": -2.68,
-    "pnl10_gbp": -2.67,
+    "now": 9.905,
+    "now_pct": 1.64,
+    "pnl10_gbp": 1.64,
     "n": 2,
     "nl": "news, insider sell"
    },
@@ -16261,8 +16271,8 @@
     "open_pct": 0.87,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 63.95,
-    "now_pct": 0.9,
+    "now": 63.815,
+    "now_pct": 0.69,
     "n": 14,
     "nl": "insider buy, news"
    },
@@ -16315,8 +16325,8 @@
     "open_pct": -3.57,
     "sessions_held": 16,
     "sessions_left": 24,
-    "now": 51.73,
-    "now_pct": -3.55,
+    "now": 51.55,
+    "now_pct": -3.89,
     "n": 12,
     "nl": "trial results posted, news, trial completed"
    },
@@ -16340,8 +16350,8 @@
     "open_pct": -0.78,
     "sessions_held": 13,
     "sessions_left": 27,
-    "now": 12.69,
-    "now_pct": -0.7
+    "now": 12.685,
+    "now_pct": -0.74
    },
    {
     "symbol": "YEXT",
@@ -16403,6 +16413,10 @@
     "stake_gbp": null,
     "account10": false,
     "stake10_gbp": null,
+    "entry": 28.98,
+    "entry_live": true,
+    "now": 29.57,
+    "now_pct": 2.04,
     "n": 7,
     "nl": "sec-8k, 8-K 1.01, unregistered share sale, 8-K 8.01, mover 25%, mover 10%",
     "nw": "unregistered share sale"
@@ -16421,6 +16435,10 @@
     "stake_gbp": null,
     "account10": false,
     "stake10_gbp": null,
+    "entry": 12.96,
+    "entry_live": true,
+    "now": 12.74,
+    "now_pct": -1.7,
     "n": 4,
     "nl": "news, earnings, sec-8k, 8-K 2.02"
    },
@@ -16438,6 +16456,10 @@
     "stake_gbp": null,
     "account10": false,
     "stake10_gbp": null,
+    "entry": 8.74,
+    "entry_live": true,
+    "now": 8.4,
+    "now_pct": -3.89,
     "n": 4,
     "nl": "news"
    }
@@ -16913,8 +16935,8 @@
     "stake_floor_pct": 5.0,
     "stage": "pick",
     "rank": 1,
-    "now": 29.0,
-    "move_pct": -1.96,
+    "now": 29.57,
+    "move_pct": -0.03,
     "n": 7,
     "nl": "sec-8k, 8-K 1.01, unregistered share sale, 8-K 8.01, mover 25%, mover 10%",
     "nw": "unregistered share sale"
@@ -16931,8 +16953,8 @@
     "stake_floor_pct": 4.4,
     "stage": "pick",
     "rank": 2,
-    "now": 12.995,
-    "move_pct": -0.04,
+    "now": 12.74,
+    "move_pct": -2.0,
     "n": 4,
     "nl": "news, earnings, sec-8k, 8-K 2.02"
    },
@@ -16948,8 +16970,8 @@
     "stake_floor_pct": 4.4,
     "stage": "pick",
     "rank": 3,
-    "now": 9.52,
-    "move_pct": 0.21,
+    "now": 8.4,
+    "move_pct": -11.58,
     "n": 4,
     "nl": "news"
    },
@@ -16962,7 +16984,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 24.43
+    "now": 24.3
    }
   ],
   "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule",
@@ -16995,20 +17017,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2032.19,
-   "since_start_gbp": 32.19,
-   "today_gbp": -0.54,
+   "value_gbp": 2031.89,
+   "since_start_gbp": 31.89,
+   "today_gbp": -0.84,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-18T09:17:14.776912-05:00"
+   "at": "2026-12-18T09:32:09.450871-05:00"
   },
   "account10_live": {
-   "value_gbp": 1952.6,
-   "since_start_gbp": -47.4,
-   "today_gbp": -1.16,
+   "value_gbp": 1932.83,
+   "since_start_gbp": -67.17,
+   "today_gbp": -20.93,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-18T09:17:14.776912-05:00"
+   "at": "2026-12-18T09:32:09.450871-05:00"
   },
   "news_feeds": [
    {
@@ -22754,7 +22776,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-18T14:17:06.621757+00:00",
+  "fetched_at": "2026-12-18T14:32:03.596472+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -22768,22 +22790,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -22959,22 +22981,174 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 0,
-    "up_10": 0,
-    "up_25": 0,
-    "up_50": 0,
-    "up_100": 0,
-    "low_float": 0
+    "listed": 23,
+    "up_10": 23,
+    "up_25": 6,
+    "up_50": 5,
+    "up_100": 1,
+    "low_float": 6
    }
   },
   "themes": {
-   "hot": [],
-   "list": []
+   "hot": [
+    "biotech"
+   ],
+   "list": [
+    {
+     "theme": "biotech",
+     "movers": 5,
+     "avg": 67.8,
+     "low_float": 2,
+     "tickers": [
+      {
+       "ticker": "JUNS",
+       "percent_change": 220,
+       "low_float": true
+      },
+      {
+       "ticker": "BDRX",
+       "percent_change": 66,
+       "low_float": false
+      },
+      {
+       "ticker": "RDHL",
+       "percent_change": 19,
+       "low_float": false
+      },
+      {
+       "ticker": "PPCB",
+       "percent_change": 17,
+       "low_float": true
+      },
+      {
+       "ticker": "SER",
+       "percent_change": 17,
+       "low_float": false
+      }
+     ]
+    },
+    {
+     "theme": "metals-mining",
+     "movers": 1,
+     "avg": 17,
+     "low_float": 0,
+     "tickers": [
+      {
+       "ticker": "PZG",
+       "percent_change": 17,
+       "low_float": false
+      }
+     ]
+    },
+    {
+     "theme": "ai",
+     "movers": 1,
+     "avg": 15,
+     "low_float": 0,
+     "tickers": [
+      {
+       "ticker": "DGXX",
+       "percent_change": 15,
+       "low_float": false
+      }
+     ]
+    },
+    {
+     "theme": "other",
+     "movers": 16,
+     "avg": 26.8,
+     "low_float": 4,
+     "tickers": [
+      {
+       "ticker": "OMSW",
+       "percent_change": 88,
+       "low_float": false
+      },
+      {
+       "ticker": "WFF",
+       "percent_change": 73,
+       "low_float": true
+      },
+      {
+       "ticker": "TKLF",
+       "percent_change": 64,
+       "low_float": false
+      },
+      {
+       "ticker": "CGTL",
+       "percent_change": 28,
+       "low_float": false
+      },
+      {
+       "ticker": "MOBX",
+       "percent_change": 22,
+       "low_float": true
+      },
+      {
+       "ticker": "JEM",
+       "percent_change": 21,
+       "low_float": false
+      },
+      {
+       "ticker": "ZYN",
+       "percent_change": 20,
+       "low_float": false
+      },
+      {
+       "ticker": "LFS",
+       "percent_change": 18,
+       "low_float": false
+      },
+      {
+       "ticker": "SLBT",
+       "percent_change": 14,
+       "low_float": false
+      },
+      {
+       "ticker": "CABO",
+       "percent_change": 13,
+       "low_float": true
+      },
+      {
+       "ticker": "CPSS",
+       "percent_change": 13,
+       "low_float": false
+      },
+      {
+       "ticker": "YSXT",
+       "percent_change": 13,
+       "low_float": false
+      }
+     ]
+    }
+   ]
   },
   "watchlist": {
    "date": "2026-12-18",
-   "count": 26,
+   "count": 38,
    "items": [
+    {
+     "s": "JUNS",
+     "score": 8,
+     "shares": 1318521,
+     "bucket": "under 10M",
+     "move": 220.45,
+     "flags": [
+      "offering"
+     ],
+     "catalysts": [
+      {
+       "label": "merger-acquisition",
+       "title": "Jupiter Neurosciences Announces Acquisition of Vibes Therapeutics and Concurrent Oversubscribed $80 Million Private Placement to Advance VBX",
+       "url": "https://www.stocktitan.net/news/JUNS/jupiter-neurosciences-announces-acquisition-of-vibes-therapeutics-rmcv2hskb1lf.html"
+      },
+      {
+       "label": "news halt",
+       "title": "JUNS halted 07:59:19.316 ET: news pending (T1)",
+       "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts"
+      }
+     ]
+    },
     {
      "s": "DTST",
      "score": 6,
@@ -22991,6 +23165,21 @@
      ]
     },
     {
+     "s": "TKLF",
+     "score": 6,
+     "shares": 42327806,
+     "bucket": "20-50M",
+     "move": 63.79,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "earnings",
+       "title": "Tokyo Lifestyle Co., Ltd. Reports First Six Months of Fiscal Year 2027 Financial Results",
+       "url": "https://www.prnewswire.com/news-releases/tokyo-lifestyle-co-ltd-reports-first-six-months-of-fiscal-year-2027-financial-results-302971513.html"
+      }
+     ]
+    },
+    {
      "s": "RDAC",
      "score": 5,
      "shares": 3435357,
@@ -23002,28 +23191,6 @@
        "label": "8-K 1.01",
        "title": "RDAC 8-K Item 1.01: Entry into a Material Definitive Agreement",
        "url": "https://www.sec.gov/Archives/edgar/data/2018145/000121390026130656/0001213900-26-130656-index.htm"
-      }
-     ]
-    },
-    {
-     "s": "JUNS",
-     "score": 5,
-     "shares": 1318521,
-     "bucket": "under 10M",
-     "move": null,
-     "flags": [
-      "offering"
-     ],
-     "catalysts": [
-      {
-       "label": "merger-acquisition",
-       "title": "Jupiter Neurosciences Announces Acquisition of Vibes Therapeutics and Concurrent Oversubscribed $80 Million Private Placement to Advance VBX",
-       "url": "https://www.stocktitan.net/news/JUNS/jupiter-neurosciences-announces-acquisition-of-vibes-therapeutics-rmcv2hskb1lf.html"
-      },
-      {
-       "label": "news halt",
-       "title": "JUNS halted 07:59:19.316 ET: news pending (T1)",
-       "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts"
       }
      ]
     },
@@ -23046,6 +23213,33 @@
        "url": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000128/0000874238-26-000128-index.htm"
       }
      ]
+    },
+    {
+     "s": "SEGG",
+     "score": 4,
+     "shares": 4881543,
+     "bucket": "under 10M",
+     "move": 11.4,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "CABO",
+     "score": 4,
+     "shares": 5680440,
+     "bucket": "under 10M",
+     "move": 13.15,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "PPCB",
+     "score": 4,
+     "shares": 6331116,
+     "bucket": "under 10M",
+     "move": 17,
+     "flags": [],
+     "catalysts": []
     },
     {
      "s": "PLBC",
@@ -23093,6 +23287,30 @@
      ]
     },
     {
+     "s": "OMSW",
+     "score": 4,
+     "shares": 22259591,
+     "bucket": "20-50M",
+     "move": 88.33,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "LFS",
+     "score": 4,
+     "shares": 26160619,
+     "bucket": "20-50M",
+     "move": 17.89,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "earnings",
+       "title": "LEIFRAS Co., Ltd. Reports Financial Results for the Nine Months Ended September 30, 2026",
+       "url": "https://www.prnewswire.com/news-releases/leifras-co-ltd-reports-financial-results-for-the-nine-months-ended-september-30-2026-302971291.html"
+      }
+     ]
+    },
+    {
      "s": "NTHI",
      "score": 4,
      "shares": 28850588,
@@ -23125,6 +23343,17 @@
      ]
     },
     {
+     "s": "WFF",
+     "score": 4,
+     "shares": 5038018,
+     "bucket": "under 10M",
+     "move": 73.08,
+     "flags": [
+      "offering (30d)"
+     ],
+     "catalysts": []
+    },
+    {
      "s": "WGO",
      "score": 3.5,
      "shares": 28444142,
@@ -23138,6 +23367,15 @@
        "url": "https://www.stocktitan.net/news/WGO/winnebago-industries-reports-first-quarter-fiscal-2027-f43g6itm3wfs.html"
       }
      ]
+    },
+    {
+     "s": "MOBX",
+     "score": 3,
+     "shares": 16974878,
+     "bucket": "10-20M",
+     "move": 22.22,
+     "flags": [],
+     "catalysts": []
     },
     {
      "s": "BYND",
@@ -23170,19 +23408,13 @@
      ]
     },
     {
-     "s": "LFS",
+     "s": "CGTL",
      "score": 3,
-     "shares": 26160619,
+     "shares": 25725000,
      "bucket": "20-50M",
-     "move": null,
+     "move": 28.42,
      "flags": [],
-     "catalysts": [
-      {
-       "label": "earnings",
-       "title": "LEIFRAS Co., Ltd. Reports Financial Results for the Nine Months Ended September 30, 2026",
-       "url": "https://www.prnewswire.com/news-releases/leifras-co-ltd-reports-financial-results-for-the-nine-months-ended-september-30-2026-302971291.html"
-      }
-     ]
+     "catalysts": []
     },
     {
      "s": "SMHI",
@@ -23241,148 +23473,6 @@
        "label": "8-K 1.01",
        "title": "VTIX 8-K Item 1.01: Entry into a Material Definitive Agreement",
        "url": "https://www.sec.gov/Archives/edgar/data/1606242/000121390026130693/0001213900-26-130693-index.htm"
-      }
-     ]
-    },
-    {
-     "s": "TKLF",
-     "score": 3,
-     "shares": 42327806,
-     "bucket": "20-50M",
-     "move": null,
-     "flags": [],
-     "catalysts": [
-      {
-       "label": "earnings",
-       "title": "Tokyo Lifestyle Co., Ltd. Reports First Six Months of Fiscal Year 2027 Financial Results",
-       "url": "https://www.prnewswire.com/news-releases/tokyo-lifestyle-co-ltd-reports-first-six-months-of-fiscal-year-2027-financial-results-302971513.html"
-      }
-     ]
-    },
-    {
-     "s": "ELUT",
-     "score": 3,
-     "shares": 44397650,
-     "bucket": "20-50M",
-     "move": null,
-     "flags": [],
-     "catalysts": [
-      {
-       "label": "insider buy",
-       "title": "ELUT CHIEF FINANCIAL OFFICER Ferguson Matthew bought 70,000 shares at about $1.02",
-       "url": "https://www.sec.gov/Archives/edgar/data/1708527/000130407926000016/0001304079-26-000016-index.htm"
-      }
-     ]
-    },
-    {
-     "s": "BRKH",
-     "score": 3,
-     "shares": 11760571,
-     "bucket": "10-20M",
-     "move": null,
-     "flags": [
-      "unregistered share sale (30d)"
-     ],
-     "catalysts": [
-      {
-       "label": "merger-acquisition",
-       "title": "Power Upp Holdings Announces All-Cash Acquisition of West Texas Site to Power AI Data Centers",
-       "url": "https://www.stocktitan.net/news/BRKH/power-upp-holdings-announces-all-cash-acquisition-of-west-texas-site-dlmxyqspw2dx.html"
-      }
-     ]
-    },
-    {
-     "s": "HOWL",
-     "score": 2.5,
-     "shares": 48599066,
-     "bucket": "20-50M",
-     "move": null,
-     "flags": [
-      "reverse split"
-     ],
-     "catalysts": [
-      {
-       "label": "merger-acquisition",
-       "title": "Werewolf Therapeutics Announces 1-for-16 Reverse Stock Split in Connection with Proposed Merger with Ambros Therapeutics",
-       "url": "https://www.stocktitan.net/news/HOWL/werewolf-therapeutics-announces-1-for-16-reverse-stock-split-in-3w4d4wip8iko.html"
-      },
-      {
-       "label": "8-K 8.01",
-       "title": "HOWL 8-K Item 8.01: Other Events",
-       "url": "https://www.sec.gov/Archives/edgar/data/1785530/000119312526502197/0001193125-26-502197-index.htm"
-      }
-     ]
-    },
-    {
-     "s": "MKTX",
-     "score": 2.5,
-     "shares": 35204675,
-     "bucket": "20-50M",
-     "move": null,
-     "flags": [
-      "listing notice",
-      "charter change (reverse split?)"
-     ],
-     "catalysts": [
-      {
-       "label": "8-K 2.01",
-       "title": "MKTX 8-K Item 2.01: Completion of Acquisition or Disposition of Assets",
-       "url": "https://www.sec.gov/Archives/edgar/data/1278021/000119312526502190/0001193125-26-502190-index.htm"
-      },
-      {
-       "label": "8-K 1.02",
-       "title": "MKTX 8-K Item 1.02: Termination of a Material Definitive Agreement",
-       "url": "https://www.sec.gov/Archives/edgar/data/1278021/000119312526502190/0001193125-26-502190-index.htm"
-      },
-      {
-       "label": "8-K 5.02",
-       "title": "MKTX 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-       "url": "https://www.sec.gov/Archives/edgar/data/1278021/000119312526502190/0001193125-26-502190-index.htm"
-      }
-     ]
-    },
-    {
-     "s": "AMG",
-     "score": 2,
-     "shares": 24688879,
-     "bucket": "20-50M",
-     "move": null,
-     "flags": [],
-     "catalysts": [
-      {
-       "label": "8-K 5.02",
-       "title": "AMG 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-       "url": "https://www.sec.gov/Archives/edgar/data/1004434/000119312526502119/0001193125-26-502119-index.htm"
-      }
-     ]
-    },
-    {
-     "s": "MEC",
-     "score": 2,
-     "shares": 25501050,
-     "bucket": "20-50M",
-     "move": null,
-     "flags": [],
-     "catalysts": [
-      {
-       "label": "8-K 5.02",
-       "title": "MEC 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-       "url": "https://www.sec.gov/Archives/edgar/data/1766368/000110465926138850/0001104659-26-138850-index.htm"
-      }
-     ]
-    },
-    {
-     "s": "SIG",
-     "score": 2,
-     "shares": 37119870,
-     "bucket": "20-50M",
-     "move": null,
-     "flags": [],
-     "catalysts": [
-      {
-       "label": "8-K 5.02",
-       "title": "SIG 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-       "url": "https://www.sec.gov/Archives/edgar/data/832988/000083298826000298/0000832988-26-000298-index.htm"
       }
      ]
     }
@@ -23984,6 +24074,767 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "TRVG",
+    "label": "mover 10%",
+    "title": "TRVG up 10% at $4.15, 353.1M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1331180855,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "LIS",
+    "label": "mover 10%",
+    "title": "LIS up 10% at $9.905: LIS CEO and Chairman Yu Jiang bought 41,000 shares at about $6.00",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "ESYN",
+    "label": "mover 10%",
+    "title": "ESYN up 10% at $1.16, 33.7M shares: ESYN: IBKR borrow fee rose past 50% a year (25.7002% to 79.6801%)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 33726400,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "SEGG",
+    "label": "mover 10%",
+    "title": "SEGG up 11% at $0.85, 4.9M shares: SEGG Media Relaunches Sports.com, Putting All Three Business Lines in Operation",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3724617,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "CPSS",
+    "label": "mover 10%",
+    "title": "CPSS up 13% at $9.45, 21.9M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 177426580,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "CABO",
+    "label": "mover 10%",
+    "title": "CABO up 13% at $2.84, 5.7M shares: CABO: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 14257904,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "YSXT",
+    "label": "mover 10%",
+    "title": "YSXT up 13% at $1.04, 27.9M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 124866200,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "SLBT",
+    "label": "mover 10%",
+    "title": "SLBT up 14% at $0.3654: SLBT filed 424B3",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "DGXX",
+    "label": "mover 10%",
+    "title": "DGXX up 15% at $2.3388, 101.4M shares: Digi Power X Announces $171.6 Million, Five-Year AI Compute Contract",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 200765444,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "PZG",
+    "label": "mover 10%",
+    "title": "PZG up 17% at $0.888, 86.2M shares: Paramount Gold Nevada Corp. Receives Final Consolidated Permit Package for Grassy Mountain Gold Project",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 68972305,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "SER",
+    "label": "mover 10%",
+    "title": "SER up 17% at $1.83, 26.6M shares: Serina Therapeutics Reports Positive Unblinded Results from First Two Single-Dose Cohorts of SER-252 Registrational Study",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 47825024,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "PPCB",
+    "label": "mover 10%",
+    "title": "PPCB up 17% at $5.1246, 6.3M shares: PPCB resumes trading 09:41:36 ET after volatility trading pause halt",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 27730288,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "LFS",
+    "label": "mover 10%",
+    "title": "LFS up 18% at $1.45, 26.2M shares: LFS filed 6-K",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 31654349,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "RDHL",
+    "label": "mover 10%",
+    "title": "RDHL up 19% at $0.45, 50923.3M shares: RDHL filed 6-K",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 19208254049,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "ZYN",
+    "label": "mover 10%",
+    "title": "ZYN up 20% at $3.0859, 97.5M shares: ZYN resumes trading 08:00:00 ET after corporate action halt",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 28388360,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "JEM",
+    "label": "mover 10%",
+    "title": "JEM up 21% at $0.5629, 26.3M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 10978512,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "MOBX",
+    "label": "mover 10%",
+    "title": "MOBX up 22% at $1.32, 17.0M shares: MOBX 8-K Item 8.01: Other Events",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 19690858,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "CGTL",
+    "label": "mover 25%",
+    "title": "CGTL up 28% at $1.875, 25.7M shares: CGTL: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 45276000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "TKLF",
+    "label": "mover 50%",
+    "title": "TKLF up 64% at $2.375, 42.3M shares: TKLF filed 6-K",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 61375319,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "BDRX",
+    "label": "mover 50%",
+    "title": "BDRX up 66% at $1.63, 225817.8M shares: BDRX filed 6-K",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 294692240643,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "WFF",
+    "label": "mover 50%",
+    "title": "WFF up 73% at $0.9, 5.0M shares: WFF up 40% in an hour on 0.9M shares (17% of shares out), after its 2026-12-16 news: WF Holding Limited Announces Share Consoli",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 317899,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "OMSW",
+    "label": "mover 50%",
+    "title": "OMSW up 88% at $0.9857, 22.3M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 34279770,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "JUNS",
+    "label": "mover 100%",
+    "title": "JUNS up 220% at $3.2077, 1.3M shares: JUNS up 47% in an hour on 4.5M shares (338% of shares out), after its 2026-12-18 news: Jupiter Neurosciences Announces Acq",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 1136433,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "PRLD",
+    "label": "volatility pause",
+    "title": "PRLD halted 09:30:32.443 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 334695384,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "GSHD",
+    "label": "legal",
+    "title": "Kaplan Fox Encourages Investors of Goosehead Insurance, Inc. (GSHD) Who Suffered Losses to Contact the Firm Regarding a Securities Investigation",
+    "url": "https://www.newsfilecorp.com/release/329067/Kaplan-Fox-Encourages-Investors-of-Goosehead-Insurance-Inc.-GSHD-Who-Suffered-Losses-to-Contact-the-Firm-Regarding-a-Securities-Investigation",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1396485385,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:31:26.447Z",
+    "s": "DOX",
+    "label": "legal",
+    "title": "Kaplan Fox Encourages Investors of Amdocs Limited (DOX) Who Suffered Losses to Contact the Firm Regarding a Securities Investigation",
+    "url": "https://www.newsfilecorp.com/release/329068/Kaplan-Fox-Encourages-Investors-of-Amdocs-Limited-DOX-Who-Suffered-Losses-to-Contact-the-Firm-Regarding-a-Securities-Investigation",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 4511293581,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:30:26.270Z",
+    "s": "ABR",
+    "label": "legal",
+    "title": "ABR UPCOMING DEADLINE: Faruqi & Faruqi, LLP Reminds Arbor Realty Trust (NYSE: ABR) Investors of Securities Class Action Lawsuit Deadline on January 8, 2027",
+    "url": "https://www.prnewswire.com/news-releases/abr-upcoming-deadline-faruqi--faruqi-llp-reminds-arbor-realty-trust-nyse-abr-investors-of-securities-class-action-lawsuit-deadline-on-january-8-2027-302970507.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 146217827,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:28:26.373Z",
+    "s": "PPLI",
+    "label": "8-K 8.01",
+    "title": "PPLI 8-K Item 8.01: Other Events",
+    "url": "https://www.sec.gov/Archives/edgar/data/1800227/000110465926138922/0001104659-26-138922-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3020527641,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:26:26.397Z",
+    "s": "DMC",
+    "label": "leadership-change",
+    "title": "Del Monte Corporation Names Mohammed Abbas Chief Executive Officer",
+    "url": "https://www.stocktitan.net/news/DMC/del-monte-corporation-names-mohammed-abbas-chief-executive-5a3ebjbl6nra.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1204622815,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:26:26.397Z",
+    "s": "MBGL",
+    "label": "guidance",
+    "title": "Mobility Global 2027 Automotive Outlook: Ten Trends Reshaping the Industry",
+    "url": "https://www.prnewswire.com/news-releases/mobility-global-2027-automotive-outlook-ten-trends-reshaping-the-industry-302971785.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 7151455579,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:26:26.397Z",
+    "s": "PPLI",
+    "label": "sec-8k",
+    "title": "PPLI filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1800227/000110465926138922/0001104659-26-138922-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3020527641,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:25:26.363Z",
+    "s": "AMD",
+    "label": "legal",
+    "title": "Kaplan Fox is Investigating Advanced Micro Devices, Inc. (AMD) for Potential Violations of the Federal Securities Laws",
+    "url": "https://www.newsfilecorp.com/release/329066/Kaplan-Fox-is-Investigating-Advanced-Micro-Devices-Inc.-AMD-for-Potential-Violations-of-the-Federal-Securities-Laws",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 745337651217,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-18T14:24:26.447Z",
+    "s": "ZOAR",
+    "label": "sec-6k",
+    "title": "ZOAR filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2078148/000149315226057304/0001493152-26-057304-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:22:26.256Z",
+    "s": "CCL",
+    "label": "other news",
+    "title": "Carnival Corporation Announces Executive Leadership Changes",
+    "url": "https://www.prnewswire.com/news-releases/carnival-corporation-announces-executive-leadership-changes-302971423.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 39450861185,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-18T14:22:26.256Z",
+    "s": "BLBD",
+    "label": "insider sell",
+    "title": "BLBD Chief Financial Officer Radulescu Razvan sold 5,718 shares at about $36.86",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589526/000188475726000014/0001884757-26-000014-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1154166911,
+    "ins": {
+     "role": "Chief Financial Officer",
+     "roles": [
+      "officer"
+     ],
+     "owner": "Radulescu Razvan",
+     "transaction_code": "S",
+     "shares": 5718,
+     "price": 36.86,
+     "value_usd": 210765,
+     "shares_after": 77105,
+     "trade_dates": [
+      "2026-12-17"
+     ],
+     "filed_at": "2026-12-18T14:20:23.000Z",
+     "planned_10b5_1": false,
+     "value": 210765,
+     "pct_of_holding": 0.069
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:22:26.256Z",
+    "s": "IZM",
+    "label": "sec-6k",
+    "title": "IZM filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854572/000121390026130698/0001213900-26-130698-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 24801519,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:20:26.368Z",
+    "s": "ELDN",
+    "label": "offering",
+    "title": "Eledon Pharmaceuticals Announces Pricing of $110 Million Public Offering",
+    "url": "https://www.stocktitan.net/news/ELDN/eledon-pharmaceuticals-announces-pricing-of-110-million-public-9tqgxck2o48h.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [
+     "offering"
+    ],
+    "lc": false,
+    "cap": 136824735,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T14:20:26.368Z",
+    "s": "CCL",
+    "label": "8-K 2.02",
+    "title": "CCL 8-K Item 2.02: Results of Operations and Financial Condition",
+    "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/0000815097-26-000121-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 39450861185,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-18T14:18:26.369Z",
+    "s": "CCL",
+    "label": "sec-8k",
+    "title": "CCL filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/0000815097-26-000121-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 39450861185,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
    {
     "at": "2026-12-18T14:16:26.392Z",
     "s": "HIMS",
@@ -25559,767 +26410,6 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "PZG",
-    "label": "news",
-    "title": "Paramount Gold Nevada Corp. Receives Final Consolidated Permit Package for Grassy Mountain Gold Project",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424085/0/en/paramount-gold-achieves-historic-permitting-milestone-at-the-grassy-mountain-gold-project.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 68972305,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "CBLL",
-    "label": "news",
-    "title": "Ceribell Insider Sold Shares Worth $374,786",
-    "url": "https://www.marketscreener.com/news/ceribell-insider-sold-shares-worth-374-786-according-to-a-recent-sec-filing-ce7850dddc8af125",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1210875612,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "OCC",
-    "label": "news",
-    "title": "Optical Cable Corporation Reports Record Fiscal 2026 Financial Results",
-    "url": "https://news.jkn.co.kr/editions/english/post/1174596",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 113708429,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "INSE",
-    "label": "news",
-    "title": "Inspired Entertainment Signs Worldwide Licensing Agreement with Exacta Systems",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424053/0/en/inspired-entertainment-signs-worldwide-hhr-technology-licensing-agreement-with-exacta-systems.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 93074395,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "KLXE",
-    "label": "news",
-    "title": "Independent Director Franklin Edmonds Purchases KLX Energy Services Holdings Shares",
-    "url": "https://www.moomoo.com/ja/news/post/1007943923/insider-buys-additional-us-166k-in-klx-energy-services-holdings",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 85779089,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "FLNT",
-    "label": "news",
-    "title": "Fluent, Inc. Announces Partnership with Public Storage",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423560/0/en/fluent-partners-with-public-storage-to-turn-digital-customer-engagement-into-a-new-revenue-engine.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 92600310,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "TMS",
-    "label": "news",
-    "title": "Roth Capital Partners Initiates Coverage of Teamshares Inc. with Buy Rating",
-    "url": "https://www.marketscreener.com/news/roth-capital-partners-initiates-teamshares-at-buy-with-12-price-target-ce7850ddd080f22d",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 247944743,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "SIDU",
-    "label": "news",
-    "title": "Sidus Space's LizzieSat-4 Completes Testing, Joins LizzieSat-5 Awaiting Launch",
-    "url": "https://www.prnewswire.com/news-releases/sidus-spaces-lizziesat-4-completes-testing-joins-lizziesat-5-awaiting-launch-on-spacex-bandwagon-6-302971743.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 97115578,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "CF",
-    "label": "news",
-    "title": "Canaccord Genuity Downgrades Progyny",
-    "url": "https://www.marketscreener.com/news/canaccord-genuity-downgrades-progyny-to-hold-from-buy-ce7850d2d98dff27",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 15662725421,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "CF",
-    "label": "news",
-    "title": "Canaccord Genuity Acts as Advisor for Yellow Cake",
-    "url": "https://www.investegate.co.uk/announcement/rns/yellow-cake--yca/possible-combination-with-sput/9932574",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 15662725421,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "CF",
-    "label": "news",
-    "title": "Canaccord Genuity Adjusts Alphabet Price Target",
-    "url": "https://www.marketscreener.com/news/canaccord-genuity-adjusts-alphabet-price-target-to-400-from-450-ce7850ddd98ff620",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 15662725421,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "VANI",
-    "label": "news",
-    "title": "ClearOne Provides Update on Pending Merger with Cortigent, Inc.",
-    "url": "https://finviz.com/news/434673/clearone-provides-update-on-pending-merger-with-cortigent",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 131696900,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "AOMR",
-    "label": "news",
-    "title": "Angel Oak Mortgage REIT, Inc. Declares Dividend for 9.75% Senior Unsecured Notes",
-    "url": "https://www.moomoo.com/ja/news/post/1007969169/angel-oak-mortgage-reit-inc-9-75-nts-due-01",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 104579557,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "ISTR",
-    "label": "news",
-    "title": "Investar Holding Corporation Files $250 Million Mixed Shelf Registration",
-    "url": "https://www.marketscreener.com/news/investar-files-250-million-mixed-shelf-ce7850dddc8ff42c",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 327366088,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "TTGT",
-    "label": "news",
-    "title": "Informa TechTarget Announces Buyer Intelligence for RevOps",
-    "url": "https://ceo.ca/content/news",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 117924022,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "GAL",
-    "label": "news",
-    "title": "Galantas Gold Announces Admission to the Main Market of the London Stock Exchange",
-    "url": "https://www.newsfilecorp.com/release/329235/Galantas-Gold-Announces-Admission-to-the-Main-Market-of-the-London-Stock-Exchange-and-Cancellation-of-Trading-on-AIM",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "SUPA",
-    "label": "news",
-    "title": "Superplanet Media Announces Jumanji: Open World Activation",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423830/0/en/sony-pictures-jumanji-open-world-takes-over-steal-a-brainrot-on-roblox-and-steal-the-brainrot-on-fortnite-ahead-of-christmas-day-release.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 12930474,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "ELDN",
-    "label": "news",
-    "title": "Eledon Pharmaceuticals Announces Commencement of Underwritten Public Offering",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424089/0/en/eledon-pharmaceuticals-announces-proposed-public-offering.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 136824735,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "BHR",
-    "label": "news",
-    "title": "Egan-Jones Recommends Stockholders Vote for Braemar Hotels & Resorts Director Nominees",
-    "url": "https://finviz.com/news/434892/independent-proxy-advisory-firm-egan-jones-recommends-stockholders-vote-for-all-eight-of-braemar-hotels-resorts-director-nominees-on-the-gold-proxy-card",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 116068047,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "QTRX",
-    "label": "news",
-    "title": "Quanterix Brand Lucent Diagnostics Included in Global Alzheimer's Platform Foundation's Bio-Hermes-002 Study",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423573/0/en/global-alzheimer-s-platform-foundation-welcomes-abbvie-to-bio-hermes-002-expanding-biomarker-study-partnership.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 130090876,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "BNAI",
-    "label": "news",
-    "title": "BEN Co-Founder Dr. Patrick Nunally Elected to IEEE-HKN Governing Board",
-    "url": "https://stocktwits.com/symbol/BNAI/news",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 110919240,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "TWM",
-    "label": "news",
-    "title": "Tidewater Midstream and Infrastructure Ltd. Announces Closing of Combination Transaction with Tidewater Renewables Ltd.",
-    "url": "https://www.newswire.ca/news-releases/tidewater-midstream-and-tidewater-renewables-announce-closing-of-combination-transaction-debt-refinancing-director-appointment-and-2027-guidance-829408613.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "OPHC",
-    "label": "news",
-    "title": "OptimumBank Holdings, Inc. Announces Strategic Acquisition of Florida Bancshares, Inc.",
-    "url": "https://www.newsfilecorp.com/release/329209/OptimumBank-Holdings-Inc.-Announces-Strategic-Acquisition-of-Florida-Bancshares-Inc.-Expanding-Its-Florida-Banking-Franchise-into-the-Greater-Tampa-Bay-Market",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 207900765,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "CEPS",
-    "label": "news",
-    "title": "Eledon Pharmaceuticals Announces Underwritten Public Offering",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424089/0/en/eledon-pharmaceuticals-announces-proposed-public-offering.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 148364250,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "CEPS",
-    "label": "news",
-    "title": "Sprott Physical Uranium Trust in Advanced Discussions for Combination with Yellow Cake plc",
-    "url": "https://www.morningstar.com/news/globe-newswire/9898701/sprott-physical-uranium-trust-and-yellow-cake-plc-confirm-they-are-in-advanced-discussions-regarding-a-possible-combination",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 148364250,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:05:26.307Z",
-    "s": "MNTK",
-    "label": "legal",
-    "title": "Kaplan Fox Reminds Montauk Renewables, Inc. (MNTK) Investors to Seek a Leadership Role Before Deadline on January 25, 2027",
-    "url": "https://www.newsfilecorp.com/release/329063/Kaplan-Fox-Reminds-Montauk-Renewables-Inc.-MNTK-Investors-to-Seek-a-Leadership-Role-Before-Deadline-on-January-25-2027",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 139124229,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:04:26.356Z",
-    "s": "LILA",
-    "label": "sec-8k",
-    "title": "LILA filed 8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1712184/000171218426000178/0001712184-26-000178-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1807110000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:04:26.356Z",
-    "s": "GNLN",
-    "label": "8-K 5.07",
-    "title": "GNLN 8-K Item 5.07: Submission of Matters to a Vote of Security Holders",
-    "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226057301/0001493152-26-057301-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 1616746,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:04:26.356Z",
-    "s": "PLBC",
-    "label": "8-K 5.02",
-    "title": "PLBC 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-    "url": "https://www.sec.gov/Archives/edgar/data/1168455/000143774926040241/0001437749-26-040241-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 370989715,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:04:26.356Z",
-    "s": "HOWL",
-    "label": "8-K 8.01",
-    "title": "HOWL 8-K Item 8.01: Other Events",
-    "url": "https://www.sec.gov/Archives/edgar/data/1785530/000119312526502197/0001193125-26-502197-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 48059616,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:04:26.356Z",
-    "s": "ICE",
-    "label": "8-K 8.01",
-    "title": "ICE 8-K Item 8.01: Other Events",
-    "url": "https://www.sec.gov/Archives/edgar/data/1571949/000119312526502195/0001193125-26-502195-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 100980126464,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T14:04:26.356Z",
-    "s": "ICE",
-    "label": "8-K 7.01",
-    "title": "ICE 8-K Item 7.01: Regulation FD Disclosure",
-    "url": "https://www.sec.gov/Archives/edgar/data/1571949/000119312526502195/0001193125-26-502195-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 100980126464,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T14:04:26.356Z",
-    "s": "ICE",
-    "label": "8-K 2.01",
-    "title": "ICE 8-K Item 2.01: Completion of Acquisition or Disposition of Assets",
-    "url": "https://www.sec.gov/Archives/edgar/data/1571949/000119312526502195/0001193125-26-502195-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 100980126464,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T14:04:26.356Z",
-    "s": "BILI",
-    "label": "insider sell",
-    "title": "BILI Chairman of the Board and CEO Chen Rui sold 2,500,000 shares at about $12.38",
-    "url": "https://www.sec.gov/Archives/edgar/data/1723690/000095010326019488/0000950103-26-019488-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 10426013336,
-    "ins": {
-     "role": "Chairman of the Board and CEO",
-     "roles": [
-      "director",
-      "officer",
-      "10% owner"
-     ],
-     "owner": "Chen Rui",
-     "transaction_code": "S",
-     "shares": 2500000,
-     "price": 12.38,
-     "value_usd": 30950000,
-     "shares_after": 62193,
-     "trade_dates": [
-      "2026-12-17"
-     ],
-     "filed_at": "2026-12-18T14:00:11.000Z",
-     "planned_10b5_1": false,
-     "value": 30950000,
-     "pct_of_holding": 0.9757
-    },
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:03:26.324Z",
-    "s": "BYND",
-    "label": "news",
-    "title": "Beyond Meat Announces Leadership Transition; Appoints Brijesh Krishnaswamy Interim President and CEO",
-    "url": "https://investors.beyondmeat.com/news-releases/news-release-details/beyond-meat-announces-leadership-transition-appoints-brijesh",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 152859232,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:03:26.324Z",
-    "s": "RSVR",
-    "label": "news",
-    "title": "B. Riley Lifts Price Target on Reservoir Media to $11.75",
-    "url": "https://www.marketscreener.com/news/b-riley-lifts-price-target-on-reservoir-media-to-11-75-from-11-keeps-neutral-rating-ce7850ddd980f722",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 769031960,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:03:26.324Z",
-    "s": "DGXX",
-    "label": "news",
-    "title": "Digi Power X Announces $171.6 Million, Five-Year AI Compute Contract",
-    "url": "https://www.morningstar.com/news/accesswire/1555491msn/digi-power-x-announces-1716-million-five-year-ai-compute-contract-with-a-leading-ai-compute-platform",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 200765444,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:03:26.324Z",
-    "s": "ESOA",
-    "label": "news",
-    "title": "Halper Sadeh LLC Investigates Energy Services of America Corporation Regarding Potential Merger",
-    "url": "https://www.barchart.com/press-releases/9328613/esoa-stock-alert-halper-sadeh-llc-is-investigating-whether-energy-services-of-america-corporation-is-obtaining-a-fair-price-for-its-shareholders",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 138677954,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T14:03:26.324Z",
-    "s": "OPRT",
-    "label": "news",
-    "title": "B. Riley Adjusts Oportun Financial Price Target to $15 From $13, Maintains Buy Rating",
-    "url": "https://www.marketscreener.com/news/b-riley-adjusts-oportun-financial-price-target-to-15-from-13-maintains-buy-rating-ce7850d2d98ef425",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 486602889,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
   "signals_3d": 8491,
@@ -26431,24 +26521,6 @@
     "confirmed": false
    },
    {
-    "s": "MU",
-    "n_24h": 7,
-    "n_7d": 16,
-    "labels": [
-     "other news",
-     "news",
-     "sec-8k",
-     "8-K 2.02"
-    ],
-    "warnings": [],
-    "latest": "Micron Technology Reports Record First-Quarter Fiscal 2027 Results and Announces $36 Billion Stock Repurchase Program",
-    "latest_at": "2026-12-18T12:33:26.258Z",
-    "latest_url": "https://www.finanzen.at/nachrichten/aktien/micron-q1-results-surge-plans-$36-bln-buyback;-sees-strong-q2-but-stable-margin;-shares-drop-1036847160",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "MS",
     "n_24h": 6,
     "n_7d": 26,
@@ -26493,6 +26565,41 @@
     "latest": "RBC Capital Markets Adjusts Price Target on Lennar to $57 From $69",
     "latest_at": "2026-12-18T12:33:26.258Z",
     "latest_url": "https://www.marketscreener.com/news/rbc-adjusts-price-target-on-lennar-to-57-from-69-maintains-underperform-rating-ce7850d2d98bf623",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "AMD",
+    "n_24h": 6,
+    "n_7d": 18,
+    "labels": [
+     "news",
+     "insider sell",
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "Kaplan Fox is Investigating Advanced Micro Devices, Inc. (AMD) for Potential Violations of the Federal Securities Laws",
+    "latest_at": "2026-12-18T14:25:26.363Z",
+    "latest_url": "https://www.newsfilecorp.com/release/329066/Kaplan-Fox-is-Investigating-Advanced-Micro-Devices-Inc.-AMD-for-Potential-Violations-of-the-Federal-Securities-Laws",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "MU",
+    "n_24h": 6,
+    "n_7d": 16,
+    "labels": [
+     "news",
+     "sec-8k",
+     "8-K 2.02",
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "Micron Technology Reports Record First-Quarter Fiscal 2027 Results and Announces $36 Billion Stock Repurchase Program",
+    "latest_at": "2026-12-18T12:33:26.258Z",
+    "latest_url": "https://www.finanzen.at/nachrichten/aktien/micron-q1-results-surge-plans-$36-bln-buyback;-sees-strong-q2-but-stable-margin;-shares-drop-1036847160",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -26613,17 +26720,20 @@
     "confirmed": false
    },
    {
-    "s": "AMD",
+    "s": "CCL",
     "n_24h": 5,
-    "n_7d": 17,
+    "n_7d": 16,
     "labels": [
      "news",
-     "insider sell"
+     "earnings",
+     "sec-8k",
+     "8-K 2.02",
+     "other news"
     ],
     "warnings": [],
-    "latest": "Advanced Micro Devices Insider Sold Shares Worth $4,165,304",
-    "latest_at": "2026-12-17T22:33:26.305Z",
-    "latest_url": "https://www.marketscreener.com/news/advanced-micro-devices-insider-sold-shares-worth-4-165-304-according-to-a-recent-sec-filing-ce7850dddc88f222",
+    "latest": "Carnival Corporation Announces Executive Leadership Changes",
+    "latest_at": "2026-12-18T14:22:26.256Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/carnival-corporation-announces-executive-leadership-changes-302971423.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -27278,22 +27388,6 @@
     "latest": "The Kroger Co. Reports Nearly $2 Billion in 2026 Capital Investment",
     "latest_at": "2026-12-17T19:03:26.241Z",
     "latest_url": "https://www.prnewswire.com/news-releases/kroger-builds-stronger-communities-across-the-us-302970919.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "SO",
-    "n_24h": 3,
-    "n_7d": 6,
-    "labels": [
-     "news",
-     "other news"
-    ],
-    "warnings": [],
-    "latest": "Georgia Power Foundation Celebrates 40 Years of Investing in Georgia Communities",
-    "latest_at": "2026-12-18T13:38:26.333Z",
-    "latest_url": "https://www.stocktitan.net/news/SO/georgia-power-foundation-celebrates-40-years-of-investing-in-georgia-dk1iotxfzjer.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
