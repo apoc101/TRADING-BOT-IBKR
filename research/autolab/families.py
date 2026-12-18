@@ -2405,6 +2405,46 @@ def s_eps_streak_break(mkt, tier, n):
     return (_eps_streak(mkt) <= -n) & tier_mask(mkt, tier)
 
 
+def s_low_noa(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks with the lowest net operating assets, ((total assets
+    - cash) - (total liabilities - long-term debt)) / total assets known a year earlier (Hirshleifer, Hou, Teoh and
+    Zhang 2004: a bloated balance sheet means past earnings ran ahead of cash, and investors over-price it; lean
+    balance sheets earn more)."""
+    def f():
+        import refdata
+        at = refdata.fact(mkt, "Assets")
+        cash = np.nan_to_num(refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue"), nan=0.0)
+        li = refdata.fact(mkt, "Liabilities")
+        debt = np.nan_to_num(refdata.fact(mkt, "long_debt"), nan=0.0)
+        prev = _year_ago(at)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            noa = ((at - cash) - (li - debt)) / prev
+        fin = (refdata.sector(mkt, 2) >= 60) & (refdata.sector(mkt, 2) <= 69)
+        ok = (prev > 0) & (at > 0) & np.isfinite(li) & (noa > -1) & (noa < 5) & ~fin[None, :] & (refdata.sector(mkt, 2) > 0)[None, :]
+        return np.where(ok, -noa, np.nan).astype("float32")
+    score = _memo(mkt, "low_noa", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_margin_trough(mkt, tier, k):
+    """Each month's first session: among companies whose annual operating margin is 5+ points below the average of
+    the margins known one, two and three years earlier (that average above 5%), with revenue no more than 10% down
+    on the year, buy the k with the biggest shortfall (margins revert to a company's own norm: a temporary cost
+    squeeze on a business whose sales have held up tends to unwind, and the price recovers with it)."""
+    def f():
+        import refdata
+        oi = refdata.fact(mkt, "OperatingIncomeLoss", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            m = np.where(rev > 0, oi / rev, np.nan)
+            norm = (_year_ago(m, 252) + _year_ago(m, 504) + _year_ago(m, 756)) / 3
+            gap = norm - m
+            ok = (norm > 0.05) & (norm < 0.6) & (gap >= 0.05) & (m > -0.5) & (rev >= 0.9 * _year_ago(rev))
+        return np.where(ok, gap, np.nan).astype("float32")
+    score = _memo(mkt, "margin_trough", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4054,6 +4094,19 @@ FAMILIES = [
            "earnings string is lost when it breaks and the re-rating takes weeks. Needs a margin account.",
            -1, {"n": [4, 6], "hold": [20, 40], "stop": [None]},
            s_eps_streak_break, ("n",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-17"),
+    Family("low_noa_long", "New data (SEC XBRL balance sheet, SIC codes). Web research (Hirshleifer, Hou, Teoh and "
+           "Zhang 2004, 'Do investors overvalue firms with bloated balance sheets?'). Each month buy the 20 or 40 "
+           "non-financial stocks with the lowest net operating assets relative to last year's total assets; hold 20 or "
+           "40 days. Reason: lean balance sheets mean earnings were backed by cash. Different from the failed accruals "
+           "(one year's flow) and asset-growth (change in size) tests: this is the level built up over time. Long-only.",
+           1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_low_noa, ("k",), added="2026-12-18"),
+    Family("margin_trough_long", "New data (SEC XBRL operating income and revenue). Each month buy the 20 or 40 stocks "
+           "whose annual operating margin is furthest (5+ points) below their own 3-year norm while revenue has held "
+           "up; hold 20 or 40 days. Reason: a cost squeeze on a business with steady sales tends to unwind. Different "
+           "from the failed margin-expansion test (that bought margins already rising). Long-only.",
+           1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_margin_trough, ("k",), added="2026-12-18"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
