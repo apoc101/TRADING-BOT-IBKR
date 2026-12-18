@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-18T20:47:32.333914+00:00",
+ "generated_at": "2026-12-18T20:54:56.228136+00:00",
  "log_day": "2026-12-18",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-18T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-18T15:47:18-05:00",
+  "last_pass_at": "2026-12-18T15:54:51-05:00",
   "last_bar": 24,
   "last_error": null,
   "runs": [
+   {
+    "id": 50386327946,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-18T20:54:12Z",
+    "updated_at": "2026-12-18T20:54:22Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50386327946"
+   },
    {
     "id": 50385039460,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-18T20:46:35Z",
-    "updated_at": "2026-12-18T20:46:44Z",
+    "updated_at": "2026-12-18T20:47:39Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50385039460"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-18T16:46:35Z",
     "updated_at": "2026-12-18T16:48:02Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50341785648"
-   },
-   {
-    "id": 50338942121,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-18T16:31:35Z",
-    "updated_at": "2026-12-18T16:32:35Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50338942121"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-18T15:47:00-05:00",
+  "as_of": "2026-12-18T15:54:00-05:00",
   "min_score": 70,
   "stocks": 490,
   "live_qualifying": 2,
@@ -671,8 +671,8 @@
     "lv": 0.02,
     "st": "w",
     "t": false,
-    "n": 1,
-    "nl": "news",
+    "n": 2,
+    "nl": "news; insider sell",
     "op": null,
     "tr": null
    },
@@ -6438,8 +6438,8 @@
     "lv": 0.1,
     "st": "w",
     "t": false,
-    "n": 6,
-    "nl": "legal; news",
+    "n": 5,
+    "nl": "news; legal",
     "op": null,
     "tr": null
    },
@@ -7723,8 +7723,8 @@
     "lv": -0.52,
     "st": "w",
     "t": false,
-    "n": 2,
-    "nl": "insider sell; news",
+    "n": 1,
+    "nl": "news",
     "op": null,
     "tr": null
    },
@@ -8611,6 +8611,10 @@
    {
     "at": "2026-12-18T15:47:18-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-18T15:54:51-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8746,6 +8750,11 @@
    },
    {
     "at": "2026-12-18T15:47:18-05:00",
+    "bar": 24,
+    "open": 0
+   },
+   {
+    "at": "2026-12-18T15:54:51-05:00",
     "bar": 24,
     "open": 0
    }
@@ -8924,7 +8933,7 @@
   },
   {
    "date": "2026-12-18",
-   "passes": 27,
+   "passes": 28,
    "signals": 2,
    "buys": 0,
    "entries": 0,
@@ -21204,11 +21213,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-18T20:47:31+00:00",
+  "checked_at": "2026-12-18T20:54:55+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 27,
+  "passes_today": 28,
   "open_trades": 1,
   "halt": {
    "halted": false
@@ -23373,8 +23382,8 @@
     "open_pct": 7.62,
     "sessions_held": 19,
     "sessions_left": 1,
-    "now": 9.88,
-    "now_pct": 10.76,
+    "now": 9.82,
+    "now_pct": 10.09,
     "n": 1,
     "nl": "news"
    },
@@ -23398,8 +23407,8 @@
     "open_pct": -28.57,
     "sessions_held": 9,
     "sessions_left": 1,
-    "now": 13.86,
-    "now_pct": -10.61,
+    "now": 13.57,
+    "now_pct": -8.3,
     "n": 9,
     "nl": "sec-8k, listing notice, 8-K 8.01, news, mover 10%, mover 25%",
     "nw": "listing notice"
@@ -23424,8 +23433,8 @@
     "open_pct": 28.95,
     "sessions_held": 19,
     "sessions_left": 1,
-    "now": 15.535,
-    "now_pct": 28.34,
+    "now": 15.41,
+    "now_pct": 27.3,
     "n": 6,
     "nl": "dividend, sec-6k, news, other news"
    },
@@ -23449,8 +23458,8 @@
     "open_pct": 21.84,
     "sessions_held": 19,
     "sessions_left": 1,
-    "now": 21.7,
-    "now_pct": 23.09
+    "now": 21.57,
+    "now_pct": 22.35
    },
    {
     "symbol": "SLGL",
@@ -23472,8 +23481,8 @@
     "open_pct": -15.3,
     "sessions_held": 9,
     "sessions_left": 1,
-    "now": 248.5,
-    "now_pct": -18.05,
+    "now": 253.34,
+    "now_pct": -20.35,
     "n": 1,
     "nl": "insider sell"
    },
@@ -23497,8 +23506,8 @@
     "open_pct": -8.01,
     "sessions_held": 39,
     "sessions_left": 1,
-    "now": 170.005,
-    "now_pct": -7.68,
+    "now": 169.76,
+    "now_pct": -7.81,
     "n": 1,
     "nl": "news"
    },
@@ -23522,8 +23531,8 @@
     "open_pct": -0.26,
     "sessions_held": 18,
     "sessions_left": 2,
-    "now": 11.9,
-    "now_pct": 3.03,
+    "now": 11.92,
+    "now_pct": 3.2,
     "n": 4,
     "nl": "news, sec-6k"
    },
@@ -23547,8 +23556,8 @@
     "open_pct": -28.28,
     "sessions_held": 18,
     "sessions_left": 2,
-    "now": 13.03,
-    "now_pct": -29.15
+    "now": 13.05,
+    "now_pct": -29.04
    },
    {
     "symbol": "MEI",
@@ -23570,9 +23579,9 @@
     "open_pct": -42.0,
     "sessions_held": 4,
     "sessions_left": 6,
-    "now": 7.96,
-    "now_pct": -44.73,
-    "pnl10_gbp": -66.59,
+    "now": 8.1,
+    "now_pct": -47.27,
+    "pnl10_gbp": -70.38,
     "n": 13,
     "nl": "dividend, other news, investor-event, sec-8k, 8-K 1.01, 8-K 7.01"
    },
@@ -23596,8 +23605,8 @@
     "open_pct": -21.57,
     "sessions_held": 33,
     "sessions_left": 7,
-    "now": 58.55,
-    "now_pct": -20.66,
+    "now": 58.695,
+    "now_pct": -20.47,
     "n": 1,
     "nl": "news"
    },
@@ -23621,8 +23630,8 @@
     "open_pct": -5.01,
     "sessions_held": 33,
     "sessions_left": 7,
-    "now": 28.92,
-    "now_pct": -3.95,
+    "now": 28.91,
+    "now_pct": -3.99,
     "n": 2,
     "nl": "news"
    },
@@ -23646,8 +23655,8 @@
     "open_pct": -3.6,
     "sessions_held": 33,
     "sessions_left": 7,
-    "now": 11.57,
-    "now_pct": -3.02
+    "now": 11.535,
+    "now_pct": -3.31
    },
    {
     "symbol": "SMMT",
@@ -23669,8 +23678,8 @@
     "open_pct": 17.26,
     "sessions_held": 13,
     "sessions_left": 7,
-    "now": 23.36,
-    "now_pct": 16.86,
+    "now": 23.43,
+    "now_pct": 17.21,
     "n": 1,
     "nl": "news"
    },
@@ -23694,8 +23703,8 @@
     "open_pct": -1.64,
     "sessions_held": 31,
     "sessions_left": 9,
-    "now": 154.73,
-    "now_pct": 0.05
+    "now": 154.32,
+    "now_pct": -0.21
    },
    {
     "symbol": "DEO",
@@ -23717,8 +23726,8 @@
     "open_pct": 0.0,
     "sessions_held": 29,
     "sessions_left": 11,
-    "now": 98.38,
-    "now_pct": 0.19,
+    "now": 98.29,
+    "now_pct": 0.1,
     "n": 3,
     "nl": "news, other news"
    },
@@ -23743,11 +23752,11 @@
     "sessions_held": 7,
     "sessions_left": 13,
     "acct_pct": -5.68,
-    "now": 66.07,
-    "now_pct": -6.61,
-    "acct_now_pct": -6.61,
-    "pnl_gbp": -3.31,
-    "pnl10_gbp": -3.31,
+    "now": 66.245,
+    "now_pct": -6.37,
+    "acct_now_pct": -6.37,
+    "pnl_gbp": -3.19,
+    "pnl10_gbp": -3.19,
     "n": 1,
     "nl": "insider sell"
    },
@@ -23772,11 +23781,11 @@
     "sessions_held": 7,
     "sessions_left": 13,
     "acct_pct": -5.68,
-    "now": 13.6,
-    "now_pct": -9.09,
-    "acct_now_pct": -9.09,
-    "pnl_gbp": -4.54,
-    "pnl10_gbp": -4.54,
+    "now": 13.68,
+    "now_pct": -8.56,
+    "acct_now_pct": -8.56,
+    "pnl_gbp": -4.28,
+    "pnl10_gbp": -4.28,
     "n": 2,
     "nl": "news, FDA adcomm scheduled"
    },
@@ -23801,11 +23810,11 @@
     "sessions_held": 6,
     "sessions_left": 14,
     "acct_pct": 7.93,
-    "now": 10.105,
-    "now_pct": 10.5,
-    "acct_now_pct": 10.5,
-    "pnl_gbp": 6.55,
-    "pnl10_gbp": 6.55,
+    "now": 9.99,
+    "now_pct": 9.24,
+    "acct_now_pct": 9.24,
+    "pnl_gbp": 5.77,
+    "pnl10_gbp": 5.77,
     "n": 2,
     "nl": "insider buy, small insider buy"
    },
@@ -23830,11 +23839,11 @@
     "sessions_held": 6,
     "sessions_left": 14,
     "acct_pct": 1.65,
-    "now": 79.5,
-    "now_pct": -0.01,
-    "acct_now_pct": -0.01,
-    "pnl_gbp": -0.01,
-    "pnl10_gbp": -0.01,
+    "now": 78.9,
+    "now_pct": -0.76,
+    "acct_now_pct": -0.76,
+    "pnl_gbp": -0.74,
+    "pnl10_gbp": -0.74,
     "n": 13,
     "nl": "offering, sec-8k, 13D stake, 8-K 1.01, 8-K 8.01, investor-event",
     "nw": "offering"
@@ -23859,9 +23868,9 @@
     "open_pct": 0.0,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 12.735,
-    "now_pct": -1.28,
-    "pnl10_gbp": -2.2
+    "now": 12.765,
+    "now_pct": -1.05,
+    "pnl10_gbp": -1.8
    },
    {
     "symbol": "DAKT",
@@ -23883,9 +23892,9 @@
     "open_pct": -1.23,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 14.32,
-    "now_pct": -1.85,
-    "pnl10_gbp": -3.17,
+    "now": 14.33,
+    "now_pct": -1.78,
+    "pnl10_gbp": -3.05,
     "n": 6,
     "nl": "sec-8k, 8-K 5.04, insider buy"
    },
@@ -23909,9 +23918,9 @@
     "open_pct": -6.11,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 19.29,
-    "now_pct": -6.45,
-    "pnl10_gbp": -12.17
+    "now": 19.235,
+    "now_pct": -6.72,
+    "pnl10_gbp": -12.68
    },
    {
     "symbol": "CYPH",
@@ -23933,9 +23942,9 @@
     "open_pct": -2.78,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 10.315,
-    "now_pct": -2.43,
-    "pnl10_gbp": -2.42,
+    "now": 10.41,
+    "now_pct": -3.38,
+    "pnl10_gbp": -3.37,
     "n": 2,
     "nl": "news, insider sell"
    },
@@ -23985,11 +23994,11 @@
     "sessions_held": 1,
     "sessions_left": 19,
     "acct_pct": 1.66,
-    "now": 66.63,
-    "now_pct": 2.67,
-    "acct_now_pct": 2.67,
-    "pnl_gbp": 4.62,
-    "pnl10_gbp": 4.58,
+    "now": 66.76,
+    "now_pct": 2.87,
+    "acct_now_pct": 2.87,
+    "pnl_gbp": 4.96,
+    "pnl10_gbp": 4.93,
     "n": 9,
     "nl": "dividend, earnings, sec-8k, 8-K 2.02, 8-K 8.01, news"
    },
@@ -24013,8 +24022,8 @@
     "open_pct": -3.57,
     "sessions_held": 16,
     "sessions_left": 24,
-    "now": 51.87,
-    "now_pct": -3.29,
+    "now": 51.63,
+    "now_pct": -3.74,
     "n": 10,
     "nl": "trial completed, news, trial results posted"
    },
@@ -24038,8 +24047,8 @@
     "open_pct": -0.78,
     "sessions_held": 13,
     "sessions_left": 27,
-    "now": 12.89,
-    "now_pct": 0.86
+    "now": 12.83,
+    "now_pct": 0.39
    },
    {
     "symbol": "YEXT",
@@ -24061,8 +24070,8 @@
     "open_pct": -5.89,
     "sessions_held": 13,
     "sessions_left": 27,
-    "now": 7.3,
-    "now_pct": -4.45
+    "now": 7.27,
+    "now_pct": -4.84
    },
    {
     "symbol": "JJSF",
@@ -24084,8 +24093,8 @@
     "open_pct": -7.33,
     "sessions_held": 20,
     "sessions_left": 40,
-    "now": 92.15,
-    "now_pct": -6.29
+    "now": 90.99,
+    "now_pct": -7.47
    },
    {
     "symbol": "WOLF",
@@ -24103,8 +24112,8 @@
     "stake10_gbp": null,
     "entry": 28.98,
     "entry_live": true,
-    "now": 30.205,
-    "now_pct": 4.23,
+    "now": 30.055,
+    "now_pct": 3.71,
     "n": 7,
     "nl": "sec-8k, 8-K 1.01, unregistered share sale, 8-K 8.01, mover 25%, mover 10%",
     "nw": "unregistered share sale"
@@ -24125,8 +24134,8 @@
     "stake10_gbp": null,
     "entry": 12.96,
     "entry_live": true,
-    "now": 12.675,
-    "now_pct": -2.2,
+    "now": 12.71,
+    "now_pct": -1.93,
     "n": 4,
     "nl": "news, earnings, sec-8k, 8-K 2.02"
    },
@@ -24146,8 +24155,8 @@
     "stake10_gbp": null,
     "entry": 8.74,
     "entry_live": true,
-    "now": 7.995,
-    "now_pct": -8.52,
+    "now": 7.93,
+    "now_pct": -9.27,
     "n": 4,
     "nl": "news"
    }
@@ -24623,8 +24632,8 @@
     "stake_floor_pct": 5.0,
     "stage": "pick",
     "rank": 1,
-    "now": 30.205,
-    "move_pct": 2.11,
+    "now": 30.055,
+    "move_pct": 1.61,
     "n": 7,
     "nl": "sec-8k, 8-K 1.01, unregistered share sale, 8-K 8.01, mover 25%, mover 10%",
     "nw": "unregistered share sale"
@@ -24641,8 +24650,8 @@
     "stake_floor_pct": 4.4,
     "stage": "pick",
     "rank": 2,
-    "now": 12.675,
-    "move_pct": -2.5,
+    "now": 12.71,
+    "move_pct": -2.23,
     "n": 4,
     "nl": "news, earnings, sec-8k, 8-K 2.02"
    },
@@ -24658,8 +24667,8 @@
     "stake_floor_pct": 4.4,
     "stage": "pick",
     "rank": 3,
-    "now": 7.995,
-    "move_pct": -15.84,
+    "now": 7.93,
+    "move_pct": -16.53,
     "n": 4,
     "nl": "news"
    },
@@ -24705,20 +24714,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2032.3,
-   "since_start_gbp": 32.3,
-   "today_gbp": -0.43,
+   "value_gbp": 2031.52,
+   "since_start_gbp": 31.52,
+   "today_gbp": -1.21,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-18T15:47:31.869076-05:00"
+   "at": "2026-12-18T15:54:55.666817-05:00"
   },
   "account10_live": {
-   "value_gbp": 1945.7,
-   "since_start_gbp": -54.3,
-   "today_gbp": -8.06,
+   "value_gbp": 1940.19,
+   "since_start_gbp": -59.81,
+   "today_gbp": -13.57,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-18T15:47:31.869076-05:00"
+   "at": "2026-12-18T15:54:55.666817-05:00"
   },
   "news_feeds": [
    {
@@ -30531,7 +30540,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-18T20:47:07.652804+00:00",
+  "fetched_at": "2026-12-18T20:54:41.549103+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -30545,22 +30554,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -30736,12 +30745,12 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 115,
-    "up_10": 115,
-    "up_25": 61,
+    "listed": 118,
+    "up_10": 118,
+    "up_25": 64,
     "up_50": 13,
     "up_100": 4,
-    "low_float": 38
+    "low_float": 41
    }
   },
   "themes": {
@@ -30820,14 +30829,19 @@
     },
     {
      "theme": "ai",
-     "movers": 5,
-     "avg": 26.8,
-     "low_float": 1,
+     "movers": 6,
+     "avg": 27.5,
+     "low_float": 2,
      "tickers": [
       {
        "ticker": "AIFC",
        "percent_change": 51,
        "low_float": false
+      },
+      {
+       "ticker": "ARAI",
+       "percent_change": 31,
+       "low_float": true
       },
       {
        "ticker": "DGXX",
@@ -30847,6 +30861,24 @@
       {
        "ticker": "TROO",
        "percent_change": 13,
+       "low_float": false
+      }
+     ]
+    },
+    {
+     "theme": "quantum",
+     "movers": 2,
+     "avg": 22.5,
+     "low_float": 1,
+     "tickers": [
+      {
+       "ticker": "QSPC",
+       "percent_change": 30,
+       "low_float": true
+      },
+      {
+       "ticker": "QXL",
+       "percent_change": 15,
        "low_float": false
       }
      ]
@@ -30883,23 +30915,10 @@
      ]
     },
     {
-     "theme": "quantum",
-     "movers": 1,
-     "avg": 15,
-     "low_float": 0,
-     "tickers": [
-      {
-       "ticker": "QXL",
-       "percent_change": 15,
-       "low_float": false
-      }
-     ]
-    },
-    {
      "theme": "other",
-     "movers": 90,
-     "avg": 26,
-     "low_float": 30,
+     "movers": 91,
+     "avg": 26.2,
+     "low_float": 31,
      "tickers": [
       {
        "ticker": "OMSW",
@@ -30957,8 +30976,8 @@
        "low_float": false
       },
       {
-       "ticker": "WBUY",
-       "percent_change": 37,
+       "ticker": "ZDGE",
+       "percent_change": 40,
        "low_float": true
       }
      ]
@@ -31095,11 +31114,29 @@
      "catalysts": []
     },
     {
+     "s": "ARAI",
+     "score": 5,
+     "shares": 1432782,
+     "bucket": "under 10M",
+     "move": 31.03,
+     "flags": [],
+     "catalysts": []
+    },
+    {
      "s": "INHD",
      "score": 5,
      "shares": 2520581,
      "bucket": "under 10M",
      "move": 25.29,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "QSPC",
+     "score": 5,
+     "shares": 2709970,
+     "bucket": "under 10M",
+     "move": 30.12,
      "flags": [],
      "catalysts": []
     },
@@ -31249,24 +31286,6 @@
        "url": "https://www.sec.gov/Archives/edgar/data/1847345/000149315226057309/0001493152-26-057309-index.htm"
       }
      ]
-    },
-    {
-     "s": "BBGI",
-     "score": 4,
-     "shares": 2052751,
-     "bucket": "under 10M",
-     "move": 19.93,
-     "flags": [],
-     "catalysts": []
-    },
-    {
-     "s": "HTOO",
-     "score": 4,
-     "shares": 2288291,
-     "bucket": "under 10M",
-     "move": 21.1,
-     "flags": [],
-     "catalysts": []
     }
    ]
   },
@@ -31866,6 +31885,176 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-18T20:53:26.326Z",
+    "s": "QSPC",
+    "label": "mover 25%",
+    "title": "QSPC up 30% at $5.4, 2.7M shares: QSPC filed SCHEDULE 13G (SCP Quantum Holdco LLC)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 11002478,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T20:53:26.326Z",
+    "s": "ARAI",
+    "label": "mover 25%",
+    "title": "ARAI up 31% at $1.9, 1.4M shares: ARAI filed SCHEDULE 13G/A (Streeterville Capital LLC)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 1891272,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T20:53:26.326Z",
+    "s": "ZJYL",
+    "label": "volatility pause",
+    "title": "ZJYL halted 15:51:10.903 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 654366878,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T20:53:26.326Z",
+    "s": "GSHR",
+    "label": "volatility pause",
+    "title": "GSHR halted 15:51:49.596 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 218245332,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T20:49:26.356Z",
+    "s": "ZDGE",
+    "label": "mover 25%",
+    "title": "ZDGE up 40% at $2.86, 15.5M shares: ZDGE halted 15:47:41.906 ET: volatility trading pause (M)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 36633782,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T20:49:26.356Z",
+    "s": "ZDGE",
+    "label": "other halt",
+    "title": "ZDGE halted 15:47:41.906 ET: volatility trading pause (M)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 36633782,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T20:47:26.391Z",
+    "s": "TROO",
+    "label": "volatility pause",
+    "title": "TROO halted 15:46:55.693 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 426949780,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-18T20:47:26.391Z",
+    "s": "CASY",
+    "label": "insider sell",
+    "title": "CASY Chief Legal Officer Lindsey Katrina S sold 659 shares at about $753.53",
+    "url": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000096/0000726958-26-000096-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 27611085035,
+    "ins": {
+     "role": "Chief Legal Officer",
+     "roles": [
+      "officer"
+     ],
+     "owner": "Lindsey Katrina S",
+     "transaction_code": "S",
+     "shares": 659,
+     "price": 753.5251,
+     "value_usd": 496573,
+     "shares_after": 5505,
+     "trade_dates": [
+      "2026-12-16"
+     ],
+     "filed_at": "2026-12-18T20:43:43.000Z",
+     "planned_10b5_1": false,
+     "value": 496573,
+     "pct_of_holding": 0.1069
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
    {
     "at": "2026-12-18T20:45:26.343Z",
     "s": "OBT",
@@ -34208,161 +34397,9 @@
     "halt": null,
     "first": false,
     "ours": true
-   },
-   {
-    "at": "2026-12-18T19:03:26.261Z",
-    "s": "COGT",
-    "label": "news",
-    "title": "UBS Adjusts Cogent Biosciences Price Target to $45 From $60, Maintains Buy Rating",
-    "url": "https://www.marketscreener.com/news/ubs-adjusts-cogent-biosciences-price-target-to-45-from-60-maintains-buy-rating-ce7850d2db89f226",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 4536035364,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T19:03:26.261Z",
-    "s": "FANG",
-    "label": "news",
-    "title": "Mizuho Securities Adjusts Price Target on Diamondback Energy",
-    "url": "https://www.marketscreener.com/news/mizuho-securities-adjusts-price-target-on-diamondback-energy-to-253-from-248-ce7850d2db8df723",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 45389899268,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T19:03:26.261Z",
-    "s": "GPN",
-    "label": "news",
-    "title": "Morgan Stanley Adjusts Price Target on Global Payments to $109 From $111",
-    "url": "https://www.marketscreener.com/news/global-payments-sees-forex-headwind-stronger-than-expected-in-q4-morgan-stanley-says-ce7850d2db8ff420",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 22962449234,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T19:03:26.261Z",
-    "s": "SJM",
-    "label": "news",
-    "title": "BofA Securities Adjusts Price Target on J.M. Smucker to $158 From $145, Maintains Buy Rating",
-    "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-j-m-smucker-to-158-from-145-maintains-buy-rating-ce7850d2db89f724",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 13928274441,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T19:03:26.261Z",
-    "s": "DVN",
-    "label": "news",
-    "title": "Mizuho Securities Adjusts Price Target on Devon Energy",
-    "url": "https://www.marketscreener.com/news/mizuho-adjusts-price-target-on-devon-energy-to-58-from-65-ce7850d2db8afe24",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 45451806683,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-18T19:03:26.261Z",
-    "s": "MUSA",
-    "label": "news",
-    "title": "BofA Securities Adjusts Price Target on Murphy USA to $545",
-    "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-murphy-usa-to-545-from-590-maintains-neutral-rating-ce7850d2db8bf120",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": true,
-    "cap": 8856920928,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T19:03:26.261Z",
-    "s": "GH",
-    "label": "news",
-    "title": "Guardant Health Insider Sold Shares Worth $4,470,021",
-    "url": "https://www.marketscreener.com/news/guardant-health-insider-sold-shares-worth-4-470-021-according-to-a-recent-sec-filing-ce7850ddd089f224",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 23712925698,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-18T19:03:26.261Z",
-    "s": "APA",
-    "label": "news",
-    "title": "Mizuho Adjusts Price Target on APA to $43 From $44",
-    "url": "https://www.marketscreener.com/news/mizuho-adjusts-price-target-on-apa-to-43-from-44-ce7850d2db8aff22",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 12775515990,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
    }
   ],
-  "signals_3d": 8459,
+  "signals_3d": 8466,
   "ours": [
    {
     "s": "ICE",
@@ -34420,22 +34457,6 @@
     "latest": "Phase 2 trial terminated: A Study to Test the Safety, Tolerability, and Efficacy of an Antibody, REGN7999, Injected Under the Skin for the T",
     "latest_at": "2026-12-18T13:08:26.328Z",
     "latest_url": "https://clinicaltrials.gov/study/NCT06421636",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "NVDA",
-    "n_24h": 6,
-    "n_7d": 35,
-    "labels": [
-     "legal",
-     "news"
-    ],
-    "warnings": [],
-    "latest": "NVDA SHAREHOLDER NOTICE: NVIDIA Corporation Investors with Substantial Losses Have Opportunity to Lead the NVIDIA Class Action Lawsuit",
-    "latest_at": "2026-12-18T17:06:26.354Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/nvda-shareholder-notice-nvidia-corporation-investors-with-substantial-losses-have-opportunity-to-lead-the-nvidia-class-action-lawsuit-302971783.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -34541,6 +34562,22 @@
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": true
+   },
+   {
+    "s": "NVDA",
+    "n_24h": 5,
+    "n_7d": 35,
+    "labels": [
+     "news",
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "NVDA SHAREHOLDER NOTICE: NVIDIA Corporation Investors with Substantial Losses Have Opportunity to Lead the NVIDIA Class Action Lawsuit",
+    "latest_at": "2026-12-18T17:06:26.354Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/nvda-shareholder-notice-nvidia-corporation-investors-with-substantial-losses-have-opportunity-to-lead-the-nvidia-class-action-lawsuit-302971783.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
    },
    {
     "s": "AMZN",
@@ -35133,21 +35170,6 @@
     "confirmed": false
    },
    {
-    "s": "CVS",
-    "n_24h": 3,
-    "n_7d": 12,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Mizuho Securities Adjusts CVS Health Price Target to $262",
-    "latest_at": "2026-12-18T16:03:26.328Z",
-    "latest_url": "https://www.marketscreener.com/news/mizuho-securities-adjusts-cvs-health-price-target-to-262-from-256-ce7850d2db8ff227",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "CSCO",
     "n_24h": 3,
     "n_7d": 12,
@@ -35206,6 +35228,21 @@
     "latest": "Goldman Sachs Adjusts Price Target on Comcast to $27 From $23",
     "latest_at": "2026-12-18T14:33:26.345Z",
     "latest_url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-price-target-on-comcast-to-27-from-23-ce7850d2d889f525",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "CVS",
+    "n_24h": 3,
+    "n_7d": 11,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Mizuho Securities Adjusts CVS Health Price Target to $262",
+    "latest_at": "2026-12-18T16:03:26.328Z",
+    "latest_url": "https://www.marketscreener.com/news/mizuho-securities-adjusts-cvs-health-price-target-to-262-from-256-ce7850d2db8ff227",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
