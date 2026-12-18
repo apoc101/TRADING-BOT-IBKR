@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T00:31:10.799270+00:00",
+ "time": "2026-12-18T00:42:15.024270+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "BDRX",
   "WIMI",
+  "BDRX",
   "BNKK"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "BDRX": "catalyst",
   "WIMI": "flex:halt",
+  "BDRX": "catalyst",
   "BNKK": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "ROCK"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 666.2,
+ "l1_rows_per_min": 662.1,
  "watching": {
   "ACET": [
    "gap +14% pm $0.0m",
@@ -58,6 +58,10 @@
   "BNKK": [
    "crawler watchlist #11",
    "scanner HOT_BY_VOLUME #3"
+  ],
+  "CHR": [
+   "gap +12% pm $0.0m",
+   "news news #44303"
   ],
   "CLRO": [
    "news merger-acquisition #41813",
@@ -211,9 +215,6 @@
   ],
   "SWMR": [
    "news 8-K 1.01 #40996"
-  ],
-  "TARA": [
-   "news offering #40450"
   ],
   "TMCR": [
    "gap +11% pm $0.0m",
@@ -498,16 +499,16 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 930,
+  "minutes": 941,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "BDRX": [
+  "WIMI": [
    "NASDAQ",
    "IEX"
   ],
-  "WIMI": [
+  "BDRX": [
    "NASDAQ",
    "IEX"
   ],
@@ -517,19 +518,13 @@
   ]
  },
  "rows": {
-  "l1": 1370065,
-  "trades": 893403,
-  "quotes": 483547,
-  "depth": 2792303,
-  "events": 3463
+  "l1": 1376163,
+  "trades": 898920,
+  "quotes": 486503,
+  "depth": 2803863,
+  "events": 3485
  },
  "errors": [
-  {
-   "t": 1797545797,
-   "code": 101,
-   "symbol": "ROCK",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797546698,
    "code": 101,
@@ -580,6 +575,12 @@
   },
   {
    "t": 1797553002,
+   "code": 101,
+   "symbol": "ROCK",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797553902,
    "code": 101,
    "symbol": "ROCK",
    "msg": "Max number of tickers has been reached"
