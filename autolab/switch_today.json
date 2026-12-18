@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17",
+ "as_of": "2026-12-18",
  "conditions": {
   "vix": "20-30",
   "spy_trend": "down",
@@ -50,14 +50,14 @@
    "near": null,
    "borrow_flat_per_year": 1.0,
    "on": true,
-   "expected_net": 0.0872,
+   "expected_net": 0.0874,
    "past_trades_in_these_conditions": 4,
-   "own_average": 0.0576,
+   "own_average": 0.0578,
    "confidence": {
-    "expected_net": 0.0872,
+    "expected_net": 0.0874,
     "past_trades": 4,
-    "spread": 0.3266,
-    "lower_bound": 0.0312,
+    "spread": 0.3258,
+    "lower_bound": 0.0315,
     "stake_expected_gain": 0.1,
     "stake_with_evidence_floor": 0.05,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -73,18 +73,25 @@
     "hold": 40,
     "stop": 0.1
    },
-   "signals": [],
-   "near": [],
+   "signals": [
+    "BEP",
+    "CSCO"
+   ],
+   "near": [
+    "GRND",
+    "LIFE",
+    "PI"
+   ],
    "borrow_flat_per_year": 0.0,
    "on": true,
-   "expected_net": 0.0541,
+   "expected_net": 0.0542,
    "past_trades_in_these_conditions": 11,
    "own_average": 0.0182,
    "confidence": {
-    "expected_net": 0.0541,
+    "expected_net": 0.0542,
     "past_trades": 11,
     "spread": 0.1743,
-    "lower_bound": 0.0269,
+    "lower_bound": 0.027,
     "stake_expected_gain": 0.1,
     "stake_with_evidence_floor": 0.05,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -103,14 +110,14 @@
    "near": null,
    "borrow_flat_per_year": 0.15,
    "on": true,
-   "expected_net": 0.0503,
+   "expected_net": 0.0473,
    "past_trades_in_these_conditions": 7,
-   "own_average": 0.0565,
+   "own_average": 0.0531,
    "confidence": {
-    "expected_net": 0.0503,
+    "expected_net": 0.0473,
     "past_trades": 7,
-    "spread": 0.2841,
-    "lower_bound": 0.0036,
+    "spread": 0.2818,
+    "lower_bound": 0.001,
     "stake_expected_gain": 0.1,
     "stake_with_evidence_floor": 0.05,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -182,9 +189,7 @@
     "stop": null
    },
    "signals": [],
-   "near": [
-    "BOT"
-   ],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": true,
    "expected_net": 0.0259,
@@ -214,16 +219,16 @@
    "near": [],
    "borrow_flat_per_year": 0.1,
    "on": true,
-   "expected_net": 0.0244,
+   "expected_net": 0.0241,
    "past_trades_in_these_conditions": 23,
-   "own_average": 0.0271,
+   "own_average": 0.0266,
    "confidence": {
-    "expected_net": 0.0244,
+    "expected_net": 0.0241,
     "past_trades": 23,
     "spread": 0.1706,
-    "lower_bound": 0.001,
-    "stake_expected_gain": 0.061,
-    "stake_with_evidence_floor": 0.061,
+    "lower_bound": 0.0007,
+    "stake_expected_gain": 0.0603,
+    "stake_with_evidence_floor": 0.0603,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
    }
   },
@@ -236,9 +241,7 @@
     "hold": 20,
     "stop": 0.1
    },
-   "signals": [
-    "WOLF"
-   ],
+   "signals": [],
    "near": [],
    "borrow_flat_per_year": 0.0,
    "on": true,
@@ -268,15 +271,15 @@
    "near": null,
    "borrow_flat_per_year": 0.5,
    "on": true,
-   "expected_net": 0.0231,
+   "expected_net": 0.0203,
    "past_trades_in_these_conditions": 12,
-   "own_average": 0.0515,
+   "own_average": 0.0474,
    "confidence": {
-    "expected_net": 0.0231,
+    "expected_net": 0.0203,
     "past_trades": 12,
-    "spread": 0.3167,
-    "lower_bound": -0.0258,
-    "stake_expected_gain": 0.0577,
+    "spread": 0.3162,
+    "lower_bound": -0.0285,
+    "stake_expected_gain": 0.0507,
     "stake_with_evidence_floor": 0.05,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
    }
@@ -292,22 +295,24 @@
     "stop": null
    },
    "signals": [
-    "MLKN",
-    "PWP"
+    "MLYS",
+    "WGO"
    ],
-   "near": [],
+   "near": [
+    "FTH"
+   ],
    "borrow_flat_per_year": 0.0,
    "on": true,
    "expected_net": 0.0176,
    "past_trades_in_these_conditions": 67,
-   "own_average": 0.0,
+   "own_average": 0.0001,
    "confidence": {
     "expected_net": 0.0176,
     "past_trades": 67,
     "spread": 0.2081,
     "lower_bound": -0.0035,
-    "stake_expected_gain": 0.044,
-    "stake_with_evidence_floor": 0.044,
+    "stake_expected_gain": 0.0441,
+    "stake_with_evidence_floor": 0.0441,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
    }
   },
@@ -353,14 +358,14 @@
    "near": null,
    "borrow_flat_per_year": 0.1,
    "on": false,
-   "expected_net": 0.0017,
+   "expected_net": 0.002,
    "past_trades_in_these_conditions": 6,
-   "own_average": 0.008,
+   "own_average": 0.0084,
    "confidence": {
-    "expected_net": 0.0017,
+    "expected_net": 0.002,
     "past_trades": 6,
-    "spread": 0.1299,
-    "lower_bound": -0.02,
+    "spread": 0.1301,
+    "lower_bound": -0.0196,
     "stake_expected_gain": 0.025,
     "stake_with_evidence_floor": 0.025,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -404,18 +409,16 @@
     "stop": null
    },
    "signals": [],
-   "near": [
-    "LEN"
-   ],
+   "near": [],
    "borrow_flat_per_year": 0.0,
    "on": false,
-   "expected_net": 0.001,
+   "expected_net": 0.0012,
    "past_trades_in_these_conditions": 31,
-   "own_average": 0.0015,
+   "own_average": 0.0021,
    "confidence": {
-    "expected_net": 0.001,
+    "expected_net": 0.0012,
     "past_trades": 31,
-    "spread": 0.1373,
+    "spread": 0.1394,
     "lower_bound": -0.0166,
     "stake_expected_gain": 0.025,
     "stake_with_evidence_floor": 0.025,
@@ -438,11 +441,11 @@
    "on": false,
    "expected_net": -0.0081,
    "past_trades_in_these_conditions": 12,
-   "own_average": 0.0052,
+   "own_average": 0.0053,
    "confidence": {
     "expected_net": -0.0081,
     "past_trades": 12,
-    "spread": 0.2574,
+    "spread": 0.2573,
     "lower_bound": -0.0478,
     "stake_expected_gain": 0.025,
     "stake_with_evidence_floor": 0.025,
@@ -459,10 +462,10 @@
     "hold": 10,
     "stop": null
    },
-   "signals": [
-    "BIRK"
+   "signals": [],
+   "near": [
+    "RH"
    ],
-   "near": [],
    "borrow_flat_per_year": 0.03,
    "on": false,
    "expected_net": -0.0184,
@@ -495,7 +498,7 @@
    "confidence": {
     "expected_net": -0.0244,
     "past_trades": 112,
-    "spread": 0.1609,
+    "spread": 0.1608,
     "lower_bound": -0.0379,
     "stake_expected_gain": 0.025,
     "stake_with_evidence_floor": 0.025,
@@ -590,7 +593,7 @@
    "on": false,
    "expected_net": null,
    "past_trades_in_these_conditions": 0,
-   "own_average": 0.0116,
+   "own_average": 0.0117,
    "confidence": null
   },
   {
@@ -631,16 +634,16 @@
   "note": "odds from the research loop's refit of the movers crash model; the movers lab's own refit can pick differently"
  },
  "ext_signals": {
-  "entry_date": "2026-12-16",
+  "entry_date": "2026-12-17",
   "rule": "before the open check; ext_ratio >= ext and pm_gap >= gap at the switch table settings, tier from the previous close",
   "small": [],
   "main": [
-   "XENE"
+   "MRNA"
   ],
   "after_open_check": {
    "small": [],
    "main": [
-    "XENE"
+    "MRNA"
    ]
   }
  },
