@@ -6,8 +6,8 @@
   "historic_variants": 26694,
   "external_ideas": 94,
   "external_variants": 911,
-  "loop_ideas": 365,
-  "loop_variants": 2849
+  "loop_ideas": 369,
+  "loop_variants": 2861
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,35 +21,35 @@
  },
  "round": [
   {
-   "family": "low_noa_long",
+   "family": "earnings_acceleration_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 704,
-   "oos_net": -0.008438914215573613,
+   "oos_trades": 2604,
+   "oos_net": 0.017846325280073655,
+   "failed_at": "does not beat random stocks"
+  },
+  {
+   "family": "earnings_acceleration_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 1718,
+   "oos_net": 0.012151024508326615,
+   "failed_at": "could be luck (deflated Sharpe)"
+  },
+  {
+   "family": "holder_selldown_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 367,
+   "oos_net": 0.001805699426925516,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "low_noa_long",
+   "family": "holder_selldown_short",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 881,
-   "oos_net": -0.013005100455545116,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "margin_trough_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 635,
-   "oos_net": 0.00902282088766346,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "margin_trough_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 677,
-   "oos_net": 0.0038076193890844824,
+   "oos_trades": 175,
+   "oos_net": -0.00279221416787745,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
