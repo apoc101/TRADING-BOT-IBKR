@@ -206,13 +206,18 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -q -m "Post-day analysis $(date -u '+%Y-%m-%d %H:%M') UTC"
-            # a trading pass may have pushed meanwhile (they touch different files): replay on top and retry
-            # Both jobs rewrite dashboard/data.json, so the replay can stop on that one file: keep this run's copy
-            # (during a rebase "theirs" is the commit being replayed). Any other conflict still fails the step.
-            for i in 1 2 3; do
-              git push -q origin paper-log && break
+            # another job may have pushed meanwhile: replay on top and retry. A late trading pass rewrites some of
+            # the same files (dashboard, intraday patterns, situations, book risk; 16 Dec 2026), so the replay can stop
+            # on them. This run is the later and fuller one, so keep its copy of every file in conflict (during a
+            # rebase "theirs" is the commit being replayed). The step fails if the save still did not go through.
+            saved=0
+            for i in 1 2 3 4; do
+              if git push -q origin paper-log; then saved=1; break; fi
               git pull -q --rebase origin paper-log || {
-                git checkout --theirs dashboard/data.json && git add dashboard/data.json && GIT_EDITOR=true git rebase --continue
+                git diff --name-only --diff-filter=U -z | xargs -0 -r git checkout --theirs --
+                git add -A && GIT_EDITOR=true git rebase --continue || git rebase --abort
               }
+              sleep $((i * 5))
             done
+            [ "$saved" = 1 ] || { echo "::error::the analysis could not be saved to paper-log"; exit 1; }
           fi

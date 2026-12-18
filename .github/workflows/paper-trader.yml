@@ -40,6 +40,11 @@ jobs:
           if [ "$EVENT" = schedule ] && [ "$mode" = primary ] && [[ ! "$(TZ=America/New_York date +%F)" < "${start:-0000-00-00}" ]]; then
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "Skipped: the trading server runs the pass (config/server_jobs.yaml)" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT" = schedule ] && [ "$(TZ=America/New_York date +%H%M)" -ge 1610 ]; then
+            # GitHub can start a scheduled run most of an hour late. One that starts after the close has nothing to
+            # trade, and its records collide with the post-day analysis writing the same files (16 Dec 2026).
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: scheduled pass started late, at $(TZ=America/New_York date +%H:%M) New York, after the close" | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
