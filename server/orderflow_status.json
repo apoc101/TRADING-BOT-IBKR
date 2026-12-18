@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T22:46:26.806053+00:00",
+ "time": "2026-12-18T22:56:59.834827+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -18,7 +18,7 @@
   "TROO": "flex:halt"
  },
  "no_data": [],
- "last_tick_age_s": 1,
+ "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 448.1,
+ "l1_rows_per_min": 446.2,
  "watching": {
   "AIFC": [
    "news mover 10% #47503",
@@ -482,7 +482,7 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 825,
+  "minutes": 835,
   "missing": 0,
   "gaps": []
  },
@@ -501,19 +501,13 @@
   ]
  },
  "rows": {
-  "l1": 1400867,
-  "trades": 1194641,
-  "quotes": 530064,
-  "depth": 2870536,
-  "events": 2749
+  "l1": 1406311,
+  "trades": 1198926,
+  "quotes": 531967,
+  "depth": 2879479,
+  "events": 2768
  },
  "errors": [
-  {
-   "t": 1797625628,
-   "code": 2152,
-   "symbol": "TROO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797625888,
    "code": 101,
@@ -564,6 +558,12 @@
   },
   {
    "t": 1797633091,
+   "code": 101,
+   "symbol": "YHC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797633992,
    "code": 101,
    "symbol": "YHC",
    "msg": "Max number of tickers has been reached"
