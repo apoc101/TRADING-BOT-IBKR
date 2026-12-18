@@ -2576,6 +2576,74 @@ def s_revenue_inflection(mkt, tier, n):
     return (runs >= n) & tier_mask(mkt, tier)
 
 
+def _q_yoy_change(mkt, concept):
+    """[T, N] float32 at the session a quarterly value of `concept` (a facts tag or a refdata ALIASES group) becomes
+    usable: that quarter's value minus the same quarter a year earlier; NaN elsewhere. A second array holds the
+    quarter's own value. First-filed values only; fourth quarters are not reported separately."""
+    def f():
+        import refdata
+        names = refdata.ALIASES.get(concept, [concept])
+        df = pd.concat([refdata.facts_table(c).assign(pri=i) for i, c in enumerate(names)])
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed", "pri"]).drop_duplicates(["ticker", "end"], keep="first")
+        chg = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        lvl = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        day = np.timedelta64(1, "D")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals, filed = g["end"].to_numpy(), g["val"].to_numpy("float64"), g["filed"]
+            for i in range(len(g)):
+                j = np.flatnonzero(np.abs((ends[:i] - (ends[i] - 365 * day)) / day) <= 20)
+                if len(j) == 0:
+                    continue
+                t = refdata._known_from(mkt, pd.Series([filed.iloc[i]]))[0]
+                if t < mkt.T:
+                    chg[t, col[tk]] = vals[i] - vals[j[-1]]
+                    lvl[t, col[tk]] = vals[i]
+        return chg, lvl
+    return _memo(mkt, ("q_yoy_change", concept), f)
+
+
+def s_tax_momentum(mkt, tier, thr):
+    """A new quarterly report where income tax expense is positive and up on the same quarter a year earlier by `thr`+
+    of total assets: buy the next open (Thomas and Zhang 2011, 'Tax expense momentum': a rise in tax expense signals
+    a rise in the profit the company itself treats as real and lasting, and prices are slow to take it in, beyond
+    the earnings surprise). Changes above 10% of assets are dropped as data artefacts."""
+    import refdata
+    chg, lvl = _q_yoy_change(mkt, "IncomeTaxExpenseBenefit")
+    at = refdata.fact(mkt, "Assets")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        x = np.where(at > 0, chg.astype("float64") / at, np.nan)
+        m = (x >= thr) & (x <= 0.10) & (lvl.astype("float64") > 0)
+    return m & tier_mask(mkt, tier)
+
+
+def s_deferred_revenue_growth(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks whose deferred revenue (cash already collected from
+    customers for goods or services not yet delivered) grew most over the past year relative to total assets a year
+    earlier, where it is 2%+ of assets (Prakash and Sinha 2013: a growing deferred revenue balance is revenue
+    already in the bag for coming quarters, while its costs are expensed now, so current profits understate the
+    business and the market under-reacts). Growth above 50% of assets is dropped as a deal or tag change."""
+    def f():
+        import refdata
+        dr = refdata.fact(mkt, "deferred_revenue")
+        at = refdata.fact(mkt, "Assets")
+        Y = _year_ago
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            g = (dr - Y(dr)) / Y(at)
+            ok = ((dr > 0) & (Y(dr) > 0) & (Y(at) > 0) & (dr >= 0.02 * at) & (g > 0) & (g < 0.5)
+                  & ~fin[None, :] & (sec > 0)[None, :])
+        return np.where(ok, g, np.nan).astype("float32")
+    score = _memo(mkt, "deferred_revenue_growth", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4267,6 +4335,20 @@ FAMILIES = [
            "inventory test but a different account and cause. Needs a margin account.",
            -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_receivables_bloat, ("k",), added="2026-12-18"),
+    Family("tax_momentum_long", "New data (SEC XBRL income tax expense, added 18 Dec). Web research (Thomas and Zhang "
+           "2011, 'Tax expense momentum'). Buy the next open after a quarterly report where tax expense is positive and "
+           "up on the same quarter a year earlier by 0.25% or 0.5% of total assets; hold 20 or 60 days. Reason: a rise "
+           "in tax expense signals a rise in lasting taxable profit, and prices are slow to take it in. Different from "
+           "the failed SUE drift and earnings acceleration tests (those used EPS). Long-only.",
+           1, {"thr": [0.0025, 0.005], "hold": [20, 60], "stop": [None]},
+           s_tax_momentum, ("thr",), added="2026-12-18"),
+    Family("deferred_revenue_growth_long", "New data (SEC XBRL deferred revenue, added 18 Dec). Web research (Prakash "
+           "and Sinha 2013, 'Deferred revenues and the matching of revenues and expenses'). Each month buy the 10 or 30 "
+           "non-financial stocks whose deferred revenue grew most over the year relative to assets; hold 20 or 40 "
+           "days. Reason: cash collected for work not yet delivered is revenue already secured for coming quarters, "
+           "and current profits understate it. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_deferred_revenue_growth, ("k",), added="2026-12-18"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
