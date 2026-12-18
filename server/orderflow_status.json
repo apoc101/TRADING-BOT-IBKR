@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T00:42:15.024270+00:00",
+ "time": "2026-12-18T00:52:22.733610+00:00",
  "state": "recording",
  "day": "2026-12-17",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "WIMI",
   "BDRX",
+  "WIMI",
   "BNKK"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "WIMI": "flex:halt",
   "BDRX": "catalyst",
+  "WIMI": "flex:halt",
   "BNKK": "nonews"
  },
  "no_data": [],
@@ -26,15 +26,14 @@
   "ROCK"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 662.1,
+ "l1_rows_per_min": 522.9,
  "watching": {
   "ACET": [
    "gap +14% pm $0.0m",
    "news news #42429"
   ],
   "AGRZ": [
-   "news partnership #41209",
-   "scanner TOP_PERC_LOSE #5"
+   "news partnership #41209"
   ],
   "AIIO": [
    "news volatility pause #42662",
@@ -53,7 +52,7 @@
   ],
   "BDRX": [
    "news other news #44125",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "BNKK": [
    "crawler watchlist #11",
@@ -147,7 +146,7 @@
    "scanner HOT_BY_VOLUME #4"
   ],
   "MLKN": [
-   "scanner TOP_PERC_LOSE #20"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "MRNA": [
    "gap +22% pm $1550.2m",
@@ -175,7 +174,7 @@
   ],
   "NEWTO": [
    "news volatility pause #43051",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "NSRX": [
    "gap +15% pm $0.0m"
@@ -222,8 +221,7 @@
    "scanner TOP_PERC_GAIN #17"
   ],
   "TRIB": [
-   "news volatility pause #43284",
-   "scanner TOP_PERC_LOSE #2"
+   "news volatility pause #43284"
   ],
   "UPB": [
    "news clinical-trial #41220",
@@ -499,16 +497,16 @@
  ],
  "quiet": {
   "since": "2026-12-17T09:00:50+00:00",
-  "minutes": 941,
+  "minutes": 951,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "WIMI": [
+  "BDRX": [
    "NASDAQ",
    "IEX"
   ],
-  "BDRX": [
+  "WIMI": [
    "NASDAQ",
    "IEX"
   ],
@@ -518,19 +516,13 @@
   ]
  },
  "rows": {
-  "l1": 1376163,
-  "trades": 898920,
-  "quotes": 486503,
-  "depth": 2803863,
-  "events": 3485
+  "l1": 1381244,
+  "trades": 902362,
+  "quotes": 488463,
+  "depth": 2811786,
+  "events": 3508
  },
  "errors": [
-  {
-   "t": 1797546698,
-   "code": 101,
-   "symbol": "ROCK",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797547598,
    "code": 101,
@@ -581,6 +573,12 @@
   },
   {
    "t": 1797553902,
+   "code": 101,
+   "symbol": "ROCK",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797554802,
    "code": 101,
    "symbol": "ROCK",
    "msg": "Max number of tickers has been reached"
