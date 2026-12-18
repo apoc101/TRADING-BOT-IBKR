@@ -2445,6 +2445,75 @@ def s_margin_trough(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def _eps_accel(mkt):
+    """[T, N] float32 at the session a quarterly diluted EPS becomes usable: (this quarter's change on the same quarter
+    a year earlier) minus (the previous quarter's change on its year-earlier quarter), in dollars a share; NaN
+    elsewhere or when either change is missing. A second array holds this quarter's change itself. First-filed
+    values only; fourth quarters are not reported separately, so the report after a year-end has no value."""
+    def f():
+        import refdata
+        df = refdata.facts_table("EarningsPerShareDiluted")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        acc = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        chg = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        day = np.timedelta64(1, "D")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals, filed = g["end"].to_numpy(), g["val"].to_numpy("float64"), g["filed"]
+            d = np.full(len(g), np.nan)
+            for i in range(len(g)):
+                j = np.flatnonzero(np.abs((ends[:i] - (ends[i] - 365 * day)) / day) <= 20)
+                if len(j):
+                    d[i] = vals[i] - vals[j[-1]]
+            for i in range(1, len(g)):
+                near = abs((ends[i] - ends[i - 1]) / day - 91) <= 20
+                if near and np.isfinite(d[i]) and np.isfinite(d[i - 1]):
+                    t = refdata._known_from(mkt, pd.Series([filed.iloc[i]]))[0]
+                    if t < mkt.T:
+                        acc[t, col[tk]] = d[i] - d[i - 1]
+                        chg[t, col[tk]] = d[i]
+        return acc, chg
+    return _memo(mkt, "eps_accel", f)
+
+
+def s_eps_accel(mkt, tier, thr):
+    """A new quarterly report where diluted EPS is up on the same quarter a year earlier AND that year-on-year gain is
+    bigger than the previous quarter's gain by `thr`+ of the share price (raw close of the session before): buy the
+    next open (He and Narayanamoorthy 2020, 'Earnings acceleration and stock returns': investors price the level of
+    growth but are slow to price a pick-up in it). Jumps above 20% of the price are dropped as split or data
+    artefacts."""
+    acc, chg = _eps_accel(mkt)
+    rc = getattr(mkt, "rc", mkt.c)
+    px = np.full_like(rc, np.nan, dtype="float64")
+    px[1:] = rc[:-1]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        a = acc.astype("float64") / px
+        m = (a >= thr) & (a <= 0.20) & (chg.astype("float64") > 0)
+    return m & tier_mask(mkt, tier)
+
+
+def s_holder_selldown(mkt, tier):
+    """A resale prospectus for shares sold by existing holders (SEC form 424B7) known the session after filing, at a
+    company that had already traded for 120+ sessions: short the next open (large holders such as buyout sponsors
+    and founders choose when to sell, and pure secondary sales are followed by weak returns: Clarke, Dunbar and
+    Kahle 2004). The first such filing in 20 sessions only, so one deal's supplements count once."""
+    ev = sec_forms(mkt, r"424B7")
+    c = mkt.c
+    traded = np.zeros_like(ev)
+    traded[120:] = np.isfinite(c[:-120])
+    cs = np.cumsum(ev, axis=0)
+    prior = np.zeros_like(cs)
+    prior[1:] = cs[:-1]
+    back = np.zeros_like(cs)
+    back[21:] = cs[:-21]
+    return ev & traded & ((prior - back) == 0) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4107,6 +4176,21 @@ FAMILIES = [
            "from the failed margin-expansion test (that bought margins already rising). Long-only.",
            1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
            s_margin_trough, ("k",), added="2026-12-18"),
+    Family("earnings_acceleration_long", "New data (SEC XBRL quarterly EPS). Web research (He and Narayanamoorthy 2020, "
+           "'Earnings acceleration and stock returns'). Buy the next open after a quarterly report where EPS is up on "
+           "the year and the year-on-year gain has grown since the previous quarter by 0.5% or 1% of the share price; "
+           "hold 20 or 40 days. Reason: investors price growth but are slow to price a pick-up in growth. Different "
+           "from the failed SUE drift (size of one surprise) and EPS streak (count of rises) tests: this is the change "
+           "in the growth rate. Long-only.",
+           1, {"thr": [0.005, 0.01], "hold": [20, 40], "stop": [None]},
+           s_eps_accel, ("thr",), added="2026-12-18"),
+    Family("holder_selldown_short", "Crawler project's SEC form history, a form not used before (424B7). Short the next "
+           "open after a resale prospectus for shares sold by existing holders at a seasoned company; hold 20 or 40 "
+           "days. Reason: buyout sponsors and founders pick their moment to sell, and pure secondary sales are followed "
+           "by weak returns (Clarke, Dunbar and Kahle 2004). Different from the failed registration and follow-on "
+           "tests (those were new shares sold by the company). Needs a margin account.",
+           -1, {"hold": [20, 40], "stop": [None]},
+           s_holder_selldown, (), borrow={"main": 0.03, "small": 0.10}, added="2026-12-18"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
