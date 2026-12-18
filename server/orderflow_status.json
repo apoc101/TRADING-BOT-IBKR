@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T14:24:09.602996+00:00",
+ "time": "2026-12-18T14:34:12.705513+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 811.0,
+ "l1_rows_per_min": 3729.2,
  "watching": {
   "AG": [
    "switcher near close"
@@ -70,7 +70,7 @@
   ],
   "CGTL": [
    "gap +25% pm $15.2m",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner HOT_BY_VOLUME #4"
   ],
   "CHMI": [
    "news sec-8k #43939"
@@ -83,14 +83,16 @@
   "CTGO": [
    "switcher near close"
   ],
-  "CUPR": [
-   "scanner TOP_PERC_GAIN #24"
-  ],
   "DBCA": [
    "news merger-acquisition #44498"
   ],
   "DSY": [
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #19"
+  ],
+  "DTST": [
+   "news merger-acquisition #46730",
+   "crawler watchlist #1",
+   "scanner HOT_BY_VOLUME #8"
   ],
   "ELDN": [
    "news 8-K 1.01 #45738",
@@ -106,9 +108,6 @@
   "GBX": [
    "switcher near close"
   ],
-  "GOGO": [
-   "scanner TOP_PERC_LOSE #5"
-  ],
   "GTE": [
    "news merger-acquisition #44539"
   ],
@@ -116,7 +115,7 @@
    "news volatility pause #43642"
   ],
   "HOLO": [
-   "scanner HOT_BY_VOLUME #18"
+   "scanner HOT_BY_VOLUME #22"
   ],
   "IE": [
    "news insider buy #44805",
@@ -133,13 +132,22 @@
    "switcher near close"
   ],
   "KXIN": [
-   "news volatility pause #43347"
+   "news volatility pause #43379"
+  ],
+  "LFS": [
+   "news earnings #46698",
+   "crawler watchlist #13",
+   "scanner TOP_PERC_GAIN #9"
   ],
   "LIS": [
    "news insider buy #46713"
   ],
   "MLKN": [
    "switcher new_low_capitulation_long buy"
+  ],
+  "MOBX": [
+   "gap +15% pm $6.7m",
+   "scanner TOP_PERC_GAIN #7"
   ],
   "NBTX": [
    "news other news #44368",
@@ -156,11 +164,10 @@
   ],
   "PMAX": [
    "news 13D stake #44913",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "PRGS": [
-   "news earnings #43807",
-   "scanner TOP_PERC_LOSE #22"
+   "news earnings #43807"
   ],
   "PWP": [
    "news news #44294",
@@ -175,9 +182,6 @@
   "RDAC": [
    "news 8-K 1.01 #45747",
    "crawler watchlist #2"
-  ],
-  "RNAZ": [
-   "scanner HOT_BY_VOLUME #25"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520"
@@ -207,8 +211,7 @@
   ],
   "TROO": [
    "gap +13% pm $0.3m",
-   "news other news #45446",
-   "scanner TOP_PERC_GAIN #8"
+   "news other news #45446"
   ],
   "WOLF": [
    "news news #44304",
@@ -316,7 +319,7 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 323,
+  "minutes": 333,
   "missing": 0,
   "gaps": []
  },
@@ -335,19 +338,13 @@
   ]
  },
  "rows": {
-  "l1": 255975,
-  "trades": 419115,
-  "quotes": 210551,
-  "depth": 802709,
-  "events": 1042
+  "l1": 279435,
+  "trades": 430920,
+  "quotes": 217469,
+  "depth": 841516,
+  "events": 1094
  },
  "errors": [
-  {
-   "t": 1797598873,
-   "code": 101,
-   "symbol": "YHC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797599773,
    "code": 101,
@@ -401,6 +398,12 @@
    "code": 2152,
    "symbol": "CNEY",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797604276,
+   "code": 101,
+   "symbol": "YHC",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
