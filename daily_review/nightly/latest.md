@@ -215,3 +215,8 @@ Other ideas' trades closed today, by catalyst on the signal day:
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Third near-miss trade closed: reverse_split_short small on CYPH, -7.3% after 5 days with no news. It was +8.3% on day 2, then the market's two-day rally (SPY +3.3% then +1.5%) took it away. The reverse-split short is now 3 closed trades: RC +29.4%, VIVS +0.9% (likely a loss at its real borrow fee) and CYPH -7.3%. That averages +7.7%, which is far too few trades to judge.
+- MEI (deadcat_short) is now -50% on day 5 of 10, after the Hetronic asset-sale news. It's the largest open loss of any near miss.
+- The gap-and-hold longs are working in the rally: JBL +7.2%, WOLF +4.7%. MBX is -1.0% on day 7 of 20.
