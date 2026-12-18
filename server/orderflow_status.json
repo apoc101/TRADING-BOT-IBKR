@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T10:43:36.924113+00:00",
+ "time": "2026-12-18T10:53:39.543440+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -23,11 +23,10 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "TROO",
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 516.0,
+ "l1_rows_per_min": 590.7,
  "watching": {
   "AG": [
    "switcher near close"
@@ -88,13 +87,13 @@
    "switcher near close"
   ],
   "CUPR": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "DBCA": [
    "news merger-acquisition #44498"
   ],
   "DSY": [
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "ELDN": [
    "news 8-K 1.02 #44608",
@@ -116,7 +115,7 @@
    "news merger-acquisition #44539"
   ],
   "HOLO": [
-   "scanner HOT_BY_VOLUME #9"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "IE": [
    "news insider buy #44805",
@@ -137,7 +136,7 @@
   ],
   "LIS": [
    "news mover 25% #43064",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "MASK": [
    "scanner TOP_PERC_LOSE #2"
@@ -159,11 +158,11 @@
    "news merger-acquisition #43971"
   ],
   "PANW": [
-   "news news #42721"
+   "news insider sell #44507"
   ],
   "PMAX": [
    "news 13D stake #44913",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "PRGS": [
    "news earnings #43807",
@@ -181,11 +180,11 @@
   ],
   "RNAZ": [
    "news mover 25% #43175",
-   "scanner HOT_BY_VOLUME #17"
+   "scanner HOT_BY_VOLUME #19"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520",
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #18"
   ],
   "SER": [
    "news other news #44541",
@@ -204,7 +203,7 @@
    "news merger-acquisition #42995"
   ],
   "WOLF": [
-   "news mover 25% #42588",
+   "news news #44304",
    "switcher gap_hold_long buy"
   ],
   "WOR": [
@@ -249,7 +248,7 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 102,
+  "minutes": 112,
   "missing": 0,
   "gaps": []
  },
@@ -268,19 +267,13 @@
   ]
  },
  "rows": {
-  "l1": 78925,
-  "trades": 99527,
-  "quotes": 57010,
-  "depth": 219703,
-  "events": 262
+  "l1": 84908,
+  "trades": 101361,
+  "quotes": 58432,
+  "depth": 223510,
+  "events": 267
  },
  "errors": [
-  {
-   "t": 1797584464,
-   "code": 2152,
-   "symbol": "SER",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797584473,
    "code": 2152,
@@ -333,6 +326,12 @@
    "t": 1797589851,
    "code": 101,
    "symbol": "TROO",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797590768,
+   "code": 101,
+   "symbol": "YHC",
    "msg": "Max number of tickers has been reached"
   }
  ]
