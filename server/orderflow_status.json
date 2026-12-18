@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T11:23:24.746055+00:00",
+ "time": "2026-12-18T11:33:28.028369+00:00",
  "state": "recording",
  "day": "2026-12-18",
  "connected": true,
@@ -26,7 +26,7 @@
   "YHC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 582.8,
+ "l1_rows_per_min": 652.6,
  "watching": {
   "AG": [
    "switcher near close"
@@ -75,7 +75,7 @@
    "news fda #43659"
   ],
   "CGTL": [
-   "scanner TOP_PERC_GAIN #3"
+   "scanner HOT_BY_VOLUME #3"
   ],
   "CHMI": [
    "news merger-acquisition #43017"
@@ -87,7 +87,7 @@
    "switcher near close"
   ],
   "CUPR": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "DBCA": [
    "news merger-acquisition #44498"
@@ -97,7 +97,7 @@
   ],
   "ELDN": [
    "news 8-K 1.01 #45738",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "FXNC": [
    "news merger-acquisition #43972"
@@ -112,7 +112,7 @@
    "news merger-acquisition #44539"
   ],
   "HOLO": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner HOT_BY_VOLUME #11"
   ],
   "IE": [
    "news insider buy #44805",
@@ -130,7 +130,7 @@
   ],
   "KXIN": [
    "news volatility pause #43347",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "LIS": [
    "news mover 25% #43064"
@@ -163,7 +163,7 @@
   ],
   "PRGS": [
    "news earnings #43807",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "PWP": [
    "news news #44294",
@@ -177,15 +177,19 @@
   ],
   "RNAZ": [
    "news mover 25% #43175",
-   "scanner HOT_BY_VOLUME #21"
+   "scanner HOT_BY_VOLUME #15"
   ],
   "SDOT": [
    "news 8-K 8.01 #44520",
-   "scanner HOT_BY_VOLUME #20"
+   "scanner HOT_BY_VOLUME #18"
   ],
   "SER": [
    "news other news #44541",
    "scanner HOT_BY_VOLUME #2"
+  ],
+  "SNTI": [
+   "news mover 25% #43577",
+   "scanner TOP_PERC_LOSE #4"
   ],
   "SOBO": [
    "news merger-acquisition #44176"
@@ -198,10 +202,7 @@
   ],
   "TROO": [
    "news partnership #43071",
-   "scanner TOP_PERC_GAIN #22"
-  ],
-  "VEL": [
-   "news merger-acquisition #42995"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "WOLF": [
    "news news #44304",
@@ -249,7 +250,7 @@
  ],
  "quiet": {
   "since": "2026-12-18T09:00:41+00:00",
-  "minutes": 142,
+  "minutes": 152,
   "missing": 0,
   "gaps": []
  },
@@ -268,19 +269,13 @@
   ]
  },
  "rows": {
-  "l1": 103702,
-  "trades": 121137,
-  "quotes": 70184,
-  "depth": 268972,
-  "events": 319
+  "l1": 109285,
+  "trades": 124675,
+  "quotes": 72187,
+  "depth": 276730,
+  "events": 331
  },
  "errors": [
-  {
-   "t": 1797585675,
-   "code": 2152,
-   "symbol": "CGTL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; NYSENAT; EARLY; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: TXSE; CHX; IBEOS; "
-  },
   {
    "t": 1797586251,
    "code": 101,
@@ -331,6 +326,12 @@
   },
   {
    "t": 1797592569,
+   "code": 101,
+   "symbol": "YHC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797593470,
    "code": 101,
    "symbol": "YHC",
    "msg": "Max number of tickers has been reached"
