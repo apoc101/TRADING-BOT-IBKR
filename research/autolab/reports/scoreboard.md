@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 539 ideas and about 30,498 settings tested (377 ideas / 2893 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 543 ideas and about 30,508 settings tested (381 ideas / 2903 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -381,3 +381,7 @@ Project-wide count: 539 ideas and about 30,498 settings tested (377 ideas / 2893
 | tax_momentum_long | small | FAIL | 1690 | +1.68% | -0.08% | 0.07 | +0.20% | could be luck (deflated Sharpe) |
 | deferred_revenue_growth_long | main | FAIL | 440 | +1.13% | +1.17% | 0.00 | -0.19% | not steady across years |
 | deferred_revenue_growth_long | small | FAIL | 755 | +1.99% | +1.14% | 0.00 | -0.17% | not steady across years |
+| order_book_growth_long | main | FAIL | 1130 | +0.82% | +0.99% | 0.00 | -0.00% | not steady across years |
+| order_book_growth_long | small | FAIL | 832 | +0.41% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
+| accounts_event_long_book | main | FAIL | 3545 | +2.52% | +1.51% | 0.04 | +0.22% | could be luck (deflated Sharpe) |
+| accounts_event_long_book | small | FAIL | 2533 | +1.42% | +0.04% | 0.03 | -0.09% | not steady across years |
