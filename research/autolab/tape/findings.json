@@ -5,7 +5,7 @@
    "id": "T001",
    "title": "A burst of very fast trading is usually followed by a dip over the next 5-15 minutes",
    "status": "failed",
-   "effect": "5-min rank corr -0.05 (t -2.6), 15-min -0.07 (t -2.5) on 80 stock-days, same direction on 6 of 7 days",
+   "effect": "5-min rank corr -0.05 (t -2.7), 15-min -0.08 (t -3.0) on 91 stock-days, same direction on 7 of 8 days",
    "source": "live",
    "scope": "l2",
    "note": "Now repeating on most days. Backfill test 17 Dec (121 gap stock-days, Jan-Feb 2025): short after fast tape loses -1.1 to -1.2% a trade after spread + fees; gross move only -0.1 to -0.2%."
@@ -14,7 +14,7 @@
    "id": "T002",
    "title": "When the order book and the trades lean the same way, price tends to follow for 15 minutes",
    "status": "lead",
-   "effect": "+0.25% gross over 5-15 min, -0.96% after the spread (3,683 cases)",
+   "effect": "+0.30% gross over 15 min, -0.87% after the spread (4,272 cases)",
    "source": "live",
    "scope": "l2",
    "note": "Too small to beat the spread on the wide-spread names watched so far."
@@ -50,7 +50,7 @@
    "id": "T006",
    "title": "Lots of big block trades are followed by slightly lower prices",
    "status": "failed",
-   "effect": "15-min rank corr -0.04 (t -2.4) on 59 stock-days, same direction on 6 of 7 days",
+   "effect": "15-min rank corr -0.06 (t -3.4) on 69 stock-days, same direction on 7 of 8 days",
    "source": "live",
    "scope": "l2",
    "note": "Weak; testable on the history backfill. Backfill test 17 Dec: block-print fade short loses -1.10% a trade; gross -0.07%."
@@ -94,7 +94,7 @@
    "id": "T011",
    "title": "Quote imbalance predicts the next minute very reliably, but the move is too small to trade alone",
    "status": "failed",
-   "effect": "rank corr +0.05 (t 13.3 at 1 min, t 9.4 at 5 min) on 632 Level 1 stock-days, same direction on 7 of 7 days",
+   "effect": "rank corr +0.05 (t 14.7 at 1 min, t 10.3 at 5 min) on 712 Level 1 stock-days, same direction on 8 of 8 days",
    "source": "live",
    "scope": "l1",
    "note": "Tested as stand-alone quick trades 16 Dec (thread 'Test quote imbalance quick trades', 2,451 trials, 9-15 Dec): FAIL. The move is 3-10% of the spread; limit orders fill less when the book leans your way. Kept only as an entry-timing aid. Re-test needs raw ticks or 30+ sessions."
@@ -103,7 +103,7 @@
    "id": "T012",
    "title": "After the spread widens, price has tended to bounce back (paid for supplying liquidity)",
    "status": "lead",
-   "effect": "rank corr +0.04 on Level 1 (t 4.5) and +0.07 on Level 2 (t 4.5) over 15 min, same direction on 7 of 7 days",
+   "effect": "rank corr +0.04 on Level 1 (t 4.6) and +0.07 on Level 2 (t 4.9) over 15 min, same direction on 8 of 8 days",
    "source": "live",
    "scope": "l1",
    "note": "Repeats day after day. Paying it needs patient limit orders."
@@ -112,7 +112,7 @@
    "id": "T013",
    "title": "On stocks gapping before the open, early buying pressure fades within minutes",
    "status": "failed",
-   "effect": "15-min rank corr -0.03 (t -2.3), 6 of 7 days; on gap names -0.09 at 5 min (was -0.15)",
+   "effect": "5-min rank corr -0.03 (t -2.0), 5 of 8 days; 15-min flipped positive on 18 Dec; on gap names -0.12 at 5 min",
    "source": "live",
    "scope": "l1",
    "note": "Weaker on 15 Dec. Backfill test 17 Dec: gap-name OFI fade loses -1.14% a trade (305 trades, t -4.5) and the gross move had the opposite sign to the live days."
@@ -139,16 +139,16 @@
    "id": "T015",
    "title": "When the order book agrees with an hourly chart pattern, the pattern tends to fail",
    "status": "lead",
-   "effect": "579 hourly triggers: book agreed -> next hour -0.4%; disagreed -> +1.0%",
+   "effect": "677 hourly triggers: book agreed -> next hour -0.25%; disagreed -> +0.6%",
    "source": "live",
    "scope": "triggers",
-   "note": "Contrarian effect fading as days are added."
+   "note": "Contrarian effect keeps shrinking as days are added (was -0.4% / +1.0% at 579 triggers)."
   },
   {
    "id": "T016",
    "title": "When the deeper order book (5 levels) leans to buyers, price ticks up in the next minute",
    "status": "lead",
-   "effect": "rank corr +0.03 (t 4.4) on 88 Level 2 stock-days, same direction on 7 of 7 days",
+   "effect": "rank corr +0.03 (t 5.2) on 101 Level 2 stock-days, same direction on 8 of 8 days",
    "source": "live",
    "scope": "l2",
    "note": "As a filter on quote-imbalance quick trades it did not help (16 Dec test). Stays a timing lead only."
