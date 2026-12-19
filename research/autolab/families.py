@@ -2644,6 +2644,28 @@ def s_deferred_revenue_growth(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_order_book_growth(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks whose remaining performance obligation (signed
+    customer contracts not yet delivered or billed, disclosed since 2018) grew most over the past year relative to
+    annual revenue, where it is 10%+ of revenue (a growing order book is future revenue already contracted; it is
+    a footnote number that screens and headline results leave out). Growth above 2x revenue is dropped as a deal
+    or a change in what is disclosed."""
+    def f():
+        import refdata
+        rpo = refdata.fact(mkt, "RevenueRemainingPerformanceObligation")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        Y = _year_ago
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            g = (rpo - Y(rpo)) / rev
+            ok = ((rpo > 0) & (Y(rpo) > 0) & (rev > 0) & (rpo >= 0.1 * rev) & (g > 0) & (g < 2)
+                  & ~fin[None, :] & (sec > 0)[None, :])
+        return np.where(ok, g, np.nan).astype("float32")
+    score = _memo(mkt, "order_book_growth", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3445,7 +3467,7 @@ class FundamentalLongBook(Family):
                 out.append(tr)
             df = pd.concat(out, ignore_index=True).drop_duplicates(["entry_date", "sym"])
             return df.sort_values("entry_date").reset_index(drop=True)
-        return _memo(mkt, ("fund_book_pool", tier), build)
+        return _memo(mkt, (getattr(self, "KEY", "fund_book_pool"), tier), build)
 
     def trades(self, mkt, tier, p, lo, hi):
         df = self._pool(mkt, tier)
@@ -3462,6 +3484,17 @@ class FundamentalLongBook(Family):
             rule = Rule(side=1, hold=int(hold), stop=None, target=None, slip=SLIP[tier], borrow=0.0)
             total += random_benchmark(mkt, g, rule, tier_mask(mkt, tier), draws) * len(g); w += len(g)
         return total / w
+
+
+class AccountsEventBook(FundamentalLongBook):
+    """One long-only book of the three filing-day 'accounts are improving' events that came close on 18 Dec: tax
+    expense jump (0.5% of assets, hold 60), sales turning up after 4+ falling quarters (hold 60) and earnings
+    acceleration (1% of price, hold 40). Settings fixed before the run by one rule, the strictest trigger and the
+    longest hold of each part's grid (no grid, no walk-forward choice); one position per stock per day."""
+    KEY = "accounts_event_book_pool"
+    PARTS = (("tax_momentum_long", {"thr": 0.005, "hold": 60, "stop": None}),
+             ("revenue_inflection_long", {"n": 4, "hold": 60, "stop": None}),
+             ("earnings_acceleration_long", {"thr": 0.01, "hold": 40, "stop": None}))
 
 
 class SqueezeShortLive(Family):
@@ -4349,6 +4382,13 @@ FAMILIES = [
            "and current profits understate it. Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_deferred_revenue_growth, ("k",), added="2026-12-18"),
+    Family("order_book_growth_long", "New data (SEC XBRL remaining performance obligation, added 18 Dec). Each month "
+           "buy the 10 or 30 non-financial stocks whose contracted order book grew most over the year relative to "
+           "revenue (order book 10%+ of revenue); hold 20 or 40 days. Reason: signed contracts not yet delivered are "
+           "future revenue, and the number sits in a footnote that screens leave out. Related to the failed deferred "
+           "revenue test but a wider measure (includes work not yet billed). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_order_book_growth, ("k",), added="2026-12-19"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
@@ -4805,6 +4845,14 @@ FAMILIES = [
                         "Reason: the parts lost in different years, so pooled they may fall less. Counted as one "
                         "idea. Long-only.",
                         1, {"hold": [40]}, None, (), added="2026-12-15"),
+    AccountsEventBook("accounts_event_long_book", "Told to James 18 Dec 23:00. One long-only book of the three "
+                      "filing-day 'accounts are improving' events that came close alone: tax expense jump, sales "
+                      "turning up after 4+ falling quarters, earnings acceleration. Fixed settings (strictest "
+                      "trigger and longest hold of each part's grid), one position per stock. Reason: the parts fire "
+                      "on different companies and quarters, so pooled the result may be steadier. Different from the "
+                      "failed fundamental_long_book (monthly rankings); these are dated events. Counted as one idea. "
+                      "Long-only.",
+                      1, {"hold": [60]}, None, (), added="2026-12-19"),
     SqueezeShortLive("squeeze_short_live_rule", "The live paper squeeze short, unchanged (close 3x its 10-day low on "
                      "$5m+, $3+, short after 3 days with no new high, stop just above the peak capped at +50%, cover "
                      "day 10, 100%/yr borrow), re-refereed with 2021 in the test years. Needs a margin account.",
