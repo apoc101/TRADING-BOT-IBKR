@@ -28,7 +28,7 @@ KEEP = ["bar", "symbol", "mid", "ret", "fwd_1", "fwd_5", "fwd_15", "spread_bps",
 L1_KEEP = ["bar", "symbol", "mid", "ret", "fwd_1", "fwd_5", "fwd_15", "spread_bps", "l1_imb", "volume", "l1_updates",
            "n_trades", "trade_vol", "buy_vol", "sell_vol", "trade_imb", "block_share", "speed", "ofi", "ofi_norm",
            "quote_updates"]
-VERSION = "3"   # bump to rewrite every pool file once (columns changed)
+VERSION = "4"   # bump to rewrite every pool file once (columns changed)
 PRE_FREEZE = "pre-freeze"   # days before the hot-slot rule was frozen (11 Dec 2026): the rule changed on 9 Dec
 
 
@@ -64,6 +64,29 @@ def selection(day_dir: Path) -> tuple[str, pd.DataFrame]:
     return label, pd.DataFrame(rows, columns=cols)
 
 
+PRE_LIQUID = "pre-liquid"   # days before places were reserved for liquid in-play names (first session 21 Dec 2026)
+
+
+def watch_selection(day_dir: Path) -> tuple[str, set[str]]:
+    """(watchlist rule label of the day, names that held a reserved liquid in-play place at any time that day)."""
+    import json
+    from tradebot.orderflow import features as F
+    try:
+        ev = F.load(day_dir, "events")
+    except Exception:
+        return PRE_LIQUID, set()
+    if not len(ev):
+        return PRE_LIQUID, set()
+    sel = ev.loc[ev["kind"] == "watch_selection", "ref"].dropna()
+    names: set[str] = set()
+    for det in ev.loc[ev["kind"] == "watchlist", "detail"]:
+        try:
+            names |= set((json.loads(det) if isinstance(det, str) else {}).get("liquid") or [])
+        except (ValueError, AttributeError):
+            pass
+    return (str(sel.iloc[-1]) if len(sel) else PRE_LIQUID), names
+
+
 def stamp(f: pd.DataFrame, day_dir: Path) -> pd.DataFrame:
     """Add ``sel`` (the frozen hot-slot rule in force that day) and ``hot_slot`` (which slot the name held in that
     minute: catalyst / nonews / flex / flex:halt / flex:switcher / fill, "score" before the freeze; blank when the
@@ -77,6 +100,11 @@ def stamp(f: pd.DataFrame, day_dir: Path) -> pd.DataFrame:
         for sym, a, b, name in iv.itertuples(index=False):
             slot[(f["symbol"] == sym) & (bar + 60_000_000_000 > a) & (bar < b)] = name
     f["hot_slot"] = slot
+    # wl_sel: the watchlist rule of the day; liquid_inplay: the name held one of the places reserved for liquid
+    # in-play names ($20+, $100m+ a day, with a catalyst), so research can judge that group on its own
+    wl_label, liquid = watch_selection(day_dir)
+    f["wl_sel"] = wl_label
+    f["liquid_inplay"] = f["symbol"].isin(liquid)
     return f
 
 

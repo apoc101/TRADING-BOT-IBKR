@@ -196,7 +196,8 @@ def server_part(root: Path | None, now: datetime) -> dict | None:
     try:
         st = json.loads((root / "status.json").read_text())
         out["recorder"] = {k: st.get(k) for k in ("watching", "hot_slots", "hot_log", "quiet", "selection", "line_cap",
-                                                  "line_refused", "l1_rows_per_min", "depth_slots", "depth_venues")}
+                                                  "line_refused", "l1_rows_per_min", "depth_slots", "depth_venues",
+                                                  "watch_selection", "liquid", "liquid_universe")}
     except (OSError, ValueError):
         out["recorder"] = None
     try:
