@@ -2718,6 +2718,85 @@ def s_goodwill_bloat(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def extra_forms(mkt, pattern):
+    """[T, N] bool from our own extra SEC form history (research-data sec/forms_extra.csv.gz, 2015 on; built by
+    research/news_history/fundamentals_backfill.py part `forms`: spin-off registrations, late-filing notices, staff
+    share plans, going-private, new listings, merger proxies, proxy fights). A filing whose form matches `pattern`
+    counts on the session AFTER its filing date. Rows map to tickers by cik through our point-in-time observations
+    (nearest within 2 years), falling back to the ticker stored with the row, as sec_forms does."""
+    def f():
+        import io
+        import refdata
+        x = pd.read_csv(io.BytesIO(refdata._rd_file("sec/forms_extra.csv.gz")), compression="gzip", dtype={"ticker": str})
+        x = x[x.form.astype(str).str.fullmatch(pattern)]
+        x = x.assign(date=pd.to_datetime(x.filing_date).astype("datetime64[ns]"),
+                     cik=pd.to_numeric(x.cik, errors="coerce")).dropna(subset=["cik"]).sort_values("date")
+        obs = _cik_ticker_obs()
+        obs = obs.assign(date=obs.date.astype("datetime64[ns]"))
+        m = pd.merge_asof(x, obs.rename(columns={"ticker": "pit"}), on="date", by="cik", direction="nearest",
+                          tolerance=pd.Timedelta(days=730))
+        m["sym"] = m.pit.where(m.pit.notna(), m.ticker)
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        m = m[m.sym.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, m.date.values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        out = np.zeros((mkt.T, mkt.N), bool)
+        out[ti[keep], m.sym[keep].map(col).to_numpy()] = True
+        return out
+    return _memo(mkt, ("extraforms", pattern), f)
+
+
+def _first_in(ev, quiet):
+    """Keep an event only when the stock had none in the `quiet` sessions before it."""
+    cs = np.cumsum(ev, axis=0)
+    prior = np.zeros_like(cs)
+    prior[1:] = cs[:-1]
+    back = np.zeros_like(cs)
+    back[quiet + 1:] = cs[:-(quiet + 1)]
+    return ev & ((prior - back) == 0)
+
+
+def s_spinoff_child(mkt, tier, lag):
+    """A company that filed a Form 10 share registration (10-12B, how a spin-off's new shares are registered) in the
+    400 sessions before its first trading day, or within 5 after: buy `lag` sessions after that first day (B148.
+    Cusatis, Miles and Woolridge 1993; McConnell and Ovtchinnikov 2004: spun-off companies are sold at first by
+    holders who never chose them, then outperform once that selling is done)."""
+    ev = extra_forms(mkt, r"10-12B(/A)?")
+    first = _first_day(mkt)
+    sig = np.zeros((mkt.T, mkt.N), bool)
+    for n in np.flatnonzero(first < mkt.T):
+        f0 = int(first[n])
+        if ev[max(0, f0 - 400):f0 + 6, n].any() and f0 + lag < mkt.T:
+            sig[f0 + lag, n] = True
+    return sig & tier_mask(mkt, tier)
+
+
+def s_late_notice(mkt, tier):
+    """A notice that the annual or quarterly report will be late (NT 10-K or NT 10-Q), the first in 250 sessions,
+    known the session after filing: short the next open (B149. Bartov, DeFond and Konchitchki 2017: late-filing
+    notices are followed by weeks of weak returns, more so when the reason is an accounting problem)."""
+    return _first_in(extra_forms(mkt, r"NT 10-[KQ]"), 250) & tier_mask(mkt, tier)
+
+
+def s_proxy_fight(mkt, tier):
+    """The first contested-proxy filing in 250 sessions (DEFC14A, PREC14A or DFAN14A: a shareholder asks holders to
+    vote against the board), known the session after filing: buy the next open (B150. Mulherin and Poulsen 1998;
+    Fos 2017: proxy contests lift value through the changes they force, and part of the gain comes after the
+    first filing)."""
+    return _first_in(extra_forms(mkt, r"DEFC14A|PREC14A|DFAN14A"), 250) & tier_mask(mkt, tier)
+
+
+def s_s8_young_listing(mkt, tier):
+    """Same rule as the untestable s8_young_short of 10 Dec, now with a form history that holds S-8s: a Form S-8
+    at a company that started trading 20-250 sessions ago, known the session after filing: short the next open
+    (B151)."""
+    ev = extra_forms(mkt, r"S-8")
+    first = _first_day(mkt)
+    age = np.arange(mkt.T)[:, None] - first[None, :]
+    return ev & (age >= 20) & (age <= 250) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
