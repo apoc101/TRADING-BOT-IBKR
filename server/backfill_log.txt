@@ -2,14 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-18T14:22:14+00:00 vps-23119a33 python[278385]: 2026-12-18 14:22:14,075 INFO 2025-03-24|MLGO: trades empty (0) quotes empty (0), 2381 requests so far
-2026-12-18T14:22:38+00:00 vps-23119a33 python[278385]: 2026-12-18 14:22:38,191 INFO 2025-03-24|XHLD: trades empty (0) quotes empty (0), 2383 requests so far
-2026-12-18T14:23:02+00:00 vps-23119a33 python[278385]: 2026-12-18 14:23:02,284 INFO 2025-03-25|MYSE: trades empty (0) quotes empty (0), 2385 requests so far
-2026-12-18T14:23:02+00:00 vps-23119a33 python[278385]: 2026-12-18 14:23:02,384 ERROR Error 200, reqId 2771: No security definition has been found for the request, contract: Stock(symbol='DM', exchange='SMART', currency='USD')
-2026-12-18T14:23:02+00:00 vps-23119a33 python[278385]: 2026-12-18 14:23:02,384 WARNING Unknown contract: Stock(symbol='DM', exchange='SMART', currency='USD')
-2026-12-18T14:23:02+00:00 vps-23119a33 python[278385]: 2026-12-18 14:23:02,387 INFO 2025-03-25|DM: trades unknown (None) quotes unknown (None), 2385 requests so far
-2026-12-18T14:23:40+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: start operation timed out. Terminating.
-2026-12-18T14:23:40+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
 2026-12-18T14:23:40+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'timeout'.
 2026-12-18T14:23:40+00:00 vps-23119a33 systemd[1]: Failed to start tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
 2026-12-18T14:23:40+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Consumed 35.789s CPU time, 167.6M memory peak, 0B memory swap peak.
@@ -82,3 +74,11 @@ ActiveState=activating
 2026-12-19T05:09:42+00:00 vps-23119a33 python[324048]: 2026-12-19 05:09:42,029 ERROR Error 162, reqId 120: Historical Market Data Service error message:API historical data query cancelled: 120
 2026-12-19T05:10:42+00:00 vps-23119a33 python[324048]: 2026-12-19 05:10:42,116 WARNING reqHistoricalData: Timeout for Stock(conId=764682, symbol='BRN', exchange='SMART', primaryExchange='AMEX', currency='USD', localSymbol='BRN', tradingClass='BRN')
 2026-12-19T05:10:42+00:00 vps-23119a33 python[324048]: 2026-12-19 05:10:42,119 ERROR Error 162, reqId 121: Historical Market Data Service error message:API historical data query cancelled: 121
+2026-12-19T05:11:42+00:00 vps-23119a33 python[324048]: 2026-12-19 05:11:42,858 WARNING reqHistoricalData: Timeout for Stock(conId=6607613, symbol='BRO', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BRO', tradingClass='BRO')
+2026-12-19T05:11:42+00:00 vps-23119a33 python[324048]: 2026-12-19 05:11:42,860 ERROR Error 162, reqId 123: Historical Market Data Service error message:API historical data query cancelled: 123
+2026-12-19T05:12:42+00:00 vps-23119a33 python[324048]: 2026-12-19 05:12:42,911 WARNING reqHistoricalData: Timeout for Stock(conId=6607613, symbol='BRO', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BRO', tradingClass='BRO')
+2026-12-19T05:12:42+00:00 vps-23119a33 python[324048]: 2026-12-19 05:12:42,914 ERROR Error 162, reqId 124: Historical Market Data Service error message:API historical data query cancelled: 124
+2026-12-19T05:13:55+00:00 vps-23119a33 python[324048]: 2026-12-19 05:13:55,588 WARNING reqHistoricalData: Timeout for Stock(conId=513880596, symbol='BROS', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BROS', tradingClass='BROS')
+2026-12-19T05:13:55+00:00 vps-23119a33 python[324048]: 2026-12-19 05:13:55,600 ERROR Error 162, reqId 127: Historical Market Data Service error message:API historical data query cancelled: 127
+2026-12-19T05:18:33+00:00 vps-23119a33 python[324048]: 2026-12-19 05:18:33,300 INFO Warning 2157, reqId -1: Sec-def data farm connection is broken:secdefeu
+2026-12-19T05:18:33+00:00 vps-23119a33 python[324048]: 2026-12-19 05:18:33,984 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
