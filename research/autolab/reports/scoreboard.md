@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 549 ideas and about 30,530 settings tested (387 ideas / 2925 settings by this loop, 94 / 911 by other threads' studies).
+Project-wide count: 551 ideas and about 30,566 settings tested (389 ideas / 2961 settings by this loop, 94 / 911 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -391,3 +391,5 @@ Project-wide count: 549 ideas and about 30,530 settings tested (387 ideas / 2925
 | goodwill_bloat_short | small | FAIL | 444 | -0.74% | - | nan | -0.25% | pass mark (+0.5%/trade net) |
 | offering_gapdown_short | main | FAIL | 205 | +2.24% | -0.48% | 0.04 | +0.34% | too few out-of-sample trades |
 | offering_gapdown_short | small | FAIL | 220 | +1.11% | -1.15% | 0.04 | +0.23% | too few out-of-sample trades |
+| gap_hold_follow_long | main | FAIL | 93 | +4.68% | +0.91% | 0.01 | +0.50% | too few out-of-sample trades |
+| gap_hold_follow_long | small | FAIL | 198 | +0.40% | - | nan | +0.10% | pass mark (+0.5%/trade net) |
