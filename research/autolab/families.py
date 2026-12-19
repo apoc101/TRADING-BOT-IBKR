@@ -2797,6 +2797,24 @@ def s_s8_young_listing(mkt, tier):
     return ev & (age >= 20) & (age <= 250) & tier_mask(mkt, tier)
 
 
+def s_offering_gapdown(mkt, tier):
+    """A priced share offering (424B4 or 424B5 prospectus, known the session after filing) or an unregistered share
+    sale (8-K item 3.02, known by that day's close) where the stock closed 10%+ down on the day it became known or
+    the session before (the pricing day), at a stock that had traded 120+ sessions: short the next open (B152, weekly
+    pattern study W2026-12-11-1: new supply and discounted holders sell into bounces, so the gap down continues)."""
+    c = mkt.c
+    ret = day_ret(mkt)
+    prev = np.full_like(ret, np.nan)
+    prev[1:] = ret[:-1]
+    with np.errstate(invalid="ignore"):
+        fell_two = (np.fmin(ret, prev) <= -0.10)
+        fell_one = ret <= -0.10
+    ev = (sec_forms(mkt, r"424B[45]") & fell_two) | (filings_8k(mkt, r"3\.02") & fell_one)
+    traded = np.zeros_like(ev)
+    traded[120:] = np.isfinite(c[:-120])
+    return ev & traded & (c >= 5) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4534,6 +4552,13 @@ FAMILIES = [
            "failed impairment test (that waited for the write-down filing). Needs a margin account.",
            -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_goodwill_bloat, ("k",), added="2026-12-19"),
+    Family("offering_gapdown_short", "B152, weekly pattern study W2026-12-11-1. Short the next open after a priced "
+           "share offering (424B4/424B5) or unregistered share sale (8-K 3.02) on which the stock closed 10%+ down, "
+           "$5+; hold 1, 3 or 5 days. Reason: new supply and discounted holders sell into bounces. Different from the "
+           "failed registration-spike short (that needed a run-up first) and dilution short (no price condition). "
+           "Needs a margin account.",
+           -1, {"hold": [1, 3, 5], "stop": [None]},
+           s_offering_gapdown, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-19"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
