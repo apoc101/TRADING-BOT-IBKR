@@ -2815,6 +2815,18 @@ def s_offering_gapdown(mkt, tier):
     return ev & traded & (c >= 5) & tier_mask(mkt, tier)
 
 
+def s_gap_hold_follow(mkt, tier, g):
+    """gap_hold_long's signal, taken only when the follow-through gauge known before the entry day's open (average
+    next-day return of the last 5 sessions' 10%+ movers) is positive (B154, weekly pattern study W2026-12-18-1: big
+    movers keep running in some weeks and reverse in others, and a defended gap should only be bought in the
+    former). One pre-set condition."""
+    ft = follow_through(mkt)
+    nxt = np.r_[ft[1:], np.nan]                       # the gauge for day t+1 uses moves up to day t's close
+    with np.errstate(invalid="ignore"):
+        on = np.nan_to_num(nxt, nan=-1.0) > 0
+    return s_gap_hold(mkt, tier, g) & on[:, None]
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4559,6 +4571,12 @@ FAMILIES = [
            "Needs a margin account.",
            -1, {"hold": [1, 3, 5], "stop": [None]},
            s_offering_gapdown, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-19"),
+    Family("gap_hold_follow_long", "B154, weekly pattern study W2026-12-18-1. gap_hold_long (big gap up that closes "
+           "strong on 3x volume) taken only when the follow-through gauge is positive (last 5 sessions' 10%+ movers "
+           "gained the day after). One pre-set condition, counted as its own idea. Reason: mover continuation flips "
+           "week to week with market breadth. Long-only.",
+           1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
+           s_gap_hold_follow, ("g",), added="2026-12-19"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
