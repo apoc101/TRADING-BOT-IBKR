@@ -229,10 +229,10 @@ Risk-on rebound. SPY +3.5%, QQQ +5.8%, IWM +1.8%, VIXY -13.5%, bonds and gold do
 | W2026-12-04-2 | FDA/trial headline continuation | B052 catalyst_8k_long | gated | FAIL | 0 | n/a |
 | W2026-12-04-3 | Spike-then-raise fade short | B035 spike_raise_short | gated | FAIL (too few) | 0 | n/a |
 | W2026-12-04-4 | Theme-cluster laggard catch-up | B034 theme_laggard_long | gated | FAIL | 0 | n/a |
-| W2026-12-11-1 | Offering gap-down continuation short | not yet in the backlog | gated (SEC 424B / 8-K history exists) | **queued, not picked up after 7 days** | 0 | n/a |
-| W2026-12-11-2 | Small-cap press-release spike fade | not yet in the backlog | forward-only (news tags from Apr 2026) | **queued, not picked up after 7 days** | 0 | n/a |
+| W2026-12-11-1 | Offering gap-down continuation short | B152 offering_gapdown_short | gated | NEAR MISS, fails on trade count only (main +2.24%/205 trades 2021-25, small +1.11%/220; needs 300). On the forward log | 0 | n/a |
+| W2026-12-11-2 | Small-cap press-release spike fade | B153 | forward-only (news tags from Apr 2026) | queued for live tracking; history proxy pr_pump_fade_short (8-K 7.01/8.01) +2.4%/100, too few, on the forward log | 0 | n/a |
 
-Last week's two ideas were not merged into the research loop's backlog (the 4 Dec ideas were merged within a day). I asked the research thread on 19 Dec to merge them on its next round. Under the forward-only rule (30+ closed live trades, +0.5%/trade net with real borrow and half-spread, t >= 2, beats matched random stocks, worst fall <= 25% at 5% stakes), W2026-12-11-2 would need several weeks of live signals before it could be judged.
+Update 19 Dec 17:14: the research loop merged both after a week's delay and tested W2026-12-11-1 straight away. It's the best result from this study so far: +2.24% a trade on large caps, failing only on trade count. The W2026-12-18 ideas join the 10 PM round. Under the forward-only rule (30+ closed live trades, +0.5%/trade net with real borrow and half-spread, t >= 2, beats matched random stocks, worst fall <= 25% at 5% stakes), W2026-12-11-2 would need several weeks of live signals before it could be judged.
 
 ## Sources used
 
