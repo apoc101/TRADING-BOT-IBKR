@@ -1,4 +1,4 @@
-# Weekly pattern study: 2026-12-07 to 2026-12-11
+# Weekly pattern study: 2026-12-14 to 2026-12-18
 
 Records only. Every stock that moved 10%+ in a day ($1+, $1m+ traded that day, no funds, no TJX). 'Next day long net' = buy the next open, sell the next close, after IBKR Tiered fees and 0.15% slippage a side. History columns = the same bucket, all 10%+ up days 2020 to last week. A one-week pattern is a lead for the research loop, not evidence.
 
@@ -6,158 +6,153 @@ _Research-loop per-trade figures quoted here are PROVISIONAL: the shared panel s
 
 ## Market mood
 
-SPY -3.1% | QQQ -2.1% | IWM -4.6% | DIA -3.4% | VIXY +8.8% | TLT +1.6% | GLD -1.8% | IBIT -4.6%
+SPY +3.5% | QQQ +5.8% | IWM +1.8% | DIA +1.3% | VIXY -13.5% | TLT -1.4% | GLD -2.0% | IBIT -1.8%
 
-Breadth: 17% of liquid stocks ($20m+/day) rose on the week. 10%+ movers per day (up/down):
+Breadth: 54% of liquid stocks ($20m+/day) rose on the week. 10%+ movers per day (up/down):
 
 | date | down | up |
 |---|---|---|
-| 2026-12-07 | 92 | 32 |
-| 2026-12-08 | 48 | 41 |
-| 2026-12-09 | 27 | 78 |
-| 2026-12-10 | 86 | 33 |
-| 2026-12-11 | 35 | 56 |
+| 2026-12-14 | 46 | 60 |
+| 2026-12-15 | 43 | 45 |
+| 2026-12-16 | 30 | 72 |
+| 2026-12-17 | 13 | 231 |
+| 2026-12-18 | 32 | 94 |
 
 ## Biggest risers of the week
 
 | Stock | Week | Price | Catalysts this week (tag: headline) |
 |---|---|---|---|
-| FULC | +1121% | $3.89 | Thu +1106% reverse split: Fulcrum Therapeutics Announces 1-for-30 Reverse Stock Split |
-| CNEY | +443% | $2.23 | Thu +595% no news:  |
-| RPGL | +145% | $20.81 | Tue +52% no news: ; Wed +13% no news:  |
-| DTSS | +136% | $1.11 | Wed +105% contract/deal: Datasea Advances U.S. AI Microdrama Expansion Through Partnership with |
-| FAMI | +135% | $0.23 | Wed +494% contract/deal: FARMMI Subsidiary Signs Construction Materials Delivery Cooperation Ag |
-| RAYA | +132% | $1.08 | Tue +76% no news:  |
-| GNLN | +131% | $1.15 | Fri +137% m&a: Greenlane Announces Review of Strategic Alternatives |
-| JZ | +129% | $1.83 | Tue +67% no news: ; Thu +64% no news:  |
-| YSXT | +113% | $2.96 | Thu +530% no news:  |
-| JLHL | +107% | $8.75 | Mon +123% no news:  |
-| IZM | +91% | $1.09 | Tue +28% no news:  |
-| CABO | +84% | $3.95 | Fri +169% filing/other news: CABO filed 8-K |
-| SPWR | +81% | $6.50 | Tue +47% no news: ; Thu +41% offering: SPWR filed 424B3 |
-| MOD | +77% | $253.00 | Mon +33% m&a: Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for; Wed +23% m&a: Modexus Solutions and Samsung Announce Definitive Agreement for Samsun |
-| NTHI | +65% | $3.29 | Tue +15% fda/clinical: Insider Buying and FDA Catalysts Put NeOnc on the Nice List; Thu +24% insider/stake: NTHI CMO CHEN THOMAS C bought 6,000 shares at about $2.47; Fri +14% insider/stake: NTHI CEO, President Heshmatpour Amir F bought 52,000 shares at about $ |
-| ZSQR | +57% | $3.00 | Fri +80% no news:  |
-| NCT | +52% | $7.08 | Mon +19% no news: ; Thu +38% no news:  |
-| SFIX | +52% | $3.45 | Fri +55% earnings: Stitch Fix Announces First Quarter of Fiscal Year 2027 Financial Resul |
-| MYND | +51% | $1.92 | Tue +118% no news:  |
-| GVH | +50% | $1.06 | Fri +51% m&a: Globavend Advances Malaysian Expansion With Two Acquisition Deals and  |
+| WIMI | +497% | $2.62 | Thu +474% no news: ; Fri +14% ai/tech theme: WiMi Hologram Cloud Announces Development of Quantum i Theory |
+| JUNS | +251% | $3.20 | Fri +220% offering: JUNS up 47% in an hour on 4.5M shares (338% of shares out), after its  |
+| YAAS | +173% | $4.51 | Mon +44% filing/other news: YAAS filed 6-K; Tue +65% no news: ; Thu +19% no news:  |
+| SKIL | +167% | $4.75 | Wed +105% no news: ; Thu +45% no news:  |
+| PPCB | +130% | $4.47 | Tue +96% no news: ; Thu +21% no news:  |
+| BGLC | +107% | $1.14 | Fri +97% no news:  |
+| FBYD | +100% | $7.53 | Mon +15% filing/other news: Falcon's Beyond Global, Inc. Scheduled for Forward Stock Split; Wed +43% no news: ; Thu +13% filing/other news: Falcon's Beyond Global, Inc. Announces Stock Distribution; Fri +13% no news:  |
+| TMCR | +99% | $2.68 | Wed +48% filing/other news: The Metals Royalty Company Congratulates TMC on NOAA Certification of ; Thu +36% filing/other news: TMCR filed 6-K |
+| RPGL | +96% | $40.74 | Mon +99% no news:  |
+| SPWH | +84% | $2.58 | Tue +93% m&a: Sportsman's Warehouse to be Acquired by Great American Outdoors Group |
+| EUDA | +81% | $3.91 | Thu +40% no news: ; Fri +69% no news:  |
+| ARAY | +75% | $6.59 | Fri +12% earnings: Accuray Incorporated Reports Q4 2026 Earnings |
+| FEAM | +74% | $3.89 | Mon +12% no news: ; Thu +28% no news: ; Fri +26% filing/other news: FEAM filed 8-K/A |
+| ALAR | +72% | $1.21 | Wed +25% no news:  |
+| TKLF | +71% | $2.20 | Fri +52% earnings: Tokyo Lifestyle Co., Ltd. Reports First Six Months of Fiscal Year 2027 |
+| WOLF | +70% | $30.40 | Tue +13% no news: ; Thu +37% offering: WOLF 8-K Item 3.02: Unregistered Sales of Equity Securities |
+| NWCL | +70% | $3.55 | Fri +61% offering: NWCL filed 424B3 |
+| XHLD | +69% | $1.76 | Wed +20% insider/stake: XHLD CEO Torres Virgilio Davincy bought 19,528 shares at about $1.06 |
+| JLHL | +64% | $14.37 | Mon +11% no news: ; Fri +32% no news:  |
+| OCC | +63% | $12.62 | Wed +12% filing/other news: OPTICAL CABLE CORPORATION SCHEDULES CONFERENCE CALL TO DISCUSS FOURTH ; Thu +60% earnings: OPTICAL CABLE CORPORATION REPORTS FOURTH QUARTER AND FISCAL YEAR 2026  |
 
 ## Up-movers by catalyst type
 
 | tag | movers | avg day move | closed near high | next day long net (o2c) | next day close-to-close | n with next day | up by Fri |
 |---|---|---|---|---|---|---|---|
-| no news | 138 | +34.6% | +71.0% | -4.4% | -5.7% | 102 | +23.2% |
-| filing/other news | 22 | +34.0% | +68.2% | -8.2% | -9.7% | 16 | +18.2% |
-| earnings | 16 | +21.9% | +56.2% | -2.7% | -3.9% | 15 | +18.8% |
-| contract/deal | 14 | +65.7% | +50.0% | -7.6% | -15.9% | 13 | +0.0% |
-| m&a | 11 | +37.5% | +18.2% | -0.2% | +0.7% | 9 | +36.4% |
-| analyst | 9 | +23.3% | +88.9% | -7.0% | -7.5% | 6 | +11.1% |
-| insider/stake | 8 | +15.5% | +50.0% | +2.5% | +2.7% | 5 | +25.0% |
-| fda/clinical | 7 | +25.8% | +71.4% | -3.2% | -1.9% | 6 | +28.6% |
-| offering | 5 | +21.7% | +60.0% | +1.9% | +1.3% | 4 | +40.0% |
-| ai/tech theme | 3 | +36.3% | +33.3% | -5.0% | +1.9% | 2 | +0.0% |
-| legal | 3 | +15.0% | +100.0% | +8.7% | +10.2% | 2 | +66.7% |
-| reverse split | 3 | +383.7% | +33.3% | -6.2% | -9.6% | 3 | +33.3% |
-| guidance | 1 | +10.7% | +0.0% | -11.1% | -12.9% | 1 | +0.0% |
+| no news | 319 | +20.0% | +79.6% | +1.3% | +0.9% | 257 | +47.0% |
+| filing/other news | 56 | +23.2% | +78.6% | +3.3% | +3.9% | 46 | +44.6% |
+| insider/stake | 19 | +16.3% | +68.4% | +0.5% | +0.9% | 18 | +57.9% |
+| ai/tech theme | 18 | +17.9% | +61.1% | -0.3% | -0.1% | 15 | +55.6% |
+| contract/deal | 17 | +21.8% | +64.7% | -7.0% | -9.0% | 14 | +41.2% |
+| analyst | 15 | +13.6% | +86.7% | +2.9% | +4.6% | 11 | +53.3% |
+| earnings | 14 | +27.5% | +50.0% | +5.6% | +3.7% | 11 | +64.3% |
+| offering | 12 | +39.4% | +75.0% | -1.7% | -2.1% | 8 | +25.0% |
+| m&a | 10 | +27.5% | +60.0% | -0.6% | -1.2% | 9 | +40.0% |
+| fda/clinical | 10 | +21.4% | +70.0% | -1.4% | -0.4% | 10 | +70.0% |
+| legal | 5 | +14.6% | +100.0% | +6.9% | +5.3% | 3 | +60.0% |
+| crypto/treasury | 2 | +13.0% | +50.0% | +6.7% | +4.7% | 2 | +100.0% |
+| buyback/dividend | 2 | +45.4% | +50.0% | -18.0% | -22.9% | 1 | +0.0% |
+| guidance | 2 | +12.1% | +100.0% | +2.6% | +3.2% | 2 | +100.0% |
+| listing/compliance | 1 | +59.0% | +100.0% | -5.8% | +0.0% | 1 | +0.0% |
 
 ## Up-movers by after-hours + pre-market volume (vs normal daily volume)
 
 | ext_b | movers | avg day move | closed near high | next day long net (o2c) | next day close-to-close | n with next day | up by Fri | history next day long net | history n |
 |---|---|---|---|---|---|---|---|---|---|
-| no data | 169 | +47.3% | +63.9% | -5.2% | -7.0% | 129 | +20.1% | -0.9% | 52036 |
-| 5-20% | 40 | +13.1% | +70.0% | -2.7% | -3.3% | 28 | +25.0% | -0.7% | 19006 |
-| 20-50% | 13 | +15.3% | +53.8% | -2.5% | -3.5% | 12 | +23.1% | -0.7% | 9746 |
-| <5% | 11 | +16.2% | +90.9% | -2.3% | -3.5% | 9 | +18.2% | -0.7% | 5141 |
-| 50%+ | 7 | +34.3% | +42.9% | +1.7% | +3.0% | 6 | +57.1% | -0.4% | 3812 |
+| no data | 329 | +24.3% | +72.6% | +1.0% | +0.2% | 235 | +37.7% | -0.9% | 52007 |
+| 5-20% | 94 | +14.5% | +88.3% | +2.3% | +2.6% | 94 | +68.1% | -0.7% | 19031 |
+| 20-50% | 57 | +14.3% | +84.2% | +0.4% | +1.0% | 57 | +64.9% | -0.7% | 9760 |
+| 50%+ | 20 | +15.8% | +65.0% | -1.3% | -0.1% | 20 | +70.0% | -0.4% | 3819 |
+| <5% | 2 | +11.9% | +100.0% | +8.8% | +14.3% | 2 | +100.0% | -0.7% | 5124 |
 
 ## Up-movers by relative volume
 
 | rvol_b | movers | avg day move | closed near high | next day long net (o2c) | next day close-to-close | n with next day | up by Fri | history next day long net | history n |
 |---|---|---|---|---|---|---|---|---|---|
-| <2x | 80 | +14.0% | +81.2% | -4.5% | -5.5% | 70 | +18.8% | -0.7% | 33293 |
-| 2-5x | 66 | +35.3% | +69.7% | -1.0% | -1.1% | 50 | +25.8% | -0.9% | 30058 |
-| 20x+ | 49 | +83.5% | +40.8% | -8.4% | -14.0% | 36 | +18.4% | -0.8% | 9705 |
-| 5-20x | 44 | +24.7% | +56.8% | -2.4% | -2.4% | 27 | +27.3% | -1.1% | 15806 |
-| n/a | 1 | +513.2% | +0.0% | -44.9% | -42.3% | 1 | +0.0% | -0.8% | 879 |
+| <2x | 264 | +14.0% | +87.9% | +2.1% | +2.3% | 224 | +58.3% | -0.7% | 33287 |
+| 2-5x | 139 | +17.2% | +81.3% | -0.9% | -0.8% | 110 | +41.7% | -0.9% | 30084 |
+| 5-20x | 53 | +26.0% | +50.9% | -0.6% | +0.7% | 39 | +39.6% | -1.1% | 15807 |
+| 20x+ | 46 | +66.6% | +28.3% | +3.4% | -2.4% | 35 | +17.4% | -0.8% | 9691 |
 
 ## Up-movers by shape (gap vs intraday)
 
 | shape | movers | avg day move | closed near high | next day long net (o2c) | next day close-to-close | n with next day | up by Fri | history next day long net | history n |
 |---|---|---|---|---|---|---|---|---|---|
-| intraday run | 168 | +26.9% | +77.4% | -3.8% | -5.4% | 130 | +22.0% | -0.8% | 58378 |
-| gap & go | 55 | +54.6% | +45.5% | -7.0% | -6.3% | 40 | +20.0% | -0.8% | 26079 |
-| gap & fade | 17 | +95.2% | +5.9% | -0.2% | -6.9% | 14 | +29.4% | -0.9% | 5284 |
+| intraday run | 350 | +16.7% | +84.6% | +0.6% | +0.3% | 269 | +44.3% | -0.9% | 58380 |
+| gap & go | 138 | +28.9% | +64.5% | +2.7% | +3.0% | 128 | +60.1% | -0.8% | 26075 |
+| gap & fade | 14 | +50.3% | +0.0% | -3.0% | -8.4% | 11 | +21.4% | -1.0% | 5286 |
 
 ## Up-movers by size (SEC shares x price)
 
 | size | movers | avg day move | closed near high | next day long net (o2c) | next day close-to-close | n with next day | up by Fri |
 |---|---|---|---|---|---|---|---|
-| <$300m | 119 | +51.6% | +62.2% | -4.9% | -7.9% | 90 | +16.0% |
-| $1bn+ | 58 | +30.1% | +69.0% | -3.9% | -3.7% | 47 | +34.5% |
-| $300m-1bn | 45 | +20.2% | +62.2% | -2.8% | -3.0% | 33 | +22.2% |
-| unknown (<$20m/day) | 12 | +20.0% | +83.3% | -7.2% | -7.9% | 9 | +33.3% |
-| unknown ($20m+/day) | 6 | +17.5% | +66.7% | +1.0% | +0.3% | 5 | +0.0% |
+| <$300m | 194 | +28.0% | +66.0% | +1.2% | +0.4% | 154 | +40.7% |
+| $1bn+ | 142 | +15.8% | +86.6% | +1.7% | +2.5% | 124 | +62.7% |
+| $300m-1bn | 120 | +17.6% | +81.7% | +0.1% | -0.1% | 94 | +45.0% |
+| unknown (<$20m/day) | 30 | +16.3% | +80.0% | +0.1% | -0.9% | 24 | +36.7% |
+| unknown ($20m+/day) | 16 | +15.5% | +75.0% | +3.9% | +3.2% | 12 | +50.0% |
 
 ## Down-movers by catalyst type
 
 | tag | movers | avg day move | closed near high | next day long net (o2c) | next day close-to-close | n with next day | up by Fri |
 |---|---|---|---|---|---|---|---|
-| no news | 177 | -14.6% | +0.0% | -0.4% | +0.2% | 152 | +39.5% |
-| filing/other news | 29 | -23.6% | +3.4% | -7.8% | -3.6% | 26 | +31.0% |
-| earnings | 20 | -21.5% | +5.0% | -2.4% | -0.9% | 17 | +40.0% |
-| offering | 10 | -23.1% | +10.0% | -11.7% | -9.9% | 9 | +20.0% |
-| analyst | 10 | -14.5% | +0.0% | -4.7% | -10.7% | 9 | +50.0% |
-| fda/clinical | 9 | -32.8% | +0.0% | -2.4% | -0.8% | 9 | +22.2% |
-| contract/deal | 9 | -13.1% | +0.0% | -0.2% | +0.5% | 8 | +44.4% |
-| m&a | 6 | -20.7% | +0.0% | -5.0% | -6.6% | 5 | +0.0% |
-| guidance | 5 | -11.7% | +0.0% | -1.4% | -0.9% | 5 | +20.0% |
-| ai/tech theme | 4 | -11.8% | +0.0% | +0.9% | +1.8% | 4 | +75.0% |
-| legal | 4 | -13.1% | +0.0% | -4.5% | -4.4% | 4 | +0.0% |
-| insider/stake | 2 | -30.5% | +0.0% | +2.3% | +2.3% | 2 | +50.0% |
-| reverse split | 2 | -11.9% | +0.0% | +0.7% | -13.1% | 2 | +50.0% |
-| crypto/treasury | 1 | -12.4% | +0.0% | -4.2% | -3.2% | 1 | +0.0% |
+| no news | 98 | -15.7% | +2.0% | -3.0% | -3.5% | 77 | +46.9% |
+| filing/other news | 13 | -17.5% | +0.0% | +0.7% | +3.3% | 9 | +53.8% |
+| fda/clinical | 11 | -20.5% | +0.0% | +0.5% | +3.1% | 9 | +45.5% |
+| offering | 11 | -20.3% | +18.2% | -1.8% | -2.6% | 10 | +45.5% |
+| contract/deal | 8 | -21.6% | +0.0% | -4.6% | -7.4% | 8 | +50.0% |
+| earnings | 7 | -15.7% | +0.0% | -20.1% | -19.6% | 6 | +42.9% |
+| m&a | 6 | -12.7% | +0.0% | +6.4% | +7.0% | 4 | +50.0% |
+| analyst | 4 | -11.1% | +0.0% | -4.5% | -3.1% | 4 | +100.0% |
+| ai/tech theme | 3 | -15.5% | +0.0% | +6.6% | +7.0% | 3 | +66.7% |
+| legal | 1 | -13.1% | +0.0% | n/a | n/a | 0 | n/a |
+| listing/compliance | 1 | -16.0% | +100.0% | -18.3% | -25.6% | 1 | +0.0% |
+| reverse split | 1 | -19.0% | +0.0% | -10.0% | -11.9% | 1 | +100.0% |
 
 ## Crawler coverage and speed
 
-Crawler feed stored for: 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12. On those days 240 up-movers; crawler had real news (not just a price alert) for 101 (42%).
+Crawler feed stored for: 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18. On those days 502 up-movers; crawler had real news (not just a price alert) for 183 (36%).
 
-When the crawler had news on a mover, its median first sighting was 135 minutes before the price first traded 5% up (100 cases); 66% were before the move, 65% were 15+ minutes before.
-
-Movers with news elsewhere (Alpaca) that the crawler did not have:
-
-| Day | Stock | Move | Tag | Headline |
-|---|---|---|---|---|
-| 2026-12-07 | FUBO | +12% | analyst | Needham Maintains Buy Rating on FuboTV, Adjusts Price Target |
+When the crawler had news on a mover, its median first sighting was 500 minutes before the price first traded 5% up (183 cases); 72% were before the move, 71% were 15+ minutes before.
 
 ## Data coverage
 
-Extended-hours volume known for 30% of up-movers (the extended-hours panel covers ~4,500 liquid stocks). SEC share count known for 92%. 57% of up-movers had no headline in the crawler or Alpaca news. Units, warrants, rights, preferreds and funds are excluded.
+Extended-hours volume known for 34% of up-movers (the extended-hours panel covers ~4,500 liquid stocks). SEC share count known for 91%. 64% of up-movers had no headline in the crawler or Alpaca news. Units, warrants, rights, preferreds and funds are excluded.
 
 ## Theme words (far more common in up-movers' headlines than in all news)
 
-accelerating (3), resumes (24), flight (5), halt (24), bringing (3), momentum (3), after (30), biotherapeutics (3), strong (4), gone (16), shortable (16), modification (5), topline (3), condition (14), split (5)
+machines (4), lost (5), rosenblatt (3), bloom (3), growing (3), seeks (3), risks (3), initiate (3), relationship (4), hardware (3), crypto (3), basin (3), compute (4), treasury (4), earths (3)
 
 ## The same catalyst types in the news tracker (all stored history)
 
-From the pipeline's news tracker, as of 2026-12-11, 197222 events since 2026-04-29. Mean move in excess of SPY. Use it to judge whether this week's catalyst results are normal for the type.
+From the pipeline's news tracker, as of 2026-12-18, 205367 events since 2026-04-29. Mean move in excess of SPY. Use it to judge whether this week's catalyst results are normal for the type.
 
 | news type | events | day move vs SPY % | next day vs SPY % | 5 days vs SPY % | next day up share |
 |---|---|---|---|---|---|
-| filing/other news | 77100 | -0.058 | -0.082 | -0.556 | 0.477 |
-| earnings | 25281 | -0.111 | -0.1 | -0.637 | 0.479 |
-| contract/deal | 20210 | 0.084 | -0.15 | -0.678 | 0.467 |
-| m&a | 8450 | 0.008 | -0.252 | -1.053 | 0.471 |
-| analyst up | 8188 | 0.656 | -0.057 | -0.237 | 0.477 |
-| ai/tech theme | 7331 | -0.068 | -0.173 | -0.991 | 0.463 |
-| fda/clinical | 5656 | -0.285 | -0.25 | -0.981 | 0.454 |
-| guidance up | 5579 | 0.386 | -0.075 | -0.197 | 0.475 |
-| offering | 3976 | -1.382 | -0.609 | -1.708 | 0.456 |
-| legal | 3770 | -0.208 | 0.038 | -0.08 | 0.484 |
-| analyst down | 3575 | -0.816 | -0.055 | 0.052 | 0.476 |
-| insider/stake | 2426 | 0.381 | -0.174 | -1.084 | 0.445 |
-| reverse split | 1755 | -1.379 | -0.804 | -3.384 | 0.432 |
-| guidance down | 135 | -1.337 | -0.065 | -0.217 | 0.519 |
+| filing/other news | 80688 | -0.074 | -0.1 | -0.6 | 0.473 |
+| earnings | 25523 | -0.105 | -0.109 | -0.641 | 0.477 |
+| contract/deal | 20926 | 0.079 | -0.179 | -0.716 | 0.465 |
+| m&a | 8819 | -0.023 | -0.264 | -1.131 | 0.468 |
+| analyst up | 8529 | 0.659 | -0.063 | -0.233 | 0.475 |
+| ai/tech theme | 7630 | -0.039 | -0.187 | -0.956 | 0.463 |
+| fda/clinical | 5972 | -0.314 | -0.295 | -1.016 | 0.451 |
+| guidance up | 5698 | 0.371 | -0.084 | -0.184 | 0.473 |
+| offering | 4206 | -1.458 | -0.696 | -1.889 | 0.452 |
+| legal | 4083 | -0.188 | 0.052 | -0.115 | 0.48 |
+| buyback/dividend | 3939 | 0.287 | -0.061 | -0.374 | 0.474 |
+| analyst down | 3774 | -0.843 | -0.068 | 0.026 | 0.469 |
+| insider/stake | 2768 | 0.497 | -0.102 | -1.159 | 0.443 |
+| crypto/treasury | 903 | -0.167 | -0.048 | -1.634 | 0.456 |
+| listing/compliance | 512 | -1.705 | -1.095 | -3.59 | 0.405 |
+| guidance down | 140 | -1.342 | -0.083 | -0.172 | 0.515 |
 
 ## Compared with earlier weeks
 
@@ -167,77 +162,78 @@ Next-day long net (buy next open, sell next close) for 10%+ up-movers, by week a
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-04 | -0.0% | 58% | 458 | +1.1% | +0.2% | +6.3% | +4.1% | +3.2% | -1.0% | +3.7% | 73% |
 | 2026-12-11 | -3.1% | 17% | 240 | -4.3% | -4.4% | -3.2% | -7.6% | -2.7% | +1.9% | +1.7% | 57% |
+| 2026-12-18 | +3.5% | 54% | 502 | +1.1% | +1.3% | -1.4% | -7.0% | +5.6% | -1.7% | -1.3% | 64% |
 
-All 2 weeks pooled, by catalyst (a pattern that repeats across weeks is worth more than one strong week):
+All 3 weeks pooled, by catalyst (a pattern that repeats across weeks is worth more than one strong week):
 
 | tag | trades with next day | next day long net | win rate | weeks positive |
 |---|---|---|---|---|
-| no news | 416 | -0.9% | 45% | 1 of 2 |
-| filing/other news | 49 | +0.6% | 45% | 1 of 2 |
-| contract/deal | 30 | -0.9% | 43% | 1 of 2 |
-| earnings | 24 | -0.5% | 42% | 1 of 2 |
-| analyst | 17 | -2.1% | 41% | 1 of 2 |
-| fda/clinical | 16 | +2.7% | 56% | 1 of 2 |
-| m&a | 12 | +0.2% | 58% | 1 of 2 |
-| ai/tech theme | 10 | +1.7% | 50% | 1 of 2 |
-| offering | 10 | +0.2% | 60% | 1 of 2 |
-| insider/stake | 6 | +1.2% | 50% | 1 of 2 |
-| crypto/treasury | 5 | +10.3% | 100% | 1 of 1 |
+| no news | 673 | -0.1% | 49% | 2 of 3 |
+| filing/other news | 95 | +1.9% | 48% | 2 of 3 |
+| contract/deal | 44 | -2.9% | 45% | 1 of 3 |
+| earnings | 35 | +1.4% | 60% | 2 of 3 |
+| analyst | 28 | -0.2% | 57% | 2 of 3 |
+| fda/clinical | 26 | +1.1% | 50% | 1 of 3 |
+| ai/tech theme | 25 | +0.5% | 56% | 1 of 3 |
+| insider/stake | 24 | +0.7% | 46% | 2 of 3 |
+| m&a | 21 | -0.2% | 43% | 1 of 3 |
+| offering | 18 | -0.7% | 56% | 1 of 3 |
+| crypto/treasury | 7 | +9.3% | 100% | 2 of 2 |
+| legal | 5 | +7.6% | 100% | 2 of 2 |
+| guidance | 4 | -1.0% | 50% | 2 of 3 |
 | reverse split | 3 | -6.2% | 33% | 0 of 1 |
-| legal | 2 | +8.7% | 100% | 1 of 1 |
-| guidance | 2 | -4.6% | 50% | 1 of 2 |
-| buyback/dividend | 1 | -1.1% | 0% | 0 of 1 |
-| listing/compliance | 0 | n/a |  | 0 of 0 |
+| buyback/dividend | 2 | -9.5% | 0% | 0 of 2 |
+| listing/compliance | 1 | -5.8% | 0% | 0 of 1 |
 
 
 ## Bar to beat
 
-About **£13,828** on historical data (movers lab, 11 Dec 2026, re-run with the 1,168 stocks delisted 2022-26 added). The rule is the crash-odds short: £2,000 on 1 Jan 2023 plus £250 a month (£13,750 paid in), 5-day hold, 5% a short, real IBKR borrow where known. Worst fall 44%. The 10-day hold version reaches £19,557 with a 29% worst fall. Per trade the rule still makes about +3.0% (5-day), but squeeze tails hurt the account. The bar was £18,400 on 8 Dec and £36,800 on 5 Dec. It needs margin.
+About **£13,828** on historical data (movers lab, 11 Dec 2026, with delisted stocks included). The rule is the crash-odds short: £2,000 from 1 Jan 2023 plus £250 a month, 5-day hold, 5% a short, real IBKR borrow where known. Worst fall 44%. The 10-day hold version reaches £19,557 with a 29% worst fall. No newer figure from the movers lab this week. It needs margin.
 
 ## What the week says
 
-- **The regime flipped from continuation to reversal.** Last week (to 4 Dec), 10%+ up-movers made +1.1% the next day (buy next open, sell next close). This week they lost -4.3%, far worse than the 2020-26 history of about -0.8%, and every volume, shape and size bucket lost. The market fell hard (SPY -3.1%, IWM -4.6%, VIXY +8.8%), and only 17% of liquid stocks rose on the week, against 58% last week. This is what last week's idea W2026-12-04-1 expected: momentum regimes cluster and turn, so a guard is needed before buying movers. Its live trades were opened early in the week, before the turn (main +8.1% over 3, small +1.6% over 4).
-- **Catalysts did not protect longs this week. This REVERSES last week.** FDA/clinical up-movers went from +6.3% to -3.2% the next day, and contract/deal from +4.1% to -7.6% (-15.9% close-to-close). Pooled over the two weeks, FDA/clinical is the only sizeable catalyst still positive (+2.7% over 16, 1 of 2 weeks). The news tracker's longer history (Apr-Dec) has every catalyst type slightly negative the next day versus SPY. One good week of catalyst continuation was the regime, not the catalyst.
-- **Small-cap "contract/partnership" spikes faded hardest.** DTSS (+105% Wed on a microdrama partnership) and FAMI (+494% on a materials delivery deal) are typical. Contract/deal up-movers averaged +66% on the day but only 50% closed near the high, then lost 16% close-to-close. The 20x+ relative-volume bucket (49 movers, +84% average day) lost -8.4% the next day. That's a sharper version of the fade the research loop already knows, and it's tied to a press-release type.
-- **Offerings: a gap-down on an offering kept falling.** Down-movers with an offering headline lost a further -11.7% open-to-close the next day (9 cases), the worst of any down-move type. The news tracker agrees in direction (offering -0.6% next day, -1.7% over 5 days vs SPY, 3,976 events). Up-movers that then sold stock (SPWR filed a 424B3 on a +41% day) were small in number and mixed. This repeats last week's offering fade (-5.7% close-to-close), so it's now 2 of 2 weeks.
-- **Heavy extended-hours volume was positive again, but the samples are tiny.** The 50%+ bucket made +1.7% next day (6 cases) after +3.7% last week (21), against about -0.4% in history and the research loop's finding that heavy pre-open volume fades. Two weeks in a row, but 27 cases in total, and extended-hours data covers only 30% of movers. Not proposed: ext_volume_gap_long is already in the research ledger and failed.
-- **Down-movers no longer bounced overnight. This WEAKENS last week's pattern.** Last week no-news drops of 10%+ gained +4.1% close-to-close. This week it was +0.2% (152 cases), in a falling market.
-- **The crawler got much better.** It had real news for 42% of up-movers (101 of 240), against 8% last week. Its median first sighting was 135 minutes BEFORE the price first traded 5% up (last week: 4 minutes after). Only one mover had news elsewhere that the crawler missed (FUBO, an analyst price-target change). The crawler work this week has paid off.
-- **Insider buying into strength (NTHI):** its CMO and CEO both bought on the way up (+65% on the week). The idea is already in the research ledger (news_insider_buy_long); noted, not re-proposed.
+- **The regime flipped back to continuation. That's three weeks, three flips.** 10%+ up-movers made +1.1% the next day (buy next open, sell next close), after -4.3% the week to 11 Dec and +1.1% the week to 4 Dec. The history (2020-26) is about -0.8%. Breadth recovered to 54% (from 17%), SPY rose 3.5% and QQQ 5.8%, VIXY fell 13.5%, and Thursday 17 Dec had 231 up-movers against 13 down. Whether buying movers works is set by the week's regime, not the mover. That's three weeks of support for the regime-guard design (W2026-12-04-1), though its gated test failed.
+- **Contract/deal press-release spikes faded even in an up week. That REPEATS 11 Dec.** Up-movers tagged contract/deal lost -7.0% the next day (14) while all other movers made money. Pooled over three weeks: -2.9% next day and -5.8% close-to-close (44 cases), with sub-$300m names at -10.6% close-to-close (21). It's now 2 of 3 weeks negative, and the one positive week was the strongest continuation week. This is the best-supported news pattern so far, and it backs W2026-12-11-2 (still waiting in the research inbox).
+- **Earnings beats continued, earnings misses kept falling.** Earnings up-movers made +5.6% the next day (11, e.g. OCC +60% on results, ARAY). Earnings down-movers lost another -20.1% the next day (6). Pooled over three weeks, earnings drops lose -4.9% the next day (35), negative in all 3 weeks. That's classic post-earnings drift. The research loop already tested earnings-crash shorts on 8-K history and they failed (news_8k_earnings_crash_short), so it's noted but not re-proposed.
+- **Large-cap gap-and-go worked in the up week:** $1bn+ gap-and-go movers made +2.3% the next day (57), after -7.9% in the down week and +0.9% the week before. The live near-miss gap_hold_long signals this week match this: JBL +7.2% and WOLF +4.7% after 1-2 days.
+- **Offerings: mixed this week.** Up-movers with an offering tag lost -1.7% the next day (8) and down-movers -1.8% (10). The deep continuation from last week (-11.7%) did not repeat in an up market. It's 1 of 3 weeks clearly negative on the down side, so W2026-12-11-1 stays as sent.
+- **Heavy extended-hours volume finally faded (-1.3% next day, 20 cases).** That's the history's direction, and it breaks the 2-week run against it, which is now marked reversed.
+- **Live near misses: the short side took the tail.** Closed: RC +29.4%, VIVS +0.9% (likely a loss at its ~188%/yr IBKR fee), CYPH -7.3%. Open: MEI deadcat_short -50% after Methode sold its Hetronic business (an asset-sale headline on a dead-cat short, with no stop). The rally plus one company deal wiped out the short side's gains.
+- **The crawler kept its coverage:** real news for 36% of up-movers (183 of 502), with a median first sighting 500 minutes before the price first traded 5% up (much of it overnight and pre-market news). No movers with news elsewhere that it missed.
 
 ## Running patterns (seen in 2+ weeks)
 
 | pattern | weeks | pooled evidence | status |
 |---|---|---|---|
-| Mover follow-through flips with the regime (continuation in up weeks, deep reversal in down weeks) | 4 Dec (+1.1%), 11 Dec (-4.3%) | 698 movers | supports W2026-12-04-1 (regime guard); its gated test FAILED, live trades running |
-| Offering news fades (up-movers 4 Dec -5.7% c2c; down-movers 11 Dec -11.7% next day) | 4 Dec, 11 Dec | 19 cases + tracker 3,976 events | new design W2026-12-11-1 |
-| Heavy extended-hours volume did NOT fade | 4 Dec (+3.7%), 11 Dec (+1.7%) | 27 cases | against 6 years of history; watch only |
-| FDA/clinical continuation | 4 Dec (+6.3%), 11 Dec (-3.2%) | 16 cases, +2.7% pooled | REVERSED this week; W2026-12-04-2 tested as catalyst_8k_long, FAILED |
+| Mover follow-through flips with the regime | 4 Dec +1.1%, 11 Dec -4.3%, 18 Dec +1.1% | 1,200 movers | 3 of 3 weeks follow breadth; supports a regime guard (W2026-12-04-1 gated FAIL; live) |
+| Contract/deal press-release spikes fade | 11 Dec -7.6%, 18 Dec -7.0% (4 Dec +4.1%) | 44 up-movers, -5.8% c2c; <$300m -10.6% | STRENGTHENED; W2026-12-11-2 waiting in the inbox |
+| Earnings drops keep falling the next day | 4 Dec -0.7%, 11 Dec -2.4%, 18 Dec -20.1% | 35 down-movers, -4.9% | 3 of 3; already tested on 8-K history (FAIL), watch only |
+| Offering news fades | 4 Dec, 11 Dec | 29 cases | WEAKENED in the up week; W2026-12-11-1 as sent |
+| Heavy extended-hours volume did not fade | 4 Dec, 11 Dec | 27 cases | REVERSED 18 Dec (-1.3%, 20 cases), back to history |
+| FDA/clinical continuation | 4 Dec +6.3% | 26 cases, +1.1% pooled | REVERSED (11 Dec -3.2%, 18 Dec -1.4%) |
 
 ## Market mood
 
-Risk-off. SPY -3.1%, QQQ -2.1%, IWM -4.6%, VIXY +8.8%, bitcoin (IBIT) -4.6%, bonds up (TLT +1.6%). Thursday was the worst day (SPY -2.9%, 86 stocks down 10%+). Breadth was 17%. The week punished buying strength and rewarded shorting spikes: the research loop's reverse-split short (RC +19% after 3 days) and the fade shorts did well, while dip-buying longs (washout_long, new_low_capitulation_long) lost on their open trades. Without a regime guard, the mover-buying long ideas would have been hurt the most.
+Risk-on rebound. SPY +3.5%, QQQ +5.8%, IWM +1.8%, VIXY -13.5%, bonds and gold down. Monday and Tuesday kept falling (three down days to 15 Dec), then Wednesday to Friday rallied hard, with Thursday the broadest up day of the three weeks. The week suited long continuation and gap-and-go in large caps, and hurt the fade shorts (CYPH and MEI turned to losses in the rally). A strategy book holding both sides would have been carried by the longs this week and by the shorts the week before. That's the case for the switcher choosing by regime.
 
 ## Strategy designs sent to the research loop (daily-review/autolab_inbox.jsonl)
 
-1. **W2026-12-11-1, offering gap-down continuation short (needs margin and borrow).** Trigger at the close: the stock fell 10%+ on the day, and that day (or the previous evening) it priced or announced a share offering. The signal can come from a 424B4/424B5 on the SEC form history, an 8-K item 3.02, or an "offering" tag from the shared tagger. Universe $300m+ market cap, $5+, $5m+/day. Short the next open, hold 1, 3 or 5 days, no stop (stops hurt shorts in earlier tests). Why: new supply plus discounted holders who sell into any bounce; 2 of 2 weeks and the tracker agree. Possible duplicates: registration_spike_short (S-1 based, short after filing, not conditioned on the drop) and the mirror of followon_discount_long (FAILED with no trades). Could it beat the bar? Only if it makes +2%+/trade at 30+ trades a year with cheap borrow, which the larger tier should have.
-2. **W2026-12-11-2, small-cap press-release spike fade short (needs margin and borrow).** Trigger at the close: a stock under $300m rose 50%+ on 20x+ relative volume, on a day whose best headline tag is contract/deal or partnership (a company press release, not FDA, earnings or M&A), and closed below 80% of the day's range. Short the next open, hold 1 or 3 days. Why: promotional press releases in micro and small caps draw retail chasers but carry little value, and this week they lost -16% close-to-close. Possible duplicates: smallcap_fade_short_book, gap_fail_short, extension_short (all price-only). The new part is the news-type filter. Borrow is the likely blocker: check IBKR shares available on the signal day. Could it beat the bar? Possibly, per trade, but these names are often unborrowable (like VIVS on 7 Dec), so the tradeable count decides it.
-
-The regime guard idea (W2026-12-04-1) is not re-proposed. This week's reversal is the case it was designed for, and it is already in the research ledger with live trades.
+1. **W2026-12-18-1, regime-gated large-cap gap-and-hold (long, cash OK).** This is gap_hold_long main (the near miss), with ONE condition set before testing: take signals only when the follow-through gauge is positive, meaning the last 5 sessions' 10%+ movers made money buying next open and selling next close. The research loop has follow_through(mkt). Why: three weeks show mover continuation turning on and off with the regime, and $1bn+ gap-and-go was +2.3% / -7.9% / +0.9% by week. The guard should cut the down-week losses. Duplicates: gap_hold_long itself and follow_through_long. Report it as a conditional variant (one extra trial). Could it beat the bar? Not alone, as it's a long with modest per-trade gains, but as the long leg of a two-sided book it fills exactly the weeks when the crash-odds shorts struggle.
+2. **W2026-12-18-2, contract/deal press-release VETO for mover longs (filter, forward-only).** For any long idea that buys a stock after a 10%+ up day (follow_through_long, gap_hold_long, catalyst longs), skip the signal when the day's best headline tag is contract/deal or partnership. Why: these were the worst up-movers in 2 of 3 weeks (-2.9% next day, -5.8% close-to-close pooled over 44). News tags only start in Apr 2026, so it's forward-only: compare vetoed and kept signals live. It pairs with W2026-12-11-2, the short side of the same pattern.
 
 ## Where last week's ideas went
 
-All four were tested by the research loop within a day. Route = how they can pass: "gated" ideas were re-built on history back to 2015-21 and run through the full gates. None passed. The forward-only rule (30+ closed live trades, +0.5%/trade net with real borrow and half-spread, t >= 2, beats matched random stocks, worst fall <= 25% at 5% stakes) applies to ideas that only exist inside the locked final year. All four had history, so all went the gated route.
-
 | id | idea | research id / family | route | result | live trades since | live net/trade |
 |---|---|---|---|---|---|---|
-| W2026-12-04-1 | Mover follow-through with a regime guard | follow_through_long (5 Dec) | gated | FAIL (main -0.21%/trade, small -1.24%) | main 3, small 4 | main +8.1%, small +1.6% |
-| W2026-12-04-2 | FDA/trial headline continuation | B052 catalyst_8k_long | gated | FAIL (main -2.62%/76, small +0.30%/76) | 0 | n/a |
-| W2026-12-04-3 | Spike-then-raise fade short | B035 spike_raise_short | gated | FAIL (main +1.01%/46 too few, small +0.40%/84) | 0 | n/a |
-| W2026-12-04-4 | Theme-cluster laggard catch-up | B034 theme_laggard_long | gated | FAIL (main -0.78%/3,533, small -0.98%/1,777) | 0 | n/a |
+| W2026-12-04-1 | Mover follow-through with a regime guard | follow_through_long | gated | FAIL (main -0.21%, small -1.24%) | running | see forward log |
+| W2026-12-04-2 | FDA/trial headline continuation | B052 catalyst_8k_long | gated | FAIL | 0 | n/a |
+| W2026-12-04-3 | Spike-then-raise fade short | B035 spike_raise_short | gated | FAIL (too few) | 0 | n/a |
+| W2026-12-04-4 | Theme-cluster laggard catch-up | B034 theme_laggard_long | gated | FAIL | 0 | n/a |
+| W2026-12-11-1 | Offering gap-down continuation short | not yet in the backlog | gated (SEC 424B / 8-K history exists) | **queued, not picked up after 7 days** | 0 | n/a |
+| W2026-12-11-2 | Small-cap press-release spike fade | not yet in the backlog | forward-only (news tags from Apr 2026) | **queued, not picked up after 7 days** | 0 | n/a |
 
-Lesson for next week's designs: the loop rejects broad price-only versions quickly. Designs that add a news-type filter or a regime condition, set before testing, have the best chance.
+Last week's two ideas were not merged into the research loop's backlog (the 4 Dec ideas were merged within a day). I asked the research thread on 19 Dec to merge them on its next round. Under the forward-only rule (30+ closed live trades, +0.5%/trade net with real borrow and half-spread, t >= 2, beats matched random stocks, worst fall <= 25% at 5% stakes), W2026-12-11-2 would need several weeks of live signals before it could be judged.
 
 ## Sources used
 
-Shared price panel (autolab cache) and Alpaca 5-minute and extended-hours bars; crawler feed (paper-log crawler/days 4-12 Dec); Alpaca news; pipeline news tracker (paper-log analysis/news_tracker.json); movers lab (movers-research/latest.md, movers_ledger.jsonl, benchmark-2026-12-11-delisted-panel.txt); research loop (autolab ledger ideas.jsonl, idea_backlog.jsonl, reports/forward.md, signals of the day); this week's nightly reviews (daily-review/nightly/2026-12-07 to 11); last week's report; vault seed (obsidian-vault-seed/ 02 Backtests, 03 Decisions) checked for already-tested ideas.
+Shared price panel (autolab cache) and Alpaca 5-minute and extended-hours bars; crawler feed (paper-log crawler/days 11-18 Dec); Alpaca news; pipeline news tracker; movers lab (movers-research/latest.md, movers_ledger.jsonl); research loop (ledger ideas.jsonl, idea_backlog.jsonl, forward log, signals of the day); this week's nightly reviews (daily-review/nightly/2026-12-14 to 18) and the signal ledger; the two earlier weekly reports (4 and 11 Dec); vault seed (obsidian-vault-seed/ 02 Backtests, 03 Decisions) checked for already-tested ideas.
