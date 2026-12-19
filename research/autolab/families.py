@@ -2666,6 +2666,58 @@ def s_order_book_growth(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_organisation_capital(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks with the most organisation capital for their size,
+    measured against their own industry: the last five years of selling, general and administrative spending, each
+    year written down 15% a year, over total assets, minus the median of the same 2-digit SIC industry (Eisfeldt and
+    Papanikolaou 2013: spending on people, systems and brand builds an asset the balance sheet leaves out, and
+    companies rich in it have earned more). Needs 3+ years of annual figures."""
+    def f():
+        import refdata
+        sga = refdata.fact(mkt, "SellingGeneralAndAdministrativeExpense", period="a")
+        at = refdata.fact(mkt, "Assets")
+        stock = np.zeros_like(sga)
+        n = np.zeros_like(sga)
+        for j in range(5):
+            x = sga if j == 0 else _year_ago(sga, 252 * j)
+            good = np.isfinite(x) & (x > 0)
+            stock += np.where(good, x * 0.85 ** j, 0.0)
+            n += good
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            oc = np.where((n >= 3) & (at > 0) & ~fin[None, :] & (sec > 0)[None, :], stock / at, np.nan)
+        oc = np.where(oc < 20, oc, np.nan)
+        out = np.full(oc.shape, np.nan, dtype="float32")
+        for t in _month_firsts(mkt):
+            row = pd.Series(oc[t])
+            med = row.groupby(sec).transform("median")
+            cnt = row.groupby(sec).transform("count")
+            out[t] = np.where(cnt >= 5, row - med, np.nan)
+        return out
+    score = _memo(mkt, "organisation_capital", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_goodwill_bloat(mkt, tier, k):
+    """Each month's first session: short the k non-financial stocks with the most goodwill relative to total assets
+    (20%+) whose annual operating income is under 3% of assets (Li and Sloan 2017: goodwill from past deals that no
+    longer earns its keep is written down late, and the shares lag until it is)."""
+    def f():
+        import refdata
+        gw = refdata.fact(mkt, "Goodwill")
+        at = refdata.fact(mkt, "Assets")
+        oi = refdata.fact(mkt, "OperatingIncomeLoss", period="a")
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            share = gw / at
+            ok = (gw > 0) & (at > 0) & (share >= 0.2) & (share <= 1) & (oi / at < 0.03) & ~fin[None, :] & (sec > 0)[None, :]
+        return np.where(ok, share, np.nan).astype("float32")
+    score = _memo(mkt, "goodwill_bloat", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4389,6 +4441,20 @@ FAMILIES = [
            "revenue test but a wider measure (includes work not yet billed). Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_order_book_growth, ("k",), added="2026-12-19"),
+    Family("organisation_capital_long", "New data (SEC XBRL selling, general and administrative expense, added 18 Dec). "
+           "Web research (Eisfeldt and Papanikolaou 2013, 'Organization capital and the cross-section of expected "
+           "returns'). Each month buy the 10 or 30 non-financial stocks with the most built-up SG&A spending relative "
+           "to assets, measured against their own industry; hold 20 or 40 days. Reason: spending on people, systems "
+           "and brand is an asset the balance sheet leaves out. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_organisation_capital, ("k",), added="2026-12-19"),
+    Family("goodwill_bloat_short", "New data (SEC XBRL goodwill, added 18 Dec). Web research (Li and Sloan 2017, 'Has "
+           "goodwill accounting gone bad?'). Each month short the 10 or 30 non-financial stocks with the most goodwill "
+           "relative to assets (20%+) and operating income under 3% of assets; hold 20 or 40 days. Reason: goodwill "
+           "that no longer earns its keep is written down late and the shares lag until it is. Different from the "
+           "failed impairment test (that waited for the write-down filing). Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_goodwill_bloat, ("k",), added="2026-12-19"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
