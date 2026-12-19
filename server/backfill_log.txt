@@ -2,8 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-18T14:23:40+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'timeout'.
-2026-12-18T14:23:40+00:00 vps-23119a33 systemd[1]: Failed to start tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
 2026-12-18T14:23:40+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Consumed 35.789s CPU time, 167.6M memory peak, 0B memory swap peak.
 2026-12-19T01:45:12+00:00 vps-23119a33 systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York)...
 2026-12-19T01:45:13+00:00 vps-23119a33 python[324048]: 2026-12-19 01:45:13,075 INFO Connecting to 127.0.0.1:4002 with clientId 61...
@@ -82,3 +80,5 @@ ActiveState=activating
 2026-12-19T05:13:55+00:00 vps-23119a33 python[324048]: 2026-12-19 05:13:55,600 ERROR Error 162, reqId 127: Historical Market Data Service error message:API historical data query cancelled: 127
 2026-12-19T05:18:33+00:00 vps-23119a33 python[324048]: 2026-12-19 05:18:33,300 INFO Warning 2157, reqId -1: Sec-def data farm connection is broken:secdefeu
 2026-12-19T05:18:33+00:00 vps-23119a33 python[324048]: 2026-12-19 05:18:33,984 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+2026-12-19T05:25:34+00:00 vps-23119a33 python[324048]: 2026-12-19 05:25:34,779 INFO Warning 2188, reqId 216: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=919775450, symbol='BURU', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BURU', tradingClass='BURU')
+2026-12-19T05:25:48+00:00 vps-23119a33 python[324048]: 2026-12-19 05:25:48,579 INFO Warning 2188, reqId 217: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=919775450, symbol='BURU', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BURU', tradingClass='BURU')
