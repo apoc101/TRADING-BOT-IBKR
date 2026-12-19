@@ -275,6 +275,49 @@ def sp500(out: Path) -> None:
     print(f"sp500: {len(cur)} members today, {len(rows)} changes back to {first}, {len(spells)} spells", flush=True)
 
 
+# Extra SEC form types for event research (added 19 Dec 2026). The crawler project's form history covers offerings,
+# 13D/G, tender offers and delistings; these are the event forms it does not hold.
+EXTRA_FORMS = {
+    "10-12B", "10-12B/A", "10-12G", "10-12G/A",                 # spin-offs and new registrations
+    "NT 10-K", "NT 10-Q", "NT 20-F",                            # late filing notices
+    "10-K", "10-K/A", "10-Q", "10-Q/A", "20-F", "10-KT",        # report dates (and amended reports)
+    "S-8",                                                      # shares registered for staff stock plans
+    "SC 13E3", "SC 13E3/A",                                     # going private
+    "8-A12B", "8-A12G", "CERT", "CERTNYS", "CERTNAS",           # new exchange listing
+    "DEFM14A", "PREM14A", "DEFM14C", "SC TO-C", "SC 14F1",      # mergers and control changes
+    "DEFC14A", "PREC14A", "DFAN14A",                            # proxy fights
+    "144", "D", "D/A",                                          # insider notice of sale; private placements
+}
+
+
+def forms(out: Path, work: Path, cik_ticker: dict[int, str], from_year: int) -> None:
+    """sec/forms_extra.csv.gz: one row per filing of an EXTRA_FORMS type by a company with a ticker (delisted issuers
+    through tickers_old). `accepted` is UTC, as in sec_8k.csv.gz."""
+    z = zipfile.ZipFile(download(f"{SEC}/Archives/edgar/daily-index/bulkdata/submissions.zip", work / "submissions.zip"))
+    fh, w = writer(out / "forms_extra.csv.gz", ["cik", "ticker", "form", "filing_date", "accepted", "accession"])
+    counts: dict[str, int] = {}
+    for name in z.namelist():
+        if not name.startswith("CIK"):
+            continue
+        t = cik_ticker.get(int(name[3:13]))
+        if not t:
+            continue
+        js = json.loads(z.read(name))
+        f = js.get("filings", {}).get("recent", js)          # main file nests under filings.recent; extra pages are flat
+        fl = f.get("form") or []
+        acc_t = f.get("acceptanceDateTime") or [""] * len(fl)
+        for i, form in enumerate(fl):
+            if form not in EXTRA_FORMS:
+                continue
+            fd = f["filingDate"][i]
+            if int(fd[:4]) < from_year:
+                continue
+            w.writerow([int(name[3:13]), t, form, fd, acc_t[i].replace("Z", "").replace(".000", ""), f["accessionNumber"][i]])
+            counts[form] = counts.get(form, 0) + 1
+    fh.close()
+    print(f"forms: {sum(counts.values())} filings; per form: {json.dumps(dict(sorted(counts.items())))}", flush=True)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -288,7 +331,7 @@ def main() -> int:
     work.mkdir(parents=True, exist_ok=True)
     parts = set(a.parts.split(","))
     m = {}
-    if parts & {"facts", "sic"}:
+    if parts & {"facts", "sic", "forms"}:
         tmp = work / "tick"
         tmp.mkdir(exist_ok=True)
         m = {**_old_tickers(a.old_tickers), **tickers(tmp)}     # today's tickers win; old ones fill in delisted issuers
@@ -297,7 +340,9 @@ def main() -> int:
         (work / "companyfacts.zip").unlink(missing_ok=True)
     if "sic" in parts:
         sic(out, work, m)
-        (work / "submissions.zip").unlink(missing_ok=True)
+    if "forms" in parts:
+        forms(out, work, m, a.from_year)
+    (work / "submissions.zip").unlink(missing_ok=True)
     if "sp500" in parts:
         try:                                    # a source failure must not lose the SEC parts above
             sp500_snapshots(out)

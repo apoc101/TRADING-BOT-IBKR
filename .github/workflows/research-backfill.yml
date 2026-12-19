@@ -15,7 +15,7 @@ on:
         description: "First year to keep"
         default: "2015"
       only:
-        description: "Which parts: 8k,insider,shares and/or shvol,shortint,ibkr,iborrowdesk and/or facts,sic,sp500"
+        description: "Which parts: 8k,insider,shares and/or shvol,shortint,ibkr,iborrowdesk and/or facts,sic,sp500,forms"
         default: "8k,insider,shares"
 
 concurrency:
@@ -49,12 +49,12 @@ jobs:
         run: python research/news_history/finra_backfill.py --out out_finra --parts "${{ inputs.only }}" --from "${{ inputs.from_year }}-01-01"
 
       - name: Fundamentals, sector codes, S&P 500 membership
-        if: contains(inputs.only, 'facts') || contains(inputs.only, 'sic') || contains(inputs.only, 'sp500')
+        if: contains(inputs.only, 'facts') || contains(inputs.only, 'sic') || contains(inputs.only, 'sp500') || contains(inputs.only, 'forms')
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           git fetch --depth 1 origin research-data && git show FETCH_HEAD:sec/tickers_old.csv.gz > "$RUNNER_TEMP/old.csv.gz" || true
-          parts=$(echo "${{ inputs.only }}" | tr ',' '\n' | grep -E '^(facts|sic|sp500)$' | paste -sd, -)
+          parts=$(echo "${{ inputs.only }}" | tr ',' '\n' | grep -E '^(facts|sic|sp500|forms)$' | paste -sd, -)
           python research/news_history/fundamentals_backfill.py --out out_fund/sec --work "$RUNNER_TEMP/fund" \
             --from-year "${{ inputs.from_year }}" --parts "$parts" --old-tickers "$RUNNER_TEMP/old.csv.gz"
 
