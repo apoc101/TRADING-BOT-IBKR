@@ -1,12 +1,7 @@
-Result=success
-ExecMainExitTimestamp=
-ExecMainStatus=0
-ActiveState=activating
-2026-12-19T04:51:00+00:00 vps-23119a33 python[324048]: 2026-12-19 04:51:00,736 INFO Connected
-2026-12-19T04:51:00+00:00 vps-23119a33 python[324048]: 2026-12-19 04:51:00,741 INFO Logged on to server version 228
-2026-12-19T04:51:00+00:00 vps-23119a33 python[324048]: 2026-12-19 04:51:00,786 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-2026-12-19T04:51:00+00:00 vps-23119a33 python[324048]: 2026-12-19 04:51:00,786 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
-2026-12-19T04:51:00+00:00 vps-23119a33 python[324048]: 2026-12-19 04:51:00,787 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+Result=timeout
+ExecMainExitTimestamp=Sat 2026-12-19 09:45:12 UTC
+ExecMainStatus=15
+ActiveState=failed
 2026-12-19T04:51:00+00:00 vps-23119a33 python[324048]: 2026-12-19 04:51:00,787 INFO API connection ready
 2026-12-19T04:51:01+00:00 vps-23119a33 python[324048]: 2026-12-19 04:51:01,008 INFO Synchronization complete
 2026-12-19T04:51:03+00:00 vps-23119a33 python[324048]: 2026-12-19 04:51:03,596 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
@@ -82,3 +77,8 @@ ActiveState=activating
 2026-12-19T08:58:27+00:00 vps-23119a33 python[324048]: 2026-12-19 08:58:27,812 ERROR Error 162, reqId 1808: Historical Market Data Service error message:HMDS query returned no data: FACT@SMART Trades, contract: Stock(conId=749047291, symbol='FACT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='FACT', tradingClass='NMS')
 2026-12-19T09:17:43+00:00 vps-23119a33 python[324048]: 2026-12-19 09:17:43,431 ERROR Error 162, reqId 1952: Historical Market Data Service error message:HMDS query returned no data: FHIL@SMART Trades, contract: Stock(conId=892352556, symbol='FHIL', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='FHIL', tradingClass='FHIL')
 2026-12-19T09:38:59+00:00 vps-23119a33 python[324048]: 2026-12-19 09:38:59,582 ERROR Error 162, reqId 2111: Historical Market Data Service error message:HMDS query returned no data: FRIZ@SMART Trades, contract: Stock(conId=810311853, symbol='FRIZ', exchange='SMART', primaryExchange='ARCA', currency='USD', localSymbol='FRIZ', tradingClass='FRIZ')
+2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: start operation timed out. Terminating.
+2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
+2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'timeout'.
+2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: Failed to start tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
+2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Consumed 1min 5.454s CPU time, 211.3M memory peak, 0B memory swap peak.
