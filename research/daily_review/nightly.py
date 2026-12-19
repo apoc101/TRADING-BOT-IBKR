@@ -313,6 +313,18 @@ def main():
         bytag["net/trade"] = bytag["net/trade"].map(lambda x: C.pct(x, 1))
         bytag["win rate"] = bytag["win rate"].map(lambda x: f"{x:.0%}")
         out += ["## Does the news explain it? Closed trades by catalyst on the signal day", "", C.to_md(bytag), ""]
+    # W2026-12-18-2 / research B155 (forward-only): would a contract/deal press-release veto help mover longs?
+    vf = ["follow_through_long", "gap_hold_long", "catalyst_8k_long"]
+    vc = closed[closed["family"].isin(vf)] if len(closed) else closed
+    if len(vc) and "news_tag" in vc:
+        veto = vc["news_tag"].isin(["contract/deal"])
+        vt = pd.DataFrame({k: {"trades": int(m.sum()),
+                               "net/trade": C.pct(vc.loc[m, "net"].mean(), 1) if m.any() else "",
+                               "win rate": f"{(vc.loc[m, 'net'] > 0).mean():.0%}" if m.any() else ""}
+                           for k, m in (("vetoed (contract/deal)", veto), ("kept", ~veto))}).T
+        out += ["## Contract/deal veto check (W2026-12-18-2, forward-only, research B155)",
+                "Closed live trades of the mover longs (" + ", ".join(vf) + "), split by the signal day's news tag.",
+                "", C.to_md(vt), ""]
     if skipped:
         out += [f"Not scored here (intraday ideas, scored by the loop's own forward log): {', '.join(sorted(set(skipped)))}", ""]
     out += ["Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), "
