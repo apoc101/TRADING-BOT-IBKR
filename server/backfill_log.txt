@@ -2,13 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
-2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'timeout'.
-2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: Failed to start tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
-2026-12-19T09:45:12+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Consumed 1min 5.454s CPU time, 211.3M memory peak, 0B memory swap peak.
-2026-12-20T02:09:35+00:00 vps-23119a33 systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York)...
-2026-12-20T02:09:36+00:00 vps-23119a33 python[442447]: 2026-12-20 02:09:36,844 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-20T02:09:36+00:00 vps-23119a33 python[442447]: 2026-12-20 02:09:36,845 INFO Connected
 2026-12-20T02:09:36+00:00 vps-23119a33 python[442447]: 2026-12-20 02:09:36,864 INFO Logged on to server version 228
 2026-12-20T02:09:36+00:00 vps-23119a33 python[442447]: 2026-12-20 02:09:36,878 INFO API connection ready
 2026-12-20T02:09:36+00:00 vps-23119a33 python[442447]: 2026-12-20 02:09:36,878 INFO Warning 2110, reqId -1: Connectivity between Trader Workstation and server is broken. It will be restored automatically.
@@ -82,3 +75,10 @@ ActiveState=activating
 2026-12-20T07:37:55+00:00 vps-23119a33 python[442447]: 2026-12-20 07:37:55,928 INFO 2025-03-31|CORT: trades partial (57473) quotes done (12802), 817 requests so far
 2026-12-20T07:47:09+00:00 vps-23119a33 python[442447]: 2026-12-20 07:47:09,935 INFO 2025-03-31|PCVX: trades done (35734) quotes done (7753), 863 requests so far
 2026-12-20T07:47:33+00:00 vps-23119a33 python[442447]: 2026-12-20 07:47:33,753 INFO 2025-03-31|HERE: trades empty (0) quotes empty (0), 865 requests so far
+2026-12-20T08:00:48+00:00 vps-23119a33 python[442447]: 2026-12-20 08:00:48,894 INFO 2025-04-01|NMAX: trades partial (58083) quotes done (5210), 931 requests so far
+2026-12-20T08:01:37+00:00 vps-23119a33 python[442447]: 2026-12-20 08:01:37,113 INFO 2025-04-01|NUTX: trades done (2450) quotes done (389), 935 requests so far
+2026-12-20T08:02:00+00:00 vps-23119a33 python[442447]: 2026-12-20 08:02:00,949 INFO 2025-04-01|MLGO: trades empty (0) quotes empty (0), 937 requests so far
+2026-12-20T08:02:01+00:00 vps-23119a33 python[442447]: 2026-12-20 08:02:01,054 ERROR Error 200, reqId 1021: No security definition has been found for the request, contract: Stock(symbol='RSLS', exchange='SMART', currency='USD')
+2026-12-20T08:02:01+00:00 vps-23119a33 python[442447]: 2026-12-20 08:02:01,054 WARNING Unknown contract: Stock(symbol='RSLS', exchange='SMART', currency='USD')
+2026-12-20T08:02:01+00:00 vps-23119a33 python[442447]: 2026-12-20 08:02:01,057 INFO 2025-04-01|RSLS: trades unknown (None) quotes unknown (None), 937 requests so far
+2026-12-20T08:02:25+00:00 vps-23119a33 python[442447]: 2026-12-20 08:02:25,067 INFO 2025-04-01|CSAI: trades empty (0) quotes empty (0), 939 requests so far
