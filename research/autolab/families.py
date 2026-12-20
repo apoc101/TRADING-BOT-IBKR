@@ -2827,6 +2827,49 @@ def s_gap_hold_follow(mkt, tier, g):
     return s_gap_hold(mkt, tier, g) & on[:, None]
 
 
+def _run_length(on):
+    """Sessions in a row that `on` has been true, counted at each session (0 when it is false)."""
+    out = np.zeros(on.shape, np.int32)
+    out[0] = on[0]
+    for t in range(1, on.shape[0]):
+        out[t] = np.where(on[t], out[t - 1] + 1, 0)
+    return out
+
+
+def s_threshold_entry(mkt, tier):
+    """A stock appears on an exchange Regulation SHO threshold list (10,000+ shares and 0.5% of the share count
+    undelivered for 5 settlement days) after 60 sessions off it. The list comes out that evening: short the next open
+    (B162. Autore, Boulton and Braga-Alves 2015: stocks with persistent delivery failures are hard to short,
+    overvalued, and lag afterwards). NOT registered until research-data fails/threshold.csv.gz exists."""
+    import refdata
+    return _first_in(refdata.threshold_list(mkt), 60) & tier_mask(mkt, tier)
+
+
+def s_threshold_closeout(mkt, tier, days):
+    """A stock has been on a threshold list `days` sessions in a row: buy the next open (B163. Rule 203(b)(3) forces
+    a failure in a threshold stock that lasts 13 settlement days to be closed out by buying the shares, so the days
+    after session 8-10 on the list carry forced buying). NOT registered until fails/threshold.csv.gz exists."""
+    import refdata
+    return (_run_length(refdata.threshold_list(mkt)) == days) & tier_mask(mkt, tier)
+
+
+def s_ftd_heavy(mkt, tier, thr):
+    """The newest public SEC fails-to-deliver file shows a peak balance of at least `thr` of the share count, and the
+    one before it did not (nor any in the last 40 sessions): short the next open (B164. Stratmann and Welborn 2016:
+    heavy failures come before weak returns). The files are public two to five weeks late; refdata.ftd_peak uses a
+    cautious public date. NOT registered until research-data fails/ftd_<year>.csv.gz exists."""
+    import refdata
+    import sec_shares
+    with np.errstate(invalid="ignore", divide="ignore"):
+        frac = refdata.ftd_peak(mkt) / sec_shares.load(mkt)
+    heavy = np.nan_to_num(frac) >= thr
+    heavy &= np.nan_to_num(frac) <= 0.5                        # above half the share count is a split or data error
+    edge = heavy.copy()
+    edge[1:] &= ~heavy[:-1]
+    edge[0] = False
+    return _first_in(edge, 40) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with

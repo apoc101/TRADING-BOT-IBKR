@@ -124,3 +124,22 @@ def test_refdata_threshold_list_and_fails_are_point_in_time(monkeypatch):
     f = refdata.ftd_peak(m)
     assert np.isnan(f[29, 1]) and f[30, 1] == 50000 and f[44, 1] == 50000   # nothing before the file is public
     assert f[45, 1] == 0 and f[45, 2] == 15000 and f[44, 2] == 0             # next file replaces the last one
+
+
+def test_delivery_failure_rules_fire_once_and_only_on_known_data(monkeypatch):
+    import families, refdata, sec_shares
+    m = market(T=200, N=3)
+    on = np.zeros((m.T, m.N), bool)
+    on[100:115, 0] = True                      # 15 sessions on the list
+    on[130:133, 0] = True                      # back on within 60 sessions: not a fresh entry
+    monkeypatch.setattr(refdata, "threshold_list", lambda mkt: on)
+    monkeypatch.setattr(families, "tier_mask", lambda mkt, tier: np.ones((mkt.T, mkt.N), bool))
+    assert np.argwhere(families.s_threshold_entry(m, "main")).tolist() == [[100, 0]]
+    assert np.argwhere(families.s_threshold_closeout(m, "main", 10)).tolist() == [[109, 0]]
+    pk = np.full((m.T, m.N), np.nan)
+    pk[50:] = 0
+    pk[60:90, 1] = 2e6                         # 2% of 100m shares for three files, then gone
+    pk[120:140, 1] = 9e7                       # 90% of the share count: a data error, ignored
+    monkeypatch.setattr(refdata, "ftd_peak", lambda mkt: pk)
+    monkeypatch.setattr(sec_shares, "load", lambda mkt: np.full((mkt.T, mkt.N), 1e8))
+    assert np.argwhere(families.s_ftd_heavy(m, "main", 0.01)).tolist() == [[60, 1]]
