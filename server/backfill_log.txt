@@ -1,17 +1,7 @@
-Result=success
-ExecMainExitTimestamp=
-ExecMainStatus=0
-ActiveState=activating
-2026-12-20T04:50:00+00:00 vps-23119a33 python[442447]: 2026-12-20 04:50:00,435 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-20T04:50:00+00:00 vps-23119a33 python[442447]: 2026-12-20 04:50:00,436 INFO Connected
-2026-12-20T04:50:00+00:00 vps-23119a33 python[442447]: 2026-12-20 04:50:00,450 INFO Logged on to server version 228
-2026-12-20T04:50:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:50:03,924 ERROR Peer closed connection. clientId 61 already in use?
-2026-12-20T04:50:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:50:03,924 INFO Disconnecting
-2026-12-20T04:50:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:50:03,924 ERROR API connection failed: ConnectionError('Peer closed connection. clientId 61 already in use?')
-2026-12-20T04:50:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:50:03,924 WARNING connect failed (Peer closed connection. clientId 61 already in use?), retry in 60 s
-2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,926 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,927 INFO Connected
-2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,933 INFO Logged on to server version 228
+Result=timeout
+ExecMainExitTimestamp=Sun 2026-12-20 10:09:35 UTC
+ExecMainStatus=15
+ActiveState=failed
 2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,937 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
 2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,937 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
 2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,937 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
@@ -82,3 +72,13 @@ ActiveState=activating
 2026-12-20T09:25:05+00:00 vps-23119a33 python[442447]: 2026-12-20 09:25:05,695 INFO 2025-04-04|USAR: trades done (40599) quotes done (6714), 1351 requests so far
 2026-12-20T09:25:29+00:00 vps-23119a33 python[442447]: 2026-12-20 09:25:29,578 INFO 2025-04-04|UVIX: trades empty (0) quotes empty (0), 1353 requests so far
 2026-12-20T09:47:22+00:00 vps-23119a33 python[442447]: 2026-12-20 09:47:22,999 INFO 2025-04-07|NWTG: trades partial (56042) quotes done (46727), 1462 requests so far
+2026-12-20T10:01:37+00:00 vps-23119a33 python[442447]: 2026-12-20 10:01:37,500 INFO 2025-04-07|ROBN: trades done (10732) quotes partial (57857), 1533 requests so far
+2026-12-20T10:02:01+00:00 vps-23119a33 python[442447]: 2026-12-20 10:02:01,184 INFO 2025-04-07|BJDX: trades empty (0) quotes empty (0), 1535 requests so far
+2026-12-20T10:02:25+00:00 vps-23119a33 python[442447]: 2026-12-20 10:02:25,259 INFO 2025-04-07|SMST: trades empty (0) quotes empty (0), 1537 requests so far
+2026-12-20T10:02:49+00:00 vps-23119a33 python[442447]: 2026-12-20 10:02:49,322 INFO 2025-04-07|ETHU: trades empty (0) quotes empty (0), 1539 requests so far
+2026-12-20T10:06:38+00:00 vps-23119a33 python[442447]: 2026-12-20 10:06:38,236 INFO 2025-04-08|CRMD: trades done (10717) quotes done (7790), 1558 requests so far
+2026-12-20T10:09:35+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: start operation timed out. Terminating.
+2026-12-20T10:09:35+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
+2026-12-20T10:09:35+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'timeout'.
+2026-12-20T10:09:35+00:00 vps-23119a33 systemd[1]: Failed to start tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
+2026-12-20T10:09:35+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Consumed 31.941s CPU time, 180.1M memory peak, 0B memory swap peak.
