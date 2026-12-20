@@ -108,3 +108,19 @@ def test_refdata_ssr_and_point_in_time_facts(monkeypatch):
     assert np.isnan(q[20, 1]) and q[21, 1] == 5.0 and q[59, 1] == 5.0     # usable only from the next session
     a = refdata.fact(m, "Revenues", period="a")
     assert np.isnan(a[40, 1]) and a[41, 1] == 30.0
+
+
+def test_refdata_threshold_list_and_fails_are_point_in_time(monkeypatch):
+    import refdata
+    m = market(T=60, N=3)
+    d10, d30, d45 = (str(m.dates[i].date()) for i in (10, 30, 45))
+    monkeypatch.setattr(refdata, "threshold_table", lambda: pd.DataFrame(
+        {"date": [d10, d10, "1999-01-04"], "symbol": [m.cols[0], "NOTINPANEL", m.cols[1]], "market": ["nasdaq"] * 3}))
+    th = refdata.threshold_list(m)
+    assert th[10, 0] and th.sum() == 1                       # only the listed session; unknown names and dates ignored
+    monkeypatch.setattr(refdata, "ftd_table", lambda: pd.DataFrame(
+        {"settle_date": ["x"] * 3, "symbol": [m.cols[1], m.cols[1], m.cols[2]], "fails": [20000, 50000, 15000],
+         "price": [1.0] * 3, "known": [d30, d30, d45]}))
+    f = refdata.ftd_peak(m)
+    assert np.isnan(f[29, 1]) and f[30, 1] == 50000 and f[44, 1] == 50000   # nothing before the file is public
+    assert f[45, 1] == 0 and f[45, 2] == 15000 and f[44, 2] == 0             # next file replaces the last one
