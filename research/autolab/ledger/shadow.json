@@ -80,5 +80,167 @@
   },
   "since": "2026-12-05",
   "why": "5 Dec 10 PM near miss (short, needs margin + borrow): top-1 walk-forward crash odds 5%+, $5+, $20m+/day, hold 10. +8.35%/trade over 219 test trades (2021 +1.6%, 2022-25 +10 to +13%), beats random (p 0.00), luck score 0.98, account positive; fails only trade count (300). Holdout already seen by the movers audit, so only new data after 5 Dec counts."
+ },
+ {
+  "family": "foreign_ipo_short",
+  "tier": "small",
+  "params": {
+   "lag": 20,
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-09",
+  "why": "2026-12-09 small-cap near miss by count (too few trades), every test year positive: +21.81%/trade over 19 test trades."
+ },
+ {
+  "family": "registration_spike_short",
+  "tier": "main",
+  "params": {
+   "runup": 1.0,
+   "hold": 10,
+   "stop": null
+  },
+  "since": "2026-12-08",
+  "why": "2026-12-08 near miss by count (too few trades): +10.31%/trade over 110 test trades."
+ },
+ {
+  "family": "smooth_momentum_long",
+  "tier": "main",
+  "params": {
+   "k": 10,
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-10",
+  "why": "2026-12-10 near miss: positive and beats random, gains concentrated in 2023-24, fails the luck test: +1.56%/trade over 599 test trades."
+ },
+ {
+  "family": "smooth_momentum_long",
+  "tier": "small",
+  "params": {
+   "k": 10,
+   "hold": 40,
+   "stop": null
+  },
+  "since": "2026-12-10",
+  "why": "2026-12-10 near miss: positive and beats random, fails the luck test: +1.89%/trade over 698 test trades."
+ },
+ {
+  "family": "pr_pump_fade_short",
+  "tier": "small",
+  "params": {
+   "jump": 0.3,
+   "hold": 3,
+   "stop": null
+  },
+  "since": "2026-12-12",
+  "why": "2026-12-12 near miss by count (too few trades); history proxy for weekly-study idea W2026-12-11-2: +2.40%/trade over 100 test trades."
+ },
+ {
+  "family": "short_into_rally_short",
+  "tier": "main",
+  "params": {
+   "run": 0.2,
+   "hold": 5,
+   "stop": null
+  },
+  "since": "2026-12-13",
+  "why": "2026-12-13 near miss by count (too few trades): +2.28%/trade over 235 test trades."
+ },
+ {
+  "family": "book_to_market_long",
+  "tier": "main",
+  "params": {
+   "k": 40,
+   "hold": 40,
+   "stop": null
+  },
+  "since": "2026-12-17",
+  "why": "2026-12-17 near miss: beats random, fails the luck test and the worst-fall limit: +2.93%/trade over 787 test trades."
+ },
+ {
+  "family": "earnings_acceleration_long",
+  "tier": "small",
+  "params": {
+   "thr": 0.01,
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-18",
+  "why": "2026-12-18 near miss: beats random and matched random, steady, fails only the luck test: +1.22%/trade over 1718 test trades."
+ },
+ {
+  "family": "revenue_inflection_long",
+  "tier": "main",
+  "params": {
+   "n": 3,
+   "hold": 60,
+   "stop": null
+  },
+  "since": "2026-12-18",
+  "why": "2026-12-18 near miss: every test year positive, account test positive; not clearly better than random, fails the luck test: +3.72%/trade over 650 test trades."
+ },
+ {
+  "family": "revenue_inflection_long",
+  "tier": "small",
+  "params": {
+   "n": 4,
+   "hold": 60,
+   "stop": null
+  },
+  "since": "2026-12-18",
+  "why": "2026-12-18 near miss: fails only the luck test: +2.86%/trade over 343 test trades."
+ },
+ {
+  "family": "tax_momentum_long",
+  "tier": "main",
+  "params": {
+   "thr": 0.005,
+   "hold": 60,
+   "stop": null
+  },
+  "since": "2026-12-18",
+  "why": "2026-12-18 near miss: every test year positive, beats random and matched random; fails the worst-fall limit and the luck test: +2.76%/trade over 1861 test trades."
+ },
+ {
+  "family": "tax_momentum_long",
+  "tier": "small",
+  "params": {
+   "thr": 0.005,
+   "hold": 60,
+   "stop": null
+  },
+  "since": "2026-12-18",
+  "why": "2026-12-18 near miss: fails only the luck test: +1.68%/trade over 1690 test trades."
+ },
+ {
+  "family": "accounts_event_long_book",
+  "tier": "main",
+  "params": {
+   "hold": 60
+  },
+  "since": "2026-12-19",
+  "why": "2026-12-19 pooled book of the three accounts events: beats random, fails the luck test and just misses the worst-fall limit: +2.52%/trade over 3545 test trades."
+ },
+ {
+  "family": "offering_gapdown_short",
+  "tier": "main",
+  "params": {
+   "hold": 5,
+   "stop": null
+  },
+  "since": "2026-12-19",
+  "why": "2026-12-19 near miss by count (205 trades, needs 300); weekly-study idea W2026-12-11-1: +2.24%/trade over 205 test trades."
+ },
+ {
+  "family": "gap_hold_follow_long",
+  "tier": "main",
+  "params": {
+   "g": 0.2,
+   "hold": 20,
+   "stop": 0.1
+  },
+  "since": "2026-12-19",
+  "why": "2026-12-19 near miss by count (93 trades); weekly-study idea W2026-12-18-1; 2021 carries the average: +4.68%/trade over 93 test trades."
  }
 ]
