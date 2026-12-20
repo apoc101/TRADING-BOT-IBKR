@@ -194,6 +194,12 @@ One-time install (the last step that needs the PC): `sudo bash /srv/tradebot/bot
 ### Backfill study and weekend runs (9 Dec)
 - The Friday-night backfill keeps running through the weekend, until Monday 03:30 New York (`stop_time` skips Saturday
   and Sunday), which roughly doubles the weekly throughput. `history/status.json` updates after every name-day.
+- One stop time is fixed when the run starts and both phases use it (`stop_time`); a start inside a weekday's
+  recording hours (03:30-20:05 New York) does nothing. The bars are for the last finished session (`eod_day`) and get
+  at most half of the run (`eod_share`). A request IBKR never answers times out after 120 s and the run waits 5
+  minutes (`stall_wait`) instead of hanging or writing the name off. The server sync keeps the recorder's systemd
+  units equal to the repo on every run. (All from 20 Dec 2026: the unit had been stuck on an 8-hour limit, and a
+  run whose bars ended at 03:30 carried on into Friday 18 Dec's session until that limit killed it.)
 - After each run, `history_study.py` puts every backfilled day through `features.build` (the same features as the
   live recorder and the hourly engine). It pools per-name-day rank correlations and top/bottom-fifth next moves for
   trade_imb, ofi_norm, block_share, speed, max_speed, avg_size and spread, with t-stats by name-day and by date, into

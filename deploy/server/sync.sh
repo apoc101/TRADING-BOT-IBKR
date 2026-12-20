@@ -24,6 +24,16 @@ now_ny() { TZ=America/New_York date +%H%M; }
 asbot git -C "$BOT" fetch -q origin main || echo "fetch failed"
 new=$(asbot git -C "$BOT" rev-parse origin/main 2>/dev/null || echo "")
 old=$(cat "$STATE/deployed" 2>/dev/null || asbot git -C "$BOT" rev-parse HEAD)
+# the recorder's own units are kept equal to the repo on every run, not only in the deploy that changed them: the
+# backfill unit sat on its first version (8 h limit, 1G) for 10 days because the deploy that changed it missed it.
+# Installing a unit never restarts anything; a running job keeps its old limits until its next start.
+for u in "$BOT"/deploy/recorder/*.service "$BOT"/deploy/recorder/*.timer; do
+  i="/etc/systemd/system/$(basename "$u")"
+  if [ -f "$i" ] && ! cmp -s "$u" "$i"; then
+    install -m 644 "$u" /etc/systemd/system/ && systemctl daemon-reload \
+      && echo "$(date -u +%FT%TZ) unit $(basename "$u") brought up to date" >> "$STATE/history.log"
+  fi
+done
 if [ -n "$new" ] && [ "$new" != "$old" ]; then
   changed=$(asbot git -C "$BOT" diff --name-only "$old" "$new" 2>/dev/null || echo "ALL")
   asbot git -C "$BOT" reset -q --hard "$new"
