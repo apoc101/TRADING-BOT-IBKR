@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21T11:25:14.554996+00:00",
+ "time": "2026-12-21T11:35:18.049358+00:00",
  "state": "recording",
  "day": "2026-12-21",
  "connected": true,
@@ -26,7 +26,7 @@
   "ZONE"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 574.9,
+ "l1_rows_per_min": 678.0,
  "watching": {
   "ADAG": [
    "scanner TOP_PERC_GAIN #16"
@@ -42,13 +42,13 @@
    "news news #50033"
   ],
   "AKTX": [
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "ALGS": [
    "scanner TOP_PERC_GAIN #18"
   ],
   "ATHR": [
-   "scanner TOP_PERC_LOSE #20"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "ATPC": [
    "scanner TOP_PERC_GAIN #2"
@@ -130,7 +130,7 @@
    "scanner TOP_PERC_GAIN #4"
   ],
   "MOB": [
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "NVEC": [
    "news legal #49940"
@@ -157,10 +157,10 @@
    "scanner HOT_BY_VOLUME #10"
   ],
   "SER": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "SORN": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "SPY": [
    "core"
@@ -179,13 +179,14 @@
    "news legal #49927"
   ],
   "TKLF": [
-   "scanner TOP_PERC_LOSE #24"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "TULP": [
-   "scanner HOT_BY_VOLUME #19"
+   "scanner HOT_BY_VOLUME #20"
   ],
   "UTSI": [
-   "scanner TOP_PERC_LOSE #22"
+   "news sec-6k #50647",
+   "scanner TOP_PERC_LOSE #19"
   ],
   "WGO": [
    "switcher new_low_capitulation_long buy"
@@ -237,7 +238,7 @@
  ],
  "quiet": {
   "since": "2026-12-21T09:00:17+00:00",
-  "minutes": 144,
+  "minutes": 154,
   "missing": 0,
   "gaps": []
  },
@@ -256,19 +257,13 @@
   ]
  },
  "rows": {
-  "l1": 100428,
-  "trades": 132105,
-  "quotes": 86234,
-  "depth": 265983,
-  "events": 361
+  "l1": 105680,
+  "trades": 140117,
+  "quotes": 89347,
+  "depth": 275183,
+  "events": 411
  },
  "errors": [
-  {
-   "t": 1797844523,
-   "code": 101,
-   "symbol": "ZONE",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797844545,
    "code": 2152,
@@ -321,6 +316,12 @@
    "t": 1797850838,
    "code": 101,
    "symbol": "XE",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797852638,
+   "code": 101,
+   "symbol": "ZONE",
    "msg": "Max number of tickers has been reached"
   }
  ]
