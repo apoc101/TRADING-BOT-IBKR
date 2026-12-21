@@ -62,7 +62,7 @@ jobs:
 
       - name: Delivery failures (SEC fails to deliver, exchange threshold lists)
         if: contains(inputs.only, 'ftd') || contains(inputs.only, 'threshold')
-        timeout-minutes: 90          # a slow source must not cost the parts already downloaded: the save step still runs
+        timeout-minutes: 60          # a slow source must not cost the parts already downloaded: the save step still runs
         continue-on-error: true
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
