@@ -1,68 +1,39 @@
 {
- "signal_date": "2026-12-18",
- "for_session": "2026-12-21",
- "made": "2026-12-18T21:32:49.372061+00:00",
+ "signal_date": "2026-12-21",
+ "for_session": "2026-12-22",
+ "made": "2026-12-21T21:34:22.080631+00:00",
  "version": 3,
  "candidates": [
   {
-   "strategy": "first_new_high_long",
-   "tier": "main",
-   "side": "buy",
-   "symbol": "BEP",
-   "settings": {
-    "vr": 2.5,
-    "gap_days": 126,
-    "hold": 40,
-    "stop": 0.1
-   },
-   "close": 36.37,
-   "dollar_vol_m": 38.2,
-   "easy_to_borrow": null
-  },
-  {
-   "strategy": "first_new_high_long",
-   "tier": "main",
-   "side": "buy",
-   "symbol": "CSCO",
-   "settings": {
-    "vr": 2.5,
-    "gap_days": 126,
-    "hold": 40,
-    "stop": 0.1
-   },
-   "close": 130.97,
-   "dollar_vol_m": 3191.23,
-   "easy_to_borrow": null
-  },
-  {
-   "strategy": "new_low_capitulation_long",
+   "strategy": "reverse_split_short",
    "tier": "small",
-   "side": "buy",
-   "symbol": "MLYS",
+   "side": "short",
+   "symbol": "RETO",
    "settings": {
-    "d": 0.05,
-    "vr": 2,
-    "hold": 20,
+    "f": 2,
+    "hold": 5,
     "stop": null
    },
-   "close": 12.64,
-   "dollar_vol_m": 19.99,
-   "easy_to_borrow": null
+   "close": 6.66,
+   "dollar_vol_m": 5.08,
+   "easy_to_borrow": false
   },
   {
-   "strategy": "new_low_capitulation_long",
-   "tier": "small",
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
    "side": "buy",
-   "symbol": "WGO",
+   "symbol": "NOV",
    "settings": {
-    "d": 0.05,
-    "vr": 2,
     "hold": 20,
-    "stop": null
+    "part": "news_insider_buy_long"
    },
-   "close": 21.61,
-   "dollar_vol_m": 16.1,
-   "easy_to_borrow": null
+   "close": 17.64,
+   "dollar_vol_m": 77.73,
+   "easy_to_borrow": null,
+   "insider_value10_usd": 103860,
+   "market_cap_usd": 6288880124,
+   "cap_source": "sec shares",
+   "ret20_pct": 10.7
   }
  ],
  "parts": [
@@ -90,10 +61,7 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "BEP",
-    "CSCO"
-   ],
+   "candidates": [],
    "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only."
   },
   {
@@ -165,10 +133,7 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "MLYS",
-    "WGO"
-   ],
+   "candidates": [],
    "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only."
   },
   {
@@ -177,7 +142,9 @@
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "RETO"
+   ],
    "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows)."
   },
   {
@@ -231,57 +198,38 @@
    "side": "long",
    "wired": "bot",
    "why": "buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run",
-   "candidates": [],
+   "candidates": [
+    "NOV"
+   ],
    "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
    "bot_near": [
     {
-     "symbol": "BBCI",
-     "value10_usd": 1215852,
-     "cap_usd": null,
-     "cap_source": null,
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "BORR",
-     "value10_usd": 1328000,
-     "cap_usd": 1496139055,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
-    },
-    {
-     "symbol": "BZUN",
-     "value10_usd": 260480,
-     "cap_usd": 1087735684,
+     "symbol": "TROX",
+     "value10_usd": 296735,
+     "cap_usd": 269900879,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     },
     {
-     "symbol": "LIS",
-     "value10_usd": 492000,
-     "cap_usd": null,
-     "cap_source": null,
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "PRTA",
-     "value10_usd": 2162703,
-     "cap_usd": 398987914,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
-    },
-    {
-     "symbol": "PYXS",
-     "value10_usd": 244928,
-     "cap_usd": 266725517,
+     "symbol": "VANI",
+     "value10_usd": 1465364,
+     "cap_usd": 128088766,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     },
     {
-     "symbol": "SPTX",
-     "value10_usd": 799956,
-     "cap_usd": 1108082426,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
+     "symbol": "XTIA",
+     "value10_usd": 164400,
+     "cap_usd": 35018636,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "YSG",
+     "value10_usd": 825338,
+     "cap_usd": 9123367169,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
     }
    ]
   },
@@ -341,11 +289,14 @@
   }
  ],
  "near_close": {
-  "BOT": 23.64,
-  "WOLF": 30.4,
-  "MLKN": 12.81,
-  "PWP": 7.9,
-  "LEN": 64.02,
-  "BIRK": 26.14
+  "GRND": 18.68,
+  "LIFE": 44.58,
+  "PI": 211.89,
+  "BEP": 36.29,
+  "CSCO": 131.5,
+  "FTH": 7.7,
+  "MLYS": 13.68,
+  "WGO": 22.61,
+  "RH": 56.53
  }
 }
