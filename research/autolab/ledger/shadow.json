@@ -242,5 +242,38 @@
   },
   "since": "2026-12-19",
   "why": "2026-12-19 near miss by count (93 trades); weekly-study idea W2026-12-18-1; 2021 carries the average: +4.68%/trade over 93 test trades."
+ },
+ {
+  "family": "lottery_short",
+  "tier": "main",
+  "params": {
+   "k": 10,
+   "hold": 10,
+   "stop": null
+  },
+  "since": "2026-12-21",
+  "why": "2026-12-21 limit-order retest thread: auction execution +1.82%/trade over 582 test trades, fails only the luck test (0.031). The forward log tracks the market-order version of the same signals."
+ },
+ {
+  "family": "daytime_reversal_short",
+  "tier": "small",
+  "params": {
+   "k": 10,
+   "hold": 20,
+   "stop": null
+  },
+  "since": "2026-12-21",
+  "why": "2026-12-21 limit-order retest thread: resting-limit execution +3.32%/trade over 337 filled test trades (59% fill rate), fails only the luck test (0.40). The forward log tracks the market-order version of the same signals."
+ },
+ {
+  "family": "crash_odds_short",
+  "tier": "small",
+  "params": {
+   "min_odds": 0.05,
+   "hold": 10,
+   "stop": null
+  },
+  "since": "2026-12-21",
+  "why": "2026-12-21 limit-order retest thread: auction execution +4.48%/trade over 401 test trades, fails only the luck test (0.48). The forward log tracks the market-order version of the same signals."
  }
 ]
