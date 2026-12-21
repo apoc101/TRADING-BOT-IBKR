@@ -1,8 +1,7 @@
-Result=timeout
-ExecMainExitTimestamp=Sun 2026-12-20 10:09:35 UTC
-ExecMainStatus=15
-ActiveState=failed
-2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,937 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
+Result=success
+ExecMainExitTimestamp=
+ExecMainStatus=0
+ActiveState=activating
 2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,937 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
 2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,937 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
 2026-12-20T04:51:03+00:00 vps-23119a33 python[442447]: 2026-12-20 04:51:03,937 INFO API connection ready
@@ -82,3 +81,4 @@ ActiveState=failed
 2026-12-20T10:09:35+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'timeout'.
 2026-12-20T10:09:35+00:00 vps-23119a33 systemd[1]: Failed to start tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
 2026-12-20T10:09:35+00:00 vps-23119a33 systemd[1]: tradebot-orderflow-backfill.service: Consumed 31.941s CPU time, 180.1M memory peak, 0B memory swap peak.
+2026-12-21T02:01:31+00:00 vps-23119a33 systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York)...
