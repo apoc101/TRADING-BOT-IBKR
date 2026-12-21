@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21T10:54:04.199910+00:00",
+ "time": "2026-12-21T11:04:37.516463+00:00",
  "state": "recording",
  "day": "2026-12-21",
  "connected": true,
@@ -27,7 +27,7 @@
   "ZONE"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 663.7,
+ "l1_rows_per_min": 647.9,
  "watching": {
   "ADAG": [
    "scanner TOP_PERC_GAIN #17"
@@ -45,7 +45,7 @@
    "scanner TOP_PERC_GAIN #19"
   ],
   "ATHR": [
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "ATPC": [
    "scanner TOP_PERC_GAIN #2"
@@ -54,7 +54,7 @@
    "news legal #49920"
   ],
   "BDRX": [
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "BEP": [
    "switcher first_new_high_long buy"
@@ -154,7 +154,7 @@
    "scanner TOP_PERC_GAIN #10"
   ],
   "ROLR": [
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "SCNI": [
    "scanner HOT_BY_VOLUME #10"
@@ -178,10 +178,10 @@
    "news legal #49927"
   ],
   "TKLF": [
-   "scanner TOP_PERC_LOSE #20"
+   "scanner TOP_PERC_LOSE #22"
   ],
   "TULP": [
-   "scanner HOT_BY_VOLUME #18"
+   "scanner HOT_BY_VOLUME #19"
   ],
   "UTSI": [
    "scanner TOP_PERC_LOSE #23"
@@ -193,7 +193,7 @@
    "switcher near close"
   ],
   "ZDGE": [
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "ZJYL": [
    "scanner TOP_PERC_LOSE #6"
@@ -236,7 +236,7 @@
  ],
  "quiet": {
   "since": "2026-12-21T09:00:17+00:00",
-  "minutes": 113,
+  "minutes": 123,
   "missing": 0,
   "gaps": []
  },
@@ -255,25 +255,13 @@
   ]
  },
  "rows": {
-  "l1": 80789,
-  "trades": 107753,
-  "quotes": 73019,
-  "depth": 224556,
-  "events": 263
+  "l1": 87117,
+  "trades": 115884,
+  "quotes": 75955,
+  "depth": 233321,
+  "events": 280
  },
  "errors": [
-  {
-   "t": 1797843634,
-   "code": 2152,
-   "symbol": "MLYS",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797843644,
-   "code": 2152,
-   "symbol": "CSBR",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NY"
-  },
   {
    "t": 1797844523,
    "code": 101,
@@ -318,6 +306,18 @@
   },
   {
    "t": 1797849925,
+   "code": 101,
+   "symbol": "XE",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797850838,
+   "code": 101,
+   "symbol": "ZONE",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797850838,
    "code": 101,
    "symbol": "XE",
    "msg": "Max number of tickers has been reached"
