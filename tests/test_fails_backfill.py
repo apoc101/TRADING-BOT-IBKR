@@ -65,3 +65,20 @@ def test_threshold_writes_rows(tmp_path, monkeypatch):
     fb.threshold(tmp_path, date.today().year)
     r = _rows(tmp_path / "threshold.csv.gz")
     assert {(x["symbol"], x["market"]) for x in r} == {("AARD", "nasdaq"), ("GME", "nyse")}
+
+
+def test_threshold_drops_a_source_that_never_answers(tmp_path, monkeypatch):
+    calls = {"nasdaq": 0, "nyse": 0}
+
+    def fake(url, params=None):
+        if "nasdaqth" in url:
+            calls["nasdaq"] += 1
+            return "Symbol|Security Name|Market Category|Reg SHO Threshold Flag|Rule 3210|Filler\n20260101\n"   # empty list
+        calls["nyse"] += 1
+        return "<html>blocked</html>"
+    monkeypatch.setattr(fb, "_fetch", fake)
+    monkeypatch.setattr(fb, "GIVE_UP", 50)
+    fb.threshold(tmp_path, date.today().year - 2)
+    assert calls["nasdaq"] > 500                       # empty lists are real files: the source is kept
+    assert calls["nyse"] <= 3 * 80                     # each NYSE market is dropped after ~50 misses (chunks of 40)
+    assert _rows(tmp_path / "threshold.csv.gz") == []

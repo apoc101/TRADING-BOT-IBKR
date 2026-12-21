@@ -38,6 +38,7 @@ NASDAQ_TH = "https://www.nasdaqtrader.com/dynamic/symdir/regsho/nasdaqth{d:%Y%m%
 NYSE_TH = "https://www.nyse.com/api/regulatory/threshold-securities/download"
 NYSE_MARKETS = {"nyse": "NYSE", "american": "NYSE American", "arca": "NYSE Arca"}
 UA = {"User-Agent": "research-backfill/1.0 (private research)", "Accept": "text/plain, */*"}
+GIVE_UP = 120                           # requests in a row with no usable list before a source is dropped
 SYM = re.compile(r"^[A-Z][A-Z0-9.\-]{0,7}$")
 LOG: list[str] = []
 
@@ -138,53 +139,63 @@ def parse_threshold(text: str) -> list[str]:
 
 
 def _fetch(url: str, params: dict | None = None) -> str | None:
-    for i in range(3):
+    for i in range(2):
         try:
-            r = requests.get(url, headers=UA, params=params, timeout=60)
+            r = requests.get(url, headers=UA, params=params, timeout=20)
         except requests.RequestException:
-            time.sleep(2 * (i + 1))
+            time.sleep(1 + i)
             continue
         if r.status_code == 200:
             return r.text
-        if r.status_code in (403, 404):
+        if r.status_code in (400, 401, 403, 404):
             return None
-        time.sleep(3 * (i + 1))
+        time.sleep(2 * (i + 1))
     return None
 
 
-def threshold(out: Path, from_year: int) -> None:
+def threshold(out: Path, from_year: int, budget_min: float = 60.0) -> None:
+    """Newest days first, one source at a time, so a slow or blocking source costs minutes, not the run: a source is
+    dropped after GIVE_UP requests in a row with no usable file, and everything stops at the time budget."""
     days = [d for d in (date(from_year, 1, 1) + timedelta(days=i) for i in range((date.today() - date(from_year, 1, 1)).days + 1))
-            if d.weekday() < 5]
+            if d.weekday() < 5][::-1]
+    t_end = time.time() + budget_min * 60
     rows: list[tuple[str, str, str]] = []
-    sample: dict[str, str] = {}
 
     def nasdaq(d):
-        t = _fetch(NASDAQ_TH.format(d=d))
-        return d, "nasdaq", t
+        return _fetch(NASDAQ_TH.format(d=d))
 
-    def nyse(arg):
-        d, mk = arg
-        t = _fetch(NYSE_TH, {"selectedDate": f"{d:%d-%b-%Y}", "market": NYSE_MARKETS[mk]})
-        return d, mk, t
+    def nyse(mk):
+        return lambda d: _fetch(NYSE_TH, {"selectedDate": f"{d:%d-%b-%Y}", "market": NYSE_MARKETS[mk]})
 
-    jobs = [(nasdaq, d) for d in days] + [(nyse, (d, mk)) for d in days for mk in NYSE_MARKETS]
-    hits: dict[tuple[str, int], int] = {}
-    with cf.ThreadPoolExecutor(4) as ex:
-        for d, mk, text in ex.map(lambda j: j[0](j[1]), jobs):
-            if not text:
-                continue
-            syms = parse_threshold(text)
-            if syms or "|" in text or "," in text:
-                hits[(mk, d.year)] = hits.get((mk, d.year), 0) + 1
-            sample.setdefault(mk, text[:300].replace("\r", "").replace("\n", " // "))
-            rows += [(d.isoformat(), s, mk) for s in syms]
+    for mk, fn in [("nasdaq", nasdaq)] + [(mk, nyse(mk)) for mk in NYSE_MARKETS]:
+        hits: dict[int, int] = {}
+        sample, misses, asked, why = "NONE", 0, 0, "all days asked"
+        with cf.ThreadPoolExecutor(4) as ex:
+            for i in range(0, len(days), 40):
+                if time.time() > t_end:
+                    why = "time budget reached"
+                    break
+                if misses >= GIVE_UP:
+                    why = f"{GIVE_UP} requests in a row gave no usable file"
+                    break
+                chunk = days[i:i + 40]
+                for d, text in zip(chunk, ex.map(fn, chunk)):
+                    asked += 1
+                    if not text or not text.lstrip()[:6].lower().startswith("symbol"):
+                        misses += 1                              # holidays are a handful; a blocked source is every day
+                        continue
+                    syms = parse_threshold(text)                 # a real list can be empty (header only)
+                    misses = 0
+                    hits[d.year] = hits.get(d.year, 0) + 1
+                    if sample == "NONE":
+                        sample = text[:300].replace("\r", "").replace("\n", " // ")
+                    rows += [(d.isoformat(), s, mk) for s in syms]
+        log(f"threshold {mk}: asked {asked} of {len(days)} days ({why}); days with a list by year "
+            f"{dict(sorted(hits.items()))}; sample: {sample}")
     fh, w = writer(out / "threshold.csv.gz", ["date", "symbol", "market"])
     w.writerows(sorted(set(rows)))
     fh.close()
-    for mk in ["nasdaq", *NYSE_MARKETS]:
-        yrs = {y: n for (m, y), n in sorted(hits.items()) if m == mk}
-        log(f"threshold {mk}: days with a file by year {yrs}; sample: {sample.get(mk, 'NONE')}")
-    log(f"threshold: {len(set(rows))} rows over {len(days)} weekdays")
+    log(f"threshold: {len(set(rows))} rows")
 
 
 def main() -> int:
