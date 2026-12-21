@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-21T19:47:24.242847+00:00",
+ "generated_at": "2026-12-21T19:55:10.929053+00:00",
  "log_day": "2026-12-21",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-21T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-21T14:47:14-05:00",
+  "last_pass_at": "2026-12-21T14:55:06-05:00",
   "last_bar": 20,
   "last_error": null,
   "runs": [
+   {
+    "id": 50885495979,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-21T19:54:12Z",
+    "updated_at": "2026-12-21T19:54:23Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50885495979"
+   },
    {
     "id": 50884094024,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-21T19:46:35Z",
-    "updated_at": "2026-12-21T19:46:44Z",
+    "updated_at": "2026-12-21T19:47:31Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50884094024"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-21T15:16:35Z",
     "updated_at": "2026-12-21T15:17:31Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50831871596"
-   },
-   {
-    "id": 50828800735,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-21T15:01:34Z",
-    "updated_at": "2026-12-21T15:02:35Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50828800735"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-21T14:47:00-05:00",
+  "as_of": "2026-12-21T14:54:00-05:00",
   "min_score": 70,
   "stocks": 490,
   "live_qualifying": 4,
@@ -8353,6 +8353,10 @@
    {
     "at": "2026-12-21T14:47:14-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-21T14:55:06-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8463,6 +8467,11 @@
    },
    {
     "at": "2026-12-21T14:47:14-05:00",
+    "bar": 20,
+    "open": 0
+   },
+   {
+    "at": "2026-12-21T14:55:06-05:00",
     "bar": 20,
     "open": 0
    }
@@ -8654,7 +8663,7 @@
   },
   {
    "date": "2026-12-21",
-   "passes": 22,
+   "passes": 23,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -21143,11 +21152,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-21T19:47:23+00:00",
+  "checked_at": "2026-12-21T19:55:09+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 22,
+  "passes_today": 23,
   "open_trades": 1,
   "halt": {
    "halted": false
@@ -23265,8 +23274,8 @@
     "open_pct": 3.38,
     "sessions_held": 19,
     "sessions_left": 1,
-    "now": 12.03,
-    "now_pct": 4.16,
+    "now": 11.9,
+    "now_pct": 3.03,
     "n": 3,
     "nl": "sec-6k, news"
    },
@@ -23290,8 +23299,8 @@
     "open_pct": -28.82,
     "sessions_held": 19,
     "sessions_left": 1,
-    "now": 12.82,
-    "now_pct": -30.29
+    "now": 12.84,
+    "now_pct": -30.18
    },
    {
     "symbol": "MEI",
@@ -23389,8 +23398,8 @@
     "open_pct": -3.52,
     "sessions_held": 34,
     "sessions_left": 6,
-    "now": 11.75,
-    "now_pct": -1.51
+    "now": 11.695,
+    "now_pct": -1.97
    },
    {
     "symbol": "SMMT",
@@ -23412,8 +23421,8 @@
     "open_pct": 17.26,
     "sessions_held": 14,
     "sessions_left": 6,
-    "now": 22.865,
-    "now_pct": 14.38,
+    "now": 22.68,
+    "now_pct": 13.46,
     "n": 1,
     "nl": "news"
    },
@@ -23437,8 +23446,8 @@
     "open_pct": -0.31,
     "sessions_held": 32,
     "sessions_left": 8,
-    "now": 150.63,
-    "now_pct": -2.6,
+    "now": 150.6,
+    "now_pct": -2.62,
     "n": 1,
     "nl": "merger-acquisition"
    },
@@ -23462,8 +23471,8 @@
     "open_pct": -0.07,
     "sessions_held": 30,
     "sessions_left": 10,
-    "now": 97.13,
-    "now_pct": -1.08,
+    "now": 97.175,
+    "now_pct": -1.03,
     "n": 2,
     "nl": "other news, news"
    },
@@ -23517,11 +23526,11 @@
     "sessions_held": 8,
     "sessions_left": 12,
     "acct_pct": -8.56,
-    "now": 13.44,
-    "now_pct": -10.16,
-    "acct_now_pct": -10.16,
-    "pnl_gbp": -5.08,
-    "pnl10_gbp": -5.08,
+    "now": 13.42,
+    "now_pct": -10.29,
+    "acct_now_pct": -10.29,
+    "pnl_gbp": -5.14,
+    "pnl10_gbp": -5.14,
     "n": 1,
     "nl": "FDA adcomm scheduled"
    },
@@ -23546,11 +23555,11 @@
     "sessions_held": 7,
     "sessions_left": 13,
     "acct_pct": 9.68,
-    "now": 10.06,
-    "now_pct": 10.01,
-    "acct_now_pct": 10.01,
-    "pnl_gbp": 6.25,
-    "pnl10_gbp": 6.25,
+    "now": 10.05,
+    "now_pct": 9.9,
+    "acct_now_pct": 9.9,
+    "pnl_gbp": 6.18,
+    "pnl10_gbp": 6.18,
     "n": 2,
     "nl": "insider buy, small insider buy"
    },
@@ -23575,11 +23584,11 @@
     "sessions_held": 7,
     "sessions_left": 13,
     "acct_pct": -0.74,
-    "now": 71.61,
-    "now_pct": -9.93,
-    "acct_now_pct": -9.93,
-    "pnl_gbp": -9.63,
-    "pnl10_gbp": -9.63,
+    "now": 71.96,
+    "now_pct": -9.49,
+    "acct_now_pct": -9.49,
+    "pnl_gbp": -9.2,
+    "pnl10_gbp": -9.2,
     "n": 8,
     "nl": "offering, investor-event, news, 13D stake, insider sell",
     "nw": "offering"
@@ -23604,9 +23613,9 @@
     "open_pct": -0.54,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 13.375,
-    "now_pct": 3.68,
-    "pnl10_gbp": 6.31
+    "now": 13.39,
+    "now_pct": 3.8,
+    "pnl10_gbp": 6.52
    },
    {
     "symbol": "DAKT",
@@ -23654,9 +23663,9 @@
     "open_pct": -6.16,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 19.35,
-    "now_pct": -6.16,
-    "pnl10_gbp": -11.63
+    "now": 19.355,
+    "now_pct": -6.13,
+    "pnl10_gbp": -11.57
    },
    {
     "symbol": "CYPH",
@@ -23678,9 +23687,9 @@
     "open_pct": -5.56,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 9.03,
-    "now_pct": 10.33,
-    "pnl10_gbp": 10.31,
+    "now": 8.92,
+    "now_pct": 11.42,
+    "pnl10_gbp": 11.39,
     "n": 2,
     "nl": "news, insider sell"
    },
@@ -23704,8 +23713,8 @@
     "open_pct": 0.33,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 64.505,
-    "now_pct": 1.78,
+    "now": 64.47,
+    "now_pct": 1.72,
     "n": 14,
     "nl": "news"
    },
@@ -23730,11 +23739,11 @@
     "sessions_held": 2,
     "sessions_left": 18,
     "acct_pct": 3.04,
-    "now": 66.65,
-    "now_pct": 2.7,
-    "acct_now_pct": 2.7,
-    "pnl_gbp": 4.67,
-    "pnl10_gbp": 4.63,
+    "now": 66.97,
+    "now_pct": 3.19,
+    "acct_now_pct": 3.19,
+    "pnl_gbp": 5.51,
+    "pnl10_gbp": 5.47,
     "n": 9,
     "nl": "dividend, earnings, sec-8k, 8-K 2.02, 8-K 8.01, news"
    },
@@ -23758,8 +23767,8 @@
     "open_pct": -1.31,
     "sessions_held": 1,
     "sessions_left": 19,
-    "now": 13.22,
-    "now_pct": 1.85,
+    "now": 13.23,
+    "now_pct": 1.93,
     "n": 5,
     "nl": "news, earnings, sec-8k, 8-K 2.02"
    },
@@ -23783,8 +23792,8 @@
     "open_pct": -10.23,
     "sessions_held": 1,
     "sessions_left": 19,
-    "now": 8.05,
-    "now_pct": -8.52,
+    "now": 8.035,
+    "now_pct": -8.69,
     "n": 6,
     "nl": "news"
    },
@@ -23808,8 +23817,8 @@
     "open_pct": 4.94,
     "sessions_held": 1,
     "sessions_left": 19,
-    "now": 28.44,
-    "now_pct": -1.83,
+    "now": 28.52,
+    "now_pct": -1.55,
     "n": 7,
     "nl": "sec-8k, 8-K 1.01, unregistered share sale, 8-K 8.01, mover 25%, mover 10%",
     "nw": "unregistered share sale"
@@ -23834,8 +23843,8 @@
     "open_pct": -3.87,
     "sessions_held": 17,
     "sessions_left": 23,
-    "now": 52.25,
-    "now_pct": -2.58,
+    "now": 52.225,
+    "now_pct": -2.63,
     "n": 9,
     "nl": "news, trial results posted, sec-6k"
    },
@@ -23885,8 +23894,8 @@
     "open_pct": -5.1,
     "sessions_held": 14,
     "sessions_left": 26,
-    "now": 7.24,
-    "now_pct": -5.24
+    "now": 7.225,
+    "now_pct": -5.43
    },
    {
     "symbol": "JJSF",
@@ -23908,8 +23917,8 @@
     "open_pct": -7.55,
     "sessions_held": 21,
     "sessions_left": 39,
-    "now": 91.44,
-    "now_pct": -7.02
+    "now": 91.32,
+    "now_pct": -7.14
    },
    {
     "symbol": "BEP",
@@ -23927,8 +23936,8 @@
     "stake10_gbp": null,
     "entry": 36.43,
     "entry_live": true,
-    "now": 36.13,
-    "now_pct": -0.82
+    "now": 36.17,
+    "now_pct": -0.71
    },
    {
     "symbol": "CSCO",
@@ -23946,8 +23955,8 @@
     "stake10_gbp": null,
     "entry": 130.485,
     "entry_live": true,
-    "now": 131.95,
-    "now_pct": 1.12,
+    "now": 131.925,
+    "now_pct": 1.1,
     "n": 10,
     "nl": "insider sell, news, sec-8k, 8-K 5.07"
    },
@@ -23967,8 +23976,8 @@
     "stake10_gbp": null,
     "entry": 14.37,
     "entry_live": true,
-    "now": 13.555,
-    "now_pct": -5.67,
+    "now": 13.535,
+    "now_pct": -5.81,
     "n": 8,
     "nl": "other news, news, fda, sec-8k, 8-K 5.05, 8-K 7.01"
    }
@@ -24594,8 +24603,8 @@
     "stake_floor_pct": 5.0,
     "stage": "pick",
     "rank": 1,
-    "now": 36.13,
-    "move_pct": -0.66
+    "now": 36.17,
+    "move_pct": -0.55
    },
    {
     "symbol": "CSCO",
@@ -24609,8 +24618,8 @@
     "stake_floor_pct": 5.0,
     "stage": "pick",
     "rank": 2,
-    "now": 131.95,
-    "move_pct": 0.75,
+    "now": 131.925,
+    "move_pct": 0.73,
     "n": 10,
     "nl": "insider sell, news, sec-8k, 8-K 5.07"
    },
@@ -24626,8 +24635,8 @@
     "stake_floor_pct": 4.41,
     "stage": "pick",
     "rank": 3,
-    "now": 13.555,
-    "move_pct": 7.24,
+    "now": 13.535,
+    "move_pct": 7.08,
     "n": 8,
     "nl": "other news, news, fda, sec-8k, 8-K 5.05, 8-K 7.01"
    },
@@ -24643,8 +24652,8 @@
     "stake_floor_pct": 4.41,
     "stage": "signal",
     "rank": null,
-    "now": 22.495,
-    "move_pct": 4.1,
+    "now": 22.6,
+    "move_pct": 4.58,
     "n": 11,
     "nl": "news, dividend, sec-8k, 8-K 5.02, 8-K 5.07, earnings"
    },
@@ -24670,7 +24679,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 44.56,
+    "now": 44.41,
     "n": 2,
     "nl": "insider sell"
    },
@@ -24683,7 +24692,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 213.96,
+    "now": 213.01,
     "n": 2,
     "nl": "insider sell, news"
    },
@@ -24696,7 +24705,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 6.98,
+    "now": 6.95,
     "n": 2,
     "nl": "insider buy, insider sell"
    }
@@ -24731,20 +24740,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2022.46,
-   "since_start_gbp": 22.46,
-   "today_gbp": -9.82,
+   "value_gbp": 2023.6,
+   "since_start_gbp": 23.6,
+   "today_gbp": -8.68,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-21T14:47:23.766363-05:00"
+   "at": "2026-12-21T14:55:10.319062-05:00"
   },
   "account10_live": {
-   "value_gbp": 1965.7,
-   "since_start_gbp": -34.3,
-   "today_gbp": 27.97,
+   "value_gbp": 1968.19,
+   "since_start_gbp": -31.81,
+   "today_gbp": 30.46,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-21T14:47:23.766363-05:00"
+   "at": "2026-12-21T14:55:10.319062-05:00"
   },
   "news_feeds": [
    {
@@ -30741,7 +30750,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-21T19:47:03.065458+00:00",
+  "fetched_at": "2026-12-21T19:54:51.310501+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -30755,22 +30764,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -32111,6 +32120,25 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-21T19:52:26.341Z",
+    "s": "PTLO",
+    "label": "legal",
+    "title": "What Should Portillo's Inc. Investors Know After 23.2% Stock Drop? The Law Offices of Frank R. Cruz Outlines Securities Fraud Class Action Lead Plaintiff Deadli",
+    "url": "https://www.prnewswire.com/news-releases/what-should-portillos-inc-investors-know-after-23-2-stock-drop-the-law-offices-of-frank-r-cruz-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302972923.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 396195197,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-21T19:45:26.380Z",
     "s": "MEGL",
@@ -34465,28 +34493,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-21T18:40:26.357Z",
-    "s": "PMI",
-    "label": "8-K 5.02",
-    "title": "PMI 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-    "url": "https://www.sec.gov/Archives/edgar/data/2030617/000143774926040408/0001437749-26-040408-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 14372500,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 2984,
+  "signals_3d": 2983,
   "ours": [
    {
     "s": "NVDA",
