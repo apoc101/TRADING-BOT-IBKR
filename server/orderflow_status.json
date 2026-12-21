@@ -1,11 +1,11 @@
 {
- "time": "2026-12-21T10:44:31.222866+00:00",
+ "time": "2026-12-21T10:54:04.199910+00:00",
  "state": "recording",
  "day": "2026-12-21",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 56,
+ "streaming": 55,
  "hot": [
   "CSBR",
   "ATPC",
@@ -23,28 +23,29 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
+  "XE",
   "ZONE"
  ],
- "line_cap": 56,
- "l1_rows_per_min": 574.1,
+ "line_cap": 55,
+ "l1_rows_per_min": 663.7,
  "watching": {
   "ADAG": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "AHRT": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "AJG": [
    "news news #50033"
   ],
   "AKTX": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "ALGS": [
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "ATHR": [
-   "scanner TOP_PERC_LOSE #20"
+   "scanner TOP_PERC_LOSE #21"
   ],
   "ATPC": [
    "scanner TOP_PERC_GAIN #2"
@@ -62,10 +63,10 @@
    "switcher near close"
   ],
   "BTQ": [
-   "scanner HOT_BY_VOLUME #9"
+   "scanner HOT_BY_VOLUME #8"
   ],
   "CITR": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "CSBR": [
    "news partnership #50213",
@@ -79,13 +80,10 @@
    "news legal #49928"
   ],
   "DRIO": [
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "EG": [
    "news legal #49925"
-  ],
-  "ELWT": [
-   "scanner HOT_BY_VOLUME #25"
   ],
   "FMC": [
    "news legal #49918"
@@ -106,7 +104,7 @@
    "core"
   ],
   "JOB": [
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "JUNS": [
    "scanner TOP_PERC_LOSE #2"
@@ -126,7 +124,7 @@
   ],
   "MLYS": [
    "switcher new_low_capitulation_long buy",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "MOB": [
    "scanner TOP_PERC_LOSE #11"
@@ -141,7 +139,7 @@
    "news legal #49902"
   ],
   "PFN": [
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "PWP": [
    "switcher near close"
@@ -153,10 +151,10 @@
    "scanner HOT_BY_VOLUME #4"
   ],
   "ROC": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "ROLR": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "SCNI": [
    "scanner HOT_BY_VOLUME #10"
@@ -180,13 +178,13 @@
    "news legal #49927"
   ],
   "TKLF": [
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "TULP": [
-   "scanner HOT_BY_VOLUME #15"
+   "scanner HOT_BY_VOLUME #18"
   ],
   "UTSI": [
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "WGO": [
    "switcher new_low_capitulation_long buy"
@@ -238,7 +236,7 @@
  ],
  "quiet": {
   "since": "2026-12-21T09:00:17+00:00",
-  "minutes": 103,
+  "minutes": 113,
   "missing": 0,
   "gaps": []
  },
@@ -257,19 +255,13 @@
   ]
  },
  "rows": {
-  "l1": 74999,
-  "trades": 97512,
-  "quotes": 68850,
-  "depth": 211292,
-  "events": 257
+  "l1": 80789,
+  "trades": 107753,
+  "quotes": 73019,
+  "depth": 224556,
+  "events": 263
  },
  "errors": [
-  {
-   "t": 1797843634,
-   "code": 2152,
-   "symbol": "JUNS",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1797843634,
    "code": 2152,
@@ -322,6 +314,12 @@
    "t": 1797849037,
    "code": 101,
    "symbol": "ZONE",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797849925,
+   "code": 101,
+   "symbol": "XE",
    "msg": "Max number of tickers has been reached"
   }
  ]
