@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-21T20:47:37.005085+00:00",
+ "generated_at": "2026-12-21T20:54:56.270642+00:00",
  "log_day": "2026-12-21",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-21T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-21T15:47:23-05:00",
+  "last_pass_at": "2026-12-21T15:54:52-05:00",
   "last_bar": 24,
   "last_error": null,
   "runs": [
+   {
+    "id": 50896779308,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-21T20:54:12Z",
+    "updated_at": "2026-12-21T20:54:22Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50896779308"
+   },
    {
     "id": 50895348455,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-21T20:46:35Z",
-    "updated_at": "2026-12-21T20:46:46Z",
+    "updated_at": "2026-12-21T20:47:45Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50895348455"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-21T16:31:35Z",
     "updated_at": "2026-12-21T16:32:26Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50846923496"
-   },
-   {
-    "id": 50843909914,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-21T16:16:34Z",
-    "updated_at": "2026-12-21T16:17:26Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/50843909914"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-21T15:47:00-05:00",
+  "as_of": "2026-12-21T15:54:00-05:00",
   "min_score": 70,
   "stocks": 490,
   "live_qualifying": 2,
@@ -877,7 +877,7 @@
     "lv": -0.2,
     "st": "w",
     "t": false,
-    "n": 3,
+    "n": 4,
     "nl": "legal",
     "op": null,
     "tr": null
@@ -8382,6 +8382,10 @@
    {
     "at": "2026-12-21T15:47:23-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-21T15:54:52-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8517,6 +8521,11 @@
    },
    {
     "at": "2026-12-21T15:47:23-05:00",
+    "bar": 24,
+    "open": 0
+   },
+   {
+    "at": "2026-12-21T15:54:52-05:00",
     "bar": 24,
     "open": 0
    }
@@ -8708,7 +8717,7 @@
   },
   {
    "date": "2026-12-21",
-   "passes": 27,
+   "passes": 28,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -21197,11 +21206,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-21T20:47:35+00:00",
+  "checked_at": "2026-12-21T20:54:55+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 27,
+  "passes_today": 28,
   "open_trades": 1,
   "halt": {
    "halted": false
@@ -23344,8 +23353,8 @@
     "open_pct": -28.82,
     "sessions_held": 19,
     "sessions_left": 1,
-    "now": 12.755,
-    "now_pct": -30.64
+    "now": 12.785,
+    "now_pct": -30.48
    },
    {
     "symbol": "MEI",
@@ -23367,9 +23376,9 @@
     "open_pct": -49.27,
     "sessions_held": 5,
     "sessions_left": 5,
-    "now": 7.62,
-    "now_pct": -38.55,
-    "pnl10_gbp": -57.39,
+    "now": 7.595,
+    "now_pct": -38.09,
+    "pnl10_gbp": -56.71,
     "n": 14,
     "nl": "dividend, other news, investor-event, sec-8k, 8-K 1.01, 8-K 7.01"
    },
@@ -23418,8 +23427,8 @@
     "open_pct": -3.92,
     "sessions_held": 34,
     "sessions_left": 6,
-    "now": 28.44,
-    "now_pct": -5.55,
+    "now": 28.505,
+    "now_pct": -5.33,
     "n": 2,
     "nl": "news"
    },
@@ -23443,8 +23452,8 @@
     "open_pct": -3.52,
     "sessions_held": 34,
     "sessions_left": 6,
-    "now": 11.665,
-    "now_pct": -2.22
+    "now": 11.685,
+    "now_pct": -2.05
    },
    {
     "symbol": "SMMT",
@@ -23466,8 +23475,8 @@
     "open_pct": 17.26,
     "sessions_held": 14,
     "sessions_left": 6,
-    "now": 22.62,
-    "now_pct": 13.16,
+    "now": 22.57,
+    "now_pct": 12.91,
     "n": 1,
     "nl": "news"
    },
@@ -23491,8 +23500,8 @@
     "open_pct": -0.31,
     "sessions_held": 32,
     "sessions_left": 8,
-    "now": 150.36,
-    "now_pct": -2.77,
+    "now": 150.7,
+    "now_pct": -2.55,
     "n": 1,
     "nl": "merger-acquisition"
    },
@@ -23516,8 +23525,8 @@
     "open_pct": -0.07,
     "sessions_held": 30,
     "sessions_left": 10,
-    "now": 96.645,
-    "now_pct": -1.57,
+    "now": 96.745,
+    "now_pct": -1.47,
     "n": 2,
     "nl": "other news, news"
    },
@@ -23542,11 +23551,11 @@
     "sessions_held": 8,
     "sessions_left": 12,
     "acct_pct": -6.02,
-    "now": 66.41,
-    "now_pct": -6.13,
-    "acct_now_pct": -6.13,
-    "pnl_gbp": -3.06,
-    "pnl10_gbp": -3.06,
+    "now": 66.635,
+    "now_pct": -5.82,
+    "acct_now_pct": -5.82,
+    "pnl_gbp": -2.91,
+    "pnl10_gbp": -2.91,
     "n": 2,
     "nl": "insider sell, news"
    },
@@ -23571,11 +23580,11 @@
     "sessions_held": 8,
     "sessions_left": 12,
     "acct_pct": -8.56,
-    "now": 13.44,
-    "now_pct": -10.16,
-    "acct_now_pct": -10.16,
-    "pnl_gbp": -5.08,
-    "pnl10_gbp": -5.08,
+    "now": 13.35,
+    "now_pct": -10.76,
+    "acct_now_pct": -10.76,
+    "pnl_gbp": -5.38,
+    "pnl10_gbp": -5.38,
     "n": 1,
     "nl": "FDA adcomm scheduled"
    },
@@ -23600,11 +23609,11 @@
     "sessions_held": 7,
     "sessions_left": 13,
     "acct_pct": 9.68,
-    "now": 9.92,
-    "now_pct": 8.47,
-    "acct_now_pct": 8.47,
-    "pnl_gbp": 5.29,
-    "pnl10_gbp": 5.29,
+    "now": 9.86,
+    "now_pct": 7.82,
+    "acct_now_pct": 7.82,
+    "pnl_gbp": 4.88,
+    "pnl10_gbp": 4.88,
     "n": 2,
     "nl": "insider buy, small insider buy"
    },
@@ -23629,11 +23638,11 @@
     "sessions_held": 7,
     "sessions_left": 13,
     "acct_pct": -0.74,
-    "now": 70.88,
-    "now_pct": -10.85,
-    "acct_now_pct": -10.85,
-    "pnl_gbp": -10.52,
-    "pnl10_gbp": -10.52,
+    "now": 70.155,
+    "now_pct": -11.76,
+    "acct_now_pct": -11.76,
+    "pnl_gbp": -11.4,
+    "pnl10_gbp": -11.4,
     "n": 8,
     "nl": "offering, investor-event, news, 13D stake, insider sell",
     "nw": "offering"
@@ -23658,9 +23667,9 @@
     "open_pct": -0.54,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 13.395,
-    "now_pct": 3.84,
-    "pnl10_gbp": 6.59
+    "now": 13.455,
+    "now_pct": 4.3,
+    "pnl10_gbp": 7.38
    },
    {
     "symbol": "DAKT",
@@ -23682,9 +23691,9 @@
     "open_pct": -1.78,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 14.14,
-    "now_pct": -3.08,
-    "pnl10_gbp": -5.28,
+    "now": 14.09,
+    "now_pct": -3.43,
+    "pnl10_gbp": -5.89,
     "n": 6,
     "nl": "sec-8k, 8-K 5.04, insider buy"
    },
@@ -23708,9 +23717,9 @@
     "open_pct": -6.16,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 19.2,
-    "now_pct": -6.89,
-    "pnl10_gbp": -13.0
+    "now": 19.24,
+    "now_pct": -6.69,
+    "pnl10_gbp": -12.63
    },
    {
     "symbol": "CYPH",
@@ -23732,9 +23741,9 @@
     "open_pct": -5.56,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 9.17,
-    "now_pct": 8.94,
-    "pnl10_gbp": 8.92,
+    "now": 9.24,
+    "now_pct": 8.24,
+    "pnl10_gbp": 8.22,
     "n": 2,
     "nl": "news, insider sell"
    },
@@ -23758,8 +23767,8 @@
     "open_pct": 0.33,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 64.35,
-    "now_pct": 1.53,
+    "now": 64.295,
+    "now_pct": 1.44,
     "n": 14,
     "nl": "news"
    },
@@ -23784,11 +23793,11 @@
     "sessions_held": 2,
     "sessions_left": 18,
     "acct_pct": 3.04,
-    "now": 66.65,
-    "now_pct": 2.7,
-    "acct_now_pct": 2.7,
-    "pnl_gbp": 4.67,
-    "pnl10_gbp": 4.63,
+    "now": 66.66,
+    "now_pct": 2.71,
+    "acct_now_pct": 2.71,
+    "pnl_gbp": 4.68,
+    "pnl10_gbp": 4.65,
     "n": 9,
     "nl": "dividend, earnings, sec-8k, 8-K 2.02, 8-K 8.01, news"
    },
@@ -23812,8 +23821,8 @@
     "open_pct": -1.31,
     "sessions_held": 1,
     "sessions_left": 19,
-    "now": 12.975,
-    "now_pct": -0.04,
+    "now": 13.01,
+    "now_pct": 0.23,
     "n": 5,
     "nl": "news, earnings, sec-8k, 8-K 2.02"
    },
@@ -23837,8 +23846,8 @@
     "open_pct": -10.23,
     "sessions_held": 1,
     "sessions_left": 19,
-    "now": 7.87,
-    "now_pct": -10.57,
+    "now": 7.77,
+    "now_pct": -11.7,
     "n": 6,
     "nl": "news"
    },
@@ -23862,8 +23871,8 @@
     "open_pct": 4.94,
     "sessions_held": 1,
     "sessions_left": 19,
-    "now": 28.8,
-    "now_pct": -0.59,
+    "now": 28.94,
+    "now_pct": -0.1,
     "n": 7,
     "nl": "sec-8k, 8-K 1.01, unregistered share sale, 8-K 8.01, mover 25%, mover 10%",
     "nw": "unregistered share sale"
@@ -23888,8 +23897,8 @@
     "open_pct": -3.87,
     "sessions_held": 17,
     "sessions_left": 23,
-    "now": 52.235,
-    "now_pct": -2.61,
+    "now": 52.28,
+    "now_pct": -2.53,
     "n": 9,
     "nl": "news, trial results posted, sec-6k"
    },
@@ -23913,8 +23922,8 @@
     "open_pct": 0.39,
     "sessions_held": 14,
     "sessions_left": 26,
-    "now": 16.935,
-    "now_pct": 32.51,
+    "now": 16.925,
+    "now_pct": 32.43,
     "flag": "large move since the last close; check for a split before trusting the live result",
     "n": 5,
     "nl": "sec-8k, 8-K 1.01, 8-K 7.01, news, mover 25%"
@@ -23981,8 +23990,8 @@
     "stake10_gbp": null,
     "entry": 36.43,
     "entry_live": true,
-    "now": 36.24,
-    "now_pct": -0.52
+    "now": 36.34,
+    "now_pct": -0.25
    },
    {
     "symbol": "CSCO",
@@ -24000,8 +24009,8 @@
     "stake10_gbp": null,
     "entry": 130.485,
     "entry_live": true,
-    "now": 131.78,
-    "now_pct": 0.99,
+    "now": 131.36,
+    "now_pct": 0.67,
     "n": 10,
     "nl": "insider sell, news, sec-8k, 8-K 5.07"
    },
@@ -24021,8 +24030,8 @@
     "stake10_gbp": null,
     "entry": 14.37,
     "entry_live": true,
-    "now": 13.41,
-    "now_pct": -6.68,
+    "now": 13.495,
+    "now_pct": -6.09,
     "n": 8,
     "nl": "other news, news, fda, sec-8k, 8-K 5.05, 8-K 7.01"
    }
@@ -24648,8 +24657,8 @@
     "stake_floor_pct": 5.0,
     "stage": "pick",
     "rank": 1,
-    "now": 36.24,
-    "move_pct": -0.36
+    "now": 36.34,
+    "move_pct": -0.08
    },
    {
     "symbol": "CSCO",
@@ -24663,8 +24672,8 @@
     "stake_floor_pct": 5.0,
     "stage": "pick",
     "rank": 2,
-    "now": 131.78,
-    "move_pct": 0.62,
+    "now": 131.33,
+    "move_pct": 0.27,
     "n": 10,
     "nl": "insider sell, news, sec-8k, 8-K 5.07"
    },
@@ -24680,8 +24689,8 @@
     "stake_floor_pct": 4.41,
     "stage": "pick",
     "rank": 3,
-    "now": 13.41,
-    "move_pct": 6.09,
+    "now": 13.495,
+    "move_pct": 6.76,
     "n": 8,
     "nl": "other news, news, fda, sec-8k, 8-K 5.05, 8-K 7.01"
    },
@@ -24697,8 +24706,8 @@
     "stake_floor_pct": 4.41,
     "stage": "signal",
     "rank": null,
-    "now": 22.67,
-    "move_pct": 4.91,
+    "now": 22.82,
+    "move_pct": 5.6,
     "n": 11,
     "nl": "news, dividend, sec-8k, 8-K 5.02, 8-K 5.07, earnings"
    },
@@ -24711,7 +24720,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 18.635,
+    "now": 18.695,
     "n": 3,
     "nl": "insider sell, news"
    },
@@ -24724,7 +24733,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 44.47,
+    "now": 44.36,
     "n": 2,
     "nl": "insider sell"
    },
@@ -24737,7 +24746,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 210.25,
+    "now": 211.03,
     "n": 2,
     "nl": "insider sell, news"
    },
@@ -24750,7 +24759,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 7.34,
+    "now": 7.5,
     "n": 2,
     "nl": "insider buy, insider sell"
    }
@@ -24785,20 +24794,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2020.28,
-   "since_start_gbp": 20.28,
-   "today_gbp": -12.0,
+   "value_gbp": 2018.86,
+   "since_start_gbp": 18.86,
+   "today_gbp": -13.42,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-21T15:47:36.441339-05:00"
+   "at": "2026-12-21T15:54:55.754590-05:00"
   },
   "account10_live": {
-   "value_gbp": 1960.07,
-   "since_start_gbp": -39.93,
-   "today_gbp": 22.34,
+   "value_gbp": 1959.21,
+   "since_start_gbp": -40.79,
+   "today_gbp": 21.48,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-21T15:47:36.441339-05:00"
+   "at": "2026-12-21T15:54:55.754590-05:00"
   },
   "news_feeds": [
    {
@@ -24969,6 +24978,19 @@
     "url": "https://www.stocktitan.net/news/DPU/nexpu-ltd-announces-1-for-50-reverse-share-xm79v6zzigsq.html",
     "cap": 2286038,
     "value": null
+   },
+   {
+    "s": "NOV",
+    "kind": "Insider bought $10,000+",
+    "part": "insider_buyback_book_long",
+    "side": "buy",
+    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
+    "on": false,
+    "at": "2026-12-21T20:49:26.248Z",
+    "title": "NOV director MELCHER PATRICIA B bought 6,000 shares at about $17.31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1021860/000119312526505192/0001193125-26-505192-index.htm",
+    "cap": 6231838343,
+    "value": 103860
    },
    {
     "s": "FBNC",
@@ -25307,19 +25329,6 @@
     "url": "https://www.sec.gov/Archives/edgar/data/744825/000143774926040306/0001437749-26-040306-index.htm",
     "cap": 6808500,
     "value": 56293
-   },
-   {
-    "s": "DFH",
-    "kind": "Insider bought $10,000+",
-    "part": "insider_buyback_book_long",
-    "side": "buy",
-    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
-    "on": false,
-    "at": "2026-12-18T22:59:26.302Z",
-    "title": "DFH director Sturm Len bought 1,500 shares at about $6.73",
-    "url": "https://www.sec.gov/Archives/edgar/data/1825088/000089706926002064/0000897069-26-002064-index.htm",
-    "cap": 650947498,
-    "value": 10095
    }
   ]
  },
@@ -30795,7 +30804,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-21T20:47:09.374100+00:00",
+  "fetched_at": "2026-12-21T20:54:41.188557+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -30809,22 +30818,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -30991,7 +31000,7 @@
     "listed": 91,
     "up_10": 91,
     "up_25": 55,
-    "up_50": 20,
+    "up_50": 21,
     "up_100": 5,
     "low_float": 41
    }
@@ -31147,7 +31156,7 @@
     {
      "theme": "other",
      "movers": 70,
-     "avg": 33.1,
+     "avg": 33.4,
      "low_float": 31,
      "tickers": [
       {
@@ -31206,9 +31215,9 @@
        "low_float": true
       },
       {
-       "ticker": "LXEH",
+       "ticker": "DPU",
        "percent_change": 54,
-       "low_float": false
+       "low_float": true
       }
      ]
     }
@@ -32165,6 +32174,140 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-21T20:53:26.423Z",
+    "s": "DPU",
+    "label": "mover 50%",
+    "title": "DPU up 54% at $29.26, 2.4M shares: DPU resumes trading 11:41:53 ET after volatility trading pause halt",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 895746,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-21T20:52:26.254Z",
+    "s": "EG",
+    "label": "legal",
+    "title": "Everest Group Deadline: EG Investors Have Opportunity to Lead Everest Group, Ltd. Securities Fraud Lawsuit",
+    "url": "https://www.prnewswire.com/news-releases/everest-group-deadline-eg-investors-have-opportunity-to-lead-everest-group-ltd-securities-fraud-lawsuit-302973027.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 14323044833,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-21T20:51:26.354Z",
+    "s": "ASA",
+    "label": "offering",
+    "title": "ASA filed 424B3",
+    "url": "https://www.sec.gov/Archives/edgar/data/1230869/000121390026131325/0001213900-26-131325-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [
+     "offering"
+    ],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-21T20:50:26.396Z",
+    "s": "EYPT",
+    "label": "legal",
+    "title": "Eyepoint, Inc. Deadline: EYPT Investors Have Opportunity to Lead EyePoint, Inc. Securities Fraud Lawsuit",
+    "url": "https://www.prnewswire.com/news-releases/eyepoint-inc-deadline-eypt-investors-have-opportunity-to-lead-eyepoint-inc-securities-fraud-lawsuit-302973018.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 23336811,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-21T20:49:26.248Z",
+    "s": "NOV",
+    "label": "insider buy",
+    "title": "NOV director MELCHER PATRICIA B bought 6,000 shares at about $17.31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1021860/000119312526505192/0001193125-26-505192-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 6231838343,
+    "ins": {
+     "role": "director",
+     "roles": [
+      "director"
+     ],
+     "owner": "MELCHER PATRICIA B",
+     "transaction_code": "P",
+     "shares": 6000,
+     "price": 17.31,
+     "value_usd": 103860,
+     "shares_after": 40956,
+     "trade_dates": [
+      "2026-12-18"
+     ],
+     "filed_at": "2026-12-21T20:48:07.000Z",
+     "planned_10b5_1": false,
+     "value": 103860,
+     "pct_of_holding": 0.1465
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-21T20:48:26.331Z",
+    "s": "ABR",
+    "label": "legal",
+    "title": "ABR Deadline: ABR Investors Have Opportunity to Lead Arbor Realty Trust, Inc. Securities Fraud Lawsuit",
+    "url": "https://www.prnewswire.com/news-releases/abr-deadline-abr-investors-have-opportunity-to-lead-arbor-realty-trust-inc-securities-fraud-lawsuit-302973017.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 146217827,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-21T20:43:26.357Z",
     "s": "INOD",
@@ -34519,120 +34662,6 @@
     "halt": null,
     "first": false,
     "ours": true
-   },
-   {
-    "at": "2026-12-21T19:03:26.373Z",
-    "s": "PEG",
-    "label": "news",
-    "title": "Barclays Adjusts Price Target on Public Service Enterprise Group",
-    "url": "https://www.marketscreener.com/news/barclays-adjusts-price-target-on-public-service-enterprise-to-78-from-76-ce7850d3d98ef124",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 36618919604,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-21T19:03:26.373Z",
-    "s": "LTH",
-    "label": "news",
-    "title": "Life Time Opens First Athletic Country Club in Dayton, Ohio",
-    "url": "https://www.prnewswire.com/news-releases/life-time-opens-first-club-in-dayton-ohio-on-dec-21-302972852.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 9776990399,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-21T19:03:26.373Z",
-    "s": "NVO",
-    "label": "news",
-    "title": "Novo Nordisk Files ITC Complaint Against 32 Companies Over Semaglutide Imports",
-    "url": "https://www.marketscreener.com/news/novo-nordisk-seeks-u-s-ban-on-unauthorized-semaglutide-imports-ce7850d3da8dff25",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 171857850000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-21T19:03:26.373Z",
-    "s": "IT",
-    "label": "news",
-    "title": "Gartner Publishes 2026 Emerging Market Quadrant for Physical AI Services",
-    "url": "https://www.prnewswire.com/news-releases/lg-cns-becomes-the-only-korean-company-named-in-the-2026-gartner-emerging-market-quadrant-for-physical-ai-services--established-vendors-302972709.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 11056899203,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-21T19:03:26.373Z",
-    "s": "NYT",
-    "label": "news",
-    "title": "The New York Times Company Establishes New 'Deadline' Newsroom Team",
-    "url": "https://www.editorandpublisher.com/stories/the-new-york-times-a-duo-to-lead-new-team-of-international-correspondents,265047",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 11877769101,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-21T19:03:26.373Z",
-    "s": "FNV",
-    "label": "news",
-    "title": "BofA Securities Adjusts Franco-Nevada Price Target to $264",
-    "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-franco-nevada-price-target-to-264-from-256-maintains-neutral-rating-ce7850d3d88ef427",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 48419463509,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
    }
   ],
   "signals_3d": 2959,
@@ -34825,6 +34854,21 @@
     "confirmed": false
    },
    {
+    "s": "EG",
+    "n_24h": 4,
+    "n_7d": 22,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "Everest Group Deadline: EG Investors Have Opportunity to Lead Everest Group, Ltd. Securities Fraud Lawsuit",
+    "latest_at": "2026-12-21T20:52:26.254Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/everest-group-deadline-eg-investors-have-opportunity-to-lead-everest-group-ltd-securities-fraud-lawsuit-302973027.html",
+    "weak_24h": 1,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
     "s": "BX",
     "n_24h": 4,
     "n_7d": 17,
@@ -34918,21 +34962,6 @@
     "latest_at": "2026-12-21T20:42:26.359Z",
     "latest_url": "https://www.prnewswire.com/news-releases/googl-goog-googm-googn-investors-have-opportunity-to-lead-alphabet-inc-securities-lawsuit-302973004.html",
     "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "EG",
-    "n_24h": 3,
-    "n_7d": 21,
-    "labels": [
-     "legal"
-    ],
-    "warnings": [],
-    "latest": "EG Investors Have Opportunity to Lead Everest Group, Ltd. Securities Fraud Lawsuit with SBS Law",
-    "latest_at": "2026-12-21T06:58:26.249Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/eg-investors-have-opportunity-to-lead-everest-group-ltd-securities-fraud-lawsuit-with-sbs-law-302972478.html",
-    "weak_24h": 1,
     "halted_24h": false,
     "confirmed": false
    },
