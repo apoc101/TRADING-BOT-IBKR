@@ -225,3 +225,12 @@ tests every untested tier.
 - Halts: forward only. The recorder exports paper-log server/orderflow_pool/halts/<date>.csv from 9 Dec 2026 (date,
   symbol, halted_at, resumed_at UTC, halt_code, reason, news_halt, source). Use it for forward-log and signal checks;
   multi-year halt history needs a crawler hand-off (Nasdaq Trader historical halts), not built.
+
+## Added 21 Dec: GitHub sweep inbox
+
+- Thread "Mine quant repos for testable ideas" (James, 21 Dec) writes `/mnt/project-files/github-sweep/autolab_inbox.jsonl`
+  (ids `G<date>-<n>`, same fields as the W-/N-/H- inboxes plus `code`, `nearest_tested`). Merge new lines into
+  `ledger/idea_backlog.jsonl` EVERY round and set `status` when tested, as for the other three inboxes.
+- That thread hands over code in `/mnt/project-files/github-sweep/code/<G id>.py` (signal function + Family entry).
+  Paste it into `families.py`, credit the source repo, and run every gated test here: one ledger, one trial count.
+  It does no gated runs of its own and never touches the gates, the holdout or the cache.
