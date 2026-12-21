@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21T13:46:39.675314+00:00",
+ "time": "2026-12-21T13:56:43.262457+00:00",
  "state": "recording",
  "day": "2026-12-21",
  "connected": true,
@@ -8,14 +8,14 @@
  "streaming": 55,
  "hot": [
   "CSBR",
-  "ATPC",
-  "JUNS"
+  "CLDI",
+  "ATPC"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "CSBR": "catalyst",
-  "ATPC": "flex",
-  "JUNS": "nonews"
+  "CLDI": "nonews",
+  "ATPC": "flex"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "ZONE"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1203.6,
+ "l1_rows_per_min": 1043.8,
  "watching": {
   "ADGM": [
    "news 8-K 8.01 #50435",
@@ -256,11 +256,23 @@
    "on": true,
    "slot": "flex",
    "score": 36.88
+  },
+  {
+   "t": "2026-12-21T13:50:58+00:00",
+   "symbol": "JUNS",
+   "on": false
+  },
+  {
+   "t": "2026-12-21T13:50:58+00:00",
+   "symbol": "CLDI",
+   "on": true,
+   "slot": "nonews",
+   "score": 31.59
   }
  ],
  "quiet": {
   "since": "2026-12-21T09:00:17+00:00",
-  "minutes": 285,
+  "minutes": 295,
   "missing": 0,
   "gaps": []
  },
@@ -269,29 +281,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "ATPC": [
+  "CLDI": [
    "NASDAQ",
    "IEX"
   ],
-  "JUNS": [
+  "ATPC": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 205622,
-  "trades": 268506,
-  "quotes": 141962,
-  "depth": 469531,
-  "events": 950
+  "l1": 215447,
+  "trades": 295933,
+  "quotes": 161948,
+  "depth": 544540,
+  "events": 969
  },
  "errors": [
-  {
-   "t": 1797849925,
-   "code": 101,
-   "symbol": "XE",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797850838,
    "code": 101,
@@ -345,6 +351,12 @@
    "code": 101,
    "symbol": "ZONE",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797861059,
+   "code": 2152,
+   "symbol": "CLDI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
