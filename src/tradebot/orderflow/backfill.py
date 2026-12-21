@@ -282,7 +282,9 @@ class Backfill:
         parts = sorted(out_dir.glob("part-*.parquet"))
         if parts:
             def floats(tb):   # older parts held decimals of differing precision (ib_async Decimal prices)
-                return tb.cast(pa.schema([pa.field(f.name, pa.float64()) if pa.types.is_decimal(f.type) else f
+                # ... and a name with no trade bars has "trades" as NaN (double) where others have int64
+                return tb.cast(pa.schema([pa.field(f.name, pa.float64())
+                                          if pa.types.is_decimal(f.type) or f.name == "trades" else f
                                           for f in tb.schema]))
             t = pa.concat_tables([floats(pq.read_table(p)) for p in parts], promote_options="default")
             pq.write_table(t, out_dir / "bars.parquet", compression="zstd")

@@ -516,3 +516,15 @@ def test_backfill_waits_when_ibkr_does_not_answer(tmp_path):
     st = bf.run(1e18, q)
     # the two names asked while IBKR was silent are neither written off as unknown nor counted as attempts
     assert st["items"] == 1 and list(bf.progress) == ["2026-12-09|ABC"] and waits.count(300.0) == 2
+
+
+def test_eod_merge_trade_counts_int_and_missing(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    d = tmp_path / "eod" / "2026-12-10"
+    d.mkdir(parents=True)
+    pq.write_table(pa.table({"ts": [1], "symbol": ["AAA"], "trades": pa.array([5], pa.int64())}), d / "part-AAA.parquet")
+    pq.write_table(pa.table({"ts": [1], "symbol": ["BBB"], "trades": pa.array([float("nan")], pa.float64())}),
+                   d / "part-BBB.parquet")
+    B.Backfill(FakeHistIB(), tmp_path, {"gap_seconds": 0}, clock=lambda: 0.0).eod("2026-12-10", [], None)
+    assert pq.read_table(d / "bars.parquet").num_rows == 2
