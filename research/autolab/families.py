@@ -76,6 +76,11 @@ def clear_cache(keep_borrow: bool = False):
     import gc
     _cache.clear()
     _owner.clear()
+    try:                                  # refdata keeps its own memo: one [T, N] float matrix (~260 MB) per accounts
+        import refdata                    # item. Never cleared before 21 Dec, so the forward log grew past 13 GB
+        refdata._MEMO.clear()             # once ~40 accounts ideas existed, and the machine killed it.
+    except Exception:
+        pass
     if not keep_borrow:
         try:
             import borrow_est
