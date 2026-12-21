@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21T12:56:16.227412+00:00",
+ "time": "2026-12-21T13:06:20.457325+00:00",
  "state": "recording",
  "day": "2026-12-21",
  "connected": true,
@@ -8,14 +8,14 @@
  "streaming": 55,
  "hot": [
   "CSBR",
-  "JUNS",
-  "ATPC"
+  "ATPC",
+  "JUNS"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "CSBR": "catalyst",
-  "JUNS": "nonews",
-  "ATPC": "flex"
+  "ATPC": "flex",
+  "JUNS": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,10 +26,10 @@
   "ZONE"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 659.0,
+ "l1_rows_per_min": 869.9,
  "watching": {
   "ADAG": [
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #25"
   ],
   "ADGM": [
    "news 8-K 8.01 #50435",
@@ -39,13 +39,13 @@
    "news news #50033"
   ],
   "AKTX": [
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "APUS": [
    "news offering #50001"
   ],
   "ATHR": [
-   "scanner TOP_PERC_LOSE #22"
+   "scanner TOP_PERC_LOSE #19"
   ],
   "ATPC": [
    "scanner TOP_PERC_GAIN #3"
@@ -66,7 +66,7 @@
    "scanner HOT_BY_VOLUME #10"
   ],
   "CITR": [
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "CKX": [
    "news 8-K 1.01 #50440",
@@ -96,7 +96,7 @@
    "news legal #49928"
   ],
   "DRIO": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "EG": [
    "news legal #49925"
@@ -108,7 +108,7 @@
    "news offering #49919"
   ],
   "GSHR": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "HEPS": [
    "news 13D stake #51309",
@@ -118,7 +118,7 @@
    "core"
   ],
   "JOB": [
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "JUNS": [
    "scanner TOP_PERC_LOSE #7"
@@ -146,9 +146,6 @@
   "OI": [
    "news legal #49924"
   ],
-  "PFN": [
-   "scanner TOP_PERC_GAIN #20"
-  ],
   "PWP": [
    "switcher near close"
   ],
@@ -158,13 +155,13 @@
   "RNAZ": [
    "news 8-K 1.01 #50803",
    "crawler watchlist #14",
-   "scanner HOT_BY_VOLUME #5"
+   "scanner HOT_BY_VOLUME #6"
   ],
   "ROC": [
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "SCNI": [
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "SORN": [
    "scanner TOP_PERC_LOSE #8"
@@ -189,9 +186,13 @@
    "news sec-6k #50647",
    "scanner TOP_PERC_LOSE #24"
   ],
+  "VGAS": [
+   "news other halt #50262",
+   "scanner TOP_PERC_GAIN #12"
+  ],
   "VRXA": [
    "news partnership #50786",
-   "scanner HOT_BY_VOLUME #18"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "WGO": [
    "switcher new_low_capitulation_long buy"
@@ -201,7 +202,7 @@
   ],
   "XE": [
    "news other news #50331",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "ZDGE": [
    "scanner TOP_PERC_LOSE #4"
@@ -247,7 +248,7 @@
  ],
  "quiet": {
   "since": "2026-12-21T09:00:17+00:00",
-  "minutes": 235,
+  "minutes": 245,
   "missing": 0,
   "gaps": []
  },
@@ -256,29 +257,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "JUNS": [
+  "ATPC": [
    "NASDAQ",
    "IEX"
   ],
-  "ATPC": [
+  "JUNS": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 165974,
-  "trades": 232256,
-  "quotes": 120196,
-  "depth": 399342,
-  "events": 704
+  "l1": 174087,
+  "trades": 244006,
+  "quotes": 127371,
+  "depth": 422135,
+  "events": 820
  },
  "errors": [
-  {
-   "t": 1797847236,
-   "code": 101,
-   "symbol": "ZONE",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797848125,
    "code": 101,
@@ -329,6 +324,12 @@
   },
   {
    "t": 1797856239,
+   "code": 101,
+   "symbol": "ZONE",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797858039,
    "code": 101,
    "symbol": "ZONE",
    "msg": "Max number of tickers has been reached"
