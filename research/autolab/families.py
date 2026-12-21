@@ -2870,6 +2870,49 @@ def s_ftd_heavy(mkt, tier, thr):
     return _first_in(edge, 40) & tier_mask(mkt, tier)
 
 
+def s_trend_factor(mkt, tier, k):
+    """Han, Zhou and Zhu (2016) trend factor, price only. At each month end, the stock's moving averages of the close
+    over 3, 5, 10, 20, 50, 100 and 200 sessions, each divided by today's close, are the features. Every month the
+    cross-section of the month's return is regressed on last month-end's features (tier stocks only); the forecast
+    is today's features times the average of the last 12 monthly slopes (at least 6). Buy the k highest forecasts.
+    Only data up to the month-end close is used: the newest slope pairs last month's features with this month's
+    return, which is known at today's close."""
+    lags = (3, 5, 10, 20, 50, 100, 200)
+    me = _month_ends(mkt)
+    mask = tier_mask(mkt, tier)
+
+    def feats():
+        c = mkt.df["close"]
+        out = []
+        for L in lags:
+            ma = c.rolling(L, min_periods=L).mean().to_numpy("float64")[me]
+            out.append(ma / mkt.c[me])
+        return np.stack(out, axis=-1)                   # [M, N, F]
+    X = _memo(mkt, ("trend_feats", tuple(lags)), feats)
+    cme = mkt.c[me]
+    score = np.full((mkt.T, mkt.N), np.nan)
+    betas = []
+    for j in range(1, len(me)):
+        r = cme[j] / cme[j - 1] - 1
+        x = X[j - 1]
+        ok = mask[me[j - 1]] & np.isfinite(r) & np.isfinite(x).all(axis=1) & (np.abs(r) < 3)
+        if ok.sum() >= 100:
+            A = np.c_[np.ones(ok.sum()), x[ok]]
+            b, *_ = np.linalg.lstsq(A, r[ok], rcond=None)
+            betas.append(b[1:])
+        else:
+            betas.append(None)
+        recent = [b for b in betas[-12:] if b is not None]
+        if len(recent) >= 6:
+            bavg = np.mean(recent, axis=0)
+            xj = X[j]
+            good = np.isfinite(xj).all(axis=1)
+            s = np.full(mkt.N, np.nan)
+            s[good] = xj[good] @ bavg
+            score[me[j]] = s
+    return _top_k(score, me, mask, k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4620,6 +4663,14 @@ FAMILIES = [
            "week to week with market breadth. Long-only.",
            1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
            s_gap_hold_follow, ("g",), added="2026-12-19"),
+    Family("trend_factor_long", "GitHub sweep G2026-12-21-1 (OpenSourceAP/CrossSection signal TrendFactor; Han, "
+           "Zhou and Zhu 2016, 'A trend factor'). Each month end, regress the cross-section of monthly returns on "
+           "moving averages of the close (3 to 200 sessions, over today's close), average the last 12 monthly slopes and "
+           "buy the 10 or 30 stocks with the highest forecast; hold 20 or 40 days. Reason: it blends short-term "
+           "reversal, momentum and long-term trend into one signal that published tests found far stronger than "
+           "each alone (1.6%/month long-short); risk: the slopes chase whatever worked last year. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_trend_factor, ("k",), added="2026-12-21"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
