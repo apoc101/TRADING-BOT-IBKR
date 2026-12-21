@@ -13,6 +13,9 @@ are not reachable from the cloud sessions. Output goes to branch research-data, 
              fails/threshold.csv.gz: date, symbol, market (nasdaq, nyse, american, arca).
 
 A log of what worked goes to fails/fails_log.txt. Every source is best effort: a missing day is logged, not fatal.
+The first run (21 Dec 2026) got the SEC files in 4 minutes, then an exchange source went silent and the job ran into
+its 3-hour limit with nothing saved. Since then: 20-second requests, a source is dropped after 40 misses in a row,
+the lists stop at a 40-minute budget, and the workflow step is capped so the save step always runs.
 Usage: python research/news_history/fails_backfill.py --out out_fails --parts ftd,threshold --from-year 2017
 """
 from __future__ import annotations
@@ -38,7 +41,7 @@ NASDAQ_TH = "https://www.nasdaqtrader.com/dynamic/symdir/regsho/nasdaqth{d:%Y%m%
 NYSE_TH = "https://www.nyse.com/api/regulatory/threshold-securities/download"
 NYSE_MARKETS = {"nyse": "NYSE", "american": "NYSE American", "arca": "NYSE Arca"}
 UA = {"User-Agent": "research-backfill/1.0 (private research)", "Accept": "text/plain, */*"}
-GIVE_UP = 120                           # requests in a row with no usable list before a source is dropped
+GIVE_UP = 40                            # requests in a row with no usable list before a source is dropped
 SYM = re.compile(r"^[A-Z][A-Z0-9.\-]{0,7}$")
 LOG: list[str] = []
 
@@ -153,7 +156,7 @@ def _fetch(url: str, params: dict | None = None) -> str | None:
     return None
 
 
-def threshold(out: Path, from_year: int, budget_min: float = 60.0) -> None:
+def threshold(out: Path, from_year: int, budget_min: float = 40.0) -> None:
     """Newest days first, one source at a time, so a slow or blocking source costs minutes, not the run: a source is
     dropped after GIVE_UP requests in a row with no usable file, and everything stops at the time budget."""
     days = [d for d in (date(from_year, 1, 1) + timedelta(days=i) for i in range((date.today() - date(from_year, 1, 1)).days + 1))
@@ -192,9 +195,10 @@ def threshold(out: Path, from_year: int, budget_min: float = 60.0) -> None:
                     rows += [(d.isoformat(), s, mk) for s in syms]
         log(f"threshold {mk}: asked {asked} of {len(days)} days ({why}); days with a list by year "
             f"{dict(sorted(hits.items()))}; sample: {sample}")
-    fh, w = writer(out / "threshold.csv.gz", ["date", "symbol", "market"])
-    w.writerows(sorted(set(rows)))
-    fh.close()
+        fh, w = writer(out / "threshold.csv.gz", ["date", "symbol", "market"])    # rewritten after each source
+        w.writerows(sorted(set(rows)))
+        fh.close()
+        (out / "fails_log.txt").write_text("\n".join(LOG) + "\n")
     log(f"threshold: {len(set(rows))} rows")
 
 
