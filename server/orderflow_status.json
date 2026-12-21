@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21T17:38:19.455192+00:00",
+ "time": "2026-12-21T17:48:52.645426+00:00",
  "state": "recording",
  "day": "2026-12-21",
  "connected": true,
@@ -26,7 +26,7 @@
   "ZONE"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2196.4,
+ "l1_rows_per_min": 2022.9,
  "watching": {
   "ADGM": [
    "news 8-K 8.01 #50435",
@@ -47,8 +47,8 @@
   "ATPC": [
    "gap +34% pm $15.6m",
    "news mover 25% #52046",
-   "crawler watchlist #4",
-   "scanner TOP_PERC_GAIN #8"
+   "crawler watchlist #5",
+   "scanner TOP_PERC_GAIN #10"
   ],
   "BEP": [
    "switcher first_new_high_long buy"
@@ -59,24 +59,24 @@
   "CARS": [
    "gap +32% pm $12.7m",
    "news 8-K 1.01 #51418",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "CITR": [
    "gap +15% pm $0.0m"
   ],
   "CKX": [
    "news 8-K 1.01 #50440",
-   "crawler watchlist #45"
+   "crawler watchlist #46"
   ],
   "CLDI": [
    "gap +51% pm $22.2m",
-   "crawler watchlist #14",
+   "crawler watchlist #15",
    "scanner HOT_BY_VOLUME #3"
   ],
   "CNSP": [
    "gap +16% pm $0.0m",
    "news merger-acquisition #50774",
-   "crawler watchlist #11"
+   "crawler watchlist #12"
   ],
   "CSBR": [
    "gap +81% pm $90.1m",
@@ -92,13 +92,14 @@
    "crawler watchlist #3"
   ],
   "DH": [
-   "news merger-acquisition #50755"
+   "news merger-acquisition #50755",
+   "scanner TOP_PERC_LOSE #24"
   ],
   "EUDA": [
    "gap +15% pm $0.2m",
    "news mover 25% #52049",
-   "crawler watchlist #12",
-   "scanner TOP_PERC_GAIN #5"
+   "crawler watchlist #13",
+   "scanner TOP_PERC_GAIN #6"
   ],
   "EVAX": [
    "gap +12% pm $0.0m",
@@ -126,12 +127,12 @@
   "JAGX": [
    "news 8-K 1.01 #51732",
    "crawler watchlist #28",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "JOB": [
    "gap +13% pm $0.0m",
    "news mover 10% #52060",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "JUNS": [
    "scanner TOP_PERC_LOSE #5"
@@ -158,7 +159,7 @@
   ],
   "MYND": [
    "gap +86% pm $90.2m",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "NTHI": [
    "news sec-8k #51633",
@@ -166,8 +167,8 @@
   ],
   "PETS": [
    "gap +15% pm $2.7m",
-   "crawler watchlist #37",
-   "scanner HOT_BY_VOLUME #21"
+   "crawler watchlist #38",
+   "scanner HOT_BY_VOLUME #22"
   ],
   "PLSM": [
    "gap +12% pm $0.0m",
@@ -191,7 +192,7 @@
   "SANA": [
    "gap +12% pm $0.9m",
    "news fda #51594",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "SERV": [
    "gap +13% pm $2.4m",
@@ -199,11 +200,10 @@
   ],
   "SKIL": [
    "news mover 10% #52055",
-   "crawler watchlist #24",
-   "scanner TOP_PERC_GAIN #19"
+   "crawler watchlist #24"
   ],
   "SORN": [
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "SPY": [
    "core"
@@ -357,7 +357,7 @@
  ],
  "quiet": {
   "since": "2026-12-21T09:00:17+00:00",
-  "minutes": 517,
+  "minutes": 527,
   "missing": 0,
   "gaps": []
  },
@@ -376,25 +376,13 @@
   ]
  },
  "rows": {
-  "l1": 812596,
-  "trades": 785565,
-  "quotes": 326076,
-  "depth": 1451344,
-  "events": 1779
+  "l1": 836140,
+  "trades": 790914,
+  "quotes": 328446,
+  "depth": 1462588,
+  "events": 1790
  },
  "errors": [
-  {
-   "t": 1797872449,
-   "code": 10197,
-   "symbol": "IZM",
-   "msg": "competing live session: a live TWS/IBKR Mobile login is using the market data"
-  },
-  {
-   "t": 1797872898,
-   "code": 10197,
-   "symbol": "IZM",
-   "msg": "competing live session: a live TWS/IBKR Mobile login is using the market data"
-  },
   {
    "t": 1797873318,
    "code": 10197,
@@ -439,6 +427,18 @@
   },
   {
    "t": 1797874698,
+   "code": 10197,
+   "symbol": "IZM",
+   "msg": "competing live session: a live TWS/IBKR Mobile login is using the market data"
+  },
+  {
+   "t": 1797875147,
+   "code": 101,
+   "symbol": "ZONE",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797875152,
    "code": 10197,
    "symbol": "IZM",
    "msg": "competing live session: a live TWS/IBKR Mobile login is using the market data"
