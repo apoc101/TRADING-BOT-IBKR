@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T21:38:46.466945+00:00",
+ "time": "2026-12-22T21:48:49.996538+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "HTCR",
   "VBIO",
-  "AIOT"
+  "RETO"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "HTCR": "catalyst",
   "VBIO": "flex",
-  "AIOT": "nonews"
+  "RETO": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -27,7 +27,7 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 439.3,
+ "l1_rows_per_min": 448.2,
  "watching": {
   "ADP": [
    "news other news #55119"
@@ -41,8 +41,7 @@
    "scanner TOP_PERC_GAIN #13"
   ],
   "BEP": [
-   "news other news #54487",
-   "switcher near close"
+   "news other news #54487"
   ],
   "BIOA": [
    "news clinical-trial #54483",
@@ -52,9 +51,13 @@
   "CGEM": [
    "news 8-K 8.01 #54502"
   ],
+  "CIGL": [
+   "news listing notice #54229",
+   "scanner TOP_PERC_GAIN #22"
+  ],
   "CLNN": [
    "news fda #55263",
-   "crawler watchlist #48"
+   "crawler watchlist #50"
   ],
   "CMT": [
    "news guidance #55050",
@@ -95,15 +98,16 @@
   "GCO": [
    "news 8-K 5.02 #54494"
   ],
-  "GRND": [
-   "switcher near close"
-  ],
   "HCWB": [
    "news shelf/registration #55022"
   ],
   "HTCR": [
    "news other news #56494",
    "scanner HOT_BY_VOLUME #1"
+  ],
+  "IGC": [
+   "news mover 10% #55853",
+   "scanner TOP_PERC_GAIN #17"
   ],
   "INCY": [
    "news news #54883"
@@ -124,15 +128,12 @@
   "LARSU": [
    "news 8-K 1.01 #54330"
   ],
-  "LIFE": [
-   "switcher near close"
-  ],
   "LIND": [
    "news merger-acquisition #54263"
   ],
   "MEDS": [
    "news partnership #54899",
-   "crawler watchlist #40"
+   "crawler watchlist #42"
   ],
   "MRK": [
    "news fda #54448"
@@ -144,11 +145,10 @@
   ],
   "NKTR": [
    "news clinical-trial #55103",
-   "crawler watchlist #35"
+   "crawler watchlist #37"
   ],
   "NOV": [
-   "news 8-K 5.02 #56144",
-   "switcher insider_buyback_book_long buy"
+   "news 8-K 5.02 #56144"
   ],
   "OTLY": [
    "news tender offer #54352"
@@ -159,9 +159,6 @@
   ],
   "PHUN": [
    "news 8-K 1.01 #54423"
-  ],
-  "PI": [
-   "switcher near close"
   ],
   "PMAX": [
    "gap +92% pm $25.6m",
@@ -184,7 +181,6 @@
    "news mover 10% #55892"
   ],
   "RETO": [
-   "switcher reverse_split_short short",
    "scanner TOP_PERC_LOSE #8"
   ],
   "SAP": [
@@ -226,6 +222,10 @@
    "news mover 10% #55784",
    "scanner TOP_PERC_GAIN #7"
   ],
+  "UBCP": [
+   "news insider buy #55345",
+   "crawler watchlist #2"
+  ],
   "UZX": [
    "news other news #55335",
    "scanner TOP_PERC_LOSE #7"
@@ -233,7 +233,7 @@
   "VBIO": [
    "gap +54% pm $63.8m",
    "news mover 50% #55620",
-   "crawler watchlist #38",
+   "crawler watchlist #40",
    "scanner TOP_PERC_GAIN #1"
   ],
   "WYY": [
@@ -244,18 +244,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-22T10:26:13+00:00",
-   "symbol": "CGEM",
-   "on": false
-  },
-  {
-   "t": "2026-12-22T10:26:13+00:00",
-   "symbol": "JDZG",
-   "on": true,
-   "slot": "flex",
-   "score": 22.76
-  },
   {
    "t": "2026-12-22T11:01:14+00:00",
    "symbol": "PEPG",
@@ -483,11 +471,23 @@
    "on": true,
    "slot": "catalyst",
    "score": 48.55
+  },
+  {
+   "t": "2026-12-22T21:47:19+00:00",
+   "symbol": "AIOT",
+   "on": false
+  },
+  {
+   "t": "2026-12-22T21:47:19+00:00",
+   "symbol": "RETO",
+   "on": true,
+   "slot": "nonews",
+   "score": 11.74
   }
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 757,
+  "minutes": 767,
   "missing": 0,
   "gaps": []
  },
@@ -500,37 +500,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "AIOT": [
+  "RETO": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1066182,
-  "trades": 578258,
-  "quotes": 373016,
-  "depth": 1549079,
-  "events": 2300
+  "l1": 1070999,
+  "trades": 583907,
+  "quotes": 375100,
+  "depth": 1555372,
+  "events": 2342
  },
  "errors": [
-  {
-   "t": 1797972387,
-   "code": 101,
-   "symbol": "CIVB",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797972387,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797973287,
-   "code": 101,
-   "symbol": "CIVB",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797973287,
    "code": 101,
@@ -572,6 +554,24 @@
    "code": 2152,
    "symbol": "HTCR",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797975989,
+   "code": 101,
+   "symbol": "CIVB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797975989,
+   "code": 101,
+   "symbol": "PRGS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797976041,
+   "code": 2152,
+   "symbol": "RETO",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
