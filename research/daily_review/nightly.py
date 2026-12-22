@@ -82,7 +82,9 @@ def _shared_rows(day: dt.date, todo: dict):
                      "side": int(r.get("side", 0)), "signal_date": str(r["signal_date"])[:10], "sym": r["sym"],
                      "price": r.get("price"), "params": json.dumps(r.get("params", todo[k]["params"])),
                      "status": r.get("status"), "net": r.get("net"), "days": r.get("days", 0),
-                     "entry_date": r.get("entry_date")})
+                     "entry_date": r.get("entry_date"),
+                     # research loop marks new signals built before FINRA short volume for the day was in
+                     "provisional": r.get("provisional")})
     print(f"read {len(rows)} rows from {f}", flush=True)
     return rows
 
@@ -256,13 +258,18 @@ def main():
             out += ["None.", ""]
             return
         sub = sub.copy()
-        sub["idea"] = sub["family"] + sub["near_miss"].map({True: " *", False: ""}) + " (" + sub["tier"] + ")"
+        sub["idea"] = (sub["family"] + sub["near_miss"].map({True: " *", False: ""}) + " (" + sub["tier"] + ")"
+                       + (sub["idea_note"] if "idea_note" in sub else ""))
         if "net" in sub:
             sub["net"] = sub["net"].map(lambda x: C.pct(x, 1) if x is not None and np.isfinite(x) else "")
         out += [C.to_md(sub[cols], index=False), ""]
 
     if len(df):
         df = df.sort_values(["near_miss", "family"], ascending=[False, True])
+        if "provisional" not in df:
+            df["provisional"] = None
+        # mark provisional signals (FINRA short volume for the day not in yet); real only if open next night
+        df["idea_note"] = df["provisional"].map(lambda v: " (provisional)" if v else "")
         nm = df[df["near_miss"]]
         out += ["# Near misses (the ideas closest to passing)", ""]
         table(nm[nm["status"] == "new signal"], ["idea", "sym", "side", "price", "news_tag", "headline", "movers_driver",
@@ -339,7 +346,8 @@ def main():
         "closed_today": int((df["status"] == "closed today").sum()) if len(df) else 0,
         "open": int((df["status"] == "open").sum()) if len(df) else 0,
         "near_miss_signals": df[(df["status"] == "new signal") & df["near_miss"]][["family", "tier", "sym", "borrow",
-                                                                              "ibkr_fee_pct", "ibkr_shares"]]
+                                                                              "ibkr_fee_pct", "ibkr_shares",
+                                                                              "provisional"]]
         .to_dict("records") if len(df) else [],
         "live_closed_trades_total": int(len(closed)),
         "provisional": True, "signals_source": "shared" if shared is not None else "computed",

@@ -27,7 +27,9 @@ Costs everywhere: IBKR Tiered, $500 trades, slippage, borrow on shorts.
    borrow and drift. The report says which source it used.
 2. Read the report. Per-trade figures stay PROVISIONAL (the panel lacks most delisted stocks since late 2022
    and shorts were gated on borrow ~2.5x too cheap) until the research loop says both fixes are in; keep the
-   banner and say so in any reply. Add 2-4 lines of judgement at the end of `daily-review/nightly/<date>.md` under
+   banner and say so in any reply. A new signal marked "(provisional)" was built before FINRA short volume
+   for the day was in (ideas that read short volume: short_into_rally_short, short_capitulation_long,
+   short_ratio_low_long); caveat it in any reply, it is real only if it shows as open the next night. Add 2-4 lines of judgement at the end of `daily-review/nightly/<date>.md` under
    "## Notes": what news explains wins/losses, any near miss drifting from its backtest, borrow problems.
 3. Reply to James ONLY when: a near miss fires a signal, a near miss closes a trade, a near miss's live
    results drift 2+ points from backtest after 10+ trades, or a short signal is hard to borrow. Otherwise
