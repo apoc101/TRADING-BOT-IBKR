@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T23:49:14.335204+00:00",
+ "time": "2026-12-22T23:59:17.391048+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -9,16 +9,16 @@
  "hot": [
   "HTCR",
   "VBIO",
-  "AIOT"
+  "RETO"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "HTCR": "catalyst",
   "VBIO": "flex",
-  "AIOT": "nonews"
+  "RETO": "nonews"
  },
  "no_data": [],
- "last_tick_age_s": 1,
+ "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -27,7 +27,7 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 359.4,
+ "l1_rows_per_min": 527.2,
  "watching": {
   "ADP": [
    "news other news #55119"
@@ -241,18 +241,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-22T11:31:17+00:00",
-   "symbol": "ZCMD",
-   "on": false
-  },
-  {
-   "t": "2026-12-22T11:31:17+00:00",
-   "symbol": "YMAT",
-   "on": true,
-   "slot": "nonews",
-   "score": 12.1
-  },
   {
    "t": "2026-12-22T11:46:19+00:00",
    "symbol": "YMAT",
@@ -480,11 +468,23 @@
    "on": true,
    "slot": "nonews",
    "score": 10.27
+  },
+  {
+   "t": "2026-12-22T23:52:30+00:00",
+   "symbol": "AIOT",
+   "on": false
+  },
+  {
+   "t": "2026-12-22T23:52:30+00:00",
+   "symbol": "RETO",
+   "on": true,
+   "slot": "nonews",
+   "score": 11.29
   }
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 888,
+  "minutes": 898,
   "missing": 0,
   "gaps": []
  },
@@ -497,25 +497,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "AIOT": [
+  "RETO": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1115251,
-  "trades": 647715,
-  "quotes": 402934,
-  "depth": 1632161,
-  "events": 2771
+  "l1": 1119223,
+  "trades": 652826,
+  "quotes": 404922,
+  "depth": 1638757,
+  "events": 2788
  },
  "errors": [
-  {
-   "t": 1797977790,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797978691,
    "code": 101,
@@ -569,6 +563,12 @@
    "code": 101,
    "symbol": "PRGS",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797983552,
+   "code": 2152,
+   "symbol": "RETO",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
