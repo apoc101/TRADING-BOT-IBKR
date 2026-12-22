@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 648 ideas and about 31,618 settings tested (391 ideas / 2969 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 654 ideas and about 31,642 settings tested (397 ideas / 2993 settings by this loop, 189 / 1955 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -395,3 +395,9 @@ Project-wide count: 648 ideas and about 31,618 settings tested (391 ideas / 2969
 | gap_hold_follow_long | small | FAIL | 198 | +0.40% | - | nan | +0.10% | pass mark (+0.5%/trade net) |
 | trend_factor_long | main | FAIL | 567 | -0.74% | - | nan | -0.49% | pass mark (+0.5%/trade net) |
 | trend_factor_long | small | FAIL | 573 | -2.29% | - | nan | -0.69% | pass mark (+0.5%/trade net) |
+| cash_conversion_cycle_long | main | FAIL | 913 | +0.85% | +0.69% | 0.00 | -0.02% | not steady across years |
+| cash_conversion_cycle_long | small | FAIL | 1022 | -1.73% | - | nan | -0.12% | pass mark (+0.5%/trade net) |
+| operating_leverage_long | main | FAIL | 668 | +0.99% | +0.54% | 0.02 | +0.16% | does not beat random stocks |
+| operating_leverage_long | small | FAIL | 732 | +0.83% | +0.68% | 0.00 | +0.17% | not steady across years |
+| cash_tax_gap_short | main | FAIL | 1314 | -1.86% | - | nan | -0.39% | pass mark (+0.5%/trade net) |
+| cash_tax_gap_short | small | FAIL | 466 | -2.45% | - | nan | -0.46% | pass mark (+0.5%/trade net) |
