@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T21:08:59.633959+00:00",
+ "time": "2026-12-22T21:18:38.984017+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "UAMY",
   "VBIO",
-  "SIF",
   "AIOT"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "UAMY": "catalyst",
   "VBIO": "flex",
-  "SIF": "catalyst",
   "AIOT": "nonews"
  },
  "no_data": [],
@@ -27,7 +27,7 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 587.9,
+ "l1_rows_per_min": 512.1,
  "watching": {
   "ADP": [
    "news other news #55119"
@@ -120,7 +120,7 @@
    "gap +22% pm $13.3m",
    "news delayed-reaction #54195",
    "crawler watchlist #13",
-   "scanner HOT_BY_VOLUME #4"
+   "scanner HOT_BY_VOLUME #5"
   ],
   "LARSU": [
    "news 8-K 1.01 #54330"
@@ -220,11 +220,12 @@
    "news volatility pause #55797",
    "scanner TOP_PERC_LOSE #3"
   ],
-  "SXTP": [
-   "news offering #53633"
-  ],
   "TVGN": [
    "news 13D stake #53744"
+  ],
+  "UAMY": [
+   "news mover 10% #55784",
+   "scanner TOP_PERC_GAIN #7"
   ],
   "UZX": [
    "news other news #55335",
@@ -244,18 +245,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-22T09:46:02+00:00",
-   "symbol": "CGEM",
-   "on": false
-  },
-  {
-   "t": "2026-12-22T09:46:02+00:00",
-   "symbol": "SXTP",
-   "on": true,
-   "slot": "flex",
-   "score": 16.8
-  },
   {
    "t": "2026-12-22T10:11:03+00:00",
    "symbol": "SXTP",
@@ -483,20 +472,32 @@
    "on": true,
    "slot": "flex",
    "score": 27.73
+  },
+  {
+   "t": "2026-12-22T21:17:17+00:00",
+   "symbol": "SIF",
+   "on": false
+  },
+  {
+   "t": "2026-12-22T21:17:17+00:00",
+   "symbol": "UAMY",
+   "on": true,
+   "slot": "catalyst",
+   "score": 36.23
   }
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 727,
+  "minutes": 737,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "VBIO": [
+  "UAMY": [
    "NASDAQ",
    "IEX"
   ],
-  "SIF": [
+  "VBIO": [
    "NASDAQ",
    "IEX"
   ],
@@ -506,32 +507,14 @@
   ]
  },
  "rows": {
-  "l1": 1051405,
-  "trades": 570874,
-  "quotes": 369761,
-  "depth": 1534130,
-  "events": 2125
+  "l1": 1056313,
+  "trades": 571688,
+  "quotes": 370216,
+  "depth": 1537863,
+  "events": 2177
  },
  "errors": [
   {
-   "t": 1797967885,
-   "code": 101,
-   "symbol": "CIVB",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797967885,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797969686,
-   "code": 101,
-   "symbol": "CIVB",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
    "t": 1797969686,
    "code": 101,
    "symbol": "PRGS",
@@ -572,6 +555,24 @@
    "code": 101,
    "symbol": "PRGS",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797974188,
+   "code": 101,
+   "symbol": "CIVB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797974188,
+   "code": 101,
+   "symbol": "PRGS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797974239,
+   "code": 2152,
+   "symbol": "UAMY",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
