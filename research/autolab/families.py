@@ -2918,6 +2918,85 @@ def s_trend_factor(mkt, tier, k):
     return _top_k(score, me, mask, k)
 
 
+def _industry_gap(mkt, x, min_names=5):
+    """[T, N] float32, filled on each month's first session only: x minus the median of the same 2-digit SIC industry
+    (5+ names with a value), financials (SIC 60-69) and stocks with no industry code left out."""
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    ok = ~((sec >= 60) & (sec <= 69)) & (sec > 0)
+    x = np.where(ok[None, :], x, np.nan)
+    out = np.full(x.shape, np.nan, dtype="float32")
+    for t in _month_firsts(mkt):
+        row = pd.Series(x[t])
+        med = row.groupby(sec).transform("median")
+        cnt = row.groupby(sec).transform("count")
+        out[t] = np.where(cnt >= min_names, row - med, np.nan)
+    return out
+
+
+def s_cash_conversion_cycle(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks with the shortest cash conversion cycle against
+    their own industry: days of stock held plus days customers take to pay, minus days the company takes to pay its
+    suppliers (inventory and payables over annual cost of sales, receivables over annual revenue, times 365). Wang
+    2019, 'The cash conversion cycle spread': companies that turn stock and bills into cash fastest have earned
+    about 7% a year more than the slowest, within industries too. A missing inventory figure counts as none (service
+    companies); cycles outside -365 to +730 days are dropped as data artefacts."""
+    def f():
+        import refdata
+        inv = np.nan_to_num(refdata.fact(mkt, "InventoryNet"), nan=0.0)
+        ar = refdata.fact(mkt, "AccountsReceivableNetCurrent")
+        ap = refdata.fact(mkt, "AccountsPayableCurrent")
+        cogs = refdata.fact(mkt, "cost_of_sales", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ccc = 365.0 * (inv / cogs + ar / rev - ap / cogs)
+        good = (cogs > 0) & (rev > 0) & (ar >= 0) & (ap >= 0) & (inv >= 0) & (ccc > -365) & (ccc < 730)
+        return _industry_gap(mkt, np.where(good, ccc, np.nan))
+    score = -_memo(mkt, "cash_conversion_cycle", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_operating_leverage(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks with the highest operating leverage against their
+    own industry: annual running costs (cost of sales plus selling, general and administrative expense) over total
+    assets (Novy-Marx 2011, 'Operating leverage': companies that push the most cost through each dollar of assets
+    have earned more, and the measure is not the same as cheapness). Needs both cost lines; ratios above 20 are
+    dropped as data artefacts."""
+    def f():
+        import refdata
+        cogs = refdata.fact(mkt, "cost_of_sales", period="a")
+        sga = refdata.fact(mkt, "SellingGeneralAndAdministrativeExpense", period="a")
+        at = refdata.fact(mkt, "Assets")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ol = (cogs + sga) / at
+        good = (cogs > 0) & (sga > 0) & (at > 0) & (ol < 20)
+        return _industry_gap(mkt, np.where(good, ol, np.nan))
+    score = _memo(mkt, "operating_leverage", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_cash_tax_gap(mkt, tier, k):
+    """Each month's first session: short the k non-financial stocks whose reported profit is least backed by tax
+    actually paid: annual pre-tax profit of 2%+ of assets, with cash taxes paid under 10% of it, ranked by the unpaid
+    part (21% of pre-tax profit minus cash taxes paid) over total assets (Lev and Nissim 2004, 'Taxable income,
+    future earnings, and equity values'; Hanlon 2005: profit that the tax return does not show tends not to last).
+    Gaps above 10% of assets are dropped as data artefacts."""
+    def f():
+        import refdata
+        pti = refdata.fact(mkt, "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                           period="a")
+        paid = refdata.fact(mkt, "IncomeTaxesPaidNet", period="a")
+        at = refdata.fact(mkt, "Assets")
+        sec = refdata.sector(mkt, 2)
+        ok = ~((sec >= 60) & (sec <= 69)) & (sec > 0)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gap = (0.21 * pti - paid) / at
+            good = ok[None, :] & (at > 0) & (pti / at >= 0.02) & np.isfinite(paid) & (paid < 0.10 * pti) & (gap < 0.10)
+        return np.where(good, gap, np.nan).astype("float32")
+    score = _memo(mkt, "cash_tax_gap", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4676,6 +4755,32 @@ FAMILIES = [
            "each alone (1.6%/month long-short); risk: the slopes chase whatever worked last year. Long-only.",
            1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_trend_factor, ("k",), added="2026-12-21"),
+    Family("cash_conversion_cycle_long", "Company accounts (SEC XBRL payables, inventory, receivables, cost of sales; "
+           "payables and cost of sales not used by any earlier test). Web research (Wang 2019, 'The cash conversion "
+           "cycle spread'). Each month buy the 10 or 30 non-financial stocks that turn stock and customer bills into "
+           "cash fastest relative to how slowly they pay suppliers, against their own industry; hold 20 or 40 days. "
+           "Reason: a short cycle means the business funds itself and needs less outside money; the published spread "
+           "is about 7% a year. Different from the failed inventory-glut and receivables-bloat shorts (those traded "
+           "a one-year jump in one line; this ranks the level of the whole cycle). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_cash_conversion_cycle, ("k",), added="2026-12-22"),
+    Family("operating_leverage_long", "Company accounts (SEC XBRL cost of sales, not used by any earlier test, plus "
+           "SG&A and assets). Web research (Novy-Marx 2011, 'Operating leverage'). Each month buy the 10 or 30 "
+           "non-financial stocks with the highest annual running costs over total assets, against their own "
+           "industry; hold 20 or 40 days. Reason: companies that push the most cost through each dollar of assets "
+           "are riskier in a downturn and have been paid for it. Shares the SG&A line with the failed "
+           "organisation-capital test, but that one built a five-year stock of spending; this ranks one year of all "
+           "running costs. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_operating_leverage, ("k",), added="2026-12-22"),
+    Family("cash_tax_gap_short", "Company accounts (SEC XBRL cash taxes paid and pre-tax profit, neither used by any "
+           "earlier test). Web research (Lev and Nissim 2004, 'Taxable income, future earnings, and equity values'; "
+           "Hanlon 2005). Each month short the 10 or 30 non-financial stocks reporting a pre-tax profit of 2%+ of "
+           "assets while paying under 10% of it in cash tax, ranked by the unpaid part over assets; hold 20 or 40 "
+           "days. Reason: profit that the tax return does not show tends not to last. Different from the failed "
+           "tax-momentum test (that bought a rise in the tax charge at results). Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_cash_tax_gap, ("k",), added="2026-12-22"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
