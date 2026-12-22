@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T14:24:46.264420+00:00",
+ "time": "2026-12-22T14:34:54.894544+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -27,7 +27,7 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 737.6,
+ "l1_rows_per_min": 3079.7,
  "watching": {
   "ADP": [
    "news news #52694"
@@ -45,19 +45,19 @@
   ],
   "CGEM": [
    "news 8-K 8.01 #54502",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "CLNN": [
    "news fda #55263",
    "crawler watchlist #14",
-   "scanner HOT_BY_VOLUME #17"
+   "scanner HOT_BY_VOLUME #14"
   ],
   "CMT": [
    "news guidance #55050",
    "crawler watchlist #7"
   ],
   "CSBR": [
-   "scanner HOT_BY_VOLUME #25"
+   "hot"
   ],
   "CTSH": [
    "news partnership #53786"
@@ -66,14 +66,11 @@
    "news volatility pause #52675"
   ],
   "DGNX": [
-   "news mover 25% #52630",
-   "scanner TOP_PERC_LOSE #1"
+   "news mover 50% #52766",
+   "scanner TOP_PERC_LOSE #2"
   ],
   "DTST": [
    "news other news #52648"
-  ],
-  "EEIQ": [
-   "scanner HOT_BY_VOLUME #24"
   ],
   "FMAC": [
    "news merger-acquisition #55043",
@@ -89,13 +86,17 @@
   "HCWB": [
    "news shelf/registration #55022"
   ],
+  "ILAG": [
+   "news sec-6k #52944",
+   "scanner TOP_PERC_GAIN #6"
+  ],
   "INCY": [
    "news clinical-trial #53116"
   ],
   "ITOC": [
    "gap +13% pm $0.0m",
    "news insider buy #53740",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "IWM": [
    "core"
@@ -103,7 +104,7 @@
   "JDZG": [
    "gap +27% pm $12.6m",
    "news delayed-reaction #54195",
-   "scanner HOT_BY_VOLUME #2"
+   "scanner HOT_BY_VOLUME #3"
   ],
   "KNOP": [
    "news 13D stake #52897"
@@ -118,8 +119,7 @@
    "news merger-acquisition #54263"
   ],
   "LXEH": [
-   "news mover 50% #52755",
-   "scanner TOP_PERC_LOSE #16"
+   "news mover 50% #52755"
   ],
   "MEDS": [
    "news merger-acquisition #52889",
@@ -139,15 +139,12 @@
   "NRIM": [
    "news 8-K 8.01 #52877"
   ],
-  "ONEG": [
-   "scanner TOP_PERC_GAIN #11"
-  ],
   "OTLY": [
    "news tender offer #54352"
   ],
   "PEPG": [
    "gap +18% pm $1.1m",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "PHUN": [
    "news 8-K 1.01 #54423",
@@ -175,13 +172,17 @@
   ],
   "RFIL": [
    "news earnings #52929",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "SANA": [
    "news 8-K 1.01 #53279"
   ],
   "SAP": [
    "news merger-acquisition #54044"
+  ],
+  "SFWL": [
+   "gap +12% pm $0.0m",
+   "scanner TOP_PERC_GAIN #24"
   ],
   "SIF": [
    "gap +39% pm $0.5m",
@@ -218,10 +219,10 @@
   "WYY": [
    "news news halt #54455",
    "crawler watchlist #4",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "ZCMD": [
-   "scanner HOT_BY_VOLUME #5"
+   "scanner HOT_BY_VOLUME #8"
   ]
  },
  "hot_log": [
@@ -417,7 +418,7 @@
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 323,
+  "minutes": 333,
   "missing": 0,
   "gaps": []
  },
@@ -436,25 +437,13 @@
   ]
  },
  "rows": {
-  "l1": 247707,
-  "trades": 296243,
-  "quotes": 153291,
-  "depth": 418818,
-  "events": 1215
+  "l1": 268396,
+  "trades": 309526,
+  "quotes": 159289,
+  "depth": 458607,
+  "events": 1352
  },
  "errors": [
-  {
-   "t": 1797945388,
-   "code": 2152,
-   "symbol": "WYY",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797946272,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797946272,
    "code": 101,
@@ -502,6 +491,18 @@
    "code": 2152,
    "symbol": "VBIO",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797949874,
+   "code": 101,
+   "symbol": "PRGS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797949874,
+   "code": 101,
+   "symbol": "CIVB",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
