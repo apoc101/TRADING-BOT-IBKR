@@ -2997,6 +2997,88 @@ def s_cash_tax_gap(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_newsy_month_industry(mkt, tier, k):
+    """Each month's first session: buy k stocks from the three 2-digit SIC industries (10+ stocks at $3m+/day) that
+    the earnings calendar favours for the coming month, at most a third of k from each, most liquid first. An
+    industry's reading is its average return over the whole market's in the last four 'newsy' months (January,
+    April, July, October: the first month of a quarter, when the first results of the season arrive; 3+ needed).
+    If the coming month is itself newsy, the industries with the LOWEST reading are bought; otherwise the highest
+    (Guo 2025, 'Earnings extrapolation and predictable stock market returns'; Guo and Wachter 2026: investors treat
+    the later results in a season as fresh news although they repeat the first month's, so first-month returns carry
+    on through the quarter and reverse when the next season opens; present across industries)."""
+    def f():
+        import refdata
+        sec = refdata.sector(mkt, 2)
+        c = mkt.c
+        firsts = _month_firsts(mkt)
+        liquid = mkt.main | mkt.small
+        cal = mkt.dates.month.to_numpy()
+        exc = {}                                                  # month number j -> Series(industry -> excess return)
+        for j in range(1, len(firsts) - 1):
+            a, b = firsts[j], firsts[j + 1]
+            if cal[a] not in (1, 4, 7, 10):
+                continue
+            with np.errstate(invalid="ignore", divide="ignore"):
+                r = c[b - 1] / c[a - 1] - 1
+            ok = liquid[a] & np.isfinite(r) & (sec > 0) & (np.abs(r) < 5)
+            if ok.sum() < 200:
+                continue
+            g = pd.DataFrame({"s": sec[ok], "r": r[ok]}).groupby("s")["r"].agg(["mean", "size"])
+            exc[j] = g[g["size"] >= 10]["mean"] - r[ok].mean()
+        out = np.full(c.shape, np.nan, dtype="float32")
+        dv = (mkt.df["close"] * mkt.df["volume"]).rolling(20, min_periods=10).mean().shift(1).to_numpy("float64")
+        for j in range(1, len(firsts)):
+            t = firsts[j]
+            past = [exc[i] for i in sorted(exc) if i < j][-4:]
+            if len(past) < 4:
+                continue
+            tab = pd.concat(past, axis=1)
+            x = tab.mean(axis=1)[tab.notna().sum(axis=1) >= 3]
+            if cal[t] in (1, 4, 7, 10):
+                x = -x
+            ind = pd.Series(sec).map(x).to_numpy("float64")
+            liq = pd.Series(dv[t]).rank(pct=True).to_numpy("float64")
+            out[t] = ind + 1e-6 * np.nan_to_num(liq)              # industry reading, most liquid first inside it
+        return out
+    score = _memo(mkt, "newsy_month_industry", f).astype("float64")
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    mask = tier_mask(mkt, tier)
+    sig = np.zeros(score.shape, dtype=bool)
+    per = -(-k // 3)
+    for t in _month_firsts(mkt):
+        ok = mask[t] & np.isfinite(score[t])
+        if not ok.any():
+            continue
+        order = np.flatnonzero(ok)[np.argsort(-score[t][ok])]
+        took, n = {}, 0
+        best = list(dict.fromkeys(sec[order]))[:3]                # the three best industries with a tier stock
+        for i in order:
+            if sec[i] in best and took.get(sec[i], 0) < per and n < k:
+                sig[t, i] = True
+                took[sec[i]] = took.get(sec[i], 0) + 1
+                n += 1
+    return sig
+
+
+def s_sbc_heavy(mkt, tier, k):
+    """Each month's first session: short the k non-financial stocks paying the most in shares for their size against
+    their own industry: annual stock-based compensation over annual revenue, minus the industry median (Mohanram,
+    White and Zhao 2020, 'Stock-based compensation, financial analysts, and equity overvaluation': analysts leave
+    share pay out of the profit they value, so heavy payers are priced too high and returned about 5% a year less).
+    Needs revenue; ratios above 2 (next to no revenue) are dropped."""
+    def f():
+        import refdata
+        sbc = refdata.fact(mkt, "ShareBasedCompensation", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            x = sbc / rev
+        good = (sbc > 0) & (rev > 0) & (x <= 2)
+        return _industry_gap(mkt, np.where(good, x, np.nan))
+    score = _memo(mkt, "sbc_heavy", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4781,6 +4863,25 @@ FAMILIES = [
            "tax-momentum test (that bought a rise in the tax charge at results). Needs a margin account.",
            -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_cash_tax_gap, ("k",), added="2026-12-22"),
+    Family("newsy_month_industry_long", "SIC industries. Web research (Guo 2025, 'Earnings extrapolation and "
+           "predictable stock market returns', Review of Financial Studies; Guo and Wachter 2026, 'Correlation neglect "
+           "in asset prices', NBER 35753). Each month buy 10 or 30 stocks from the three industries the earnings "
+           "calendar favours: going into the first month of a quarter (January, April, July, October), the "
+           "industries that did WORST against the market in the last four such months; going into any other "
+           "month, the ones that did best in them. Hold 20 days. Reason: investors read the later results in a "
+           "season as fresh news although they repeat the first month's, so first-month moves carry on and then "
+           "reverse when the next season opens. Different from the failed industry-momentum test (that ranked "
+           "on the last six months of every kind and never reversed). Long-only.",
+           1, {"k": [10, 30], "hold": [20], "stop": [None]},
+           s_newsy_month_industry, ("k",), added="2026-12-22"),
+    Family("sbc_heavy_short", "Company accounts (SEC XBRL stock-based compensation, not used by any earlier test). "
+           "Web research (Mohanram, White and Zhao 2020, 'Stock-based compensation, financial analysts, and equity "
+           "overvaluation', Review of Accounting Studies). Each month short the 10 or 30 non-financial stocks whose "
+           "share pay is highest relative to revenue against their own industry; hold 20 or 40 days. Reason: "
+           "analysts leave share pay out of the profit they value, so heavy payers are priced too high. Risk: these "
+           "are growth names that ran hard in 2023-25. Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_sbc_heavy, ("k",), added="2026-12-22"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
