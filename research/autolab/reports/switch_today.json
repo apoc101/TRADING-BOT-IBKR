@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "conditions": {
   "vix": "<20",
   "spy_trend": "down",
@@ -55,7 +55,7 @@
    "on": true,
    "expected_net": 0.0861,
    "past_trades_in_these_conditions": 17,
-   "own_average": 0.0147,
+   "own_average": 0.0146,
    "confidence": {
     "expected_net": 0.0861,
     "past_trades": 17,
@@ -79,14 +79,14 @@
    "near": null,
    "borrow_flat_per_year": 0.15,
    "on": true,
-   "expected_net": 0.0645,
+   "expected_net": 0.0653,
    "past_trades_in_these_conditions": 1,
-   "own_average": 0.0603,
+   "own_average": 0.0611,
    "confidence": {
-    "expected_net": 0.0645,
+    "expected_net": 0.0653,
     "past_trades": 1,
-    "spread": 0.287,
-    "lower_bound": 0.013,
+    "spread": 0.2883,
+    "lower_bound": 0.0135,
     "stake_expected_gain": 0.1,
     "stake_with_evidence_floor": 0.05,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -105,14 +105,14 @@
    "near": null,
    "borrow_flat_per_year": 0.5,
    "on": true,
-   "expected_net": 0.0617,
+   "expected_net": 0.0624,
    "past_trades_in_these_conditions": 3,
-   "own_average": 0.0564,
+   "own_average": 0.0572,
    "confidence": {
-    "expected_net": 0.0617,
+    "expected_net": 0.0624,
     "past_trades": 3,
-    "spread": 0.318,
-    "lower_bound": 0.0063,
+    "spread": 0.3183,
+    "lower_bound": 0.007,
     "stake_expected_gain": 0.1,
     "stake_with_evidence_floor": 0.05,
     "stake_rule": "expected gain: 5% x expected_net / 2%, kept 2.5-10% of account value; with evidence floor: the same but at most 5% unless 20+ past trades in these conditions (both tested; not adopted)"
@@ -202,9 +202,7 @@
     "hold": 5,
     "stop": null
    },
-   "signals": [
-    "RETO"
-   ],
+   "signals": [],
    "near": [],
    "borrow_flat_per_year": 0.6,
    "on": true,
@@ -232,14 +230,16 @@
     "stop": null
    },
    "signals": [],
-   "near": [],
+   "near": [
+    "PWP"
+   ],
    "borrow_flat_per_year": 0.1,
    "on": true,
-   "expected_net": 0.0292,
+   "expected_net": 0.0291,
    "past_trades_in_these_conditions": 2,
    "own_average": 0.0266,
    "confidence": {
-    "expected_net": 0.0292,
+    "expected_net": 0.0291,
     "past_trades": 2,
     "spread": 0.1706,
     "lower_bound": -0.001,
@@ -258,7 +258,9 @@
     "hold": 20,
     "stop": null
    },
-   "signals": [],
+   "signals": [
+    "CGEM"
+   ],
    "near": [],
    "borrow_flat_per_year": 0.0,
    "on": true,
@@ -374,7 +376,7 @@
    "confidence": {
     "expected_net": 0.0045,
     "past_trades": 2,
-    "spread": 0.2574,
+    "spread": 0.2575,
     "lower_bound": -0.041,
     "stake_expected_gain": 0.025,
     "stake_with_evidence_floor": 0.025,
@@ -548,9 +550,7 @@
     "stop": null
    },
    "signals": [],
-   "near": [
-    "AGLT"
-   ],
+   "near": [],
    "borrow_flat_per_year": 0.1,
    "on": false,
    "expected_net": null,
