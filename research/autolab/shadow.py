@@ -19,6 +19,7 @@ import pandas as pd
 from controls import HERE, LEDGER, _rows
 from engine import events, simulate
 from families import BY_NAME, clear_cache
+import families as _families
 
 
 SIGNAL_ROWS: list = []
@@ -30,7 +31,9 @@ def _collect_signals(mkt, fam, tier, p, rule, meta=None):
     the nightly review and the pipeline read this instead of recomputing every idea themselves."""
     try:
         lo = mkt.dates[-1] - pd.Timedelta(days=SIGNAL_DAYS)
+        calls = _families.SHORT_VOLUME["calls"]
         sig = fam.sig(mkt, tier, p)
+        late = _late_short_volume(mkt) if _families.SHORT_VOLUME["calls"] != calls else None
         ti, ni = events(mkt, sig, rule.hold, lo=lo, hi=mkt.dates[-1] + pd.Timedelta(days=1))
         last = mkt.T - 1
         # events() drops the panel's last day (no next open yet): take today's signals straight from the array,
@@ -48,6 +51,8 @@ def _collect_signals(mkt, fam, tier, p, rule, meta=None):
             SIGNAL_ROWS.append({"family": fam.name, "tier": tier, "sym": str(mkt.cols[n]), "side": int(rule.side),
                                 "signal_date": str(mkt.dates[t].date()), "price": _f(mkt.rc[t, n]), "status": "new signal",
                                 "net": None, "days": 0, "entry_date": None, "params": p, **meta})
+            if late:
+                SIGNAL_ROWS[-1]["provisional"] = late
         for r in tr.itertuples():
             t = int(r.ti)
             end = t + 1 + rule.hold - 1                      # last day of the hold
@@ -63,6 +68,18 @@ def _collect_signals(mkt, fam, tier, p, rule, meta=None):
                                 "entry_date": str(pd.Timestamp(r.entry_date).date()), "params": p, **meta})
     except Exception as e:                                    # never let the signals file break the forward log
         print("signals file: skipped", fam.name, tier, e)
+
+
+def _late_short_volume(mkt):
+    """A note for today's new signals from an idea that reads FINRA short-sale volume, when the shared store has no
+    rows for the signal day yet (FINRA posts them in the US evening). Such a signal was worked out on the days before
+    and can vanish once the day's own figure is in, so readers should treat it as provisional. None when up to date."""
+    through = _families.SHORT_VOLUME.get("through")
+    day = str(mkt.dates[-1].date())
+    if through is None or through >= day:
+        return None
+    return (f"short-sale volume for {day} was not published when this was written (data to {through}); "
+            "the signal may be gone in tomorrow's file")
 
 
 _BORROW = {}

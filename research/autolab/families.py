@@ -811,8 +811,16 @@ def s_exec_exit(mkt, tier, drop):
     return ev & (np.nan_to_num(mkt.c / pc - 1) <= -drop) & tier_mask(mkt, tier)
 
 
+SHORT_VOLUME = {"calls": 0, "through": None}   # the signals file uses these to mark provisional rows (shadow.py)
+
+
 def short_ratio_panel(mkt):
-    """FINRA Reg SHO daily short volume / total volume as [T, N] (2018 on), with 5- and 60-day averages."""
+    """FINRA Reg SHO daily short volume / total volume as [T, N] (2018 on), with 5- and 60-day averages.
+    SHORT_VOLUME["through"] is the last session the shared store has rows for: FINRA posts a day's file in the US
+    evening, after the nightly run may have read the store, and a 5-day average missing its newest day can sit on
+    the other side of a rule's bar (TXG, 21 Dec 2026)."""
+    SHORT_VOLUME["calls"] += 1
+
     def f():
         import borrow_est
         borrow_est._movers()
@@ -827,6 +835,8 @@ def short_ratio_panel(mkt):
         match = dd[ti] == pd.to_datetime(sv.date).values.astype("datetime64[D]")
         R = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
         R[ti[match], sv.symbol[match].map(col).to_numpy()] = sv.short_ratio[match].to_numpy("float32")
+        have = np.flatnonzero(np.isfinite(R).sum(axis=1) >= min(100, max(1, mkt.N // 4)))
+        SHORT_VOLUME["through"] = str(mkt.dates[have[-1]].date()) if len(have) else None
         df = pd.DataFrame(R)
         r5 = df.rolling(5, min_periods=3).mean().to_numpy("float32")
         r60 = df.rolling(60, min_periods=40).mean().to_numpy("float32")

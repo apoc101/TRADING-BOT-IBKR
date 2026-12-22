@@ -143,3 +143,38 @@ def test_delivery_failure_rules_fire_once_and_only_on_known_data(monkeypatch):
     monkeypatch.setattr(refdata, "ftd_peak", lambda mkt: pk)
     monkeypatch.setattr(sec_shares, "load", lambda mkt: np.full((mkt.T, mkt.N), 1e8))
     assert np.argwhere(families.s_ftd_heavy(m, "main", 0.01)).tolist() == [[60, 1]]
+
+
+def test_signals_from_stale_short_volume_are_marked_provisional(monkeypatch):
+    import families
+    import shadow
+    mkt = market(T=80, N=6)
+    day, before = str(mkt.dates[-1].date()), str(mkt.dates[-2].date())
+    hit = np.zeros((mkt.T, mkt.N), dtype=bool)
+    hit[-1, 2] = True
+
+    class Fam:
+        name = "reads_short_volume"
+
+        @staticmethod
+        def sig(m, tier, p):
+            families.SHORT_VOLUME["calls"] += 1          # what short_ratio_panel does on every read
+            return hit
+
+    class Plain(Fam):
+        name = "price_only"
+
+        @staticmethod
+        def sig(m, tier, p):
+            return hit
+
+    rule = Rule(side=-1, hold=5)
+    for through, want in ((before, True), (day, False), (None, False)):
+        monkeypatch.setattr(shadow, "SIGNAL_ROWS", [])
+        monkeypatch.setitem(families.SHORT_VOLUME, "through", through)
+        shadow._collect_signals(mkt, Fam, "main", {}, rule)
+        shadow._collect_signals(mkt, Plain, "main", {}, rule)
+        rows = {r["family"]: r for r in shadow.SIGNAL_ROWS}
+        assert set(rows) == {"reads_short_volume", "price_only"}
+        assert ("provisional" in rows["reads_short_volume"]) is want
+        assert "provisional" not in rows["price_only"]
