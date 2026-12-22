@@ -1,39 +1,23 @@
 {
- "signal_date": "2026-12-21",
- "for_session": "2026-12-22",
- "made": "2026-12-21T21:34:22.080631+00:00",
+ "signal_date": "2026-12-22",
+ "for_session": "2026-12-23",
+ "made": "2026-12-22T21:34:12.704550+00:00",
  "version": 3,
  "candidates": [
   {
-   "strategy": "reverse_split_short",
+   "strategy": "new_low_capitulation_long",
    "tier": "small",
-   "side": "short",
-   "symbol": "RETO",
+   "side": "buy",
+   "symbol": "CGEM",
    "settings": {
-    "f": 2,
-    "hold": 5,
+    "d": 0.05,
+    "vr": 2,
+    "hold": 20,
     "stop": null
    },
-   "close": 6.66,
-   "dollar_vol_m": 5.08,
-   "easy_to_borrow": false
-  },
-  {
-   "strategy": "insider_buyback_book_long",
-   "tier": "main",
-   "side": "buy",
-   "symbol": "NOV",
-   "settings": {
-    "hold": 20,
-    "part": "news_insider_buy_long"
-   },
-   "close": 17.64,
-   "dollar_vol_m": 77.73,
-   "easy_to_borrow": null,
-   "insider_value10_usd": 103860,
-   "market_cap_usd": 6288880124,
-   "cap_source": "sec shares",
-   "ret20_pct": 10.7
+   "close": 7.47,
+   "dollar_vol_m": 9.0,
+   "easy_to_borrow": null
   }
  ],
  "parts": [
@@ -47,6 +31,88 @@
    "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows)."
   },
   {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "long",
+   "wired": "bot",
+   "why": null,
+   "candidates": [],
+   "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only."
+  },
+  {
+   "strategy": "crash_odds_short",
+   "tier": "main",
+   "side": "short",
+   "wired": "not wired",
+   "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
+   "candidates": [],
+   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account."
+  },
+  {
+   "strategy": "crash_odds_short",
+   "tier": "small",
+   "side": "short",
+   "wired": "not wired",
+   "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
+   "candidates": [],
+   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account."
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "side": "long",
+   "wired": "bot",
+   "why": null,
+   "candidates": [],
+   "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only."
+  },
+  {
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "long",
+   "wired": "bot",
+   "why": "buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run",
+   "candidates": [],
+   "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
+   "bot_near": [
+    {
+     "symbol": "BORR",
+     "value10_usd": 3827250,
+     "cap_usd": 1514571963,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
+    },
+    {
+     "symbol": "BZUN",
+     "value10_usd": 240854,
+     "cap_usd": 1087735684,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "KTTA",
+     "value10_usd": 699401,
+     "cap_usd": 11951929,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "LND",
+     "value10_usd": 174998,
+     "cap_usd": 294701484,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "UBCP",
+     "value10_usd": 155378,
+     "cap_usd": 83935178,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    }
+   ]
+  },
+  {
    "strategy": "squeeze_short_live_rule",
    "tier": "small",
    "side": "short",
@@ -56,123 +122,60 @@
    "idea": "The live paper squeeze short, unchanged (close 3x its 10-day low on $5m+, $3+, short after 3 days with no new high, stop just above the peak capped at +50%, cover day 10, 100%/yr borrow), re-refereed with 2021 in the test years. Needs a margin account."
   },
   {
-   "strategy": "first_new_high_long",
-   "tier": "main",
-   "side": "long",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only."
-  },
-  {
-   "strategy": "crash_odds_short",
-   "tier": "main",
-   "side": "short",
-   "wired": "not wired",
-   "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
-   "candidates": [],
-   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account."
-  },
-  {
-   "strategy": "ext_volume_gap_fade_short",
-   "tier": "small",
-   "side": "short",
-   "wired": "not wired",
-   "why": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
-   "candidates": [],
-   "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow."
-  },
-  {
-   "strategy": "extension_short",
-   "tier": "main",
-   "side": "short",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account."
-  },
-  {
-   "strategy": "gap_hold_long",
-   "tier": "small",
-   "side": "long",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap)."
-  },
-  {
-   "strategy": "deadcat_short",
-   "tier": "small",
-   "side": "short",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Short the first bounce after a crash day (relief rally fades)."
-  },
-  {
-   "strategy": "gap_hold_long",
-   "tier": "main",
-   "side": "long",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap)."
-  },
-  {
-   "strategy": "crash_odds_short",
-   "tier": "small",
-   "side": "short",
-   "wired": "not wired",
-   "why": "needs the crash-odds model; taken from the research loop's own signals when they are for the same day",
-   "candidates": [],
-   "idea": "Movers lab B029: each day short the one in-play name ($5+) with the highest crash odds P(next day -15%) from its tree model refitted year by year, if the odds clear 0/3/5%; hold 5 or 10; no re-shorting an open name; per-stock estimated borrow (or the flat rate if dearer). Needs a margin account."
-  },
-  {
-   "strategy": "new_low_capitulation_long",
-   "tier": "small",
-   "side": "long",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only."
-  },
-  {
    "strategy": "reverse_split_short",
    "tier": "small",
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "RETO"
-   ],
+   "candidates": [],
    "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows)."
   },
   {
-   "strategy": "ext_volume_gap_fade_short",
-   "tier": "main",
-   "side": "short",
-   "wired": "not wired",
-   "why": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
-   "candidates": [],
-   "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow."
-  },
-  {
-   "strategy": "extension_short",
+   "strategy": "deadcat_short",
    "tier": "small",
    "side": "short",
    "wired": "bot",
    "why": null,
    "candidates": [],
-   "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account."
+   "idea": "Short the first bounce after a crash day (relief rally fades)."
   },
   {
    "strategy": "new_low_capitulation_long",
+   "tier": "small",
+   "side": "long",
+   "wired": "bot",
+   "why": null,
+   "candidates": [
+    "CGEM"
+   ],
+   "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only."
+  },
+  {
+   "strategy": "gap_hold_long",
    "tier": "main",
    "side": "long",
    "wired": "bot",
    "why": null,
    "candidates": [],
-   "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only."
+   "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap)."
+  },
+  {
+   "strategy": "gap_hold_long",
+   "tier": "small",
+   "side": "long",
+   "wired": "bot",
+   "why": null,
+   "candidates": [],
+   "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap)."
+  },
+  {
+   "strategy": "first_new_high_long",
+   "tier": "main",
+   "side": "long",
+   "wired": "bot",
+   "why": null,
+   "candidates": [],
+   "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only."
   },
   {
    "strategy": "first_new_high_long",
@@ -184,6 +187,15 @@
    "idea": "Buy the first close at a 1-year high after 6-12 months without one, on heavy volume (52-week-high anchoring, George & Hwang; B005). Long-only."
   },
   {
+   "strategy": "ext_volume_gap_fade_short",
+   "tier": "main",
+   "side": "short",
+   "wired": "not wired",
+   "why": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
+   "candidates": [],
+   "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow."
+  },
+  {
    "strategy": "deadcat_short",
    "tier": "main",
    "side": "short",
@@ -193,54 +205,13 @@
    "idea": "Short the first bounce after a crash day (relief rally fades)."
   },
   {
-   "strategy": "insider_buyback_book_long",
+   "strategy": "new_low_capitulation_long",
    "tier": "main",
    "side": "long",
    "wired": "bot",
-   "why": "buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run",
-   "candidates": [
-    "NOV"
-   ],
-   "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
-   "bot_near": [
-    {
-     "symbol": "TROX",
-     "value10_usd": 296735,
-     "cap_usd": 269900879,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "VANI",
-     "value10_usd": 1465364,
-     "cap_usd": 128088766,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "XTIA",
-     "value10_usd": 164400,
-     "cap_usd": 35018636,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "YSG",
-     "value10_usd": 825338,
-     "cap_usd": 9123367169,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    }
-   ]
-  },
-  {
-   "strategy": "lottery_short",
-   "tier": "main",
-   "side": "short",
-   "wired": "bot",
    "why": null,
    "candidates": [],
-   "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account."
+   "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only."
   },
   {
    "strategy": "lottery_short",
@@ -250,6 +221,42 @@
    "why": null,
    "candidates": [],
    "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account."
+  },
+  {
+   "strategy": "lottery_short",
+   "tier": "main",
+   "side": "short",
+   "wired": "bot",
+   "why": null,
+   "candidates": [],
+   "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account."
+  },
+  {
+   "strategy": "ext_volume_gap_fade_short",
+   "tier": "small",
+   "side": "short",
+   "wired": "not wired",
+   "why": "decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)",
+   "candidates": [],
+   "idea": "Short a stock gapping up 10-25%+ in the pre-market on extreme extended-hours volume (50-100%+ of a normal day), at the pre-market price or the open, hold 1-5 days (the frenzy fades). Needs a margin account and borrow."
+  },
+  {
+   "strategy": "extension_short",
+   "tier": "main",
+   "side": "short",
+   "wired": "bot",
+   "why": null,
+   "candidates": [],
+   "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account."
+  },
+  {
+   "strategy": "extension_short",
+   "tier": "small",
+   "side": "short",
+   "wired": "bot",
+   "why": null,
+   "candidates": [],
+   "idea": "Short the next open after a +15%+ day on 2x volume when already up 50%+ in 20 days (movers-lab lead B015; fires earlier than the squeeze short). Needs a margin account."
   },
   {
    "strategy": "tax_loss_rebound_long",
@@ -268,35 +275,10 @@
    "why": null,
    "candidates": [],
    "idea": "Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only."
-  },
-  {
-   "strategy": "buyback_shrink_long",
-   "tier": "main",
-   "side": "long",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only."
-  },
-  {
-   "strategy": "buyback_shrink_long",
-   "tier": "small",
-   "side": "long",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only."
   }
  ],
  "near_close": {
-  "GRND": 18.68,
-  "LIFE": 44.58,
-  "PI": 211.89,
-  "BEP": 36.29,
-  "CSCO": 131.5,
-  "FTH": 7.7,
-  "MLYS": 13.68,
-  "WGO": 22.61,
-  "RH": 56.53
+  "RETO": 4.74,
+  "AGLT": 15.82
  }
 }

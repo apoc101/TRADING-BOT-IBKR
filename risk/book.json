@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:54:55Z",
+ "updated": "2026-12-22T21:38:02Z",
  "date": "2026-12-22",
  "enforce": false,
  "caps": {
@@ -17,34 +17,41 @@
  "books": {
   "forward_account": {
    "positions": 5,
-   "gross": 26.61,
-   "long": 26.61,
+   "gross": 26.67,
+   "long": 26.67,
    "short": 0,
-   "net": 26.61,
+   "net": 26.67,
    "name": {
-    "NOV": 10.0,
-    "WOR": 8.56,
-    "MAMA": 3.09,
+    "NOV": 10.03,
+    "WOR": 8.58,
+    "MAMA": 3.1,
     "AUGO": 2.48,
     "BHVN": 2.48
    },
    "sector": {
-    "Materials": 11.04,
-    "Industrials": 10.0,
-    "Consumer Staples": 3.09,
+    "Materials": 11.06,
+    "Industrials": 10.03,
+    "Consumer Staples": 3.1,
     "Health Care": 2.48
    },
    "strategy": {
-    "insider_buyback_book_long": 14.96,
-    "gap_hold_long": 8.56,
-    "new_low_capitulation_long": 3.09
+    "insider_buyback_book_long": 14.99,
+    "gap_hold_long": 8.58,
+    "new_low_capitulation_long": 3.1
    },
    "situation": {
-    "news_no_move (long)": 10.0
+    "news_no_move (long)": 10.03
    },
    "micro": 0,
    "cluster": {},
-   "breaches": []
+   "breaches": [
+    {
+     "cap": "name",
+     "group": "NOV",
+     "pct": 10.03,
+     "limit": 10
+    }
+   ]
   },
   "forward_all": {
    "positions": 28,
@@ -57,6 +64,7 @@
     "FLXS": 5.0,
     "MD": 5.0,
     "NOMD": 5.0,
+    "RETO": 5.0,
     "SMMT": 5.0,
     "DD": 5.0,
     "DEO": 5.0,
@@ -73,14 +81,13 @@
     "PWP": 5.0,
     "WOLF": 5.0,
     "MLYS": 5.0,
+    "NOV": 5.0,
     "SNY": 5.0,
     "CARS": 5.0,
     "YEXT": 5.0,
     "JJSF": 5.0,
     "BEP": 5.0,
-    "CSCO": 5.0,
-    "NOV": 5.0,
-    "RETO": 5.0
+    "CSCO": 5.0
    },
    "sector": {
     "Information Technology": 25.0,
@@ -103,6 +110,7 @@
    },
    "situation": {
     "news_no_move (long)": 35.0,
+    "no_news_gap_down (short)": 5.0,
     "no_news_mover_up (short)": 5.0,
     "earnings (long)": 5.0
    },
