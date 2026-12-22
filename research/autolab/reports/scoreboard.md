@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 643 ideas and about 31,528 settings tested (391 ideas / 2969 settings by this loop, 184 / 1865 by other threads' studies).
+Project-wide count: 648 ideas and about 31,618 settings tested (391 ideas / 2969 settings by this loop, 189 / 1955 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
