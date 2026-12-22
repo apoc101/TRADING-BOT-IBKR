@@ -203,8 +203,11 @@ def main():
             except json.JSONDecodeError:
                 ib = {}
         short_new = (df["status"] == "new signal") & (df["side"] < 0)
-        df["ibkr_fee_pct"] = [ib.get(s, [None, None])[0] if sn else None for s, sn in zip(df["sym"], short_new)]
-        df["ibkr_shares"] = [ib.get(s, [None, None])[1] if sn else None for s, sn in zip(df["sym"], short_new)]
+        def _ib(s_, i):
+            v = ib.get(s_)
+            return v[i] if isinstance(v, (list, tuple)) and len(v) > i else None
+        df["ibkr_fee_pct"] = [_ib(s, 0) if sn else None for s, sn in zip(df["sym"], short_new)]
+        df["ibkr_shares"] = [_ib(s, 1) if sn else None for s, sn in zip(df["sym"], short_new)]
         df["borrow"] = [bor.get(s, {}).get("borrow_status") if st == "new signal" and sd_ < 0 else None
                         for s, st, sd_ in zip(df["sym"], df["status"], df["side"])]
         df["easy_to_borrow"] = [bor.get(s, {}).get("easy_to_borrow") if st == "new signal" and sd_ < 0 else None
