@@ -3079,6 +3079,24 @@ def s_sbc_heavy(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_offering_after_fall(mkt, tier):
+    """A priced share offering (424B4 or 424B5 prospectus, known the session after filing) or an unregistered share
+    sale (8-K item 3.02, known by that day's close) at a stock already down 15%+ over the 20 sessions to the prior
+    close, traded 120+ sessions: short the next open (news tracker inbox N-offering-run_up_20d-down_15%plus-x_d1:
+    a company that sells shares into a falling price is selling because it must, and the fall continues). The
+    tracker enters at the close of the reaction day; filing dates carry no time, so this enters one to two sessions
+    later."""
+    c = mkt.c
+    r20 = np.full(c.shape, np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r20[21:] = c[20:-1] / c[:-21] - 1
+        fell = r20 <= -0.15
+    ev = sec_forms(mkt, r"424B[45]") | filings_8k(mkt, r"3\.02")
+    traded = np.zeros_like(ev)
+    traded[120:] = np.isfinite(c[:-120])
+    return ev & fell & traded & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4882,6 +4900,16 @@ FAMILIES = [
            "are growth names that ran hard in 2023-25. Needs a margin account.",
            -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_sbc_heavy, ("k",), added="2026-12-22"),
+    Family("offering_after_fall_short", "B173, news tracker inbox N-offering-run_up_20d-down_15%plus-x_d1 (830 "
+           "offering headlines since 29 Apr 2026 at stocks already down 15%+ in 20 days: -2.3% against the market the "
+           "next day, same direction in 7 of 9 months; that history sits inside the locked final year, so it is tested "
+           "here on SEC filings 2021-25). Short the next open after a priced share offering (424B4/424B5) or "
+           "unregistered share sale (8-K 3.02) at a stock down 15%+ over the prior 20 sessions; hold 1 or 3 days. "
+           "Reason: a company selling shares into a falling price is selling because it must. Filing dates carry no "
+           "time, so entry is one to two sessions later than the tracker's. Different from the offering gap-down "
+           "test (that needed a 10%+ fall on the offering day itself and $5+). Needs a margin account.",
+           -1, {"hold": [1, 3], "stop": [None]},
+           s_offering_after_fall, (), added="2026-12-22"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
