@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T15:26:13.771504+00:00",
+ "time": "2026-12-22T15:36:17.377030+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -27,14 +27,14 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2696.8,
+ "l1_rows_per_min": 2467.4,
  "watching": {
   "ADP": [
    "news other news #55119"
   ],
   "AIOT": [
    "news 8-K 5.02 #53078",
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "BEP": [
    "news other news #54487",
@@ -42,33 +42,33 @@
   ],
   "BIOA": [
    "news clinical-trial #54483",
-   "crawler watchlist #12",
-   "scanner TOP_PERC_LOSE #14"
+   "crawler watchlist #13",
+   "scanner TOP_PERC_LOSE #12"
   ],
   "CGEM": [
    "news 8-K 8.01 #54502"
   ],
   "CLNN": [
    "news fda #55263",
-   "crawler watchlist #28"
+   "crawler watchlist #29"
   ],
   "CMT": [
    "news guidance #55050",
    "crawler watchlist #7"
   ],
   "CSBR": [
-   "scanner TOP_PERC_LOSE #18"
+   "hot"
   ],
   "CTSH": [
    "news partnership #53786"
   ],
   "CURX": [
    "news mover 50% #52790",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "DGNX": [
-   "news mover 50% #52766",
-   "scanner TOP_PERC_LOSE #12"
+   "news volatility pause #52789",
+   "scanner TOP_PERC_LOSE #13"
   ],
   "FMAC": [
    "news merger-acquisition #55043",
@@ -77,11 +77,11 @@
   "FRGT": [
    "gap +304% pm $0.0m",
    "crawler watchlist #3",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "GCO": [
    "news 8-K 5.02 #54494",
-   "crawler watchlist #29"
+   "crawler watchlist #30"
   ],
   "GRND": [
    "switcher near close"
@@ -91,7 +91,7 @@
   ],
   "ILAG": [
    "news sec-6k #52944",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "INCY": [
    "news clinical-trial #53116"
@@ -123,14 +123,14 @@
   ],
   "MEDS": [
    "news merger-acquisition #52889",
-   "crawler watchlist #37"
+   "crawler watchlist #38"
   ],
   "MRK": [
    "news fda #54448"
   ],
   "NKTR": [
    "news clinical-trial #55103",
-   "crawler watchlist #19"
+   "crawler watchlist #21"
   ],
   "NOV": [
    "news insider buy #52858",
@@ -148,7 +148,7 @@
   ],
   "PHUN": [
    "news 8-K 1.01 #54423",
-   "crawler watchlist #35"
+   "crawler watchlist #36"
   ],
   "PI": [
    "news insider sell #53304",
@@ -162,7 +162,7 @@
   ],
   "PRAX": [
    "news fda #53219",
-   "crawler watchlist #11"
+   "crawler watchlist #12"
   ],
   "PVLA": [
    "news clinical-trial #54823",
@@ -217,7 +217,7 @@
   "VBIO": [
    "gap +54% pm $63.8m",
    "news mover 50% #55620",
-   "crawler watchlist #22",
+   "crawler watchlist #23",
    "scanner TOP_PERC_GAIN #5"
   ],
   "VRTX": [
@@ -227,10 +227,10 @@
    "gap +30% pm $40.2m",
    "news news halt #54455",
    "crawler watchlist #4",
-   "scanner HOT_BY_VOLUME #8"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "ZCMD": [
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #24"
   ]
  },
  "hot_log": [
@@ -462,7 +462,7 @@
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 385,
+  "minutes": 395,
   "missing": 0,
   "gaps": []
  },
@@ -481,25 +481,13 @@
   ]
  },
  "rows": {
-  "l1": 422473,
-  "trades": 441884,
-  "quotes": 256747,
-  "depth": 947308,
-  "events": 1477
+  "l1": 447103,
+  "trades": 455166,
+  "quotes": 268498,
+  "depth": 995298,
+  "events": 1501
  },
  "errors": [
-  {
-   "t": 1797948094,
-   "code": 2152,
-   "symbol": "VBIO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797949874,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797949874,
    "code": 101,
@@ -547,6 +535,18 @@
    "code": 2152,
    "symbol": "SIF",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797953477,
+   "code": 101,
+   "symbol": "PRGS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797953477,
+   "code": 101,
+   "symbol": "CIVB",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
