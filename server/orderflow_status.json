@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T13:43:32.882692+00:00",
+ "time": "2026-12-22T13:54:05.817458+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -7,15 +7,15 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "VBIO",
+  "SIF",
   "WYY",
-  "SIF"
+  "CSBR"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "VBIO": "nonews",
+  "SIF": "catalyst",
   "WYY": "flex:halt",
-  "SIF": "catalyst"
+  "CSBR": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -27,7 +27,7 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 610.1,
+ "l1_rows_per_min": 833.7,
  "watching": {
   "ADP": [
    "news news #52694"
@@ -41,25 +41,25 @@
   ],
   "BIOA": [
    "news clinical-trial #54483",
-   "crawler watchlist #8"
+   "crawler watchlist #9"
   ],
   "CGEM": [
    "news 8-K 8.01 #54502",
-   "scanner HOT_BY_VOLUME #21"
+   "scanner HOT_BY_VOLUME #23"
   ],
   "CMT": [
    "news guidance #55050",
-   "crawler watchlist #6"
+   "crawler watchlist #7"
   ],
   "CSBR": [
-   "scanner HOT_BY_VOLUME #23"
+   "scanner HOT_BY_VOLUME #25"
   ],
   "CTSH": [
    "news partnership #53786"
   ],
   "CURX": [
    "news volatility pause #52675",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "DGNX": [
    "news mover 25% #52630",
@@ -69,11 +69,12 @@
    "news other news #52648"
   ],
   "EEIQ": [
-   "scanner HOT_BY_VOLUME #18"
+   "scanner HOT_BY_VOLUME #21"
   ],
   "FMAC": [
    "news merger-acquisition #55043",
-   "crawler watchlist #4"
+   "crawler watchlist #5",
+   "scanner HOT_BY_VOLUME #24"
   ],
   "GCO": [
    "news 8-K 5.02 #54494",
@@ -89,13 +90,15 @@
    "news clinical-trial #53116"
   ],
   "ITOC": [
+   "gap +13% pm $0.0m",
    "news insider buy #53740",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "IWM": [
    "core"
   ],
   "JDZG": [
+   "gap +27% pm $12.6m",
    "news delayed-reaction #54195",
    "scanner HOT_BY_VOLUME #1"
   ],
@@ -113,7 +116,7 @@
   ],
   "LXEH": [
    "news mover 50% #52755",
-   "scanner TOP_PERC_LOSE #24"
+   "scanner TOP_PERC_LOSE #21"
   ],
   "MEDS": [
    "news merger-acquisition #52889",
@@ -124,7 +127,7 @@
   ],
   "NKTR": [
    "news clinical-trial #55103",
-   "crawler watchlist #9"
+   "crawler watchlist #10"
   ],
   "NOV": [
    "news insider buy #52858",
@@ -140,7 +143,8 @@
    "news tender offer #54352"
   ],
   "PEPG": [
-   "scanner TOP_PERC_GAIN #8"
+   "gap +18% pm $1.1m",
+   "scanner TOP_PERC_GAIN #9"
   ],
   "PHUN": [
    "news 8-K 1.01 #54423",
@@ -155,7 +159,7 @@
   ],
   "PVLA": [
    "news clinical-trial #54823",
-   "crawler watchlist #7"
+   "crawler watchlist #8"
   ],
   "QQQ": [
    "core"
@@ -177,9 +181,10 @@
    "news merger-acquisition #54044"
   ],
   "SFHG": [
-   "scanner HOT_BY_VOLUME #20"
+   "scanner HOT_BY_VOLUME #22"
   ],
   "SIF": [
+   "gap +39% pm $0.5m",
    "news merger-acquisition #55035",
    "crawler watchlist #1",
    "scanner TOP_PERC_GAIN #2"
@@ -204,6 +209,7 @@
    "news 13D stake #53744"
   ],
   "VBIO": [
+   "gap +62% pm $53.3m",
    "scanner TOP_PERC_GAIN #1"
   ],
   "VRTX": [
@@ -215,7 +221,7 @@
    "scanner TOP_PERC_GAIN #3"
   ],
   "ZCMD": [
-   "scanner HOT_BY_VOLUME #3"
+   "scanner HOT_BY_VOLUME #4"
   ]
  },
  "hot_log": [
@@ -383,16 +389,28 @@
    "on": true,
    "slot": "catalyst",
    "score": 39.48
+  },
+  {
+   "t": "2026-12-22T13:46:30+00:00",
+   "symbol": "VBIO",
+   "on": false
+  },
+  {
+   "t": "2026-12-22T13:46:30+00:00",
+   "symbol": "CSBR",
+   "on": true,
+   "slot": "nonews",
+   "score": 8.66
   }
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 282,
+  "minutes": 293,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "VBIO": [
+  "SIF": [
    "NASDAQ",
    "IEX"
   ],
@@ -400,37 +418,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "SIF": [
+  "CSBR": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 216096,
-  "trades": 275686,
-  "quotes": 147230,
-  "depth": 391025,
-  "events": 932
+  "l1": 223900,
+  "trades": 285881,
+  "quotes": 149402,
+  "depth": 396130,
+  "events": 960
  },
  "errors": [
-  {
-   "t": 1797943569,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797943569,
-   "code": 101,
-   "symbol": "CIVB",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797944470,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797944470,
    "code": 101,
@@ -472,6 +472,24 @@
    "code": 2152,
    "symbol": "SIF",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797947173,
+   "code": 101,
+   "symbol": "PRGS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797947173,
+   "code": 101,
+   "symbol": "CIVB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797947192,
+   "code": 2152,
+   "symbol": "CSBR",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
