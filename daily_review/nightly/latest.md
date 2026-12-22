@@ -234,3 +234,8 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Two near-miss short signals. reverse_split_short small on RETO (ReTo Eco-Solutions announced a share consolidation): Alpaca hard to borrow, and RETO is NOT on tonight's IBKR borrow list, so it most likely can't be shorted, like VIVS on 7 Dec. short_into_rally_short main on TXG (10x Genomics, a director sale after a rally): easy to borrow, IBKR ~0.25%/yr, 1.7m shares. short_into_rally_short and foreign_ipo_short are new near misses on the research loop's watch list (FLEX, UTI and VVVV opened last week).
+- MBX (gap_hold_long) fell to -10.3% on day 8, so the gap-and-hold's 10% stop is likely triggered. MEI (deadcat_short) recovered a little to -39.5%.
+- Run note: the research loop's shared signals file landed mid-run tonight (its forward log was restarted after running out of memory on 21 Dec), and a null entry in the IBKR borrow list crashed the first run. Both are handled now (fix pushed to the PR 126 branch).
