@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T17:28:07.413096+00:00",
+ "time": "2026-12-22T17:38:10.644661+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "SIF",
   "PMAX",
-  "CSBR"
+  "AIOT"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "SIF": "flex",
   "PMAX": "catalyst",
-  "CSBR": "nonews"
+  "AIOT": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -27,14 +27,13 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1475.1,
+ "l1_rows_per_min": 1985.2,
  "watching": {
   "ADP": [
    "news other news #55119"
   ],
   "AIOT": [
-   "news 8-K 5.02 #53078",
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "BEP": [
    "news other news #54487",
@@ -43,7 +42,7 @@
   "BIOA": [
    "news clinical-trial #54483",
    "crawler watchlist #16",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "CGEM": [
    "news 8-K 8.01 #54502"
@@ -64,16 +63,15 @@
   ],
   "CURX": [
    "news volatility pause #55816",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "DFSC": [
    "news other news #53460",
    "crawler watchlist #14",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "DGNX": [
-   "news sec-6k #53278",
-   "scanner TOP_PERC_LOSE #17"
+   "news sec-6k #53278"
   ],
   "FMAC": [
    "news merger-acquisition #55043",
@@ -93,13 +91,10 @@
   "HCAC": [
    "news mover 10% #56092",
    "crawler watchlist #49",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "HCWB": [
    "news shelf/registration #55022"
-  ],
-  "ILAG": [
-   "scanner TOP_PERC_GAIN #15"
   ],
   "INCY": [
    "news clinical-trial #53116"
@@ -115,10 +110,10 @@
    "gap +22% pm $13.3m",
    "news delayed-reaction #54195",
    "crawler watchlist #9",
-   "scanner HOT_BY_VOLUME #4"
+   "scanner HOT_BY_VOLUME #5"
   ],
   "KNOP": [
-   "news 13D stake #53043"
+   "news insider buy #53274"
   ],
   "LARSU": [
    "news 8-K 1.01 #54330"
@@ -191,6 +186,10 @@
   "SAP": [
    "news merger-acquisition #54044"
   ],
+  "SCAG": [
+   "gap +11% pm $0.0m",
+   "scanner TOP_PERC_LOSE #16"
+  ],
   "SFWL": [
    "gap +12% pm $0.0m",
    "news sec-6k #56087"
@@ -204,7 +203,7 @@
   "SKIL": [
    "news mover 10% #56033",
    "crawler watchlist #12",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "SMTK": [
    "news merger-acquisition #54479",
@@ -235,7 +234,7 @@
    "gap +30% pm $40.2m",
    "news news halt #54455",
    "crawler watchlist #4",
-   "scanner HOT_BY_VOLUME #11"
+   "scanner HOT_BY_VOLUME #12"
   ]
  },
  "hot_log": [
@@ -463,11 +462,23 @@
    "on": true,
    "slot": "flex",
    "score": 34.02
+  },
+  {
+   "t": "2026-12-22T17:36:57+00:00",
+   "symbol": "CSBR",
+   "on": false
+  },
+  {
+   "t": "2026-12-22T17:36:57+00:00",
+   "symbol": "AIOT",
+   "on": true,
+   "slot": "nonews",
+   "score": 19.54
   }
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 507,
+  "minutes": 517,
   "missing": 0,
   "gaps": []
  },
@@ -480,37 +491,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "CSBR": [
+  "AIOT": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 668601,
-  "trades": 529365,
-  "quotes": 332600,
-  "depth": 1325017,
-  "events": 1685
+  "l1": 685556,
+  "trades": 531618,
+  "quotes": 334577,
+  "depth": 1331950,
+  "events": 1716
  },
  "errors": [
-  {
-   "t": 1797953477,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797953477,
-   "code": 101,
-   "symbol": "CIVB",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797955278,
-   "code": 101,
-   "symbol": "CIVB",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797955278,
    "code": 101,
@@ -552,6 +545,24 @@
    "code": 101,
    "symbol": "PRGS",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797960680,
+   "code": 101,
+   "symbol": "CIVB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797960680,
+   "code": 101,
+   "symbol": "PRGS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797961018,
+   "code": 2152,
+   "symbol": "AIOT",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
