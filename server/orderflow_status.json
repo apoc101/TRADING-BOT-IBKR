@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T09:51:42.822997+00:00",
+ "time": "2026-12-22T10:01:45.230570+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -8,30 +8,32 @@
  "streaming": 55,
  "hot": [
   "VBIO",
-  "PEPG",
-  "SXTP"
+  "SXTP",
+  "PEPG"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "VBIO": "catalyst",
-  "PEPG": "nonews",
-  "SXTP": "flex"
+  "SXTP": "flex",
+  "PEPG": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "JDZG"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 527.5,
+ "l1_rows_per_min": 656.1,
  "watching": {
   "ADP": [
    "news partnership #51832"
   ],
   "AIOT": [
    "news 8-K 5.02 #53078",
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #24"
   ],
   "ALT": [
    "news mover 10% #52050"
@@ -51,25 +53,24 @@
   ],
   "CSBR": [
    "news 8-K 8.01 #52014",
-   "scanner HOT_BY_VOLUME #14"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "CTSH": [
    "news partnership #53786"
   ],
   "DGNX": [
    "news mover 10% #52496",
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #1"
   ],
   "DTST": [
-   "news other news #52648",
-   "scanner TOP_PERC_LOSE #24"
+   "news other news #52648"
   ],
   "ELUT": [
    "scanner TOP_PERC_GAIN #13"
   ],
   "ERNA": [
    "news news #51964",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "GITS": [
    "news merger-acquisition #52002"
@@ -78,10 +79,10 @@
    "switcher near close"
   ],
   "HCWB": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "HEPS": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "IDAI": [
    "news partnership #51828"
@@ -100,10 +101,10 @@
    "core"
   ],
   "IZM": [
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "JAGX": [
-   "news 8-K 1.01 #51732"
+   "news sec-8k #51794"
   ],
   "LIFE": [
    "switcher near close"
@@ -149,14 +150,14 @@
   ],
   "RENT": [
    "news insider sell #53354",
-   "scanner TOP_PERC_GAIN #24"
+   "scanner TOP_PERC_GAIN #25"
   ],
   "RETO": [
    "switcher reverse_split_short short"
   ],
   "RFIL": [
    "news earnings #52929",
-   "scanner TOP_PERC_LOSE #1"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "RWAY": [
    "news merger-acquisition #52019"
@@ -172,7 +173,7 @@
   ],
   "SFHG": [
    "news mover 10% #52307",
-   "scanner HOT_BY_VOLUME #7"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "SPY": [
    "core"
@@ -187,7 +188,7 @@
    "news merger-acquisition #52021"
   ],
   "TULP": [
-   "scanner HOT_BY_VOLUME #9"
+   "scanner HOT_BY_VOLUME #12"
   ],
   "VBIO": [
    "news mover 10% #52057",
@@ -255,7 +256,7 @@
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 50,
+  "minutes": 60,
   "missing": 0,
   "gaps": []
  },
@@ -264,21 +265,21 @@
    "NASDAQ",
    "IEX"
   ],
-  "PEPG": [
+  "SXTP": [
    "NASDAQ",
    "IEX"
   ],
-  "SXTP": [
+  "PEPG": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 33732,
-  "trades": 28321,
-  "quotes": 13585,
-  "depth": 48301,
-  "events": 240
+  "l1": 39479,
+  "trades": 32349,
+  "quotes": 15594,
+  "depth": 54510,
+  "events": 245
  },
  "errors": [
   {
@@ -322,6 +323,12 @@
    "code": 2152,
    "symbol": "SXTP",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797933671,
+   "code": 101,
+   "symbol": "JDZG",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
