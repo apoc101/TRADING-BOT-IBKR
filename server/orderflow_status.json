@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T16:57:50.178544+00:00",
+ "time": "2026-12-22T17:08:01.182324+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -27,14 +27,14 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1884.9,
+ "l1_rows_per_min": 1861.8,
  "watching": {
   "ADP": [
    "news other news #55119"
   ],
   "AIOT": [
    "news 8-K 5.02 #53078",
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "BEP": [
    "news other news #54487",
@@ -42,8 +42,8 @@
   ],
   "BIOA": [
    "news clinical-trial #54483",
-   "crawler watchlist #15",
-   "scanner TOP_PERC_LOSE #13"
+   "crawler watchlist #16",
+   "scanner TOP_PERC_LOSE #12"
   ],
   "CGEM": [
    "news 8-K 8.01 #54502"
@@ -64,16 +64,16 @@
   ],
   "CURX": [
    "news volatility pause #55816",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "DFSC": [
    "news other news #53460",
-   "crawler watchlist #13",
-   "scanner TOP_PERC_GAIN #7"
+   "crawler watchlist #14",
+   "scanner TOP_PERC_GAIN #6"
   ],
   "DGNX": [
    "news sec-6k #53278",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "FMAC": [
    "news merger-acquisition #55043",
@@ -95,7 +95,7 @@
   ],
   "ILAG": [
    "news sec-6k #52944",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "INCY": [
    "news clinical-trial #53116"
@@ -137,7 +137,7 @@
    "crawler watchlist #27"
   ],
   "NOV": [
-   "news insider buy #52858",
+   "news other news #53351",
    "switcher insider_buyback_book_long buy"
   ],
   "NRIM": [
@@ -166,18 +166,17 @@
   ],
   "PRAX": [
    "news fda #53219",
-   "crawler watchlist #14"
+   "crawler watchlist #15"
   ],
   "PVLA": [
    "news clinical-trial #54823",
-   "crawler watchlist #12"
+   "crawler watchlist #13"
   ],
   "QQQ": [
    "core"
   ],
   "RENT": [
-   "news insider sell #53354",
-   "scanner TOP_PERC_GAIN #25"
+   "news insider sell #53354"
   ],
   "RETO": [
    "switcher reverse_split_short short"
@@ -192,7 +191,8 @@
    "news merger-acquisition #54044"
   ],
   "SFWL": [
-   "gap +12% pm $0.0m"
+   "gap +12% pm $0.0m",
+   "news sec-6k #56087"
   ],
   "SIF": [
    "gap +47% pm $9.5m",
@@ -232,7 +232,7 @@
    "gap +30% pm $40.2m",
    "news news halt #54455",
    "crawler watchlist #4",
-   "scanner HOT_BY_VOLUME #10"
+   "scanner HOT_BY_VOLUME #11"
   ]
  },
  "hot_log": [
@@ -464,7 +464,7 @@
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 476,
+  "minutes": 487,
   "missing": 0,
   "gaps": []
  },
@@ -483,25 +483,13 @@
   ]
  },
  "rows": {
-  "l1": 614069,
-  "trades": 519415,
-  "quotes": 321721,
-  "depth": 1274057,
-  "events": 1636
+  "l1": 633390,
+  "trades": 522858,
+  "quotes": 325474,
+  "depth": 1292268,
+  "events": 1666
  },
  "errors": [
-  {
-   "t": 1797950801,
-   "code": 2152,
-   "symbol": "PMAX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1797952576,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797952576,
    "code": 101,
@@ -546,6 +534,18 @@
   },
   {
    "t": 1797957079,
+   "code": 101,
+   "symbol": "PRGS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797958879,
+   "code": 101,
+   "symbol": "CIVB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797958879,
    "code": 101,
    "symbol": "PRGS",
    "msg": "Max number of tickers has been reached"
