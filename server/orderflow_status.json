@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22T21:28:42.284482+00:00",
+ "time": "2026-12-22T21:38:46.466945+00:00",
  "state": "recording",
  "day": "2026-12-22",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "HTCR",
   "VBIO",
-  "UAMY",
   "AIOT"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
+  "HTCR": "catalyst",
   "VBIO": "flex",
-  "UAMY": "catalyst",
   "AIOT": "nonews"
  },
  "no_data": [],
@@ -27,7 +27,7 @@
   "PRGS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 337.4,
+ "l1_rows_per_min": 439.3,
  "watching": {
   "ADP": [
    "news other news #55119"
@@ -38,7 +38,7 @@
   "AOMC": [
    "news mover 10% #56179",
    "crawler watchlist #14",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "BEP": [
    "news other news #54487",
@@ -54,7 +54,7 @@
   ],
   "CLNN": [
    "news fda #55263",
-   "crawler watchlist #47"
+   "crawler watchlist #48"
   ],
   "CMT": [
    "news guidance #55050",
@@ -84,10 +84,6 @@
    "gap +10% pm $3.9m",
    "news other news #55268"
   ],
-  "FEBO": [
-   "news mover 10% #55803",
-   "crawler watchlist #50"
-  ],
   "FMAC": [
    "news merger-acquisition #55043",
    "crawler watchlist #12"
@@ -97,14 +93,17 @@
    "crawler watchlist #3"
   ],
   "GCO": [
-   "news 8-K 5.02 #54494",
-   "crawler watchlist #49"
+   "news 8-K 5.02 #54494"
   ],
   "GRND": [
    "switcher near close"
   ],
   "HCWB": [
    "news shelf/registration #55022"
+  ],
+  "HTCR": [
+   "news other news #56494",
+   "scanner HOT_BY_VOLUME #1"
   ],
   "INCY": [
    "news news #54883"
@@ -168,7 +167,7 @@
    "gap +92% pm $25.6m",
    "news other news #55259",
    "crawler watchlist #8",
-   "scanner HOT_BY_VOLUME #1"
+   "scanner HOT_BY_VOLUME #2"
   ],
   "PRAX": [
    "news fda #55897",
@@ -207,7 +206,7 @@
   "SKIL": [
    "news mover 10% #56033",
    "crawler watchlist #18",
-   "scanner TOP_PERC_GAIN #24"
+   "scanner TOP_PERC_GAIN #25"
   ],
   "SMTK": [
    "news merger-acquisition #54479",
@@ -241,22 +240,10 @@
    "gap +30% pm $40.2m",
    "news news halt #54455",
    "crawler watchlist #5",
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #17"
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-22T10:11:03+00:00",
-   "symbol": "SXTP",
-   "on": false
-  },
-  {
-   "t": "2026-12-22T10:11:03+00:00",
-   "symbol": "CGEM",
-   "on": true,
-   "slot": "flex",
-   "score": 12.45
-  },
   {
    "t": "2026-12-22T10:26:13+00:00",
    "symbol": "CGEM",
@@ -484,20 +471,32 @@
    "on": true,
    "slot": "catalyst",
    "score": 36.23
+  },
+  {
+   "t": "2026-12-22T21:32:19+00:00",
+   "symbol": "UAMY",
+   "on": false
+  },
+  {
+   "t": "2026-12-22T21:32:19+00:00",
+   "symbol": "HTCR",
+   "on": true,
+   "slot": "catalyst",
+   "score": 48.55
   }
  ],
  "quiet": {
   "since": "2026-12-22T09:00:37+00:00",
-  "minutes": 747,
+  "minutes": 757,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "VBIO": [
+  "HTCR": [
    "NASDAQ",
    "IEX"
   ],
-  "UAMY": [
+  "VBIO": [
    "NASDAQ",
    "IEX"
   ],
@@ -507,31 +506,13 @@
   ]
  },
  "rows": {
-  "l1": 1060976,
-  "trades": 572417,
-  "quotes": 370729,
-  "depth": 1541718,
-  "events": 2227
+  "l1": 1066182,
+  "trades": 578258,
+  "quotes": 373016,
+  "depth": 1549079,
+  "events": 2300
  },
  "errors": [
-  {
-   "t": 1797969686,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797970586,
-   "code": 101,
-   "symbol": "CIVB",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1797970586,
-   "code": 101,
-   "symbol": "PRGS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1797972387,
    "code": 101,
@@ -573,6 +554,24 @@
    "code": 2152,
    "symbol": "UAMY",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1797975089,
+   "code": 101,
+   "symbol": "CIVB",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797975089,
+   "code": 101,
+   "symbol": "PRGS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1797975140,
+   "code": 2152,
+   "symbol": "HTCR",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
