@@ -241,3 +241,8 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Near-miss signal: crash_drift_short small on CGEM (Cullinan Therapeutics, $7.47), after a fall on its autoimmune trial data update. It's easy to borrow at IBKR (~0.38%/yr, 600k shares). As with FRHC on 8 Dec, the headline reads positive (the company calls the responses "deep and durable"), so this tests whether the market's reading or the headline wins.
+- RETO (reverse_split_short) is +17.9% after day 1 on paper. But it was hard to borrow at Alpaca and not on IBKR's list, so this gain most likely couldn't be captured. That's the second paper-only winner after VIVS.
+- MBX has held at -10.3% since its 10% stop. WOLF (gap_hold_long) has turned to -7.2%, MEI (deadcat_short) is recovering to -35.0%, and FLEX (short_into_rally) is +5.6%.
