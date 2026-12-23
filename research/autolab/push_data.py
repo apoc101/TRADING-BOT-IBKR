@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 BRANCH = "autolab-data"
-TRAILER = ("\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+TRAILER = ("\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n"
            "Claude-Session: https://claude.ai/code/session_01UUCKzw7dkgFoX6W92s39Fr")
 
 
