@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T20:21:13.451946+00:00",
+ "time": "2026-12-23T20:31:16.987214+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -8,14 +8,14 @@
  "streaming": 55,
  "hot": [
   "HTCR",
-  "ZJYL",
-  "NCI"
+  "NCI",
+  "ZJYL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "HTCR": "catalyst",
-  "ZJYL": "nonews",
-  "NCI": "flex:halt"
+  "NCI": "flex:halt",
+  "ZJYL": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1794.6,
+ "l1_rows_per_min": 2305.7,
  "watching": {
   "AGLT": [
    "news news #58722",
@@ -47,19 +47,15 @@
    "news earnings #58295",
    "crawler watchlist #16"
   ],
-  "ANTA": [
-   "news mover 10% #59179",
-   "scanner TOP_PERC_GAIN #16"
-  ],
   "AOMC": [
    "news mover 10% #59251",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "ATCX": [
    "news mover 10% #58914",
    "crawler watchlist #12",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "BVC": [
    "news mover 10% #59049",
@@ -71,12 +67,12 @@
   "CLRO": [
    "news sec-8k #58611",
    "crawler watchlist #5",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "CRML": [
    "gap +16% pm $11.1m",
    "news mover 10% #58915",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "CZFS": [
    "news 8-K 8.01 #57872",
@@ -114,7 +110,8 @@
   ],
   "HIHO": [
    "gap +76% pm $79.0m",
-   "crawler watchlist #7"
+   "crawler watchlist #7",
+   "scanner TOP_PERC_GAIN #4"
   ],
   "HTCR": [
    "gap +129% pm $74.2m",
@@ -136,7 +133,7 @@
    "gap +38% pm $12.7m",
    "news mover 25% #58900",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "JNJ": [
    "news FDA approval #57502"
@@ -167,12 +164,12 @@
   "NCI": [
    "news volatility pause #59001",
    "crawler watchlist #19",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "NCT": [
    "news mover 10% #59080",
    "crawler watchlist #18",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "NTHI": [
    "news fda #58401",
@@ -195,14 +192,14 @@
   "RETO": [
    "gap +27% pm $17.4m",
    "switcher near close",
-   "scanner HOT_BY_VOLUME #10"
+   "scanner HOT_BY_VOLUME #12"
   ],
   "SKIN": [
    "gap +12% pm $0.0m"
   ],
   "SMX": [
    "news other news #57684",
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "SNOA": [
    "news news #58769"
@@ -216,6 +213,11 @@
   "SVRN": [
    "news news #57518"
   ],
+  "TONT": [
+   "news 8-K 1.01 #58294",
+   "crawler watchlist #38",
+   "scanner HOT_BY_VOLUME #15"
+  ],
   "TREO": [
    "news mover 10% #59072",
    "crawler watchlist #37"
@@ -227,7 +229,7 @@
    "gap +12% pm $2.2m",
    "news mover 10% #58909",
    "crawler watchlist #24",
-   "scanner HOT_BY_VOLUME #17"
+   "scanner HOT_BY_VOLUME #21"
   ],
   "WLDS": [
    "gap +10% pm $0.0m",
@@ -471,7 +473,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 680,
+  "minutes": 690,
   "missing": 0,
   "gaps": []
  },
@@ -480,29 +482,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "ZJYL": [
+  "NCI": [
    "NASDAQ",
    "IEX"
   ],
-  "NCI": [
+  "ZJYL": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1061419,
-  "trades": 740996,
-  "quotes": 526772,
-  "depth": 2132923,
-  "events": 1790
+  "l1": 1080374,
+  "trades": 744558,
+  "quotes": 530235,
+  "depth": 2152965,
+  "events": 1800
  },
  "errors": [
-  {
-   "t": 1798049744,
-   "code": 101,
-   "symbol": "TOMZ",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798050644,
    "code": 101,
@@ -553,6 +549,12 @@
   },
   {
    "t": 1798056947,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798057848,
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
