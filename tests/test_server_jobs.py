@@ -447,3 +447,32 @@ git push -q origin HEAD:paper-log
     assert r.returncode == 0, r.stdout + r.stderr
     got = git("log", "--format=%s", "paper-log", cwd=data).stdout.split()
     assert got == ["unpushed", "after_seed2", "after_seed1", "after_seed0"] + [f"before{i}" for i in (4, 3, 2, 1, 0)]
+
+
+def test_alerts_go_to_the_data_repository_when_one_is_named(monkeypatch):
+    from tradebot.overseer import alerts
+    monkeypatch.setenv("GITHUB_REPOSITORY", "me/code")
+    monkeypatch.setenv("GITHUB_TOKEN", "code-token")
+    monkeypatch.delenv("DATA_REPO", raising=False)
+    assert alerts._alert_repo() == ("me/code", "code-token")
+    monkeypatch.setenv("DATA_REPO", "me/code")                    # the same repository: nothing changes
+    assert alerts._alert_repo() == ("me/code", "code-token")
+    monkeypatch.setenv("DATA_REPO", "me/data")
+    monkeypatch.setenv("DATA_REPO_TOKEN", "data-token")
+    assert alerts._alert_repo() == ("me/data", "data-token")
+
+
+def test_public_workflows_keep_bot_output_out_of_the_job_log():
+    """The code repository is public: no bot step may print to the job log or the job summary, and the data
+    branches are reached through the "data" remote only."""
+    import re
+    wf = ROOT / ".github" / "workflows"
+    for name in ("paper-trader", "post-day-analysis", "switcher-run", "intraday-patterns", "news-tracker-seed", "bot-control"):
+        src = (wf / f"{name}.yml").read_text()
+        assert "data_remote.sh" in src, name
+        assert not re.search(r"origin (paper-log|research-data)", src), name
+        for line in src.splitlines():
+            if re.search(r"python (-m tradebot\.|research/)", line) and "--kv-id" not in line:
+                assert "quiet.sh" in line, f"{name}: {line.strip()}"
+            if "GITHUB_STEP_SUMMARY" in line:
+                assert "Skipped:" in line, f"{name}: {line.strip()}"

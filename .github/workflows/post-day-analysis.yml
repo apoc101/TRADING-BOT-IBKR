@@ -63,9 +63,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Point git at the data repository (config/data_repo.txt; remote "data")
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data_remote.sh
+
       - name: Check out the trading log (branch paper-log)
         run: |
-          git fetch --depth 50 origin paper-log
+          git fetch --depth 50 data paper-log
           git worktree add -B paper-log paper-log FETCH_HEAD
 
       - uses: actions/setup-python@v5
@@ -84,7 +90,8 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -m tradebot.overseer.run --state paper-log --end-of-day
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+        run: .github/scripts/quiet.sh overseer python -m tradebot.overseer.run --state paper-log --end-of-day
 
       - name: Hourly intraday pattern engine, last window and the close revisits (research records only)
         if: ${{ always() && !inputs.date }}
@@ -93,7 +100,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.intraday.run --state paper-log
+        run: .github/scripts/quiet.sh intraday python -m tradebot.intraday.run --state paper-log
 
       - name: News lab (measure what prices did after each crawler signal; report-only)
         if: ${{ !inputs.date }}
@@ -102,7 +109,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.newslab.run --state paper-log > /dev/null
+        run: .github/scripts/quiet.sh newslab python -m tradebot.newslab.run --state paper-log
 
       - name: Borrow snapshot (which stocks are shortable / easy to borrow today; record-only, one request)
         if: ${{ !inputs.date }}
@@ -111,17 +118,17 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.data.borrow --state paper-log
+        run: .github/scripts/quiet.sh data-borrow python -m tradebot.data.borrow --state paper-log
 
       - name: Short-side data, nightly top-up (FINRA short volume and short interest, IBKR borrow fees; new days only)
         if: ${{ !inputs.date }}
         continue-on-error: true
         timeout-minutes: 6
         run: |
-          git fetch --depth 1 origin research-data
+          git fetch --depth 1 data research-data
           git worktree add -B research-data rd FETCH_HEAD
           mkdir -p rd/finra
-          python research/news_history/finra_backfill.py --update rd/finra --parts ibkr,shortint,shvol
+          .github/scripts/quiet.sh finra_backfill python research/news_history/finra_backfill.py --update rd/finra --parts ibkr,shortint,shvol
           cd rd
           git config user.name "short-data"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -129,8 +136,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "Short-side data top-up $(date -u '+%Y-%m-%d') UTC"
             for i in 1 2 3; do
-              git push -q origin research-data && break
-              git pull -q --rebase origin research-data
+              git push -q data research-data && break
+              git pull -q --rebase data research-data
             done
           fi
 
@@ -141,7 +148,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.pipeline.shadow --state paper-log > /dev/null
+        run: .github/scripts/quiet.sh pipeline-shadow python -m tradebot.pipeline.shadow --state paper-log
 
       - name: Strategy switcher (forward test of the research loop's switcher; candidates, open book and scores, records only)
         if: ${{ !inputs.date }}
@@ -153,8 +160,8 @@ jobs:
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
         run: |
           # SEC share counts, for the insiders book's $1bn+ check (the tracker step below reads the same file)
-          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
-          python -m tradebot.pipeline.switcher --state paper-log > /dev/null
+          git fetch -q --depth 1 data research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
+          .github/scripts/quiet.sh pipeline-switcher python -m tradebot.pipeline.switcher --state paper-log
 
       - name: Situations and book risk at the close (records only; rebuilds the moves-together groups once a day)
         continue-on-error: true
@@ -163,8 +170,8 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: |
-          python -m tradebot.situation.run --state paper-log
-          python -m tradebot.risk.run --state paper-log --clusters
+          .github/scripts/quiet.sh situation python -m tradebot.situation.run --state paper-log
+          .github/scripts/quiet.sh risk python -m tradebot.risk.run --state paper-log --clusters
 
       - name: News-type tracker (how stocks move after each kind of news; descriptive, records only)
         if: ${{ !inputs.date }}
@@ -174,8 +181,8 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: |
-          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
-          python -m tradebot.newslab.tracker --state paper-log --sec-shares /tmp/shares.csv.gz
+          git fetch -q --depth 1 data research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
+          .github/scripts/quiet.sh newslab-tracker python -m tradebot.newslab.tracker --state paper-log --sec-shares /tmp/shares.csv.gz
 
       - name: Analyse the day
         env:
@@ -184,8 +191,7 @@ jobs:
           DAY: ${{ inputs.date }}
         run: |
           set -o pipefail          # without it a crash in the analysis is hidden by tee and the job shows green
-          python -m tradebot.analyst.run --state paper-log ${DAY:+--date "$DAY"} | tee report.md
-          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          .github/scripts/quiet.sh analyst python -m tradebot.analyst.run --state paper-log ${DAY:+--date "$DAY"}
 
       - name: Update the dashboard
         continue-on-error: true
@@ -195,7 +201,7 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: python -m tradebot.dashboard.build --state paper-log --publish
+        run: .github/scripts/quiet.sh dashboard-build python -m tradebot.dashboard.build --state paper-log --publish
 
       - name: Save the analysis
         if: always()
@@ -212,8 +218,8 @@ jobs:
             # rebase "theirs" is the commit being replayed). The step fails if the save still did not go through.
             saved=0
             for i in 1 2 3 4; do
-              if git push -q origin paper-log; then saved=1; break; fi
-              git pull -q --rebase origin paper-log || {
+              if git push -q data paper-log; then saved=1; break; fi
+              git pull -q --rebase data paper-log || {
                 git diff --name-only --diff-filter=U -z | xargs -0 -r git checkout --theirs --
                 git add -A && GIT_EDITOR=true git rebase --continue || git rebase --abort
               }
