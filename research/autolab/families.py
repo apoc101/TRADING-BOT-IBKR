@@ -855,13 +855,21 @@ def s_short_ratio_low(mkt, tier, k):
     return _top_k(-ab, first, mask, k)
 
 
+def _no_plan(col):
+    """True where no filing in the row is marked as a pre-arranged (Rule 10b5-1) plan trade. Form 4 only has the
+    plan box from April 2023: before that the column is empty; after it reads 0/1/true/false, joined by | when a day
+    holds several filings. Until 23 Dec 2026 the insider ideas kept only the EMPTY rows, which silently dropped every
+    filing after March 2023 (found while reviewing GitHub sweep idea G2026-12-23-1)."""
+    return ~col.astype(str).str.contains("1|true", case=False).to_numpy()
+
+
 def s_insider_cluster(mkt, tier, n, window):
     """n+ open-market insider purchase filings (Form 4, excluding 10b5-1 plans) in `window` sessions; signal the
     session after the filing that completes the cluster (filings land late, so wait a day)."""
     def build():
         d = _sec_dir()
         ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "filings", "plan_10b5_1"])
-        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)]
         col = {c: i for i, c in enumerate(mkt.cols)}
         ins = ins[ins.ticker.isin(col)]
         dd = mkt.dates.values.astype("datetime64[D]")
@@ -1177,7 +1185,7 @@ def s_insider_big_bite(mkt, tier, frac):
     def build():
         d = _sec_dir()
         ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "value_usd", "plan_10b5_1"])
-        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)]
         col = {c: i for i, c in enumerate(mkt.cols)}
         ins = ins[ins.ticker.isin(col)]
         dd = mkt.dates.values.astype("datetime64[D]")
@@ -1203,7 +1211,7 @@ def s_insider_after_offering(mkt, tier, window):
     def build():
         d = _sec_dir()
         ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "value_usd", "plan_10b5_1"])
-        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)]
         col = {c: i for i, c in enumerate(mkt.cols)}
         ins = ins[ins.ticker.isin(col)]
         dd = mkt.dates.values.astype("datetime64[D]")
@@ -3172,6 +3180,39 @@ def s_insider_sell_silence(mkt, tier, years):
     return sig
 
 
+def s_opportunistic_insider(mkt, tier, floor):
+    """GitHub sweep G2026-12-23-1 (bagoldbe/form4lab is_routine flag; Cohen, Malloy and Pomorski 2012). First
+    open-market insider purchase filing (Form 4, not a 10b5-1 plan trade, value >= floor) in 60 sessions at a company
+    whose insiders did NOT file buys in that calendar month in each of the last 3 years (not a routine,
+    calendar-driven buyer). Signal the session after the filing (filings land after the close). The store has no
+    person ids, so routine is judged for the company as a whole. Handed-over code changed in one place: its plan
+    filter kept only empty rows, which dropped every filing after March 2023 (see _no_plan)."""
+    def build():
+        d = _sec_dir()
+        ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "value_usd", "plan_10b5_1"])
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)].copy()
+        fd = pd.to_datetime(ins.filing_date)
+        ins["y"], ins["m"] = fd.dt.year, fd.dt.month
+        seen = set(zip(ins.ticker, ins.y, ins.m))
+        ins["routine"] = [all((t, y - k, m) in seen for k in (1, 2, 3)) for t, y, m in zip(ins.ticker, ins.y, ins.m)]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        ins, ti = ins[keep], ti[keep]
+        j = ins.ticker.map(col).to_numpy()
+        ANY = np.zeros((mkt.T, mkt.N), dtype="float32")          # any buy filing (for the 60-session quiet rule)
+        np.add.at(ANY, (ti, j), 1)
+        V = np.zeros((mkt.T, mkt.N), dtype="float64")            # value of opportunistic buys that session
+        opp = ~ins.routine.to_numpy()
+        np.add.at(V, (ti[opp], j[opp]), ins.value_usd.fillna(0).to_numpy("float64")[opp])
+        prior = pd.DataFrame(ANY).rolling(60, min_periods=1).sum().shift(1).fillna(0).to_numpy()
+        return V, prior
+    V, prior = _memo(mkt, "insider_opportunistic", build)
+    return tier_mask(mkt, tier) & (V > 0) & (V >= floor) & (prior == 0)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -3548,7 +3589,7 @@ def s_insider_sell_cluster(mkt, tier, n, window):
     def build():
         d = _sec_dir()
         ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "filings", "plan_10b5_1"])
-        ins = ins[(ins.side == "sell") & ins.plan_10b5_1.isna()]
+        ins = ins[(ins.side == "sell") & _no_plan(ins.plan_10b5_1)]
         col = {c: i for i, c in enumerate(mkt.cols)}
         ins = ins[ins.ticker.isin(col)]
         dd = mkt.dates.values.astype("datetime64[D]")
@@ -5014,6 +5055,39 @@ FAMILIES = [
            "from every earlier insider test, which all traded on filings that were made. Long-only.",
            1, {"years": [2, 3], "hold": [20, 40], "stop": [None]},
            s_insider_sell_silence, ("years",), added="2026-12-23"),
+    Family("opportunistic_insider_buy_long", "GitHub sweep G2026-12-23-1 (bagoldbe/form4lab is_routine flag; Cohen, "
+           "Malloy and Pomorski 2012). Buy the session after a company's first open-market insider purchase filing in "
+           "60 sessions (no 10b5-1 plan, value $0+ or $100k+) when its insiders are NOT routine buyers (no buy filings "
+           "in that calendar month in each of the last 3 years); hold 5, 10 or 20 days. Reason: routine, calendar-driven "
+           "insider buying carries no information; the published return is all in the opportunistic trades, which our "
+           "earlier insider families mixed in. Company-level proxy for the per-insider rule. Long-only.",
+           1, {"floor": [0.0, 100000.0], "hold": [5, 10, 20], "stop": [None]},
+           s_opportunistic_insider, ("floor",), added="2026-12-23"),
+    Family("insider_cluster_allyears_long", "CORRECTED RE-TEST (23 Dec 2026) of insider_cluster_long. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: 3 or 5+ open-market insider buy filings in 10 or 20 sessions; buy the session after the filing that "
+           "completes the cluster; hold 20 or 40 days. Long-only.",
+           1, {"n": [3, 5], "window": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_insider_cluster, ("n", "window"), added="2026-12-23"),
+    Family("insider_crowded_allyears_long", "CORRECTED RE-TEST (23 Dec 2026) of insider_crowded_long. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: an open-market insider buy in a stock with short interest of 10%+ or 20%+ of its shares; hold 10 or "
+           "20 days. Long-only.",
+           1, {"min_si": [0.10, 0.20], "hold": [10, 20], "stop": [None]},
+           s_insider_crowded, ("min_si",), added="2026-12-23"),
+    Family("insider_big_bite_allyears_long", "CORRECTED RE-TEST (23 Dec 2026) of insider_big_bite_long. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: buy the session after open-market insider buying worth 0.1%+ or 0.5%+ of the company's market value; "
+           "hold 20 or 40 days. Long-only.",
+           1, {"frac": [0.001, 0.005], "hold": [20, 40], "stop": [None]},
+           s_insider_big_bite, ("frac",), added="2026-12-23"),
+    Family("insider_after_offering_allyears_long", "CORRECTED RE-TEST (23 Dec 2026) of insider_after_offering_long. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: buy the session after an open-market insider buy that follows the company's own share offering "
+           "(424B5) by 10 or 20 sessions; hold 20 or 40 days. Long-only.",
+           1, {"window": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_insider_after_offering, ("window",), added="2026-12-23"),
+    Family("insider_sell_cluster_allyears_short", "CORRECTED RE-TEST (23 Dec 2026) of insider_sell_cluster_short. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: 3 or 5 open-market insider sale filings (no plan trades) in 10 sessions at a stock up 30%+ in 60 "
+           "sessions; short the next session; hold 10 or 20 days.",
+           -1, {"n": [3, 5], "window": [10], "hold": [10, 20], "stop": [None]},
+           s_insider_sell_cluster, ("n", "window"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-23"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
