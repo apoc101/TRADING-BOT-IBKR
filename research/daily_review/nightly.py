@@ -268,7 +268,8 @@ def main():
         if "provisional" not in df:
             df["provisional"] = None
         # mark provisional signals (FINRA short volume for the day not in yet); real only if open next night
-        df["idea_note"] = df["provisional"].map(lambda v: " (provisional)" if v else "")
+        df["idea_note"] = [" (provisional)" if isinstance(v, str) and v.strip() and st == "new signal" else ""
+                           for v, st in zip(df["provisional"], df["status"])]
         nm = df[df["near_miss"]]
         out += ["# Near misses (the ideas closest to passing)", ""]
         table(nm[nm["status"] == "new signal"], ["idea", "sym", "side", "price", "news_tag", "headline", "movers_driver",
