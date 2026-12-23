@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T20:51:27.880415+00:00",
+ "time": "2026-12-23T21:02:01.901866+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "HTCR",
-  "NCI",
+  "EHGO",
   "ZJYL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "HTCR": "catalyst",
-  "NCI": "flex:halt",
+  "EHGO": "flex",
   "ZJYL": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2896.7,
+ "l1_rows_per_min": 1334.8,
  "watching": {
   "AGLT": [
    "news news #58722",
@@ -40,8 +40,7 @@
   ],
   "ALOY": [
    "gap +13% pm $0.9m",
-   "news mover 10% #58912",
-   "scanner TOP_PERC_GAIN #15"
+   "news mover 10% #58912"
   ],
   "ANGH": [
    "news earnings #58295",
@@ -50,12 +49,12 @@
   "AOMC": [
    "news mover 10% #59251",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "ATCX": [
    "news mover 10% #58914",
    "crawler watchlist #12",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "BVC": [
    "news mover 10% #59049",
@@ -67,12 +66,11 @@
   "CLRO": [
    "news sec-8k #58611",
    "crawler watchlist #5",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "CRML": [
    "gap +16% pm $11.1m",
-   "news mover 10% #58915",
-   "scanner TOP_PERC_GAIN #7"
+   "news mover 10% #58915"
   ],
   "CZFS": [
    "news 8-K 8.01 #57872",
@@ -85,7 +83,7 @@
   "EHGO": [
    "news mover 10% #59062",
    "crawler watchlist #4",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "ELTK": [
    "news insider buy #57728",
@@ -104,7 +102,7 @@
   ],
   "FRSX": [
    "news other news #58460",
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "HEPS": [
    "news news #57481"
@@ -117,7 +115,7 @@
    "gap +129% pm $74.2m",
    "news mover 100% #58896",
    "crawler watchlist #3",
-   "scanner TOP_PERC_GAIN #1"
+   "scanner HOT_BY_VOLUME #1"
   ],
   "HUBG": [
    "news news #58667"
@@ -150,7 +148,7 @@
   ],
   "MDXG": [
    "news mover 25% #58903",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "MDXH": [
    "news news #58771"
@@ -164,13 +162,12 @@
   ],
   "NCI": [
    "news volatility pause #59001",
-   "crawler watchlist #19",
-   "scanner TOP_PERC_GAIN #11"
+   "crawler watchlist #19"
   ],
   "NCT": [
    "news mover 10% #59080",
    "crawler watchlist #18",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "NTHI": [
    "news fda #58401",
@@ -200,7 +197,7 @@
   ],
   "SMX": [
    "news other news #57684",
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "SNOA": [
    "news news #58769"
@@ -212,13 +209,12 @@
    "news merger-acquisition #57700"
   ],
   "SVRN": [
-   "news news #57518",
-   "scanner TOP_PERC_GAIN #25"
+   "news news #57518"
   ],
   "TONT": [
    "news 8-K 1.01 #58294",
    "crawler watchlist #40",
-   "scanner HOT_BY_VOLUME #14"
+   "scanner HOT_BY_VOLUME #15"
   ],
   "TREO": [
    "news mover 10% #59072",
@@ -243,7 +239,7 @@
    "crawler watchlist #14"
   ],
   "ZJYL": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #18"
   ]
  },
  "hot_log": [
@@ -471,11 +467,23 @@
    "on": true,
    "slot": "flex:halt",
    "score": 25.68
+  },
+  {
+   "t": "2026-12-23T20:51:34+00:00",
+   "symbol": "NCI",
+   "on": false
+  },
+  {
+   "t": "2026-12-23T20:51:34+00:00",
+   "symbol": "EHGO",
+   "on": true,
+   "slot": "flex",
+   "score": 64.38
   }
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 710,
+  "minutes": 721,
   "missing": 0,
   "gaps": []
  },
@@ -484,7 +492,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "NCI": [
+  "EHGO": [
    "NASDAQ",
    "IEX"
   ],
@@ -494,25 +502,13 @@
   ]
  },
  "rows": {
-  "l1": 1125168,
-  "trades": 751414,
-  "quotes": 535341,
-  "depth": 2195535,
-  "events": 1814
+  "l1": 1157794,
+  "trades": 761156,
+  "quotes": 541220,
+  "depth": 2237214,
+  "events": 1828
  },
  "errors": [
-  {
-   "t": 1798051544,
-   "code": 101,
-   "symbol": "TOMZ",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798052445,
-   "code": 101,
-   "symbol": "TOMZ",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798053345,
    "code": 101,
@@ -557,6 +553,18 @@
   },
   {
    "t": 1798058748,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798059095,
+   "code": 2152,
+   "symbol": "EHGO",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798059649,
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
