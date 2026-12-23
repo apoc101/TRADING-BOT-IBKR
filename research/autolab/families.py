@@ -3107,6 +3107,20 @@ def s_offering_after_fall(mkt, tier):
     return ev & fell & traded & tier_mask(mkt, tier)
 
 
+def s_results_volume(mkt, tier, m):
+    """A results 8-K (item 2.02) became known by the close and that session's volume was `m`+ times the stock's
+    average over the prior 60 sessions (40+ needed), whichever way the price went: buy the next open (Garfinkel and
+    Sokobin 2006, 'Volume, opinion divergence, and returns': returns after results rise steadily with the part of
+    results-day volume that normal trading does not explain; heavy volume marks disagreement that settles upward
+    as the doubters are priced out)."""
+    ev = filings_8k(mkt, r"2\.02")
+    vol = mkt.df["volume"]
+    norm = _memo(mkt, "vol60_prior", lambda: vol.rolling(60, min_periods=40).mean().shift(1).to_numpy("float64"))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        heavy = np.nan_to_num(vol.to_numpy("float64") / norm) >= m
+    return ev & heavy & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4920,6 +4934,15 @@ FAMILIES = [
            "test (that needed a 10%+ fall on the offering day itself and $5+). Needs a margin account.",
            -1, {"hold": [1, 3], "stop": [None]},
            s_offering_after_fall, (), added="2026-12-22"),
+    Family("results_volume_long", "SEC 8-K store. Web research (Garfinkel and Sokobin 2006, 'Volume, opinion "
+           "divergence, and returns: a study of post-earnings announcement drift', Journal of Accounting Research). "
+           "On a results day (8-K item 2.02) with volume 3 or 5 times the stock's 60-day average, whichever way the "
+           "price moved, buy the next open; hold 20 or 40 days. Reason: unusually heavy results-day volume marks "
+           "disagreement, and published tests found later returns rise steadily with it. Different from the "
+           "failed results tests, which all conditioned on the size or direction of the price move or the "
+           "surprise, and from the quiet high-volume day test (any day, no price change). Long-only.",
+           1, {"m": [3.0, 5.0], "hold": [20, 40], "stop": [None]},
+           s_results_volume, ("m",), added="2026-12-23"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
