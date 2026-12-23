@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T22:53:17.732965+00:00",
+ "time": "2026-12-23T23:03:50.563972+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -18,7 +18,7 @@
   "ZJYL": "nonews"
  },
  "no_data": [],
- "last_tick_age_s": 1,
+ "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -26,11 +26,10 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 299.4,
+ "l1_rows_per_min": 463.0,
  "watching": {
   "AGLT": [
-   "news news #58722",
-   "switcher near close"
+   "news news #58722"
   ],
   "AIIO": [
    "news contract-award #57709"
@@ -61,11 +60,12 @@
    "crawler watchlist #15",
    "scanner TOP_PERC_GAIN #8"
   ],
+  "BNAI": [
+   "news 8-K 8.01 #59560",
+   "scanner TOP_PERC_LOSE #13"
+  ],
   "BVC": [
    "news mover 10% #59049"
-  ],
-  "CGEM": [
-   "switcher new_low_capitulation_long buy"
   ],
   "CLRO": [
    "news sec-8k #58611",
@@ -193,7 +193,6 @@
   ],
   "RETO": [
    "gap +27% pm $17.4m",
-   "switcher near close",
    "scanner HOT_BY_VOLUME #13"
   ],
   "SKIN": [
@@ -485,7 +484,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 832,
+  "minutes": 842,
   "missing": 0,
   "gaps": []
  },
@@ -504,19 +503,13 @@
   ]
  },
  "rows": {
-  "l1": 1212333,
-  "trades": 810768,
-  "quotes": 564097,
-  "depth": 2330373,
-  "events": 2461
+  "l1": 1215578,
+  "trades": 813037,
+  "quotes": 565257,
+  "depth": 2333462,
+  "events": 2500
  },
  "errors": [
-  {
-   "t": 1798059095,
-   "code": 2152,
-   "symbol": "EHGO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798059649,
    "code": 101,
@@ -567,6 +560,12 @@
   },
   {
    "t": 1798065952,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798066853,
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
