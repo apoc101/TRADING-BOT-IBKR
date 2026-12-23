@@ -1,46 +1,46 @@
-# Research loop round, 2026-12-22
+# Research loop round, 2026-12-23
 
-Project-wide count: 660 ideas and about 31,658 settings tested (403 ideas / 3009 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 662 ideas and about 31,666 settings tested (405 ideas / 3017 settings by this loop, 189 / 1955 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| offering_after_fall_short | main | FAIL | 321 | +0.16% | - | nan | +0.00% | pass mark (+0.5%/trade net) |
-| offering_after_fall_short | small | FAIL | 245 | -0.15% | - | nan | -0.13% | pass mark (+0.5%/trade net) |
+| results_volume_long | main | FAIL | 5645 | +0.57% | +0.49% | 0.01 | +0.25% | not steady across years |
+| results_volume_long | small | FAIL | 3871 | -0.03% | - | nan | -0.17% | pass mark (+0.5%/trade net) |
 
 ## Detail
 
-### offering_after_fall_short (main): FAIL
-B173, news tracker inbox N-offering-run_up_20d-down_15%plus-x_d1 (830 offering headlines since 29 Apr 2026 at stocks already down 15%+ in 20 days: -2.3% against the market the next day, same direction in 7 of 9 months; that history sits inside the locked final year, so it is tested here on SEC filings 2021-25). Short the next open after a priced share offering (424B4/424B5) or unregistered share sale (8-K 3.02) at a stock down 15%+ over the prior 20 sessions; hold 1 or 3 days. Reason: a company selling shares into a falling price is selling because it must. Filing dates carry no time, so entry is one to two sessions later than the tracker's. Different from the offering gap-down test (that needed a 10%+ fall on the offering day itself and $5+). Needs a margin account.
+### results_volume_long (main): FAIL
+SEC 8-K store. Web research (Garfinkel and Sokobin 2006, 'Volume, opinion divergence, and returns: a study of post-earnings announcement drift', Journal of Accounting Research). On a results day (8-K item 2.02) with volume 3 or 5 times the stock's 60-day average, whichever way the price moved, buy the next open; hold 20 or 40 days. Reason: unusually heavy results-day volume marks disagreement, and published tests found later returns rise steadily with it. Different from the failed results tests, which all conditioned on the size or direction of the price move or the surprise, and from the quiet high-volume day test (any day, no price change). Long-only.
 
-By test year (trades, net/trade): 2021: 104 / +0.88%, 2022: 65 / -0.50%, 2023: 31 / +0.88%, 2024: 32 / -0.69%, 2025: 89 / -0.13%
-3-slot ~£1k account: +0.1%/yr, +0.00%/week, worst fall -35%, 252 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: -0.48% (88) · normal: +0.67% (164) · hot: -0.22% (69) |
-| 20%+ movers (group heat) | cold: -0.15% (57) · normal: -0.32% (159) · hot: +1.06% (105) |
-| Movers following through | fading: +0.19% (207) · running: +0.12% (114) |
-| VIX | <20: +1.07% (159) · 20-30: -0.50% (142) · 30+: -2.33% (20*) |
-| S&P trend | up: +0.85% (233) · down: -1.66% (88) |
-| S&P volatility vs normal | quiet: +0.83% (112) · normal: +0.31% (145) · stormy: -1.35% (64) |
-
-### offering_after_fall_short (small): FAIL
-B173, news tracker inbox N-offering-run_up_20d-down_15%plus-x_d1 (830 offering headlines since 29 Apr 2026 at stocks already down 15%+ in 20 days: -2.3% against the market the next day, same direction in 7 of 9 months; that history sits inside the locked final year, so it is tested here on SEC filings 2021-25). Short the next open after a priced share offering (424B4/424B5) or unregistered share sale (8-K 3.02) at a stock down 15%+ over the prior 20 sessions; hold 1 or 3 days. Reason: a company selling shares into a falling price is selling because it must. Filing dates carry no time, so entry is one to two sessions later than the tracker's. Different from the offering gap-down test (that needed a 10%+ fall on the offering day itself and $5+). Needs a margin account.
-
-By test year (trades, net/trade): 2021: 72 / -3.71%, 2022: 57 / +0.01%, 2023: 44 / +0.32%, 2024: 31 / +0.15%, 2025: 41 / +5.12%
-3-slot ~£1k account: -6.8%/yr, -0.13%/week, worst fall -64%, 229 trades taken.
+By test year (trades, net/trade): 2021: 982 / -1.16%, 2022: 978 / +0.93%, 2023: 391 / +1.64%, 2024: 1668 / +1.85%, 2025: 1626 / -0.16%
+3-slot ~£1k account: +13.9%/yr, +0.25%/week, worst fall -35%, 177 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +2.31% (63) · normal: -2.10% (121) · hot: +1.16% (61) |
-| 20%+ movers (group heat) | cold: -4.50% (46) · normal: +0.45% (126) · hot: +1.54% (73) |
-| Movers following through | fading: -0.24% (138) · running: -0.04% (107) |
-| VIX | <20: -0.18% (139) · 20-30: +0.34% (91) · 30+: -2.91% (15*) |
-| S&P trend | up: -0.29% (188) · down: +0.31% (57) |
-| S&P volatility vs normal | quiet: +0.12% (92) · normal: -0.48% (112) · stormy: +0.12% (41) |
+| Stock's own volatility | calm: +1.88% (372) · normal: +0.23% (2314) · hot: +0.65% (2902) |
+| 20%+ movers (group heat) | cold: +2.45% (559) · normal: +0.49% (2753) · hot: +0.22% (2333) |
+| Movers following through | fading: +0.69% (3271) · running: +0.41% (2374) |
+| VIX | <20: -0.17% (3736) · 20-30: +1.38% (1648) · 30+: +6.15% (261) |
+| S&P trend | up: +0.13% (4621) · down: +2.59% (1024) |
+| S&P volatility vs normal | quiet: -0.48% (1624) · normal: +0.76% (3261) · stormy: +2.01% (760) |
+
+### results_volume_long (small): FAIL
+SEC 8-K store. Web research (Garfinkel and Sokobin 2006, 'Volume, opinion divergence, and returns: a study of post-earnings announcement drift', Journal of Accounting Research). On a results day (8-K item 2.02) with volume 3 or 5 times the stock's 60-day average, whichever way the price moved, buy the next open; hold 20 or 40 days. Reason: unusually heavy results-day volume marks disagreement, and published tests found later returns rise steadily with it. Different from the failed results tests, which all conditioned on the size or direction of the price move or the surprise, and from the quiet high-volume day test (any day, no price change). Long-only.
+
+By test year (trades, net/trade): 2021: 645 / -1.19%, 2022: 587 / +0.34%, 2023: 864 / -0.08%, 2024: 944 / +0.16%, 2025: 831 / +0.42%
+3-slot ~£1k account: -8.3%/yr, -0.17%/week, worst fall -57%, 177 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: -0.01% (324) · normal: +0.15% (1605) · hot: -0.15% (1881) |
+| 20%+ movers (group heat) | cold: +0.58% (329) · normal: +0.13% (1830) · hot: -0.32% (1712) |
+| Movers following through | fading: -0.38% (2257) · running: +0.45% (1614) |
+| VIX | <20: -0.64% (2556) · 20-30: +0.45% (1150) · 30+: +6.00% (165) |
+| S&P trend | up: -0.49% (3167) · down: +2.03% (704) |
+| S&P volatility vs normal | quiet: -1.40% (1418) · normal: +0.63% (1981) · stormy: +1.30% (472) |
