@@ -22,15 +22,15 @@ None.
 
 | idea | sym | signal_date | days | net | news_tag |
 |---|---|---|---|---|---|
-| crash_drift_short * (small) (provisional) | CGEM | 2026-12-22 | 1 | +1.2% | fda/clinical |
-| deadcat_short * (small) (provisional) | MEI | 2026-12-11 | 8 | -38.7% | analyst |
-| foreign_ipo_short * (small) (provisional) | VVVV | 2026-12-16 | 5 | +8.4% | filing/other news |
-| gap_hold_long * (main) (provisional) | MBX | 2026-12-09 | 8 | -10.3% | offering |
-| gap_hold_long * (main) (provisional) | JBL | 2026-12-16 | 5 | +3.7% | earnings |
-| gap_hold_long * (main) (provisional) | WOLF | 2026-12-17 | 4 | -10.3% | offering |
-| reverse_split_short * (small) (provisional) | RETO | 2026-12-21 | 2 | +13.2% | filing/other news |
-| short_into_rally_short * (main) (provisional) | FLEX | 2026-12-18 | 3 | +4.8% | filing/other news |
-| short_into_rally_short * (main) (provisional) | UTI | 2026-12-18 | 3 | +2.7% | filing/other news |
+| crash_drift_short * (small) | CGEM | 2026-12-22 | 1 | +1.2% | fda/clinical |
+| deadcat_short * (small) | MEI | 2026-12-11 | 8 | -38.7% | analyst |
+| foreign_ipo_short * (small) | VVVV | 2026-12-16 | 5 | +8.4% | filing/other news |
+| gap_hold_long * (main) | MBX | 2026-12-09 | 8 | -10.3% | offering |
+| gap_hold_long * (main) | JBL | 2026-12-16 | 5 | +3.7% | earnings |
+| gap_hold_long * (main) | WOLF | 2026-12-17 | 4 | -10.3% | offering |
+| reverse_split_short * (small) | RETO | 2026-12-21 | 2 | +13.2% | filing/other news |
+| short_into_rally_short * (main) | FLEX | 2026-12-18 | 3 | +4.8% | filing/other news |
+| short_into_rally_short * (main) | UTI | 2026-12-18 | 3 | +2.7% | filing/other news |
 
 # Other ideas (failed the gates; watched in case they start working)
 
