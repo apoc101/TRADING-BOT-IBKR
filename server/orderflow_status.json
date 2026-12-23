@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T16:15:33.737683+00:00",
+ "time": "2026-12-23T16:25:37.331659+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -26,14 +26,14 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2183.0,
+ "l1_rows_per_min": 2394.8,
  "watching": {
   "AATD": [
    "news volatility pause #56432"
   ],
   "AIIO": [
    "news contract-award #57709",
-   "scanner HOT_BY_VOLUME #15"
+   "scanner HOT_BY_VOLUME #18"
   ],
   "AIR": [
    "news news #56473"
@@ -44,7 +44,7 @@
   "ALOY": [
    "gap +13% pm $0.9m",
    "news mover 10% #58912",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "ANGH": [
    "news earnings #58295",
@@ -52,7 +52,8 @@
   ],
   "ATCX": [
    "news mover 10% #58914",
-   "crawler watchlist #22"
+   "crawler watchlist #22",
+   "scanner TOP_PERC_GAIN #13"
   ],
   "BVC": [
    "news mover 10% #59049",
@@ -106,8 +107,7 @@
    "news fda #56419"
   ],
   "HSCS": [
-   "news mover 10% #56408",
-   "scanner TOP_PERC_LOSE #25"
+   "news mover 10% #56408"
   ],
   "HTCR": [
    "gap +129% pm $74.2m",
@@ -117,7 +117,7 @@
   ],
   "HUBG": [
    "news 8-K 8.01 #56886",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "ITOC": [
    "news 13D stake #57737",
@@ -130,7 +130,7 @@
    "gap +38% pm $12.7m",
    "news mover 25% #58900",
    "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "JNJ": [
    "news FDA approval #57502"
@@ -144,11 +144,11 @@
   ],
   "LONA": [
    "news 8-K 1.01 #58462",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "MDXG": [
    "news merger-acquisition #57000",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "MKLY": [
    "news merger-acquisition #56454"
@@ -159,7 +159,7 @@
   "MTNB": [
    "gap +12% pm $0.0m",
    "news 8-K 1.01 #58439",
-   "crawler watchlist #43"
+   "crawler watchlist #44"
   ],
   "NAAS": [
    "hot"
@@ -183,9 +183,9 @@
   ],
   "RETO": [
    "gap +27% pm $17.4m",
-   "crawler watchlist #42",
+   "crawler watchlist #43",
    "switcher near close",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "SKIN": [
    "gap +12% pm $0.0m"
@@ -195,7 +195,7 @@
   ],
   "SMX": [
    "news reverse split #56676",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "SNOA": [
    "news 8-K 1.01 #56792"
@@ -211,7 +211,7 @@
    "news news #57518"
   ],
   "UBER": [
-   "news news #56397"
+   "news news #57794"
   ],
   "ULBI": [
    "news tender offer #56802"
@@ -220,7 +220,7 @@
    "gap +12% pm $2.2m",
    "news mover 10% #58909",
    "crawler watchlist #17",
-   "scanner HOT_BY_VOLUME #5"
+   "scanner HOT_BY_VOLUME #8"
   ],
   "VCIG": [
    "news mover 25% #56409"
@@ -235,7 +235,7 @@
   ],
   "ZJYL": [
    "news sec-6k #56632",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #6"
   ]
  },
  "hot_log": [
@@ -419,7 +419,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 434,
+  "minutes": 444,
   "missing": 0,
   "gaps": []
  },
@@ -438,19 +438,13 @@
   ]
  },
  "rows": {
-  "l1": 576769,
-  "trades": 513320,
-  "quotes": 401509,
-  "depth": 1310209,
-  "events": 1433
+  "l1": 603319,
+  "trades": 534650,
+  "quotes": 408979,
+  "depth": 1362197,
+  "events": 1443
  },
  "errors": [
-  {
-   "t": 1798035056,
-   "code": 2152,
-   "symbol": "ATCX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798035958,
    "code": 2152,
@@ -501,6 +495,12 @@
   },
   {
    "t": 1798041639,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798042540,
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
