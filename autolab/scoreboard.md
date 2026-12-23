@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 666 ideas and about 31,678 settings tested (409 ideas / 3029 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 678 ideas and about 31,738 settings tested (421 ideas / 3089 settings by this loop, 189 / 1955 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -413,3 +413,15 @@ Project-wide count: 666 ideas and about 31,678 settings tested (409 ideas / 3029
 | convert_issue_rebound_long | small | FAIL | 150 | -1.54% | - | nan | -0.34% | pass mark (+0.5%/trade net) |
 | insider_sell_silence_long | main | FAIL | 4615 | +1.14% | +0.74% | 0.04 | +0.02% | does not beat random stocks of the same volatility and liquidity |
 | insider_sell_silence_long | small | FAIL | 2158 | +0.69% | -0.06% | 0.01 | +0.04% | does not beat random stocks |
+| opportunistic_insider_buy_long | main | FAIL | 2172 | +0.56% | +0.24% | 0.04 | +0.20% | not steady across years |
+| opportunistic_insider_buy_long | small | FAIL | 2006 | +0.42% | - | nan | +0.16% | pass mark (+0.5%/trade net) |
+| insider_cluster_allyears_long | main | FAIL | 608 | +0.53% | +0.34% | 0.02 | +0.13% | not steady across years |
+| insider_cluster_allyears_long | small | FAIL | 622 | -0.16% | - | nan | -0.27% | pass mark (+0.5%/trade net) |
+| insider_crowded_allyears_long | main | FAIL | 555 | +0.01% | - | nan | -0.11% | pass mark (+0.5%/trade net) |
+| insider_crowded_allyears_long | small | FAIL | 362 | -0.85% | - | nan | -0.50% | pass mark (+0.5%/trade net) |
+| insider_big_bite_allyears_long | main | FAIL | 181 | +0.33% | - | nan | +0.05% | pass mark (+0.5%/trade net) |
+| insider_big_bite_allyears_long | small | FAIL | 563 | -0.49% | - | nan | +0.33% | pass mark (+0.5%/trade net) |
+| insider_after_offering_allyears_long | main | FAIL | 181 | +1.95% | +1.41% | 0.00 | -0.18% | too few out-of-sample trades |
+| insider_after_offering_allyears_long | small | FAIL | 183 | +0.00% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
+| insider_sell_cluster_allyears_short | main | FAIL | 652 | +1.42% | -0.15% | 0.03 | -0.23% | not steady across years |
+| insider_sell_cluster_allyears_short | small | FAIL | 290 | -0.72% | - | nan | -0.27% | pass mark (+0.5%/trade net) |
