@@ -197,11 +197,10 @@ def main():
                 bor[r.sym] = C.borrow(r.sym)
         # IBKR's own borrow list (fee % a year, shares available), saved nightly by the pipeline
         ib = {}
-        r_ = subprocess.run(["git", "-C", str(C.REPO), "show", "origin/paper-log:shadow/switch_borrow.json"],
-                            capture_output=True, text=True)
-        if r_.returncode == 0:
+        txt_ = C.paper_log_show("shadow/switch_borrow.json")
+        if txt_ is not None:
             try:
-                ib = json.loads(r_.stdout).get("ibkr") or {}
+                ib = json.loads(txt_).get("ibkr") or {}
             except json.JSONDecodeError:
                 ib = {}
         short_new = (df["status"] == "new signal") & (df["side"] < 0)
