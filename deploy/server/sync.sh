@@ -19,6 +19,9 @@ STATE=$ROOT/deploy_state
 mkdir -p "$STATE"
 asbot() { sudo -u tradebot "$@"; }
 now_ny() { TZ=America/New_York date +%H%M; }
+# The repository is public: IBKR account numbers and this server's name never go into the logs it publishes.
+HOST_RE=$(hostname -s 2>/dev/null | sed 's/[^A-Za-z0-9_-]//g'); [ -n "$HOST_RE" ] || HOST_RE=vps-none
+mask() { sed -E -e 's/\b(D[UF][A-Z]?|U)[0-9]{5,9}\b/<account>/g' -e "s/\\b(vps-[0-9A-Za-z]+|$HOST_RE)\\b(\\.[A-Za-z0-9.-]+)?/<server>/g"; }
 
 # ---- 1. deploy -------------------------------------------------------------------------------------------------
 asbot git -C "$BOT" fetch -q origin main || echo "fetch failed"
@@ -146,9 +149,16 @@ data_problem=""
 data_pub=$(data_key 2>/dev/null || true)
 # explicit refspec + rebase onto the tracking ref: "git pull --rebase" can fail with "Cannot rebase onto multiple
 # branches" when FETCH_HEAD holds several refs
+# If the branch's history was rewritten on GitHub, only commits not pushed yet are carried over (never the old history).
 logsync() {
-  asbot git -C "$LOG" fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" \
-    && asbot git -C "$LOG" rebase -q origin/paper-log || { asbot git -C "$LOG" rebase --abort 2>/dev/null; return 1; }
+  local ref=refs/remotes/origin/paper-log old
+  old=$(asbot git -C "$LOG" rev-parse -q --verify $ref)
+  asbot git -C "$LOG" fetch -q origin "+refs/heads/paper-log:$ref" || return 1
+  if [ -n "$old" ] && ! asbot git -C "$LOG" merge-base --is-ancestor "$old" $ref; then
+    asbot git -C "$LOG" rebase -q --onto $ref "$old" && return 0
+    asbot git -C "$LOG" rebase --abort 2>/dev/null; asbot git -C "$LOG" update-ref $ref "$old"; return 1
+  fi
+  asbot git -C "$LOG" rebase -q $ref || { asbot git -C "$LOG" rebase --abort 2>/dev/null; return 1; }
 }
 if flock -w 120 9; then data_point "$LOG" || data_problem=$DATA_PROBLEM; logsync || echo "log sync failed"; flock -u 9; else echo "paper-log lock busy; no sync"; fi
 D=$LOG/server
@@ -204,12 +214,12 @@ if systemctl is-failed -q tradebot-orderflow-backfill 2>/dev/null; then
 fi
 # the Gateway's own log (IBC login steps), passwords never printed by IBC; any line naming one is dropped anyway
 ( cd "$BOT/deploy/server" && timeout 30 docker compose -p ibgateway logs --tail 120 --no-color 2>&1 ) \
-  | grep -viE 'password|passwd|secret|token' | tail -100 > /tmp/gateway_log.txt
+  | grep -viE 'password|passwd|secret|token' | tail -100 | mask > /tmp/gateway_log.txt
 install -o tradebot -m 644 /tmp/gateway_log.txt "$D/gateway_log.txt"
 # the backfill's own log (last run): start, phases, errors, exit status, so a failed night can be diagnosed remotely
 { systemctl show tradebot-orderflow-backfill -p ActiveState -p Result -p ExecMainStatus -p ExecMainExitTimestamp 2>/dev/null
   journalctl -u tradebot-orderflow-backfill --since "-30 hours" --no-pager -q -o short-iso 2>/dev/null | tail -80
-} > /tmp/backfill_log.txt; install -o tradebot -m 644 /tmp/backfill_log.txt "$D/backfill_log.txt"
+} | mask > /tmp/backfill_log.txt; install -o tradebot -m 644 /tmp/backfill_log.txt "$D/backfill_log.txt"
 [ -f "$OF/history/study.md" ] && install -o tradebot -m 644 "$OF/history/study.md" "$D/backfill_study.md"
 [ -f "$OF/history/study.json" ] && install -o tradebot -m 644 "$OF/history/study.json" "$D/backfill_study.json"
 # research files the cloud research loop reads from paper-log: build the backfill study once if missing, then export
@@ -226,7 +236,7 @@ latest=$(ls -1d "$OF"/20??-??-?? 2>/dev/null | tail -1)
 [ -n "$latest" ] && [ -f "$latest/summary.json" ] && install -o tradebot -m 644 "$latest/summary.json" "$D/orderflow_last_summary.json"
 [ -n "$latest" ] && [ -f "$latest/watchlist.json" ] && install -o tradebot -m 644 "$latest/watchlist.json" "$D/orderflow_watchlist.json"
 journalctl -u tradebot-recorder -u ibgateway -u tradebot-orderflow-backfill --since "-15 min" --no-pager -q 2>/dev/null \
-  | grep -iE 'error|warn|fail|10197|2152|login' | tail -40 > /tmp/server_log.txt
+  | grep -iE 'error|warn|fail|10197|2152|login' | tail -40 | mask > /tmp/server_log.txt
 install -o tradebot -m 644 /tmp/server_log.txt "$D/recent_warnings.txt"
 tail -50 "$STATE/history.log" 2>/dev/null > /tmp/deploys.txt && install -o tradebot -m 644 /tmp/deploys.txt "$D/deploys.txt"
 cd "$LOG" || exit 0
