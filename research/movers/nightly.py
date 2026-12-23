@@ -42,8 +42,11 @@ import study as stm  # noqa: E402
 import setups as sem  # noqa: E402
 
 REPO = HERE.parents[1]
-LEDGER = HERE / "ledger" / "movers.jsonl"
-REPORTS = HERE / "reports"
+sys.path.insert(0, str(REPO / "src"))
+from tradebot.data import datarepo  # noqa: E402  (results folders may live in the data repo: TRADEBOT_DATA_DIR)
+
+LEDGER = datarepo.local("research/movers/ledger") / "movers.jsonl"
+REPORTS = datarepo.local("research/movers/reports")
 SHARED = Path(os.environ.get("MOVERS_SHARED", "/mnt/project-files/movers-research/"))
 OUT = evm.OUT
 HOLDS = (1, 3, 5, 10)
@@ -138,8 +141,7 @@ def add_new_listings(p: dict, end: str) -> dict:
 
 # ---------- 3. catalysts ----------
 def crawler_signals(days: list[pd.Timestamp]) -> pd.DataFrame:
-    sys.path.insert(0, str(REPO / "src"))
-    from tradebot.data import datarepo   # paper-log lives in the bot repo or the data repo (config/data_repo.txt)
+    # paper-log lives in the bot repo or the data repo (config/data_repo.txt)
     ref = datarepo.fetch("paper-log") or "FETCH_HEAD"
     rows = []
     for d in days:

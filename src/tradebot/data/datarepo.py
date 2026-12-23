@@ -6,9 +6,14 @@ A line "owner/name" = that GitHub repo, reached through a git remote called "dat
     from tradebot.data import datarepo
     ref = datarepo.fetch("research-data")          # commit id, or None if the fetch failed
     git show <ref>:finra/short_interest.csv.gz
+    p = datarepo.local("research/movers/ledger")   # folder to read and write results in
+
+Result files that leave the public repo keep their paths on the data repo's main branch. Point TRADEBOT_DATA_DIR at a
+checkout of it and local() resolves there; with the variable unset it resolves inside the bot repo, as before.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -49,3 +54,9 @@ def fetch(branch: str, repo: Path = REPO, timeout: int = 600) -> str | None:
         return None
     out = subprocess.run(["git", "-C", str(repo), "rev-parse", "FETCH_HEAD"], capture_output=True, text=True)
     return out.stdout.strip() or None
+
+
+def local(rel: str, repo: Path = REPO) -> Path:
+    """Path of a results file or folder: inside the TRADEBOT_DATA_DIR checkout if set, else inside the bot repo."""
+    d = os.environ.get("TRADEBOT_DATA_DIR", "").strip()
+    return (Path(d) if d else repo) / rel

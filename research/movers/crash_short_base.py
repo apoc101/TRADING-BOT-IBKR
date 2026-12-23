@@ -113,7 +113,11 @@ def main():
     liq["rs"] = liq.groupby("t").sc.rank(method="first")
     liq["ro"] = liq.groupby("t").p_down15.rank(ascending=False, method="first")
     syms = sorted(set(liq.symbol[(liq.rs <= 10) | (liq.ro <= 10)]))
-    Path(__file__).with_name("borrow_symbols.txt").write_text("\n".join(syms) + "\n")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+    from tradebot.data import datarepo   # the list follows the results folders (TRADEBOT_DATA_DIR)
+    out = datarepo.local("research/movers/borrow_symbols.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(syms) + "\n")
     print(f"rows {len(df)}, liquid $2+ rows since 2022 {len(liq)}, borrow symbols {len(syms)}, "
           f"shares known {df.shares.notna().mean():.0%}")
 

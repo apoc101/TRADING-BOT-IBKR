@@ -80,3 +80,6 @@ Data repo (23 Dec): the data branches (`paper-log`, `research-data`) may move ou
 `tradebot.data.shortdata` follow it through `tradebot.data.datarepo`. When step 1 copies SEC history by hand, fetch
 `research-data` from the same place (`python -c "from tradebot.data import datarepo; print(datarepo.fetch('research-data'))"`
 gives the commit to read from). Keep results, picks and positions out of commit messages and PR text: both are public.
+Results folders (`research/movers/ledger/`, `research/movers/reports/`, `borrow_symbols.txt`) keep the same paths on the
+data repo's `main`. After the switch: check out the data repo's main, set `TRADEBOT_DATA_DIR` to that checkout before
+running `nightly.py`, and commit and push the ledger and reports THERE, not to the bot repo.
