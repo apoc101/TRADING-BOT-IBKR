@@ -178,3 +178,11 @@ def test_signals_from_stale_short_volume_are_marked_provisional(monkeypatch):
         assert set(rows) == {"reads_short_volume", "price_only"}
         assert ("provisional" in rows["reads_short_volume"]) is want
         assert "provisional" not in rows["price_only"]
+
+
+def test_plan_filter_keeps_filings_made_after_the_plan_box_existed():
+    # Form 4 has the 10b5-1 box only from April 2023: empty before, 0/1/true/false after (joined by | for a day
+    # with several filings). Keeping only empty rows dropped every later filing (found 23 Dec 2026).
+    import families
+    col = pd.Series([None, "0", "false", "0|false", "1", "true", "0|1", "false|true", "1|true"])
+    assert families._no_plan(col).tolist() == [True, True, True, True, False, False, False, False, False]
