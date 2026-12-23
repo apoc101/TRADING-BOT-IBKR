@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T16:46:21.203684+00:00",
+ "time": "2026-12-23T16:56:24.255476+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "HTCR",
-  "RETO",
+  "NCT",
   "NAAS"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "HTCR": "catalyst",
-  "RETO": "flex:halt",
+  "NCT": "flex:halt",
   "NAAS": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 2012.0,
+ "l1_rows_per_min": 2274.6,
  "watching": {
   "AATD": [
    "news volatility pause #56432"
@@ -420,11 +420,23 @@
    "on": true,
    "slot": "flex:halt",
    "score": 67.87
+  },
+  {
+   "t": "2026-12-23T16:51:10+00:00",
+   "symbol": "RETO",
+   "on": false
+  },
+  {
+   "t": "2026-12-23T16:51:10+00:00",
+   "symbol": "NCT",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 27.13
   }
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 465,
+  "minutes": 475,
   "missing": 0,
   "gaps": []
  },
@@ -433,7 +445,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "RETO": [
+  "NCT": [
    "NASDAQ",
    "IEX"
   ],
@@ -443,19 +455,13 @@
   ]
  },
  "rows": {
-  "l1": 652648,
-  "trades": 558943,
-  "quotes": 418161,
-  "depth": 1428101,
-  "events": 1484
+  "l1": 674696,
+  "trades": 565283,
+  "quotes": 421408,
+  "depth": 1451240,
+  "events": 1495
  },
  "errors": [
-  {
-   "t": 1798036258,
-   "code": 2152,
-   "symbol": "HIHO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798036859,
    "code": 2152,
@@ -509,6 +515,12 @@
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798044672,
+   "code": 2152,
+   "symbol": "NCT",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
