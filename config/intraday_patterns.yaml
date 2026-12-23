@@ -8,7 +8,7 @@ schedule:
 
 universe:
   exchanges: [NYSE, NASDAQ, AMEX]   # common stocks; funds, warrants, units, SPAC shells and preferreds are dropped by name
-  exclude: [TJX]                    # James works at TJX: never traded, never studied
+  exclude: [TJX]                    # standing exclusion: never traded, never studied
   min_price: 1.0                    # at the start and end of the window
   min_dollar_volume: 250000         # traded in a 60-minute window (scaled for shorter spans)
   min_trades: 100                   # prints in a 60-minute window (scaled)
