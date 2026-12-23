@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T11:59:58.831811+00:00",
+ "time": "2026-12-23T12:10:02.529664+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -26,7 +26,7 @@
   "VBIO"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 727.7,
+ "l1_rows_per_min": 988.4,
  "watching": {
   "AIIO": [
    "news contract-award #57709",
@@ -44,7 +44,7 @@
   ],
   "ATCX": [
    "news mover 10% #56014",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "AXIL": [
    "scanner TOP_PERC_LOSE #14"
@@ -61,7 +61,7 @@
   ],
   "CRML": [
    "news other news #56446",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "ELTK": [
    "news insider buy #57728",
@@ -71,18 +71,18 @@
    "news 8-K 5.02 #57063"
   ],
   "EZGO": [
-   "news volatility pause #55956",
+   "news volatility pause #56025",
    "scanner TOP_PERC_LOSE #21"
   ],
   "FFM": [
    "news volatility pause #56124",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "FXHO": [
    "scanner TOP_PERC_LOSE #10"
   ],
   "HCACU": [
-   "news volatility pause #55958"
+   "news volatility pause #56034"
   ],
   "HEPS": [
    "news news #57481"
@@ -99,7 +99,7 @@
   ],
   "ITOC": [
    "news 13D stake #57737",
-   "crawler watchlist #2"
+   "crawler watchlist #3"
   ],
   "IWM": [
    "core"
@@ -111,7 +111,11 @@
    "news FDA approval #57502"
   ],
   "KAPA": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
+  ],
+  "LNN": [
+   "news earnings #57823",
+   "crawler watchlist #2"
   ],
   "MASK": [
    "scanner TOP_PERC_LOSE #11"
@@ -132,19 +136,19 @@
    "news news #56287"
   ],
   "NAAS": [
-   "scanner HOT_BY_VOLUME #9"
+   "scanner HOT_BY_VOLUME #10"
   ],
   "NXTT": [
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "OTLY": [
    "news news #56049"
   ],
   "PAVS": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "PLSM": [
-   "scanner HOT_BY_VOLUME #10"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "QQQ": [
    "core"
@@ -154,13 +158,13 @@
    "scanner HOT_BY_VOLUME #3"
   ],
   "RUBI": [
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "SKIN": [
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "SLMT": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "SMTI": [
    "news merger-acquisition #57001"
@@ -177,14 +181,13 @@
   ],
   "STI": [
    "news merger-acquisition #57700",
-   "crawler watchlist #3"
+   "crawler watchlist #4"
   ],
   "SVRN": [
-   "news news #57518",
-   "scanner TOP_PERC_LOSE #17"
+   "news news #57518"
   ],
   "TOPS": [
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "UBER": [
    "news news #56397"
@@ -201,9 +204,6 @@
   ],
   "VTRS": [
    "news fda #56784"
-  ],
-  "XRX": [
-   "scanner TOP_PERC_GAIN #25"
   ],
   "ZJYL": [
    "news sec-6k #56632",
@@ -295,7 +295,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 178,
+  "minutes": 189,
   "missing": 0,
   "gaps": []
  },
@@ -314,19 +314,13 @@
   ]
  },
  "rows": {
-  "l1": 128303,
-  "trades": 165017,
-  "quotes": 175843,
-  "depth": 351297,
-  "events": 459
+  "l1": 138754,
+  "trades": 195140,
+  "quotes": 207135,
+  "depth": 410167,
+  "events": 499
  },
  "errors": [
-  {
-   "t": 1798020637,
-   "code": 2152,
-   "symbol": "XRX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798020931,
    "code": 101,
@@ -377,6 +371,12 @@
   },
   {
    "t": 1798026333,
+   "code": 101,
+   "symbol": "VBIO",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798027234,
    "code": 101,
    "symbol": "VBIO",
    "msg": "Max number of tickers has been reached"
