@@ -74,3 +74,9 @@ Rules added 11 Dec (audit "Audit the tape review and research system", James app
   movers-research/tail-control-2026-12-12.txt.
 - Fee pull 2 (12 Dec): 331 names on borrow_symbols.txt lack IBKR fee history; 86 still trade (fee_pull_2_symbols.txt),
   the rest are delisted and IBKR no longer serves them, so those keep the fee model.
+
+Data repo (23 Dec): the data branches (`paper-log`, `research-data`) may move out of the bot repo. The one setting is
+`config/data_repo.txt` on main (a line `owner/name`; empty or missing = still the bot repo). `nightly.py` and
+`tradebot.data.shortdata` follow it through `tradebot.data.datarepo`. When step 1 copies SEC history by hand, fetch
+`research-data` from the same place (`python -c "from tradebot.data import datarepo; print(datarepo.fetch('research-data'))"`
+gives the commit to read from). Keep results, picks and positions out of commit messages and PR text: both are public.

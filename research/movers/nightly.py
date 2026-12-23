@@ -138,10 +138,12 @@ def add_new_listings(p: dict, end: str) -> dict:
 
 # ---------- 3. catalysts ----------
 def crawler_signals(days: list[pd.Timestamp]) -> pd.DataFrame:
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "paper-log"], check=False)
+    sys.path.insert(0, str(REPO / "src"))
+    from tradebot.data import datarepo   # paper-log lives in the bot repo or the data repo (config/data_repo.txt)
+    ref = datarepo.fetch("paper-log") or "FETCH_HEAD"
     rows = []
     for d in days:
-        r = subprocess.run(["git", "-C", str(REPO), "show", f"FETCH_HEAD:crawler/days/{d.date()}/signals.jsonl"],
+        r = subprocess.run(["git", "-C", str(REPO), "show", f"{ref}:crawler/days/{d.date()}/signals.jsonl"],
                            capture_output=True, text=True)
         for line in r.stdout.splitlines():
             try:
