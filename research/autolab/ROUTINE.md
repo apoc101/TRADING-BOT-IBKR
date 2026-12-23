@@ -235,19 +235,20 @@ tests every untested tier.
   Paste it into `families.py`, credit the source repo, and run every gated test here: one ledger, one trial count.
   It does no gated runs of its own and never touches the gates, the holdout or the cache.
 
-## Added 23 Dec: GitHub job minutes
+## Added 23 Dec: GitHub job minutes, and a public repo
 
-GitHub stopped starting jobs on 23 Dec (the account's free minutes for the month were used up). James, 23 Dec
-18:04 UTC: GitHub jobs wait until the end of the month, the server keeps recording, analysis carries on outside
-GitHub. What that means for this loop:
+GitHub stopped starting jobs on 23 Dec at about 16:07 UTC (the account's free minutes for the month were used up).
+James made the bot repo public that evening and jobs have started again since about 22:20 UTC. What stays:
 
-- Until 1 Jan 2027: no pushes to the open code PR branch (each push starts the Tests job) and no workflow
-  dispatches. Commit code on the work branch (no PR, so no job) and push ledger and reports with push_data.py as
-  usual; neither starts a job. Copy the held code to the PR branch in one push on or after 1 Jan.
-- From 1 Jan: at most ONE push a day to the code PR branch (the 10 PM round), never one per round. December
-  2026 cost: about 125 minutes of Tests runs from this loop's branches, plus 180 from one stalled download.
+- At most ONE push a day to the open code PR branch (the 10 PM round), never one per round: each push starts the
+  Tests job. Commit code on the work branch in the other rounds (no PR, so no job) and push ledger and reports
+  with push_data.py as usual; neither starts a job. December 2026 cost before this rule: about 125 minutes of
+  Tests runs from this loop's branches, plus 180 from one stalled download.
 - A data download on GitHub still needs James's pick each time, a time budget, a give-up rule and a save step
   that always runs. Prefer fetching from the always-on server where the source allows it.
-- Inputs that other threads refresh through GitHub jobs (the short-side store, the news tracker and hourly
-  pattern inboxes) stand still while jobs are paused. Signals built on stale short-volume data are marked
-  provisional in the signals file; say so in the daily summary rather than work around it.
+- The repo is PUBLIC: keep results (verdicts, returns, trade counts, symbols) out of commit messages and PR text.
+  Say what changed in the code; results go to the ledger, the reports and project memory.
+- The ledger, reports and the three data branches are moving to a private data repo (setting: config/data_repo.txt,
+  helper src/tradebot/data/datarepo.py). Until that switch is confirmed, write to the bot repo as before.
+- Signals built on stale short-volume data are marked provisional in the signals file; say so in the daily
+  summary rather than work around it.
