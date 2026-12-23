@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T13:21:22.638941+00:00",
+ "time": "2026-12-23T13:31:57.020377+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -22,9 +22,12 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "ETS",
+  "NTHI"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 638.0,
+ "l1_rows_per_min": 1065.0,
  "watching": {
   "AIIO": [
    "news contract-award #57709",
@@ -34,8 +37,7 @@
    "news news #56473"
   ],
   "AKAN": [
-   "news sec-6k #56631",
-   "scanner TOP_PERC_LOSE #17"
+   "news sec-6k #56631"
   ],
   "ANGH": [
    "news earnings #58295",
@@ -56,7 +58,7 @@
   ],
   "CRML": [
    "news other news #56446",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "CZFS": [
    "news 8-K 8.01 #57872",
@@ -76,11 +78,10 @@
    "news volatility pause #56156"
   ],
   "FFM": [
-   "news volatility pause #56124",
    "scanner TOP_PERC_LOSE #5"
   ],
   "FXHO": [
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "HCACU": [
    "news volatility pause #56148"
@@ -100,7 +101,7 @@
   ],
   "HUBG": [
    "news 8-K 8.01 #56886",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "ITOC": [
    "news 13D stake #57737",
@@ -122,10 +123,10 @@
   "LONA": [
    "news 8-K 1.01 #58462",
    "crawler watchlist #15",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "MASK": [
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "MDXG": [
    "news merger-acquisition #57000"
@@ -142,8 +143,12 @@
   "NAAS": [
    "scanner HOT_BY_VOLUME #13"
   ],
+  "NUAI": [
+   "news 8-K 8.01 #58454",
+   "scanner TOP_PERC_GAIN #10"
+  ],
   "NXTT": [
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "OTLY": [
    "news sec-6k #56547"
@@ -160,13 +165,10 @@
   ],
   "RETO": [
    "switcher near close",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "SKIN": [
-   "scanner TOP_PERC_GAIN #17"
-  ],
-  "SLMT": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "SMTI": [
    "news merger-acquisition #57001"
@@ -195,21 +197,21 @@
    "news news #56397"
   ],
   "UG": [
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "ULBI": [
    "news tender offer #56802"
   ],
   "VCIG": [
    "news mover 25% #56409",
-   "scanner TOP_PERC_LOSE #1"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "VTRS": [
    "news fda #56784"
   ],
   "ZJYL": [
    "news sec-6k #56632",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #1"
   ]
  },
  "hot_log": [
@@ -321,7 +323,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 260,
+  "minutes": 270,
   "missing": 0,
   "gaps": []
  },
@@ -340,25 +342,13 @@
   ]
  },
  "rows": {
-  "l1": 190009,
-  "trades": 249897,
-  "quotes": 260478,
-  "depth": 544060,
-  "events": 713
+  "l1": 198772,
+  "trades": 259487,
+  "quotes": 263526,
+  "depth": 583996,
+  "events": 731
  },
  "errors": [
-  {
-   "t": 1798023942,
-   "code": 2152,
-   "symbol": "MNOV",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1798024842,
-   "code": 2152,
-   "symbol": "CDT",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798025432,
    "code": 101,
@@ -405,6 +395,18 @@
    "t": 1798030840,
    "code": 101,
    "symbol": "ETS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798032644,
+   "code": 101,
+   "symbol": "ETS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798032644,
+   "code": 101,
+   "symbol": "NTHI",
    "msg": "Max number of tickers has been reached"
   }
  ]
