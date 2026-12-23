@@ -210,6 +210,62 @@ def test_server_scripts_parse_and_units_are_capped_and_installed():
     assert "paper.run --state \"$LOG\" --shadow" in job and "flock -w 120 9" in job
 
 
+def _shell_function(script, name):
+    """A function's source, lifted out of a server script so it can run on its own."""
+    lines = (SERVER / script).read_text().splitlines()
+    i = next(k for k, x in enumerate(lines) if x.startswith(f"{name}() {{"))
+    if lines[i].endswith("}"):
+        return lines[i]
+    return "\n".join(lines[i:next(k for k in range(i, len(lines)) if lines[k] == "}") + 1])
+
+
+def test_published_server_logs_hide_account_numbers_and_the_server_name():
+    # made-up values: the repository is public
+    text = ("dialog: DUX000111 Trader Workstation Configuration\nDec 23 vps-0a1b2c3d python[1]: U0001112 and DU000111\n"
+            "at vps-0a1b2c3d.vps.example.net and myhost\nStock(conId=902535773, symbol='UNH') ERROR 10197 DURN\n")
+    out = subprocess.run(["bash", "-c", "HOST_RE=myhost\n" + _shell_function("sync.sh", "mask") + "\nmask"],
+                         input=text, capture_output=True, text=True, check=True).stdout
+    assert out == ("dialog: <account> Trader Workstation Configuration\nDec 23 <server> python[1]: <account> and <account>\n"
+                   "at <server> and <server>\nStock(conId=902535773, symbol='UNH') ERROR 10197 DURN\n")
+    sync = (SERVER / "sync.sh").read_text()
+    for f in ("gateway_log", "backfill_log", "server_log"):
+        assert f"| mask > /tmp/{f}.txt" in sync
+
+
+@pytest.mark.parametrize("script", ["sync.sh", "run_pass.sh", "alpaca_jobs.sh"])
+def test_log_sync_follows_a_rewritten_history_and_keeps_unpushed_commits(tmp_path, script):
+    def git(d, *a):
+        return subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@example.com", *a],
+                              check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(d, name, text):
+        (d / name).write_text(text)
+        git(d, "add", "-A")
+        git(d, "commit", "-q", "-m", f"{name} {text}")
+
+    remote, seed, server = tmp_path / "r.git", tmp_path / "seed", tmp_path / "server"
+    subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+    subprocess.run(["git", "init", "-q", "-b", "paper-log", str(seed)], check=True)
+    commit(seed, "base", "1")
+    base = git(seed, "rev-parse", "HEAD")
+    commit(seed, "log", "secret 1")
+    commit(seed, "log", "secret 2")
+    git(seed, "push", "-q", str(remote), "paper-log")
+    subprocess.run(["git", "clone", "-q", "-b", "paper-log", str(remote), str(server)], check=True)
+    git(server, "config", "user.name", "s"), git(server, "config", "user.email", "s@example.com")
+    commit(server, "trades", "unpushed")
+    git(seed, "reset", "-q", "--hard", base)                  # the same history, rewritten
+    commit(seed, "log", "masked 1")
+    commit(seed, "log", "masked 2")
+    git(seed, "push", "-q", "-f", str(remote), "paper-log")
+    call = f'asbot() {{ "$@"; }}\nLOG={server}\ncd {server}\n{_shell_function(script, "logsync")}\nlogsync {server}'
+    for _ in range(2):                                         # the second sync is an ordinary one
+        subprocess.run(["bash", "-c", call], check=True)
+        assert (server / "log").read_text() == "masked 2" and (server / "trades").read_text() == "unpushed"
+        assert "secret" not in git(server, "log", "-p", "HEAD")
+        assert git(server, "rev-list", "--count", "origin/paper-log..HEAD") == "1"
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
 def test_worker_stands_github_down_only_for_a_primary_server_that_is_reporting(tmp_path):
     src = (ROOT / "dashboard" / "worker" / "worker.js").read_text()

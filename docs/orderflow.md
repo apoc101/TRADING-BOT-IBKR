@@ -188,6 +188,7 @@ All research only; nothing here places orders.
    restarts, reboot flag, disk), `orderflow_status.json` (recorder heartbeat), `orderflow_backup.json`,
    `orderflow_watchlist.json`, `orderflow_last_summary.json`, `backfill_status.json`, `reports/<day>.md` (tape
    reports), `recent_warnings.txt` (last 15 min of recorder/Gateway warnings) and `deploys.txt`.
+   The repository is public, so `sync.sh` hides IBKR account numbers and the server's name in the logs it publishes.
 
 One-time install (the last step that needs the PC): `sudo bash /srv/tradebot/bot/deploy/server/install_sync.sh`.
 
