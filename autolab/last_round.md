@@ -1,46 +1,46 @@
 # Research loop round, 2026-12-23
 
-Project-wide count: 664 ideas and about 31,670 settings tested (407 ideas / 3021 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 666 ideas and about 31,678 settings tested (409 ideas / 3029 settings by this loop, 189 / 1955 by other threads' studies).
 
 Net/trade is out-of-sample (2021-Nov 2025), after IBKR Tiered fees, slippage and borrow. Pass mark +0.5%/trade, 300+ trades. "main" = $20m+/day traded and $5+ (stand-in for >$1bn); "small" = $3m-$20m/day, backtest only.
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
-| convert_issue_rebound_long | main | FAIL | 366 | +0.32% | - | nan | -0.27% | pass mark (+0.5%/trade net) |
-| convert_issue_rebound_long | small | FAIL | 150 | -1.54% | - | nan | -0.34% | pass mark (+0.5%/trade net) |
+| insider_sell_silence_long | main | FAIL | 4615 | +1.14% | +0.74% | 0.04 | +0.02% | does not beat random stocks of the same volatility and liquidity |
+| insider_sell_silence_long | small | FAIL | 2158 | +0.69% | -0.06% | 0.01 | +0.04% | does not beat random stocks |
 
 ## Detail
 
-### convert_issue_rebound_long (main): FAIL
-SEC 8-K store. Web research (de Jong, Dutordoir, van Genuchten and Verwijmeren 2012, 'Convertible arbitrage price pressure and short-sale constraints', Financial Analysts Journal). Buy the next open after an 8-K that reports a new agreement, a new debt obligation and an unregistered equity sale together (items 1.01, 2.03 and 3.02, no deal closing), the usual filing when a convertible note placement closes; hold 10 or 20 days. Reason: much of the fall around a convertible issue is hedge funds shorting the shares against the notes, and that selling ends once the deal is placed; risk: the filing pattern also catches other financings, and the company did just add debt. Different from the failed dilution and debt-raise shorts (those shorted single items; this buys the three together). Long-only.
+### insider_sell_silence_long (main): FAIL
+SEC insider store. Web research (Hong and Li 2019, 'The information content of sudden insider silence', Journal of Financial and Quantitative Analysis). Each month buy stocks whose insiders sold in the same calendar month in each of the last 2 or 3 years but did not sell in it this year; hold 20 or 40 days. Reason: insiders who sell on a routine go quiet when they expect good news, and investors under-react to a trade that did not happen (the paper's long-short return is 6-10% a year). The store has no person ids, so the routine is the company's, not each insider's. Different from every earlier insider test, which all traded on filings that were made. Long-only.
 
-By test year (trades, net/trade): 2021: 93 / -1.88%, 2022: 45 / -2.50%, 2023: 44 / +0.85%, 2024: 80 / +2.60%, 2025: 104 / +1.52%
-3-slot ~£1k account: -13.1%/yr, -0.27%/week, worst fall -70%, 140 trades taken.
-
-By scenario (bands fixed in advance; * = under 30 trades):
-
-| Layer | Band: net per trade (trades) |
-|---|---|
-| Stock's own volatility | calm: +1.41% (92) · normal: +0.03% (211) · hot: -0.31% (63) |
-| 20%+ movers (group heat) | cold: +0.22% (42) · normal: -0.16% (184) · hot: +0.97% (140) |
-| Movers following through | fading: -0.02% (212) · running: +0.78% (154) |
-| VIX | <20: +0.64% (251) · 20-30: -1.20% (104) · 30+: +7.29% (11*) |
-| S&P trend | up: +0.56% (314) · down: -1.14% (52) |
-| S&P volatility vs normal | quiet: +1.33% (168) · normal: -0.01% (167) · stormy: -3.38% (31) |
-
-### convert_issue_rebound_long (small): FAIL
-SEC 8-K store. Web research (de Jong, Dutordoir, van Genuchten and Verwijmeren 2012, 'Convertible arbitrage price pressure and short-sale constraints', Financial Analysts Journal). Buy the next open after an 8-K that reports a new agreement, a new debt obligation and an unregistered equity sale together (items 1.01, 2.03 and 3.02, no deal closing), the usual filing when a convertible note placement closes; hold 10 or 20 days. Reason: much of the fall around a convertible issue is hedge funds shorting the shares against the notes, and that selling ends once the deal is placed; risk: the filing pattern also catches other financings, and the company did just add debt. Different from the failed dilution and debt-raise shorts (those shorted single items; this buys the three together). Long-only.
-
-By test year (trades, net/trade): 2021: 36 / +3.38%, 2022: 25 / +2.11%, 2023: 31 / +3.17%, 2024: 28 / -3.66%, 2025: 30 / -13.39%
-3-slot ~£1k account: -16.0%/yr, -0.34%/week, worst fall -76%, 114 trades taken.
+By test year (trades, net/trade): 2021: 785 / +3.06%, 2022: 1224 / -1.77%, 2023: 953 / +1.42%, 2024: 739 / +1.61%, 2025: 914 / +2.68%
+3-slot ~£1k account: +1.0%/yr, +0.02%/week, worst fall -47%, 87 trades taken.
 
 By scenario (bands fixed in advance; * = under 30 trades):
 
 | Layer | Band: net per trade (trades) |
 |---|---|
-| Stock's own volatility | calm: +1.24% (36) · normal: -1.70% (63) · hot: -3.31% (51) |
-| 20%+ movers (group heat) | cold: +1.74% (27*) · normal: +0.42% (77) · hot: -6.77% (46) |
-| Movers following through | fading: +0.90% (81) · running: -4.41% (69) |
-| VIX | <20: -6.00% (89) · 20-30: +3.40% (54) · 30+: +16.95% (7*) |
-| S&P trend | up: -3.46% (123) · down: +7.18% (27*) |
-| S&P volatility vs normal | quiet: -3.12% (64) · normal: -0.96% (64) · stormy: +1.34% (22*) |
+| Stock's own volatility | calm: +1.51% (1985) · normal: +1.06% (2352) · hot: -0.77% (275) |
+| 20%+ movers (group heat) | cold: -0.40% (611) · normal: +1.12% (3061) · hot: +2.19% (943) |
+| Movers following through | fading: +1.15% (2542) · running: +1.12% (2073) |
+| VIX | <20: +0.75% (2769) · 20-30: +2.55% (1426) · 30+: -1.10% (420) |
+| S&P trend | up: +1.38% (3570) · down: +0.29% (1045) |
+| S&P volatility vs normal | quiet: +2.86% (1677) · normal: +0.22% (2236) · stormy: -0.05% (702) |
+
+### insider_sell_silence_long (small): FAIL
+SEC insider store. Web research (Hong and Li 2019, 'The information content of sudden insider silence', Journal of Financial and Quantitative Analysis). Each month buy stocks whose insiders sold in the same calendar month in each of the last 2 or 3 years but did not sell in it this year; hold 20 or 40 days. Reason: insiders who sell on a routine go quiet when they expect good news, and investors under-react to a trade that did not happen (the paper's long-short return is 6-10% a year). The store has no person ids, so the routine is the company's, not each insider's. Different from every earlier insider test, which all traded on filings that were made. Long-only.
+
+By test year (trades, net/trade): 2021: 320 / +0.90%, 2022: 569 / -0.95%, 2023: 561 / +0.05%, 2024: 385 / +1.97%, 2025: 323 / +2.99%
+3-slot ~£1k account: +2.2%/yr, +0.04%/week, worst fall -50%, 87 trades taken.
+
+By scenario (bands fixed in advance; * = under 30 trades):
+
+| Layer | Band: net per trade (trades) |
+|---|---|
+| Stock's own volatility | calm: +1.10% (1000) · normal: +0.48% (1069) · hot: -1.03% (88) |
+| 20%+ movers (group heat) | cold: -1.43% (320) · normal: +1.12% (1450) · hot: +0.85% (388) |
+| Movers following through | fading: -1.15% (1108) · running: +2.64% (1050) |
+| VIX | <20: +0.85% (1333) · 20-30: +1.34% (632) · 30+: -2.52% (193) |
+| S&P trend | up: +0.76% (1687) · down: +0.48% (471) |
+| S&P volatility vs normal | quiet: +1.39% (767) · normal: +0.40% (1101) · stormy: -0.03% (290) |
