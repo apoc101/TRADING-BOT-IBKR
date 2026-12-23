@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T21:12:05.288885+00:00",
+ "time": "2026-12-23T21:22:08.817640+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 974.3,
+ "l1_rows_per_min": 520.0,
  "watching": {
   "AGLT": [
    "news news #58722",
@@ -44,7 +44,7 @@
   ],
   "ANGH": [
    "news earnings #58295",
-   "crawler watchlist #16"
+   "crawler watchlist #17"
   ],
   "AOMC": [
    "news mover 10% #59251",
@@ -58,7 +58,7 @@
   ],
   "BVC": [
    "news mover 10% #59049",
-   "crawler watchlist #35"
+   "crawler watchlist #37"
   ],
   "CGEM": [
    "switcher new_low_capitulation_long buy"
@@ -74,7 +74,7 @@
   ],
   "CZFS": [
    "news 8-K 8.01 #57872",
-   "crawler watchlist #30"
+   "crawler watchlist #32"
   ],
   "DDC": [
    "news merger-acquisition #58615",
@@ -87,18 +87,18 @@
   ],
   "ELTK": [
    "news insider buy #57728",
-   "crawler watchlist #13"
+   "crawler watchlist #14"
   ],
   "ESOA": [
    "news insider buy #59397",
-   "crawler watchlist #17"
+   "crawler watchlist #18"
   ],
   "EVGO": [
    "news 13D stake #57268"
   ],
   "FABC": [
    "news other news #58561",
-   "crawler watchlist #15"
+   "crawler watchlist #16"
   ],
   "FRSX": [
    "news other news #58460",
@@ -122,7 +122,7 @@
   ],
   "ITOC": [
    "news 13D stake #57737",
-   "crawler watchlist #44"
+   "crawler watchlist #46"
   ],
   "IWM": [
    "core"
@@ -141,7 +141,7 @@
   ],
   "LNN": [
    "news earnings #57823",
-   "crawler watchlist #37"
+   "crawler watchlist #39"
   ],
   "LONA": [
    "news 8-K 1.01 #58462"
@@ -162,16 +162,16 @@
   ],
   "NCI": [
    "news volatility pause #59001",
-   "crawler watchlist #19"
+   "crawler watchlist #20"
   ],
   "NCT": [
    "news mover 10% #59080",
-   "crawler watchlist #18",
+   "crawler watchlist #19",
    "scanner TOP_PERC_GAIN #9"
   ],
   "NTHI": [
    "news fda #58401",
-   "crawler watchlist #21"
+   "crawler watchlist #23"
   ],
   "NUAI": [
    "gap +19% pm $32.6m",
@@ -181,8 +181,7 @@
    "gap +12% pm $0.0m"
   ],
   "PULM": [
-   "news merger-acquisition #57858",
-   "crawler watchlist #50"
+   "news merger-acquisition #57858"
   ],
   "QQQ": [
    "core"
@@ -190,7 +189,7 @@
   "RETO": [
    "gap +27% pm $17.4m",
    "switcher near close",
-   "scanner HOT_BY_VOLUME #11"
+   "scanner HOT_BY_VOLUME #13"
   ],
   "SKIN": [
    "gap +12% pm $0.0m"
@@ -213,12 +212,12 @@
   ],
   "TONT": [
    "news 8-K 1.01 #58294",
-   "crawler watchlist #40",
-   "scanner HOT_BY_VOLUME #15"
+   "crawler watchlist #43",
+   "scanner HOT_BY_VOLUME #18"
   ],
   "TREO": [
    "news mover 10% #59072",
-   "crawler watchlist #39"
+   "crawler watchlist #42"
   ],
   "UBER": [
    "news news #57794"
@@ -226,17 +225,17 @@
   "UPC": [
    "gap +12% pm $2.2m",
    "news mover 10% #58909",
-   "crawler watchlist #25",
-   "scanner HOT_BY_VOLUME #21"
+   "crawler watchlist #27",
+   "scanner HOT_BY_VOLUME #25"
   ],
   "WLDS": [
    "gap +10% pm $0.0m",
    "news mover 10% #58923",
-   "crawler watchlist #27"
+   "crawler watchlist #29"
   ],
   "XRTX": [
    "news mover 25% #59444",
-   "crawler watchlist #14"
+   "crawler watchlist #15"
   ],
   "ZJYL": [
    "scanner TOP_PERC_LOSE #18"
@@ -488,7 +487,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 731,
+  "minutes": 741,
   "missing": 0,
   "gaps": []
  },
@@ -507,19 +506,13 @@
   ]
  },
  "rows": {
-  "l1": 1168836,
-  "trades": 771833,
-  "quotes": 546332,
-  "depth": 2259307,
-  "events": 1907
+  "l1": 1176176,
+  "trades": 776222,
+  "quotes": 548720,
+  "depth": 2275154,
+  "events": 1966
  },
  "errors": [
-  {
-   "t": 1798054245,
-   "code": 101,
-   "symbol": "TOMZ",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798055146,
    "code": 101,
@@ -573,6 +566,12 @@
    "code": 2152,
    "symbol": "NCI",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798060550,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
