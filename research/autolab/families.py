@@ -3135,6 +3135,43 @@ def s_convert_issue(mkt, tier):
     return ev & traded & tier_mask(mkt, tier)
 
 
+def s_insider_sell_silence(mkt, tier, years):
+    """Each month's first session: buy stocks whose insiders filed open-market SALES in the calendar month just
+    ended in each of the previous `years` years but filed none in it this year (Hong and Li 2019, 'The information
+    content of sudden insider silence': insiders who sell on a routine go quiet when they know good news is coming,
+    and investors under-react to a trade that did not happen). The paper follows each insider; the store has no
+    person ids, so the routine is judged for the company as a whole. Months after the store's last filing are never
+    read as silence."""
+    def build():
+        ins = pd.read_csv(_sec_dir() / "insider.csv.gz", usecols=["ticker", "filing_date", "side"])
+        ins = ins[ins.side == "sell"]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        when = pd.to_datetime(ins.filing_date)
+        last = when.max().to_period("M")
+        if when.max() < last.to_timestamp(how="end").normalize():
+            last -= 1                                        # the store's final month is not complete
+        ym = when.dt.to_period("M")
+        sold = set(zip(ins.ticker.map(col).to_numpy(), ym.astype(str)))
+        by_month = {}
+        for n, m in sold:
+            by_month.setdefault(m, set()).add(n)
+        return by_month, last
+    by_month, last = _memo(mkt, "insider_sell_months", build)
+    sig = np.zeros((mkt.T, mkt.N), dtype=bool)
+    mask = tier_mask(mkt, tier)
+    for t in _month_firsts(mkt):
+        prev = mkt.dates[t].to_period("M") - 1
+        if prev > last:
+            continue
+        need = [by_month.get(str(prev - 12 * j), set()) for j in range(1, years + 1)]
+        routine = set.intersection(*need) - by_month.get(str(prev), set())
+        if routine:
+            idx = np.fromiter(routine, dtype=int)
+            sig[t, idx] = mask[t, idx]
+    return sig
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4968,6 +5005,15 @@ FAMILIES = [
            "three together). Long-only.",
            1, {"hold": [10, 20], "stop": [None]},
            s_convert_issue, (), added="2026-12-23"),
+    Family("insider_sell_silence_long", "SEC insider store. Web research (Hong and Li 2019, 'The information content "
+           "of sudden insider silence', Journal of Financial and Quantitative Analysis). Each month buy stocks whose "
+           "insiders sold in the same calendar month in each of the last 2 or 3 years but did not sell in it this "
+           "year; hold 20 or 40 days. Reason: insiders who sell on a routine go quiet when they expect good news, "
+           "and investors under-react to a trade that did not happen (the paper's long-short return is 6-10% a "
+           "year). The store has no person ids, so the routine is the company's, not each insider's. Different "
+           "from every earlier insider test, which all traded on filings that were made. Long-only.",
+           1, {"years": [2, 3], "hold": [20, 40], "stop": [None]},
+           s_insider_sell_silence, ("years",), added="2026-12-23"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
