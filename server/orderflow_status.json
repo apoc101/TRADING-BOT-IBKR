@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T14:02:06.306008+00:00",
+ "time": "2026-12-23T14:13:10.046185+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "HTCR",
   "MNOV",
-  "PLSM"
+  "ATCX"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "HTCR": "catalyst",
   "MNOV": "flex",
-  "PLSM": "nonews"
+  "ATCX": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -26,7 +26,7 @@
   "MTNB"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 789.9,
+ "l1_rows_per_min": 703.8,
  "watching": {
   "AIIO": [
    "news contract-award #57709",
@@ -335,11 +335,23 @@
    "on": true,
    "slot": "nonews",
    "score": 3.62
+  },
+  {
+   "t": "2026-12-23T14:10:55+00:00",
+   "symbol": "PLSM",
+   "on": false
+  },
+  {
+   "t": "2026-12-23T14:10:55+00:00",
+   "symbol": "ATCX",
+   "on": true,
+   "slot": "nonews",
+   "score": 2.43
   }
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 301,
+  "minutes": 312,
   "missing": 0,
   "gaps": []
  },
@@ -352,25 +364,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "PLSM": [
+  "ATCX": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 224592,
-  "trades": 271394,
-  "quotes": 271886,
-  "depth": 628681,
-  "events": 788
+  "l1": 233425,
+  "trades": 275852,
+  "quotes": 277356,
+  "depth": 655907,
+  "events": 1047
  },
  "errors": [
-  {
-   "t": 1798027234,
-   "code": 101,
-   "symbol": "VBIO",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798028134,
    "code": 101,
@@ -424,6 +430,12 @@
    "code": 101,
    "symbol": "MTNB",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798035056,
+   "code": 2152,
+   "symbol": "ATCX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
