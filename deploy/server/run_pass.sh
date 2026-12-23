@@ -15,7 +15,9 @@ mkdir -p /srv/tradebot/state 2>/dev/null || true
 [ -e "$L" ] || touch "$L" 2>/dev/null || true
 [ -r "$L" ] || L=/dev/null           # never let the lock stop a pass
 exec 9<"$L"
-cd "$LOG" && { flock -w 120 9 && logsync; s=$?; flock -u 9; [ $s = 0 ]; } || echo "log pull failed"
+# where the data branches live (config/data_repo.txt); a checkout that cannot move yet stays where it is
+. "$BOT/deploy/server/data_remote.sh" 2>/dev/null || data_point() { return 0; }
+cd "$LOG" && { flock -w 120 9 && { data_point "$LOG" || echo "data remote: ${DATA_PROBLEM:-not moved}"; logsync; }; s=$?; flock -u 9; [ $s = 0 ]; } || echo "log pull failed"
 mkdir -p "$LOG/ibkr"
 cd "$BOT"
 status=0

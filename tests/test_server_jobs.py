@@ -1,4 +1,5 @@
 """The Alpaca pass and post-day analysis on the trading server (docs/server-jobs.md)."""
+import os
 import json
 import shutil
 import subprocess
@@ -278,3 +279,57 @@ console.log(JSON.stringify([
     out = subprocess.run(["node", str(tmp_path / "t.mjs")], capture_output=True, text=True, check=True).stdout
     assert json.loads(out) == ["-", "server_silent", "-", "server_silent", "pass_stale", "-", "pass_failing", "postday_missing",
                                "-", "-", "actions_minutes", "-", "-", 790, "backup_restore_failed"]
+
+
+def test_data_remote_helper_moves_a_shallow_checkout_only_when_safe(tmp_path):
+    """config/data_repo.txt decides where paper-log is pushed; a shallow checkout moves only once the data repository
+    shares a commit with it, and an empty setting means the code repository, as before."""
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+           "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null"}
+    git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd, env=env, check=True, capture_output=True, text=True)
+    code = tmp_path / "code.git"
+    git("init", "-q", "--bare", str(code))
+    w = tmp_path / "w"
+    git("clone", "-q", str(code), str(w))
+    (w / "config").mkdir()
+    (w / "config" / "data_repo.txt").write_text("# comment only\n")
+    git("add", "-A", cwd=w); git("commit", "-qm", "code", cwd=w); git("push", "-q", "origin", "HEAD:main", cwd=w)
+    git("checkout", "-q", "--orphan", "paper-log", cwd=w)
+    for i in range(4):
+        (w / "log.txt").write_text(str(i)); git("add", "-A", cwd=w); git("commit", "-qm", f"log {i}", cwd=w)
+    git("push", "-q", "origin", "paper-log", cwd=w)
+    bot = tmp_path / "bot"
+    git("clone", "-q", "--branch", "main", f"file://{code}", str(bot))
+    log = tmp_path / "paper-log"
+    git("clone", "-q", "--depth", "2", "--branch", "paper-log", "--single-branch", f"file://{code}", str(log))
+    data = tmp_path / "o" / "data.git"
+    data.parent.mkdir()
+    git("init", "-q", "--bare", str(data))
+
+    def helper(cmd):
+        r = subprocess.run(["bash", "-euc", f'BOT={bot}; . {SERVER}/data_remote.sh; {cmd}'], env={
+            **env, "DATA_REMOTE_BASE": f"file://{tmp_path}/"}, capture_output=True, text=True)
+        return r.returncode, r.stdout.strip()
+
+    # empty setting: nothing changes
+    assert helper(f'data_point {log}; echo "[$DATA_REPO]" $(data_where {log})') == (0, "[] bot")
+    (bot / "config" / "data_repo.txt").write_text("# where the data lives\no/data\n")
+    # the data repository has no such branch yet: stay, and say why
+    rc, out = helper(f'data_point {log} || echo "$DATA_PROBLEM"; data_where {log}')
+    assert "cannot read branch paper-log" in out and out.endswith("bot")
+    # seeded with unrelated history: still refused (a rebase could not work); a throwaway checkout may move
+    o = tmp_path / "other"
+    git("init", "-q", str(o)); (o / "x").write_text("x"); git("add", "-A", cwd=o); git("commit", "-qm", "x", cwd=o)
+    git("push", "-q", str(data), "HEAD:paper-log", cwd=o)
+    rc, out = helper(f'data_point {log} || echo "$DATA_PROBLEM"; data_where {log}')
+    assert "shares no commit" in out and out.endswith("bot")
+    # seeded from the full mirror, one commit ahead of the server (someone else pushed): moves, and a rebase + push works
+    (w / "log.txt").write_text("ahead"); git("add", "-A", cwd=w); git("commit", "-qm", "ahead", cwd=w)
+    git("push", "-q", "-f", str(data), "paper-log:paper-log", cwd=w)
+    assert helper(f'data_point {log}; data_where {log}') == (0, "data")
+    git("fetch", "-q", "origin", "+refs/heads/paper-log:refs/remotes/origin/paper-log", cwd=log)
+    git("rebase", "-q", "origin/paper-log", cwd=log)
+    (log / "server.txt").write_text("s"); git("add", "-A", cwd=log); git("commit", "-qm", "server", cwd=log)
+    git("push", "-q", "origin", "HEAD:paper-log", cwd=log)
+    assert "server" in git("log", "--format=%s", "-1", "paper-log", cwd=data).stdout
+    assert helper(f'data_point {log}; data_where {log}') == (0, "data")     # already there: nothing to do

@@ -45,8 +45,21 @@ done
 
 echo "== 4/7 code and trading log"
 if [ ! -d "$ROOT/bot/.git" ]; then sudo -u tradebot git clone -q "$REPO" "$ROOT/bot"; else sudo -u tradebot git -C "$ROOT/bot" pull -q --ff-only; fi
+# the data branches may live in their own repository (config/data_repo.txt, deploy/server/data_remote.sh): that one
+# needs a second deploy key, because a deploy key belongs to one repository
+BOT=$ROOT/bot
+. "$ROOT/bot/deploy/server/data_remote.sh"
+if [ -n "$DATA_REPO" ]; then
+  pub=$(data_key)
+  sudo -u tradebot bash -c 'ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null; sort -u -o ~/.ssh/known_hosts ~/.ssh/known_hosts'
+  echo "Add this second key on GitHub: repo $DATA_REPO -> Settings -> Deploy keys, TICK 'Allow write access':"
+  echo; cat "$pub"; echo
+  until sudo -u tradebot git ls-remote "$DATA_URL" HEAD >/dev/null 2>&1; do
+    read -r -p "Press Enter once the key is added (Ctrl+C to stop)... " _
+  done
+fi
 if [ ! -d "$ROOT/paper-log/.git" ]; then
-  sudo -u tradebot git clone -q --depth 50 --branch paper-log --single-branch "$REPO" "$ROOT/paper-log"
+  sudo -u tradebot git clone -q --depth 50 --branch paper-log --single-branch "$DATA_URL" "$ROOT/paper-log"
 fi
 sudo -u tradebot git -C "$ROOT/paper-log" config user.name "tradebot-server"
 sudo -u tradebot git -C "$ROOT/paper-log" config user.email "tradebot-server@users.noreply.github.com"
