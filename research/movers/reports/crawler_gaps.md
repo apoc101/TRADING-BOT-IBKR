@@ -51,3 +51,4 @@ Big movers (+15% on 2x volume) where Alpaca news, an SEC 8-K or a manual check f
 | 2026-12-16 | SKIL | fiscal Q3 2027 results, raised EBITDA outlook (date to confirm) | [link](https://finviz.com/news/431950/skillsoft-reports-financial-results-for-the-third-quarter-of-fiscal-2027) | earnings release not matched |
 | 2026-12-18 | CABO | court ruling / default fears eased (date to confirm) | [link](https://www.quiverquant.com/news/Cable+One+stock+rockets+as+court+setback+lifts+and+default+fears+ease) | legal news not covered |
 | 2026-12-18 | ZDGE | fiscal Q1 2027 results | [link](https://finviz.com/news/432995/zedge-reports-first-quarter-fiscal-2027-results) | earnings release not matched |
+| 2026-12-23 | VRAX | annual CEO shareholder letter (date to confirm) | [link](https://finviz.com/news/432176/virax-biolabs-ceo-highlights-2026-progress-and-outlines-2027-commercial-priorities-in-annual-shareholder-letter) | wire item not matched |
