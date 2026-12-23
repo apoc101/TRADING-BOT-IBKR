@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T21:42:16.362608+00:00",
+ "time": "2026-12-23T21:52:19.643459+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 622.8,
+ "l1_rows_per_min": 436.2,
  "watching": {
   "AGLT": [
    "news news #58722",
@@ -49,12 +49,12 @@
   "AOMC": [
    "news mover 10% #59251",
    "crawler watchlist #10",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "ATCX": [
    "news mover 10% #58914",
    "crawler watchlist #13",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "BVC": [
    "news mover 10% #59049",
@@ -66,7 +66,7 @@
   "CLRO": [
    "news sec-8k #58611",
    "crawler watchlist #5",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "CRML": [
    "gap +16% pm $11.1m",
@@ -94,7 +94,7 @@
    "crawler watchlist #22"
   ],
   "EVGO": [
-   "news 13D stake #57268"
+   "news mover 10% #59054"
   ],
   "FABC": [
    "news other news #58561",
@@ -109,8 +109,7 @@
   ],
   "HIHO": [
    "gap +76% pm $79.0m",
-   "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #4"
+   "crawler watchlist #7"
   ],
   "HTCR": [
    "gap +129% pm $74.2m",
@@ -131,7 +130,7 @@
    "gap +38% pm $12.7m",
    "news mover 25% #58900",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "JNJ": [
    "news FDA approval #57502"
@@ -148,7 +147,7 @@
   ],
   "MDXG": [
    "news mover 25% #58903",
-   "scanner TOP_PERC_GAIN #24"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "MDXH": [
    "news news #58771"
@@ -167,7 +166,7 @@
   "NCT": [
    "news mover 10% #59080",
    "crawler watchlist #23",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "NTHI": [
    "news fda #58401",
@@ -189,7 +188,7 @@
   "RETO": [
    "gap +27% pm $17.4m",
    "switcher near close",
-   "scanner HOT_BY_VOLUME #14"
+   "scanner HOT_BY_VOLUME #13"
   ],
   "SKIN": [
    "gap +12% pm $0.0m"
@@ -213,7 +212,7 @@
   "TONT": [
    "news 8-K 1.01 #58294",
    "crawler watchlist #48",
-   "scanner HOT_BY_VOLUME #20"
+   "scanner HOT_BY_VOLUME #19"
   ],
   "TREO": [
    "news mover 10% #59072",
@@ -225,7 +224,8 @@
   "UPC": [
    "gap +12% pm $2.2m",
    "news mover 10% #58909",
-   "crawler watchlist #31"
+   "crawler watchlist #31",
+   "scanner HOT_BY_VOLUME #25"
   ],
   "WLDS": [
    "gap +10% pm $0.0m",
@@ -484,7 +484,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 761,
+  "minutes": 771,
   "missing": 0,
   "gaps": []
  },
@@ -503,19 +503,13 @@
   ]
  },
  "rows": {
-  "l1": 1186885,
-  "trades": 780458,
-  "quotes": 550894,
-  "depth": 2290037,
-  "events": 2114
+  "l1": 1191811,
+  "trades": 782362,
+  "quotes": 551885,
+  "depth": 2297110,
+  "events": 2167
  },
  "errors": [
-  {
-   "t": 1798056691,
-   "code": 2152,
-   "symbol": "NCI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798056947,
    "code": 101,
@@ -569,6 +563,12 @@
    "code": 2152,
    "symbol": "EHGO",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798062351,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
