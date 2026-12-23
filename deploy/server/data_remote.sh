@@ -36,6 +36,11 @@ data_point() {
     return 1
   fi
   _dr_git -C "$c" remote set-url origin "$DATA_URL" || { DATA_PROBLEM="$(basename "$c"): could not change the remote"; return 1; }
+  # The tracking ref still names the OLD remote's tip. Left there, the next sync would see the new remote's tip as a
+  # rewritten history and carry over only unpushed commits, losing whatever reached the old remote after the new
+  # one was seeded. Naming the new remote's tip instead makes the sync an ordinary rebase that replays them all.
+  _dr_git -C "$c" update-ref "refs/remotes/origin/$b" "refs/remotes/data-check/$b" \
+    || { DATA_PROBLEM="$(basename "$c"): moved, but the tracking ref could not be set"; return 1; }
   return 0
 }
 

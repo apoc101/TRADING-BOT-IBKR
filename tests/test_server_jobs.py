@@ -389,3 +389,61 @@ def test_data_remote_helper_moves_a_shallow_checkout_only_when_safe(tmp_path):
     git("push", "-q", "origin", "HEAD:paper-log", cwd=log)
     assert "server" in git("log", "--format=%s", "-1", "paper-log", cwd=data).stdout
     assert helper(f'data_point {log}; data_where {log}') == (0, "data")     # already there: nothing to do
+
+
+def _logsync(script: str) -> str:
+    """The logsync function of a server script, as written."""
+    lines = (SERVER / script).read_text().splitlines()
+    i = next(k for k, ln in enumerate(lines) if ln.startswith("logsync() {"))
+    j = next(k for k in range(i, len(lines)) if lines[k] == "}")
+    return "\n".join(lines[i:j + 1])
+
+
+@pytest.mark.parametrize("script,call", [("sync.sh", "logsync"), ("run_pass.sh", "logsync"),
+                                         ("alpaca_jobs.sh", 'logsync "$LOG"')])
+def test_nothing_is_lost_when_the_old_remote_is_ahead_of_the_seed_at_the_switch(tmp_path, script, call):
+    """The data repository is seeded, then the old remote gets more commits before the server switches. Those commits
+    and the server's own unpushed one must all arrive in the data repository, through each script's real logsync."""
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+           "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null"}
+    git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd, env=env, check=True, capture_output=True, text=True)
+    code = tmp_path / "code.git"
+    git("init", "-q", "--bare", str(code))
+    w = tmp_path / "w"
+    git("clone", "-q", str(code), str(w))
+    (w / "config").mkdir()
+    (w / "config" / "data_repo.txt").write_text("o/data\n")
+    git("add", "-A", cwd=w); git("commit", "-qm", "code", cwd=w); git("push", "-q", "origin", "HEAD:main", cwd=w)
+    git("checkout", "-q", "--orphan", "paper-log", cwd=w)
+    git("rm", "-rqf", ".", cwd=w)
+
+    def old_remote_commit(name):
+        (w / f"{name}.txt").write_text(name); git("add", "-A", cwd=w); git("commit", "-qm", name, cwd=w)
+        git("push", "-q", "origin", "paper-log", cwd=w)
+    for i in range(5):
+        old_remote_commit(f"before{i}")
+    data = tmp_path / "o" / "data.git"
+    data.parent.mkdir()
+    git("init", "-q", "--bare", str(data))
+    git("push", "-q", str(data), "paper-log:paper-log", cwd=w)             # the seed (full history)
+    for i in range(3):
+        old_remote_commit(f"after_seed{i}")                                 # the old remote moves on
+    bot = tmp_path / "bot"
+    git("clone", "-q", "--branch", "main", f"file://{code}", str(bot))
+    log = tmp_path / "paper-log"                                            # shallow, up to date with the OLD remote
+    git("clone", "-q", "--depth", "6", "--branch", "paper-log", "--single-branch", f"file://{code}", str(log))
+    (log / "unpushed.txt").write_text("u"); git("add", "-A", cwd=log); git("commit", "-qm", "unpushed", cwd=log)
+    sh = f'''set -u
+BOT={bot}; LOG={log}; asbot() {{ "$@"; }}
+. {SERVER}/data_remote.sh
+{_logsync(script)}
+cd "$LOG"
+data_point "$LOG" || {{ echo "not moved: $DATA_PROBLEM"; exit 1; }}
+{call} || {{ echo "logsync failed"; exit 1; }}
+git push -q origin HEAD:paper-log
+'''
+    r = subprocess.run(["bash", "-c", sh], env={**env, "DATA_REMOTE_BASE": f"file://{tmp_path}/"},
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    got = git("log", "--format=%s", "paper-log", cwd=data).stdout.split()
+    assert got == ["unpushed", "after_seed2", "after_seed1", "after_seed0"] + [f"before{i}" for i in (4, 3, 2, 1, 0)]
