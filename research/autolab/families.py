@@ -3121,6 +3121,20 @@ def s_results_volume(mkt, tier, m):
     return ev & heavy & tier_mask(mkt, tier)
 
 
+def s_convert_issue(mkt, tier):
+    """An 8-K known by the close that reports a new agreement (item 1.01), a new debt obligation (2.03) and an
+    unregistered sale of equity (3.02) together, with no deal closing or change of control (2.01, 5.01) in it: the
+    usual filing when a privately placed convertible note closes, a few days after pricing. Stock traded 120+
+    sessions: buy the next open (de Jong, Dutordoir, van Genuchten and Verwijmeren 2012, 'Convertible arbitrage
+    price pressure and short-sale constraints': much of the fall around a convertible issue is hedge funds shorting
+    the shares against the notes they bought, selling that says nothing about the company; the test is whether the
+    price comes back once that selling is done)."""
+    ev = filings_8k(mkt, r"^(?=.*1\.01)(?=.*2\.03)(?=.*3\.02)(?!.*2\.01)(?!.*5\.01)")
+    traded = np.zeros_like(ev)
+    traded[120:] = np.isfinite(mkt.c[:-120])
+    return ev & traded & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -4943,6 +4957,17 @@ FAMILIES = [
            "surprise, and from the quiet high-volume day test (any day, no price change). Long-only.",
            1, {"m": [3.0, 5.0], "hold": [20, 40], "stop": [None]},
            s_results_volume, ("m",), added="2026-12-23"),
+    Family("convert_issue_rebound_long", "SEC 8-K store. Web research (de Jong, Dutordoir, van Genuchten and "
+           "Verwijmeren 2012, 'Convertible arbitrage price pressure and short-sale constraints', Financial Analysts "
+           "Journal). Buy the next open after an 8-K that reports a new agreement, a new debt obligation and an "
+           "unregistered equity sale together (items 1.01, 2.03 and 3.02, no deal closing), the usual filing when "
+           "a convertible note placement closes; hold 10 or 20 days. Reason: much of the fall around a convertible "
+           "issue is hedge funds shorting the shares against the notes, and that selling ends once the deal is "
+           "placed; risk: the filing pattern also catches other financings, and the company did just add debt. "
+           "Different from the failed dilution and debt-raise shorts (those shorted single items; this buys the "
+           "three together). Long-only.",
+           1, {"hold": [10, 20], "stop": [None]},
+           s_convert_issue, (), added="2026-12-23"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
