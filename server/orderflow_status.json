@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T10:04:20.964526+00:00",
+ "time": "2026-12-23T10:14:54.004022+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -9,13 +9,13 @@
  "hot": [
   "HTCR",
   "JDZG",
-  "ZBAO"
+  "XRX"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "HTCR": "catalyst",
   "JDZG": "flex",
-  "ZBAO": "nonews"
+  "XRX": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -27,7 +27,7 @@
   "VBIO"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 686.8,
+ "l1_rows_per_min": 671.8,
  "watching": {
   "AIR": [
    "news news #55934"
@@ -244,11 +244,23 @@
    "on": true,
    "slot": "nonews",
    "score": 13.08
+  },
+  {
+   "t": "2026-12-23T10:10:35+00:00",
+   "symbol": "ZBAO",
+   "on": false
+  },
+  {
+   "t": "2026-12-23T10:10:35+00:00",
+   "symbol": "XRX",
+   "on": true,
+   "slot": "nonews",
+   "score": 8.63
   }
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 63,
+  "minutes": 73,
   "missing": 0,
   "gaps": []
  },
@@ -261,25 +273,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "ZBAO": [
+  "XRX": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 51055,
-  "trades": 49280,
-  "quotes": 44612,
-  "depth": 94636,
-  "events": 249
+  "l1": 57782,
+  "trades": 51321,
+  "quotes": 47143,
+  "depth": 99712,
+  "events": 262
  },
  "errors": [
-  {
-   "t": 1798016438,
-   "code": 2152,
-   "symbol": "XRX",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; "
-  },
   {
    "t": 1798016438,
    "code": 2152,
@@ -333,6 +339,12 @@
    "code": 101,
    "symbol": "CRML",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798020637,
+   "code": 2152,
+   "symbol": "XRX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
