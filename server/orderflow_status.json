@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T10:25:26.791426+00:00",
+ "time": "2026-12-23T10:35:59.665866+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -26,14 +26,13 @@
   "VBIO"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 566.8,
+ "l1_rows_per_min": 650.9,
  "watching": {
   "AIR": [
    "news news #55934"
   ],
   "AKAN": [
-   "news sec-6k #56631",
-   "scanner TOP_PERC_LOSE #16"
+   "news sec-6k #56631"
   ],
   "ANTA": [
    "news mover 10% #55637"
@@ -43,10 +42,17 @@
   ],
   "ATCX": [
    "news mover 10% #56014",
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #17"
   ],
   "AXIL": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #17"
+  ],
+  "BVC": [
+   "news mover 10% #55823",
+   "scanner TOP_PERC_GAIN #4"
+  ],
+  "CDT": [
+   "scanner HOT_BY_VOLUME #3"
   ],
   "CGEM": [
    "news insider sell #57087",
@@ -57,34 +63,31 @@
   ],
   "CRML": [
    "news mover 10% #55914",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "CRWD": [
    "news merger-acquisition #55869"
-  ],
-  "ENGN": [
-   "scanner TOP_PERC_GAIN #16"
   ],
   "ERNA": [
    "news 8-K 5.02 #57063"
   ],
   "EZGO": [
-   "news offering #55614"
+   "news volatility pause #55618"
   ],
   "FFM": [
    "news volatility pause #56124",
    "scanner TOP_PERC_LOSE #8"
   ],
   "FLO": [
-   "news other news #55609"
+   "news mover 10% #55640"
   ],
   "HCACU": [
    "news volatility pause #55907",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "HEPS": [
    "news news #57481",
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "HLN": [
    "news fda #56419"
@@ -110,8 +113,7 @@
    "scanner TOP_PERC_LOSE #11"
   ],
   "MDXG": [
-   "news merger-acquisition #57000",
-   "scanner TOP_PERC_GAIN #14"
+   "news merger-acquisition #57000"
   ],
   "MDXH": [
    "news mover 10% #55781"
@@ -124,13 +126,13 @@
   ],
   "NAAS": [
    "news mover 10% #55944",
-   "scanner HOT_BY_VOLUME #6"
+   "scanner HOT_BY_VOLUME #7"
   ],
   "OTLY": [
    "news news #56049"
   ],
   "PAVS": [
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "PLNT": [
    "news news #55747"
@@ -142,7 +144,7 @@
    "core"
   ],
   "REA": [
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "RETO": [
    "switcher near close",
@@ -152,14 +154,14 @@
    "news mover 25% #55622"
   ],
   "SLMT": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "SMTI": [
    "news merger-acquisition #57001"
   ],
   "SMX": [
    "news reverse split #56676",
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "SNOA": [
    "news 8-K 1.01 #56792"
@@ -169,7 +171,7 @@
   ],
   "SVRN": [
    "news news #57518",
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "TOPS": [
    "scanner TOP_PERC_LOSE #6"
@@ -190,17 +192,14 @@
   "VTRS": [
    "news fda #56784"
   ],
-  "WEN": [
-   "news merger-acquisition #55587"
-  ],
   "WYY": [
    "news mover 25% #55623"
   ],
   "XRX": [
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "ZBAO": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "ZJYL": [
    "news sec-6k #56632",
@@ -259,7 +258,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 84,
+  "minutes": 94,
   "missing": 0,
   "gaps": []
  },
@@ -278,19 +277,13 @@
   ]
  },
  "rows": {
-  "l1": 64130,
-  "trades": 53579,
-  "quotes": 50081,
-  "depth": 104617,
-  "events": 273
+  "l1": 71017,
+  "trades": 55718,
+  "quotes": 52760,
+  "depth": 111891,
+  "events": 286
  },
  "errors": [
-  {
-   "t": 1798017318,
-   "code": 200,
-   "symbol": "ECCC",
-   "msg": "No security definition has been found for the request"
-  },
   {
    "t": 1798017319,
    "code": 101,
@@ -341,6 +334,12 @@
   },
   {
    "t": 1798020931,
+   "code": 101,
+   "symbol": "VBIO",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798021831,
    "code": 101,
    "symbol": "VBIO",
    "msg": "Max number of tickers has been reached"
