@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T21:02:01.901866+00:00",
+ "time": "2026-12-23T21:12:05.288885+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -8,13 +8,13 @@
  "streaming": 55,
  "hot": [
   "HTCR",
-  "EHGO",
+  "NCI",
   "ZJYL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
   "HTCR": "catalyst",
-  "EHGO": "flex",
+  "NCI": "flex:halt",
   "ZJYL": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1334.8,
+ "l1_rows_per_min": 974.3,
  "watching": {
   "AGLT": [
    "news news #58722",
@@ -243,13 +243,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-23T09:00:28+00:00",
-   "symbol": "HTCR",
-   "on": true,
-   "slot": "catalyst",
-   "score": 74.52
-  },
   {
    "t": "2026-12-23T09:00:28+00:00",
    "symbol": "JDZG",
@@ -479,11 +472,23 @@
    "on": true,
    "slot": "flex",
    "score": 64.38
+  },
+  {
+   "t": "2026-12-23T21:06:35+00:00",
+   "symbol": "EHGO",
+   "on": false
+  },
+  {
+   "t": "2026-12-23T21:06:35+00:00",
+   "symbol": "NCI",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 11.03
   }
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 721,
+  "minutes": 731,
   "missing": 0,
   "gaps": []
  },
@@ -492,7 +497,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "EHGO": [
+  "NCI": [
    "NASDAQ",
    "IEX"
   ],
@@ -502,19 +507,13 @@
   ]
  },
  "rows": {
-  "l1": 1157794,
-  "trades": 761156,
-  "quotes": 541220,
-  "depth": 2237214,
-  "events": 1828
+  "l1": 1168836,
+  "trades": 771833,
+  "quotes": 546332,
+  "depth": 2259307,
+  "events": 1907
  },
  "errors": [
-  {
-   "t": 1798053345,
-   "code": 101,
-   "symbol": "TOMZ",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798054245,
    "code": 101,
@@ -568,6 +567,12 @@
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798059997,
+   "code": 2152,
+   "symbol": "NCI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
