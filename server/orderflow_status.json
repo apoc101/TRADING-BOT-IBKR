@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T13:52:02.708446+00:00",
+ "time": "2026-12-23T14:02:06.306008+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -22,9 +22,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "MTNB"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 889.1,
+ "l1_rows_per_min": 789.9,
  "watching": {
   "AIIO": [
    "news contract-award #57709",
@@ -41,10 +43,10 @@
    "crawler watchlist #2"
   ],
   "ATCX": [
-   "scanner TOP_PERC_LOSE #22"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "AXIL": [
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "BVC": [
    "scanner HOT_BY_VOLUME #19"
@@ -56,7 +58,7 @@
   "CRML": [
    "gap +16% pm $8.6m",
    "news other news #56446",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "CZFS": [
    "news 8-K 8.01 #57872",
@@ -73,7 +75,7 @@
    "news 8-K 5.02 #57063"
   ],
   "EZGO": [
-   "news volatility pause #56174"
+   "news volatility pause #56189"
   ],
   "FFM": [
    "scanner TOP_PERC_LOSE #4"
@@ -82,7 +84,7 @@
    "scanner TOP_PERC_LOSE #9"
   ],
   "HCACU": [
-   "news volatility pause #56183"
+   "news volatility pause #56352"
   ],
   "HEPS": [
    "news news #57481"
@@ -122,10 +124,10 @@
   ],
   "LONA": [
    "news 8-K 1.01 #58462",
-   "crawler watchlist #17"
+   "crawler watchlist #18"
   ],
   "MASK": [
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "MDXG": [
    "news merger-acquisition #57000"
@@ -144,17 +146,17 @@
   ],
   "NUAI": [
    "news 8-K 8.01 #58454",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "NXTT": [
    "gap +12% pm $0.0m",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "OTLY": [
    "news sec-6k #56547"
   ],
   "PLSM": [
-   "scanner HOT_BY_VOLUME #9"
+   "scanner HOT_BY_VOLUME #10"
   ],
   "PULM": [
    "news merger-acquisition #57858",
@@ -166,18 +168,18 @@
   "RETO": [
    "gap +31% pm $16.7m",
    "switcher near close",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "SKIN": [
    "gap +12% pm $0.0m",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "SMTI": [
    "news merger-acquisition #57001"
   ],
   "SMX": [
    "news reverse split #56676",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "SNOA": [
    "news 8-K 1.01 #56792"
@@ -337,7 +339,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 291,
+  "minutes": 301,
   "missing": 0,
   "gaps": []
  },
@@ -356,19 +358,13 @@
   ]
  },
  "rows": {
-  "l1": 216741,
-  "trades": 269015,
-  "quotes": 269514,
-  "depth": 618885,
-  "events": 774
+  "l1": 224592,
+  "trades": 271394,
+  "quotes": 271886,
+  "depth": 628681,
+  "events": 788
  },
  "errors": [
-  {
-   "t": 1798026333,
-   "code": 101,
-   "symbol": "VBIO",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798027234,
    "code": 101,
@@ -422,6 +418,12 @@
    "code": 2152,
    "symbol": "PLSM",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798034446,
+   "code": 101,
+   "symbol": "MTNB",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
