@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T10:14:54.004022+00:00",
+ "time": "2026-12-23T10:25:26.791426+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -23,48 +23,47 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "CRML",
   "VBIO"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 671.8,
+ "l1_rows_per_min": 566.8,
  "watching": {
   "AIR": [
    "news news #55934"
   ],
+  "AKAN": [
+   "news sec-6k #56631",
+   "scanner TOP_PERC_LOSE #16"
+  ],
   "ANTA": [
-   "news mover 10% #55637",
-   "scanner TOP_PERC_GAIN #23"
+   "news mover 10% #55637"
   ],
   "APTV": [
    "news news #56110"
   ],
   "ATCX": [
    "news mover 10% #56014",
-   "scanner HOT_BY_VOLUME #14"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "AXIL": [
    "scanner TOP_PERC_LOSE #15"
   ],
-  "CB": [
-   "news merger-acquisition #55379"
-  ],
   "CGEM": [
-   "news news #55444",
+   "news insider sell #57087",
    "switcher new_low_capitulation_long buy"
-  ],
-  "CLNN": [
-   "news news #55529"
   ],
   "CMT": [
    "news sec-8k #55794"
+  ],
+  "CRML": [
+   "news mover 10% #55914",
+   "scanner TOP_PERC_GAIN #17"
   ],
   "CRWD": [
    "news merger-acquisition #55869"
   ],
   "ENGN": [
-   "news news #55472",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "ERNA": [
    "news 8-K 5.02 #57063"
@@ -74,7 +73,7 @@
   ],
   "FFM": [
    "news volatility pause #56124",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "FLO": [
    "news other news #55609"
@@ -102,7 +101,7 @@
   ],
   "JDZG": [
    "news mover 25% #55625",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "JNJ": [
    "news FDA approval #57502"
@@ -111,7 +110,8 @@
    "scanner TOP_PERC_LOSE #11"
   ],
   "MDXG": [
-   "news merger-acquisition #57000"
+   "news merger-acquisition #57000",
+   "scanner TOP_PERC_GAIN #14"
   ],
   "MDXH": [
    "news mover 10% #55781"
@@ -130,7 +130,7 @@
    "news news #56049"
   ],
   "PAVS": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "PLNT": [
    "news news #55747"
@@ -146,10 +146,10 @@
   ],
   "RETO": [
    "switcher near close",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner HOT_BY_VOLUME #2"
   ],
   "SIF": [
-   "news news #55458"
+   "news mover 25% #55622"
   ],
   "SLMT": [
    "scanner TOP_PERC_GAIN #7"
@@ -159,7 +159,7 @@
   ],
   "SMX": [
    "news reverse split #56676",
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "SNOA": [
    "news 8-K 1.01 #56792"
@@ -172,7 +172,7 @@
    "scanner TOP_PERC_LOSE #17"
   ],
   "TOPS": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "UBER": [
    "news news #56397"
@@ -194,11 +194,10 @@
    "news merger-acquisition #55587"
   ],
   "WYY": [
-   "news mover 25% #55623",
-   "scanner TOP_PERC_LOSE #19"
+   "news mover 25% #55623"
   ],
   "XRX": [
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "ZBAO": [
    "scanner TOP_PERC_GAIN #10"
@@ -260,7 +259,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 73,
+  "minutes": 84,
   "missing": 0,
   "gaps": []
  },
@@ -279,19 +278,13 @@
   ]
  },
  "rows": {
-  "l1": 57782,
-  "trades": 51321,
-  "quotes": 47143,
-  "depth": 99712,
-  "events": 262
+  "l1": 64130,
+  "trades": 53579,
+  "quotes": 50081,
+  "depth": 104617,
+  "events": 273
  },
  "errors": [
-  {
-   "t": 1798016438,
-   "code": 2152,
-   "symbol": "JDZG",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NY"
-  },
   {
    "t": 1798017318,
    "code": 200,
@@ -345,6 +338,12 @@
    "code": 2152,
    "symbol": "XRX",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798020931,
+   "code": 101,
+   "symbol": "VBIO",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
