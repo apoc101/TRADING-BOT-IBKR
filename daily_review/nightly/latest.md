@@ -239,3 +239,9 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- No near-miss signals fired and none closed. A quiet up day (SPY +0.8%).
+- WOLF (gap_hold_long) is down to -10.3%, which is at its 10% stop, as MBX was. The two gap-and-holds that came with share-sale filings (MBX's offering, WOLF's 8-K 3.02) have both stopped out, while JBL's earnings gap is +3.7%. That's two cases only, but they match the offering-fade pattern in the weekly studies.
+- RETO (reverse_split_short) is +13.2% and VVVV (foreign_ipo_short) +8.4%. MEI is still -38.7%.
+- Fix tonight: the first run marked every row "provisional" (an empty-field bug in last night's change). It's now limited to new signals that carry the research loop's flag, and the report was re-run.
