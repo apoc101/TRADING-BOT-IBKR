@@ -699,3 +699,17 @@ def test_recorder_reserves_liquid_places_and_keeps_them_off_hot_slots(tmp_path, 
     assert names == {"NVDA", "PLTR"} and label == "pre-liquid"          # no session start here, so no label event
     f = pool.stamp(pd.DataFrame({"symbol": ["NVDA", "SCN"], "bar": [1, 1]}), tmp_path / rec.day)
     assert list(f["liquid_inplay"]) == [True, False] and set(f["wl_sel"]) == {"pre-liquid"}
+
+
+def test_switcher_picks_follow_the_data_repo_setting(tmp_path, monkeypatch):
+    from tradebot.orderflow import watchlist as wl
+    (tmp_path / "config").mkdir()
+    assert wl.data_repo(tmp_path) == wl.CODE_REPO                         # no file
+    (tmp_path / "config" / "data_repo.txt").write_text("# only a comment\n")
+    assert wl.data_repo(tmp_path) == wl.CODE_REPO                         # empty setting: as before
+    (tmp_path / "config" / "data_repo.txt").write_text("# where the data lives\nowner/data\n")
+    assert wl.data_repo(tmp_path) == "owner/data"
+    seen = []
+    monkeypatch.setattr(wl, "data_repo", lambda root=None: "owner/data")
+    monkeypatch.setattr(wl.requests, "get", lambda url, **k: seen.append(url) or type("R", (), {"status_code": 404})())
+    assert wl.read_switcher(None, token="t") is None and "/repos/owner/data/contents/" in seen[0]

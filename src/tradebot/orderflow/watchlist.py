@@ -333,10 +333,29 @@ def pick_strata(scores: dict[str, float], current: dict[str, float], slot_of: di
 
 # --- fetching ------------------------------------------------------------------------------------------------
 
+CODE_REPO = "apoc101/trading-bot-ibkr"
+
+
+def data_repo(root: Path | None = None) -> str:
+    """owner/name of the repository holding branch paper-log: the one line in config/data_repo.txt (comments
+    ignored), or the code repository while that file is empty. Same rule as deploy/server/data_remote.sh."""
+    p = (root or Path(__file__).resolve().parents[3]) / "config" / "data_repo.txt"
+    try:
+        for ln in p.read_text().splitlines():
+            ln = ln.strip()
+            if ln and not ln.startswith("#") and "/" in ln:
+                return ln
+    except OSError:
+        pass
+    return CODE_REPO
+
+
 def read_switcher(paper_log: str | None = None, token: str | None = None,
-                  repo: str = "apoc101/trading-bot-ibkr", timeout: float = 20) -> dict | None:
-    """The switcher's candidates: a local paper-log checkout if given, else GitHub's contents API (read token)."""
+                  repo: str | None = None, timeout: float = 20) -> dict | None:
+    """The switcher's candidates: a local paper-log checkout if given (always the case on the server), else
+    GitHub's contents API with a read token for the data repository. No token for it means no picks, quietly."""
     rel = "shadow/switch_candidates.json"
+    repo = repo or data_repo()
     if paper_log and (Path(paper_log) / rel).exists():
         try:
             return json.loads((Path(paper_log) / rel).read_text())
