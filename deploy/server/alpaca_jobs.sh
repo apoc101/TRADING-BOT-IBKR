@@ -74,8 +74,15 @@ ensure_log() {   # a paper-log checkout of our own
 }
 logsync() {   # explicit refspec (plain "git pull --rebase" can fail here); both the workflows and this script rewrite
               # dashboard/data.json, so a rebase that stops on that one file keeps ours ("theirs" during a rebase)
-  git -C "$1" fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" || return 1
-  git -C "$1" rebase -q origin/paper-log >/dev/null 2>&1 && return 0
+  # a rewritten history on GitHub: carry over only the commits not pushed yet (same as sync.sh)
+  local ref=refs/remotes/origin/paper-log old
+  old=$(git -C "$1" rev-parse -q --verify $ref)
+  git -C "$1" fetch -q origin "+refs/heads/paper-log:$ref" || return 1
+  if [ -n "$old" ] && ! git -C "$1" merge-base --is-ancestor "$old" $ref; then
+    git -C "$1" rebase -q --onto $ref "$old" >/dev/null 2>&1 && return 0
+  else
+    git -C "$1" rebase -q $ref >/dev/null 2>&1 && return 0
+  fi
   if git -C "$1" checkout --theirs dashboard/data.json 2>/dev/null && git -C "$1" add dashboard/data.json \
      && GIT_EDITOR=true git -C "$1" rebase --continue >/dev/null 2>&1; then
     return 0

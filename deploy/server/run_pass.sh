@@ -6,8 +6,15 @@ LOG=/srv/tradebot/paper-log
 # the server never edits code: always match GitHub main exactly
 cd "$BOT" && { git fetch -q origin main && git reset -q --hard origin/main; } || echo "code update failed; using the current checkout"
 logsync() {   # explicit refspec: "git pull --rebase origin paper-log" can fail with "Cannot rebase onto multiple branches"
-  git fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" && git rebase -q origin/paper-log \
-    || { git rebase --abort 2>/dev/null || true; return 1; }
+  # a rewritten history on GitHub: carry over only the commits not pushed yet (same as sync.sh)
+  local ref=refs/remotes/origin/paper-log old
+  old=$(git rev-parse -q --verify $ref || true)
+  git fetch -q origin "+refs/heads/paper-log:$ref" || return 1
+  if [ -n "$old" ] && ! git merge-base --is-ancestor "$old" $ref; then
+    git rebase -q --onto $ref "$old" && return 0
+    git rebase --abort 2>/dev/null || true; git update-ref $ref "$old"; return 1
+  fi
+  git rebase -q $ref || { git rebase --abort 2>/dev/null || true; return 1; }
 }
 # one lock around paper-log git work on this server (shared with sync.sh and alpaca_jobs.sh, docs/server-jobs.md)
 L=/srv/tradebot/state/paperlog.lock

@@ -27,7 +27,7 @@ import requests
 
 START = "2016-01-01"
 CACHE = Path(os.environ.get("AUTOLAB_CACHE", Path.home() / ".cache" / "autolab"))
-EXCLUDE = {"TJX"}  # James works at TJX: never trade it, never test it.
+EXCLUDE = {"TJX"}  # standing exclusion: never trade it, never test it.
 # Spin-off / reused-ticker artefacts in Alpaca adjusted bars (see price-data notes).
 BAD_DAYS = {("UA", "2016-04-08"), ("WRK", "2016-05-16"), ("EVHC", "2016-12-02"),
             ("TGNA", "2017-06-01"), ("EQT", "2018-11-13"), ("ARNC", "2020-04-01"),
