@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23T18:59:12.221749+00:00",
+ "time": "2026-12-23T19:09:45.462429+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1846.3,
+ "l1_rows_per_min": 1842.7,
  "watching": {
   "AGLT": [
    "news news #58722",
@@ -41,7 +41,7 @@
   "ALOY": [
    "gap +13% pm $0.9m",
    "news mover 10% #58912",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "ANGH": [
    "news earnings #58295",
@@ -55,7 +55,7 @@
   "ATCX": [
    "news mover 10% #58914",
    "crawler watchlist #11",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "BVC": [
    "news mover 10% #59049",
@@ -68,12 +68,12 @@
   "CLRO": [
    "news sec-8k #58611",
    "crawler watchlist #5",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "CRML": [
    "gap +16% pm $11.1m",
    "news mover 10% #58915",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "CZFS": [
    "news 8-K 8.01 #57872",
@@ -111,7 +111,8 @@
   ],
   "HIHO": [
    "gap +76% pm $79.0m",
-   "crawler watchlist #7"
+   "crawler watchlist #7",
+   "scanner TOP_PERC_GAIN #4"
   ],
   "HTCR": [
    "gap +129% pm $74.2m",
@@ -120,8 +121,7 @@
    "scanner HOT_BY_VOLUME #1"
   ],
   "HUBG": [
-   "news news #58667",
-   "scanner TOP_PERC_LOSE #24"
+   "news news #58667"
   ],
   "ITOC": [
    "news 13D stake #57737",
@@ -134,7 +134,7 @@
    "gap +38% pm $12.7m",
    "news mover 25% #58900",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "JNJ": [
    "news FDA approval #57502"
@@ -150,11 +150,12 @@
    "news 8-K 1.01 #58462"
   ],
   "MDXG": [
-   "news merger-acquisition #57000"
+   "news merger-acquisition #57000",
+   "scanner TOP_PERC_GAIN #18"
   ],
   "MDXH": [
    "news news #58771",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "MNOV": [
    "news clinical-trial #57708"
@@ -166,12 +167,12 @@
   "NCI": [
    "news volatility pause #59001",
    "crawler watchlist #18",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "NCT": [
    "news mover 10% #59080",
    "crawler watchlist #17",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "NTHI": [
    "news fda #58401",
@@ -195,7 +196,7 @@
    "gap +27% pm $17.4m",
    "crawler watchlist #50",
    "switcher near close",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner HOT_BY_VOLUME #8"
   ],
   "SKIN": [
    "gap +12% pm $0.0m"
@@ -204,8 +205,8 @@
    "news merger-acquisition #57001"
   ],
   "SMX": [
-   "news other news #56963",
-   "scanner TOP_PERC_LOSE #5"
+   "news other news #57684",
+   "scanner TOP_PERC_LOSE #6"
   ],
   "SNOA": [
    "news news #58769"
@@ -227,23 +228,24 @@
   "UBER": [
    "news news #57794"
   ],
-  "UP": [
-   "news mover 10% #59136",
-   "scanner TOP_PERC_GAIN #20"
-  ],
   "UPC": [
    "gap +12% pm $2.2m",
    "news mover 10% #58909",
    "crawler watchlist #23",
-   "scanner HOT_BY_VOLUME #13"
+   "scanner HOT_BY_VOLUME #14"
   ],
   "WLDS": [
    "gap +10% pm $0.0m",
    "news mover 10% #58923",
    "crawler watchlist #25"
   ],
+  "XRTX": [
+   "news mover 25% #59444",
+   "crawler watchlist #13",
+   "scanner TOP_PERC_GAIN #19"
+  ],
   "ZJYL": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #17"
   ]
  },
  "hot_log": [
@@ -463,7 +465,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 598,
+  "minutes": 608,
   "missing": 0,
   "gaps": []
  },
@@ -482,19 +484,13 @@
   ]
  },
  "rows": {
-  "l1": 915289,
-  "trades": 675943,
-  "quotes": 483698,
-  "depth": 1862424,
-  "events": 1650
+  "l1": 934327,
+  "trades": 682500,
+  "quotes": 487877,
+  "depth": 1891842,
+  "events": 1708
  },
  "errors": [
-  {
-   "t": 1798045242,
-   "code": 101,
-   "symbol": "TOMZ",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798046142,
    "code": 101,
@@ -545,6 +541,12 @@
   },
   {
    "t": 1798051544,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798052445,
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
