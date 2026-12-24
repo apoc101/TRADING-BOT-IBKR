@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T23:24:07.145640+00:00",
+ "time": "2026-12-24T23:34:17.339679+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -21,11 +21,11 @@
   "META",
   "AVGO",
   "AMZN",
+  "MSTR",
   "INTC",
   "CRWV",
   "NFLX",
   "HOOD",
-  "MSTR",
   "BA",
   "CAT",
   "CRCL",
@@ -40,7 +40,7 @@
   "SGLY": "flex"
  },
  "no_data": [],
- "last_tick_age_s": 60,
+ "last_tick_age_s": 107,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -49,7 +49,7 @@
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 11.9,
+ "l1_rows_per_min": 0.0,
  "watching": {
   "AAPL": [
    "liquid scanner MOST_ACTIVE_USD"
@@ -518,8 +518,8 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 863,
-  "missing": 11,
+  "minutes": 873,
+  "missing": 18,
   "gaps": [
    {
     "from": "17:16",
@@ -555,6 +555,26 @@
     "from": "18:18",
     "to": "18:23",
     "minutes": 5
+   },
+   {
+    "from": "18:24",
+    "to": "18:26",
+    "minutes": 2
+   },
+   {
+    "from": "18:27",
+    "to": "18:29",
+    "minutes": 2
+   },
+   {
+    "from": "18:30",
+    "to": "18:32",
+    "minutes": 2
+   },
+   {
+    "from": "18:33",
+    "to": "18:34",
+    "minutes": 1
    }
   ]
  },
@@ -573,25 +593,13 @@
   ]
  },
  "rows": {
-  "l1": 1730754,
+  "l1": 1730758,
   "trades": 588041,
   "quotes": 394848,
   "depth": 1648826,
-  "events": 1792
+  "events": 1801
  },
  "errors": [
-  {
-   "t": 1798150562,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798150562,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798150604,
    "code": 2152,
@@ -639,6 +647,18 @@
    "code": 2152,
    "symbol": "SGLY",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798155063,
+   "code": 101,
+   "symbol": "TVGN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798155063,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
