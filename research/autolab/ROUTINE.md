@@ -250,5 +250,11 @@ James made the bot repo public that evening and jobs have started again since ab
   Say what changed in the code; results go to the ledger, the reports and project memory.
 - The ledger, reports and the three data branches are moving to a private data repo (setting: config/data_repo.txt,
   helper src/tradebot/data/datarepo.py). Until that switch is confirmed, write to the bot repo as before.
+- Research code never names a remote or a repository: read and write the data branches through
+  `research/autolab/datasrc.py` (fetch, show, ls, api_raw, api_ls, remote). At the start of a round in a fresh clone
+  run `python research/autolab/datasrc.py` to pull ledger/ and reports/ from the results branch (run.py does it by
+  itself when the ledger is missing). Both folders are in .gitignore: results travel with push_data.py only. For
+  the by-hand reads of paper-log in this file, use `datasrc.api_raw("paper-log", path)` or the repo named by
+  `datasrc.repo_name()` in a gh api path.
 - Signals built on stale short-volume data are marked provisional in the signals file; say so in the daily
   summary rather than work around it.

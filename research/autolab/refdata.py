@@ -21,7 +21,6 @@ import gzip
 import io
 import json
 import os
-import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -47,19 +46,19 @@ ALIASES = {
 
 
 def _rd_file(path: str) -> bytes:
-    """A file from origin/research-data, cached on disk (refetched when older than a day)."""
+    """A file from the research-data branch, cached on disk (refetched when older than a day)."""
     dest = CACHE / "research-data" / path
     if dest.exists() and (pd.Timestamp.now().timestamp() - dest.stat().st_mtime) < 86400:
         return dest.read_bytes()
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=300)
-    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/research-data:{path}"], capture_output=True, timeout=300)
-    if r.returncode != 0:
+    import datasrc
+    raw = datasrc.show("research-data", path)
+    if raw is None:
         if dest.exists():
             return dest.read_bytes()
         raise FileNotFoundError(f"research-data:{path} not found (run the backfill workflow with parts facts,sic,sp500)")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(r.stdout)
-    return r.stdout
+    dest.write_bytes(raw)
+    return raw
 
 
 def _memo(mkt, key, fn):
@@ -209,10 +208,8 @@ def threshold_list(mkt) -> np.ndarray:
 def ftd_table() -> pd.DataFrame:
     """SEC fails-to-deliver rows of 10,000+ shares (research-data fails/ftd_<year>.csv.gz): settle_date, symbol, fails,
     price, known (a cautious first usable date; the SEC posts each half month two to five weeks late)."""
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=300)
-    ls = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", "origin/research-data", "fails/"],
-                        capture_output=True, text=True, timeout=300).stdout.split()
-    files = sorted(f for f in ls if f.startswith("fails/ftd_"))
+    import datasrc
+    files = sorted(f"fails/{f}" for f in datasrc.ls("research-data", "fails") if f.startswith("ftd_"))
     if not files:
         raise FileNotFoundError("research-data:fails/ftd_<year>.csv.gz not found (run the backfill workflow with parts ftd,threshold)")
     return pd.concat([pd.read_csv(io.BytesIO(_rd_file(f)), compression="gzip") for f in files], ignore_index=True)
