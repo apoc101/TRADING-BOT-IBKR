@@ -1,0 +1,103 @@
+{
+ "what": "Formal test of the pre-stated trade-only order-flow rules (T001, T005, T006, T009, T013) on the recorder's tick backfill, gap picks before the locked holdout, run once the pool reached 300 name-days. Rules, costs and code unchanged from tape/granular_session.py part A (17 Dec early test on 121 name-days). Bar per version: 100+ trades, net +0.5% a trade, t by day 2+.",
+ "results": {
+  "T001_fast_tape_short_5": {
+   "trades": 357,
+   "net_pct": -0.912,
+   "win": 0.35,
+   "t_by_day": -2.23,
+   "days": 98,
+   "days_pos": 28,
+   "gross_pct": 0.091,
+   "median_spread_bps": 53.9,
+   "pass": false
+  },
+  "T001_fast_tape_short_15": {
+   "trades": 241,
+   "net_pct": -0.632,
+   "win": 0.448,
+   "t_by_day": -0.64,
+   "days": 98,
+   "days_pos": 41,
+   "gross_pct": 0.398,
+   "median_spread_bps": 53.9,
+   "pass": false
+  },
+  "T006_block_fade_short_15": {
+   "trades": 401,
+   "net_pct": -0.871,
+   "win": 0.382,
+   "t_by_day": -1.54,
+   "days": 101,
+   "days_pos": 46,
+   "gross_pct": 0.215,
+   "median_spread_bps": 56.6,
+   "pass": false
+  },
+  "T009_small_prints_long_15": {
+   "trades": 477,
+   "net_pct": -1.424,
+   "win": 0.398,
+   "t_by_day": -3.6,
+   "days": 101,
+   "days_pos": 32,
+   "gross_pct": -0.399,
+   "median_spread_bps": 49.3,
+   "pass": false
+  },
+  "T013_gap_ofi_fade_short_5": {
+   "trades": 792,
+   "net_pct": -0.963,
+   "win": 0.361,
+   "t_by_day": -4.13,
+   "days": 101,
+   "days_pos": 25,
+   "gross_pct": 0.074,
+   "median_spread_bps": 55.0,
+   "pass": false
+  },
+  "T013_gap_ofi_fade_long_5": {
+   "trades": 704,
+   "net_pct": -1.048,
+   "win": 0.368,
+   "t_by_day": -4.74,
+   "days": 101,
+   "days_pos": 25,
+   "gross_pct": -0.041,
+   "median_spread_bps": 54.2,
+   "pass": false
+  },
+  "T005_open_hour_ofi_reversal_short_15": {
+   "trades": 433,
+   "net_pct": -0.574,
+   "win": 0.427,
+   "t_by_day": -1.59,
+   "days": 101,
+   "days_pos": 37,
+   "gross_pct": 0.48,
+   "median_spread_bps": 55.0,
+   "pass": false
+  },
+  "T005_open_hour_ofi_reversal_long_15": {
+   "trades": 404,
+   "net_pct": -1.358,
+   "win": 0.389,
+   "t_by_day": -3.38,
+   "days": 101,
+   "days_pos": 35,
+   "gross_pct": -0.303,
+   "median_spread_bps": 54.2,
+   "pass": false
+  },
+  "_data": {
+   "name_days": 307,
+   "dates": [
+    "2025-01-02",
+    "2025-05-30"
+   ],
+   "bars": 15996
+  }
+ },
+ "trials": 8,
+ "run_at": "2026-12-24T10:10+00:00"
+}
