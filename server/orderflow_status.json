@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T22:53:23.094313+00:00",
+ "time": "2026-12-24T23:03:27.387794+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -40,7 +40,7 @@
   "SGLY": "flex"
  },
  "no_data": [],
- "last_tick_age_s": 0,
+ "last_tick_age_s": 85,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -49,7 +49,7 @@
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 93.2,
+ "l1_rows_per_min": 1.0,
  "watching": {
   "AAPL": [
    "liquid scanner MOST_ACTIVE_USD"
@@ -261,8 +261,8 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "SPCX": [
-   "news insider sell #60536",
-   "liquid news insider sell, scanner MOST_ACTIVE_USD"
+   "news news #60951",
+   "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "SPWR": [
    "news mover 10% #61889",
@@ -482,8 +482,8 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 832,
-  "missing": 3,
+  "minutes": 842,
+  "missing": 4,
   "gaps": [
    {
     "from": "17:16",
@@ -498,6 +498,11 @@
    {
     "from": "17:22",
     "to": "17:23",
+    "minutes": 1
+   },
+   {
+    "from": "17:59",
+    "to": "18:00",
     "minutes": 1
    }
   ]
@@ -517,25 +522,13 @@
   ]
  },
  "rows": {
-  "l1": 1730565,
+  "l1": 1730616,
   "trades": 588041,
   "quotes": 394848,
   "depth": 1648826,
-  "events": 1630
+  "events": 1638
  },
  "errors": [
-  {
-   "t": 1798146961,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798146961,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798148762,
    "code": 101,
@@ -580,6 +573,18 @@
   },
   {
    "t": 1798152362,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798153263,
+   "code": 101,
+   "symbol": "TVGN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798153263,
    "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
