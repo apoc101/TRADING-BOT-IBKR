@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T23:13:32.203892+00:00",
+ "time": "2026-12-24T23:24:07.145640+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -25,12 +25,12 @@
   "CRWV",
   "NFLX",
   "HOOD",
+  "MSTR",
   "BA",
   "CAT",
   "CRCL",
   "CRM",
   "CRWD",
-  "CVNA",
   "AAPL"
  ],
  "liquid_universe": 841,
@@ -40,7 +40,7 @@
   "SGLY": "flex"
  },
  "no_data": [],
- "last_tick_age_s": 71,
+ "last_tick_age_s": 60,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -49,7 +49,7 @@
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1.0,
+ "l1_rows_per_min": 11.9,
  "watching": {
   "AAPL": [
    "liquid scanner MOST_ACTIVE_USD"
@@ -123,10 +123,6 @@
   "CSR": [
    "news merger-acquisition #62122",
    "crawler watchlist #14"
-  ],
-  "CVNA": [
-   "news news #60551",
-   "liquid news news"
   ],
   "EHGO": [
    "gap +37% pm $54.4m",
@@ -208,6 +204,10 @@
    "news news #60945",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
+  "MSTR": [
+   "news news #62319",
+   "liquid news news, scanner TOP_PERC_GAIN"
+  ],
   "MU": [
    "news news #60935",
    "liquid news news, scanner MOST_ACTIVE_USD"
@@ -226,7 +226,7 @@
    "scanner TOP_PERC_GAIN #5"
   ],
   "NVDA": [
-   "news news #60540",
+   "news news #60944",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "OAKH": [
@@ -478,12 +478,48 @@
    "on": true,
    "slot": "catalyst",
    "score": 25.36
+  },
+  {
+   "t": "2026-12-24T23:23:01+00:00",
+   "symbol": "FLD",
+   "on": false
+  },
+  {
+   "t": "2026-12-24T23:23:01+00:00",
+   "symbol": "REBN",
+   "on": false
+  },
+  {
+   "t": "2026-12-24T23:23:01+00:00",
+   "symbol": "SGLY",
+   "on": false
+  },
+  {
+   "t": "2026-12-24T23:23:04+00:00",
+   "symbol": "FLD",
+   "on": true,
+   "slot": "catalyst",
+   "score": 0.0
+  },
+  {
+   "t": "2026-12-24T23:23:04+00:00",
+   "symbol": "REBN",
+   "on": true,
+   "slot": "nonews",
+   "score": 0.0
+  },
+  {
+   "t": "2026-12-24T23:23:04+00:00",
+   "symbol": "SGLY",
+   "on": true,
+   "slot": "flex",
+   "score": 0.0
   }
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 852,
-  "missing": 5,
+  "minutes": 863,
+  "missing": 11,
   "gaps": [
    {
     "from": "17:16",
@@ -509,6 +545,16 @@
     "from": "18:08",
     "to": "18:09",
     "minutes": 1
+   },
+   {
+    "from": "18:14",
+    "to": "18:15",
+    "minutes": 1
+   },
+   {
+    "from": "18:18",
+    "to": "18:23",
+    "minutes": 5
    }
   ]
  },
@@ -527,31 +573,13 @@
   ]
  },
  "rows": {
-  "l1": 1730644,
+  "l1": 1730754,
   "trades": 588041,
   "quotes": 394848,
   "depth": 1648826,
-  "events": 1666
+  "events": 1792
  },
  "errors": [
-  {
-   "t": 1798148762,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798148762,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798149702,
-   "code": 2152,
-   "symbol": "REBN",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798150562,
    "code": 101,
@@ -593,6 +621,24 @@
    "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798154586,
+   "code": 2152,
+   "symbol": "FLD",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798154586,
+   "code": 2152,
+   "symbol": "REBN",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798154586,
+   "code": 2152,
+   "symbol": "SGLY",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
