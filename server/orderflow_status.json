@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T12:52:56.937828+00:00",
+ "time": "2026-12-24T13:03:29.914759+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -14,8 +14,8 @@
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
  "liquid": [
-  "ANT",
   "HOOD",
+  "ANT",
   "NVDA",
   "TSLA",
   "MU",
@@ -24,14 +24,14 @@
   "META",
   "INTC",
   "AVGO",
-  "CRCL",
   "AMZN",
-  "MSFT",
+  "CRCL",
   "COIN",
+  "MSFT",
   "CRWV",
+  "NET",
   "AAPL",
-  "COHR",
-  "NET"
+  "DNTH"
  ],
  "liquid_universe": 841,
  "hot_slots": {
@@ -49,7 +49,7 @@
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 676.1,
+ "l1_rows_per_min": 1363.3,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -84,9 +84,6 @@
    "news news #60447",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
-  "APLD": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "ASAN": [
    "news insider sell #60186",
    "switcher tax_loss_rebound_long buy"
@@ -105,7 +102,7 @@
   ],
   "BDRX": [
    "news shelf/registration #59781",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "BETA": [
    "news insider sell #59771",
@@ -117,11 +114,7 @@
   ],
   "CMRC": [
    "news merger-acquisition #60121",
-   "scanner TOP_PERC_GAIN #5"
-  ],
-  "COHR": [
-   "news news #59900",
-   "liquid news news, scanner MOST_ACTIVE_USD"
+   "scanner HOT_BY_VOLUME #5"
   ],
   "COIN": [
    "news news #59490",
@@ -145,12 +138,16 @@
    "news news #60326",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
+  "DNTH": [
+   "news insider sell #60534",
+   "liquid news insider sell, scanner TOP_PERC_LOSE"
+  ],
   "EHGO": [
    "scanner TOP_PERC_GAIN #3"
   ],
   "EZGO": [
    "news offering #59378",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "FICO": [
    "news news #61303",
@@ -165,7 +162,7 @@
    "liquid news 8-K 5.02, scanner TOP_PERC_GAIN"
   ],
   "HTCR": [
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "HUBG": [
    "switcher new_low_capitulation_long buy"
@@ -184,6 +181,10 @@
   ],
   "IWM": [
    "core"
+  ],
+  "JUNS": [
+   "news 8-K 1.01 #60238",
+   "scanner TOP_PERC_GAIN #5"
   ],
   "KLAR": [
    "news news #60768",
@@ -250,15 +251,15 @@
   "USAR": [
    "news mover 25% #59442",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "WYFI": [
    "news 13D stake #59634",
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "XAIR": [
    "news 8-K 1.01 #60136",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "XIFR": [
    "news merger-acquisition #61287",
@@ -326,7 +327,7 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 231,
+  "minutes": 242,
   "missing": 0,
   "gaps": []
  },
@@ -345,25 +346,13 @@
   ]
  },
  "rows": {
-  "l1": 181138,
-  "trades": 131110,
-  "quotes": 100452,
-  "depth": 356381,
-  "events": 424
+  "l1": 190809,
+  "trades": 134175,
+  "quotes": 102838,
+  "depth": 364547,
+  "events": 438
  },
  "errors": [
-  {
-   "t": 1798110940,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798111841,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798111841,
    "code": 101,
@@ -411,6 +400,18 @@
    "code": 2152,
    "symbol": "XIFR",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798117243,
+   "code": 101,
+   "symbol": "TVGN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798117243,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
