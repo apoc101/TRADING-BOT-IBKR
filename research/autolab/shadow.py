@@ -66,6 +66,8 @@ def _collect_signals(mkt, fam, tier, p, rule, meta=None):
                                 "signal_date": str(mkt.dates[t].date()), "price": _f(mkt.rc[t, int(r.ni)]),
                                 "status": status, "net": _f(r.net), "days": int(r.days),
                                 "entry_date": str(pd.Timestamp(r.entry_date).date()), "params": p, **meta})
+            if rule.side < 0:
+                SIGNAL_ROWS[-1]["borrowable_at_entry"] = _borrowable_at_entry(str(r.sym), r.entry_date)
     except Exception as e:                                    # never let the signals file break the forward log
         print("signals file: skipped", fam.name, tier, e)
 
@@ -98,6 +100,45 @@ def _borrow_now(sym):
             print("signals file: borrow lookup skipped:", e)
             _BORROW["t"] = {}
     return _BORROW["t"].get(sym, (None, None, None))
+
+
+FULL_LIST = 5000        # a day counts as "IBKR's list was saved" only with at least this many stocks on it
+
+
+def _borrowable_at_entry(sym, day):
+    """Could this short have been opened at IBKR on its entry day? True or False for a day IBKR's full shortable
+    list was saved (7 Dec 2026 on; the ~09:35 New York snapshot where one was taken, else the night file), None for
+    any other day. False = the stock was missing from the list or showed no shares. Such a trade stays in the log
+    but is counted apart, because nobody could have made it: the day after a share consolidation the new shares are
+    often not on the list yet."""
+    if "days" not in _BORROW:
+        _BORROW["days"] = {}
+        try:
+            from tradebot.data import shortdata
+            b = shortdata.borrow(refresh=True)
+            for d, x in b.groupby("date"):
+                col = "available"
+                if "available_open" in x.columns and x["available_open"].notna().sum() >= FULL_LIST:
+                    col = "available_open"
+                x = x[x[col].notna()]
+                if len(x) >= FULL_LIST:
+                    _BORROW["days"][str(pd.Timestamp(d).date())] = dict(zip(x["symbol"], x[col].astype(float)))
+        except Exception as e:
+            print("forward log: entry-day borrow lookup skipped:", e)
+    listed = _BORROW["days"].get(str(pd.Timestamp(day).date()))
+    if listed is None:
+        return None
+    return bool(listed.get(sym, 0.0) > 0)
+
+
+def _borrow_split(tr, side):
+    """For a short idea's closed trades: how many could not have been opened at IBKR on the entry day, and the
+    average net of the rest. ({}, when the idea is not a short or the trades carry no stock and entry day.)"""
+    if side >= 0 or not len(tr) or not {"sym", "entry_date", "net"} <= set(tr.columns):
+        return {}
+    ok = np.array([_borrowable_at_entry(str(s), d) is not False for s, d in zip(tr["sym"], tr["entry_date"])])
+    return {"closed_not_borrowable": int((~ok).sum()),
+            "net_borrowable": float(tr["net"][ok].mean()) if ok.any() else None}
 
 
 def _f(x):
@@ -146,7 +187,7 @@ def run_shadow(mkt) -> list[dict]:
             clear_cache(keep_borrow=True)        # book / model families hold GBs of arrays
             out.append({**s, "closed_trades": len(tr), "net": float(tr["net"].mean()) if len(tr) else None,
                         "wins": int((tr["net"] > 0).sum()), "open_or_pending": [], "signals_on_latest_day": [],
-                        "as_of": str(mkt.dates[-1].date())})
+                        "as_of": str(mkt.dates[-1].date()), **_borrow_split(tr, rule.side)})
             continue
         ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=pd.Timestamp(s["since"]),
                         hi=mkt.dates[-1] + pd.Timedelta(days=1))
@@ -156,18 +197,22 @@ def run_shadow(mkt) -> list[dict]:
         out.append({**s, "closed_trades": len(tr), "net": float(tr["net"].mean()) if len(tr) else None,
                     "wins": int((tr["net"] > 0).sum()), "open_or_pending": [str(mkt.cols[n]) for n in ni[~closed]],
                     "signals_on_latest_day": [str(mkt.cols[n]) for t, n in zip(ti, ni) if t == mkt.T - 1],
-                    "as_of": str(mkt.dates[-1].date())})
+                    "as_of": str(mkt.dates[-1].date()), **_borrow_split(tr, rule.side)})
     out.sort(key=lambda r: (not r.get("near_miss", False), r["family"], r["tier"]))
     (HERE / "reports").mkdir(exist_ok=True)
     pct = lambda x: "n/a" if x is None else f"{100 * x:+.2f}%"
     lines = ["# Forward log (new data only, no orders)", "",
-             "Every idea the loop has tested, scored on data that arrived after it was tested. * = near miss being watched.", "",
-             "| Idea | Tier | Since | Backtest net/trade | Closed trades since | Net/trade since | Wins | Open now | Signals on latest day |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "Every idea the loop has tested, scored on data that arrived after it was tested. * = near miss being watched.",
+             "Last column, shorts only: closed trades whose stock IBKR had no shares to lend on the entry day, and the "
+             "net per trade without them.", "",
+             "| Idea | Tier | Since | Backtest net/trade | Closed trades since | Net/trade since | Wins | Open now | Signals on latest day | Not borrowable at entry |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for r in out:
         lines.append(f"| {r['family']}{' *' if r.get('near_miss') else ''} | {r['tier']} | {r['since']} | {pct(r.get('backtest_net'))} | "
                      f"{r['closed_trades']} | {pct(r['net'])} | {r['wins']} | {', '.join(r['open_or_pending'][:8]) or '-'} | "
-                     f"{', '.join(r['signals_on_latest_day'][:8]) or '-'} |")
+                     f"{', '.join(r['signals_on_latest_day'][:8]) or '-'} | "
+                     + (f"{r['closed_not_borrowable']} ({pct(r.get('net_borrowable'))} without)"
+                        if r.get("closed_not_borrowable") else "-") + " |")
     (HERE / "reports" / "forward.md").write_text("\n".join(lines) + "\n")
     (HERE / "reports" / "forward.json").write_text(json.dumps(out, indent=1))
     return out

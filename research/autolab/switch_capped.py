@@ -90,6 +90,9 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
                          entry_date=str(tr.entry_date[k].date()), hold=int(hold[k]),
                          sessions_left=int(ei[k] + hold[k] - T), stake_gbp=round(s),
                          open_pnl_pct=round(float(r) * 100, 1), expect=round(float(tr.expect[k]), 3)))
+        if tr.side[k] < 0:        # False = IBKR showed no shares to lend that morning: nobody could have opened it
+            from shadow import _borrowable_at_entry
+            rows[-1]["borrowable_at_entry"] = _borrowable_at_entry(rows[-1]["sym"], rows[-1]["entry_date"])
     return {"as_of": str(mkt.dates[-1].date()), "account": RULE.format(f=frac, s=slots), "slots": slots,
             "stake_frac": frac, "value_gbp": round(val), "paid_in_gbp": round(paid), "trades_taken": taken, "worst_fall": round(worst, 3), "days": nday,
             "avg_capital_in_use": round(used / max(nday, 1), 3), "avg_slots_used": round(nslot / max(nday, 1), 2),

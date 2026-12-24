@@ -186,3 +186,24 @@ def test_plan_filter_keeps_filings_made_after_the_plan_box_existed():
     import families
     col = pd.Series([None, "0", "false", "0|false", "1", "true", "0|1", "false|true", "1|true"])
     assert families._no_plan(col).tolist() == [True, True, True, True, False, False, False, False, False]
+
+
+def test_forward_log_counts_apart_shorts_that_could_not_be_borrowed_on_the_entry_day(monkeypatch):
+    import shadow
+    from tradebot.data import shortdata
+    monkeypatch.setattr(shadow, "FULL_LIST", 3)
+    days = pd.to_datetime(["2026-12-21"] * 3 + ["2026-12-22"] * 3 + ["2026-12-04"])
+    tab = pd.DataFrame({"date": days, "symbol": ["AAA", "BBB", "CCC", "AAA", "BBB", "DDD", "AAA"],
+                        "fee": 5.0, "available": [1000.0, 0.0, 50.0, 1000.0, 200.0, 10.0, 1000.0]})
+    monkeypatch.setattr(shortdata, "borrow", lambda refresh=True: tab.copy())
+    monkeypatch.setattr(shadow, "_BORROW", {})
+    assert shadow._borrowable_at_entry("AAA", "2026-12-21") is True
+    assert shadow._borrowable_at_entry("BBB", "2026-12-21") is False          # listed, but no shares to lend
+    assert shadow._borrowable_at_entry("DDD", "2026-12-21") is False          # not on that day's list at all
+    assert shadow._borrowable_at_entry("DDD", "2026-12-22") is True
+    assert shadow._borrowable_at_entry("AAA", "2026-12-04") is None           # the full list was not saved that day
+    tr = pd.DataFrame({"sym": ["AAA", "DDD", "AAA"], "entry_date": pd.to_datetime(["2026-12-21", "2026-12-21", "2026-12-04"]),
+                       "net": [0.02, 0.90, -0.04]})
+    got = shadow._borrow_split(tr, -1)
+    assert got["closed_not_borrowable"] == 1 and abs(got["net_borrowable"] + 0.01) < 1e-9
+    assert shadow._borrow_split(tr, 1) == {}                                  # long ideas are left alone
