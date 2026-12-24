@@ -1,18 +1,7 @@
 Result=success
-ExecMainExitTimestamp=Wed 2026-12-23 08:37:03 UTC
+ExecMainExitTimestamp=
 ExecMainStatus=0
-ActiveState=inactive
-2026-12-23T05:04:06+00:00 <server> python[638757]: 2026-12-23 05:04:06,102 INFO Warning 2103, reqId -1: Market data farm connection is broken:eufarm
-2026-12-23T05:04:10+00:00 <server> python[638757]: 2026-12-23 05:04:10,139 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-2026-12-23T05:10:03+00:00 <server> python[638757]: 2026-12-23 05:10:03,646 INFO Warning 2157, reqId -1: Sec-def data farm connection is broken:secdefeu
-2026-12-23T05:10:04+00:00 <server> python[638757]: 2026-12-23 05:10:04,268 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
-2026-12-23T05:13:49+00:00 <server> python[638757]: 2026-12-23 05:13:49,574 INFO 2025-05-12|CTMX: trades partial (57576) quotes done (32997), 1030 requests so far
-2026-12-23T05:17:26+00:00 <server> python[638757]: 2026-12-23 05:17:26,402 INFO 2025-05-12|FTRE: trades done (11680) quotes done (5043), 1048 requests so far
-2026-12-23T05:17:50+00:00 <server> python[638757]: 2026-12-23 05:17:50,313 INFO 2025-05-12|NAKA: trades empty (0) quotes empty (0), 1050 requests so far
-2026-12-23T05:20:02+00:00 <server> python[638757]: 2026-12-23 05:20:02,896 INFO 2025-05-12|BTCS: trades done (6253) quotes done (3253), 1061 requests so far
-2026-12-23T05:20:26+00:00 <server> python[638757]: 2026-12-23 05:20:26,742 INFO 2025-05-12|ABTC: trades empty (0) quotes empty (0), 1063 requests so far
-2026-12-23T05:20:50+00:00 <server> python[638757]: 2026-12-23 05:20:50,828 INFO 2025-05-13|HCWB: trades empty (0) quotes empty (0), 1065 requests so far
-2026-12-23T05:21:49+00:00 <server> python[638757]: 2026-12-23 05:21:49,501 INFO Warning 2157, reqId -1: Sec-def data farm connection is broken:secdefeu
+ActiveState=activating
 2026-12-23T05:21:50+00:00 <server> python[638757]: 2026-12-23 05:21:50,146 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
 2026-12-23T05:22:27+00:00 <server> python[638757]: 2026-12-23 05:22:27,441 INFO 2025-05-13|BKKT: trades done (4913) quotes done (1510), 1073 requests so far
 2026-12-23T05:24:39+00:00 <server> python[638757]: 2026-12-23 05:24:39,733 INFO 2025-05-13|XHG: trades done (7256) quotes done (2123), 1084 requests so far
@@ -82,3 +71,14 @@ ActiveState=inactive
 2026-12-23T08:37:03+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Deactivated successfully.
 2026-12-23T08:37:03+00:00 <server> systemd[1]: Finished tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York).
 2026-12-23T08:37:03+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 1min 9.534s CPU time, 217.1M memory peak, 0B memory swap peak.
+2026-12-24T01:45:12+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,111 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,112 INFO Connected
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,132 INFO Logged on to server version 228
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,177 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,177 INFO Warning 2104, reqId -1: Market data farm connection is OK:usfarm
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,177 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,177 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,178 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,178 INFO API connection ready
+2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,391 INFO Synchronization complete
