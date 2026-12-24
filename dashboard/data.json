@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T18:02:08.246815+00:00",
+ "generated_at": "2026-12-24T18:17:42.427073+00:00",
  "log_day": "2026-12-24",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51642086224,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-24T18:16:35Z",
+    "updated_at": "2026-12-24T18:16:44Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51642086224"
+   },
+   {
     "id": 51639719818,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-24T18:01:35Z",
-    "updated_at": "2026-12-24T18:01:43Z",
+    "updated_at": "2026-12-24T18:02:14Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51639719818"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-23T23:50:30Z",
     "updated_at": "2026-12-23T23:50:43Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51467251531"
-   },
-   {
-    "id": 51435820456,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-23T20:54:12Z",
-    "updated_at": "2026-12-23T20:54:23Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51435820456"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -24878,7 +24878,7 @@
     "sessions_left": 20,
     "now": 54.195,
     "now_pct": 1.04,
-    "n": 7,
+    "n": 6,
     "nl": "news, sec-6k, other news"
    },
    {
@@ -27008,8 +27008,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 65.7,
-    "move_pct": 6.99,
+    "now": 64.77,
+    "move_pct": 5.47,
     "n": 5,
     "nl": "insider sell, sec-8k, 8-K 7.01, 8-K 8.01, news"
    },
@@ -27784,7 +27784,7 @@
    "today_gbp": 0.69,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-24T13:02:07.737043-05:00"
+   "at": "2026-12-24T13:17:41.862497-05:00"
   },
   "account10_live": {
    "value_gbp": 1911.04,
@@ -27792,9 +27792,22 @@
    "today_gbp": -15.93,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-24T13:02:07.737043-05:00"
+   "at": "2026-12-24T13:17:41.862497-05:00"
   },
   "news_feeds": [
+   {
+    "s": "SRFM",
+    "kind": "Reverse split announced",
+    "part": "reverse_split_short",
+    "side": "short",
+    "next": "The short signal comes on the day the split takes effect, if the stock is $3+ and trades $1m+ a day.",
+    "on": true,
+    "at": "2026-12-24T18:16:26.316Z",
+    "title": "Surf Air Mobility Announces Terms of Reverse Stock Split",
+    "url": "https://www.stocktitan.net/news/SRFM/surf-air-mobility-announces-terms-of-reverse-stock-psojhc8q85s2.html",
+    "cap": 62667980,
+    "value": null
+   },
    {
     "s": "SEGG",
     "kind": "Reverse split announced",
@@ -28301,19 +28314,6 @@
     "url": "https://www.sec.gov/Archives/edgar/data/712534/000178532926000019/0001785329-26-000019-index.htm",
     "cap": 2068967374,
     "value": 14778
-   },
-   {
-    "s": "GF",
-    "kind": "Insider bought $10,000+",
-    "part": "insider_buyback_book_long",
-    "side": "buy",
-    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
-    "on": false,
-    "at": "2026-12-23T17:40:26.318Z",
-    "title": "GF 10% owner Saba Capital Management, L.P. bought 10,268 shares at about $9.90",
-    "url": "https://www.sec.gov/Archives/edgar/data/858706/000151028126000571/0001510281-26-000571-index.htm",
-    "cap": null,
-    "value": 101653
    }
   ]
  },
@@ -33921,20 +33921,20 @@
    "movers": "normal",
    "follow": "running"
   },
-  "stocks": 126,
+  "stocks": 127,
   "by_event": {
    "halt_reopen": 6,
    "offering": 2,
    "news_gap_up": 2,
    "news_gap_down": 1,
    "no_news_gap_up": 2,
-   "no_news_gap_down": 7,
+   "no_news_gap_down": 8,
    "news_mover_up": 14,
    "news_mover_down": 2,
    "no_news_mover_up": 45,
-   "no_news_mover_down": 5,
+   "no_news_mover_down": 6,
    "news_no_move": 11,
-   "quiet": 29
+   "quiet": 28
   },
   "held_in_play": [
    {
@@ -34109,7 +34109,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-24T18:02:03.145923+00:00",
+  "fetched_at": "2026-12-24T18:17:25.557132+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -34123,22 +34123,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -34644,6 +34644,21 @@
      ]
     },
     {
+     "s": "CSR",
+     "score": 5,
+     "shares": 16823940.358,
+     "bucket": "10-20M",
+     "move": null,
+     "flags": [],
+     "catalysts": [
+      {
+       "label": "merger-acquisition",
+       "title": "Centerspace Announces Anticipated Closing Date of Merger with Independence Realty Trust; Declares Dividend in Connection with Pending Merger",
+       "url": "https://www.stocktitan.net/news/CSR/centerspace-announces-anticipated-closing-date-of-merger-with-r4tqiq4d825v.html"
+      }
+     ]
+    },
+    {
      "s": "WNW",
      "score": 5,
      "shares": 15643353,
@@ -34747,15 +34762,6 @@
      "shares": 9736909,
      "bucket": "under 10M",
      "move": 18.43,
-     "flags": [],
-     "catalysts": []
-    },
-    {
-     "s": "ROLR",
-     "score": 4,
-     "shares": 11020628,
-     "bucket": "10-20M",
-     "move": 25.41,
      "flags": [],
      "catalysts": []
     }
@@ -35357,6 +35363,160 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-24T18:16:26.316Z",
+    "s": "SRFM",
+    "label": "reverse split",
+    "title": "Surf Air Mobility Announces Terms of Reverse Stock Split",
+    "url": "https://www.stocktitan.net/news/SRFM/surf-air-mobility-announces-terms-of-reverse-stock-psojhc8q85s2.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [
+     "reverse split"
+    ],
+    "lc": false,
+    "cap": 62667980,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T18:15:26.298Z",
+    "s": "SCZM",
+    "label": "other news",
+    "title": "Santacruz Silver Announces 15-Year Renewal of Net Profit Interest Agreement with COMIBOL for Its Bolivian Operations",
+    "url": "https://www.newsfilecorp.com/release/330262/Santacruz-Silver-Announces-15Year-Renewal-of-Net-Profit-Interest-Agreement-with-COMIBOL-for-Its-Bolivian-Operations",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 718880675,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T18:12:26.256Z",
+    "s": "IRT",
+    "label": "merger-acquisition",
+    "title": "Independence Realty Trust Announces Anticipated Closing Date of Merger with Centerspace",
+    "url": "https://www.stocktitan.net/news/IRT/independence-realty-trust-announces-anticipated-closing-date-of-ec7ucof7x5f4.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3650084056,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T18:06:26.294Z",
+    "s": "IRT",
+    "label": "merger-acquisition",
+    "title": "Centerspace Announces Anticipated Closing Date of Merger with Independence Realty Trust; Declares Dividend in Connection with Pending Merger",
+    "url": "https://www.stocktitan.net/news/CSR/centerspace-announces-anticipated-closing-date-of-merger-with-r4tqiq4d825v.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3650084056,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T18:06:26.294Z",
+    "s": "CSR",
+    "label": "merger-acquisition",
+    "title": "Centerspace Announces Anticipated Closing Date of Merger with Independence Realty Trust; Declares Dividend in Connection with Pending Merger",
+    "url": "https://www.stocktitan.net/news/CSR/centerspace-announces-anticipated-closing-date-of-merger-with-r4tqiq4d825v.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 976797977,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T18:03:26.306Z",
+    "s": "IHG",
+    "label": "news",
+    "title": "IHG Hotels & Resorts Unveils Lanna Heritage House at InterContinental Chiang Mai The Mae Ping",
+    "url": "https://www.superadrianme.com/media-outreach/awc-and-ihg-hotels-resorts-unveil-lanna-heritage-house-a-timeless-lanna-luxury-extension-at-intercontinental-chiang-mai-the-mae-ping-strengthening-chiang-mai-as-a-world-class-cultural-destination/",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 28659862596,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T18:03:26.306Z",
+    "s": "CTVA",
+    "label": "legal",
+    "title": "Grabar Law Office Investigates Claims on Behalf of Long-Term Corteva, Inc. (CTVA) Shareholders",
+    "url": "https://www.newsfilecorp.com/release/330267/Grabar-Law-Office-Investigates-Claims-on-Behalf-of-LongTerm-Corteva-Inc.-CTVA-Shareholders",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 5278524930,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T18:02:26.381Z",
+    "s": "ORBS",
+    "label": "other news",
+    "title": "Eightco Holdings evidenzia i rapidi progressi dell'IA di OpenAI, la crescente adozione a livello globale e l'investimento previsto in R&S di 212 miliardi di dol",
+    "url": "https://www.prnewswire.com/news-releases/eightco-holdings-evidenzia-i-rapidi-progressi-dellia-di-openai-la-crescente-adozione-a-livello-globale-e-linvestimento-previsto-in-rs-di-212-miliardi-di-dollari-302974903.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 206645767,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-24T17:59:26.354Z",
     "s": "MRM",
@@ -37490,161 +37650,9 @@
     "halt": null,
     "first": false,
     "ours": true
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "KO",
-    "label": "news",
-    "title": "Coca-Cola Launches Real-Time Caravan Tracking via Yandex Maps in Uzbekistan",
-    "url": "https://www.uzdaily.uz/en/yandex-maps-to-track-coca-colas-new-year-caravan-in-uzbekistan/",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 401690130531,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "ANT",
-    "label": "news",
-    "title": "Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 with Significant Cost Efficiency",
-    "url": "https://www.techflowpost.com/en-US/newsletter/151121/jefferies-claude-opus-5-6-task-cost-down-88-percent",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "WNW",
-    "label": "volatility pause",
-    "title": "WNW halted 11:00:44.886 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 11113038,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "SVAQU",
-    "label": "volatility pause",
-    "title": "SVAQU halted 11:01:01.786 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:02:26.361Z",
-    "s": "AUR",
-    "label": "other news",
-    "title": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Aurora Innovation, Inc. - AUR",
-    "url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-aurora-innovation-inc---aur-302974848.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 6990749585,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:02:26.361Z",
-    "s": "CTVA",
-    "label": "legal",
-    "title": "INVESTOR NOTICE: Corteva, Inc. Investors with Substantial Losses May Seek to Lead Class Action Lawsuit - CTVA",
-    "url": "https://www.prnewswire.com/news-releases/investor-notice-corteva-inc-investors-with-substantial-losses-may-seek-to-lead-class-action-lawsuit---ctva-302974619.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 5278524930,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:01:26.321Z",
-    "s": "BQ",
-    "label": "delayed-reaction",
-    "title": "BQ up 42% in an hour on 2.3M shares (47% of shares out), after its 2026-12-23 news: BQ filed 6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1815021/000121390026132571/0001213900-26-132571-index.htm",
-    "source": "crawler",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 2405650,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:01:26.321Z",
-    "s": "TENX",
-    "label": "legal",
-    "title": "TENX INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Tenax Therapeutics (TENX) Investors of Securities Class Action Lawsuit Deadline on December 28,",
-    "url": "https://www.newsfilecorp.com/release/329632/TENX-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-Tenax-Therapeutics-TENX-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-December-28-2026",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 49634728,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 5755,
+  "signals_3d": 5754,
   "ours": [
    {
     "s": "NVDA",
@@ -37808,22 +37816,6 @@
     "confirmed": false
    },
    {
-    "s": "STT",
-    "n_24h": 4,
-    "n_7d": 7,
-    "labels": [
-     "expansion",
-     "news"
-    ],
-    "warnings": [],
-    "latest": "State Street Investment Management Launches Four New Actively Managed ETFs",
-    "latest_at": "2026-12-23T23:03:26.357Z",
-    "latest_url": "https://investingnews.com/state-street-investment-management-expands-active-etf-lineup-with-two-buffer-etfs-and-two-premium-yield-etfs/",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "GS",
     "n_24h": 3,
     "n_7d": 21,
@@ -37849,6 +37841,21 @@
     "latest": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Everest Group, Ltd. of Class Action Lawsuit and Upco",
     "latest_at": "2026-12-24T15:02:26.330Z",
     "latest_url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-everest-group-ltd-of-class-action-lawsuit-and-upcoming-deadlines--eg-302974790.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "STT",
+    "n_24h": 3,
+    "n_7d": 7,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "State Street Investment Management Launches Four New Actively Managed ETFs",
+    "latest_at": "2026-12-23T23:03:26.357Z",
+    "latest_url": "https://investingnews.com/state-street-investment-management-expands-active-etf-lineup-with-two-buffer-etfs-and-two-premium-yield-etfs/",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
