@@ -1,11 +1,11 @@
 {
- "time": "2026-12-24T09:27:40.412320+00:00",
+ "time": "2026-12-24T09:37:51.346975+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 79,
+ "streaming": 76,
  "hot": [
   "EHGO",
   "RGP",
@@ -25,12 +25,12 @@
   "HOOD",
   "TT",
   "AVGO",
-  "MSFT",
   "CRCL",
+  "MSFT",
   "PLTR",
+  "COIN",
   "META",
   "ORCL",
-  "COIN",
   "AAPL"
  ],
  "liquid_universe": 841,
@@ -45,10 +45,11 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "TVGN"
+  "TVGN",
+  "UPC"
  ],
- "line_cap": 79,
- "l1_rows_per_min": 792.4,
+ "line_cap": 76,
+ "l1_rows_per_min": 818.6,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -172,9 +173,6 @@
    "news insider sell #60301",
    "switcher tax_loss_rebound_long buy"
   ],
-  "CSAI": [
-   "news mover 10% #58906"
-  ],
   "CYCU": [
    "news news #58788"
   ],
@@ -183,8 +181,7 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "ENGY": [
-   "news news #58824",
-   "scanner TOP_PERC_LOSE #24"
+   "news news #58824"
   ],
   "ESYN": [
    "news mover 10% #59236",
@@ -196,9 +193,6 @@
   ],
   "FLD": [
    "scanner TOP_PERC_LOSE #4"
-  ],
-  "GOVX": [
-   "news mover 10% #59147"
   ],
   "HIMS": [
    "news news #59522",
@@ -244,7 +238,7 @@
   ],
   "JDZG": [
    "news mover 25% #58900",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "KLAR": [
    "news news #60768",
@@ -291,7 +285,7 @@
   ],
   "RGP": [
    "news 8-K 1.01 #60060",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner HOT_BY_VOLUME #2"
   ],
   "RH": [
    "news other news #59535",
@@ -330,7 +324,7 @@
   "USAR": [
    "news mover 10% #59065",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "WYFI": [
    "news 13D stake #59634",
@@ -339,9 +333,6 @@
   "XPEV": [
    "news insider sell #59262",
    "switcher tax_loss_rebound_long buy"
-  ],
-  "XRTX": [
-   "news mover 25% #59444"
   ]
  },
  "hot_log": [
@@ -381,7 +372,7 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 26,
+  "minutes": 36,
   "missing": 0,
   "gaps": []
  },
@@ -400,11 +391,11 @@
   ]
  },
  "rows": {
-  "l1": 25832,
-  "trades": 14141,
-  "quotes": 4958,
-  "depth": 23933,
-  "events": 198
+  "l1": 34426,
+  "trades": 23263,
+  "quotes": 7519,
+  "depth": 34565,
+  "events": 208
  },
  "errors": [
   {
@@ -436,6 +427,12 @@
    "code": 2152,
    "symbol": "EHGO",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IB"
+  },
+  {
+   "t": 1798104619,
+   "code": 101,
+   "symbol": "UPC",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
