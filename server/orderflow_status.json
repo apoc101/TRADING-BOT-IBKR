@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T14:46:08.991562+00:00",
+ "time": "2026-12-24T14:56:12.455173+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "AXNX",
   "XIFR",
-  "CLRB",
   "HTCR"
  ],
  "selection": "2026-12-11.strata3",
@@ -35,8 +35,8 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
+  "AXNX": "flex:halt",
   "XIFR": "catalyst",
-  "CLRB": "flex",
   "HTCR": "nonews"
  },
  "no_data": [],
@@ -49,7 +49,7 @@
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 8055.7,
+ "l1_rows_per_min": 7471.2,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -360,20 +360,32 @@
    "on": true,
    "slot": "flex",
    "score": 64.73
+  },
+  {
+   "t": "2026-12-24T14:51:00+00:00",
+   "symbol": "CLRB",
+   "on": false
+  },
+  {
+   "t": "2026-12-24T14:51:00+00:00",
+   "symbol": "AXNX",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 69.4
   }
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 345,
+  "minutes": 355,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "XIFR": [
+  "AXNX": [
    "NASDAQ",
    "IEX"
   ],
-  "CLRB": [
+  "XIFR": [
    "NASDAQ",
    "IEX"
   ],
@@ -383,19 +395,13 @@
   ]
  },
  "rows": {
-  "l1": 425139,
-  "trades": 192992,
-  "quotes": 152167,
-  "depth": 525283,
-  "events": 738
+  "l1": 503439,
+  "trades": 212929,
+  "quotes": 160903,
+  "depth": 571552,
+  "events": 801
  },
  "errors": [
-  {
-   "t": 1798119945,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798119955,
    "code": 2152,
@@ -449,6 +455,12 @@
    "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798123862,
+   "code": 2152,
+   "symbol": "AXNX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
