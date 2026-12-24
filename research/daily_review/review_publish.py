@@ -11,6 +11,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import common as C
 from common import REPO
 
 
@@ -23,7 +24,8 @@ def publish(files: dict[str, Path], message: str) -> bool:
     with tempfile.TemporaryDirectory() as tmp:
         wt = Path(tmp) / "paper-log"
         for attempt in range(4):
-            _run("git", "fetch", "-q", "origin", "paper-log", cwd=REPO)
+            rem = C.data_remote()            # bot repo or the private data repo (config/data_repo.txt)
+            _run("git", "fetch", "-q", rem, "paper-log", cwd=REPO)
             if wt.exists():
                 _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO)
             r = _run("git", "worktree", "add", "-q", "--detach", str(wt), "FETCH_HEAD", cwd=REPO)
@@ -41,7 +43,7 @@ def publish(files: dict[str, Path], message: str) -> bool:
                 return True
             _run("git", "-c", "user.name=daily-review", "-c", "user.email=daily-review@users.noreply.github.com",
                  "commit", "-q", "-m", message, cwd=wt)
-            r = _run("git", "push", "-q", "origin", "HEAD:paper-log", cwd=wt)
+            r = _run("git", "push", "-q", rem, "HEAD:paper-log", cwd=wt)
             _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO)
             if r.returncode == 0:
                 print("publish: pushed to paper-log/daily_review/")
