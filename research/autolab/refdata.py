@@ -208,10 +208,8 @@ def threshold_list(mkt) -> np.ndarray:
 def ftd_table() -> pd.DataFrame:
     """SEC fails-to-deliver rows of 10,000+ shares (research-data fails/ftd_<year>.csv.gz): settle_date, symbol, fails,
     price, known (a cautious first usable date; the SEC posts each half month two to five weeks late)."""
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=300)
-    ls = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", "origin/research-data", "fails/"],
-                        capture_output=True, text=True, timeout=300).stdout.split()
-    files = sorted(f for f in ls if f.startswith("fails/ftd_"))
+    import datasrc
+    files = sorted(f"fails/{f}" for f in datasrc.ls("research-data", "fails") if f.startswith("ftd_"))
     if not files:
         raise FileNotFoundError("research-data:fails/ftd_<year>.csv.gz not found (run the backfill workflow with parts ftd,threshold)")
     return pd.concat([pd.read_csv(io.BytesIO(_rd_file(f)), compression="gzip") for f in files], ignore_index=True)
