@@ -244,3 +244,8 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Half-day session (Christmas Eve). No near-miss signals fired and none closed.
+- **RETO (reverse_split_short) shows +93.4%, but treat it as suspect.** The raw SIP bars show the stock closing at $5.00 on 23 Dec and opening at $0.35 on 24 Dec (close $0.31) on 86m shares. That's a 94% overnight gap, two days after its 1-for-50 consolidation took effect. Neither Alpaca nor the crawler has any headline explaining it. A move like that usually means a corporate action or a data error (for example the consolidation being reversed or re-stated), not a real collapse. I'm not counting it until the price history is confirmed. RETO was not borrowable at IBKR in any case, so it was paper-only from the start.
+- WOLF and MBX (gap_hold_long, both with share-sale news) are at their 10% stops. JBL is +3.1%. MEI (deadcat_short) is -44.2% on day 9 of 10.
