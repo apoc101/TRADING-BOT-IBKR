@@ -84,3 +84,12 @@ def test_reads_follow_the_one_setting(clone, monkeypatch):
     assert datasrc.remote() == "data"                              # the helper adds the remote on first use
     url = subprocess.run(["git", "-C", str(clone), "remote", "get-url", "data"], capture_output=True, text=True)
     assert url.stdout.strip() == "https://github.com/someone/some-data.git"
+
+
+def test_inbox_check_finds_only_lines_not_yet_in_the_backlog():
+    import inbox_check
+    inboxes = {"a": [{"id": "W1"}, {"id": "W2"}, {"id": "W3"}], "b": None, "c": [{"id": None, "unreadable": "x"}]}
+    backlog = '{"id": "B1", "source": "weekly review W1"}\n'
+    new = inbox_check.new_lines(inboxes, backlog, aliases={"W3": "B9"})
+    assert new == {"a": [{"id": "W2"}], "c": [{"id": None, "unreadable": "x"}]}       # unreadable source left out
+    assert inbox_check._lines('{"id": "N1"}\n\nnot json\n') == [{"id": "N1"}, {"id": None, "unreadable": "not json"}]

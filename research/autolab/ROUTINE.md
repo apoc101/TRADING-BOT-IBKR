@@ -256,5 +256,8 @@ James made the bot repo public that evening and jobs have started again since ab
   itself when the ledger is missing). Both folders are in .gitignore: results travel with push_data.py only. For
   the by-hand reads of paper-log in this file, use `datasrc.api_raw("paper-log", path)` or the repo named by
   `datasrc.repo_name()` in a gh api path.
+- The four idea inboxes are checked with `python research/autolab/inbox_check.py` at the start of every round
+  (it prints the lines not yet in the backlog and writes nothing). Merge each new line into
+  `ledger/idea_backlog.jsonl` by hand, keeping the inbox id in the backlog line, and set its status when tested.
 - Signals built on stale short-volume data are marked provisional in the signals file; say so in the daily
   summary rather than work around it.
