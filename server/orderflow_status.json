@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T23:45:22.475942+00:00",
+ "time": "2026-12-24T23:55:27.683975+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -40,7 +40,7 @@
   "SGLY": "flex"
  },
  "no_data": [],
- "last_tick_age_s": 66,
+ "last_tick_age_s": 307,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -518,8 +518,8 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 884,
-  "missing": 26,
+  "minutes": 894,
+  "missing": 31,
   "gaps": [
    {
     "from": "17:16",
@@ -585,6 +585,16 @@
     "from": "18:40",
     "to": "18:44",
     "minutes": 4
+   },
+   {
+    "from": "18:49",
+    "to": "18:50",
+    "minutes": 1
+   },
+   {
+    "from": "18:51",
+    "to": "18:55",
+    "minutes": 4
    }
   ]
  },
@@ -603,25 +613,13 @@
   ]
  },
  "rows": {
-  "l1": 1730761,
+  "l1": 1730767,
   "trades": 588041,
   "quotes": 394848,
   "depth": 1648826,
-  "events": 1802
+  "events": 1811
  },
  "errors": [
-  {
-   "t": 1798150604,
-   "code": 2152,
-   "symbol": "FLD",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1798152362,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798152362,
    "code": 101,
@@ -666,6 +664,18 @@
   },
   {
    "t": 1798155063,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798155963,
+   "code": 101,
+   "symbol": "TVGN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798155964,
    "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
