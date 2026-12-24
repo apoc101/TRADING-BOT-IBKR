@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T19:32:17.479161+00:00",
+ "generated_at": "2026-12-24T19:47:09.305151+00:00",
  "log_day": "2026-12-24",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51655594369,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-24T19:46:35Z",
+    "updated_at": "2026-12-24T19:46:44Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51655594369"
+   },
+   {
     "id": 51653408730,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-24T19:31:35Z",
-    "updated_at": "2026-12-24T19:31:51Z",
+    "updated_at": "2026-12-24T19:32:23Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51653408730"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-24T15:16:35Z",
     "updated_at": "2026-12-24T15:17:28Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51612875266"
-   },
-   {
-    "id": 51610304236,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-24T15:01:35Z",
-    "updated_at": "2026-12-24T15:02:32Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51610304236"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -25848,7 +25848,7 @@
     "rank": null,
     "now": 7.075,
     "move_pct": 1.36,
-    "n": 14,
+    "n": 15,
     "nl": "product-launch, news, recognition, legal"
    },
    {
@@ -27784,7 +27784,7 @@
    "today_gbp": 0.69,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-24T14:32:17.012404-05:00"
+   "at": "2026-12-24T14:47:08.692707-05:00"
   },
   "account10_live": {
    "value_gbp": 1911.04,
@@ -27792,7 +27792,7 @@
    "today_gbp": -15.93,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-24T14:32:17.012404-05:00"
+   "at": "2026-12-24T14:47:08.692707-05:00"
   },
   "news_feeds": [
    {
@@ -34118,7 +34118,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-24T19:32:12.937987+00:00",
+  "fetched_at": "2026-12-24T19:47:03.171705+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -34132,22 +34132,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -35372,6 +35372,44 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-24T19:45:26.333Z",
+    "s": "ALHC",
+    "label": "legal",
+    "title": "Kaplan Fox Reminds Alignment Healthcare, Inc. (ALHC) Investors with Significant Losses to Seek a Leadership Role Before Deadline on February 19, 2027",
+    "url": "https://www.newsfilecorp.com/release/330009/Kaplan-Fox-Reminds-Alignment-Healthcare-Inc.-ALHC-Investors-with-Significant-Losses-to-Seek-a-Leadership-Role-Before-Deadline-on-February-19-2027",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1460693390,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:43:26.364Z",
+    "s": "ABR",
+    "label": "legal",
+    "title": "ABR DEADLINE ALERT: ROSEN, A LEADING LAW FIRM, Encourages Arbor Realty Trust, Inc. Investors to Secure Counsel Before Important January 8 Deadline in Securities",
+    "url": "https://www.newsfilecorp.com/release/330222/ABR-DEADLINE-ALERT-ROSEN-A-LEADING-LAW-FIRM-Encourages-Arbor-Realty-Trust-Inc.-Investors-to-Secure-Counsel-Before-Important-January-8-Deadline-in-Securities-Class-Action-ABR",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 146217827,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-24T19:27:26.333Z",
     "s": "GOOGN",
@@ -37623,47 +37661,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-24T16:29:26.363Z",
-    "s": "RPGL",
-    "label": "volatility pause",
-    "title": "RPGL halted 11:27:17.246 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 692461000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:28:26.444Z",
-    "s": "NBTX",
-    "label": "other news",
-    "title": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Nanobiotix S.A. - NBTX",
-    "url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-nanobiotix-sa---nbtx-302974860.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1566549800,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 5658,
+  "signals_3d": 5648,
   "ours": [
    {
     "s": "NVDA",
@@ -37795,21 +37795,6 @@
     "confirmed": false
    },
    {
-    "s": "CAT",
-    "n_24h": 4,
-    "n_7d": 11,
-    "labels": [
-     "legal"
-    ],
-    "warnings": [],
-    "latest": "Pomerantz Law Firm Announces the Filing of a Class Action Against Caterpillar Inc. and Certain Officers - CAT",
-    "latest_at": "2026-12-24T15:02:26.330Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-caterpillar-inc-and-certain-officers--cat-302974817.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "HOOD",
     "n_24h": 4,
     "n_7d": 10,
@@ -37852,6 +37837,21 @@
     "latest": "Morgan Stanley Increases Stake in On the Beach Group",
     "latest_at": "2026-12-24T19:03:26.368Z",
     "latest_url": "https://www.investegate.co.uk/announcement/rns/on-the-beach-group--otb/holding-s-in-company/9944057",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "CAT",
+    "n_24h": 3,
+    "n_7d": 11,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "Pomerantz Law Firm Announces the Filing of a Class Action Against Caterpillar Inc. and Certain Officers - CAT",
+    "latest_at": "2026-12-24T15:02:26.330Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-caterpillar-inc-and-certain-officers--cat-302974817.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
