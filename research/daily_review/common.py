@@ -174,18 +174,44 @@ def ext_panel() -> dict | None:
 
 
 # ---------------------------------------------------------------- news
-def fetch_paper_log():
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "paper-log"], check=False)
+# The data branches (paper-log, ...) may move to a separate private repo: config/data_repo.txt on main says where
+# (empty = this repo, remote "origin"). tradebot.data.datarepo resolves it; until that module is on main, fall back
+# to origin so nothing changes.
+_PAPER_LOG_REF = None
+
+
+def data_remote() -> str:
+    try:
+        from tradebot.data import datarepo
+        return datarepo.remote(REPO)
+    except Exception:
+        return "origin"
+
+
+def fetch_paper_log() -> str:
+    """Fetch branch paper-log from wherever the data lives; returns a ref usable with `git show <ref>:<path>`."""
+    global _PAPER_LOG_REF
+    rem = data_remote()
+    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", rem, "paper-log"], check=False)
+    r = subprocess.run(["git", "-C", str(REPO), "rev-parse", "FETCH_HEAD"], capture_output=True, text=True)
+    _PAPER_LOG_REF = r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else f"{rem}/paper-log"
+    return _PAPER_LOG_REF
+
+
+def paper_log_show(path: str) -> str | None:
+    """Text of one file on branch paper-log (None if missing). Fetches the branch on first use."""
+    ref = _PAPER_LOG_REF or fetch_paper_log()
+    r = subprocess.run(["git", "-C", str(REPO), "show", f"{ref}:{path}"], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
 
 
 def crawler_signals(day: dt.date) -> list[dict]:
     """Crawler signals stored by the paper bot for one UTC date (empty if none)."""
-    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/paper-log:crawler/days/{day}/signals.jsonl"],
-                       capture_output=True, text=True)
-    if r.returncode:
+    txt = paper_log_show(f"crawler/days/{day}/signals.jsonl")
+    if txt is None:
         return []
     out = []
-    for line in r.stdout.splitlines():
+    for line in txt.splitlines():
         try:
             out.append(json.loads(line))
         except json.JSONDecodeError:

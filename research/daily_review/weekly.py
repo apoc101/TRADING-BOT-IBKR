@@ -67,13 +67,11 @@ def move_start_times(rows: pd.DataFrame) -> dict:
 
 def tracker_history(week_tags: set) -> list[str]:
     """Longer history per catalyst type from the pipeline's news tracker (paper-log analysis/news_tracker.json)."""
-    import subprocess
-    r = subprocess.run(["git", "-C", str(C.REPO), "show", "origin/paper-log:analysis/news_tracker.json"],
-                       capture_output=True, text=True)
-    if r.returncode:
+    txt = C.paper_log_show("analysis/news_tracker.json")
+    if txt is None:
         return []
     try:
-        tr = json.loads(r.stdout)
+        tr = json.loads(txt)
     except json.JSONDecodeError:
         return []
     rows = []

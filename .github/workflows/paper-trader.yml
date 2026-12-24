@@ -27,6 +27,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Point git at the data repository (config/data_repo.txt; remote "data")
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data_remote.sh
+
       # When the trading server runs the pass for real (config/server_jobs.yaml "pass: primary", docs/server-jobs.md),
       # GitHub's own spare schedule stands down. A run started by the Worker or by hand always goes ahead: the Worker
       # starts one only when the server has gone quiet. (A step, not a separate job: a job costs a billed minute.)
@@ -40,6 +46,11 @@ jobs:
           if [ "$EVENT" = schedule ] && [ "$mode" = primary ] && [[ ! "$(TZ=America/New_York date +%F)" < "${start:-0000-00-00}" ]]; then
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "Skipped: the trading server runs the pass (config/server_jobs.yaml)" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT" = schedule ] && [ "$(TZ=America/New_York date +%H%M)" -ge 1610 ]; then
+            # GitHub can start a scheduled run most of an hour late. One that starts after the close has nothing to
+            # trade, and its records collide with the post-day analysis writing the same files (16 Dec 2026).
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: scheduled pass started late, at $(TZ=America/New_York date +%H:%M) New York, after the close" | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
@@ -47,7 +58,7 @@ jobs:
       - name: Check out the trading log (branch paper-log)
         if: steps.gate.outputs.ok == 'true'
         run: |
-          if git fetch --depth 50 origin paper-log; then
+          if git fetch --depth 50 data paper-log; then
             git worktree add -B paper-log paper-log FETCH_HEAD
           else
             git worktree add --orphan -b paper-log paper-log
@@ -69,7 +80,7 @@ jobs:
         timeout-minutes: 3
         env:
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}
-        run: python -m tradebot.crawler.run --state paper-log
+        run: .github/scripts/quiet.sh crawler python -m tradebot.crawler.run --state paper-log
 
       - name: One pass of the paper trader
         if: steps.gate.outputs.ok == 'true'
@@ -78,7 +89,7 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
-        run: python -m tradebot.paper.run --state paper-log
+        run: .github/scripts/quiet.sh paper python -m tradebot.paper.run --state paper-log
 
       - name: Short book paper runner (small-cap fade book, Alpaca paper only, docs/short-books.md)
         # Shorts the research loop's fade book signals in the first hour and covers on each part's last day.
@@ -90,7 +101,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.shorts.run --state paper-log
+        run: .github/scripts/quiet.sh shorts python -m tradebot.shorts.run --state paper-log
 
       # The short-after-squeeze paper sleeve was retired on 11 Dec 2026 (James approved the audit; it is negative on real
       # IBKR borrow fees). Its rules still feed the strategy switcher; its old records stay in paper-log/squeeze/.
@@ -105,10 +116,10 @@ jobs:
           today=$(TZ=America/New_York date +%F); hm=$(TZ=America/New_York date +%H%M)
           mark=paper-log/shortdata/open_snap.txt
           if [ "$hm" -lt 0935 ] || [ "$(cat $mark 2>/dev/null)" = "$today" ]; then exit 0; fi
-          git fetch -q --depth 1 origin research-data
+          git fetch -q --depth 1 data research-data
           git worktree add -q -B research-data rd FETCH_HEAD
           mkdir -p rd/finra
-          python research/news_history/finra_backfill.py --update rd/finra --parts ibkr --snap open
+          .github/scripts/quiet.sh finra_backfill python research/news_history/finra_backfill.py --update rd/finra --parts ibkr --snap open
           cd rd
           git config user.name "short-data"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -116,8 +127,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "IBKR borrow open snapshot $today"
             for i in 1 2 3; do
-              git push -q origin research-data && break
-              git pull -q --rebase origin research-data
+              git push -q data research-data && break
+              git pull -q --rebase data research-data
             done
           fi
           cd .. && mkdir -p paper-log/shortdata && echo "$today" > $mark
@@ -131,7 +142,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python -m tradebot.intraday.run --state paper-log
+        run: .github/scripts/quiet.sh intraday python -m tradebot.intraday.run --state paper-log
 
       - name: Situations and book risk (records only, docs/situations.md)
         # Reads the files this pass already saved: no price request, no order. About a second.
@@ -139,8 +150,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: |
-          python -m tradebot.situation.run --state paper-log
-          python -m tradebot.risk.run --state paper-log
+          .github/scripts/quiet.sh situation python -m tradebot.situation.run --state paper-log
+          .github/scripts/quiet.sh risk python -m tradebot.risk.run --state paper-log
 
       - name: Overseer (checks the whole model; may switch new trades off, never changes a rule)
         if: always() && steps.gate.outputs.ok == 'true'
@@ -150,8 +161,9 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
           TRADER_OUTCOME: ${{ steps.trader.outcome }}
-        run: python -m tradebot.overseer.run --state paper-log
+        run: .github/scripts/quiet.sh overseer python -m tradebot.overseer.run --state paper-log
 
       - name: Update the dashboard (docs/dashboard.md)
         if: always() && steps.gate.outputs.ok == 'true'
@@ -163,7 +175,7 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: python -m tradebot.dashboard.build --state paper-log --publish
+        run: .github/scripts/quiet.sh dashboard-build python -m tradebot.dashboard.build --state paper-log --publish
 
       - name: Save the log
         if: always() && steps.gate.outputs.ok == 'true'
@@ -178,8 +190,8 @@ jobs:
             # replay this pass on top and retry, or the pass's records (and the switcher's picks) would be lost.
             # Both this job and the nightly ones rewrite dashboard/data.json: keep this run's copy on that one file.
             for i in 1 2 3 4; do
-              git push -q origin paper-log && break
-              git pull -q --rebase origin paper-log || {
+              git push -q data paper-log && break
+              git pull -q --rebase data paper-log || {
                 git checkout --theirs dashboard/data.json && git add dashboard/data.json && GIT_EDITOR=true git rebase --continue
               }
               [ "$i" = 4 ] && { echo "could not save the log after 4 tries"; exit 1; }

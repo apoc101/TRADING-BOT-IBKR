@@ -34,6 +34,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Point git at the data repository (config/data_repo.txt; remote "data")
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data_remote.sh
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -55,7 +61,7 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
-          git fetch --depth 1 origin research-data && git show FETCH_HEAD:sec/tickers_old.csv.gz > "$RUNNER_TEMP/old.csv.gz" || true
+          git fetch --depth 1 data research-data && git show FETCH_HEAD:sec/tickers_old.csv.gz > "$RUNNER_TEMP/old.csv.gz" || true
           parts=$(echo "${{ inputs.only }}" | tr ',' '\n' | grep -E '^(facts|sic|sp500|forms)$' | paste -sd, -)
           python research/news_history/fundamentals_backfill.py --out out_fund/sec --work "$RUNNER_TEMP/fund" \
             --from-year "${{ inputs.from_year }}" --parts "$parts" --old-tickers "$RUNNER_TEMP/old.csv.gz"
@@ -73,7 +79,7 @@ jobs:
       - name: Save to branch research-data
         run: |
           ls -la out out_finra out_fails || true
-          git fetch --depth 1 origin research-data && git worktree add -B research-data rd FETCH_HEAD || git worktree add --orphan -b research-data rd
+          git fetch --depth 1 data research-data && git worktree add -B research-data rd FETCH_HEAD || git worktree add --orphan -b research-data rd
           if [ -d out ]; then mkdir -p rd/sec && cp out/* rd/sec/; fi
           if [ -d out_finra ]; then mkdir -p rd/finra && cp out_finra/* rd/finra/; fi
           if [ -d out_fails ]; then mkdir -p rd/fails && cp out_fails/* rd/fails/; fi
@@ -83,4 +89,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "SEC history $(date -u '+%Y-%m-%d %H:%M') UTC" || echo "nothing new"
-          git push -q origin research-data
+          git push -q data research-data
