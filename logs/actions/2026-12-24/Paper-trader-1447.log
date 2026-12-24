@@ -1,0 +1,12 @@
+-- 14:47:06 crawler (exit 0, 1 lines)
+crawler: ok=True new signals=76 backfilled=0 errors=[] shape problems=[] reasons=[]
+-- 14:47:15 paper (exit 0, 3 lines)
+{"time": "09:47:15", "kind": "scan", "stocks": 454, "live_70_plus": 0, "evening_70_plus": 8, "dropped_waiting": 0, "reclaimed": 0, "opportunities": 0}
+{"time": "09:47:15", "kind": "switcher_recheck", "phase": "scan", "candidates": 119, "moved": ["ABVX -0.9%", "ADBE +2.1%", "ALB +0.2%", "ALHC +0.3%", "ALNY +0.6%", "AMBA -0.1%", "APLD +0.4%", "APTV +0.4%", "ASAN +0.5%", "ASTS +0.2%"]}
+{"time": "09:47:15", "kind": "pass", "bar": 0, "open": 0, "rules_version": "47fbb31/65f6b3d5"}
+-- 14:47:16 shorts (exit 0, 1 lines)
+{"time": "09:47:16", "kind": "pass", "open": 1, "rules_version": "47fbb31/65f6b3d5"}
+-- 14:48:37 finra_backfill (exit 0, 3 lines)
+ibkr ftp ftp3.interactivebrokers.com failed: timed out
+ibkr: 19924 rows, file date 2026-12-24, header ['sym', 'cur', 'name', 'con', 'isin', 'rebaterate', 'feerate', 'available', 'figi', '']
+ibkr month file 2026-12: 441555 rows
