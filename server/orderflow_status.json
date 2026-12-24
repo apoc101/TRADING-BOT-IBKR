@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T22:13:34.241765+00:00",
+ "time": "2026-12-24T22:23:39.284222+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -7,7 +7,7 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "CLRB",
+  "FLD",
   "REBN",
   "SGLY"
  ],
@@ -35,12 +35,12 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "CLRB": "catalyst",
+  "FLD": "catalyst",
   "REBN": "nonews",
   "SGLY": "flex"
  },
  "no_data": [],
- "last_tick_age_s": 20,
+ "last_tick_age_s": 128,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -49,7 +49,7 @@
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 8.0,
+ "l1_rows_per_min": 0.0,
  "watching": {
   "AAPL": [
    "liquid scanner MOST_ACTIVE_USD"
@@ -136,6 +136,10 @@
   "EVAX": [
    "gap +12% pm $0.0m",
    "news mover 10% #61631"
+  ],
+  "FLD": [
+   "news mover 10% #62045",
+   "scanner TOP_PERC_GAIN #14"
   ],
   "HCAC": [
    "gap +16% pm $0.0m",
@@ -274,9 +278,6 @@
   "VOGX": [
    "news fda #61504",
    "crawler watchlist #13"
-  ],
-  "WNW": [
-   "hot"
   ],
   "WTGUU": [
    "news volatility pause #61781",
@@ -465,16 +466,44 @@
    "on": true,
    "slot": "nonews",
    "score": 28.85
+  },
+  {
+   "t": "2026-12-24T22:16:43+00:00",
+   "symbol": "CLRB",
+   "on": false
+  },
+  {
+   "t": "2026-12-24T22:16:43+00:00",
+   "symbol": "FLD",
+   "on": true,
+   "slot": "catalyst",
+   "score": 25.36
   }
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 792,
-  "missing": 0,
-  "gaps": []
+  "minutes": 802,
+  "missing": 3,
+  "gaps": [
+   {
+    "from": "17:16",
+    "to": "17:17",
+    "minutes": 1
+   },
+   {
+    "from": "17:19",
+    "to": "17:20",
+    "minutes": 1
+   },
+   {
+    "from": "17:22",
+    "to": "17:23",
+    "minutes": 1
+   }
+  ]
  },
  "depth_venues": {
-  "CLRB": [
+  "FLD": [
    "NASDAQ",
    "IEX"
   ],
@@ -488,31 +517,13 @@
   ]
  },
  "rows": {
-  "l1": 1729194,
+  "l1": 1729222,
   "trades": 588041,
   "quotes": 394848,
   "depth": 1648826,
-  "events": 1587
+  "events": 1600
  },
  "errors": [
-  {
-   "t": 1798143359,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798144260,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798144260,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798145160,
    "code": 101,
@@ -554,6 +565,24 @@
    "code": 2152,
    "symbol": "REBN",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798150562,
+   "code": 101,
+   "symbol": "TVGN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798150562,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798150604,
+   "code": 2152,
+   "symbol": "FLD",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
