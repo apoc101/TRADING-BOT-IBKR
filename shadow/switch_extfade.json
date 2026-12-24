@@ -1,17 +1,9 @@
 {
- "for_session": "2026-12-23",
- "signal_date": "2026-12-22",
- "made": "2026-12-23T09:17:13.360539-05:00",
+ "for_session": "2026-12-24",
+ "signal_date": "2026-12-23",
+ "made": "2026-12-24T09:17:03.535939-05:00",
  "status": "cross-check: adds no picks yet",
  "settings": {
-  "main": {
-   "entry": "open",
-   "ext": 0.5,
-   "gap": 0.1,
-   "max_shares": null,
-   "hold": 1,
-   "stop": null
-  },
   "small": {
    "entry": "open",
    "ext": 1.0,
@@ -19,36 +11,44 @@
    "max_shares": null,
    "hold": 3,
    "stop": null
+  },
+  "main": {
+   "entry": "open",
+   "ext": 0.5,
+   "gap": 0.1,
+   "max_shares": null,
+   "hold": 1,
+   "stop": null
   }
  },
  "on": {
-  "main": false,
-  "small": false
+  "small": true,
+  "main": false
  },
- "universe": 2814,
- "active_out_of_hours": 1487,
+ "universe": 2815,
+ "active_out_of_hours": 1433,
  "signals": [
   {
-   "symbol": "NUAI",
-   "tier": "main",
-   "ah_late": 35068.0,
-   "pm_vol": 5447841.0,
-   "pm_px": 6.0994,
-   "prev_close": 5.11,
-   "avg_vol": 10747173.1,
-   "ext_ratio": 0.5102,
-   "pm_gap": 0.1936,
-   "on": false,
+   "symbol": "XIFR",
+   "tier": "small",
+   "ah_late": 1200.0,
+   "pm_vol": 7581607.0,
+   "pm_px": 10.829,
+   "prev_close": 5.51,
+   "avg_vol": 2788131.6,
+   "ext_ratio": 2.7197,
+   "pm_gap": 0.9653,
+   "on": true,
    "suspect": false
   }
  ],
  "near": [],
  "gappers": [
   {
-   "symbol": "NUAI",
-   "tier": "main",
-   "pm_gap": 0.1936,
-   "pm_px": 6.0994
+   "symbol": "XIFR",
+   "tier": "small",
+   "pm_gap": 0.9653,
+   "pm_px": 10.829
   }
  ]
 }
