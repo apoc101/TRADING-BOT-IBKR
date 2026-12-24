@@ -1,11 +1,11 @@
 {
- "time": "2026-12-24T09:58:25.799553+00:00",
+ "time": "2026-12-24T10:09:29.004681+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 73,
+ "streaming": 69,
  "hot": [
   "EHGO",
   "RGP",
@@ -17,8 +17,8 @@
   "ANT",
   "NVDA",
   "MP",
-  "MU",
   "AMZN",
+  "MU",
   "SPCX",
   "TSLA",
   "INTC",
@@ -26,11 +26,11 @@
   "AVGO",
   "TT",
   "MSFT",
-  "CRCL",
   "PLTR",
   "ORCL",
-  "META",
   "COIN",
+  "META",
+  "CRCL",
   "AAPL"
  ],
  "liquid_universe": 841,
@@ -45,11 +45,13 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
+  "CYCU",
+  "EZGO",
   "TVGN",
   "UPC"
  ],
- "line_cap": 73,
- "l1_rows_per_min": 769.6,
+ "line_cap": 69,
+ "l1_rows_per_min": 612.5,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -134,12 +136,6 @@
   "BL": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "BLDR": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "BMNR": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "BVC": [
    "news mover 10% #59049",
    "scanner TOP_PERC_LOSE #14"
@@ -174,16 +170,12 @@
    "news mover 10% #59062",
    "scanner TOP_PERC_GAIN #1"
   ],
-  "ENGY": [
-   "news news #58824",
-   "scanner TOP_PERC_LOSE #24"
-  ],
   "FICO": [
    "news news #59034",
    "switcher tax_loss_rebound_long buy"
   ],
   "FLD": [
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "HIMS": [
    "news news #59522",
@@ -195,7 +187,7 @@
   ],
   "HTCR": [
    "news mover 100% #58896",
-   "scanner HOT_BY_VOLUME #9"
+   "scanner HOT_BY_VOLUME #13"
   ],
   "HUBG": [
    "news news #58667",
@@ -212,9 +204,6 @@
   "INTC": [
    "news legal #59158",
    "liquid news legal, scanner MOST_ACTIVE_USD"
-  ],
-  "INTJ": [
-   "scanner TOP_PERC_LOSE #3"
   ],
   "INTU": [
    "news news #59280",
@@ -295,7 +284,7 @@
   ],
   "SVAQ": [
    "news merger-acquisition #59636",
-   "scanner HOT_BY_VOLUME #22"
+   "scanner HOT_BY_VOLUME #24"
   ],
   "TCOM": [
    "news listing notice #59167",
@@ -315,11 +304,11 @@
   "USAR": [
    "news mover 10% #59065",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "WYFI": [
    "news 13D stake #59634",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "XPEV": [
    "news insider sell #59262",
@@ -363,7 +352,7 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 57,
+  "minutes": 68,
   "missing": 0,
   "gaps": []
  },
@@ -382,25 +371,13 @@
   ]
  },
  "rows": {
-  "l1": 49357,
-  "trades": 40995,
-  "quotes": 14686,
-  "depth": 62986,
-  "events": 217
+  "l1": 57500,
+  "trades": 46059,
+  "quotes": 16885,
+  "depth": 73855,
+  "events": 239
  },
  "errors": [
-  {
-   "t": 1798102835,
-   "code": 2152,
-   "symbol": "FLD",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1798102844,
-   "code": 2152,
-   "symbol": "USAR",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: NYSENAT; IBEOS; T24X; MEMX; EARLY; LTSE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; TXSE; "
-  },
   {
    "t": 1798102844,
    "code": 2152,
@@ -429,6 +406,36 @@
    "t": 1798105520,
    "code": 101,
    "symbol": "UPC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798106419,
+   "code": 101,
+   "symbol": null,
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798106419,
+   "code": 300,
+   "symbol": null,
+   "msg": "Can't find EId with tickerId:251"
+  },
+  {
+   "t": 1798106420,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798106420,
+   "code": 101,
+   "symbol": "UPC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798106420,
+   "code": 101,
+   "symbol": "EZGO",
    "msg": "Max number of tickers has been reached"
   }
  ]
