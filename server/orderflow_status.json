@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T00:14:47.238953+00:00",
+ "time": "2026-12-24T00:24:50.501664+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 382.4,
+ "l1_rows_per_min": 339.9,
  "watching": {
   "AGLT": [
    "news news #58722"
@@ -106,7 +106,7 @@
   ],
   "FRSX": [
    "news other news #58460",
-   "scanner TOP_PERC_LOSE #24"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "HEPS": [
    "news news #57481"
@@ -224,8 +224,7 @@
   "UPC": [
    "gap +12% pm $2.2m",
    "news mover 10% #58909",
-   "crawler watchlist #40",
-   "scanner HOT_BY_VOLUME #25"
+   "crawler watchlist #40"
   ],
   "WLDS": [
    "gap +10% pm $0.0m",
@@ -484,7 +483,7 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 913,
+  "minutes": 923,
   "missing": 0,
   "gaps": []
  },
@@ -503,19 +502,13 @@
   ]
  },
  "rows": {
-  "l1": 1243822,
-  "trades": 820744,
-  "quotes": 569278,
-  "depth": 2344425,
-  "events": 2611
+  "l1": 1247277,
+  "trades": 821201,
+  "quotes": 569502,
+  "depth": 2344904,
+  "events": 2616
  },
  "errors": [
-  {
-   "t": 1798061499,
-   "code": 2152,
-   "symbol": "EHGO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798062351,
    "code": 101,
@@ -566,6 +559,12 @@
   },
   {
    "t": 1798070455,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798071356,
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
