@@ -122,6 +122,12 @@ class Recorder:
         self.halt_after: int | None = None
         self.sig_after: int | None = None
         self.scanner_rows: list[tuple[str, int, str]] = []
+        self.liquid_scan: list[tuple[str, int, str]] = []    # IBKR scans over $20+ stocks (liquid in-play slots)
+        self.liquid_universe: dict[str, dict] = {}           # symbol -> {close, adv_usd_m}; loaded per session
+        self.liquid_earnings: set[str] = set()               # liquid names reporting today (crawler calendar)
+        self.liquid_wide: dict[str, float] = {}              # liquid names quoted too wide today -> spread bps
+        self.liquid_now: list[str] = []                      # names holding a reserved place right now
+        self.liquid_only: set[str] = set()                   # of those, on the list only through the reservation
         self.news_extra: list[tuple[str, float, str]] = []
         self.errors: list[dict] = []
         self.no_data: set[str] = set()
@@ -260,6 +266,54 @@ class Recorder:
             except Exception as e:   # scanner trouble never stops the recorder
                 self.on_error(-1, -1, f"scanner {code}: {type(e).__name__}: {e}")
         self.scanner_rows = rows
+        lq = self.cfg["watchlist"].get("liquid") or {}
+        rows = []
+        for code in (lq.get("scanner_codes") or []) if self.liquid_universe else []:
+            try:
+                sub = ScannerSubscription(instrument="STK", locationCode="STK.US.MAJOR", scanCode=code,
+                                          numberOfRows=int(lq.get("scanner_rows", 50)),
+                                          abovePrice=float(lq.get("min_price", 20.0)))
+                for r in self.ib.reqScannerData(sub) or []:
+                    rows.append((r.contractDetails.contract.symbol, int(r.rank), code))
+            except Exception as e:
+                self.on_error(-1, -1, f"liquid scanner {code}: {type(e).__name__}: {e}")
+        self.liquid_scan = rows
+
+    def liquid_candidates(self, src: dict) -> list[tuple[str, float, str]]:
+        """Liquid in-play names for the reserved places, best first (watchlist.liquid_rows). A reserved name quoted
+        wider than `drop_spread_bps` in regular hours is left out for the rest of the day."""
+        lq = self.cfg["watchlist"].get("liquid") or {}
+        if not lq.get("slots") or not self.liquid_universe:
+            return []
+        ny = pd.Timestamp(self.clock(), unit="s", tz="UTC").tz_convert(NY)
+        if (9, 45) <= (ny.hour, ny.minute) < (15, 55):
+            for s in self.liquid_now:
+                t = self.tickers.get(s)
+                bid, ask = (_f(t.bid), _f(t.ask)) if t is not None else (None, None)
+                if bid and ask and ask > bid > 0:
+                    bps = 2e4 * (ask - bid) / (ask + bid)
+                    if bps > float(lq.get("drop_spread_bps", 30)) and s not in self.liquid_wide:
+                        self.liquid_wide[s] = round(bps, 1)
+                        self.store.event(ns(), s, "liquid_wide", str(round(bps, 1)))
+        return wl.liquid_rows(self.liquid_universe, src.get("news"), src.get("gap"), self.liquid_scan,
+                              self.liquid_earnings, self.liquid_now, self.liquid_wide, self.cfg["excluded"],
+                              int(lq.get("scanner_rows", 50)))
+
+    def load_liquid(self) -> None:
+        """Once a session: the liquid universe and which of its names report earnings today."""
+        from tradebot.orderflow import liquid
+        lq = self.cfg["watchlist"].get("liquid") or {}
+        self.liquid_universe = {s: v for s, v in liquid.load(self.root).items()
+                                if liquid.qualifies(v["close"], v["adv_usd_m"] * 1e6, float(lq.get("min_price", 20.0)),
+                                                    float(lq.get("min_adv_usd_m", 100.0)))} if lq.get("slots") else {}
+        self.liquid_earnings = set()
+        if self.liquid_universe and self.cr is not None and self.cr.configured:
+            try:
+                e = self.cr.earnings(sorted(self.liquid_universe), days=1)
+                self.liquid_earnings = {wl._sym(i.get("ticker")) for i in e.get("items") or []
+                                        if str(i.get("date"))[:10] == self.day} - {None}
+            except Exception as e:  # noqa: BLE001 - the calendar is one catalyst of several
+                self.on_error(-1, -1, f"liquid earnings: {type(e).__name__}: {e}")
 
     def sources(self) -> tuple[dict, dict]:
         now = self.clock()
@@ -283,7 +337,18 @@ class Recorder:
         # names already streaming get a small bonus so the list doesn't churn on noise
         src["streaming"] = [(s, 0.0, "streaming") for s in self.tickers if s not in self.cfg["core"]]
         never = set(self.cfg["excluded"])     # a data-permission message only keeps a name out of the hot set
-        ranked = wl.rank(src, self.cfg["lines"], self.cfg["core"], never)
+        lq = self.cfg["watchlist"].get("liquid") or {}
+        liquid = self.liquid_candidates(src)
+        # with places reserved, the list is cut to the lines IBKR actually gives (once learned), so the reserved
+        # names displace the bottom of the usual list instead of queueing behind names that already stream
+        cap = self.cfg["lines"] if (self.line_cap is None or not liquid) else max(len(self.cfg["core"]), min(self.cfg["lines"], self.line_cap))
+        ranked, self.liquid_only = wl.rank_reserved(src, cap, self.cfg["core"], never, liquid, int(lq.get("slots") or 0))
+        self.liquid_now = [e.symbol for e in ranked if any(str(r).startswith(wl.LIQUID + " ") for r in e.reasons)]
+        if liquid and self.line_cap is not None:      # hot names stay streaming whatever their rank: make room for them
+            extra = len([h for h in self.hot if h not in {e.symbol for e in ranked}])
+            keep = set(self.liquid_now) | set(self.hot)
+            for e in [e for e in reversed(ranked) if not e.core and e.symbol not in keep][:extra]:
+                ranked.remove(e)
         want = {e.symbol: e for e in ranked}
         for s in list(self.hot):        # hot names stay streaming
             want.setdefault(s, wl.Entry(s, 0, ["hot"]))
@@ -297,6 +362,7 @@ class Recorder:
         self.watch(add)
         self.store.event(ns(), None, "watchlist", str(len(self.tickers)),
                          {"added": add, "dropped": drop, "sources": {k: len(v) for k, v in src.items()},
+                          "liquid": self.liquid_now, "liquid_candidates": len(liquid),
                           "crawler_errors": info.get("errors"), "premarket_complete": info.get("premarket_complete"),
                           "premarket_snapshot": info.get("premarket_snapshot")})
         self.write_watchlist(ranked)
@@ -390,7 +456,7 @@ class Recorder:
             scores[s] = wl.hot_score(dv, move)
             self.vol_mark[s] = vol
         slots = max(h["depth"], h["tbt_last"])
-        never = set(self.no_data)
+        never = set(self.no_data) | self.liquid_only    # reserved-only names never take a hot slot (frozen rule)
         for s in scores:
             if self.is_etp(s):              # backstop: watch() already keeps ETPs off the list
                 never.add(s)
@@ -647,6 +713,8 @@ class Recorder:
               "connected": bool(self.ib.isConnected()), "delayed": self.delayed, "client_id": self.client_id,
               "streaming": len(self.tickers), "hot": self.hot_order,
               "selection": self.cfg["hot"].get("selection"),
+              "watch_selection": self.cfg["watchlist"].get("selection"), "liquid": self.liquid_now,
+              "liquid_universe": len(self.liquid_universe),
               "hot_slots": {h: self.hot_label.get(h) for h in self.hot_order}, "no_data": sorted(self.no_data)[:50],
               "last_tick_age_s": round(self.clock() - self.last_tick) if self.last_tick else None,
               "competing_session": self.competing_since is not None,
@@ -695,6 +763,7 @@ class Recorder:
         self.depth_refused.clear()
         self.news_extra, self.scanner_rows, self.vol_mark, self.halted = [], [], {}, {}
         self.hot_slot, self.hot_label, self.halt_at, self.halt_names = {}, {}, {}, {}
+        self.liquid_scan, self.liquid_wide, self.liquid_now, self.liquid_only = [], {}, [], set()
         self.rec_since, self.min_rows = None, {}
         self.seen_halts.clear()
         self.sig_after = None
@@ -710,6 +779,11 @@ class Recorder:
         self.store.event(ns(), None, "selection", h.get("selection"),
                          {k: h.get(k) for k in ("strata", "depth", "tbt_last", "tbt_bidask", "rerank_minutes",
                                                 "min_hold_minutes", "switch_ratio", "halt_window_minutes")})
+        w = cfg["watchlist"]
+        self.load_liquid()
+        self.store.event(ns(), None, "watch_selection", w.get("selection"),
+                         {**(w.get("liquid") or {}), "universe": len(self.liquid_universe),
+                          "earnings_today": sorted(self.liquid_earnings)})
         while self.clock() < end_s:
             if not self.ib.isConnected():
                 try:

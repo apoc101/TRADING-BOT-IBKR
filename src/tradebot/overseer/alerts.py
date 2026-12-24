@@ -29,11 +29,20 @@ def find_issue(s, repo: str, key: str) -> int | None:
     return next((i["number"] for i in r.json() if i["title"] == t or i["title"].startswith(t + " - ")), None)
 
 
+def _alert_repo() -> tuple[str | None, str | None]:
+    """Where alert issues go, and the token for it. The code repository is public and an alert names positions, so when
+    the bot's data lives in its own private repository (DATA_REPO, set from config/data_repo.txt) the issues go there."""
+    code, data = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("DATA_REPO")
+    if data and data != code:
+        return data, os.environ.get("DATA_REPO_TOKEN")
+    return code, os.environ.get("GITHUB_TOKEN")
+
+
 def sync(open_alerts: dict[str, int], findings: list[dict], halt: dict, when: str, log=print,
          repo: str | None = None, token: str | None = None, session=None) -> dict[str, int]:
     """Open an issue for each new alert, close the ones that cleared. Returns the new key -> issue number map.
     Never raises: a failed alert must not stop the log being saved."""
-    repo, token = repo or os.environ.get("GITHUB_REPOSITORY"), token or os.environ.get("GITHUB_TOKEN")
+    repo, token = repo or _alert_repo()[0], token or _alert_repo()[1]
     out = dict(open_alerts)
     if not (repo and token) and session is None:
         if os.environ.get("DASHBOARD_URL") and os.environ.get("IBKR_PUSH_TOKEN"):

@@ -22,9 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Point git at the data repository (config/data_repo.txt; remote "data")
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data_remote.sh
+
       - name: Check out the trading log (branch paper-log)
         run: |
-          git fetch --depth 50 origin paper-log
+          git fetch --depth 50 data paper-log
           git worktree add -B paper-log paper-log FETCH_HEAD
 
       - uses: actions/setup-python@v5
@@ -41,8 +47,8 @@ jobs:
           CRAWLER_BOT_TOKEN: ${{ secrets.CRAWLER_BOT_TOKEN }}      # optional: the crawler's hourly IBKR borrow figures for short picks
         run: |
           set -o pipefail          # without it a crash is hidden by tee and the run shows green
-          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
-          python -m tradebot.pipeline.switcher --state paper-log | tee -a "$GITHUB_STEP_SUMMARY"
+          git fetch -q --depth 1 data research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
+          .github/scripts/quiet.sh pipeline-switcher python -m tradebot.pipeline.switcher --state paper-log
 
       - name: Update the dashboard
         continue-on-error: true
@@ -53,7 +59,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         # written outside the trading log: a changed dashboard/data.json there would block the rebase in Save
-        run: python -m tradebot.dashboard.build --state paper-log --publish --out "$RUNNER_TEMP/data.json"
+        run: .github/scripts/quiet.sh dashboard-build python -m tradebot.dashboard.build --state paper-log --publish --out "$RUNNER_TEMP/data.json"
 
       - name: Save
         run: |
@@ -64,7 +70,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "Strategy switcher $(date -u '+%Y-%m-%d %H:%M') UTC"
             for i in 1 2 3; do
-              git push -q origin paper-log && break
-              git pull -q --rebase origin paper-log
+              git push -q data paper-log && break
+              git pull -q --rebase data paper-log
             done
           fi

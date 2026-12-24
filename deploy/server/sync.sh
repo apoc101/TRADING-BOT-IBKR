@@ -19,11 +19,24 @@ STATE=$ROOT/deploy_state
 mkdir -p "$STATE"
 asbot() { sudo -u tradebot "$@"; }
 now_ny() { TZ=America/New_York date +%H%M; }
+# The repository is public: IBKR account numbers and this server's name never go into the logs it publishes.
+HOST_RE=$(hostname -s 2>/dev/null | sed 's/[^A-Za-z0-9_-]//g'); [ -n "$HOST_RE" ] || HOST_RE=vps-none
+mask() { sed -E -e 's/\b(D[UF][A-Z]?|U)[0-9]{5,9}\b/<account>/g' -e "s/\\b(vps-[0-9A-Za-z]+|$HOST_RE)\\b(\\.[A-Za-z0-9.-]+)?/<server>/g"; }
 
 # ---- 1. deploy -------------------------------------------------------------------------------------------------
 asbot git -C "$BOT" fetch -q origin main || echo "fetch failed"
 new=$(asbot git -C "$BOT" rev-parse origin/main 2>/dev/null || echo "")
 old=$(cat "$STATE/deployed" 2>/dev/null || asbot git -C "$BOT" rev-parse HEAD)
+# the recorder's own units are kept equal to the repo on every run, not only in the deploy that changed them: the
+# backfill unit sat on its first version (8 h limit, 1G) for 10 days because the deploy that changed it missed it.
+# Installing a unit never restarts anything; a running job keeps its old limits until its next start.
+for u in "$BOT"/deploy/recorder/*.service "$BOT"/deploy/recorder/*.timer; do
+  i="/etc/systemd/system/$(basename "$u")"
+  if [ -f "$i" ] && ! cmp -s "$u" "$i"; then
+    install -m 644 "$u" /etc/systemd/system/ && systemctl daemon-reload \
+      && echo "$(date -u +%FT%TZ) unit $(basename "$u") brought up to date" >> "$STATE/history.log"
+  fi
+done
 if [ -n "$new" ] && [ "$new" != "$old" ]; then
   changed=$(asbot git -C "$BOT" diff --name-only "$old" "$new" 2>/dev/null || echo "ALL")
   asbot git -C "$BOT" reset -q --hard "$new"
@@ -130,13 +143,24 @@ fi
 LOCK=$ROOT/state/paperlog.lock
 mkdir -p "$ROOT/state" && { [ -e "$LOCK" ] || install -o tradebot -g tradebot -m 644 /dev/null "$LOCK"; }
 exec 9<"$LOCK"
+# where the data branches live (config/data_repo.txt; empty = this repository, as before) and the second deploy key
+data_problem=""
+. "$BOT/deploy/server/data_remote.sh" 2>/dev/null || { DATA_REPO=""; data_point() { return 0; }; data_where() { echo bot; }; data_key() { :; }; }
+data_pub=$(data_key 2>/dev/null || true)
 # explicit refspec + rebase onto the tracking ref: "git pull --rebase" can fail with "Cannot rebase onto multiple
 # branches" when FETCH_HEAD holds several refs
+# If the branch's history was rewritten on GitHub, only commits not pushed yet are carried over (never the old history).
 logsync() {
-  asbot git -C "$LOG" fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" \
-    && asbot git -C "$LOG" rebase -q origin/paper-log || { asbot git -C "$LOG" rebase --abort 2>/dev/null; return 1; }
+  local ref=refs/remotes/origin/paper-log old
+  old=$(asbot git -C "$LOG" rev-parse -q --verify $ref)
+  asbot git -C "$LOG" fetch -q origin "+refs/heads/paper-log:$ref" || return 1
+  if [ -n "$old" ] && ! asbot git -C "$LOG" merge-base --is-ancestor "$old" $ref; then
+    asbot git -C "$LOG" rebase -q --onto $ref "$old" && return 0
+    asbot git -C "$LOG" rebase --abort 2>/dev/null; asbot git -C "$LOG" update-ref $ref "$old"; return 1
+  fi
+  asbot git -C "$LOG" rebase -q $ref || { asbot git -C "$LOG" rebase --abort 2>/dev/null; return 1; }
 }
-if flock -w 120 9; then logsync || echo "log sync failed"; flock -u 9; else echo "paper-log lock busy; no sync"; fi
+if flock -w 120 9; then data_point "$LOG" || data_problem=$DATA_PROBLEM; logsync || echo "log sync failed"; flock -u 9; else echo "paper-log lock busy; no sync"; fi
 D=$LOG/server
 asbot mkdir -p "$D/reports"
 # hourly order-flow features for the intraday pattern engine (src/tradebot/intraday/tape.py): every finished
@@ -156,6 +180,13 @@ timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape -
   echo "\"gateway_down_min\": $gw_down_min,"
   echo "\"disk_free_gb\": $(df -BG --output=avail "$ROOT" | tail -1 | tr -dc 0-9),"
   echo "\"orderflow_mb\": $(du -sm "$OF" 2>/dev/null | cut -f1 || echo 0),"
+  printf '"data_remote": {"wanted": "%s", "checkouts": {' "$DATA_REPO"
+  sep=""
+  for c in paper-log paper-log-jobs paper-log-shadow research-data; do
+    w=$(data_where "$ROOT/$c"); [ "$w" = none ] && continue
+    printf '%s"%s": "%s"' "$sep" "$c" "$w"; sep=", "
+  done
+  printf '}, "problem": "%s"},\n' "$(printf %s "$data_problem" | tr -d '"\\')"
   echo "\"services\": {"
   first=1
   for s in ibgateway tradebot-recorder tradebot-ibkr-watch tradebot-ibkr.timer tradebot-orderflow-backup.timer tradebot-orderflow-backfill.timer tradebot-orderflow-backfill tradebot-sync.timer tradebot-alpaca-pass.timer tradebot-postday.timer; do
@@ -166,6 +197,8 @@ timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape -
   echo "}}"
 } > /tmp/server_status.json
 install -o tradebot -m 644 /tmp/server_status.json "$D/status.json"
+# the PUBLIC half of the data deploy key, for pasting into the data repository's Deploy keys (never the private half)
+[ -n "${data_pub:-}" ] && [ -f "$data_pub" ] && install -o tradebot -m 644 "$data_pub" "$D/data_deploy_key.pub"
 for f in status.json backup.json restore_test.json; do
   [ -f "$OF/$f" ] && install -o tradebot -m 644 "$OF/$f" "$D/orderflow_$f"
 done
@@ -181,12 +214,12 @@ if systemctl is-failed -q tradebot-orderflow-backfill 2>/dev/null; then
 fi
 # the Gateway's own log (IBC login steps), passwords never printed by IBC; any line naming one is dropped anyway
 ( cd "$BOT/deploy/server" && timeout 30 docker compose -p ibgateway logs --tail 120 --no-color 2>&1 ) \
-  | grep -viE 'password|passwd|secret|token' | tail -100 > /tmp/gateway_log.txt
+  | grep -viE 'password|passwd|secret|token' | tail -100 | mask > /tmp/gateway_log.txt
 install -o tradebot -m 644 /tmp/gateway_log.txt "$D/gateway_log.txt"
 # the backfill's own log (last run): start, phases, errors, exit status, so a failed night can be diagnosed remotely
 { systemctl show tradebot-orderflow-backfill -p ActiveState -p Result -p ExecMainStatus -p ExecMainExitTimestamp 2>/dev/null
   journalctl -u tradebot-orderflow-backfill --since "-30 hours" --no-pager -q -o short-iso 2>/dev/null | tail -80
-} > /tmp/backfill_log.txt; install -o tradebot -m 644 /tmp/backfill_log.txt "$D/backfill_log.txt"
+} | mask > /tmp/backfill_log.txt; install -o tradebot -m 644 /tmp/backfill_log.txt "$D/backfill_log.txt"
 [ -f "$OF/history/study.md" ] && install -o tradebot -m 644 "$OF/history/study.md" "$D/backfill_study.md"
 [ -f "$OF/history/study.json" ] && install -o tradebot -m 644 "$OF/history/study.json" "$D/backfill_study.json"
 # research files the cloud research loop reads from paper-log: build the backfill study once if missing, then export
@@ -203,7 +236,7 @@ latest=$(ls -1d "$OF"/20??-??-?? 2>/dev/null | tail -1)
 [ -n "$latest" ] && [ -f "$latest/summary.json" ] && install -o tradebot -m 644 "$latest/summary.json" "$D/orderflow_last_summary.json"
 [ -n "$latest" ] && [ -f "$latest/watchlist.json" ] && install -o tradebot -m 644 "$latest/watchlist.json" "$D/orderflow_watchlist.json"
 journalctl -u tradebot-recorder -u ibgateway -u tradebot-orderflow-backfill --since "-15 min" --no-pager -q 2>/dev/null \
-  | grep -iE 'error|warn|fail|10197|2152|login' | tail -40 > /tmp/server_log.txt
+  | grep -iE 'error|warn|fail|10197|2152|login' | tail -40 | mask > /tmp/server_log.txt
 install -o tradebot -m 644 /tmp/server_log.txt "$D/recent_warnings.txt"
 tail -50 "$STATE/history.log" 2>/dev/null > /tmp/deploys.txt && install -o tradebot -m 644 /tmp/deploys.txt "$D/deploys.txt"
 cd "$LOG" || exit 0

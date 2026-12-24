@@ -25,9 +25,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Point git at the data repository (config/data_repo.txt; remote "data")
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data_remote.sh
+
       - name: Check out the trading log (branch paper-log)
         run: |
-          git fetch --depth 50 origin paper-log
+          git fetch --depth 50 data paper-log
           git worktree add -B paper-log paper-log FETCH_HEAD
 
       - uses: actions/setup-python@v5
@@ -44,9 +50,8 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           START: ${{ inputs.start }}
         run: |
-          git fetch -q --depth 1 origin research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
-          python -m tradebot.newslab.tracker --state paper-log --seed-from "${START:-2026-04-29}" --sec-shares /tmp/shares.csv.gz
-          cat paper-log/analysis/news_tracker.md >> "$GITHUB_STEP_SUMMARY"
+          git fetch -q --depth 1 data research-data && git show FETCH_HEAD:sec/shares.csv.gz > /tmp/shares.csv.gz || true
+          .github/scripts/quiet.sh newslab-tracker python -m tradebot.newslab.tracker --state paper-log --seed-from "${START:-2026-04-29}" --sec-shares /tmp/shares.csv.gz
 
       - name: Save
         run: |
@@ -57,7 +62,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "News tracker seed from ${{ inputs.start }}"
             for i in 1 2 3; do
-              git push -q origin paper-log && break
-              git pull -q --rebase origin paper-log
+              git push -q data paper-log && break
+              git pull -q --rebase data paper-log
             done
           fi

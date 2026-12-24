@@ -12,6 +12,11 @@ on:
       - "tests/**"
       - "config/**"
       - "research/**"
+      # ...but not its notes and result ledgers, which change several times a day and cannot break a test
+      # (23 Dec 2026: 239 test runs in the month, the free Actions minutes ran out)
+      - "!research/**/*.md"
+      - "!research/**/*.jsonl"
+      - "!research/**/ledger/**"
       - "pyproject.toml"
       - ".github/workflows/tests.yml"
   workflow_dispatch:

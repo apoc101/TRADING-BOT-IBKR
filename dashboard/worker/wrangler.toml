@@ -19,7 +19,7 @@ id = "KV_NAMESPACE_ID"
 # Same times as .github/workflows/paper-trader.yml, whose own schedule GitHub runs late or not at all.
 [triggers]
 # The third starts the post-day analyst 20 minutes after the close (20:20 UTC in summer, 21:20 in winter;
-# the early winter run finds the market still open and does nothing). worker.js tells it apart by its time.
+# worker.js starts only the one that is 16:20 New York and skips the other). worker.js tells it apart by its time.
 # Its 22:20 UTC run only acts when the trading server runs the post-day analysis and that run failed or never came
 # (docs/server-jobs.md).
 # The first also runs the server health check (worker.js serverHealth) every 5 minutes, all week; the paper trader

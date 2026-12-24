@@ -24,6 +24,17 @@ hot:
   switch_ratio: 1.5       # a challenger needs this many times the weakest incumbent's score
   catalyst_boost: 1.5     # only used by the old rule (no strata): live score x this for news/gap/switcher names
 watchlist:
+  # LABELLED RULE (docs/orderflow.md "Liquid in-play slots"). The label is written to the day's events, status.json
+  # and the research pool (column wl_sel). Changing `liquid` below, or watchlist.liquid_rows / rank_reserved, needs
+  # a new label: tests/test_orderflow.py fails if you forget.
+  selection: "2026-12-19.liquid18"
+  liquid:
+    slots: 18               # Level 1 places kept for liquid in-play names (taken from the bottom of the usual list)
+    min_price: 20.0         # the liquid universe: last close at least this ...
+    min_adv_usd_m: 100.0    # ... and at least this much traded a day on average (config/orderflow_liquid.csv)
+    scanner_codes: [TOP_PERC_GAIN, TOP_PERC_LOSE, HOT_BY_VOLUME, MOST_ACTIVE_USD]   # run over $20+ stocks only
+    scanner_rows: 50
+    drop_spread_bps: 30     # a liquid name quoted wider than this in regular hours loses its place for the day
   rebuild_minutes: 15     # new crawler signals and scanner names are added through the day
   news_hours: 20          # crawler news signals this many hours back count as "news names"
   scanner_codes: [TOP_PERC_GAIN, HOT_BY_VOLUME, TOP_PERC_LOSE]

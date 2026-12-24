@@ -30,9 +30,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Point git at the data repository (config/data_repo.txt; remote "data")
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data_remote.sh
+
       - name: Check out the trading log (branch paper-log)
         run: |
-          git fetch --depth 50 origin paper-log
+          git fetch --depth 50 data paper-log
           git worktree add -B paper-log paper-log FETCH_HEAD
 
       - uses: actions/setup-python@v5
@@ -47,7 +53,7 @@ jobs:
         env:
           ACTION: ${{ inputs.action }}
           REASON: ${{ inputs.reason }}
-        run: python -m tradebot.control --state paper-log --action "$ACTION" --by James --reason "$REASON" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: .github/scripts/quiet.sh control python -m tradebot.control --state paper-log --action "$ACTION" --by James --reason "$REASON"
 
       - name: Update the dashboard
         continue-on-error: true
@@ -57,7 +63,7 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: python -m tradebot.dashboard.build --state paper-log --publish
+        run: .github/scripts/quiet.sh dashboard-build python -m tradebot.dashboard.build --state paper-log --publish
 
       - name: Save the log
         run: |
@@ -68,7 +74,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "Bot control: ${{ inputs.action }} $(date -u '+%Y-%m-%d %H:%M') UTC"
             for i in 1 2 3; do
-              git push -q origin paper-log && break
-              git pull -q --rebase origin paper-log
+              git push -q data paper-log && break
+              git pull -q --rebase data paper-log
             done
           fi

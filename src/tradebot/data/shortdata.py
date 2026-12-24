@@ -17,7 +17,7 @@ Stored once on the branch research-data under finra/ and topped up nightly by th
     sv = shortdata.short_volume(2024)    # from 2024 on
 
 Reads a local checkout if SHORTDATA_DIR points at one (e.g. a research-data worktree's finra/), otherwise pulls the
-files from origin/research-data with git once and caches them in ~/.cache/shortdata.
+files from the research-data branch (bot repo, or the data repo named in config/data_repo.txt) with git once and caches them in ~/.cache/shortdata.
 Short interest is published about 8 business days after its settlement date: use `public_date`, never
 settlement_date, as the first day a strategy may know it.
 """
@@ -35,12 +35,22 @@ REPO = Path(__file__).resolve().parents[3]
 PUBLISH_LAG_BDAYS = 8
 
 
+_REF: dict[str, str] = {}
+
+
+def _ref(refresh: bool = False) -> str:
+    """Commit of the research-data branch, in the bot repo or the data repo (config/data_repo.txt)."""
+    if refresh or "ref" not in _REF:
+        from tradebot.data import datarepo
+        _REF["ref"] = datarepo.fetch("research-data") or "origin/research-data"
+    return _REF["ref"]
+
+
 def _files() -> list[str]:
     local = os.environ.get("SHORTDATA_DIR")
     if local:
         return sorted(p.name for p in Path(local).glob("*.csv.gz"))
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=600)
-    out = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", "origin/research-data", "finra/"],
+    out = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", _ref(True), "finra/"],
                          capture_output=True, text=True, timeout=60).stdout
     return sorted(Path(x).name for x in out.split())
 
@@ -53,7 +63,7 @@ def _read(name: str, refresh: bool = False) -> pd.DataFrame | None:
     CACHE.mkdir(parents=True, exist_ok=True)
     p = CACHE / name
     if refresh or not p.exists():
-        r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/research-data:finra/{name}"],
+        r = subprocess.run(["git", "-C", str(REPO), "show", f"{_ref()}:finra/{name}"],
                            capture_output=True, timeout=600)
         if r.returncode != 0:
             return None

@@ -1,4 +1,5 @@
 """The Alpaca pass and post-day analysis on the trading server (docs/server-jobs.md)."""
+import os
 import json
 import shutil
 import subprocess
@@ -210,6 +211,62 @@ def test_server_scripts_parse_and_units_are_capped_and_installed():
     assert "paper.run --state \"$LOG\" --shadow" in job and "flock -w 120 9" in job
 
 
+def _shell_function(script, name):
+    """A function's source, lifted out of a server script so it can run on its own."""
+    lines = (SERVER / script).read_text().splitlines()
+    i = next(k for k, x in enumerate(lines) if x.startswith(f"{name}() {{"))
+    if lines[i].endswith("}"):
+        return lines[i]
+    return "\n".join(lines[i:next(k for k in range(i, len(lines)) if lines[k] == "}") + 1])
+
+
+def test_published_server_logs_hide_account_numbers_and_the_server_name():
+    # made-up values: the repository is public
+    text = ("dialog: DUX000111 Trader Workstation Configuration\nDec 23 vps-0a1b2c3d python[1]: U0001112 and DU000111\n"
+            "at vps-0a1b2c3d.vps.example.net and myhost\nStock(conId=902535773, symbol='UNH') ERROR 10197 DURN\n")
+    out = subprocess.run(["bash", "-c", "HOST_RE=myhost\n" + _shell_function("sync.sh", "mask") + "\nmask"],
+                         input=text, capture_output=True, text=True, check=True).stdout
+    assert out == ("dialog: <account> Trader Workstation Configuration\nDec 23 <server> python[1]: <account> and <account>\n"
+                   "at <server> and <server>\nStock(conId=902535773, symbol='UNH') ERROR 10197 DURN\n")
+    sync = (SERVER / "sync.sh").read_text()
+    for f in ("gateway_log", "backfill_log", "server_log"):
+        assert f"| mask > /tmp/{f}.txt" in sync
+
+
+@pytest.mark.parametrize("script", ["sync.sh", "run_pass.sh", "alpaca_jobs.sh"])
+def test_log_sync_follows_a_rewritten_history_and_keeps_unpushed_commits(tmp_path, script):
+    def git(d, *a):
+        return subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@example.com", *a],
+                              check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(d, name, text):
+        (d / name).write_text(text)
+        git(d, "add", "-A")
+        git(d, "commit", "-q", "-m", f"{name} {text}")
+
+    remote, seed, server = tmp_path / "r.git", tmp_path / "seed", tmp_path / "server"
+    subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+    subprocess.run(["git", "init", "-q", "-b", "paper-log", str(seed)], check=True)
+    commit(seed, "base", "1")
+    base = git(seed, "rev-parse", "HEAD")
+    commit(seed, "log", "secret 1")
+    commit(seed, "log", "secret 2")
+    git(seed, "push", "-q", str(remote), "paper-log")
+    subprocess.run(["git", "clone", "-q", "-b", "paper-log", str(remote), str(server)], check=True)
+    git(server, "config", "user.name", "s"), git(server, "config", "user.email", "s@example.com")
+    commit(server, "trades", "unpushed")
+    git(seed, "reset", "-q", "--hard", base)                  # the same history, rewritten
+    commit(seed, "log", "masked 1")
+    commit(seed, "log", "masked 2")
+    git(seed, "push", "-q", "-f", str(remote), "paper-log")
+    call = f'asbot() {{ "$@"; }}\nLOG={server}\ncd {server}\n{_shell_function(script, "logsync")}\nlogsync {server}'
+    for _ in range(2):                                         # the second sync is an ordinary one
+        subprocess.run(["bash", "-c", call], check=True)
+        assert (server / "log").read_text() == "masked 2" and (server / "trades").read_text() == "unpushed"
+        assert "secret" not in git(server, "log", "-p", "HEAD")
+        assert git(server, "rev-list", "--count", "origin/paper-log..HEAD") == "1"
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
 def test_worker_stands_github_down_only_for_a_primary_server_that_is_reporting(tmp_path):
     src = (ROOT / "dashboard" / "worker" / "worker.js").read_text()
@@ -278,3 +335,144 @@ console.log(JSON.stringify([
     out = subprocess.run(["node", str(tmp_path / "t.mjs")], capture_output=True, text=True, check=True).stdout
     assert json.loads(out) == ["-", "server_silent", "-", "server_silent", "pass_stale", "-", "pass_failing", "postday_missing",
                                "-", "-", "actions_minutes", "-", "-", 790, "backup_restore_failed"]
+
+
+def test_data_remote_helper_moves_a_shallow_checkout_only_when_safe(tmp_path):
+    """config/data_repo.txt decides where paper-log is pushed; a shallow checkout moves only once the data repository
+    shares a commit with it, and an empty setting means the code repository, as before."""
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+           "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null"}
+    git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd, env=env, check=True, capture_output=True, text=True)
+    code = tmp_path / "code.git"
+    git("init", "-q", "--bare", str(code))
+    w = tmp_path / "w"
+    git("clone", "-q", str(code), str(w))
+    (w / "config").mkdir()
+    (w / "config" / "data_repo.txt").write_text("# comment only\n")
+    git("add", "-A", cwd=w); git("commit", "-qm", "code", cwd=w); git("push", "-q", "origin", "HEAD:main", cwd=w)
+    git("checkout", "-q", "--orphan", "paper-log", cwd=w)
+    for i in range(4):
+        (w / "log.txt").write_text(str(i)); git("add", "-A", cwd=w); git("commit", "-qm", f"log {i}", cwd=w)
+    git("push", "-q", "origin", "paper-log", cwd=w)
+    bot = tmp_path / "bot"
+    git("clone", "-q", "--branch", "main", f"file://{code}", str(bot))
+    log = tmp_path / "paper-log"
+    git("clone", "-q", "--depth", "2", "--branch", "paper-log", "--single-branch", f"file://{code}", str(log))
+    data = tmp_path / "o" / "data.git"
+    data.parent.mkdir()
+    git("init", "-q", "--bare", str(data))
+
+    def helper(cmd):
+        r = subprocess.run(["bash", "-euc", f'BOT={bot}; . {SERVER}/data_remote.sh; {cmd}'], env={
+            **env, "DATA_REMOTE_BASE": f"file://{tmp_path}/"}, capture_output=True, text=True)
+        return r.returncode, r.stdout.strip()
+
+    # empty setting: nothing changes
+    assert helper(f'data_point {log}; echo "[$DATA_REPO]" $(data_where {log})') == (0, "[] bot")
+    (bot / "config" / "data_repo.txt").write_text("# where the data lives\no/data\n")
+    # the data repository has no such branch yet: stay, and say why
+    rc, out = helper(f'data_point {log} || echo "$DATA_PROBLEM"; data_where {log}')
+    assert "cannot read branch paper-log" in out and out.endswith("bot")
+    # seeded with unrelated history: still refused (a rebase could not work); a throwaway checkout may move
+    o = tmp_path / "other"
+    git("init", "-q", str(o)); (o / "x").write_text("x"); git("add", "-A", cwd=o); git("commit", "-qm", "x", cwd=o)
+    git("push", "-q", str(data), "HEAD:paper-log", cwd=o)
+    rc, out = helper(f'data_point {log} || echo "$DATA_PROBLEM"; data_where {log}')
+    assert "shares no commit" in out and out.endswith("bot")
+    # seeded from the full mirror, one commit ahead of the server (someone else pushed): moves, and a rebase + push works
+    (w / "log.txt").write_text("ahead"); git("add", "-A", cwd=w); git("commit", "-qm", "ahead", cwd=w)
+    git("push", "-q", "-f", str(data), "paper-log:paper-log", cwd=w)
+    assert helper(f'data_point {log}; data_where {log}') == (0, "data")
+    git("fetch", "-q", "origin", "+refs/heads/paper-log:refs/remotes/origin/paper-log", cwd=log)
+    git("rebase", "-q", "origin/paper-log", cwd=log)
+    (log / "server.txt").write_text("s"); git("add", "-A", cwd=log); git("commit", "-qm", "server", cwd=log)
+    git("push", "-q", "origin", "HEAD:paper-log", cwd=log)
+    assert "server" in git("log", "--format=%s", "-1", "paper-log", cwd=data).stdout
+    assert helper(f'data_point {log}; data_where {log}') == (0, "data")     # already there: nothing to do
+
+
+def _logsync(script: str) -> str:
+    """The logsync function of a server script, as written."""
+    lines = (SERVER / script).read_text().splitlines()
+    i = next(k for k, ln in enumerate(lines) if ln.startswith("logsync() {"))
+    j = next(k for k in range(i, len(lines)) if lines[k] == "}")
+    return "\n".join(lines[i:j + 1])
+
+
+@pytest.mark.parametrize("script,call", [("sync.sh", "logsync"), ("run_pass.sh", "logsync"),
+                                         ("alpaca_jobs.sh", 'logsync "$LOG"')])
+def test_nothing_is_lost_when_the_old_remote_is_ahead_of_the_seed_at_the_switch(tmp_path, script, call):
+    """The data repository is seeded, then the old remote gets more commits before the server switches. Those commits
+    and the server's own unpushed one must all arrive in the data repository, through each script's real logsync."""
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+           "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null"}
+    git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd, env=env, check=True, capture_output=True, text=True)
+    code = tmp_path / "code.git"
+    git("init", "-q", "--bare", str(code))
+    w = tmp_path / "w"
+    git("clone", "-q", str(code), str(w))
+    (w / "config").mkdir()
+    (w / "config" / "data_repo.txt").write_text("o/data\n")
+    git("add", "-A", cwd=w); git("commit", "-qm", "code", cwd=w); git("push", "-q", "origin", "HEAD:main", cwd=w)
+    git("checkout", "-q", "--orphan", "paper-log", cwd=w)
+    git("rm", "-rqf", ".", cwd=w)
+
+    def old_remote_commit(name):
+        (w / f"{name}.txt").write_text(name); git("add", "-A", cwd=w); git("commit", "-qm", name, cwd=w)
+        git("push", "-q", "origin", "paper-log", cwd=w)
+    for i in range(5):
+        old_remote_commit(f"before{i}")
+    data = tmp_path / "o" / "data.git"
+    data.parent.mkdir()
+    git("init", "-q", "--bare", str(data))
+    git("push", "-q", str(data), "paper-log:paper-log", cwd=w)             # the seed (full history)
+    for i in range(3):
+        old_remote_commit(f"after_seed{i}")                                 # the old remote moves on
+    bot = tmp_path / "bot"
+    git("clone", "-q", "--branch", "main", f"file://{code}", str(bot))
+    log = tmp_path / "paper-log"                                            # shallow, up to date with the OLD remote
+    git("clone", "-q", "--depth", "6", "--branch", "paper-log", "--single-branch", f"file://{code}", str(log))
+    (log / "unpushed.txt").write_text("u"); git("add", "-A", cwd=log); git("commit", "-qm", "unpushed", cwd=log)
+    sh = f'''set -u
+BOT={bot}; LOG={log}; asbot() {{ "$@"; }}
+. {SERVER}/data_remote.sh
+{_logsync(script)}
+cd "$LOG"
+data_point "$LOG" || {{ echo "not moved: $DATA_PROBLEM"; exit 1; }}
+{call} || {{ echo "logsync failed"; exit 1; }}
+git push -q origin HEAD:paper-log
+'''
+    r = subprocess.run(["bash", "-c", sh], env={**env, "DATA_REMOTE_BASE": f"file://{tmp_path}/"},
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    got = git("log", "--format=%s", "paper-log", cwd=data).stdout.split()
+    assert got == ["unpushed", "after_seed2", "after_seed1", "after_seed0"] + [f"before{i}" for i in (4, 3, 2, 1, 0)]
+
+
+def test_alerts_go_to_the_data_repository_when_one_is_named(monkeypatch):
+    from tradebot.overseer import alerts
+    monkeypatch.setenv("GITHUB_REPOSITORY", "me/code")
+    monkeypatch.setenv("GITHUB_TOKEN", "code-token")
+    monkeypatch.delenv("DATA_REPO", raising=False)
+    assert alerts._alert_repo() == ("me/code", "code-token")
+    monkeypatch.setenv("DATA_REPO", "me/code")                    # the same repository: nothing changes
+    assert alerts._alert_repo() == ("me/code", "code-token")
+    monkeypatch.setenv("DATA_REPO", "me/data")
+    monkeypatch.setenv("DATA_REPO_TOKEN", "data-token")
+    assert alerts._alert_repo() == ("me/data", "data-token")
+
+
+def test_public_workflows_keep_bot_output_out_of_the_job_log():
+    """The code repository is public: no bot step may print to the job log or the job summary, and the data
+    branches are reached through the "data" remote only."""
+    import re
+    wf = ROOT / ".github" / "workflows"
+    for name in ("paper-trader", "post-day-analysis", "switcher-run", "intraday-patterns", "news-tracker-seed", "bot-control"):
+        src = (wf / f"{name}.yml").read_text()
+        assert "data_remote.sh" in src, name
+        assert not re.search(r"origin (paper-log|research-data)", src), name
+        for line in src.splitlines():
+            if re.search(r"python (-m tradebot\.|research/)", line) and "--kv-id" not in line:
+                assert "quiet.sh" in line, f"{name}: {line.strip()}"
+            if "GITHUB_STEP_SUMMARY" in line:
+                assert "Skipped:" in line, f"{name}: {line.strip()}"

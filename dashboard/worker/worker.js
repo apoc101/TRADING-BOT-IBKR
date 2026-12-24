@@ -95,6 +95,12 @@ export default {
       catch (e) { why = `server jobs check failed (${e})`; }
       if (why) { console.log(`skip post-day-analysis.yml (late check): ${why}`); return; }
     }
+    // The cron fires at both 20:20 and 21:20 UTC so one of them is 16:20 New York in summer and in winter. The other
+    // one is an hour early (before the close) or an hour late (a second run): only the 16:20 New York one goes ahead.
+    if (analyst && t.getUTCHours() !== 22 && Math.abs(nyClock(event.scheduledTime).min - (16 * 60 + 20)) > 10) {
+      console.log(`skip post-day-analysis.yml (${event.cron}): not 16:20 New York`);
+      return;
+    }
     if (event.cron.startsWith("1,6,11,")) {
       // every 5 minutes, all week: the server health check; the trader only on its old :01/:16/:31/:46 slots
       ctx.waitUntil(serverHealth(env, event.scheduledTime));

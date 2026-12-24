@@ -26,7 +26,19 @@ mkdir -p "$STATE" "$ROOT/state" 2>/dev/null
 [ -r "$LOCK" ] || { echo "no paper-log lock file ($LOCK)"; exit 1; }
 exec 9<"$LOCK"                     # flock works on a read-only descriptor, whoever created the file
 cd "$BOT" || exit 1
-REPO=$(git -C "$BOT" remote get-url origin)
+# Where the data branches (paper-log, research-data) live: deploy/server/data_remote.sh sets DATA_URL from
+# config/data_repo.txt (the private data repository once it is named there) and offers data_point <checkout>,
+# which moves an existing checkout's origin over. Without the helper, or with no repository named: this code
+# repository, as before.
+DATA_URL=""
+# shellcheck disable=SC1091
+[ -f "$BOT/deploy/server/data_remote.sh" ] && . "$BOT/deploy/server/data_remote.sh"
+REPO=${DATA_URL:-$(git -C "$BOT" remote get-url origin)}
+repoint() {   # repoint CHECKOUT [BRANCH] [reset]: under the lock; the job carries on either way
+  declare -F data_point >/dev/null || return 0
+  data_point "$@" >> "$LOGF" 2>&1 || echo "$1 stays on its old remote: ${DATA_PROBLEM:-unknown reason}" | tee -a "$LOGF"
+  return 0
+}
 NYDATE=$(TZ=America/New_York date +%F)
 
 MODE=$("$PY" -m tradebot.serverjobs mode "$JOB" 2>/dev/null || echo off)
@@ -74,8 +86,15 @@ ensure_log() {   # a paper-log checkout of our own
 }
 logsync() {   # explicit refspec (plain "git pull --rebase" can fail here); both the workflows and this script rewrite
               # dashboard/data.json, so a rebase that stops on that one file keeps ours ("theirs" during a rebase)
-  git -C "$1" fetch -q origin "+refs/heads/paper-log:refs/remotes/origin/paper-log" || return 1
-  git -C "$1" rebase -q origin/paper-log >/dev/null 2>&1 && return 0
+  # a rewritten history on GitHub: carry over only the commits not pushed yet (same as sync.sh)
+  local ref=refs/remotes/origin/paper-log old
+  old=$(git -C "$1" rev-parse -q --verify $ref)
+  git -C "$1" fetch -q origin "+refs/heads/paper-log:$ref" || return 1
+  if [ -n "$old" ] && ! git -C "$1" merge-base --is-ancestor "$old" $ref; then
+    git -C "$1" rebase -q --onto $ref "$old" >/dev/null 2>&1 && return 0
+  else
+    git -C "$1" rebase -q $ref >/dev/null 2>&1 && return 0
+  fi
   if git -C "$1" checkout --theirs dashboard/data.json 2>/dev/null && git -C "$1" add dashboard/data.json \
      && GIT_EDITOR=true git -C "$1" rebase --continue >/dev/null 2>&1; then
     return 0
@@ -86,6 +105,7 @@ logsync() {   # explicit refspec (plain "git pull --rebase" can fail here); both
 prepare() {   # $1 checkout, $2 "reset" for a throwaway copy: start from GitHub's paper-log exactly
   ensure_log "$1" || return 1
   flock -w 120 9 || { echo "paper-log lock busy"; return 1; }
+  if [ "${2:-}" = reset ]; then repoint "$1" paper-log reset; else repoint "$1" paper-log; fi
   git -C "$1" rebase --abort 2>/dev/null
   local ok=0
   if [ "${2:-}" = reset ]; then
@@ -132,6 +152,7 @@ ensure_rd() {   # research-data, sparse: only what these jobs read or write
     git -C "$RD" config user.name "short-data"
     git -C "$RD" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   fi
+  repoint "$RD" research-data reset
   git -C "$RD" rebase --abort 2>/dev/null
   git -C "$RD" fetch -q --depth 1 origin "+refs/heads/research-data:refs/remotes/origin/research-data" \
     && git -C "$RD" reset -q --hard origin/research-data

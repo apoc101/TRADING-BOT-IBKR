@@ -188,12 +188,19 @@ All research only; nothing here places orders.
    restarts, reboot flag, disk), `orderflow_status.json` (recorder heartbeat), `orderflow_backup.json`,
    `orderflow_watchlist.json`, `orderflow_last_summary.json`, `backfill_status.json`, `reports/<day>.md` (tape
    reports), `recent_warnings.txt` (last 15 min of recorder/Gateway warnings) and `deploys.txt`.
+   The repository is public, so `sync.sh` hides IBKR account numbers and the server's name in the logs it publishes.
 
 One-time install (the last step that needs the PC): `sudo bash /srv/tradebot/bot/deploy/server/install_sync.sh`.
 
 ### Backfill study and weekend runs (9 Dec)
 - The Friday-night backfill keeps running through the weekend, until Monday 03:30 New York (`stop_time` skips Saturday
   and Sunday), which roughly doubles the weekly throughput. `history/status.json` updates after every name-day.
+- One stop time is fixed when the run starts and both phases use it (`stop_time`); a start inside a weekday's
+  recording hours (03:30-20:05 New York) does nothing. The bars are for the last finished session (`eod_day`) and get
+  at most half of the run (`eod_share`). A request IBKR never answers times out after 120 s and the run waits 5
+  minutes (`stall_wait`) instead of hanging or writing the name off. The server sync keeps the recorder's systemd
+  units equal to the repo on every run. (All from 20 Dec 2026: the unit had been stuck on an 8-hour limit, and a
+  run whose bars ended at 03:30 carried on into Friday 18 Dec's session until that limit killed it.)
 - After each run, `history_study.py` puts every backfilled day through `features.build` (the same features as the
   live recorder and the hourly engine). It pools per-name-day rank correlations and top/bottom-fifth next moves for
   trade_imb, ofi_norm, block_share, speed, max_speed, avg_size and spread, with t-stats by name-day and by date, into
@@ -295,3 +302,35 @@ all US stocks; `ibkr` = IBKR's halted flag on streamed names), `halt_id, seen_de
 9 Dec 2026; older halts must come from the crawler.
 
 The backup restore test is described in `docs/overseer.md`.
+
+## Liquid in-play slots (19 Dec 2026, label `2026-12-19.liquid18`)
+
+Approved by James on 19 Dec after the first order-flow test batch (project files
+`orderflow-ideas/orderflow-ideas-batch1-2026-12-18.md`): 80% of recorded stock-days had spreads of 0.3% or more,
+where a round trip costs more than any minute-scale tape edge found so far. So a fixed share of the Level 1 list now
+goes to liquid names that are in play, where a small edge can survive costs.
+
+- **Liquid universe** (`orderflow/liquid.py`): US common stocks with a last close of $20+ and $100m+ traded a day on
+  average over 20 sessions. Seed in `config/orderflow_liquid.csv` (841 names on 18 Dec); the nightly backup
+  refreshes the server's copy (`<root>/liquid_universe.csv`) from Alpaca daily bars when it is over 6 days old.
+- **In play** (`watchlist.liquid_rows`): a liquid name with a crawler news signal (last 20 hours), a place on the
+  crawler's pre-market gap list, earnings today (crawler calendar, read once at the session start), or a place on
+  one of four IBKR scans run over $20+ stocks only (top gainers, top losers, hot by volume, most active by dollars).
+  Catalysts add up, so news plus a scanner place ranks above either alone; a name already holding a place gets a
+  small bonus so the set does not churn.
+- **Reservation** (`watchlist.rank_reserved`): the best 18 take places straight after SPY/QQQ/IWM; the rest of the
+  list is the usual ranking. Once IBKR's line limit for the day is learned, the list is cut to it, so the 18 come
+  out of the bottom of the usual list (the weakest small names) instead of queueing behind names already streaming.
+- **Spread check**: a reserved name quoted wider than 30 bps at a 15-minute rebuild in regular hours (09:45-15:55
+  New York) loses its place for the day (`liquid_wide` event).
+- **Level 2 unchanged**: a name that is on the list only through the reservation is never offered to the hot-slot
+  rule, so `2026-12-11.strata3` still describes what earns a Level 2 slot. A liquid name that would have made the
+  usual list anyway (news, gap) competes for a slot as before. Giving one slot to liquid names would be a new hot
+  label; not done.
+- **Where it shows**: reasons start with `liquid ` (for example `liquid news earnings, scanner HOT_BY_VOLUME`);
+  events `watch_selection` (label + settings at session start) and `watchlist` (`liquid`: names holding a place);
+  `status.json` `watch_selection`, `liquid`, `liquid_universe`; research pool columns `wl_sel` (the label,
+  `pre-liquid` for earlier days) and `liquid_inplay` (true for a name that held a reserved place that day) in
+  `live/` and `live_l1/` (pool VERSION 4: every file rewritten once with the two columns).
+- **To change it**: new `watchlist.selection` label, this section, the hash in `test_liquid_rule_is_labelled`, and
+  tell the research threads.

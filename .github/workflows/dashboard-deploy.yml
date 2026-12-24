@@ -52,6 +52,13 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.check.outputs.ready == 'true'
 
+      - name: Point git at the data repository (config/data_repo.txt; remote "data")
+        if: steps.check.outputs.ready == 'true'
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data_remote.sh
+
       - uses: actions/setup-python@v5
         if: steps.check.outputs.ready == 'true'
         with:
@@ -110,5 +117,5 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: |
-          git fetch --depth 1 origin paper-log && git worktree add paper-log FETCH_HEAD
-          python -m tradebot.dashboard.build --state paper-log --publish
+          git fetch --depth 1 data paper-log && git worktree add paper-log FETCH_HEAD
+          .github/scripts/quiet.sh dashboard-build python -m tradebot.dashboard.build --state paper-log --publish

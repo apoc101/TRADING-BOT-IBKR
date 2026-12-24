@@ -32,9 +32,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Point git at the data repository (config/data_repo.txt; remote "data")
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data_remote.sh
+
       - name: Check out the trading log (branch paper-log)
         run: |
-          git fetch --depth 50 origin paper-log
+          git fetch --depth 50 data paper-log
           git worktree add -B paper-log paper-log FETCH_HEAD
 
       - uses: actions/setup-python@v5
@@ -55,11 +61,10 @@ jobs:
         run: |
           set -o pipefail
           if [ "${DAYS:-0}" -gt 0 ]; then
-            python -m tradebot.intraday.run --state paper-log --backfill --days "$DAYS" ${DAY:+--date "$DAY"} ${FORCE:+--force} --pause 0.1 | tee -a "$GITHUB_STEP_SUMMARY"
+            .github/scripts/quiet.sh intraday python -m tradebot.intraday.run --state paper-log --backfill --days "$DAYS" ${DAY:+--date "$DAY"} ${FORCE:+--force} --pause 0.1
           else
-            python -m tradebot.intraday.run --state paper-log --force | tee -a "$GITHUB_STEP_SUMMARY"
+            .github/scripts/quiet.sh intraday python -m tradebot.intraday.run --state paper-log --force
           fi
-          cat paper-log/intraday_patterns/knowledge.md >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Save
         if: always()
@@ -71,7 +76,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "Intraday patterns $(date -u '+%Y-%m-%d %H:%M') UTC"
             for i in 1 2 3; do
-              git push -q origin paper-log && break
-              git pull -q --rebase origin paper-log
+              git push -q data paper-log && break
+              git pull -q --rebase data paper-log
             done
           fi

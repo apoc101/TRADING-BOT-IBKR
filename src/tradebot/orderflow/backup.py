@@ -237,6 +237,11 @@ def run(root: Path | str, today: str, retention_days: int = 21, s3=None, bucket:
             report["history"] = upload_history(s3, bucket, root)
         except Exception as e:
             report["history"] = {"error": f"{type(e).__name__}: {e}"}
+        try:   # weekly: the liquid universe behind the recorder's liquid in-play places (orderflow/liquid.py)
+            from tradebot.orderflow import liquid
+            report["liquid_universe"] = liquid.refresh(root)
+        except Exception as e:
+            report["liquid_universe"] = {"error": f"{type(e).__name__}: {e}"}
         if restore_due(root, today):
             r = restore_test(root, s3, bucket, today)
             report["restore_test"] = {k: r.get(k) for k in ("day", "ok", "problems", "seconds")}

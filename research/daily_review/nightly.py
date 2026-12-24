@@ -82,7 +82,9 @@ def _shared_rows(day: dt.date, todo: dict):
                      "side": int(r.get("side", 0)), "signal_date": str(r["signal_date"])[:10], "sym": r["sym"],
                      "price": r.get("price"), "params": json.dumps(r.get("params", todo[k]["params"])),
                      "status": r.get("status"), "net": r.get("net"), "days": r.get("days", 0),
-                     "entry_date": r.get("entry_date")})
+                     "entry_date": r.get("entry_date"),
+                     # research loop marks new signals built before FINRA short volume for the day was in
+                     "provisional": r.get("provisional")})
     print(f"read {len(rows)} rows from {f}", flush=True)
     return rows
 
@@ -125,7 +127,11 @@ def main():
     rows, skipped = [], []
     shared = _shared_rows(day, todo)
     if shared is not None:
-        rows, todo_loop = shared, {}
+        # the shared file can lack signals dated the review day itself (engine.events drops the panel's last
+        # day), so near misses still get today's new signals computed here; other ideas rely on the file
+        rows = shared
+        have_new = any(r["status"] == "new signal" for r in shared)
+        todo_loop = {} if have_new else {k: v for k, v in todo.items() if v.get("near_miss")}
     else:
         todo_loop = todo
     for s in todo_loop.values():
@@ -151,7 +157,7 @@ def main():
                 if n not in busy:
                     rows.append({**_base(s, fam, mkt, mkt.T - 1, n), "status": "new signal", "net": None, "days": 0})
         old = np.ones(len(ti), dtype=bool)
-        if old.any():
+        if shared is None and old.any():
             tr = simulate(mkt, ti[old], ni[old], rule)
             for r in tr.itertuples():
                 rows.append({**_base(s, fam, mkt, r.ti, r.ni), "status": _status(mkt, rule, r),
@@ -191,16 +197,18 @@ def main():
                 bor[r.sym] = C.borrow(r.sym)
         # IBKR's own borrow list (fee % a year, shares available), saved nightly by the pipeline
         ib = {}
-        r_ = subprocess.run(["git", "-C", str(C.REPO), "show", "origin/paper-log:shadow/switch_borrow.json"],
-                            capture_output=True, text=True)
-        if r_.returncode == 0:
+        txt_ = C.paper_log_show("shadow/switch_borrow.json")
+        if txt_ is not None:
             try:
-                ib = json.loads(r_.stdout).get("ibkr") or {}
+                ib = json.loads(txt_).get("ibkr") or {}
             except json.JSONDecodeError:
                 ib = {}
         short_new = (df["status"] == "new signal") & (df["side"] < 0)
-        df["ibkr_fee_pct"] = [ib.get(s, [None, None])[0] if sn else None for s, sn in zip(df["sym"], short_new)]
-        df["ibkr_shares"] = [ib.get(s, [None, None])[1] if sn else None for s, sn in zip(df["sym"], short_new)]
+        def _ib(s_, i):
+            v = ib.get(s_)
+            return v[i] if isinstance(v, (list, tuple)) and len(v) > i else None
+        df["ibkr_fee_pct"] = [_ib(s, 0) if sn else None for s, sn in zip(df["sym"], short_new)]
+        df["ibkr_shares"] = [_ib(s, 1) if sn else None for s, sn in zip(df["sym"], short_new)]
         df["borrow"] = [bor.get(s, {}).get("borrow_status") if st == "new signal" and sd_ < 0 else None
                         for s, st, sd_ in zip(df["sym"], df["status"], df["side"])]
         df["easy_to_borrow"] = [bor.get(s, {}).get("easy_to_borrow") if st == "new signal" and sd_ < 0 else None
@@ -249,13 +257,19 @@ def main():
             out += ["None.", ""]
             return
         sub = sub.copy()
-        sub["idea"] = sub["family"] + sub["near_miss"].map({True: " *", False: ""}) + " (" + sub["tier"] + ")"
+        sub["idea"] = (sub["family"] + sub["near_miss"].map({True: " *", False: ""}) + " (" + sub["tier"] + ")"
+                       + (sub["idea_note"] if "idea_note" in sub else ""))
         if "net" in sub:
             sub["net"] = sub["net"].map(lambda x: C.pct(x, 1) if x is not None and np.isfinite(x) else "")
         out += [C.to_md(sub[cols], index=False), ""]
 
     if len(df):
         df = df.sort_values(["near_miss", "family"], ascending=[False, True])
+        if "provisional" not in df:
+            df["provisional"] = None
+        # mark provisional signals (FINRA short volume for the day not in yet); real only if open next night
+        df["idea_note"] = [" (provisional)" if isinstance(v, str) and v.strip() and st == "new signal" else ""
+                           for v, st in zip(df["provisional"], df["status"])]
         nm = df[df["near_miss"]]
         out += ["# Near misses (the ideas closest to passing)", ""]
         table(nm[nm["status"] == "new signal"], ["idea", "sym", "side", "price", "news_tag", "headline", "movers_driver",
@@ -309,6 +323,18 @@ def main():
         bytag["net/trade"] = bytag["net/trade"].map(lambda x: C.pct(x, 1))
         bytag["win rate"] = bytag["win rate"].map(lambda x: f"{x:.0%}")
         out += ["## Does the news explain it? Closed trades by catalyst on the signal day", "", C.to_md(bytag), ""]
+    # W2026-12-18-2 / research B155 (forward-only): would a contract/deal press-release veto help mover longs?
+    vf = ["follow_through_long", "gap_hold_long", "catalyst_8k_long"]
+    vc = closed[closed["family"].isin(vf)] if len(closed) else closed
+    if len(vc) and "news_tag" in vc:
+        veto = vc["news_tag"].isin(["contract/deal"])
+        vt = pd.DataFrame({k: {"trades": int(m.sum()),
+                               "net/trade": C.pct(vc.loc[m, "net"].mean(), 1) if m.any() else "",
+                               "win rate": f"{(vc.loc[m, 'net'] > 0).mean():.0%}" if m.any() else ""}
+                           for k, m in (("vetoed (contract/deal)", veto), ("kept", ~veto))}).T
+        out += ["## Contract/deal veto check (W2026-12-18-2, forward-only, research B155)",
+                "Closed live trades of the mover longs (" + ", ".join(vf) + "), split by the signal day's news tag.",
+                "", C.to_md(vt), ""]
     if skipped:
         out += [f"Not scored here (intraday ideas, scored by the loop's own forward log): {', '.join(sorted(set(skipped)))}", ""]
     out += ["Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), "
@@ -320,7 +346,8 @@ def main():
         "closed_today": int((df["status"] == "closed today").sum()) if len(df) else 0,
         "open": int((df["status"] == "open").sum()) if len(df) else 0,
         "near_miss_signals": df[(df["status"] == "new signal") & df["near_miss"]][["family", "tier", "sym", "borrow",
-                                                                              "ibkr_fee_pct", "ibkr_shares"]]
+                                                                              "ibkr_fee_pct", "ibkr_shares",
+                                                                              "provisional"]]
         .to_dict("records") if len(df) else [],
         "live_closed_trades_total": int(len(closed)),
         "provisional": True, "signals_source": "shared" if shared is not None else "computed",

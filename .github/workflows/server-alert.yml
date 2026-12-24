@@ -17,16 +17,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      # This repository is public and a step's inputs are printed in its log. Hide the alert text before the step
+      # that uses it starts (read from the event file, so this step does not print it either).
+      - name: Keep the alert text out of the public log
+        run: |
+          jq -r '.inputs.message // empty' "$GITHUB_EVENT_PATH" | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::add-mask::$line"
+          done
+
+      # Alerts name positions, so when the bot's data has its own private repository (config/data_repo.txt) the
+      # issue is opened there, with that repository's token.
       - name: Open or close the issue
         env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
+          CODE_TOKEN: ${{ github.token }}
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          CODE_REPO: ${{ github.repository }}
           ACTION: ${{ inputs.action }}
           KEY: ${{ inputs.key }}
           MESSAGE: ${{ inputs.message }}
           KIND: ${{ inputs.kind || 'server' }}
         run: |
           set -euo pipefail
+          REPO=$(GH_TOKEN=$CODE_TOKEN gh api "repos/$CODE_REPO/contents/config/data_repo.txt" -H "Accept: application/vnd.github.raw" 2>/dev/null | grep -v '^[[:space:]]*#' | tr -d ' \t\r\n' || true)
+          if [ -n "$REPO" ] && [ "$REPO" != "$CODE_REPO" ]; then export GH_TOKEN=$DATA_REPO_TOKEN; else REPO=$CODE_REPO; export GH_TOKEN=$CODE_TOKEN; fi
           case "$KIND" in overseer) label=overseer; title="Overseer alert: $KEY" ;; *) label=server; title="Server alert: $KEY" ;; esac
           num=$(gh api "repos/$REPO/issues?state=open&labels=$label&per_page=100" --jq ".[] | select(.title == \"$title\" or (.title | startswith(\"$title - \"))) | .number" | head -1)
           now=$(TZ=Europe/London date '+%H:%M %d %b (UK)')
@@ -37,7 +50,7 @@ jobs:
             else
               body=$(printf '%s\n\nRaised %s by the dashboard health check (every 5 minutes). It closes itself when the check passes again.\n\nServer status: paper-log branch, folder server/ (status.json, orderflow_status.json, gateway_log.txt, deploys.txt).' "$MESSAGE" "$now")
             fi
-            gh api "repos/$REPO/issues" -f title="$title" -f body="$body" -f "labels[]=$label" --jq '.html_url'
+            gh api "repos/$REPO/issues" -f title="$title" -f body="$body" -f "labels[]=$label" --jq '.number'
           else
             [ -z "$num" ] && { echo "nothing open for $KEY"; exit 0; }
             gh api "repos/$REPO/issues/$num/comments" -f body="Cleared at $now: the check passes again." >/dev/null
