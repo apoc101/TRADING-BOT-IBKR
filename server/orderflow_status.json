@@ -1,11 +1,11 @@
 {
- "time": "2026-12-24T10:40:06.624888+00:00",
+ "time": "2026-12-24T10:50:09.537796+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 60,
+ "streaming": 56,
  "hot": [
   "EHGO",
   "RGP",
@@ -23,15 +23,15 @@
   "INTC",
   "HOOD",
   "AVGO",
-  "PLTR",
   "AMZN",
   "MSFT",
-  "COIN",
   "META",
+  "COIN",
   "CRWV",
   "CRCL",
   "AAPL",
-  "ELF"
+  "ELF",
+  "COHR"
  ],
  "liquid_universe": 841,
  "hot_slots": {
@@ -47,11 +47,10 @@
  "line_refused": [
   "CRWV",
   "CYCU",
-  "ELF",
   "TVGN"
  ],
- "line_cap": 60,
- "l1_rows_per_min": 709.9,
+ "line_cap": 56,
+ "l1_rows_per_min": 518.2,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -103,9 +102,6 @@
    "news investor-event #59673",
    "switcher tax_loss_rebound_long buy"
   ],
-  "AVAV": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "AVGO": [
    "news insider sell #60387",
    "liquid news insider sell, scanner MOST_ACTIVE_USD"
@@ -117,13 +113,6 @@
   "BETA": [
    "news insider sell #59771",
    "switcher tax_loss_rebound_long buy"
-  ],
-  "BFAM": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "BVC": [
-   "news mover 10% #59049",
-   "scanner TOP_PERC_LOSE #14"
   ],
   "CIFR": [
    "news insider sell #60419",
@@ -152,11 +141,10 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "EHGO": [
-   "news mover 10% #59062",
+   "news mover 25% #59138",
    "scanner TOP_PERC_GAIN #1"
   ],
   "FICO": [
-   "news news #59034",
    "switcher tax_loss_rebound_long buy"
   ],
   "FLD": [
@@ -171,14 +159,14 @@
    "liquid news 8-K 5.02, scanner MOST_ACTIVE_USD"
   ],
   "HTCR": [
-   "news mover 100% #58896",
+   "news mover 50% #59109",
    "scanner TOP_PERC_LOSE #10"
   ],
   "HUBG": [
    "switcher new_low_capitulation_long buy"
   ],
   "INOD": [
-   "news legal #59093",
+   "news legal #59175",
    "switcher tax_loss_rebound_long buy"
   ],
   "INSP": [
@@ -227,10 +215,6 @@
    "news news #59267",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
-  "PLTR": [
-   "news news #59002",
-   "liquid news news, scanner MOST_ACTIVE_USD"
-  ],
   "QQQ": [
    "core"
   ],
@@ -244,7 +228,7 @@
   ],
   "RLMD": [
    "news clinical-trial #59996",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "SPCX": [
    "news news #59587",
@@ -268,9 +252,9 @@
    "scanner TOP_PERC_GAIN #4"
   ],
   "USAR": [
-   "news mover 10% #59065",
+   "news mover 25% #59442",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "WYFI": [
    "news 13D stake #59634",
@@ -318,7 +302,7 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 99,
+  "minutes": 109,
   "missing": 0,
   "gaps": []
  },
@@ -337,19 +321,13 @@
   ]
  },
  "rows": {
-  "l1": 78081,
-  "trades": 59317,
-  "quotes": 24830,
-  "depth": 110128,
-  "events": 262
+  "l1": 83511,
+  "trades": 60925,
+  "quotes": 26082,
+  "depth": 117662,
+  "events": 270
  },
  "errors": [
-  {
-   "t": 1798104619,
-   "code": 101,
-   "symbol": "UPC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798105520,
    "code": 101,
@@ -402,6 +380,12 @@
    "t": 1798108219,
    "code": 101,
    "symbol": "ELF",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798109121,
+   "code": 101,
+   "symbol": "CRWV",
    "msg": "Max number of tickers has been reached"
   }
  ]
