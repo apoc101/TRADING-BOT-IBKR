@@ -1,15 +1,15 @@
 {
- "time": "2026-12-24T11:00:21.214257+00:00",
+ "time": "2026-12-24T11:10:53.508063+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 56,
+ "streaming": 55,
  "hot": [
   "EHGO",
   "RGP",
-  "FLD"
+  "HTCR"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -37,7 +37,7 @@
  "hot_slots": {
   "EHGO": "flex",
   "RGP": "catalyst",
-  "FLD": "nonews"
+  "HTCR": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -46,10 +46,11 @@
  "depth_slots": 3,
  "line_refused": [
   "CYCU",
+  "ELF",
   "TVGN"
  ],
- "line_cap": 56,
- "l1_rows_per_min": 592.3,
+ "line_cap": 55,
+ "l1_rows_per_min": 636.9,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -144,10 +145,6 @@
   "EHGO": [
    "news mover 25% #59138",
    "scanner TOP_PERC_GAIN #1"
-  ],
-  "ELF": [
-   "news news #60342",
-   "liquid news news"
   ],
   "EZGO": [
    "news offering #59378",
@@ -301,11 +298,23 @@
    "on": true,
    "slot": "flex",
    "score": 21.84
+  },
+  {
+   "t": "2026-12-24T11:00:40+00:00",
+   "symbol": "FLD",
+   "on": false
+  },
+  {
+   "t": "2026-12-24T11:00:40+00:00",
+   "symbol": "HTCR",
+   "on": true,
+   "slot": "nonews",
+   "score": 9.48
   }
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 119,
+  "minutes": 129,
   "missing": 0,
   "gaps": []
  },
@@ -318,31 +327,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "FLD": [
+  "HTCR": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 89225,
-  "trades": 62962,
-  "quotes": 27474,
-  "depth": 124139,
-  "events": 271
+  "l1": 95162,
+  "trades": 65316,
+  "quotes": 28641,
+  "depth": 127894,
+  "events": 292
  },
  "errors": [
-  {
-   "t": 1798105520,
-   "code": 101,
-   "symbol": "UPC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798106419,
-   "code": 101,
-   "symbol": null,
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798106419,
    "code": 300,
@@ -390,6 +387,18 @@
    "code": 101,
    "symbol": "CRWV",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798110021,
+   "code": 101,
+   "symbol": "ELF",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798110041,
+   "code": 2152,
+   "symbol": "HTCR",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
