@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "updated": "2026-12-24T14:17:07Z",
+ "updated": "2026-12-24T14:33:26Z",
  "version": 1,
  "market": {
   "vix": "<20",
@@ -10,8 +10,11 @@
   "follow": "running"
  },
  "cell": "<20|up|normal",
- "stocks": 31,
+ "stocks": 32,
  "by_event": {
+  "halt_reopen": [
+   "XIFR"
+  ],
   "offering": [
    "RETO"
   ],
@@ -51,6 +54,33 @@
   ]
  },
  "rows": [
+  {
+   "v": 1,
+   "date": "2026-12-24",
+   "time": "09:33",
+   "sym": "XIFR",
+   "source": "setup",
+   "strategy": "ext_volume_gap_fade_short",
+   "event": "halt_reopen",
+   "catalyst": "m&a",
+   "direction": "down",
+   "key": "halt_reopen",
+   "move": "",
+   "gap_pct": null,
+   "move_pct": null,
+   "rvol": null,
+   "tape": "",
+   "patterns": [],
+   "halted": true,
+   "tier": "small",
+   "stock_vol": "normal",
+   "cell": "<20|up|normal",
+   "vix": "<20",
+   "spy_trend": "up",
+   "spy_vol": "normal",
+   "movers": "normal",
+   "follow": "running"
+  },
   {
    "v": 1,
    "date": "2026-12-24",

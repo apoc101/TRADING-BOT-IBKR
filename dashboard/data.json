@@ -1,24 +1,33 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T14:17:09.023137+00:00",
+ "generated_at": "2026-12-24T14:33:29.588983+00:00",
  "log_day": "2026-12-24",
  "market": {
-  "is_open": false,
-  "next_open": "2026-12-24T09:30:00-05:00",
+  "is_open": true,
+  "next_open": "2026-12-28T09:30:00-05:00",
   "next_close": "2026-12-24T13:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-23T11:02:27-05:00",
-  "last_bar": 5,
+  "last_pass_at": "2026-12-24T09:32:23-05:00",
+  "last_bar": -1,
   "last_error": null,
   "runs": [
+   {
+    "id": 51605296158,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-24T14:31:35Z",
+    "updated_at": "2026-12-24T14:31:53Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51605296158"
+   },
    {
     "id": 51602767743,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-24T14:16:35Z",
-    "updated_at": "2026-12-24T14:16:43Z",
+    "updated_at": "2026-12-24T14:17:17Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51602767743"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-23T17:46:35Z",
     "updated_at": "2026-12-23T17:46:46Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51398350267"
-   },
-   {
-    "id": 51395247843,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-23T17:31:35Z",
-    "updated_at": "2026-12-23T17:31:59Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51395247843"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -1067,9 +1067,19 @@
    {
     "at": "2026-12-24T09:17:06-05:00",
     "kind": "premarket"
+   },
+   {
+    "at": "2026-12-24T09:32:23-05:00",
+    "kind": "switcher_recheck"
    }
   ],
-  "passes": []
+  "passes": [
+   {
+    "at": "2026-12-24T09:32:23-05:00",
+    "bar": -1,
+    "open": 0
+   }
+  ]
  },
  "safety_events": [
   {
@@ -1296,7 +1306,7 @@
   },
   {
    "date": "2026-12-24",
-   "passes": 0,
+   "passes": 1,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -14628,18 +14638,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-24T00:31:07+00:00",
-  "mode": "end of day",
-  "status": "alert",
-  "findings": [
-   {
-    "key": "coverage",
-    "level": "alert",
-    "message": "Only 7 of 26 passes ran today (27%)",
-    "halt": false
-   }
-  ],
-  "passes_today": 7,
+  "checked_at": "2026-12-24T14:33:27+00:00",
+  "mode": "pass",
+  "status": "ok",
+  "findings": [],
+  "passes_today": 1,
   "open_trades": 1,
   "halt": {
    "halted": false
@@ -17032,8 +17035,8 @@
     "now": 7.59,
     "now_pct": -38.0,
     "pnl10_gbp": -56.57,
-    "n": 5,
-    "nl": "mover 25%, mover 10%, news"
+    "n": 4,
+    "nl": "mover 10%, news"
    },
    {
     "symbol": "FLXS",
@@ -17103,8 +17106,8 @@
     "open_pct": -0.59,
     "sessions_held": 37,
     "sessions_left": 3,
-    "now": 11.865,
-    "now_pct": -0.54
+    "now": 11.875,
+    "now_pct": -0.46
    },
    {
     "symbol": "RETO",
@@ -17126,8 +17129,8 @@
     "open_pct": 14.24,
     "sessions_held": 2,
     "sessions_left": 3,
-    "now": 0.7497,
-    "now_pct": 87.14,
+    "now": 0.3961,
+    "now_pct": 93.21,
     "flag": "large move since the last close; check for a split before trusting the live result",
     "n": 19,
     "nl": "mover 10%, mover 25%, other halt, volatility pause, mover 50%, mover 100%",
@@ -17153,8 +17156,8 @@
     "open_pct": 13.71,
     "sessions_held": 17,
     "sessions_left": 3,
-    "now": 22.71,
-    "now_pct": 13.61,
+    "now": 22.51,
+    "now_pct": 12.61,
     "n": 1,
     "nl": "news"
    },
@@ -17313,9 +17316,9 @@
     "open_pct": 2.95,
     "sessions_held": 9,
     "sessions_left": 11,
-    "now": 13.265,
-    "now_pct": 2.83,
-    "pnl10_gbp": 4.86
+    "now": 13.22,
+    "now_pct": 2.48,
+    "pnl10_gbp": 4.26
    },
    {
     "symbol": "DAKT",
@@ -17385,9 +17388,9 @@
     "open_pct": -19.96,
     "sessions_held": 8,
     "sessions_left": 12,
-    "now": 12.06,
-    "now_pct": -19.76,
-    "pnl10_gbp": -19.72,
+    "now": 12.45,
+    "now_pct": -23.63,
+    "pnl10_gbp": -23.58,
     "n": 1,
     "nl": "insider sell"
    },
@@ -17411,8 +17414,8 @@
     "open_pct": 2.15,
     "sessions_held": 8,
     "sessions_left": 12,
-    "now": 64.72,
-    "now_pct": 2.11,
+    "now": 64.78,
+    "now_pct": 2.21,
     "n": 23,
     "nl": "news, other news, sec-8k, 8-K 7.01"
    },
@@ -17465,8 +17468,8 @@
     "open_pct": 4.78,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 13.58,
-    "now_pct": 4.62,
+    "now": 13.735,
+    "now_pct": 5.82,
     "n": 1,
     "nl": "news"
    },
@@ -17490,8 +17493,8 @@
     "open_pct": -6.36,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 8.23,
-    "now_pct": -6.48,
+    "now": 8.18,
+    "now_pct": -7.05,
     "n": 5,
     "nl": "news"
    },
@@ -17515,8 +17518,8 @@
     "open_pct": -5.64,
     "sessions_held": 3,
     "sessions_left": 17,
-    "now": 13.54,
-    "now_pct": -5.64,
+    "now": 13.42,
+    "now_pct": -6.48,
     "n": 6,
     "nl": "fda, sec-8k, 8-K 5.05, 8-K 7.01, 8-K 8.01, news"
    },
@@ -17569,8 +17572,8 @@
     "open_pct": -1.72,
     "sessions_held": 1,
     "sessions_left": 19,
-    "now": 7.415,
-    "now_pct": -1.79,
+    "now": 7.41,
+    "now_pct": -1.85,
     "n": 10,
     "nl": "news, earnings-date, other news, sec-8k, 8-K 7.01, 8-K 8.01"
    },
@@ -17594,8 +17597,8 @@
     "open_pct": 0.33,
     "sessions_held": 20,
     "sessions_left": 20,
-    "now": 53.83,
-    "now_pct": 0.36,
+    "now": 53.92,
+    "now_pct": 0.53,
     "n": 7,
     "nl": "news, sec-6k, other news"
    },
@@ -17619,8 +17622,8 @@
     "open_pct": 33.02,
     "sessions_held": 17,
     "sessions_left": 23,
-    "now": 16.995,
-    "now_pct": 32.98,
+    "now": 16.985,
+    "now_pct": 32.9,
     "n": 6,
     "nl": "sec-8k, 8-K 1.01, 8-K 7.01, news, mover 25%"
    },
@@ -17644,8 +17647,8 @@
     "open_pct": -11.65,
     "sessions_held": 17,
     "sessions_left": 23,
-    "now": 6.76,
-    "now_pct": -11.52,
+    "now": 6.87,
+    "now_pct": -10.08,
     "n": 4,
     "nl": "insider sell, sec-8k, 8-K 5.07, leadership-change"
    },
@@ -17692,8 +17695,8 @@
     "open_pct": -1.37,
     "sessions_held": 3,
     "sessions_left": 37,
-    "now": 35.87,
-    "now_pct": -1.46,
+    "now": 36.215,
+    "now_pct": -0.51,
     "n": 3,
     "nl": "other news, sec-6k, 13D stake"
    },
@@ -17717,10 +17720,10 @@
     "open_pct": 0.51,
     "sessions_held": 3,
     "sessions_left": 37,
-    "now": 131.055,
-    "now_pct": 0.48,
-    "n": 5,
-    "nl": "news, sec-8k, 8-K 5.07"
+    "now": 132.12,
+    "now_pct": 1.3,
+    "n": 4,
+    "nl": "sec-8k, 8-K 5.07, news"
    },
    {
     "symbol": "ABVX",
@@ -17753,6 +17756,10 @@
     "stake_gbp": null,
     "account10": false,
     "stake10_gbp": null,
+    "entry": 206.97,
+    "entry_live": true,
+    "now": 209.22,
+    "now_pct": 1.09,
     "n": 6,
     "nl": "news, insider sell"
    },
@@ -17770,6 +17777,10 @@
     "stake_gbp": null,
     "account10": false,
     "stake10_gbp": null,
+    "entry": 81.29,
+    "entry_live": true,
+    "now": 81.65,
+    "now_pct": 0.44,
     "n": 1,
     "nl": "news"
    }
@@ -18518,8 +18529,8 @@
     "stake_floor_pct": 3.19,
     "stage": "pick",
     "rank": 2,
-    "now": 205.09,
-    "move_pct": 0.01,
+    "now": 209.22,
+    "move_pct": 2.03,
     "n": 6,
     "nl": "news, insider sell"
    },
@@ -18535,8 +18546,8 @@
     "stake_floor_pct": 3.19,
     "stage": "pick",
     "rank": 3,
-    "now": 82.55,
-    "move_pct": 0.01,
+    "now": 81.65,
+    "move_pct": -1.08,
     "n": 1,
     "nl": "news"
    },
@@ -18552,8 +18563,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 6.97,
-    "move_pct": -0.14,
+    "now": 7.03,
+    "move_pct": 0.72,
     "n": 14,
     "nl": "product-launch, news, recognition, legal"
    },
@@ -18569,8 +18580,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 172.71,
-    "move_pct": -0.02,
+    "now": 175.05,
+    "move_pct": 1.34,
     "n": 1,
     "nl": "news"
    },
@@ -18586,8 +18597,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 33.22,
-    "move_pct": -0.03,
+    "now": 33.21,
+    "move_pct": -0.06,
     "n": 3,
     "nl": "insider sell"
    },
@@ -18603,8 +18614,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 11.6,
-    "move_pct": 0.17,
+    "now": 11.485,
+    "move_pct": -0.82,
     "n": 3,
     "nl": "news, other news"
    },
@@ -18620,8 +18631,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 37.305,
-    "move_pct": -0.01,
+    "now": 37.635,
+    "move_pct": 0.87,
     "n": 3,
     "nl": "partnership, news"
    },
@@ -18637,8 +18648,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 7.37,
-    "move_pct": 0.0,
+    "now": 7.46,
+    "move_pct": 1.22,
     "n": 6,
     "nl": "news, insider sell"
    },
@@ -18654,8 +18665,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 28.53,
-    "move_pct": -0.11,
+    "now": 28.42,
+    "move_pct": -0.49,
     "n": 7,
     "nl": "sec-8k, 8-K 5.02, news, mover 10%, mover 25%"
    },
@@ -18671,8 +18682,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 8.075,
-    "move_pct": -0.06,
+    "now": 8.12,
+    "move_pct": 0.5,
     "n": 3,
     "nl": "news, investor-event"
    },
@@ -18688,8 +18699,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 137.605,
-    "move_pct": 0.1
+    "now": 137.52,
+    "move_pct": 0.04
    },
    {
     "symbol": "BABA",
@@ -18703,8 +18714,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 85.16,
-    "move_pct": 0.05,
+    "now": 85.215,
+    "move_pct": 0.11,
     "n": 9,
     "nl": "news, legal"
    },
@@ -18720,8 +18731,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 15.73,
-    "move_pct": -0.06,
+    "now": 15.65,
+    "move_pct": -0.57,
     "n": 3,
     "nl": "insider sell"
    },
@@ -18737,8 +18748,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 46.56,
-    "move_pct": -0.04
+    "now": 46.51,
+    "move_pct": -0.15
    },
    {
     "symbol": "BHF",
@@ -18752,8 +18763,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 28.095,
-    "move_pct": 0.02,
+    "now": 28.18,
+    "move_pct": 0.32,
     "n": 1,
     "nl": "news"
    },
@@ -18769,8 +18780,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 62.85,
-    "move_pct": 0.02,
+    "now": 63.115,
+    "move_pct": 0.44,
     "n": 2,
     "nl": "news, sec-6k"
    },
@@ -18786,8 +18797,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 13.06,
-    "move_pct": 0.0,
+    "now": 13.12,
+    "move_pct": 0.46,
     "n": 2,
     "nl": "insider sell, sec-6k"
    },
@@ -18803,8 +18814,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 11.045,
-    "move_pct": -0.05,
+    "now": 10.99,
+    "move_pct": -0.54,
     "n": 6,
     "nl": "13D stake, insider sell, sec-8k, 8-K 1.01, 8-K 1.02, 8-K 2.03"
    },
@@ -18820,8 +18831,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 26.1,
-    "move_pct": 0.04,
+    "now": 26.2,
+    "move_pct": 0.42,
     "n": 2,
     "nl": "news, 13D stake"
    },
@@ -18837,8 +18848,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 46.87,
-    "move_pct": -0.06
+    "now": 46.88,
+    "move_pct": -0.04
    },
    {
     "symbol": "BMNR",
@@ -18852,8 +18863,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 13.75,
-    "move_pct": 3.77,
+    "now": 13.41,
+    "move_pct": 1.21,
     "n": 9,
     "nl": "news, other news"
    },
@@ -18886,8 +18897,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 32.64,
-    "move_pct": -0.03,
+    "now": 32.615,
+    "move_pct": -0.11,
     "n": 6,
     "nl": "leadership-change, sec-8k, 8-K 5.02, 8-K 7.01, news"
    },
@@ -18903,8 +18914,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 46.515,
-    "move_pct": -0.03,
+    "now": 46.725,
+    "move_pct": 0.42,
     "n": 2,
     "nl": "news"
    },
@@ -18920,8 +18931,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 16.875,
-    "move_pct": -0.03
+    "now": 16.725,
+    "move_pct": -0.92
    },
    {
     "symbol": "BYND",
@@ -18935,8 +18946,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 6.435,
-    "move_pct": 0.08,
+    "now": 6.17,
+    "move_pct": -4.04,
     "n": 7,
     "nl": "leadership-change, news, sec-8k, 8-K 2.05, 8-K 5.02, 8-K 7.01"
    },
@@ -18952,8 +18963,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 60.825,
-    "move_pct": -0.06
+    "now": 60.595,
+    "move_pct": -0.44
    },
    {
     "symbol": "CIFR",
@@ -18967,10 +18978,10 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 6.895,
-    "move_pct": -0.07,
-    "n": 5,
-    "nl": "other news, news, insider sell"
+    "now": 6.79,
+    "move_pct": -1.59,
+    "n": 4,
+    "nl": "news, insider sell"
    },
    {
     "symbol": "COIN",
@@ -18984,8 +18995,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 98.23,
-    "move_pct": 0.0,
+    "now": 99.32,
+    "move_pct": 1.11,
     "n": 11,
     "nl": "news"
    },
@@ -19001,8 +19012,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 13.76,
-    "move_pct": 0.0,
+    "now": 13.625,
+    "move_pct": -0.98,
     "n": 3,
     "nl": "news, sec-8k, 8-K 5.02"
    },
@@ -19018,9 +19029,9 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 46.81,
-    "move_pct": -0.02,
-    "n": 11,
+    "now": 47.26,
+    "move_pct": 0.94,
+    "n": 10,
     "nl": "news, partnership, sec-8k, unregistered share sale, 8-K 7.01, 8-K 8.01",
     "nw": "unregistered share sale"
    },
@@ -19036,8 +19047,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 10.65,
-    "move_pct": -0.19,
+    "now": 10.585,
+    "move_pct": -0.8,
     "n": 1,
     "nl": "insider buy"
    },
@@ -19053,8 +19064,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 153.795,
-    "move_pct": -0.0,
+    "now": 154.95,
+    "move_pct": 0.75,
     "n": 6,
     "nl": "news, insider sell"
    },
@@ -19070,10 +19081,10 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 31.37,
-    "move_pct": 0.03,
-    "n": 4,
-    "nl": "news, other news"
+    "now": 31.655,
+    "move_pct": 0.94,
+    "n": 3,
+    "nl": "other news, news"
    },
    {
     "symbol": "DKNG",
@@ -19087,8 +19098,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 17.25,
-    "move_pct": 0.0,
+    "now": 17.26,
+    "move_pct": 0.06,
     "n": 11,
     "nl": "news, insider sell, legal"
    },
@@ -19136,8 +19147,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 17.82,
-    "move_pct": -0.06,
+    "now": 18.23,
+    "move_pct": 2.24,
     "n": 2,
     "nl": "news"
    },
@@ -19153,8 +19164,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 625.06,
-    "move_pct": -0.03,
+    "now": 632.17,
+    "move_pct": 1.11,
     "n": 6,
     "nl": "other news, news, insider sell"
    },
@@ -19170,10 +19181,10 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 14.13,
-    "move_pct": 0.14,
-    "n": 3,
-    "nl": "news, insider sell"
+    "now": 14.25,
+    "move_pct": 0.99,
+    "n": 2,
+    "nl": "insider sell, news"
    },
    {
     "symbol": "FIGR",
@@ -19187,8 +19198,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 26.15,
-    "move_pct": -0.04,
+    "now": 26.11,
+    "move_pct": -0.19,
     "n": 8,
     "nl": "other news, news, sec-8k, 8-K 5.02, 8-K 7.01, leadership-change"
    },
@@ -19204,8 +19215,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 24.585,
-    "move_pct": -0.06,
+    "now": 24.89,
+    "move_pct": 1.18,
     "n": 6,
     "nl": "news, other news, sec-8k, 8-K 5.02, 8-K 7.01"
    },
@@ -19221,8 +19232,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 6.31,
-    "move_pct": -0.16,
+    "now": 6.29,
+    "move_pct": -0.47,
     "n": 2,
     "nl": "news"
    },
@@ -19238,8 +19249,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 72.56,
-    "move_pct": 0.0,
+    "now": 72.27,
+    "move_pct": -0.4,
     "n": 3,
     "nl": "news"
    },
@@ -19255,10 +19266,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 150.675,
-    "move_pct": -0.02,
-    "n": 1,
-    "nl": "news"
+    "now": 151.22,
+    "move_pct": 0.34
    },
    {
     "symbol": "FUTU",
@@ -19289,8 +19298,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 13.83,
-    "move_pct": -0.07
+    "now": 13.64,
+    "move_pct": -1.45
    },
    {
     "symbol": "GIL",
@@ -19319,8 +19328,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 40.31,
-    "move_pct": -0.02,
+    "now": 40.51,
+    "move_pct": 0.47,
     "n": 1,
     "nl": "news"
    },
@@ -19336,8 +19345,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 9.82,
-    "move_pct": -0.1,
+    "now": 9.76,
+    "move_pct": -0.71,
     "n": 5,
     "nl": "news, other news, sec-8k, 8-K 7.01"
    },
@@ -19368,8 +19377,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 13.39,
-    "move_pct": 0.15,
+    "now": 13.345,
+    "move_pct": -0.19,
     "n": 7,
     "nl": "news, expansion, fda, legal"
    },
@@ -19385,8 +19394,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 11.89,
-    "move_pct": 1.28
+    "now": 11.75,
+    "move_pct": 0.09
    },
    {
     "symbol": "HLNE",
@@ -19415,8 +19424,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 18.145,
-    "move_pct": -0.08,
+    "now": 18.27,
+    "move_pct": 0.61,
     "n": 5,
     "nl": "sec-8k, 8-K 4.01, 8-K 8.01, news"
    },
@@ -19447,8 +19456,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 9.2,
-    "move_pct": 0.99,
+    "now": 9.07,
+    "move_pct": -0.44,
     "n": 4,
     "nl": "merger-acquisition, sec-8k, 8-K 7.01, news"
    },
@@ -19498,8 +19507,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 278.99,
-    "move_pct": -0.0,
+    "now": 283.71,
+    "move_pct": 1.69,
     "n": 3,
     "nl": "insider sell, news"
    },
@@ -19515,8 +19524,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 26.55,
-    "move_pct": 0.04,
+    "now": 26.59,
+    "move_pct": 0.19,
     "n": 3,
     "nl": "sec-8k, 8-K 1.01, news"
    },
@@ -19532,8 +19541,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 12.6,
-    "move_pct": -0.4,
+    "now": 12.61,
+    "move_pct": -0.32,
     "n": 1,
     "nl": "other news"
    },
@@ -19549,8 +19558,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 15.21,
-    "move_pct": -0.07,
+    "now": 15.28,
+    "move_pct": 0.39,
     "n": 2,
     "nl": "news"
    },
@@ -19566,8 +19575,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 38.38,
-    "move_pct": 0.13,
+    "now": 38.53,
+    "move_pct": 0.52,
     "n": 2,
     "nl": "other news, news"
    },
@@ -19583,8 +19592,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 33.89,
-    "move_pct": -0.03,
+    "now": 33.3,
+    "move_pct": -1.77,
     "n": 4,
     "nl": "insider sell, offering, sec-8k, 8-K 8.01",
     "nw": "offering"
@@ -19601,8 +19610,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 18.71,
-    "move_pct": 0.0
+    "now": 18.955,
+    "move_pct": 1.31
    },
    {
     "symbol": "LEU",
@@ -19616,8 +19625,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 79.46,
-    "move_pct": -0.04,
+    "now": 79.265,
+    "move_pct": -0.28,
     "n": 1,
     "nl": "news"
    },
@@ -19650,8 +19659,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 95.48,
-    "move_pct": 0.01,
+    "now": 95.66,
+    "move_pct": 0.2,
     "n": 17,
     "nl": "legal, news"
    },
@@ -19667,10 +19676,10 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 35.21,
-    "move_pct": 0.0,
-    "n": 3,
-    "nl": "news, 13D stake"
+    "now": 35.3,
+    "move_pct": 0.26,
+    "n": 2,
+    "nl": "13D stake, news"
    },
    {
     "symbol": "MLYS",
@@ -19684,8 +19693,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 13.54,
-    "move_pct": 0.0,
+    "now": 13.42,
+    "move_pct": -0.89,
     "n": 6,
     "nl": "fda, sec-8k, 8-K 5.05, 8-K 7.01, 8-K 8.01, news"
    },
@@ -19716,8 +19725,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 61.4,
-    "move_pct": -0.02,
+    "now": 62.64,
+    "move_pct": 2.0,
     "n": 5,
     "nl": "insider sell, sec-8k, 8-K 7.01, 8-K 8.01, news"
    },
@@ -19733,8 +19742,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 5.055,
-    "move_pct": 0.1
+    "now": 5.0,
+    "move_pct": -0.99
    },
    {
     "symbol": "NKE",
@@ -19748,8 +19757,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 32.98,
-    "move_pct": -0.09,
+    "now": 33.06,
+    "move_pct": 0.15,
     "n": 13,
     "nl": "sec-8k, earnings, news, 8-K 2.02"
    },
@@ -19765,8 +19774,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 78.08,
-    "move_pct": 0.0,
+    "now": 79.28,
+    "move_pct": 1.54,
     "n": 25,
     "nl": "other news, news, legal"
    },
@@ -19782,8 +19791,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 5.46,
-    "move_pct": 0.0
+    "now": 5.45,
+    "move_pct": -0.18
    },
    {
     "symbol": "OKLO",
@@ -19797,10 +19806,10 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 20.59,
-    "move_pct": 0.54,
-    "n": 3,
-    "nl": "news, insider sell"
+    "now": 20.22,
+    "move_pct": -1.27,
+    "n": 2,
+    "nl": "insider sell"
    },
    {
     "symbol": "PATH",
@@ -19814,8 +19823,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 8.98,
-    "move_pct": -0.11,
+    "now": 9.1,
+    "move_pct": 1.22,
     "n": 2,
     "nl": "news"
    },
@@ -19831,8 +19840,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 27.77,
-    "move_pct": 0.11,
+    "now": 28.16,
+    "move_pct": 1.51,
     "n": 1,
     "nl": "news"
    },
@@ -19878,9 +19887,9 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 55.29,
-    "move_pct": -0.04,
-    "n": 4,
+    "now": 55.365,
+    "move_pct": 0.1,
+    "n": 3,
     "nl": "news"
    },
    {
@@ -19895,8 +19904,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 141.8,
-    "move_pct": -0.04,
+    "now": 141.95,
+    "move_pct": 0.07,
     "n": 2,
     "nl": "news"
    },
@@ -19929,8 +19938,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 13.57,
-    "move_pct": 0.22
+    "now": 13.69,
+    "move_pct": 1.11
    },
    {
     "symbol": "PZZA",
@@ -19944,8 +19953,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 16.32,
-    "move_pct": -0.06,
+    "now": 16.29,
+    "move_pct": -0.24,
     "n": 5,
     "nl": "sec-8k, 8-K 5.04, 8-K 1.01, 8-K 8.01"
    },
@@ -19961,8 +19970,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 8.97,
-    "move_pct": 0.06,
+    "now": 8.89,
+    "move_pct": -0.84,
     "n": 3,
     "nl": "other news, insider sell"
    },
@@ -19995,8 +20004,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 6.99,
-    "move_pct": 0.29
+    "now": 7.26,
+    "move_pct": 4.16
    },
    {
     "symbol": "QUBT",
@@ -20010,8 +20019,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 5.51,
-    "move_pct": 0.09
+    "now": 5.42,
+    "move_pct": -1.54
    },
    {
     "symbol": "QXO",
@@ -20025,8 +20034,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 10.74,
-    "move_pct": 0.09
+    "now": 10.72,
+    "move_pct": -0.09
    },
    {
     "symbol": "RARE",
@@ -20040,8 +20049,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 18.85,
-    "move_pct": 0.0,
+    "now": 18.83,
+    "move_pct": -0.11,
     "n": 1,
     "nl": "insider sell"
    },
@@ -20057,8 +20066,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 115.445,
-    "move_pct": -0.01,
+    "now": 115.26,
+    "move_pct": -0.17,
     "n": 4,
     "nl": "insider sell, news"
    },
@@ -20074,8 +20083,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 10.66,
-    "move_pct": 0.0
+    "now": 10.51,
+    "move_pct": -1.41
    },
    {
     "symbol": "RH",
@@ -20089,8 +20098,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 56.485,
-    "move_pct": -0.08,
+    "now": 56.755,
+    "move_pct": 0.4,
     "n": 4,
     "nl": "insider sell, 13D stake, other news, news"
    },
@@ -20106,8 +20115,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 7.95,
-    "move_pct": 0.0,
+    "now": 8.03,
+    "move_pct": 1.01,
     "n": 2,
     "nl": "news, insider sell"
    },
@@ -20123,8 +20132,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 7.915,
-    "move_pct": -0.06,
+    "now": 7.94,
+    "move_pct": 0.25,
     "n": 6,
     "nl": "news, sec-6k"
    },
@@ -20140,8 +20149,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 15.225,
-    "move_pct": 0.03
+    "now": 15.3,
+    "move_pct": 0.53
    },
    {
     "symbol": "SNDX",
@@ -20155,8 +20164,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 8.03,
-    "move_pct": -0.12
+    "now": 8.105,
+    "move_pct": 0.81
    },
    {
     "symbol": "SOFI",
@@ -20170,8 +20179,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 13.46,
-    "move_pct": 1.16,
+    "now": 13.33,
+    "move_pct": 0.19,
     "n": 3,
     "nl": "partnership, news"
    },
@@ -20234,8 +20243,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 7.3,
-    "move_pct": 0.41,
+    "now": 7.27,
+    "move_pct": 0.0,
     "n": 1,
     "nl": "news"
    },
@@ -20251,8 +20260,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 15.02,
-    "move_pct": 0.0
+    "now": 15.17,
+    "move_pct": 1.0
    },
    {
     "symbol": "UEC",
@@ -20266,8 +20275,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 5.76,
-    "move_pct": -0.35,
+    "now": 5.695,
+    "move_pct": -1.47,
     "n": 1,
     "nl": "insider buy"
    },
@@ -20283,8 +20292,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 18.255,
-    "move_pct": 0.03,
+    "now": 18.295,
+    "move_pct": 0.25,
     "n": 1,
     "nl": "news"
    },
@@ -20300,8 +20309,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 6.98,
-    "move_pct": 0.0,
+    "now": 7.06,
+    "move_pct": 1.15,
     "n": 6,
     "nl": "investor-event, news, insider sell"
    },
@@ -20317,10 +20326,10 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 5.37,
-    "move_pct": -7.73,
-    "n": 5,
-    "nl": "insider buy, news, mover 10%, mover 25%"
+    "now": 5.31,
+    "move_pct": -8.76,
+    "n": 4,
+    "nl": "news, mover 10%, mover 25%"
    },
    {
     "symbol": "UUUU",
@@ -20334,8 +20343,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 6.42,
-    "move_pct": -1.98,
+    "now": 6.37,
+    "move_pct": -2.75,
     "n": 4,
     "nl": "other news, news"
    },
@@ -20351,8 +20360,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 30.48,
-    "move_pct": 0.07,
+    "now": 30.025,
+    "move_pct": -1.43,
     "n": 3,
     "nl": "investor-event, fda, news"
    },
@@ -20368,8 +20377,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 53.33,
-    "move_pct": 0.11,
+    "now": 53.45,
+    "move_pct": 0.34,
     "n": 1,
     "nl": "insider sell"
    },
@@ -20385,8 +20394,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 21.37,
-    "move_pct": -0.09,
+    "now": 21.14,
+    "move_pct": -1.17,
     "n": 2,
     "nl": "sec-8k, 8-K 5.02"
    },
@@ -20419,8 +20428,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 9.74,
-    "move_pct": 2.85,
+    "now": 9.595,
+    "move_pct": 1.32,
     "n": 3,
     "nl": "news, insider sell"
    },
@@ -20453,8 +20462,8 @@
     "stake_floor_pct": 3.19,
     "stage": "signal",
     "rank": null,
-    "now": 27.21,
-    "move_pct": -0.04
+    "now": 27.49,
+    "move_pct": 0.99
    }
   ],
   "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule",
@@ -20492,15 +20501,15 @@
    "today_gbp": 0.08,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-24T09:17:08.428750-05:00"
+   "at": "2026-12-24T09:33:28.946946-05:00"
   },
   "account10_live": {
-   "value_gbp": 1926.45,
-   "since_start_gbp": -73.55,
-   "today_gbp": -0.52,
+   "value_gbp": 1921.99,
+   "since_start_gbp": -78.01,
+   "today_gbp": -4.98,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-24T09:17:08.428750-05:00"
+   "at": "2026-12-24T09:33:28.946946-05:00"
   },
   "news_feeds": [
    {
@@ -22288,9 +22297,21 @@
    }
   ],
   "signals_date": "2026-12-24",
-  "signals": [],
+  "signals": [
+   {
+    "symbol": "XIFR",
+    "part": "ext_volume_gap_fade_short",
+    "tier": "small",
+    "signal_date": "2026-12-23",
+    "hold_days": 3,
+    "price": 10.829,
+    "borrow_fee_pct": null,
+    "shares_available": null,
+    "source": "extfade"
+   }
+  ],
   "why": {
-   "shorted": 3,
+   "shorted": 4,
    "not shortable at Alpaca": 1
   },
   "feed": [
@@ -22382,6 +22403,20 @@
     "decision": "skip",
     "why": "not shortable at Alpaca (no shares to borrow)",
     "borrow_fee_pct": 145.4154
+   },
+   {
+    "date": "2026-12-24",
+    "time": "09:32:24",
+    "kind": "signal",
+    "symbol": "XIFR",
+    "part": "ext_volume_gap_fade_short",
+    "decision": "short"
+   },
+   {
+    "date": "2026-12-24",
+    "time": "09:33:25",
+    "kind": "unresolved",
+    "symbol": "XIFR"
    }
   ]
  },
@@ -26603,13 +26638,23 @@
    "movers": "normal",
    "follow": "running"
   },
-  "stocks": 31,
+  "stocks": 32,
   "by_event": {
+   "halt_reopen": 1,
    "offering": 1,
    "news_no_move": 5,
    "quiet": 25
   },
   "held_in_play": [
+   {
+    "sym": "XIFR",
+    "source": "setup",
+    "strategy": "ext_volume_gap_fade_short",
+    "event": "halt_reopen",
+    "catalyst": "m&a",
+    "move": "",
+    "tape": ""
+   },
    {
     "sym": "RETO",
     "source": "forward_book",
@@ -26722,12 +26767,12 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-24T14:17:01.268362+00:00",
+  "fetched_at": "2026-12-24T14:32:20.557075+00:00",
   "configured": true,
   "feed": {
    "ok": true,
    "why": null,
-   "age_minutes": 0
+   "age_minutes": 1
   },
   "health": {
    "ok": true,
@@ -26736,22 +26781,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -26915,22 +26960,166 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 0,
-    "up_10": 0,
-    "up_25": 0,
-    "up_50": 0,
-    "up_100": 0,
-    "low_float": 0
+    "listed": 26,
+    "up_10": 26,
+    "up_25": 10,
+    "up_50": 5,
+    "up_100": 1,
+    "low_float": 13
    }
   },
   "themes": {
    "hot": [],
-   "list": []
+   "list": [
+    {
+     "theme": "biotech",
+     "movers": 1,
+     "avg": 84,
+     "low_float": 1,
+     "tickers": [
+      {
+       "ticker": "CLRB",
+       "percent_change": 84,
+       "low_float": true
+      }
+     ]
+    },
+    {
+     "theme": "ai",
+     "movers": 1,
+     "avg": 23,
+     "low_float": 0,
+     "tickers": [
+      {
+       "ticker": "AXNX",
+       "percent_change": 23,
+       "low_float": false
+      }
+     ]
+    },
+    {
+     "theme": "quantum",
+     "movers": 1,
+     "avg": 16,
+     "low_float": 0,
+     "tickers": [
+      {
+       "ticker": "QXL",
+       "percent_change": 16,
+       "low_float": false
+      }
+     ]
+    },
+    {
+     "theme": "other",
+     "movers": 23,
+     "avg": 31.1,
+     "low_float": 12,
+     "tickers": [
+      {
+       "ticker": "FBLG",
+       "percent_change": 127,
+       "low_float": true
+      },
+      {
+       "ticker": "XIFR",
+       "percent_change": 96,
+       "low_float": false
+      },
+      {
+       "ticker": "FOFO",
+       "percent_change": 69,
+       "low_float": true
+      },
+      {
+       "ticker": "TAOP",
+       "percent_change": 65,
+       "low_float": true
+      },
+      {
+       "ticker": "JUNS",
+       "percent_change": 42,
+       "low_float": true
+      },
+      {
+       "ticker": "RGP",
+       "percent_change": 39,
+       "low_float": false
+      },
+      {
+       "ticker": "EHGO",
+       "percent_change": 34,
+       "low_float": true
+      },
+      {
+       "ticker": "JDZG",
+       "percent_change": 28,
+       "low_float": true
+      },
+      {
+       "ticker": "CMRC",
+       "percent_change": 27,
+       "low_float": false
+      },
+      {
+       "ticker": "TEAD",
+       "percent_change": 20,
+       "low_float": false
+      },
+      {
+       "ticker": "MODD",
+       "percent_change": 18,
+       "low_float": true
+      },
+      {
+       "ticker": "HCAC",
+       "percent_change": 16,
+       "low_float": false
+      }
+     ]
+    }
+   ]
   },
   "watchlist": {
    "date": "2026-12-24",
-   "count": 3,
+   "count": 23,
    "items": [
+    {
+     "s": "TAOP",
+     "score": 6,
+     "shares": 9552783,
+     "bucket": "under 10M",
+     "move": 65.04,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "JDZG",
+     "score": 5,
+     "shares": 934769,
+     "bucket": "under 10M",
+     "move": 27.7,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "EHGO",
+     "score": 5,
+     "shares": 2022609,
+     "bucket": "under 10M",
+     "move": 34.42,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "CLRB",
+     "score": 5,
+     "shares": 10039183,
+     "bucket": "10-20M",
+     "move": 84.23,
+     "flags": [],
+     "catalysts": []
+    },
     {
      "s": "VOGX",
      "score": 5,
@@ -26947,6 +27136,33 @@
      ]
     },
     {
+     "s": "RYM",
+     "score": 4,
+     "shares": 2180128,
+     "bucket": "under 10M",
+     "move": 11.03,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "TNMG",
+     "score": 4,
+     "shares": 2556405,
+     "bucket": "under 10M",
+     "move": 11.18,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "UONEK",
+     "score": 4,
+     "shares": 4650132,
+     "bucket": "under 10M",
+     "move": 13.27,
+     "flags": [],
+     "catalysts": []
+    },
+    {
      "s": "QNBC",
      "score": 4,
      "shares": 6218251,
@@ -26960,6 +27176,115 @@
        "url": "https://www.stocktitan.net/news/QNBC/qnb-corp-reaffirms-existing-stock-repurchase-w28x3mo114wz.html"
       }
      ]
+    },
+    {
+     "s": "MODD",
+     "score": 4,
+     "shares": 9736909,
+     "bucket": "under 10M",
+     "move": 18.43,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "FOFO",
+     "score": 4,
+     "shares": 7571078,
+     "bucket": "under 10M",
+     "move": 69.02,
+     "flags": [
+      "offering (30d)"
+     ],
+     "catalysts": []
+    },
+    {
+     "s": "FBLG",
+     "score": 4,
+     "shares": 8989475,
+     "bucket": "under 10M",
+     "move": 126.5,
+     "flags": [
+      "unregistered share sale (30d)"
+     ],
+     "catalysts": []
+    },
+    {
+     "s": "PMA",
+     "score": 3,
+     "shares": 12975000,
+     "bucket": "10-20M",
+     "move": 15.88,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "RGP",
+     "score": 3,
+     "shares": 34701302,
+     "bucket": "20-50M",
+     "move": 39.11,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "JUNS",
+     "score": 3,
+     "shares": 1318521,
+     "bucket": "under 10M",
+     "move": 41.7,
+     "flags": [
+      "offering (30d)",
+      "unregistered share sale (30d)",
+      "charter change (reverse split?) (30d)"
+     ],
+     "catalysts": []
+    },
+    {
+     "s": "QXL",
+     "score": 2,
+     "shares": 22125921,
+     "bucket": "20-50M",
+     "move": 15.73,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "HCAC",
+     "score": 2,
+     "shares": 29197293,
+     "bucket": "20-50M",
+     "move": 15.78,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "ESYN",
+     "score": 2,
+     "shares": 33726400,
+     "bucket": "20-50M",
+     "move": 10.61,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "AEI",
+     "score": 2,
+     "shares": 38895830,
+     "bucket": "20-50M",
+     "move": 11.36,
+     "flags": [],
+     "catalysts": []
+    },
+    {
+     "s": "SUNE",
+     "score": 2,
+     "shares": 6513108,
+     "bucket": "under 10M",
+     "move": 14.42,
+     "flags": [
+      "offering (30d)"
+     ],
+     "catalysts": []
     },
     {
      "s": "NEXM",
@@ -26978,6 +27303,28 @@
        "url": "https://www.newsfilecorp.com/release/330152/Condire-Provides-Early-Warning-Disclosure-Regarding-NexMetals-Mining-Corp."
       }
      ]
+    },
+    {
+     "s": "AXNX",
+     "score": 0,
+     "shares": 25412500,
+     "bucket": "20-50M",
+     "move": 23.26,
+     "flags": [
+      "offering (30d)"
+     ],
+     "catalysts": []
+    },
+    {
+     "s": "WTF",
+     "score": 0,
+     "shares": 48237472,
+     "bucket": "20-50M",
+     "move": 10.08,
+     "flags": [
+      "shelf/registration (30d)"
+     ],
+     "catalysts": []
     }
    ]
   },
@@ -27577,6 +27924,500 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "WTF",
+    "label": "mover 10%",
+    "title": "WTF up 10% at $0.5808, 48.2M shares: WTF filed F-1",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 19294989,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "ESYN",
+    "label": "mover 10%",
+    "title": "ESYN up 11% at $1.46, 33.7M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 44518848,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "RYM",
+    "label": "mover 10%",
+    "title": "RYM up 11% at $11.27, 2.2M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 24722652,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "TNMG",
+    "label": "mover 10%",
+    "title": "TNMG up 11% at $1.79, 2.6M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3885736,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "AEI",
+    "label": "mover 10%",
+    "title": "AEI up 11% at $1.47, 38.9M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 51342496,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "GPUS",
+    "label": "mover 10%",
+    "title": "GPUS up 11% at $0.1256, 260.6M shares: Hyperscale Data Announces Intent to Launch a Cash Tender Offer to Repurchase Up to $5 Million of Common Shares",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 30250481,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "EVAX",
+    "label": "mover 10%",
+    "title": "EVAX up 11% at $2.04, 417.0M shares: Evaxion Enters New Research Collaboration with MSD",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 763129683,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "UONEK",
+    "label": "mover 10%",
+    "title": "UONEK up 13% at $0.879, 4.7M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3510850,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "SUNE",
+    "label": "mover 10%",
+    "title": "SUNE up 14% at $0.699, 6.5M shares: SUNation Energy Closes Registered Direct Offering With Institutional Investment From Key Pending Merger Partner Stockholder ",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 6175078,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "AURE",
+    "label": "mover 10%",
+    "title": "AURE up 15% at $0.7644, 78.8M shares: AURE filed 6-K",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 52534562,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "QXL",
+    "label": "mover 10%",
+    "title": "QXL up 16% at $3.9696, 22.1M shares: Quantum X Labs Introduces Electrode-Free All-Optical Gyroscope Design for GPS-Independent Navigation",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 55646691,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "HCAC",
+    "label": "mover 10%",
+    "title": "HCAC up 16% at $6.75, 29.2M shares: HCAC resumes trading 13:00:29 ET after volatility trading pause halt",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 170220218,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "PMA",
+    "label": "mover 10%",
+    "title": "PMA up 16% at $1.4501, 13.0M shares: PMA Graphene Technology Group Inc. Announces CFO Transition",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 17256750,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "MODD",
+    "label": "mover 10%",
+    "title": "MODD up 18% at $1.0897, 9.7M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 8958930,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "TEAD",
+    "label": "mover 10%",
+    "title": "TEAD up 20% at $0.1285, 98.8M shares: TEAD: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 12887272,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "AXNX",
+    "label": "mover 10%",
+    "title": "AXNX up 23% at $1.11, 25.4M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 22883956,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "CMRC",
+    "label": "mover 25%",
+    "title": "CMRC up 27% at $4.1201, 83.4M shares: CMRC 8-K Item 8.01: Other Events",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 270896181,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "JDZG",
+    "label": "mover 25%",
+    "title": "JDZG up 28% at $1.89, 0.9M shares: JDZG: IBKR borrow fee more than doubled (59.8212% to 357.8677%)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 1383458,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "EHGO",
+    "label": "mover 25%",
+    "title": "EHGO up 34% at $3.7772, 2.0M shares: EHGO: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 5683531,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "RGP",
+    "label": "mover 25%",
+    "title": "RGP up 39% at $2.81, 34.7M shares: Resources Connection, Inc. Announces Agreement to Sell Countsy Business",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 70790656,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "JUNS",
+    "label": "mover 25%",
+    "title": "JUNS up 42% at $4.1661, 1.3M shares: JUNS up 39% in an hour on 3.2M shares (245% of shares out), after its 2026-12-23 news: JUNS 8-K Item 5.03: Amendments to Ar",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3876452,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "TAOP",
+    "label": "mover 50%",
+    "title": "TAOP up 65% at $0.2936, 9.6M shares: TAOP: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 1901004,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "FOFO",
+    "label": "mover 50%",
+    "title": "FOFO up 69% at $0.2581, 7.6M shares: Hang Feng Technology Innovation's Subsidiary HF Helios AI Delivers First Robot Training Data to U Power",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 1156104,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "CLRB",
+    "label": "mover 50%",
+    "title": "CLRB up 84% at $1.075, 10.0M shares: CLRB: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 5857863,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "XIFR",
+    "label": "mover 50%",
+    "title": "XIFR up 96% at $10.81, 94.3M shares: XPLR Infrastructure, LP Enters Definitive Merger Agreement with Ares Management",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 505302181,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T14:31:26.324Z",
+    "s": "FBLG",
+    "label": "mover 100%",
+    "title": "FBLG up 127% at $0.0453, 9.0M shares: FBLG: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 179790,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-24T14:16:26.337Z",
     "s": "ITP",
@@ -29362,507 +30203,9 @@
     "halt": null,
     "first": true,
     "ours": false
-   },
-   {
-    "at": "2026-12-24T13:30:26.334Z",
-    "s": "RETO",
-    "label": "offering",
-    "title": "ReTo Eco-Solutions, Inc. Announces Pricing of $6 Million Registered Direct Offering",
-    "url": "https://www.stocktitan.net/news/RETO/re-to-eco-solutions-inc-announces-pricing-of-6-million-registered-iubywl18kbjr.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "under 10M",
-    "warn": [
-     "offering"
-    ],
-    "lc": false,
-    "cap": 408073,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:21:26.430Z",
-    "s": "JUNS",
-    "label": "delayed-reaction",
-    "title": "JUNS up 39% in an hour on 3.2M shares (245% of shares out), after its 2026-12-23 news: JUNS 8-K Item 5.03: Amendments to Articles of Incorporation or Bylaws",
-    "url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226058190/0001493152-26-058190-index.htm",
-    "source": "crawler",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 3876452,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:21:26.430Z",
-    "s": "XIFR",
-    "label": "other halt",
-    "title": "XIFR halted 07:10:36.718 ET: news and resumption times (T3)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 505302181,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "news and resumption times",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:06:26.312Z",
-    "s": "CAG",
-    "label": "merger-acquisition",
-    "title": "Conagra Brands Enters Into Definitive Agreement with Highbury Canco to Divest Its Canadian Tomato Business",
-    "url": "https://www.stocktitan.net/news/CAG/conagra-brands-enters-into-definitive-agreement-with-highbury-canco-mt4axdwav0w5.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 6196801491,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "KKR",
-    "label": "news",
-    "title": "KKR and Diamondback Energy Acquire Water-Management Company Deep Blue",
-    "url": "https://www.moomoo.com/hans/news/post/1008511681/dow-jones-top-energy-headlines-at-7-am-et-oil",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 81273911547,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "HOOD",
-    "label": "news",
-    "title": "Needham Adjusts Price Target on Robinhood Markets to $102 From $105",
-    "url": "https://www.marketscreener.com/news/needham-adjusts-price-target-on-robinhood-markets-to-102-from-105-ce7959dbd88af12c",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 68221219146,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "HSHP",
-    "label": "news",
-    "title": "Himalaya Shipping Ltd. Announces Amendments to Financing Terms",
-    "url": "https://www.avanza.se/nyheter-bevaka-app.html?a=%2Ftelegram%2Favanza%2F41_39491f83-137d-4104-8e03-d9be754421c8",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 768325500,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "TXN",
-    "label": "news",
-    "title": "JPMorgan Names Texas Instruments a Top Semiconductor Stock for 2027",
-    "url": "https://www.barchart.com/story/news/9426286/jpmorgan-names-texas-instruments-a-top-semiconductor-stock-for-2027",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 265797509518,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "MFG",
-    "label": "news",
-    "title": "Ondo Finance and Mizuho Affiliate Explore Japanese ETF Tokenization",
-    "url": "https://www.tokenpost.com/news/business/81754",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 22869259336,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "MTX",
-    "label": "news",
-    "title": "MTU Aero Engines AG: Voting Rights Announcement by BlackRock, Inc.",
-    "url": "https://www.finanzen.ch/nachrichten/aktien/eqs-pvr-mtu-aero-engines-ag-release-according-to-article-40-section-1-of-the-wphg-[the-german-securities-trading-act]-with-the-objective-of-europe-wide-distribution-1036852491",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1705957553,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "NEE",
-    "label": "news",
-    "title": "NextEra Energy, Inc. and XPLR to File Joint Transaction Statement",
-    "url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 172503504780,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "PLD",
-    "label": "news",
-    "title": "Invesco Ltd. Files Form 8.3 Public Dealing Disclosure for Prologis, Inc.",
-    "url": "https://www.finanznachrichten.de/nachrichten-branche/finanzdienstleistungen.htm",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 122483105180,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "NVDA",
-    "label": "news",
-    "title": "Tigress Financial Partners Adjusts NVIDIA Price Target",
-    "url": "https://www.moomoo.com/news/post/1008511824/mp-materials-nvidia-strategy-and-other-stocks-that-explain-today",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 3306480000000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "ROP",
-    "label": "news",
-    "title": "Chugai Pharmaceutical Receives Approval for MOGAD Drug in Japan",
-    "url": "https://www.finanzen.ch/derivate/ch1643670966",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 44112806205,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T13:03:26.354Z",
-    "s": "AIR",
-    "label": "news",
-    "title": "Warsaw Cargo Expands Fleet with Second Airbus A321 Converted Freighter",
-    "url": "https://cargonewswire.com/warsaw-cargo-expands-fleet-with-second-airbus-a321-converted-freighter-from-atsg/",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": true,
-    "cap": 4381168999,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:02:26.353Z",
-    "s": "QXL",
-    "label": "product-launch",
-    "title": "Quantum X Labs Introduces Electrode-Free All-Optical Gyroscope Design for GPS-Independent Navigation",
-    "url": "https://www.stocktitan.net/news/QXL/quantum-x-labs-introduces-electrode-free-all-optical-gyroscope-11xejpd39du9.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 55646691,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:02:26.353Z",
-    "s": "GTY",
-    "label": "earnings-date",
-    "title": "Getty Realty Corp. to Report Fourth Quarter 2026 Financial Results",
-    "url": "https://www.stocktitan.net/news/GTY/getty-realty-corp-to-report-fourth-quarter-2026-financial-du7nclw31xik.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1877114578,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:02:26.353Z",
-    "s": "YUM",
-    "label": "debt-financing",
-    "title": "Yum! Brands, Inc. Completes Refinancing of Senior Secured Credit Facilities",
-    "url": "https://www.stocktitan.net/news/YUM/yum-brands-inc-completes-refinancing-of-senior-secured-credit-mkwbcz0hhuih.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 44437046532,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T13:02:26.353Z",
-    "s": "CPHI",
-    "label": "other news",
-    "title": "China Pharma Holdings, Inc. Comments on Unusual Market Activity",
-    "url": "https://www.prnewswire.com/news-releases/china-pharma-holdings-inc-comments-on-unusual-market-activity-302974722.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 20715094,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T13:01:26.310Z",
-    "s": "NEXM",
-    "label": "partnership",
-    "title": "Condire Provides Early Warning Disclosure Regarding NexMetals Mining Corp.",
-    "url": "https://www.newsfilecorp.com/release/330152/Condire-Provides-Early-Warning-Disclosure-Regarding-NexMetals-Mining-Corp.",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [
-     "offering"
-    ],
-    "lc": false,
-    "cap": 21299798,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T12:44:26.427Z",
-    "s": "CMND",
-    "label": "other news",
-    "title": "Clearmind Medicine: Subsidiary Charging Robotics Secures International Design Registration for Its Wireless EV Charging Handle",
-    "url": "https://www.stocktitan.net/news/CMND/clearmind-medicine-subsidiary-charging-robotics-secures-xvwwtv9ijyfm.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 453741,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T12:35:26.343Z",
-    "s": "DNTH",
-    "label": "news",
-    "title": "Dianthus Therapeutics Insider Reports Significant Stock Sale",
-    "url": "https://de.marketscreener.com/boerse-nachrichten/insider-von-dianthus-therapeutics-verkaufte-laut-aktueller-sec-meldung-aktien-im-wert-von-20-257-315-ce7959dbd98cf621",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 5756285421,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T12:33:26.441Z",
-    "s": "IONS",
-    "label": "news",
-    "title": "Ionis Pharmaceuticals Subsidiary Akcea Therapeutics to Receive $374 Million Following AstraZeneca Agreement Termination",
-    "url": "https://de.marketscreener.com/boerse-nachrichten/ionis-tochter-erhaelt-nach-ausstieg-374-mio-usd-von-astrazeneca-ce7959dbd88afe2d",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 4420106954,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T12:33:26.441Z",
-    "s": "CCL",
-    "label": "news",
-    "title": "TD Cowen Adjusts Price Target on Carnival to $38 From $35",
-    "url": "https://www.marketscreener.com/news/td-cowen-adjusts-price-target-on-carnival-to-38-from-35-ce7959dbd981f125",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 39450861185,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T12:33:26.441Z",
-    "s": "NCLH",
-    "label": "news",
-    "title": "TD Cowen Adjusts Price Target on Norwegian Cruise Line to $22 From $20",
-    "url": "https://www.marketscreener.com/news/td-cowen-adjusts-price-target-on-norwegian-cruise-line-to-22-from-20-ce7959dbd981f121",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 9017873363,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T12:33:26.441Z",
-    "s": "FICO",
-    "label": "news",
-    "title": "Baird Adjusts Price Target on Fair Isaac to $900 From $990",
-    "url": "https://www.marketscreener.com/news/baird-adjusts-price-target-on-fair-isaac-to-900-from-990-ce7959dbd980ff24",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": true,
-    "cap": 13536907578,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
    }
   ],
-  "signals_3d": 5843,
+  "signals_3d": 5729,
   "ours": [
    {
     "s": "CRWD",
@@ -29885,7 +30228,7 @@
    {
     "s": "BLK",
     "n_24h": 5,
-    "n_7d": 20,
+    "n_7d": 19,
     "labels": [
      "news"
     ],
@@ -29948,7 +30291,7 @@
    {
     "s": "NVDA",
     "n_24h": 4,
-    "n_7d": 34,
+    "n_7d": 33,
     "labels": [
      "news"
     ],
@@ -30008,22 +30351,6 @@
     "confirmed": false
    },
    {
-    "s": "MU",
-    "n_24h": 3,
-    "n_7d": 17,
-    "labels": [
-     "insider sell",
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Micron Extends Long-Term Memory Supply Agreements to Seven Years",
-    "latest_at": "2026-12-24T11:33:26.376Z",
-    "latest_url": "https://www.moomoo.com/news/post/1008495167/is-the-memory-cycle-peak-theory-untenable-top-three-players",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "LULU",
     "n_24h": 3,
     "n_7d": 17,
@@ -30039,17 +30366,17 @@
     "confirmed": false
    },
    {
-    "s": "PANW",
+    "s": "MU",
     "n_24h": 3,
-    "n_7d": 14,
+    "n_7d": 16,
     "labels": [
-     "news",
-     "other news"
+     "insider sell",
+     "news"
     ],
     "warnings": [],
-    "latest": "Governments Warn of AI-Driven Disruption - Code Blue Urges Organizations to Prepare for the First 72 Minutes",
-    "latest_at": "2026-12-24T13:40:26.355Z",
-    "latest_url": "https://www.stocktitan.net/news/PANW/governments-warn-of-ai-driven-disruption-code-blue-urges-ely7cvqcve5s.html",
+    "latest": "Micron Extends Long-Term Memory Supply Agreements to Seven Years",
+    "latest_at": "2026-12-24T11:33:26.376Z",
+    "latest_url": "https://www.moomoo.com/news/post/1008495167/is-the-memory-cycle-peak-theory-untenable-top-three-players",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30082,22 +30409,6 @@
     "latest": "Needham Adjusts Price Target on Robinhood Markets to $102 From $105",
     "latest_at": "2026-12-24T13:03:26.354Z",
     "latest_url": "https://www.marketscreener.com/news/needham-adjusts-price-target-on-robinhood-markets-to-102-from-105-ce7959dbd88af12c",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "MO",
-    "n_24h": 3,
-    "n_7d": 9,
-    "labels": [
-     "news",
-     "other news"
-    ],
-    "warnings": [],
-    "latest": "Altria and Japan Tobacco Extend Deadline for Potential Imperial Brands Takeover Bid",
-    "latest_at": "2026-12-24T11:33:26.376Z",
-    "latest_url": "https://www.marketscreener.com/news/altria-japan-tobacco-extend-deadline-for-potential-imperial-brands-takeover-bid-ce7959dbd888f322",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30153,7 +30464,7 @@
    {
     "s": "GS",
     "n_24h": 2,
-    "n_7d": 21,
+    "n_7d": 20,
     "labels": [
      "news"
     ],
@@ -30168,7 +30479,7 @@
    {
     "s": "MS",
     "n_24h": 2,
-    "n_7d": 19,
+    "n_7d": 18,
     "labels": [
      "news"
     ],
@@ -30196,21 +30507,6 @@
     "confirmed": false
    },
    {
-    "s": "LMT",
-    "n_24h": 2,
-    "n_7d": 16,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "German State in Talks With Lockheed Martin and Rafael on Defense Investments",
-    "latest_at": "2026-12-24T03:03:26.414Z",
-    "latest_url": "https://www.marketscreener.com/news/german-state-in-talks-with-lockheed-martin-rafael-on-investments-ce7959dad088f620",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "TSLA",
     "n_24h": 2,
     "n_7d": 16,
@@ -30221,6 +30517,21 @@
     "latest": "Tesla Delivers First Cybercab to Private Customer",
     "latest_at": "2026-12-23T21:33:26.241Z",
     "latest_url": "https://www.moomoo.com/news/post/1008440876/tesla-delivers-cybercab-to-individual-customers-for-the-first-time",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "LMT",
+    "n_24h": 2,
+    "n_7d": 15,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "German State in Talks With Lockheed Martin and Rafael on Defense Investments",
+    "latest_at": "2026-12-24T03:03:26.414Z",
+    "latest_url": "https://www.marketscreener.com/news/german-state-in-talks-with-lockheed-martin-rafael-on-investments-ce7959dad088f620",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30241,9 +30552,25 @@
     "confirmed": false
    },
    {
+    "s": "PANW",
+    "n_24h": 2,
+    "n_7d": 12,
+    "labels": [
+     "news",
+     "other news"
+    ],
+    "warnings": [],
+    "latest": "Governments Warn of AI-Driven Disruption - Code Blue Urges Organizations to Prepare for the First 72 Minutes",
+    "latest_at": "2026-12-24T13:40:26.355Z",
+    "latest_url": "https://www.stocktitan.net/news/PANW/governments-warn-of-ai-driven-disruption-code-blue-urges-ely7cvqcve5s.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
     "s": "COST",
     "n_24h": 2,
-    "n_7d": 13,
+    "n_7d": 12,
     "labels": [
      "news",
      "insider sell"
@@ -30259,7 +30586,7 @@
    {
     "s": "CVS",
     "n_24h": 2,
-    "n_7d": 12,
+    "n_7d": 11,
     "labels": [
      "news"
     ],
@@ -30267,22 +30594,6 @@
     "latest": "CVS Health Reports Significant Operational Efficiency Gains from AI Integration",
     "latest_at": "2026-12-23T19:03:26.260Z",
     "latest_url": "https://www.pymnts.com/news/artificial-intelligence/2026/cvs-gives-pharmacists-1-million-hours-back-with-ai/",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "PGR",
-    "n_24h": 2,
-    "n_7d": 10,
-    "labels": [
-     "insider sell",
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Progressive Corporation Insider Executes Stock Sale",
-    "latest_at": "2026-12-23T16:03:26.372Z",
-    "latest_url": "https://www.marketscreener.com/news/progressive-corp-insider-sold-shares-worth-277-781-according-to-a-recent-sec-filing-ce7959dade88f127",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30322,16 +30633,33 @@
     "confirmed": false
    },
    {
-    "s": "ANET",
+    "s": "PGR",
     "n_24h": 2,
-    "n_7d": 8,
+    "n_7d": 9,
     "labels": [
-     "insider sell"
+     "insider sell",
+     "news"
     ],
     "warnings": [],
-    "latest": "ANET President and COO Nightingale Todd sold 1,250 shares at about $230.00",
-    "latest_at": "2026-12-24T00:06:26.271Z",
-    "latest_url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000342/0001596532-26-000342-index.htm",
+    "latest": "Progressive Corporation Insider Executes Stock Sale",
+    "latest_at": "2026-12-23T16:03:26.372Z",
+    "latest_url": "https://www.marketscreener.com/news/progressive-corp-insider-sold-shares-worth-277-781-according-to-a-recent-sec-filing-ce7959dade88f127",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "MO",
+    "n_24h": 2,
+    "n_7d": 9,
+    "labels": [
+     "other news",
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Altria and Japan Tobacco Extend Deadline for Potential Imperial Brands Takeover Bid",
+    "latest_at": "2026-12-24T11:33:26.376Z",
+    "latest_url": "https://www.marketscreener.com/news/altria-japan-tobacco-extend-deadline-for-potential-imperial-brands-takeover-bid-ce7959dbd888f322",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30368,37 +30696,6 @@
     "confirmed": false
    },
    {
-    "s": "NDAQ",
-    "n_24h": 2,
-    "n_7d": 7,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Nasdaq Issues Non-Compliance Notice to Netcapital Inc.",
-    "latest_at": "2026-12-24T03:03:26.414Z",
-    "latest_url": "https://www.globenewswire.com/news-release/2026/12/23/3427153/0/en/netcapital-inc-receives-additional-nasdaq-notice-related-to-delayed-quarterly-report-on-form-10-q.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "WYNN",
-    "n_24h": 2,
-    "n_7d": 7,
-    "labels": [
-     "sec-8k",
-     "8-K 5.02"
-    ],
-    "warnings": [],
-    "latest": "WYNN 8-K Item 5.02: Departure or Appointment of Directors or Officers",
-    "latest_at": "2026-12-23T22:30:26.373Z",
-    "latest_url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/0001174922-26-000083-index.htm",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "INCY",
     "n_24h": 2,
     "n_7d": 7,
@@ -30415,16 +30712,31 @@
     "confirmed": false
    },
    {
-    "s": "FICO",
+    "s": "ANET",
+    "n_24h": 2,
+    "n_7d": 7,
+    "labels": [
+     "insider sell"
+    ],
+    "warnings": [],
+    "latest": "ANET President and COO Nightingale Todd sold 1,250 shares at about $230.00",
+    "latest_at": "2026-12-24T00:06:26.271Z",
+    "latest_url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000342/0001596532-26-000342-index.htm",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "NDAQ",
     "n_24h": 2,
     "n_7d": 6,
     "labels": [
      "news"
     ],
     "warnings": [],
-    "latest": "Baird Adjusts Price Target on Fair Isaac to $900 From $990",
-    "latest_at": "2026-12-24T12:33:26.441Z",
-    "latest_url": "https://www.marketscreener.com/news/baird-adjusts-price-target-on-fair-isaac-to-900-from-990-ce7959dbd980ff24",
+    "latest": "Nasdaq Issues Non-Compliance Notice to Netcapital Inc.",
+    "latest_at": "2026-12-24T03:03:26.414Z",
+    "latest_url": "https://www.globenewswire.com/news-release/2026/12/23/3427153/0/en/netcapital-inc-receives-additional-nasdaq-notice-related-to-delayed-quarterly-report-on-form-10-q.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30445,21 +30757,6 @@
     "confirmed": false
    },
    {
-    "s": "BKR",
-    "n_24h": 2,
-    "n_7d": 6,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Jefferies Adjusts Baker Hughes Price Target",
-    "latest_at": "2026-12-23T19:03:26.260Z",
-    "latest_url": "https://www.marketscreener.com/news/jefferies-adjusts-baker-hughes-price-target-to-76-from-77-ce7959dade81f227",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "VMRK",
     "n_24h": 2,
     "n_7d": 5,
@@ -30471,6 +30768,22 @@
     "latest": "Vivmark Residential Insider Sold Shares Worth $4,969,580",
     "latest_at": "2026-12-23T22:33:26.343Z",
     "latest_url": "https://www.marketscreener.com/news/vivmark-residential-insider-sold-shares-worth-4-969-580-according-to-a-recent-sec-filing-ce7959dad18cf725",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "WYNN",
+    "n_24h": 2,
+    "n_7d": 5,
+    "labels": [
+     "sec-8k",
+     "8-K 5.02"
+    ],
+    "warnings": [],
+    "latest": "WYNN 8-K Item 5.02: Departure or Appointment of Directors or Officers",
+    "latest_at": "2026-12-23T22:30:26.373Z",
+    "latest_url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/0001174922-26-000083-index.htm",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30508,22 +30821,6 @@
     "confirmed": false
    },
    {
-    "s": "YUM",
-    "n_24h": 2,
-    "n_7d": 4,
-    "labels": [
-     "news",
-     "debt-financing"
-    ],
-    "warnings": [],
-    "latest": "Yum! Brands, Inc. Completes Refinancing of Senior Secured Credit Facilities",
-    "latest_at": "2026-12-24T13:02:26.353Z",
-    "latest_url": "https://www.stocktitan.net/news/YUM/yum-brands-inc-completes-refinancing-of-senior-secured-credit-mkwbcz0hhuih.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "RCL",
     "n_24h": 2,
     "n_7d": 4,
@@ -30534,22 +30831,6 @@
     "latest": "TD Cowen Adjusts Price Target on Royal Caribbean Group to $360 From $340",
     "latest_at": "2026-12-24T11:33:26.376Z",
     "latest_url": "https://www.marketscreener.com/news/td-cowen-adjusts-price-target-on-royal-caribbean-group-to-360-from-340-ce7959dbd981f120",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "WDAY",
-    "n_24h": 2,
-    "n_7d": 4,
-    "labels": [
-     "news",
-     "insider sell"
-    ],
-    "warnings": [],
-    "latest": "WDAY  DUFFIELD DAVID A sold 107,500 shares at about $163.96",
-    "latest_at": "2026-12-23T21:48:26.301Z",
-    "latest_url": "https://www.sec.gov/Archives/edgar/data/1327811/000093807126000079/0000938071-26-000079-index.htm",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30581,21 +30862,6 @@
     "latest": "Invesco Ltd. Files Form 8.3 Public Dealing Disclosure for Prologis, Inc.",
     "latest_at": "2026-12-24T13:03:26.354Z",
     "latest_url": "https://www.finanznachrichten.de/nachrichten-branche/finanzdienstleistungen.htm",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "SYY",
-    "n_24h": 2,
-    "n_7d": 3,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Woolco Foods Positions as Regional Alternative Following Sysco's Acquisition of Jetro Restaurant Depot",
-    "latest_at": "2026-12-23T19:03:26.260Z",
-    "latest_url": "https://www.einpresswire.com/calendar/2026/12/23",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30663,7 +30929,7 @@
    {
     "s": "CCL",
     "n_24h": 1,
-    "n_7d": 15,
+    "n_7d": 14,
     "labels": [
      "news"
     ],
@@ -30706,21 +30972,6 @@
     "confirmed": false
    },
    {
-    "s": "MSFT",
-    "n_24h": 1,
-    "n_7d": 12,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "UK CMA Continues Investigation into Microsoft's Business Software Ecosystem",
-    "latest_at": "2026-12-23T20:03:26.383Z",
-    "latest_url": "https://www.globenewswire.com/news-release/2026/12/23/3427018/28124/en/cma-s-microsoft-business-software-ecosystem-strategic-market-status-decision-cloud-licensing-requires-separate-consultation-2027-ai-security-and-enterprise-software-outlook.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "OKTA",
     "n_24h": 1,
     "n_7d": 12,
@@ -30733,6 +30984,21 @@
     "latest": "OKTA Chief Executive Officer McKinnon Todd sold 10,338 shares at about $222.51",
     "latest_at": "2026-12-23T22:48:26.250Z",
     "latest_url": "https://www.sec.gov/Archives/edgar/data/1660134/000170062626000010/0001700626-26-000010-index.htm",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "MSFT",
+    "n_24h": 1,
+    "n_7d": 11,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "UK CMA Continues Investigation into Microsoft's Business Software Ecosystem",
+    "latest_at": "2026-12-23T20:03:26.383Z",
+    "latest_url": "https://www.globenewswire.com/news-release/2026/12/23/3427018/28124/en/cma-s-microsoft-business-software-ecosystem-strategic-market-status-decision-cloud-licensing-requires-separate-consultation-2027-ai-security-and-enterprise-software-outlook.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -30793,6 +31059,81 @@
     "latest": "AFL  Japan Post Holdings Co., Ltd. sold 10,335 shares at about $113.88",
     "latest_at": "2026-12-23T16:40:26.375Z",
     "latest_url": "https://www.sec.gov/Archives/edgar/data/4977/000110465926140464/0001104659-26-140464-index.htm",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "JNJ",
+    "n_24h": 1,
+    "n_7d": 10,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Johnson & Johnson Volunteers Pack Hygiene Kits for Humanitarian Aid",
+    "latest_at": "2026-12-23T19:03:26.260Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/human-development-fund-and-johnson--johnson-volunteers-pack-hygiene-kits-for-hargeisa-302974486.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "DUK",
+    "n_24h": 1,
+    "n_7d": 9,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Duke Energy Ohio Files for Rate Hikes Affecting Distribution Charges",
+    "latest_at": "2026-12-24T03:03:26.414Z",
+    "latest_url": "https://www.einpresswire.com/article/964355795/ohio-default-electric-rates-to-rise-up-to-8-january-1-ohenergyratings-com-reports",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "KKR",
+    "n_24h": 1,
+    "n_7d": 9,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "KKR and Diamondback Energy Acquire Water-Management Company Deep Blue",
+    "latest_at": "2026-12-24T13:03:26.354Z",
+    "latest_url": "https://www.moomoo.com/hans/news/post/1008511681/dow-jones-top-energy-headlines-at-7-am-et-oil",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "T",
+    "n_24h": 1,
+    "n_7d": 9,
+    "labels": [
+     "DoD contract"
+    ],
+    "warnings": [],
+    "latest": "DoD contract $1K to AT&T (Dept Of The Army)",
+    "latest_at": "2026-12-24T14:01:26.320Z",
+    "latest_url": "https://sam.gov/workspace/contract/opp/00607452bd0340879739e5f3772cc2a6/view",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "QCOM",
+    "n_24h": 1,
+    "n_7d": 9,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Qualcomm and Skyted to Demonstrate Silent Call Technology at CES 2027",
+    "latest_at": "2026-12-24T00:03:26.334Z",
+    "latest_url": "https://www.prlog.org/13191837-qualcomm-and-skyted-present-silent-call-tech-at-ces27.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
