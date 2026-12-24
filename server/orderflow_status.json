@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T11:10:53.508063+00:00",
+ "time": "2026-12-24T11:20:56.111655+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -25,9 +25,9 @@
   "AVGO",
   "MSFT",
   "AMZN",
+  "COIN",
   "META",
   "CRWV",
-  "COIN",
   "CRCL",
   "AAPL",
   "COHR",
@@ -46,11 +46,10 @@
  "depth_slots": 3,
  "line_refused": [
   "CYCU",
-  "ELF",
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 636.9,
+ "l1_rows_per_min": 633.7,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -101,8 +100,12 @@
    "liquid news insider sell, scanner MOST_ACTIVE_USD"
   ],
   "BABA": [
-   "news legal #59161",
+   "news legal #59358",
    "switcher tax_loss_rebound_long buy"
+  ],
+  "BDRX": [
+   "news shelf/registration #59781",
+   "scanner TOP_PERC_LOSE #7"
   ],
   "BETA": [
    "news insider sell #59771",
@@ -114,7 +117,7 @@
   ],
   "CMRC": [
    "news merger-acquisition #60121",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "COHR": [
    "news news #59900",
@@ -143,18 +146,23 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "EHGO": [
-   "news mover 25% #59138",
+   "news mover 100% #59310",
    "scanner TOP_PERC_GAIN #1"
+  ],
+  "ELF": [
+   "news news #60342",
+   "liquid news news"
+  ],
+  "ESYN": [
+   "news mover 10% #59236",
+   "scanner TOP_PERC_GAIN #16"
   ],
   "EZGO": [
    "news offering #59378",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "FICO": [
    "switcher tax_loss_rebound_long buy"
-  ],
-  "FLD": [
-   "hot"
   ],
   "HIMS": [
    "news news #59522",
@@ -165,17 +173,13 @@
    "liquid news 8-K 5.02, scanner MOST_ACTIVE_USD"
   ],
   "HTCR": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "HUBG": [
    "switcher new_low_capitulation_long buy"
   ],
-  "INOD": [
-   "news legal #59175",
-   "switcher tax_loss_rebound_long buy"
-  ],
   "INTC": [
-   "news legal #59158",
+   "news legal #59359",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
   "INTU": [
@@ -194,7 +198,7 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "LULU": [
-   "news guidance #59162",
+   "news legal #59363",
    "switcher tax_loss_rebound_long buy"
   ],
   "META": [
@@ -222,7 +226,7 @@
   ],
   "RGP": [
    "news 8-K 1.01 #60060",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "RH": [
    "news other news #59535",
@@ -230,7 +234,7 @@
   ],
   "RLMD": [
    "news clinical-trial #59996",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "SPCX": [
    "news news #59587",
@@ -239,10 +243,6 @@
   "SPY": [
    "core"
   ],
-  "TCOM": [
-   "news listing notice #59167",
-   "switcher tax_loss_rebound_long buy"
-  ],
   "TSLA": [
    "news news #59268",
    "liquid news news, scanner MOST_ACTIVE_USD"
@@ -250,11 +250,11 @@
   "USAR": [
    "news mover 25% #59442",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "WYFI": [
    "news 13D stake #59634",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "XAIR": [
    "news 8-K 1.01 #60136",
@@ -314,7 +314,7 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 129,
+  "minutes": 139,
   "missing": 0,
   "gaps": []
  },
@@ -333,25 +333,13 @@
   ]
  },
  "rows": {
-  "l1": 95162,
-  "trades": 65316,
-  "quotes": 28641,
-  "depth": 127894,
-  "events": 292
+  "l1": 101227,
+  "trades": 68351,
+  "quotes": 30954,
+  "depth": 136733,
+  "events": 312
  },
  "errors": [
-  {
-   "t": 1798106419,
-   "code": 300,
-   "symbol": null,
-   "msg": "Can't find EId with tickerId:251"
-  },
-  {
-   "t": 1798106420,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798106420,
    "code": 101,
@@ -399,6 +387,18 @@
    "code": 2152,
    "symbol": "HTCR",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798110940,
+   "code": 101,
+   "symbol": "TVGN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798110940,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
