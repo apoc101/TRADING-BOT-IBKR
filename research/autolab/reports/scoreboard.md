@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 678 ideas and about 31,738 settings tested (421 ideas / 3089 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 682 ideas and about 31,756 settings tested (425 ideas / 3107 settings by this loop, 189 / 1955 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -425,3 +425,7 @@ Project-wide count: 678 ideas and about 31,738 settings tested (421 ideas / 3089
 | insider_after_offering_allyears_long | small | FAIL | 183 | +0.00% | - | nan | +0.03% | pass mark (+0.5%/trade net) |
 | insider_sell_cluster_allyears_short | main | FAIL | 652 | +1.42% | -0.15% | 0.03 | -0.23% | not steady across years |
 | insider_sell_cluster_allyears_short | small | FAIL | 290 | -0.72% | - | nan | -0.27% | pass mark (+0.5%/trade net) |
+| atypical_firm_short | main | FAIL | 694 | -2.61% | - | nan | -1.67% | pass mark (+0.5%/trade net) |
+| atypical_firm_short | small | FAIL | 1056 | -0.42% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
+| typical_firm_long | main | FAIL | 501 | +0.98% | +0.66% | 0.03 | +0.16% | does not beat random stocks |
+| typical_firm_long | small | FAIL | 509 | +0.39% | - | nan | -0.02% | pass mark (+0.5%/trade net) |

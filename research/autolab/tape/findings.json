@@ -8,7 +8,7 @@
    "effect": "5-min rank corr -0.05 (t -3.7), 15-min -0.08 (t -3.9) on 125 stock-days, same direction on 10 of 11 days",
    "source": "live",
    "scope": "l2",
-   "note": "Now repeating on most days. Backfill test 17 Dec (121 gap stock-days, Jan-Feb 2025): short after fast tape loses -1.1 to -1.2% a trade after spread + fees; gross move only -0.1 to -0.2%."
+   "note": "Now repeating on most days. Backfill test 17 Dec (121 gap stock-days, Jan-Feb 2025): short after fast tape loses -1.1 to -1.2% a trade after spread + fees; gross move only -0.1 to -0.2%. Formal test 24 Dec (307 gap stock-days, Jan-May 2025): short loses -0.91% (5 min) and -0.63% (15 min) a trade after costs; the 15-minute move before costs is +0.40%."
   },
   {
    "id": "T002",
@@ -44,7 +44,7 @@
    "effect": "opening hour: strong buyers lag weak buyers by 2.6% over 15 min (backfill)",
    "source": "backfill",
    "scope": "backfill",
-   "note": "First backfill days picked movers with hindsight; re-check on gap picks only. Backfill test 17 Dec: both sides lose after costs (short -0.71%, long -1.28% a trade)."
+   "note": "First backfill days picked movers with hindsight; re-check on gap picks only. Backfill test 17 Dec: both sides lose after costs (short -0.71%, long -1.28% a trade). Formal test 24 Dec (307 gap stock-days): short -0.57%, long -1.36% a trade after costs."
   },
   {
    "id": "T006",
@@ -53,7 +53,7 @@
    "effect": "15-min rank corr -0.07 (t -4.6) on 90 stock-days, same direction on 10 of 11 days",
    "source": "live",
    "scope": "l2",
-   "note": "Weak; testable on the history backfill. Backfill test 17 Dec: block-print fade short loses -1.10% a trade; gross -0.07%."
+   "note": "Weak; testable on the history backfill. Backfill test 17 Dec: block-print fade short loses -1.10% a trade; gross -0.07%. Formal test 24 Dec (307 gap stock-days): -0.87% a trade after costs, +0.22% before."
   },
   {
    "id": "T007",
@@ -80,7 +80,7 @@
    "effect": "+0.56% over 15 min, weak (t -0.85)",
    "source": "live",
    "scope": "l2",
-   "note": "Low priority. Backfill test 17 Dec: small-prints long loses -1.61% a trade."
+   "note": "Low priority. Backfill test 17 Dec: small-prints long loses -1.61% a trade. Formal test 24 Dec (307 gap stock-days): -1.42% a trade, wrong even before costs."
   },
   {
    "id": "T010",
@@ -115,7 +115,7 @@
    "effect": "5-min rank corr -0.03 (t -2.6), 8 of 11 days; 15-min -0.03 (t -2.6), 9 of 11 days; on gap names -0.11 at 5 min",
    "source": "live",
    "scope": "l1",
-   "note": "Weaker on 15 Dec, firmer again on 18, 21 and 23 Dec (23 Dec: -0.06 at 5 min, -0.08 at 15). Plain trade-flow imbalance pointed the wrong way on 18, 21 and 22 Dec but not on 23 Dec (+0.03 at 5 min, 0.00 at 15), so that drift stopped. Backfill test 17 Dec: gap-name OFI fade loses -1.14% a trade (305 trades, t -4.5) and the gross move had the opposite sign to the live days."
+   "note": "Weaker on 15 Dec, firmer again on 18, 21 and 23 Dec (23 Dec: -0.06 at 5 min, -0.08 at 15). Plain trade-flow imbalance pointed the wrong way on 18, 21 and 22 Dec but not on 23 Dec (+0.03 at 5 min, 0.00 at 15), so that drift stopped. Backfill test 17 Dec: gap-name OFI fade loses -1.14% a trade (305 trades, t -4.5) and the gross move had the opposite sign to the live days. Formal test 24 Dec (307 gap stock-days): -0.96% (short) and -1.05% (long) a trade; no move before costs."
   },
   {
    "id": "T014",
@@ -152,6 +152,15 @@
    "source": "live",
    "scope": "l2",
    "note": "One miss so far (22 Dec, -0.01); back in line on 23 Dec (+0.04). As a filter on quote-imbalance quick trades it did not help (16 Dec test). Stays a timing lead only."
+  },
+  {
+   "id": "T017",
+   "title": "When buying and selling are very one-sided (order-flow toxicity), following the heavier side loses",
+   "status": "failed",
+   "effect": "long -1.81% a trade (88 trades), short -1.55% (102), both worse than random minutes; loses even before costs",
+   "source": "backfill",
+   "scope": "backfill",
+   "note": "Tested 24 Dec on 307 gap stock-days from Jan-May 2025 (rule fixed 22 Dec before any result). From the GitHub sweep (VPIN, Easley, Lopez de Prado and O'Hara 2012)."
   }
  ]
 }

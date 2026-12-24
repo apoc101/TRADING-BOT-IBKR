@@ -3213,6 +3213,71 @@ def s_opportunistic_insider(mkt, tier, floor):
     return tier_mask(mkt, tier) & (V > 0) & (V >= floor) & (prior == 0)
 
 
+def _atypicality(mkt):
+    """[T, N] float, filled on each month's first session: how badly a firm's profile fits the usual pattern
+    (Weibels 2026, 'Hard to process: atypical firms and the cross-section of expected stock returns', CFR working
+    paper 26-05). The paper fits an autoencoder to 117 characteristics and scores each firm by its reconstruction
+    error. Here, fixed before any result: twelve characteristics we hold (size by traded value, leverage, return on
+    assets, gross profit to assets, asset growth, sales growth, cash to assets, accruals, asset turnover, 12-1 month
+    momentum, 60-day volatility, distance from the 52-week high), each ranked across the $3m+/day universe that day
+    (missing = middle, at least nine present); a 4-component linear fit (the linear form of an autoencoder) learned
+    on the 36 earlier months only; score = root mean squared error of the firm's own profile under that fit."""
+    def f():
+        import refdata
+        c = mkt.df["close"]
+        at = refdata.fact(mkt, "Assets")
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            pos = at > 0
+            feats = [
+                np.log(mkt.dollar_vol.to_numpy("float64")),
+                np.where(pos, refdata.fact(mkt, "Liabilities") / at, np.nan),
+                np.where(pos, ni / at, np.nan),
+                np.where(pos, refdata.fact(mkt, "GrossProfit", period="a") / at, np.nan),
+                np.where(pos & (_year_ago(at) > 0), at / _year_ago(at) - 1, np.nan),
+                np.where((rev > 0) & (_year_ago(rev) > 0), rev / _year_ago(rev) - 1, np.nan),
+                np.where(pos, refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue") / at, np.nan),
+                np.where(pos, (ni - refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")) / at, np.nan),
+                np.where(pos, rev / at, np.nan),
+                (c.shift(21) / c.shift(252) - 1).to_numpy("float64"),
+                pd.DataFrame(day_ret(mkt)).rolling(60, min_periods=40).std().to_numpy("float64"),
+                (c / c.rolling(252, min_periods=120).max()).to_numpy("float64"),
+            ]
+        univ = mkt.main | mkt.small
+        rows, X = _month_firsts(mkt), {}
+        for t in rows:
+            F = np.stack([a[t] for a in feats], axis=1)
+            F[~np.isfinite(F)] = np.nan
+            idx = np.flatnonzero(univ[t] & (np.isfinite(F).sum(axis=1) >= 9))
+            if len(idx) < 200:
+                continue
+            R = pd.DataFrame(F[idx]).rank(pct=True).to_numpy() - 0.5      # each characteristic to (-0.5, 0.5]
+            X[t] = (idx, np.nan_to_num(R, nan=0.0))
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        keys = sorted(X)
+        for i, t in enumerate(keys):
+            past = keys[max(0, i - 36):i]                                   # earlier months only
+            if len(past) < 12:
+                continue
+            P = np.vstack([X[q][1] for q in past])
+            mu = P.mean(axis=0)
+            V = np.linalg.svd(P - mu, full_matrices=False)[2][:4].T
+            idx, R = X[t]
+            Z = R - mu
+            err = Z - Z @ V @ V.T
+            out[t, idx] = np.sqrt((err ** 2).mean(axis=1))
+        return out
+    return _memo(mkt, "atypicality", f).astype("float64")
+
+
+def s_atypical_firm(mkt, tier, k, side):
+    """Each month's first session: the k most atypical firms in the tier (side -1, to short) or the k most typical
+    (side +1, to buy). See _atypicality."""
+    a = _atypicality(mkt)
+    return _top_k(-side * a, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -5086,6 +5151,19 @@ FAMILIES = [
            "sessions; short the next session; hold 10 or 20 days.",
            -1, {"n": [3, 5], "window": [10], "hold": [10, 20], "stop": [None]},
            s_insider_sell_cluster, ("n", "window"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-23"),
+    Family("atypical_firm_short", "Web research (Weibels 2026, CFR working paper 26-05, 'Hard to process: atypical "
+           "firms'). Each month short the 10 or 30 stocks whose mix of twelve characteristics (size, leverage, "
+           "profitability, growth, cash, accruals, turnover, momentum, volatility, distance from the high) fits the "
+           "usual pattern worst, the usual pattern being learned from the 36 earlier months only; hold 20 days. "
+           "Reason given: firms that are hard to compare with others are hard to value, attract optimists and earn "
+           "less afterwards. Simple linear stand-in for the paper's 117-characteristic autoencoder. Needs margin.",
+           -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
+           s_atypical_firm, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-24"),
+    Family("typical_firm_long", "Web research (Weibels 2026, same measure as atypical_firm_short, other end). Each "
+           "month buy the 10 or 30 stocks whose mix of twelve characteristics fits the usual pattern best; hold 20 "
+           "days. Reason: the paper's most typical firms earn the most. Long-only.",
+           1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
+           s_atypical_firm, ("k", "side"), added="2026-12-24"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
