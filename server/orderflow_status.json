@@ -1,11 +1,11 @@
 {
- "time": "2026-12-24T09:37:51.346975+00:00",
+ "time": "2026-12-24T09:47:53.599566+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 76,
+ "streaming": 73,
  "hot": [
   "EHGO",
   "RGP",
@@ -23,14 +23,14 @@
   "TSLA",
   "INTC",
   "HOOD",
-  "TT",
   "AVGO",
-  "CRCL",
+  "TT",
   "MSFT",
+  "CRCL",
   "PLTR",
-  "COIN",
-  "META",
   "ORCL",
+  "META",
+  "COIN",
   "AAPL"
  ],
  "liquid_universe": 841,
@@ -48,8 +48,8 @@
   "TVGN",
   "UPC"
  ],
- "line_cap": 76,
- "l1_rows_per_min": 818.6,
+ "line_cap": 73,
+ "l1_rows_per_min": 628.1,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -142,10 +142,7 @@
   ],
   "BVC": [
    "news mover 10% #59049",
-   "scanner TOP_PERC_LOSE #16"
-  ],
-  "CCLD": [
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "CIFR": [
    "news insider sell #60419",
@@ -153,7 +150,7 @@
   ],
   "CMRC": [
    "news merger-acquisition #60121",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "COIN": [
    "news news #59490",
@@ -173,19 +170,13 @@
    "news insider sell #60301",
    "switcher tax_loss_rebound_long buy"
   ],
-  "CYCU": [
-   "news news #58788"
-  ],
   "EHGO": [
    "news mover 10% #59062",
    "scanner TOP_PERC_GAIN #1"
   ],
   "ENGY": [
-   "news news #58824"
-  ],
-  "ESYN": [
-   "news mover 10% #59236",
-   "scanner TOP_PERC_GAIN #14"
+   "news news #58824",
+   "scanner TOP_PERC_LOSE #24"
   ],
   "FICO": [
    "news news #59034",
@@ -204,7 +195,7 @@
   ],
   "HTCR": [
    "news mover 100% #58896",
-   "scanner HOT_BY_VOLUME #7"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "HUBG": [
    "news news #58667",
@@ -285,7 +276,7 @@
   ],
   "RGP": [
    "news 8-K 1.01 #60060",
-   "scanner HOT_BY_VOLUME #2"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "RH": [
    "news other news #59535",
@@ -293,7 +284,7 @@
   ],
   "RLMD": [
    "news clinical-trial #59996",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #22"
   ],
   "SPCX": [
    "news news #59587",
@@ -304,7 +295,7 @@
   ],
   "SVAQ": [
    "news merger-acquisition #59636",
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #22"
   ],
   "TCOM": [
    "news listing notice #59167",
@@ -324,7 +315,7 @@
   "USAR": [
    "news mover 10% #59065",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "WYFI": [
    "news 13D stake #59634",
@@ -372,7 +363,7 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 36,
+  "minutes": 46,
   "missing": 0,
   "gaps": []
  },
@@ -391,11 +382,11 @@
   ]
  },
  "rows": {
-  "l1": 34426,
-  "trades": 23263,
-  "quotes": 7519,
-  "depth": 34565,
-  "events": 208
+  "l1": 42165,
+  "trades": 36167,
+  "quotes": 12068,
+  "depth": 50970,
+  "events": 216
  },
  "errors": [
   {
@@ -430,6 +421,12 @@
   },
   {
    "t": 1798104619,
+   "code": 101,
+   "symbol": "UPC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798105520,
    "code": 101,
    "symbol": "UPC",
    "msg": "Max number of tickers has been reached"
