@@ -27,6 +27,7 @@ would resolve to the new one, so old rows are checked against the panel close (`
 from __future__ import annotations
 
 import csv
+import asyncio
 import json
 import logging
 import os
@@ -189,6 +190,8 @@ class Backfill:
         try:
             q = self.ib.qualifyContracts(Stock(sym, "SMART", "USD"))
         except Exception as e:
+            if isinstance(e, (TimeoutError, asyncio.TimeoutError)):   # IBKR not answering: not the name's fault
+                return {**rec, "stalled": True, "final": False}
             q = []
             rec["error"] = f"{type(e).__name__}: {e}"
         if not q or not getattr(q[0], "conId", 0):
@@ -270,13 +273,18 @@ class Backfill:
                 rec = {"status": "done", "bars": len(rows)}
             except Exception as e:   # retried next night
                 rec = {"status": "error", "error": f"{type(e).__name__}: {e}"[:200]}
+                if isinstance(e, (TimeoutError, asyncio.TimeoutError)):   # IBKR not answering: wait, not the next name
+                    log.warning("eod %s: IBKR not answering, waiting %s s", sym, self.cfg.get("stall_wait", 300))
+                    self.sleep(float(self.cfg.get("stall_wait", 300)))
             if rec.get("status") != "error":
                 done[sym] = rec
             done_p.write_text(json.dumps(done))
         parts = sorted(out_dir.glob("part-*.parquet"))
         if parts:
             def floats(tb):   # older parts held decimals of differing precision (ib_async Decimal prices)
-                return tb.cast(pa.schema([pa.field(f.name, pa.float64()) if pa.types.is_decimal(f.type) else f
+                # ... and a name with no trade bars has "trades" as NaN (double) where others have int64
+                return tb.cast(pa.schema([pa.field(f.name, pa.float64())
+                                          if pa.types.is_decimal(f.type) or f.name == "trades" else f
                                           for f in tb.schema]))
             t = pa.concat_tables([floats(pq.read_table(p)) for p in parts], promote_options="default")
             pq.write_table(t, out_dir / "bars.parquet", compression="zstd")
@@ -307,6 +315,10 @@ class Backfill:
                 if not self.wait_gateway(stop_at):
                     break
                 continue
+            if rec.pop("stalled", False):      # no answer from IBKR (weekend maintenance, farms down): wait, don't
+                log.warning("%s: IBKR not answering, waiting %s s", key, self.cfg.get("stall_wait", 300))   # count it
+                self.sleep(float(self.cfg.get("stall_wait", 300)))
+                continue
             rec["attempts"] = prev.get("attempts", 0) + 1
             self.progress[key] = rec
             self.save()
@@ -330,11 +342,30 @@ def stop_time(now_utc: datetime, stop: str) -> float:
     backfill. IB Gateway's nightly restart is ridden out by reconnecting."""
     ny = pd.Timestamp(now_utc).tz_convert(NY)
     t = pd.Timestamp(f"{ny.date()} {stop}", tz=NY)
+    if ny.weekday() < 5 and t <= ny < pd.Timestamp(f"{ny.date()} 20:05", tz=NY):
+        return ny.timestamp()   # started inside a recording day (a late retry, a start by hand): do nothing
     if t <= ny:
         t += pd.Timedelta(days=1)
     while t.weekday() >= 5:
         t += pd.Timedelta(days=1)
     return t.timestamp()
+
+
+def eod_day(now_utc: datetime) -> str:
+    """The session the end-of-day bars are for: the latest weekday whose 20:00 New York has passed. A run that
+    starts after midnight (a retry) or at the weekend (the Friday run started again) still means that session,
+    not the calendar day it happens to start on."""
+    ny = pd.Timestamp(now_utc).tz_convert(NY)
+    d = ny.normalize() if ny.hour >= 20 else ny.normalize() - pd.Timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= pd.Timedelta(days=1)
+    return d.strftime("%Y-%m-%d")
+
+
+def eod_stop(now: float, stop_at: float, share: float = 0.5) -> float:
+    """The bars get at most ``share`` of the run, so the movers backfill always has the rest (the Friday list of
+    ~4,500 names would otherwise take the whole run)."""
+    return now + max(0.0, stop_at - now) * share
 
 
 def eod_symbols(root: Path, day: str, cfg: dict, crawler=None) -> list[str]:
@@ -414,20 +445,24 @@ def main(root: str, cfg: dict | None = None, limit: int | None = None) -> dict:
              "queue": len(queue), "finished": sum(1 for v in bf.progress.values() if v.get("final")), **kw},
             indent=1, default=str))
     phase("connecting")
+    # ONE stop for the whole run, fixed at the start. It used to be worked out again after the bars, so a bars phase
+    # that ended at 03:30 gave the movers phase the NEXT night's stop and it ran on into the recording day.
+    start = datetime.now(timezone.utc)
+    stop_at = stop_time(start, cfg["stop"])
+    bf.ib.RequestTimeout = float(cfg.get("request_timeout", 120))   # a request IBKR never answers must not hang the run
     bf.ensure()
     try:
         eod = None
         if cfg.get("eod", True):
-            day = pd.Timestamp.now(tz=NY).strftime("%Y-%m-%d")
+            day = eod_day(start)
             try:
                 syms = eod_symbols(Path(root), day, cfg)
-                phase("eod", eod_names=len(syms))
-                eod = bf.eod(day, syms,
-                             stop_time(datetime.now(timezone.utc), cfg["stop"]))
+                phase("eod", eod_names=len(syms), eod_day=day)
+                eod = bf.eod(day, syms, eod_stop(time.time(), stop_at, float(cfg.get("eod_share", 0.5))))
             except Exception as e:
                 eod = {"error": f"{type(e).__name__}: {e}"}
         phase("movers", eod=eod)
-        st = bf.run(stop_time(datetime.now(timezone.utc), cfg["stop"]), queue)
+        st = bf.run(stop_at, queue)
         st["eod"] = eod
     finally:
         bf.ib.disconnect()

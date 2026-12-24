@@ -134,6 +134,73 @@ def rank(sources: dict[str, list[tuple[str, float, str]]], cap: int, core=(), ex
     return out[:cap]
 
 
+# --- liquid in-play names (James, 19 Dec 2026; docs/orderflow.md "Liquid in-play slots") ----------------------------
+# A fixed share of the Level 1 list goes to liquid names ($20+, $100m+ a day, config/orderflow_liquid.csv) that are
+# in play today. The rule is labelled (watchlist.selection in config/orderflow.yaml) like the hot-slot rule: change
+# it only with a new label (tests/test_orderflow.py checks this).
+LIQUID = "liquid"
+
+
+def liquid_rows(universe, news=(), gap=(), scanner=(), earnings=(), held=(), wide=(), excluded=(),
+                scanner_rows: int = 50) -> list[tuple[str, float, str]]:
+    """(symbol, score, note) for the liquid names that are in play, best first.
+
+    In play = a crawler news signal, a pre-market gap on the crawler's list, earnings today, or a place on one of
+    IBKR's scans run over $20+ stocks (top gainers / losers / hot by volume / most active by dollars). Each catalyst
+    adds to the score, so a name with news AND a scanner place ranks above a name with one of them. `held` (liquid
+    names already streaming) get +0.75 so the set doesn't churn; `wide` (names whose spread proved too wide today)
+    and `excluded` are left out."""
+    skip = set(wide) | {e.upper() for e in excluded}
+    score: dict[str, float] = {}
+    notes: dict[str, list[str]] = {}
+
+    def add(sym, pts, note):
+        if sym in universe and sym not in skip:
+            score[sym] = score.get(sym, 0.0) + pts
+            notes.setdefault(sym, []).append(note)
+    for sym, w, note in news or []:
+        add(sym, 2.0 + min(float(w or 0), 1.0), note.split(" #")[0])
+    for sym, _dv, note in gap or []:
+        add(sym, 2.5, note)
+    for sym in earnings or []:
+        add(sym, 2.0, "earnings today")
+    best: dict[str, tuple[float, str]] = {}
+    for sym, rnk, code in scanner or []:
+        sym = _sym(sym)
+        pts = 1.0 + max(0.0, 1.0 - rnk / max(scanner_rows, 1))
+        if sym and (sym not in best or pts > best[sym][0]):
+            best[sym] = (pts, f"scanner {code}")
+    for sym, (pts, note) in best.items():
+        add(sym, pts, note)
+    for sym in held or []:
+        if sym in score:
+            score[sym] += 0.75
+    return [(s2, round(v, 3), f"{LIQUID} " + ", ".join(notes[s2])) for s2, v in sorted(score.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def rank_reserved(sources: dict[str, list[tuple[str, float, str]]], cap: int, core=(), excluded=(),
+                  liquid=(), reserve: int = 0) -> tuple[list[Entry], set[str]]:
+    """The watchlist with up to `reserve` places kept for the best liquid in-play names.
+
+    Order: core names, the reserved liquid names, then everyone else by the usual score (`rank`), `cap` in all.
+    Also returns the names that are on the list ONLY because of the reservation (the usual ranking would not have
+    included them): the frozen hot-slot rule must not see those, so what earns a Level 2 slot stays as it was."""
+    usual = rank(sources, cap, core, excluded)
+    if reserve <= 0 or not liquid:
+        return usual, set()
+    everyone = {e.symbol: e for e in rank(sources, 10 ** 6, core, excluded)}
+    picks = [(s, v, note) for s, v, note in liquid if not (s in everyone and everyone[s].core)][:reserve]
+    out = [e for e in everyone.values() if e.core]
+    for s, v, note in picks:
+        e = everyone.get(s) or Entry(s, 0.0, [])
+        out.append(Entry(s, e.score, e.reasons + [note]))
+    taken = {e.symbol for e in out}
+    rest = sorted((e for e in everyone.values() if e.symbol not in taken), key=lambda e: (-e.score, e.symbol))
+    out = (out + rest)[:max(cap, 0)]
+    usual_syms = {e.symbol for e in usual}
+    return out, {s for s, _v, _n in picks if s not in usual_syms and s in {e.symbol for e in out}}
+
+
 def hot_score(dollar_vol_window: float, move_pct: float) -> float:
     """Live activity of a name over the last re-rank window: dollar volume, boosted by how far it has moved."""
     if dollar_vol_window <= 0:
@@ -266,10 +333,29 @@ def pick_strata(scores: dict[str, float], current: dict[str, float], slot_of: di
 
 # --- fetching ------------------------------------------------------------------------------------------------
 
+CODE_REPO = "apoc101/trading-bot-ibkr"
+
+
+def data_repo(root: Path | None = None) -> str:
+    """owner/name of the repository holding branch paper-log: the one line in config/data_repo.txt (comments
+    ignored), or the code repository while that file is empty. Same rule as deploy/server/data_remote.sh."""
+    p = (root or Path(__file__).resolve().parents[3]) / "config" / "data_repo.txt"
+    try:
+        for ln in p.read_text().splitlines():
+            ln = ln.strip()
+            if ln and not ln.startswith("#") and "/" in ln:
+                return ln
+    except OSError:
+        pass
+    return CODE_REPO
+
+
 def read_switcher(paper_log: str | None = None, token: str | None = None,
-                  repo: str = "apoc101/trading-bot-ibkr", timeout: float = 20) -> dict | None:
-    """The switcher's candidates: a local paper-log checkout if given, else GitHub's contents API (read token)."""
+                  repo: str | None = None, timeout: float = 20) -> dict | None:
+    """The switcher's candidates: a local paper-log checkout if given (always the case on the server), else
+    GitHub's contents API with a read token for the data repository. No token for it means no picks, quietly."""
     rel = "shadow/switch_candidates.json"
+    repo = repo or data_repo()
     if paper_log and (Path(paper_log) / rel).exists():
         try:
             return json.loads((Path(paper_log) / rel).read_text())

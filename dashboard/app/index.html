@@ -1449,7 +1449,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
   }
 
   // ---------- Server page (James, 11 Dec 2026): what the server is doing and recording, from the watcher's push ----------
-  const WHY = { news: "News", gap: "Pre-market gap", scanner: "IBKR scanner", switcher: "Switcher pick", crawler: "Crawler watchlist", halt: "Halt", core: "Index", hot: "Hot slot" };
+  const WHY = { news: "News", gap: "Pre-market gap", scanner: "IBKR scanner", switcher: "Switcher pick", crawler: "Crawler watchlist", halt: "Halt", core: "Index", hot: "Hot slot", liquid: "Liquid in-play" };
   const SLOT = { catalyst: "News or gap name", nonews: "Unexplained mover", flex: "Most active", "flex:halt": "Just halted or resumed", "flex:switcher": "Switcher pick", fill: "Filler (no name fits)", score: "Most active" };
   function server(d) {
     const sub = "What the trading server is doing and recording · updates within about 10 seconds of a change, at least every 3 to 10 minutes";
@@ -1477,7 +1477,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
     ${r.competing_session ? `<div class="banner bad"><h2>Another IBKR login is taking the market data</h2><span>Log into the IBKR website with your live username and click Log out. The recorder picks the data up again within about 5 minutes.</span></div>` : ""}
     <section class="kpis" aria-label="Server numbers">
       <div class="card kpi"><span class="lbl">Recorder</span><b>${esc(cap(stale ? "no report" : r.state || "–"))}</b><small>${rec ? (tick == null ? "no tick yet" : "last tick " + (tick < 90 ? tick + " s" : Math.round(tick / 60) + " min") + " ago") : "records 9 AM to 1 AM UK, Mon-Fri"}</small></div>
-      <button type="button" class="card kpi kbtn" data-set="nt:${ui.nt === "1" ? "" : "1"}" aria-expanded="${ui.nt === "1"}" title="Show the stocks being tracked and why"><span class="lbl">Names tracked <span aria-hidden="true">${ui.nt === "1" ? "▴" : "▾"}</span></span><b>${n(r.streaming)}</b><small>${lineFull ? `IBKR's line limit today is ${n(x.line_cap)}` : "room for more"}${(x.line_refused || []).length ? ` · ${x.line_refused.length} waiting` : ""} · ${ui.nt === "1" ? "click to hide the list" : "click to see them and why"}</small></button>
+      <button type="button" class="card kpi kbtn" data-set="nt:${ui.nt === "1" ? "" : "1"}" aria-expanded="${ui.nt === "1"}" title="Show the stocks being tracked and why"><span class="lbl">Names tracked <span aria-hidden="true">${ui.nt === "1" ? "▴" : "▾"}</span></span><b>${n(r.streaming)}</b><small>${(x.liquid || []).length ? `${x.liquid.length} liquid in-play · ` : ""}${lineFull ? `IBKR's line limit today is ${n(x.line_cap)}` : "room for more"}${(x.line_refused || []).length ? ` · ${x.line_refused.length} waiting` : ""} · ${ui.nt === "1" ? "click to hide the list" : "click to see them and why"}</small></button>
       <div class="card kpi"><span class="lbl">Quote rows a minute</span><b>${n(x.l1_rows_per_min != null ? Math.round(x.l1_rows_per_min) : null)}</b><small>${n(rows.l1)} quotes · ${n(rows.trades)} trades · ${n(rows.depth)} book rows today</small></div>
       <div class="card kpi"><span class="lbl">Holes since ${q.since ? hm(q.since) + " UK" : "start"}</span><b class="${q.missing ? "warn" : ""}">${q.since ? n(q.missing) + " min" : "–"}</b><small>${q.since ? `of ${n(q.minutes)} minutes recorded` : "not recording"}</small></div>
     </section>
@@ -1670,7 +1670,7 @@ html[data-theme="terminal"][data-nav="top"] .topbar { top: 47px; }
       ${(() => { const all = stocks.flatMap((x) => x.rs); const has = (r, t) => (r.why || []).some((w) => tagOf(w) === t);
         const S = [["News catalyst", (r) => has(r, "news") || (r.news || []).length, ["catalyst"]], ["Pre-market gap", (r) => has(r, "gap"), ["catalyst"]],
                    ["Mover with no news or gap", (r) => !has(r, "news") && !has(r, "gap") && !(r.news || []).length && (has(r, "scanner") || (r.hot || {}).nonews), ["nonews"]],
-                   ["Halted", (r) => r.halts || has(r, "halt"), ["flex:halt"]], ["Switcher pick", (r) => has(r, "switcher"), ["flex:switcher"]]];
+                   ["Halted", (r) => r.halts || has(r, "halt"), ["flex:halt"]], ["Liquid in-play ($20+, $100m+ a day)", (r) => has(r, "liquid"), []], ["Switcher pick", (r) => has(r, "switcher"), ["flex:switcher"]]];
         const GOAL = 100;
         return `<div class="tw"><table class="sit"><thead><tr><th>Situation</th><th>Stock-days recorded</th><th>With Level 2</th><th>Level 2 time</th><th>Average move</th><th>Rose</th></tr></thead><tbody>${S.map(([l, f]) => { const g = all.filter(f), h = g.filter((r) => r.hot), mv = g.filter((r) => r.move != null), avg = mv.length ? mv.reduce((q, r) => q + r.move, 0) / mv.length : null;
           return `<tr><td>${l}</td><td class="num">${g.length}</td><td class="num"><span class="meter" title="${h.length} of about ${GOAL}"><i style="width:${Math.min(100, 100 * h.length / GOAL)}%"></i></span>${h.length}</td><td class="num">${mins(h.reduce((q, r) => q + Object.values(r.hot).reduce((p, v) => p + v, 0), 0))}</td><td class="num ${cls(avg)}">${avg != null ? pct(avg, 1) : "–"}</td><td class="num">${mv.length ? Math.round(100 * mv.filter((r) => r.move > 0).length / mv.length) + "%" : "–"}</td></tr>`; }).join("")}</tbody></table></div>

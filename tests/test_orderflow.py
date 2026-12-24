@@ -619,3 +619,97 @@ def test_restore_test_proves_a_backup_is_usable(tmp_path):
     bad = backup.restore_test(root, s3, "b", "2026-12-09", day="2026-12-07")
     assert not bad["ok"] and any("unreadable" in p for p in bad["problems"]) and len(bad["history"]) == 3
     assert backup.restore_due(root, "2026-12-10") and not backup.restore_due(root, "2026-12-09")
+
+
+# --- liquid in-play slots (19 Dec 2026) ---------------------------------------------------------------------
+def test_liquid_rule_is_labelled():
+    """Places reserved for liquid in-play names follow a labelled rule. If this fails you changed the rule or the
+    watchlist.liquid block of config/orderflow.yaml: give watchlist.selection a new label, describe the change in
+    docs/orderflow.md ("Liquid in-play slots"), tell the research threads, and add the label and hash here."""
+    import hashlib
+    import inspect
+    w = load_config()["watchlist"]
+    blob = json.dumps(w["liquid"], sort_keys=True) + inspect.getsource(wl.liquid_rows) + inspect.getsource(wl.rank_reserved)
+    digest = hashlib.sha1(blob.encode()).hexdigest()[:12]
+    frozen = {"2026-12-19.liquid18": "10d8a19834f3"}
+    assert frozen.get(w["selection"]) == digest, f"liquid rule changed: new label needed (hash now {digest})"
+
+
+def test_liquid_rows_and_reserved_places():
+    uni = {s: {} for s in ("NVDA", "MRNA", "PLTR", "ORCL", "TJX", "SPY")}
+    news = [("MRNA", 0.9, "news clinical-trial #7"), ("PENNY", 0.9, "news offering #8")]
+    scan = [("NVDA", 0, "MOST_ACTIVE_USD"), ("PLTR", 10, "HOT_BY_VOLUME"), ("PLTR", 40, "TOP_PERC_GAIN"), ("SMALL", 1, "TOP_PERC_GAIN")]
+    rows = wl.liquid_rows(uni, news, [("ORCL", 5e7, "gap +11% pm $50.0m")], scan, earnings=["MRNA", "TJX"], wide=["ORCL"],
+                          excluded=["TJX"])
+    assert [r[0] for r in rows] == ["MRNA", "NVDA", "PLTR"]              # two catalysts first; wide, excluded, non-liquid out
+    assert rows[0][2] == "liquid news clinical-trial, earnings today" and rows[2][2] == "liquid scanner HOT_BY_VOLUME"
+    assert wl.liquid_rows(uni, scanner=scan, held=["PLTR"])[0][0] == "PLTR"   # a name already streaming is kept
+    # 6 lines: 1 core + 2 reserved + the 3 best of the usual list; the two weakest usual names make room
+    src = {"gap": [(s, 1.0, "gap") for s in ("G1", "G2", "G3")], "scanner": [("S1", 1.0, "scanner x"), ("S2", 0.5, "scanner x")],
+           "news": [("MRNA", 0.9, "news clinical-trial #7")]}
+    usual = [e.symbol for e in wl.rank(src, 6, ["SPY"])]
+    got, only = wl.rank_reserved(src, 6, ["SPY"], ["TJX"], rows, reserve=2)
+    assert usual == ["SPY", "G1", "G2", "S1", "G3", "MRNA"]
+    assert [e.symbol for e in got] == ["SPY", "MRNA", "NVDA", "G1", "G2", "S1"] and only == {"NVDA"}
+    assert got[1].reasons == ["news clinical-trial #7", "liquid news clinical-trial, earnings today"]
+    assert wl.tags(got[2].reasons) == {"liquid"}
+    assert wl.rank_reserved(src, 6, ["SPY"], [], [], reserve=2) == (wl.rank(src, 6, ["SPY"]), set())
+
+
+def test_recorder_reserves_liquid_places_and_keeps_them_off_hot_slots(tmp_path, monkeypatch):
+    cfg = load_config()
+    cfg["lines"], cfg["watchlist"]["liquid"]["slots"] = 8, 2
+    import pandas as pd
+    now = [float(pd.Timestamp("2026-12-21 10:30", tz="America/New_York").timestamp())]
+    ib = FakeIB()
+
+    def scans(sub):
+        names = ["NVDA", "PLTR", "ZZZ"] if sub.abovePrice >= 20 else ["SCN", "SC2", "SC3", "SC4", "SC5", "SC6"]
+        return [SimpleNamespace(rank=i, contractDetails=SimpleNamespace(contract=SimpleNamespace(symbol=s))) for i, s in enumerate(names)]
+    ib.reqScannerData = scans
+    monkeypatch.setattr(wl, "read_switcher", lambda *a, **k: None)
+    rec = Recorder(ib, tmp_path, cfg, crawler=None, port=4002, clock=lambda: now[0])
+    rec.connect()
+    rec.day = "2026-12-21"
+    rec.store = Store(tmp_path, rec.day)
+    rec.liquid_universe = {"NVDA": {}, "PLTR": {}, "ORCL": {}}
+    rec.rebuild()
+    assert rec.liquid_now == ["NVDA", "PLTR"] and rec.liquid_only == {"NVDA", "PLTR"}
+    assert set(rec.tickers) == {"SPY", "QQQ", "IWM", "NVDA", "PLTR", "SCN", "SC2", "SC3"}       # 3 usual names, not 5
+    assert rec.reasons["NVDA"] == ["liquid scanner TOP_PERC_GAIN"]
+    for s, t in rec.tickers.items():                    # the liquid names are by far the most active ...
+        t.volume, t.last, t.close = (9e7 if s in ("NVDA", "PLTR") else 1e5), 100.0, 95.0
+    rec.rerank()
+    assert not set(rec.hot) & {"NVDA", "PLTR"} and set(rec.hot) == {"SCN", "SC2", "SC3"}       # ... yet take no hot slot
+    st = rec.status("recording")
+    assert st["watch_selection"] == cfg["watchlist"]["selection"] and st["liquid"] == ["NVDA", "PLTR"]
+    # a reserved name quoted wider than the limit in regular hours loses its place for the day
+    rec.tickers["PLTR"].bid, rec.tickers["PLTR"].ask = 99.0, 100.0
+    rec.tickers["NVDA"].bid, rec.tickers["NVDA"].ask = 99.99, 100.01
+    rec.rebuild()
+    assert "PLTR" in rec.liquid_wide and rec.liquid_now == ["NVDA"] and "PLTR" not in rec.tickers
+    # the learned line limit cuts the list, so reserved names are never stuck behind names already streaming
+    assert len(rec.tickers) == 8
+    rec.line_cap = 7
+    rec.rebuild()
+    assert len(rec.tickers) == 7 and "NVDA" in rec.tickers and set(rec.hot) <= set(rec.tickers)
+    rec.store.flush()
+    from tradebot.orderflow import pool
+    label, names = pool.watch_selection(tmp_path / rec.day)
+    assert names == {"NVDA", "PLTR"} and label == "pre-liquid"          # no session start here, so no label event
+    f = pool.stamp(pd.DataFrame({"symbol": ["NVDA", "SCN"], "bar": [1, 1]}), tmp_path / rec.day)
+    assert list(f["liquid_inplay"]) == [True, False] and set(f["wl_sel"]) == {"pre-liquid"}
+
+
+def test_switcher_picks_follow_the_data_repo_setting(tmp_path, monkeypatch):
+    from tradebot.orderflow import watchlist as wl
+    (tmp_path / "config").mkdir()
+    assert wl.data_repo(tmp_path) == wl.CODE_REPO                         # no file
+    (tmp_path / "config" / "data_repo.txt").write_text("# only a comment\n")
+    assert wl.data_repo(tmp_path) == wl.CODE_REPO                         # empty setting: as before
+    (tmp_path / "config" / "data_repo.txt").write_text("# where the data lives\nowner/data\n")
+    assert wl.data_repo(tmp_path) == "owner/data"
+    seen = []
+    monkeypatch.setattr(wl, "data_repo", lambda root=None: "owner/data")
+    monkeypatch.setattr(wl.requests, "get", lambda url, **k: seen.append(url) or type("R", (), {"status_code": 404})())
+    assert wl.read_switcher(None, token="t") is None and "/repos/owner/data/contents/" in seen[0]

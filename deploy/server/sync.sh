@@ -27,6 +27,16 @@ mask() { sed -E -e 's/\b(D[UF][A-Z]?|U)[0-9]{5,9}\b/<account>/g' -e "s/\\b(vps-[
 asbot git -C "$BOT" fetch -q origin main || echo "fetch failed"
 new=$(asbot git -C "$BOT" rev-parse origin/main 2>/dev/null || echo "")
 old=$(cat "$STATE/deployed" 2>/dev/null || asbot git -C "$BOT" rev-parse HEAD)
+# the recorder's own units are kept equal to the repo on every run, not only in the deploy that changed them: the
+# backfill unit sat on its first version (8 h limit, 1G) for 10 days because the deploy that changed it missed it.
+# Installing a unit never restarts anything; a running job keeps its old limits until its next start.
+for u in "$BOT"/deploy/recorder/*.service "$BOT"/deploy/recorder/*.timer; do
+  i="/etc/systemd/system/$(basename "$u")"
+  if [ -f "$i" ] && ! cmp -s "$u" "$i"; then
+    install -m 644 "$u" /etc/systemd/system/ && systemctl daemon-reload \
+      && echo "$(date -u +%FT%TZ) unit $(basename "$u") brought up to date" >> "$STATE/history.log"
+  fi
+done
 if [ -n "$new" ] && [ "$new" != "$old" ]; then
   changed=$(asbot git -C "$BOT" diff --name-only "$old" "$new" 2>/dev/null || echo "ALL")
   asbot git -C "$BOT" reset -q --hard "$new"
@@ -133,6 +143,10 @@ fi
 LOCK=$ROOT/state/paperlog.lock
 mkdir -p "$ROOT/state" && { [ -e "$LOCK" ] || install -o tradebot -g tradebot -m 644 /dev/null "$LOCK"; }
 exec 9<"$LOCK"
+# where the data branches live (config/data_repo.txt; empty = this repository, as before) and the second deploy key
+data_problem=""
+. "$BOT/deploy/server/data_remote.sh" 2>/dev/null || { DATA_REPO=""; data_point() { return 0; }; data_where() { echo bot; }; data_key() { :; }; }
+data_pub=$(data_key 2>/dev/null || true)
 # explicit refspec + rebase onto the tracking ref: "git pull --rebase" can fail with "Cannot rebase onto multiple
 # branches" when FETCH_HEAD holds several refs
 # If the branch's history was rewritten on GitHub, only commits not pushed yet are carried over (never the old history).
@@ -146,7 +160,7 @@ logsync() {
   fi
   asbot git -C "$LOG" rebase -q $ref || { asbot git -C "$LOG" rebase --abort 2>/dev/null; return 1; }
 }
-if flock -w 120 9; then logsync || echo "log sync failed"; flock -u 9; else echo "paper-log lock busy; no sync"; fi
+if flock -w 120 9; then data_point "$LOG" || data_problem=$DATA_PROBLEM; logsync || echo "log sync failed"; flock -u 9; else echo "paper-log lock busy; no sync"; fi
 D=$LOG/server
 asbot mkdir -p "$D/reports"
 # hourly order-flow features for the intraday pattern engine (src/tradebot/intraday/tape.py): every finished
@@ -166,6 +180,13 @@ timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape -
   echo "\"gateway_down_min\": $gw_down_min,"
   echo "\"disk_free_gb\": $(df -BG --output=avail "$ROOT" | tail -1 | tr -dc 0-9),"
   echo "\"orderflow_mb\": $(du -sm "$OF" 2>/dev/null | cut -f1 || echo 0),"
+  printf '"data_remote": {"wanted": "%s", "checkouts": {' "$DATA_REPO"
+  sep=""
+  for c in paper-log paper-log-jobs paper-log-shadow research-data; do
+    w=$(data_where "$ROOT/$c"); [ "$w" = none ] && continue
+    printf '%s"%s": "%s"' "$sep" "$c" "$w"; sep=", "
+  done
+  printf '}, "problem": "%s"},\n' "$(printf %s "$data_problem" | tr -d '"\\')"
   echo "\"services\": {"
   first=1
   for s in ibgateway tradebot-recorder tradebot-ibkr-watch tradebot-ibkr.timer tradebot-orderflow-backup.timer tradebot-orderflow-backfill.timer tradebot-orderflow-backfill tradebot-sync.timer tradebot-alpaca-pass.timer tradebot-postday.timer; do
@@ -176,6 +197,8 @@ timeout 180 sudo -u tradebot "$BOT/.venv/bin/python" -m tradebot.intraday.tape -
   echo "}}"
 } > /tmp/server_status.json
 install -o tradebot -m 644 /tmp/server_status.json "$D/status.json"
+# the PUBLIC half of the data deploy key, for pasting into the data repository's Deploy keys (never the private half)
+[ -n "${data_pub:-}" ] && [ -f "$data_pub" ] && install -o tradebot -m 644 "$data_pub" "$D/data_deploy_key.pub"
 for f in status.json backup.json restore_test.json; do
   [ -f "$OF/$f" ] && install -o tradebot -m 644 "$OF/$f" "$D/orderflow_$f"
 done

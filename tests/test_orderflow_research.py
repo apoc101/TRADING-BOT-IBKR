@@ -473,3 +473,58 @@ def test_halts_file_for_research(tmp_path):
     assert x["halt_code"] == "LUDP" and x["source"] == "crawler" and bool(x["watched"]) and int(x["halt_id"]) == 7
     assert pd.isna(h.iloc[1]["resumed_at"]) and bool(h.iloc[1]["news_halt"])
     assert h.iloc[2]["source"] == "ibkr" and h.iloc[2]["resumed_at"] == "2026-12-09T15:02:30+00:00"
+
+
+def test_backfill_one_stop_never_into_the_recording_day():
+    u = lambda *a: datetime(*a, tzinfo=timezone.utc)
+    # a retry at 01:23 New York on Friday 18 Dec stops at 03:30 that morning ...
+    assert datetime.fromtimestamp(B.stop_time(u(2026, 12, 18, 6, 23), "03:30"), timezone.utc) == u(2026, 12, 18, 8, 30)
+    # ... and a start inside a weekday's recording hours (03:30-20:05 New York) does nothing at all: on 18 Dec the
+    # stop was worked out again at 03:30, came out as Monday, and the run went on into the session
+    for t in (u(2026, 12, 18, 8, 30), u(2026, 12, 18, 14, 0), u(2026, 12, 19, 0, 30)):
+        assert B.stop_time(t, "03:30") == t.timestamp()
+    # Saturday and Sunday starts run to Monday 03:30
+    assert datetime.fromtimestamp(B.stop_time(u(2026, 12, 20, 2, 9), "03:30"), timezone.utc) == u(2026, 12, 21, 8, 30)
+    # the bars are for the last finished session, whatever day the run starts on
+    assert B.eod_day(u(2026, 12, 19, 1, 45)) == "2026-12-18"      # Friday 20:45 New York
+    assert B.eod_day(u(2026, 12, 18, 6, 23)) == "2026-12-17"      # Friday 01:23: Thursday's session
+    assert B.eod_day(u(2026, 12, 20, 2, 9)) == "2026-12-18"       # Saturday night: still Friday's
+    assert B.eod_day(u(2026, 12, 21, 7, 0)) == "2026-12-18"       # Monday 02:00
+    # the bars take at most half of the run
+    assert B.eod_stop(100.0, 300.0) == 200.0 and B.eod_stop(400.0, 300.0) == 400.0
+
+
+def test_backfill_waits_when_ibkr_does_not_answer(tmp_path):
+    waits = []
+
+    class Silent(FakeHistIB):
+        quiet = 2
+
+        def sleep(self, s):
+            waits.append(s)
+
+        def qualifyContracts(self, c):
+            if self.quiet > 0:
+                self.quiet -= 1
+                raise TimeoutError()
+            return super().qualifyContracts(c)
+
+    ib = Silent()
+    bf = B.Backfill(ib, tmp_path, {"max_requests": 50, "gap_seconds": 0, "stall_wait": 300}, clock=lambda: 0.0)
+    bf.connect()
+    q = [{"date": "2026-12-09", "symbol": s, "close": "10"} for s in ("AAA", "BBB", "ABC")]
+    st = bf.run(1e18, q)
+    # the two names asked while IBKR was silent are neither written off as unknown nor counted as attempts
+    assert st["items"] == 1 and list(bf.progress) == ["2026-12-09|ABC"] and waits.count(300.0) == 2
+
+
+def test_eod_merge_trade_counts_int_and_missing(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    d = tmp_path / "eod" / "2026-12-10"
+    d.mkdir(parents=True)
+    pq.write_table(pa.table({"ts": [1], "symbol": ["AAA"], "trades": pa.array([5], pa.int64())}), d / "part-AAA.parquet")
+    pq.write_table(pa.table({"ts": [1], "symbol": ["BBB"], "trades": pa.array([float("nan")], pa.float64())}),
+                   d / "part-BBB.parquet")
+    B.Backfill(FakeHistIB(), tmp_path, {"gap_seconds": 0}, clock=lambda: 0.0).eod("2026-12-10", [], None)
+    assert pq.read_table(d / "bars.parquet").num_rows == 2
