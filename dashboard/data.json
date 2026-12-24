@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T19:47:09.305151+00:00",
+ "generated_at": "2026-12-24T19:54:46.188767+00:00",
  "log_day": "2026-12-24",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51656691228,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-24T19:54:12Z",
+    "updated_at": "2026-12-24T19:54:21Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51656691228"
+   },
+   {
     "id": 51655594369,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-24T19:46:35Z",
-    "updated_at": "2026-12-24T19:46:44Z",
+    "updated_at": "2026-12-24T19:47:17Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51655594369"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-24T15:31:34Z",
     "updated_at": "2026-12-24T15:32:29Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51615420705"
-   },
-   {
-    "id": 51612875266,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-24T15:16:35Z",
-    "updated_at": "2026-12-24T15:17:28Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51612875266"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -27784,7 +27784,7 @@
    "today_gbp": 0.69,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-24T14:47:08.692707-05:00"
+   "at": "2026-12-24T14:54:45.684739-05:00"
   },
   "account10_live": {
    "value_gbp": 1911.04,
@@ -27792,7 +27792,7 @@
    "today_gbp": -15.93,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-24T14:47:08.692707-05:00"
+   "at": "2026-12-24T14:54:45.684739-05:00"
   },
   "news_feeds": [
    {
@@ -34118,7 +34118,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-24T19:47:03.171705+00:00",
+  "fetched_at": "2026-12-24T19:54:40.682166+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -34132,22 +34132,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -35372,6 +35372,63 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-24T19:53:26.333Z",
+    "s": "AADX",
+    "label": "legal",
+    "title": "Grabar Law Office Investigates Claims on Behalf of Shareholders of Applied Aerospace & Defense, Inc. (AADX)",
+    "url": "https://www.newsfilecorp.com/release/330273/Grabar-Law-Office-Investigates-Claims-on-Behalf-of-Shareholders-of-Applied-Aerospace-Defense-Inc.-AADX",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1387767820,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:51:26.367Z",
+    "s": "CAT",
+    "label": "legal",
+    "title": "Kaplan Fox Reminds Caterpillar Inc. (CAT) Investors with Significant Losses to Seek a Leadership Role Before Deadline on February 19, 2027",
+    "url": "https://www.newsfilecorp.com/release/330010/Kaplan-Fox-Reminds-Caterpillar-Inc.-CAT-Investors-with-Significant-Losses-to-Seek-a-Leadership-Role-Before-Deadline-on-February-19-2027",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 260663945277,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:51:26.367Z",
+    "s": "CVRX",
+    "label": "legal",
+    "title": "CVRX DEADLINE ALERT: ROSEN, A GLOBALLY RESPECTED LAW FIRM, Encourages CVRx, Inc. Investors to Secure Counsel Before Important January 8 Deadline in Securities C",
+    "url": "https://www.newsfilecorp.com/release/330204/CVRX-DEADLINE-ALERT-ROSEN-A-GLOBALLY-RESPECTED-LAW-FIRM-Encourages-CVRx-Inc.-Investors-to-Secure-Counsel-Before-Important-January-8-Deadline-in-Securities-Class-Action-CVRX",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 12305528,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-24T19:45:26.333Z",
     "s": "ALHC",
@@ -37604,66 +37661,9 @@
     "halt": null,
     "first": true,
     "ours": false
-   },
-   {
-    "at": "2026-12-24T16:31:26.262Z",
-    "s": "CYN",
-    "label": "mover 10%",
-    "title": "CYN up 23% at $0.2953, 15.3M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 3683587,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:31:26.262Z",
-    "s": "MWYN",
-    "label": "mover 10%",
-    "title": "MWYN up 25% at $0.9275, 24.2M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 14289451,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:31:26.262Z",
-    "s": "TCOM",
-    "label": "legal",
-    "title": "TCOM INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Trip.com Group Limited (TCOM) Investors of Securities Class Action Lawsuit Deadline on January ",
-    "url": "https://www.newsfilecorp.com/release/329634/TCOM-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-Trip.com-Group-Limited-TCOM-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-25-2027",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 27457897673,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 5648,
+  "signals_3d": 5650,
   "ours": [
    {
     "s": "NVDA",
@@ -37733,7 +37733,7 @@
    },
    {
     "s": "BA",
-    "n_24h": 5,
+    "n_24h": 4,
     "n_7d": 26,
     "labels": [
      "legal",
@@ -37795,6 +37795,21 @@
     "confirmed": false
    },
    {
+    "s": "CAT",
+    "n_24h": 4,
+    "n_7d": 12,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "Kaplan Fox Reminds Caterpillar Inc. (CAT) Investors with Significant Losses to Seek a Leadership Role Before Deadline on February 19, 2027",
+    "latest_at": "2026-12-24T19:51:26.367Z",
+    "latest_url": "https://www.newsfilecorp.com/release/330010/Kaplan-Fox-Reminds-Caterpillar-Inc.-CAT-Investors-with-Significant-Losses-to-Seek-a-Leadership-Role-Before-Deadline-on-February-19-2027",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
     "s": "HOOD",
     "n_24h": 4,
     "n_7d": 10,
@@ -37837,21 +37852,6 @@
     "latest": "Morgan Stanley Increases Stake in On the Beach Group",
     "latest_at": "2026-12-24T19:03:26.368Z",
     "latest_url": "https://www.investegate.co.uk/announcement/rns/on-the-beach-group--otb/holding-s-in-company/9944057",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "CAT",
-    "n_24h": 3,
-    "n_7d": 11,
-    "labels": [
-     "legal"
-    ],
-    "warnings": [],
-    "latest": "Pomerantz Law Firm Announces the Filing of a Class Action Against Caterpillar Inc. and Certain Officers - CAT",
-    "latest_at": "2026-12-24T15:02:26.330Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-caterpillar-inc-and-certain-officers--cat-302974817.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
