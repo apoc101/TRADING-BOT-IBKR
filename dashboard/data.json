@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T20:02:11.327536+00:00",
+ "generated_at": "2026-12-24T20:17:11.253525+00:00",
  "log_day": "2026-12-24",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51659943577,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-24T20:16:34Z",
+    "updated_at": "2026-12-24T20:16:44Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51659943577"
+   },
+   {
     "id": 51657745193,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-24T20:01:35Z",
-    "updated_at": "2026-12-24T20:01:43Z",
+    "updated_at": "2026-12-24T20:02:19Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51657745193"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-24T16:01:34Z",
     "updated_at": "2026-12-24T16:02:38Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51620408358"
-   },
-   {
-    "id": 51617938572,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-24T15:46:35Z",
-    "updated_at": "2026-12-24T15:47:40Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51617938572"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -27784,7 +27784,7 @@
    "today_gbp": 0.69,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-24T15:02:10.697133-05:00"
+   "at": "2026-12-24T15:17:10.682144-05:00"
   },
   "account10_live": {
    "value_gbp": 1911.04,
@@ -27792,7 +27792,7 @@
    "today_gbp": -15.93,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-24T15:02:10.697133-05:00"
+   "at": "2026-12-24T15:17:10.682144-05:00"
   },
   "news_feeds": [
    {
@@ -34118,7 +34118,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-24T20:02:05.154719+00:00",
+  "fetched_at": "2026-12-24T20:17:05.383176+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -34132,22 +34132,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -34265,7 +34265,7 @@
   },
   "earnings": {
    "dates_ok": true,
-   "at": "2026-12-24T17:17:03.287802+00:00",
+   "at": "2026-12-24T20:17:05.383176+00:00",
    "items": [
     {
      "s": "STZ",
@@ -34778,40 +34778,40 @@
   },
   "outcomes": {
    "days": 30,
-   "at": "2026-12-24T14:02:09.782860+00:00",
+   "at": "2026-12-24T20:17:05.383176+00:00",
    "by_label": [
     {
      "label": "other news",
-     "signals": 961,
-     "traded": 663,
-     "avg_ret_15": -0.0051,
-     "avg_ret_60": -0.0088,
-     "avg_max_up": 0.0426,
-     "avg_max_down": -0.0436,
-     "win_rate_60": 0.365,
-     "hit_10pct_rate": 0.107
+     "signals": 979,
+     "traded": 681,
+     "avg_ret_15": -0.0049,
+     "avg_ret_60": -0.0087,
+     "avg_max_up": 0.0418,
+     "avg_max_down": -0.043,
+     "win_rate_60": 0.366,
+     "hit_10pct_rate": 0.104
     },
     {
      "label": "mover 10%",
-     "signals": 745,
-     "traded": 741,
-     "avg_ret_15": 0.0013,
-     "avg_ret_60": 0.0024,
-     "avg_max_up": 0.0985,
+     "signals": 802,
+     "traded": 798,
+     "avg_ret_15": 0.0017,
+     "avg_ret_60": 0.0031,
+     "avg_max_up": 0.0995,
      "avg_max_down": -0.0688,
-     "win_rate_60": 0.401,
-     "hit_10pct_rate": 0.26
+     "win_rate_60": 0.398,
+     "hit_10pct_rate": 0.262
     },
     {
      "label": "mover 25%",
-     "signals": 466,
-     "traded": 463,
-     "avg_ret_15": -0.005,
-     "avg_ret_60": -0.0078,
-     "avg_max_up": 0.1181,
-     "avg_max_down": -0.097,
-     "win_rate_60": 0.378,
-     "hit_10pct_rate": 0.294
+     "signals": 496,
+     "traded": 493,
+     "avg_ret_15": -0.0045,
+     "avg_ret_60": -0.0066,
+     "avg_max_up": 0.1199,
+     "avg_max_down": -0.0974,
+     "win_rate_60": 0.379,
+     "hit_10pct_rate": 0.302
     },
     {
      "label": "insider buy",
@@ -34825,6 +34825,17 @@
      "hit_10pct_rate": 0.032
     },
     {
+     "label": "legal",
+     "signals": 356,
+     "traded": 209,
+     "avg_ret_15": -0.0005,
+     "avg_ret_60": -0.002,
+     "avg_max_up": 0.0104,
+     "avg_max_down": -0.0113,
+     "win_rate_60": 0.354,
+     "hit_10pct_rate": 0.014
+    },
+    {
      "label": "8-K 8.01",
      "signals": 352,
      "traded": 176,
@@ -34834,17 +34845,6 @@
      "avg_max_down": -0.0343,
      "win_rate_60": 0.358,
      "hit_10pct_rate": 0.08
-    },
-    {
-     "label": "legal",
-     "signals": 342,
-     "traded": 196,
-     "avg_ret_15": -0.0001,
-     "avg_ret_60": -0.0015,
-     "avg_max_up": 0.0106,
-     "avg_max_down": -0.0108,
-     "win_rate_60": 0.362,
-     "hit_10pct_rate": 0.015
     },
     {
      "label": "8-K 7.01",
@@ -34881,36 +34881,36 @@
     },
     {
      "label": "offering",
-     "signals": 202,
-     "traded": 152,
-     "avg_ret_15": -0.0072,
-     "avg_ret_60": -0.0193,
-     "avg_max_up": 0.0456,
-     "avg_max_down": -0.066,
-     "win_rate_60": 0.434,
-     "hit_10pct_rate": 0.125
+     "signals": 203,
+     "traded": 153,
+     "avg_ret_15": -0.0077,
+     "avg_ret_60": -0.019,
+     "avg_max_up": 0.0461,
+     "avg_max_down": -0.067,
+     "win_rate_60": 0.438,
+     "hit_10pct_rate": 0.131
     },
     {
      "label": "mover 50%",
-     "signals": 145,
-     "traded": 145,
-     "avg_ret_15": -0.0187,
-     "avg_ret_60": 0,
-     "avg_max_up": 0.2003,
-     "avg_max_down": -0.1643,
-     "win_rate_60": 0.379,
-     "hit_10pct_rate": 0.517
+     "signals": 159,
+     "traded": 159,
+     "avg_ret_15": -0.0148,
+     "avg_ret_60": 0.0033,
+     "avg_max_up": 0.205,
+     "avg_max_down": -0.1636,
+     "win_rate_60": 0.396,
+     "hit_10pct_rate": 0.516
     },
     {
      "label": "merger-acquisition",
-     "signals": 145,
-     "traded": 93,
-     "avg_ret_15": 0.0136,
-     "avg_ret_60": -0.002,
-     "avg_max_up": 0.0724,
-     "avg_max_down": -0.0459,
-     "win_rate_60": 0.301,
-     "hit_10pct_rate": 0.172
+     "signals": 147,
+     "traded": 94,
+     "avg_ret_15": 0.0135,
+     "avg_ret_60": -0.0019,
+     "avg_max_up": 0.0716,
+     "avg_max_down": -0.0454,
+     "win_rate_60": 0.298,
+     "hit_10pct_rate": 0.17
     },
     {
      "label": "13D stake",
@@ -34980,14 +34980,14 @@
     },
     {
      "label": "product-launch",
-     "signals": 91,
-     "traded": 68,
-     "avg_ret_15": -0.0025,
-     "avg_ret_60": -0.0022,
-     "avg_max_up": 0.0463,
-     "avg_max_down": -0.0355,
-     "win_rate_60": 0.338,
-     "hit_10pct_rate": 0.118
+     "signals": 92,
+     "traded": 69,
+     "avg_ret_15": -0.002,
+     "avg_ret_60": -0.0008,
+     "avg_max_up": 0.0475,
+     "avg_max_down": -0.0352,
+     "win_rate_60": 0.348,
+     "hit_10pct_rate": 0.13
     },
     {
      "label": "dividend",
@@ -35013,14 +35013,14 @@
     },
     {
      "label": "expansion",
-     "signals": 80,
-     "traded": 59,
-     "avg_ret_15": 0.0053,
-     "avg_ret_60": 0.0186,
-     "avg_max_up": 0.0568,
-     "avg_max_down": -0.0314,
-     "win_rate_60": 0.424,
-     "hit_10pct_rate": 0.153
+     "signals": 82,
+     "traded": 61,
+     "avg_ret_15": 0.005,
+     "avg_ret_60": 0.0182,
+     "avg_max_up": 0.0561,
+     "avg_max_down": -0.0311,
+     "win_rate_60": 0.426,
+     "hit_10pct_rate": 0.148
     },
     {
      "label": "8-K 2.03",
@@ -35372,6 +35372,139 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-24T20:11:26.333Z",
+    "s": "TENX",
+    "label": "legal",
+    "title": "TENX DEADLINE ALERT: ROSEN, RECOGNIZED INVESTOR COUNSEL, Encourages Tenax Therapeutics, Inc. Investors to Secure Counsel Before Important December 28 Deadline i",
+    "url": "https://www.newsfilecorp.com/release/330144/TENX-DEADLINE-ALERT-ROSEN-RECOGNIZED-INVESTOR-COUNSEL-Encourages-Tenax-Therapeutics-Inc.-Investors-to-Secure-Counsel-Before-Important-December-28-Deadline-in-Securities-Class-Action-TENX",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 49634728,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T20:11:26.333Z",
+    "s": "SKHY",
+    "label": "legal",
+    "title": "ROSEN, LEADING INVESTOR COUNSEL, Encourages SK hynix Inc. Investors to Inquire About Securities Class Action Investigation - SKHY",
+    "url": "https://www.newsfilecorp.com/release/330202/ROSEN-LEADING-INVESTOR-COUNSEL-Encourages-SK-hynix-Inc.-Investors-to-Inquire-About-Securities-Class-Action-Investigation-SKHY",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T20:03:26.261Z",
+    "s": "C",
+    "label": "news",
+    "title": "Citigroup Inc. Analyst Actions: Intapp Price Target Raised",
+    "url": "https://www.moomoo.com/hans/news/post/1008511069",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 179208993272,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T20:03:26.261Z",
+    "s": "C",
+    "label": "news",
+    "title": "Citigroup Inc. Reduces Stake in Workspace Group PLC",
+    "url": "https://www.investegate.co.uk/announcement/rns/workspace-group--wkp/holding-s-in-company/9944123",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 179208993272,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T20:03:26.261Z",
+    "s": "SPCX",
+    "label": "news",
+    "title": "Yorkville Analyst Raises SpaceX Price Target to $250",
+    "url": "https://www.moomoo.com/news/post/1008512099/spacex-stock-rises-on-starship-milestone-ai-power-deals-and",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 2069889919889,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T20:03:26.261Z",
+    "s": "LMT",
+    "label": "news",
+    "title": "Lockheed Martin Engages with NSWC PHD for Joint Laser Weapon System Logistics and Engineering",
+    "url": "https://www.dvidshub.net/news/582132/pentagon-taps-warfare-centers-directed-energy-team-lead-logistics-engineering-joint-laser-weapon-system",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 138591233768,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T20:03:26.261Z",
+    "s": "MS",
+    "label": "news",
+    "title": "Morgan Stanley Increases Stake in Tate & Lyle",
+    "url": "https://www.investegate.co.uk/announcement/rns/tate-lyle--tate/holding-s-in-company/9943916",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 264451391519,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
    {
     "at": "2026-12-24T19:59:26.291Z",
     "s": "BA",
@@ -37528,142 +37661,9 @@
     "halt": null,
     "first": true,
     "ours": false
-   },
-   {
-    "at": "2026-12-24T16:43:26.464Z",
-    "s": "KXIN",
-    "label": "mover 10%",
-    "title": "KXIN up 24% at $5.7499, 23.4M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 108338044,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:42:26.345Z",
-    "s": "HEPS",
-    "label": "other news",
-    "title": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of D-Market Elektronik Hizmetler ve Ticaret A.S. - HEPS",
-    "url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-d-market-elektronik-hizmetler-ve-ticaret-as---heps-302974866.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 625144100,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:41:26.358Z",
-    "s": "DSC",
-    "label": "mover 10%",
-    "title": "DSC up 25% at $1.96: DSC: IBKR borrow fee rose past 50% a year (39.091% to 52.7451%)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:41:26.358Z",
-    "s": "MBOT",
-    "label": "mover 25%",
-    "title": "MBOT up 27% at $0.7144, 67.2M shares: Microbot Medical Announces First International Purchase Order for LIBERTY System",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 37840649,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:37:26.314Z",
-    "s": "WTF",
-    "label": "mover 25%",
-    "title": "WTF up 26% at $0.6666, 48.2M shares: WTF filed F-1",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 19294989,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:35:26.338Z",
-    "s": "DSC",
-    "label": "mover 25%",
-    "title": "DSC up 28% at $2: DSC: IBKR borrow fee rose past 50% a year (39.091% to 52.7451%)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:35:26.338Z",
-    "s": "WNW",
-    "label": "volatility pause",
-    "title": "WNW halted 11:34:36.350 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 11113038,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 5652,
+  "signals_3d": 5647,
   "ours": [
    {
     "s": "NVDA",
@@ -37716,22 +37716,6 @@
     "confirmed": false
    },
    {
-    "s": "SYK",
-    "n_24h": 6,
-    "n_7d": 8,
-    "labels": [
-     "legal",
-     "cyber-incident"
-    ],
-    "warnings": [],
-    "latest": "ROSEN, A TOP RANKED LAW FIRM, Encourages Stryker Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Actio",
-    "latest_at": "2026-12-24T17:01:26.348Z",
-    "latest_url": "https://www.newsfilecorp.com/release/330232/ROSEN-A-TOP-RANKED-LAW-FIRM-Encourages-Stryker-Corporation-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-SYK",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "BA",
     "n_24h": 5,
     "n_7d": 27,
@@ -37748,16 +37732,32 @@
     "confirmed": false
    },
    {
-    "s": "BLK",
+    "s": "SYK",
+    "n_24h": 5,
+    "n_7d": 8,
+    "labels": [
+     "cyber-incident",
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "ROSEN, A TOP RANKED LAW FIRM, Encourages Stryker Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Actio",
+    "latest_at": "2026-12-24T17:01:26.348Z",
+    "latest_url": "https://www.newsfilecorp.com/release/330232/ROSEN-A-TOP-RANKED-LAW-FIRM-Encourages-Stryker-Corporation-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-SYK",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "MS",
     "n_24h": 4,
-    "n_7d": 19,
+    "n_7d": 20,
     "labels": [
      "news"
     ],
     "warnings": [],
-    "latest": "BlackRock, Inc. Files Voting Rights Notification for MTU Aero Engines AG",
-    "latest_at": "2026-12-24T11:33:26.376Z",
-    "latest_url": "https://www.finanzen.ch/nachrichten/aktien/eqs-pvr-mtu-aero-engines-ag-release-according-to-article-40-section-1-of-the-wphg-[the-german-securities-trading-act]-with-the-objective-of-europe-wide-distribution-1036852491",
+    "latest": "Morgan Stanley Increases Stake in Tate & Lyle",
+    "latest_at": "2026-12-24T20:03:26.261Z",
+    "latest_url": "https://www.investegate.co.uk/announcement/rns/tate-lyle--tate/holding-s-in-company/9943916",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -37842,16 +37842,33 @@
     "confirmed": false
    },
    {
-    "s": "MS",
+    "s": "BLK",
     "n_24h": 3,
-    "n_7d": 19,
+    "n_7d": 18,
     "labels": [
      "news"
     ],
     "warnings": [],
-    "latest": "Morgan Stanley Increases Stake in On the Beach Group",
-    "latest_at": "2026-12-24T19:03:26.368Z",
-    "latest_url": "https://www.investegate.co.uk/announcement/rns/on-the-beach-group--otb/holding-s-in-company/9944057",
+    "latest": "BlackRock, Inc. Files Voting Rights Notification for MTU Aero Engines AG",
+    "latest_at": "2026-12-24T11:33:26.376Z",
+    "latest_url": "https://www.finanzen.ch/nachrichten/aktien/eqs-pvr-mtu-aero-engines-ag-release-according-to-article-40-section-1-of-the-wphg-[the-german-securities-trading-act]-with-the-objective-of-europe-wide-distribution-1036852491",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "C",
+    "n_24h": 3,
+    "n_7d": 11,
+    "labels": [
+     "news"
+    ],
+    "warnings": [
+     "offering"
+    ],
+    "latest": "Citigroup Inc. Analyst Actions: Intapp Price Target Raised",
+    "latest_at": "2026-12-24T20:03:26.261Z",
+    "latest_url": "https://www.moomoo.com/hans/news/post/1008511069",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -37938,7 +37955,7 @@
    {
     "s": "GS",
     "n_24h": 2,
-    "n_7d": 21,
+    "n_7d": 20,
     "labels": [
      "news"
     ],
@@ -37976,6 +37993,21 @@
     "latest": "Amazon Declines to Release Film About OpenAI Amid Growing Business Ties",
     "latest_at": "2026-12-24T11:33:26.376Z",
     "latest_url": "https://www.marketscreener.com/news/amazon-declines-to-release-45-million-film-about-openai-following-growing-business-ties-ce7959dbd981f325",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "LMT",
+    "n_24h": 2,
+    "n_7d": 14,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Lockheed Martin Engages with NSWC PHD for Joint Laser Weapon System Logistics and Engineering",
+    "latest_at": "2026-12-24T20:03:26.261Z",
+    "latest_url": "https://www.dvidshub.net/news/582132/pentagon-taps-warfare-centers-directed-energy-team-lead-logistics-engineering-joint-laser-weapon-system",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38077,22 +38109,6 @@
     "confirmed": false
    },
    {
-    "s": "HII",
-    "n_24h": 2,
-    "n_7d": 8,
-    "labels": [
-     "other news",
-     "news"
-    ],
-    "warnings": [],
-    "latest": "HII and GrayMatter Robotics Deploy AI-Powered Robotic Blasting System",
-    "latest_at": "2026-12-23T23:03:26.357Z",
-    "latest_url": "https://quantisnow.com/insight/hii-and-graymatter-robotics-deploy-first-physical-ai-capability-at-6839798",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "INCY",
     "n_24h": 2,
     "n_7d": 7,
@@ -38104,22 +38120,6 @@
     "latest": "Incyte Japan Announces Approval of Niktimvo (axatilimab) for the Treatment of Chronic Graft-Versus-Host Disease",
     "latest_at": "2026-12-24T12:33:26.441Z",
     "latest_url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "HPQ",
-    "n_24h": 2,
-    "n_7d": 7,
-    "labels": [
-     "other news",
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Better Business Advice Highlights HP Advantage for Business in 2027 UK Small Business Laptop Review",
-    "latest_at": "2026-12-23T23:03:26.357Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/where-to-buy-laptops-for-small-businesses-in-the-uk-2027-hp-advantage-for-business-highlighted-for-pricing-and-support-by-better-business-advice-302974387.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38267,21 +38267,6 @@
     "confirmed": false
    },
    {
-    "s": "NEE",
-    "n_24h": 2,
-    "n_7d": 3,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Ares Management to Acquire XPLR Infrastructure in Partnership with NextEra Energy",
-    "latest_at": "2026-12-24T14:33:26.370Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "CHTR",
     "n_24h": 2,
     "n_7d": 3,
@@ -38339,6 +38324,21 @@
     "latest": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Albemarle Corporation - ALB",
     "latest_at": "2026-12-24T16:18:26.390Z",
     "latest_url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-albemarle-corporation---alb-302974850.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "NEE",
+    "n_24h": 2,
+    "n_7d": 2,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Ares Management to Acquire XPLR Infrastructure in Partnership with NextEra Energy",
+    "latest_at": "2026-12-24T14:33:26.370Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38419,21 +38419,6 @@
     "confirmed": false
    },
    {
-    "s": "LMT",
-    "n_24h": 1,
-    "n_7d": 13,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "German State in Talks With Lockheed Martin and Rafael on Defense Investments",
-    "latest_at": "2026-12-24T03:03:26.414Z",
-    "latest_url": "https://www.marketscreener.com/news/german-state-in-talks-with-lockheed-martin-rafael-on-investments-ce7959dad088f620",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "PANW",
     "n_24h": 1,
     "n_7d": 12,
@@ -38479,21 +38464,6 @@
     "confirmed": false
    },
    {
-    "s": "MSFT",
-    "n_24h": 1,
-    "n_7d": 10,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "UK CMA Continues Investigation into Microsoft's Business Software Ecosystem",
-    "latest_at": "2026-12-23T20:03:26.383Z",
-    "latest_url": "https://www.globenewswire.com/news-release/2026/12/23/3427018/28124/en/cma-s-microsoft-business-software-ecosystem-strategic-market-status-decision-cloud-licensing-requires-separate-consultation-2027-ai-security-and-enterprise-software-outlook.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "QCOM",
     "n_24h": 1,
     "n_7d": 9,
@@ -38504,23 +38474,6 @@
     "latest": "Qualcomm and Skyted to Demonstrate Silent Call Technology at CES 2027",
     "latest_at": "2026-12-24T00:03:26.334Z",
     "latest_url": "https://www.prlog.org/13191837-qualcomm-and-skyted-present-silent-call-tech-at-ces27.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "C",
-    "n_24h": 1,
-    "n_7d": 9,
-    "labels": [
-     "news"
-    ],
-    "warnings": [
-     "offering"
-    ],
-    "latest": "Citigroup Adjusts Price Target on State Street",
-    "latest_at": "2026-12-24T00:03:26.334Z",
-    "latest_url": "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-state-street-to-192-from-190-ce7959dadc80f520",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38596,6 +38549,51 @@
     "latest": "General Motors Provides 2027 Financial Outlook",
     "latest_at": "2026-12-24T19:03:26.368Z",
     "latest_url": "https://www.barchart.com/story/news/9428957/general-motors-outperformed-auto-stocks-this-year-what-gm-investors-can-expect-in-2027",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "T",
+    "n_24h": 1,
+    "n_7d": 8,
+    "labels": [
+     "DoD contract"
+    ],
+    "warnings": [],
+    "latest": "DoD contract $1K to AT&T (Dept Of The Army)",
+    "latest_at": "2026-12-24T14:01:26.320Z",
+    "latest_url": "https://sam.gov/workspace/contract/opp/00607452bd0340879739e5f3772cc2a6/view",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "GOOGL",
+    "n_24h": 1,
+    "n_7d": 8,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action - GOOGL, GOOG, GOOGM, GOOGN",
+    "latest_at": "2026-12-24T19:27:26.333Z",
+    "latest_url": "https://www.newsfilecorp.com/release/330227/ROSEN-SKILLED-INVESTOR-COUNSEL-Encourages-Alphabet-Inc.-Investors-to-Secure-Counsel-in-Securities-Class-Action-GOOGL-GOOG-GOOGM-GOOGN",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "HII",
+    "n_24h": 1,
+    "n_7d": 8,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "HII and GrayMatter Robotics Deploy AI-Powered Robotic Blasting System",
+    "latest_at": "2026-12-23T23:03:26.357Z",
+    "latest_url": "https://quantisnow.com/insight/hii-and-graymatter-robotics-deploy-first-physical-ai-capability-at-6839798",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
