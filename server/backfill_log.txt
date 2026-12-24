@@ -2,31 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-23T08:37:03+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 1min 9.534s CPU time, 217.1M memory peak, 0B memory swap peak.
-2026-12-24T01:45:12+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,111 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,112 INFO Connected
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,132 INFO Logged on to server version 228
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,177 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,177 INFO Warning 2104, reqId -1: Market data farm connection is OK:usfarm
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,177 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,177 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,178 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,178 INFO API connection ready
-2026-12-24T01:45:13+00:00 <server> python[697796]: 2026-12-24 01:45:13,391 INFO Synchronization complete
-2026-12-24T02:20:38+00:00 <server> python[697796]: 2026-12-24 02:20:38,218 ERROR Error 162, reqId 268: Historical Market Data Service error message:HMDS query returned no data: PLRZ@SMART Trades, contract: Stock(conId=835054811, symbol='PLRZ', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='PLRZ', tradingClass='SCM')
-2026-12-24T02:22:26+00:00 <server> python[697796]: 2026-12-24 02:22:26,920 ERROR Error 200, reqId 282: No security definition has been found for the request, contract: Stock(symbol='RACC', exchange='SMART', currency='USD')
-2026-12-24T02:22:26+00:00 <server> python[697796]: 2026-12-24 02:22:26,920 WARNING Unknown contract: Stock(symbol='RACC', exchange='SMART', currency='USD')
-2026-12-24T02:53:33+00:00 <server> python[697796]: 2026-12-24 02:53:33,352 INFO 2025-05-09|LASR: trades done (6496) quotes done (1507), 341 requests so far
-2026-12-24T03:08:12+00:00 <server> python[697796]: 2026-12-24 03:08:12,576 INFO 2025-05-22|AAP: trades partial (57312) quotes done (12790), 414 requests so far
-2026-12-24T03:30:53+00:00 <server> python[697796]: 2026-12-24 03:30:53,052 INFO 2025-05-22|RUN: trades partial (56631) quotes done (50980), 527 requests so far
-2026-12-24T03:31:17+00:00 <server> python[697796]: 2026-12-24 03:31:17,021 INFO 2025-05-22|MNTN: trades empty (0) quotes empty (0), 529 requests so far
-2026-12-24T03:55:21+00:00 <server> python[697796]: 2026-12-24 03:55:21,863 INFO 2025-05-22|BON: trades partial (53090) quotes partial (55717), 649 requests so far
-2026-12-24T04:10:24+00:00 <server> python[697796]: 2026-12-24 04:10:24,564 INFO 2025-05-23|DECK: trades partial (55684) quotes done (14398), 724 requests so far
-2026-12-24T04:14:25+00:00 <server> python[697796]: 2026-12-24 04:14:25,139 INFO 2025-05-23|BCAX: trades done (15830) quotes done (2520), 744 requests so far
-2026-12-24T04:14:48+00:00 <server> python[697796]: 2026-12-24 04:14:48,988 INFO 2025-05-23|IMNN: trades empty (0) quotes empty (0), 746 requests so far
-2026-12-24T04:15:13+00:00 <server> python[697796]: 2026-12-24 04:15:13,091 INFO 2025-05-23|INEO: trades empty (0) quotes empty (0), 748 requests so far
-2026-12-24T04:15:13+00:00 <server> python[697796]: 2026-12-24 04:15:13,192 ERROR Error 200, reqId 927: No security definition has been found for the request, contract: Stock(symbol='DGLY', exchange='SMART', currency='USD')
 2026-12-24T04:15:13+00:00 <server> python[697796]: 2026-12-24 04:15:13,192 WARNING Unknown contract: Stock(symbol='DGLY', exchange='SMART', currency='USD')
 2026-12-24T04:15:13+00:00 <server> python[697796]: 2026-12-24 04:15:13,197 INFO 2025-05-23|DGLY: trades unknown (None) quotes unknown (None), 748 requests so far
 2026-12-24T04:30:40+00:00 <server> python[697796]: 2026-12-24 04:30:40,327 INFO 2025-05-27|SBET: trades partial (57161) quotes done (16420), 825 requests so far
@@ -82,3 +57,28 @@ ActiveState=activating
 2026-12-24T05:06:04+00:00 <server> python[697796]: 2026-12-24 05:06:04,159 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
 2026-12-24T05:06:04+00:00 <server> python[697796]: 2026-12-24 05:06:04,159 ERROR Make sure API port on TWS/IBG is open
 2026-12-24T05:06:04+00:00 <server> python[697796]: 2026-12-24 05:06:04,159 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-24T05:08:04+00:00 <server> python[697796]: 2026-12-24 05:08:04,160 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-24T05:08:04+00:00 <server> python[697796]: 2026-12-24 05:08:04,160 INFO Disconnecting
+2026-12-24T05:08:04+00:00 <server> python[697796]: 2026-12-24 05:08:04,160 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-24T05:08:04+00:00 <server> python[697796]: 2026-12-24 05:08:04,160 ERROR Make sure API port on TWS/IBG is open
+2026-12-24T05:08:04+00:00 <server> python[697796]: 2026-12-24 05:08:04,160 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-24T05:10:04+00:00 <server> python[697796]: 2026-12-24 05:10:04,161 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-24T05:10:04+00:00 <server> python[697796]: 2026-12-24 05:10:04,162 INFO Disconnecting
+2026-12-24T05:10:04+00:00 <server> python[697796]: 2026-12-24 05:10:04,162 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-24T05:10:04+00:00 <server> python[697796]: 2026-12-24 05:10:04,162 ERROR Make sure API port on TWS/IBG is open
+2026-12-24T05:10:04+00:00 <server> python[697796]: 2026-12-24 05:10:04,162 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-24T05:12:04+00:00 <server> python[697796]: 2026-12-24 05:12:04,190 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-24T05:12:04+00:00 <server> python[697796]: 2026-12-24 05:12:04,198 INFO Disconnecting
+2026-12-24T05:12:04+00:00 <server> python[697796]: 2026-12-24 05:12:04,199 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-24T05:12:04+00:00 <server> python[697796]: 2026-12-24 05:12:04,200 ERROR Make sure API port on TWS/IBG is open
+2026-12-24T05:12:04+00:00 <server> python[697796]: 2026-12-24 05:12:04,200 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-24T05:14:04+00:00 <server> python[697796]: 2026-12-24 05:14:04,201 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-24T05:14:04+00:00 <server> python[697796]: 2026-12-24 05:14:04,202 INFO Disconnecting
+2026-12-24T05:14:04+00:00 <server> python[697796]: 2026-12-24 05:14:04,202 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-24T05:14:04+00:00 <server> python[697796]: 2026-12-24 05:14:04,202 ERROR Make sure API port on TWS/IBG is open
+2026-12-24T05:14:04+00:00 <server> python[697796]: 2026-12-24 05:14:04,202 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2026-12-24T05:16:04+00:00 <server> python[697796]: 2026-12-24 05:16:04,203 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-24T05:16:04+00:00 <server> python[697796]: 2026-12-24 05:16:04,203 INFO Disconnecting
+2026-12-24T05:16:04+00:00 <server> python[697796]: 2026-12-24 05:16:04,204 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2026-12-24T05:16:04+00:00 <server> python[697796]: 2026-12-24 05:16:04,204 ERROR Make sure API port on TWS/IBG is open
+2026-12-24T05:16:04+00:00 <server> python[697796]: 2026-12-24 05:16:04,204 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
