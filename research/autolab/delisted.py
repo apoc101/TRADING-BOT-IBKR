@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import io
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -39,8 +38,11 @@ YEARS = range(2018, pd.Timestamp.now().year + 1)   # 2018+ so earlier issuers of
 
 
 def _gh_raw(path: str) -> bytes:
-    return subprocess.run(["gh", "api", f"repos/apoc101/trading-bot-ibkr/contents/{path}?ref=research-data",
-                           "-H", "Accept: application/vnd.github.raw"], check=True, capture_output=True).stdout
+    import datasrc
+    raw = datasrc.api_raw("research-data", path)
+    if raw is None:
+        raise FileNotFoundError(f"research-data:{path} could not be read")
+    return raw
 
 
 def finra() -> pd.DataFrame:
