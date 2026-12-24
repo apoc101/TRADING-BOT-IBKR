@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T00:24:50.501664+00:00",
+ "time": "2026-12-24T00:34:53.480448+00:00",
  "state": "recording",
  "day": "2026-12-23",
  "connected": true,
@@ -7,14 +7,14 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "EHGO",
   "HTCR",
+  "EHGO",
   "ZJYL"
  ],
  "selection": "2026-12-11.strata3",
  "hot_slots": {
-  "EHGO": "flex",
   "HTCR": "catalyst",
+  "EHGO": "flex",
   "ZJYL": "nonews"
  },
  "no_data": [],
@@ -26,7 +26,7 @@
   "TOMZ"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 339.9,
+ "l1_rows_per_min": 298.4,
  "watching": {
   "AGLT": [
    "news news #58722"
@@ -483,16 +483,16 @@
  ],
  "quiet": {
   "since": "2026-12-23T09:00:09+00:00",
-  "minutes": 923,
+  "minutes": 933,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "EHGO": [
+  "HTCR": [
    "NASDAQ",
    "IEX"
   ],
-  "HTCR": [
+  "EHGO": [
    "NASDAQ",
    "IEX"
   ],
@@ -502,19 +502,13 @@
   ]
  },
  "rows": {
-  "l1": 1247277,
-  "trades": 821201,
-  "quotes": 569502,
-  "depth": 2344904,
-  "events": 2616
+  "l1": 1250698,
+  "trades": 821962,
+  "quotes": 570083,
+  "depth": 2346839,
+  "events": 2624
  },
  "errors": [
-  {
-   "t": 1798062351,
-   "code": 101,
-   "symbol": "TOMZ",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798063251,
    "code": 101,
@@ -565,6 +559,12 @@
   },
   {
    "t": 1798071356,
+   "code": 101,
+   "symbol": "TOMZ",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798072256,
    "code": 101,
    "symbol": "TOMZ",
    "msg": "Max number of tickers has been reached"
