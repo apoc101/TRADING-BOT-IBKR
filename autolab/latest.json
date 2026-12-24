@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 189,
   "external_variants": 1955,
-  "loop_ideas": 421,
-  "loop_variants": 3089
+  "loop_ideas": 425,
+  "loop_variants": 3107
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,99 +21,35 @@
  },
  "round": [
   {
-   "family": "opportunistic_insider_buy_long",
+   "family": "atypical_firm_short",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 2172,
-   "oos_net": 0.005635637180265795,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "opportunistic_insider_buy_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 2006,
-   "oos_net": 0.004157838596745539,
+   "oos_trades": 694,
+   "oos_net": -0.02609444906038277,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "insider_cluster_allyears_long",
+   "family": "atypical_firm_short",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 1056,
+   "oos_net": -0.004187514727072001,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "typical_firm_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 608,
-   "oos_net": 0.005265993494886502,
-   "failed_at": "not steady across years"
+   "oos_trades": 501,
+   "oos_net": 0.009847136003400793,
+   "failed_at": "does not beat random stocks"
   },
   {
-   "family": "insider_cluster_allyears_long",
+   "family": "typical_firm_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 622,
-   "oos_net": -0.0015787250518784835,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "insider_crowded_allyears_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 555,
-   "oos_net": 0.0001228629852925044,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "insider_crowded_allyears_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 362,
-   "oos_net": -0.00852772662180972,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "insider_big_bite_allyears_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 181,
-   "oos_net": 0.003323230207650767,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "insider_big_bite_allyears_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 563,
-   "oos_net": -0.0049233095613958125,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "insider_after_offering_allyears_long",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 181,
-   "oos_net": 0.019495175560992506,
-   "failed_at": "too few out-of-sample trades"
-  },
-  {
-   "family": "insider_after_offering_allyears_long",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 183,
-   "oos_net": 2.3684566846053232e-05,
-   "failed_at": "pass mark (+0.5%/trade net)"
-  },
-  {
-   "family": "insider_sell_cluster_allyears_short",
-   "tier": "main",
-   "verdict": "FAIL",
-   "oos_trades": 652,
-   "oos_net": 0.014226133926537318,
-   "failed_at": "not steady across years"
-  },
-  {
-   "family": "insider_sell_cluster_allyears_short",
-   "tier": "small",
-   "verdict": "FAIL",
-   "oos_trades": 290,
-   "oos_net": -0.007195795533074908,
+   "oos_trades": 509,
+   "oos_net": 0.003940186746654493,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],
