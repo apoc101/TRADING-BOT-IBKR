@@ -1,11 +1,11 @@
 {
- "time": "2026-12-24T10:30:03.879524+00:00",
+ "time": "2026-12-24T10:40:06.624888+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 64,
+ "streaming": 60,
  "hot": [
   "EHGO",
   "RGP",
@@ -23,14 +23,14 @@
   "INTC",
   "HOOD",
   "AVGO",
-  "AMZN",
   "PLTR",
-  "CRCL",
+  "AMZN",
   "MSFT",
-  "META",
   "COIN",
-  "AAPL",
+  "META",
   "CRWV",
+  "CRCL",
+  "AAPL",
   "ELF"
  ],
  "liquid_universe": 841,
@@ -47,10 +47,11 @@
  "line_refused": [
   "CRWV",
   "CYCU",
+  "ELF",
   "TVGN"
  ],
- "line_cap": 64,
- "l1_rows_per_min": 534.3,
+ "line_cap": 60,
+ "l1_rows_per_min": 709.9,
  "watching": {
   "AAPL": [
    "news insider sell #60392",
@@ -120,15 +121,9 @@
   "BFAM": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "BHF": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "BIDU": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "BVC": [
    "news mover 10% #59049",
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "CIFR": [
    "news insider sell #60419",
@@ -177,7 +172,7 @@
   ],
   "HTCR": [
    "news mover 100% #58896",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "HUBG": [
    "switcher new_low_capitulation_long buy"
@@ -204,15 +199,8 @@
   "IWM": [
    "core"
   ],
-  "JDZG": [
-   "news mover 25% #58900",
-   "scanner TOP_PERC_GAIN #9"
-  ],
   "KLAR": [
    "news news #60768",
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "LEU": [
    "switcher tax_loss_rebound_long buy"
   ],
   "LULU": [
@@ -256,7 +244,7 @@
   ],
   "RLMD": [
    "news clinical-trial #59996",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "SPCX": [
    "news news #59587",
@@ -282,11 +270,11 @@
   "USAR": [
    "news mover 10% #59065",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "WYFI": [
    "news 13D stake #59634",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "XPEV": [
    "news insider sell #59262",
@@ -330,7 +318,7 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 89,
+  "minutes": 99,
   "missing": 0,
   "gaps": []
  },
@@ -349,25 +337,13 @@
   ]
  },
  "rows": {
-  "l1": 71336,
-  "trades": 55179,
-  "quotes": 21912,
-  "depth": 96581,
-  "events": 250
+  "l1": 78081,
+  "trades": 59317,
+  "quotes": 24830,
+  "depth": 110128,
+  "events": 262
  },
  "errors": [
-  {
-   "t": 1798103720,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798103745,
-   "code": 2152,
-   "symbol": "EHGO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IB"
-  },
   {
    "t": 1798104619,
    "code": 101,
@@ -414,6 +390,18 @@
    "t": 1798107320,
    "code": 101,
    "symbol": "CRWV",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798108219,
+   "code": 101,
+   "symbol": "CRWV",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798108219,
+   "code": 101,
+   "symbol": "ELF",
    "msg": "Max number of tickers has been reached"
   }
  ]
