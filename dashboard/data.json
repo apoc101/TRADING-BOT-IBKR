@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T19:02:20.002688+00:00",
+ "generated_at": "2026-12-24T19:17:14.841431+00:00",
  "log_day": "2026-12-24",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51651195130,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-24T19:16:35Z",
+    "updated_at": "2026-12-24T19:16:44Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51651195130"
+   },
+   {
     "id": 51648938451,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-24T19:01:34Z",
-    "updated_at": "2026-12-24T19:01:47Z",
+    "updated_at": "2026-12-24T19:02:27Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51648938451"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-24T14:31:35Z",
     "updated_at": "2026-12-24T14:33:37Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51605296158"
-   },
-   {
-    "id": 51602767743,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-24T14:16:35Z",
-    "updated_at": "2026-12-24T14:17:17Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51602767743"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -25001,7 +25001,7 @@
     "sessions_left": 37,
     "now": 133.06,
     "now_pct": 2.02,
-    "n": 4,
+    "n": 5,
     "nl": "sec-8k, 8-K 5.07, news"
    },
    {
@@ -25983,7 +25983,9 @@
     "stage": "signal",
     "rank": null,
     "now": 135.415,
-    "move_pct": -1.49
+    "move_pct": -1.49,
+    "n": 1,
+    "nl": "news"
    },
    {
     "symbol": "BABA",
@@ -26263,7 +26265,7 @@
     "rank": null,
     "now": 6.81,
     "move_pct": -1.3,
-    "n": 4,
+    "n": 3,
     "nl": "news, insider sell"
    },
    {
@@ -26280,7 +26282,7 @@
     "rank": null,
     "now": 100.74,
     "move_pct": 2.56,
-    "n": 11,
+    "n": 10,
     "nl": "news"
    },
    {
@@ -26383,7 +26385,7 @@
     "rank": null,
     "now": 17.695,
     "move_pct": 2.58,
-    "n": 11,
+    "n": 10,
     "nl": "news, insider sell, legal"
    },
    {
@@ -26662,7 +26664,7 @@
     "rank": null,
     "now": 13.26,
     "move_pct": -0.82,
-    "n": 7,
+    "n": 6,
     "nl": "news, expansion, fda, legal"
    },
    {
@@ -26926,9 +26928,7 @@
     "stage": "signal",
     "rank": null,
     "now": 43.4,
-    "move_pct": 0.16,
-    "n": 1,
-    "nl": "news"
+    "move_pct": 0.16
    },
    {
     "symbol": "LULU",
@@ -27125,7 +27125,7 @@
     "rank": null,
     "now": 28.25,
     "move_pct": 1.84,
-    "n": 1,
+    "n": 2,
     "nl": "news"
    },
    {
@@ -27611,7 +27611,7 @@
     "rank": null,
     "now": 6.25,
     "move_pct": 7.39,
-    "n": 4,
+    "n": 5,
     "nl": "news, mover 10%, mover 25%"
    },
    {
@@ -27784,7 +27784,7 @@
    "today_gbp": 0.69,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-24T14:02:19.334227-05:00"
+   "at": "2026-12-24T14:17:14.275426-05:00"
   },
   "account10_live": {
    "value_gbp": 1911.04,
@@ -27792,7 +27792,7 @@
    "today_gbp": -15.93,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-24T14:02:19.334227-05:00"
+   "at": "2026-12-24T14:17:14.275426-05:00"
   },
   "news_feeds": [
    {
@@ -33926,15 +33926,15 @@
    "halt_reopen": 6,
    "offering": 2,
    "news_gap_up": 2,
-   "news_gap_down": 1,
+   "news_gap_down": 2,
    "no_news_gap_up": 2,
-   "no_news_gap_down": 8,
+   "no_news_gap_down": 7,
    "news_mover_up": 14,
    "news_mover_down": 2,
    "no_news_mover_up": 45,
    "no_news_mover_down": 6,
-   "news_no_move": 11,
-   "quiet": 28
+   "news_no_move": 12,
+   "quiet": 27
   },
   "held_in_play": [
    {
@@ -33998,6 +33998,15 @@
     "event": "news_no_move",
     "catalyst": "insider/stake",
     "move": "",
+    "tape": ""
+   },
+   {
+    "sym": "CSCO",
+    "source": "forward_book",
+    "strategy": "first_new_high_long",
+    "event": "news_no_move",
+    "catalyst": "contract/deal",
+    "move": "up 0-5%",
     "tape": ""
    },
    {
@@ -34086,7 +34095,7 @@
      {
       "cap": "situation",
       "group": "news_no_move (long)",
-      "pct": 45.0,
+      "pct": 50.0,
       "limit": 30
      }
     ]
@@ -34109,7 +34118,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-24T19:02:12.516097+00:00",
+  "fetched_at": "2026-12-24T19:17:08.772612+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -34123,22 +34132,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -35363,6 +35372,443 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "SNEX",
+    "label": "news",
+    "title": "StoneX Analyst Forecasts Strong Christmas Weekend Box Office Performance",
+    "url": "https://www.moomoo.com/hant/news/post/1008527628/global-equities-roundup-market-talk",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 4525867444,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "F",
+    "label": "news",
+    "title": "Ford Motor Warns Owners of Exhaust Fume Risks, Reverses Earlier Guidance",
+    "url": "https://www.marketscreener.com/news/ford-motor-warns-owners-of-exhaust-fume-risks-reverses-earlier-guidance-ce7959dbdb8af52c",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 46361254780,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "APO",
+    "label": "news",
+    "title": "Apollo Global Management in Talks to Sell $300 Million in Soccer Transfer Debt to Pimco",
+    "url": "https://www.marketscreener.com/news/apollo-in-talks-to-sell-300-million-in-soccer-transfer-debt-to-pimco-ce7959dbdb8dff20",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 66919629071,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "CHTR",
+    "label": "news",
+    "title": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal",
+    "url": "https://www.marketscreener.com/news/charter-communications-seeks-court-ruling-to-end-lakers-broadcasting-deal-wsj-reports-ce7959dbdb8bf326",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 20507907498,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "CG",
+    "label": "news",
+    "title": "Carlyle-Backed Quest Global Files for IPO in India",
+    "url": "https://www.marketscreener.com/news/carlyle-backed-quest-global-files-for-up-to-1-16-billion-ipo-in-india-ce7959dbdb8bf22d",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 12914348936,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "INTA",
+    "label": "news",
+    "title": "Citi Raises Price Target for Intapp, Inc. to $47.00",
+    "url": "https://www.moomoo.com/hans/news/post/1008519774/citi-maintains-intapp-intaus-with-hold-rating-raises-target-price",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3099015172,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "AVGO",
+    "label": "news",
+    "title": "JPMorgan Designates Broadcom as a Top Semiconductor Pick for 2027",
+    "url": "https://www.barchart.com/story/news/9430647/jpmorgan-says-broadcom-is-a-top-semiconductor-pick-for-2027-what-this-means-for-avgo-stock",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1911916129494,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "USAR",
+    "label": "news",
+    "title": "USA Rare Earth Shares Decline Following U.S.-China Trade Truce Extension",
+    "url": "https://www.barchart.com/story/news/9425417/u-s-stock-futures-gain-on-u-s-china-trade-truce-extension",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1863894191,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "KBH",
+    "label": "news",
+    "title": "Wall Street Analysts Update Ratings and Price Targets for KB Home",
+    "url": "https://www.moomoo.com/news/post/1008515107/a-quick-look-at-today-s-ratings-for-kb-home",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 2416534011,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "GM",
+    "label": "news",
+    "title": "General Motors Provides 2027 Financial Outlook",
+    "url": "https://www.barchart.com/story/news/9428957/general-motors-outperformed-auto-stocks-this-year-what-gm-investors-can-expect-in-2027",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 76434013218,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "PEGA",
+    "label": "news",
+    "title": "Citi Maintains Buy Rating on Pegasystems Inc., Lowers Price Target to $40",
+    "url": "https://www.moomoo.com/hans/news/post/1008516933/citi-maintains-pegasystems-pegaus-with-buy-rating-cuts-target-price",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 4451648424,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "CZR",
+    "label": "news",
+    "title": "Jury Awards $16.6 Million in Lawsuit Against Caesars Entertainment Property",
+    "url": "https://www.prnewswire.com/news-releases/health-latest-news/health-care-hospitals-list/",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 6014347757,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "AVAV",
+    "label": "news",
+    "title": "J.P. Morgan Maintains Buy Rating and $185 Price Target for AeroVironment",
+    "url": "https://www.moomoo.com/hans/news/post/1008513591/jp-morgan-maintains-aerovironment-avavus-with-buy-rating-maintains-target",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 6985907707,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "EVR",
+    "label": "news",
+    "title": "Evercore Analyst Updates Rating and Price Target for KB Home",
+    "url": "https://www.moomoo.com/news/post/1008515107/a-quick-look-at-today-s-ratings-for-kb-home",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 10401803339,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "AVTR",
+    "label": "news",
+    "title": "Bernstein Report Identifies Potential Headwinds for Avantor in AI-Driven Life Sciences Market",
+    "url": "https://www.moomoo.com/hans/news/post/1008512578",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 9229126774,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "MS",
+    "label": "news",
+    "title": "Morgan Stanley Increases Stake in On the Beach Group",
+    "url": "https://www.investegate.co.uk/announcement/rns/on-the-beach-group--otb/holding-s-in-company/9944057",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 264451391519,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "MRNA",
+    "label": "news",
+    "title": "Moderna and Recordati Announce Positive Topline Results for mRNA-3927 in Propionic Acidemia",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427316/0/en/moderna-and-recordati-announce-positive-results-from-pivotal-study-of-mrna-3927-in-propionic-acidemia.html",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 102013040217,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "UNH",
+    "label": "news",
+    "title": "UnitedHealthcare and Jefferson Health Announce Long-Term Network Agreement",
+    "url": "https://www.quantisnow.com/insight/unitedhealthcare-and-jefferson-health-renew-relationship-with-multi-year-agreement-that-6840603",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 311170732348,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "NFLX",
+    "label": "news",
+    "title": "Chrome Horse Society Tequila Featured in Netflix's Emily in Paris Season 6",
+    "url": "https://www.morningstar.com/news/pr-newswire/20261224ne26607/chrome-horse-society-tequila-takes-center-stage-in-netflixs-emily-in-paris-season-6",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 248350590613,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "HIG",
+    "label": "news",
+    "title": "California Department of Insurance Demands Rate Justification from Hartford Accident and Indemnity Company",
+    "url": "https://insurancenewsnet.com/oarticle/commissioner-lara-demands-major-auto-insurers-justify-rates-as-california-fights-high-insurance-costs",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 33666009615,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "URI",
+    "label": "news",
+    "title": "United Rentals Adopts Volan Technology for Operational Intelligence",
+    "url": "https://www.einpresswire.com/article/964163797/amazon-ups-healthcare-and-united-rentals-select-volan-for-operational-intelligence-in-2026",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 68337338176,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "META",
+    "label": "news",
+    "title": "Court Documents Reveal Meta Internal Discussions on AI Traffic Impact",
+    "url": "https://www.techflowpost.com/en-US/newsletter/151122/meta-employees-discuss-ai-risk-of-diverting-publisher-traffic",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1866618487766,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:03:26.368Z",
+    "s": "CSCO",
+    "label": "news",
+    "title": "Etisalat UAE and Cisco Sign Five-Year Strategic Agreement to Advance Digital Infrastructure",
+    "url": "https://news.futunn.com/hk/post/1008215520/etisalat-s-telco-arm-cisco-to-advance-uae-s-digital",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 516833713182,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
    {
     "at": "2026-12-24T19:01:26.380Z",
     "s": "CRML",
@@ -37217,451 +37663,14 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-24T16:25:26.296Z",
-    "s": "WNW",
-    "label": "volatility pause",
-    "title": "WNW halted 11:22:37.496 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 11113038,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:23:26.349Z",
-    "s": "NUCL",
-    "label": "mover 50%",
-    "title": "NUCL up 51% at $3.6074, 29.7M shares: NUCL: gone from IBKR's shortable list",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 59664772,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:23:26.349Z",
-    "s": "WNW",
-    "label": "mover 100%",
-    "title": "WNW up 102% at $1.16, 15.6M shares: WNW resumes trading 11:05:44 ET after volatility trading pause halt",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 11113038,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:22:26.310Z",
-    "s": "BYND",
-    "label": "other news",
-    "title": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Beyond Meat, Inc. - BYND",
-    "url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-beyond-meat-inc---bynd-302974857.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 120599370,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:21:26.278Z",
-    "s": "INTJ",
-    "label": "volatility pause",
-    "title": "INTJ halted 11:20:27.630 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 4612494,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:18:26.390Z",
-    "s": "ALB",
-    "label": "other news",
-    "title": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Albemarle Corporation - ALB",
-    "url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-albemarle-corporation---alb-302974850.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 9695689194,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T16:17:26.354Z",
-    "s": "CLRB",
-    "label": "mover 100%",
-    "title": "CLRB up 100% at $1.1688, 10.0M shares: CLRB: gone from IBKR's shortable list",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 5857863,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:17:26.354Z",
-    "s": "RIBBU",
-    "label": "volatility pause",
-    "title": "RIBBU halted 11:14:57.970 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:15:26.350Z",
-    "s": "CAN",
-    "label": "mover 25%",
-    "title": "CAN up 26% at $1.82, 10743.1M shares: CAN filed 6-K",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 15577505755,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:13:26.311Z",
-    "s": "LBGJ",
-    "label": "mover 10%",
-    "title": "LBGJ up 22% at $5.05, 0.0M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 63379,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:13:26.311Z",
-    "s": "MRM",
-    "label": "mover 10%",
-    "title": "MRM up 23% at $0.3249, 7.9M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 2086115,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:13:26.311Z",
-    "s": "JUNS",
-    "label": "mover 10%",
-    "title": "JUNS up 25% at $3.67, 1.3M shares: JUNS up 39% in an hour on 3.2M shares (245% of shares out), after its 2026-12-23 news: JUNS 8-K Item 5.03: Amendments to Arti",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 3876452,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:13:26.311Z",
-    "s": "BBW",
-    "label": "legal",
-    "title": "BBW INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Build-A-Bear Workshop (BBW) Investors of Securities Class Action Lawsuit Deadline on January 19,",
-    "url": "https://www.newsfilecorp.com/release/329619/BBW-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-BuildABear-Workshop-BBW-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-19-2027",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 223109197,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:12:26.354Z",
-    "s": "F",
-    "label": "legal",
-    "title": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Ford Motor Company - F",
-    "url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-ford-motor-company---f-302974859.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 46361254780,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T16:09:26.488Z",
-    "s": "EVAX",
-    "label": "mover 25%",
-    "title": "EVAX up 25% at $2.288, 417.0M shares: Evaxion Enters New Research Collaboration with MSD",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 763129683,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:07:26.367Z",
-    "s": "MBIO",
-    "label": "mover 10%",
-    "title": "MBIO up 21% at $0.2088, 7.6M shares: MBIO 8-K Item 5.07: Submission of Matters to a Vote of Security Holders",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 1305978,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:06:26.327Z",
-    "s": "AUR",
-    "label": "other news",
-    "title": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Aurora Innovation, Inc. - AUR",
-    "url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-aurora-innovation-inc---aur-302974849.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 6990749585,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:04:26.343Z",
-    "s": "MRNA",
-    "label": "clinical-trial",
-    "title": "Moderna and Recordati Announce Positive Results from Pivotal Study of mRNA-3927 in Propionic Acidemia",
-    "url": "https://www.stocktitan.net/news/MRNA/moderna-and-recordati-announce-positive-results-from-pivotal-study-c5s6ohy4cbr5.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 102013040217,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "RGP",
-    "label": "mover 50%",
-    "title": "RGP up 52% at $3.0698, 34.7M shares: Resources Connection, Inc. Announces Agreement to Sell Countsy Business",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 70790656,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "COR",
-    "label": "news",
-    "title": "Argus Adjusts Price Target on Cencora to $410 From $380",
-    "url": "https://www.marketscreener.com/news/argus-adjusts-price-target-on-cencora-to-410-from-380-ce7959dbd880fe27",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 66511078893,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "ECO",
-    "label": "news",
-    "title": "Okeanis Eco Tankers Corp. Announces Financial Calendar for 2026 and 2027",
-    "url": "https://www.quantisnow.com/insight/okeanis-eco-tankers-corp-financial-calendar-6840117",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": true,
-    "cap": 2763107761,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "NDAQ",
-    "label": "news",
-    "title": "Nasdaq Issues Non-Compliance Notification to Maison Solutions Inc.",
-    "url": "https://www.quantisnow.com/insight/maison-solutions-inc-receives-additional-nasdaq-notification-regarding-delayed-filing-6840562",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 61295635848,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-24T16:03:26.336Z",
-    "s": "NVDA",
-    "label": "news",
-    "title": "NVIDIA Joins Frontier Model Forum",
-    "url": "https://www.marketscreener.com/news/nvidia-spacex-join-frontier-model-forum-as-trump-administration-seeks-stronger-ai-safety-work-ce7959dbdb89f72d",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 3306480000000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
    }
   ],
-  "signals_3d": 5724,
+  "signals_3d": 5666,
   "ours": [
    {
     "s": "NVDA",
     "n_24h": 7,
-    "n_7d": 35,
+    "n_7d": 34,
     "labels": [
      "news",
      "legal"
@@ -37688,6 +37697,22 @@
     "latest": "BofA Securities Initiates Coverage on CrowdStrike with Buy Rating",
     "latest_at": "2026-12-24T11:33:26.376Z",
     "latest_url": "https://www.moomoo.com/news/post/1008500749/bofa-securities-initiates-crowdstrike-crwdus-with-buy-rating-announces-target",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "AVGO",
+    "n_24h": 6,
+    "n_7d": 10,
+    "labels": [
+     "insider sell",
+     "news"
+    ],
+    "warnings": [],
+    "latest": "JPMorgan Designates Broadcom as a Top Semiconductor Pick for 2027",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.barchart.com/story/news/9430647/jpmorgan-says-broadcom-is-a-top-semiconductor-pick-for-2027-what-this-means-for-avgo-stock",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -37726,7 +37751,7 @@
    },
    {
     "s": "BLK",
-    "n_24h": 5,
+    "n_24h": 4,
     "n_7d": 19,
     "labels": [
      "news"
@@ -37735,22 +37760,6 @@
     "latest": "BlackRock, Inc. Files Voting Rights Notification for MTU Aero Engines AG",
     "latest_at": "2026-12-24T11:33:26.376Z",
     "latest_url": "https://www.finanzen.ch/nachrichten/aktien/eqs-pvr-mtu-aero-engines-ag-release-according-to-article-40-section-1-of-the-wphg-[the-german-securities-trading-act]-with-the-objective-of-europe-wide-distribution-1036852491",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "AVGO",
-    "n_24h": 5,
-    "n_7d": 9,
-    "labels": [
-     "insider sell",
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Broadcom Executives Report Insider Stock Sales",
-    "latest_at": "2026-12-24T11:33:26.376Z",
-    "latest_url": "https://www.moomoo.com/news/post/1008492075/broadcom-insider-sold-shares-worth-3635667-according-to-a-recent",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -37774,15 +37783,15 @@
    {
     "s": "META",
     "n_24h": 4,
-    "n_7d": 15,
+    "n_7d": 16,
     "labels": [
-     "news",
-     "insider sell"
+     "insider sell",
+     "news"
     ],
     "warnings": [],
-    "latest": "Meta Ordered to Halt Sales of Smart Glasses in Netherlands Over Privacy Concerns",
-    "latest_at": "2026-12-24T11:33:26.376Z",
-    "latest_url": "https://www.marketscreener.com/news/meta-ordered-to-halt-sales-of-smart-glasses-in-netherlands-over-privacy-concerns-ce7959dbd889fe22",
+    "latest": "Court Documents Reveal Meta Internal Discussions on AI Traffic Impact",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.techflowpost.com/en-US/newsletter/151122/meta-employees-discuss-ai-risk-of-diverting-publisher-traffic",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -37790,7 +37799,7 @@
    {
     "s": "CAT",
     "n_24h": 4,
-    "n_7d": 12,
+    "n_7d": 11,
     "labels": [
      "legal"
     ],
@@ -37805,7 +37814,7 @@
    {
     "s": "HOOD",
     "n_24h": 4,
-    "n_7d": 11,
+    "n_7d": 10,
     "labels": [
      "sec-8k",
      "8-K 5.02",
@@ -37815,21 +37824,6 @@
     "latest": "Robinhood Discloses Performance-Based Stock Incentive Package for CEO Vlad Tenev",
     "latest_at": "2026-12-24T14:33:26.370Z",
     "latest_url": "https://www.techflowpost.com/en-US/newsletter/151118/us-premarket-20261224-futures-rare-earth-crypto-christmas-eve",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "GS",
-    "n_24h": 3,
-    "n_7d": 21,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Goldman Sachs Adjusts Price Target on Axon Enterprise",
-    "latest_at": "2026-12-24T14:33:26.370Z",
-    "latest_url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-price-target-on-axon-enterprise-to-555-from-575-ce7959dbd981f123",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -37850,31 +37844,16 @@
     "confirmed": false
    },
    {
-    "s": "STT",
+    "s": "MS",
     "n_24h": 3,
-    "n_7d": 7,
+    "n_7d": 19,
     "labels": [
      "news"
     ],
     "warnings": [],
-    "latest": "State Street Investment Management Launches Four New Actively Managed ETFs",
-    "latest_at": "2026-12-23T23:03:26.357Z",
-    "latest_url": "https://investingnews.com/state-street-investment-management-expands-active-etf-lineup-with-two-buffer-etfs-and-two-premium-yield-etfs/",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "NDAQ",
-    "n_24h": 3,
-    "n_7d": 7,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Nasdaq Issues Non-Compliance Notification to Maison Solutions Inc.",
-    "latest_at": "2026-12-24T16:03:26.336Z",
-    "latest_url": "https://www.quantisnow.com/insight/maison-solutions-inc-receives-additional-nasdaq-notification-regarding-delayed-filing-6840562",
+    "latest": "Morgan Stanley Increases Stake in On the Beach Group",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.investegate.co.uk/announcement/rns/on-the-beach-group--otb/holding-s-in-company/9944057",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -37943,31 +37922,16 @@
     "confirmed": false
    },
    {
-    "s": "MS",
+    "s": "GS",
     "n_24h": 2,
-    "n_7d": 19,
+    "n_7d": 21,
     "labels": [
      "news"
     ],
     "warnings": [],
-    "latest": "Morgan Stanley Files Routine Dealing Disclosure for DCC Energy plc",
-    "latest_at": "2026-12-24T16:03:26.336Z",
-    "latest_url": "https://www.investegate.co.uk/announcement/rns/dcc-energy-plc--dcc/rule-38-5_a-dcc-energy-plc/9943128",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "AMZN",
-    "n_24h": 2,
-    "n_7d": 16,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Amazon Declines to Release Film About OpenAI Amid Growing Business Ties",
-    "latest_at": "2026-12-24T11:33:26.376Z",
-    "latest_url": "https://www.marketscreener.com/news/amazon-declines-to-release-45-million-film-about-openai-following-growing-business-ties-ce7959dbd981f325",
+    "latest": "Goldman Sachs Adjusts Price Target on Axon Enterprise",
+    "latest_at": "2026-12-24T14:33:26.370Z",
+    "latest_url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-price-target-on-axon-enterprise-to-555-from-575-ce7959dbd981f123",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -37983,6 +37947,21 @@
     "latest": "Pomerantz Law Firm Announces the Filing of a Class Action Against lululemon athletica inc. and Certain Officers - LULU",
     "latest_at": "2026-12-24T15:02:26.330Z",
     "latest_url": "https://www.prnewswire.com/news-releases/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-lululemon-athletica-inc-and-certain-officers--lulu-302974789.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "AMZN",
+    "n_24h": 2,
+    "n_7d": 15,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Amazon Declines to Release Film About OpenAI Amid Growing Business Ties",
+    "latest_at": "2026-12-24T11:33:26.376Z",
+    "latest_url": "https://www.marketscreener.com/news/amazon-declines-to-release-45-million-film-about-openai-following-growing-business-ties-ce7959dbd981f325",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38006,22 +37985,6 @@
     "confirmed": false
    },
    {
-    "s": "PANW",
-    "n_24h": 2,
-    "n_7d": 12,
-    "labels": [
-     "news",
-     "other news"
-    ],
-    "warnings": [],
-    "latest": "Governments Warn of AI-Driven Disruption - Code Blue Urges Organizations to Prepare for the First 72 Minutes",
-    "latest_at": "2026-12-24T13:40:26.355Z",
-    "latest_url": "https://www.stocktitan.net/news/PANW/governments-warn-of-ai-driven-disruption-code-blue-urges-ely7cvqcve5s.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "COST",
     "n_24h": 2,
     "n_7d": 12,
@@ -38033,6 +37996,21 @@
     "latest": "COST Executive Vice President Rubanenko Yoram sold 2,473 shares at about $1043.20",
     "latest_at": "2026-12-23T21:48:26.301Z",
     "latest_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000197/0000909832-26-000197-index.htm",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "UNH",
+    "n_24h": 2,
+    "n_7d": 9,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "UnitedHealthcare and Jefferson Health Announce Long-Term Network Agreement",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.quantisnow.com/insight/unitedhealthcare-and-jefferson-health-renew-relationship-with-multi-year-agreement-that-6840603",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38069,32 +38047,17 @@
     "confirmed": false
    },
    {
-    "s": "HPQ",
+    "s": "F",
     "n_24h": 2,
     "n_7d": 8,
     "labels": [
-     "other news",
+     "legal",
      "news"
     ],
     "warnings": [],
-    "latest": "Better Business Advice Highlights HP Advantage for Business in 2027 UK Small Business Laptop Review",
-    "latest_at": "2026-12-23T23:03:26.357Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/where-to-buy-laptops-for-small-businesses-in-the-uk-2027-hp-advantage-for-business-highlighted-for-pricing-and-support-by-better-business-advice-302974387.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "V",
-    "n_24h": 2,
-    "n_7d": 8,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Visa Releases Annual Holiday Retail Spend Monitor for Canada",
-    "latest_at": "2026-12-23T21:33:26.241Z",
-    "latest_url": "https://www.barchart.com/press-releases/9409745/canadian-holiday-spending-rises-3-5-as-online-shopping-surges-10-7",
+    "latest": "Ford Motor Warns Owners of Exhaust Fume Risks, Reverses Earlier Guidance",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.marketscreener.com/news/ford-motor-warns-owners-of-exhaust-fume-risks-reverses-earlier-guidance-ce7959dbdb8af52c",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38132,6 +38095,22 @@
     "confirmed": false
    },
    {
+    "s": "HPQ",
+    "n_24h": 2,
+    "n_7d": 7,
+    "labels": [
+     "other news",
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Better Business Advice Highlights HP Advantage for Business in 2027 UK Small Business Laptop Review",
+    "latest_at": "2026-12-23T23:03:26.357Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/where-to-buy-laptops-for-small-businesses-in-the-uk-2027-hp-advantage-for-business-highlighted-for-pricing-and-support-by-better-business-advice-302974387.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
     "s": "ANET",
     "n_24h": 2,
     "n_7d": 7,
@@ -38147,17 +38126,16 @@
     "confirmed": false
    },
    {
-    "s": "NOC",
+    "s": "NDAQ",
     "n_24h": 2,
-    "n_7d": 6,
+    "n_7d": 7,
     "labels": [
-     "DoD contract",
      "news"
     ],
     "warnings": [],
-    "latest": "Northrop Grumman's LID-1 Payload Selected for NASA Moon Base Mission",
-    "latest_at": "2026-12-24T14:33:26.370Z",
-    "latest_url": "https://www.newswire.ca/news-releases/nasa-awards-voyager-approx-160-million-moon-base-contract-nyse-content-update-832986363.html",
+    "latest": "Nasdaq Issues Non-Compliance Notification to Maison Solutions Inc.",
+    "latest_at": "2026-12-24T16:03:26.336Z",
+    "latest_url": "https://www.quantisnow.com/insight/maison-solutions-inc-receives-additional-nasdaq-notification-regarding-delayed-filing-6840562",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38179,16 +38157,33 @@
     "confirmed": false
    },
    {
-    "s": "AKAM",
+    "s": "MRNA",
     "n_24h": 2,
     "n_7d": 6,
     "labels": [
+     "clinical-trial",
      "news"
     ],
     "warnings": [],
-    "latest": "Akamai Investigating Unauthorized Access at Guardicore",
-    "latest_at": "2026-12-24T12:33:26.441Z",
-    "latest_url": "https://fmcybersecurity.com/fr/ressources/cyberattaques/amerique-du-nord/",
+    "latest": "Moderna and Recordati Announce Positive Topline Results for mRNA-3927 in Propionic Acidemia",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.globenewswire.com/news-release/2026/12/24/3427316/0/en/moderna-and-recordati-announce-positive-results-from-pivotal-study-of-mrna-3927-in-propionic-acidemia.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "NOC",
+    "n_24h": 2,
+    "n_7d": 5,
+    "labels": [
+     "DoD contract",
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Northrop Grumman's LID-1 Payload Selected for NASA Moon Base Mission",
+    "latest_at": "2026-12-24T14:33:26.370Z",
+    "latest_url": "https://www.newswire.ca/news-releases/nasa-awards-voyager-approx-160-million-moon-base-contract-nyse-content-update-832986363.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38273,21 +38268,6 @@
     "confirmed": false
    },
    {
-    "s": "ARES",
-    "n_24h": 2,
-    "n_7d": 4,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Ares Management to Acquire XPLR Infrastructure for $11 per Unit in Cash",
-    "latest_at": "2026-12-24T14:33:26.370Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "NEE",
     "n_24h": 2,
     "n_7d": 3,
@@ -38298,6 +38278,21 @@
     "latest": "Ares Management to Acquire XPLR Infrastructure in Partnership with NextEra Energy",
     "latest_at": "2026-12-24T14:33:26.370Z",
     "latest_url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "CHTR",
+    "n_24h": 2,
+    "n_7d": 3,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Charter Communications Seeks Court Ruling to End Lakers Broadcasting Deal",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.marketscreener.com/news/charter-communications-seeks-court-ruling-to-end-lakers-broadcasting-deal-wsj-reports-ce7959dbdb8bf326",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38350,21 +38345,6 @@
     "confirmed": false
    },
    {
-    "s": "TXN",
-    "n_24h": 2,
-    "n_7d": 2,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "JPMorgan Names Texas Instruments a Top Semiconductor Stock for 2027",
-    "latest_at": "2026-12-24T13:03:26.354Z",
-    "latest_url": "https://www.barchart.com/story/news/9426286/jpmorgan-names-texas-instruments-a-top-semiconductor-stock-for-2027",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "NOW",
     "n_24h": 1,
     "n_7d": 23,
@@ -38410,36 +38390,6 @@
     "confirmed": false
    },
    {
-    "s": "LMT",
-    "n_24h": 1,
-    "n_7d": 15,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "German State in Talks With Lockheed Martin and Rafael on Defense Investments",
-    "latest_at": "2026-12-24T03:03:26.414Z",
-    "latest_url": "https://www.marketscreener.com/news/german-state-in-talks-with-lockheed-martin-rafael-on-investments-ce7959dad088f620",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "VST",
-    "n_24h": 1,
-    "n_7d": 14,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "KeyBanc Downgrades Vistra Corp. to Hold",
-    "latest_at": "2026-12-23T19:03:26.260Z",
-    "latest_url": "https://www.moomoo.com/news/post/1008386337/keybanc-downgrades-vistra-energy-vstus-to-hold-rating",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "CCL",
     "n_24h": 1,
     "n_7d": 14,
@@ -38450,21 +38400,6 @@
     "latest": "TD Cowen Adjusts Price Target on Carnival to $38 From $35",
     "latest_at": "2026-12-24T12:33:26.441Z",
     "latest_url": "https://www.marketscreener.com/news/td-cowen-adjusts-price-target-on-carnival-to-38-from-35-ce7959dbd981f125",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "AAPL",
-    "n_24h": 1,
-    "n_7d": 13,
-    "labels": [
-     "insider sell"
-    ],
-    "warnings": [],
-    "latest": "AAPL SVP, GC and Government Affairs Newstead Jennifer sold 2,480 shares at about $345.04",
-    "latest_at": "2026-12-23T23:32:26.313Z",
-    "latest_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/0001140361-26-049485-index.htm",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38485,61 +38420,46 @@
     "confirmed": false
    },
    {
-    "s": "MSFT",
+    "s": "LMT",
     "n_24h": 1,
-    "n_7d": 11,
+    "n_7d": 13,
     "labels": [
      "news"
     ],
     "warnings": [],
-    "latest": "UK CMA Continues Investigation into Microsoft's Business Software Ecosystem",
-    "latest_at": "2026-12-23T20:03:26.383Z",
-    "latest_url": "https://www.globenewswire.com/news-release/2026/12/23/3427018/28124/en/cma-s-microsoft-business-software-ecosystem-strategic-market-status-decision-cloud-licensing-requires-separate-consultation-2027-ai-security-and-enterprise-software-outlook.html",
+    "latest": "German State in Talks With Lockheed Martin and Rafael on Defense Investments",
+    "latest_at": "2026-12-24T03:03:26.414Z",
+    "latest_url": "https://www.marketscreener.com/news/german-state-in-talks-with-lockheed-martin-rafael-on-investments-ce7959dad088f620",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
    },
    {
-    "s": "COIN",
+    "s": "PANW",
     "n_24h": 1,
-    "n_7d": 11,
+    "n_7d": 12,
     "labels": [
-     "news"
+     "other news"
     ],
     "warnings": [],
-    "latest": "Coinbase Adds Dawn (DAWN) to Its Listing Roadmap",
-    "latest_at": "2026-12-23T19:03:26.260Z",
-    "latest_url": "https://www.moomoo.com/news/flash/1008416951/coinbase-adds-dawn-to-its-listing-roadmap",
+    "latest": "Governments Warn of AI-Driven Disruption - Code Blue Urges Organizations to Prepare for the First 72 Minutes",
+    "latest_at": "2026-12-24T13:40:26.355Z",
+    "latest_url": "https://www.stocktitan.net/news/PANW/governments-warn-of-ai-driven-disruption-code-blue-urges-ely7cvqcve5s.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
    },
    {
-    "s": "COF",
+    "s": "AAPL",
     "n_24h": 1,
-    "n_7d": 10,
+    "n_7d": 12,
     "labels": [
-     "news"
+     "insider sell"
     ],
     "warnings": [],
-    "latest": "Law Firms Investigate Proposed Acquisition of Cars.com by Capital One Financial Corporation",
-    "latest_at": "2026-12-23T19:03:26.260Z",
-    "latest_url": "https://www.globenewswire.com/news-release/2026/12/23/3426909/0/en/halper-sadeh-llc-is-investigating-whether-sif-lind-cars-lite-are-obtaining-fair-deals-for-their-shareholders.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "CVS",
-    "n_24h": 1,
-    "n_7d": 10,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "CVS Health Reports Significant Operational Efficiency Gains from AI Integration",
-    "latest_at": "2026-12-23T19:03:26.260Z",
-    "latest_url": "https://www.pymnts.com/news/artificial-intelligence/2026/cvs-gives-pharmacists-1-million-hours-back-with-ai/",
+    "latest": "AAPL SVP, GC and Government Affairs Newstead Jennifer sold 2,480 shares at about $345.04",
+    "latest_at": "2026-12-23T23:32:26.313Z",
+    "latest_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/0001140361-26-049485-index.htm",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38560,16 +38480,93 @@
     "confirmed": false
    },
    {
-    "s": "JNJ",
+    "s": "MSFT",
     "n_24h": 1,
     "n_7d": 10,
     "labels": [
      "news"
     ],
     "warnings": [],
-    "latest": "Johnson & Johnson Volunteers Pack Hygiene Kits for Humanitarian Aid",
-    "latest_at": "2026-12-23T19:03:26.260Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/human-development-fund-and-johnson--johnson-volunteers-pack-hygiene-kits-for-hargeisa-302974486.html",
+    "latest": "UK CMA Continues Investigation into Microsoft's Business Software Ecosystem",
+    "latest_at": "2026-12-23T20:03:26.383Z",
+    "latest_url": "https://www.globenewswire.com/news-release/2026/12/23/3427018/28124/en/cma-s-microsoft-business-software-ecosystem-strategic-market-status-decision-cloud-licensing-requires-separate-consultation-2027-ai-security-and-enterprise-software-outlook.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "QCOM",
+    "n_24h": 1,
+    "n_7d": 9,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Qualcomm and Skyted to Demonstrate Silent Call Technology at CES 2027",
+    "latest_at": "2026-12-24T00:03:26.334Z",
+    "latest_url": "https://www.prlog.org/13191837-qualcomm-and-skyted-present-silent-call-tech-at-ces27.html",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "C",
+    "n_24h": 1,
+    "n_7d": 9,
+    "labels": [
+     "news"
+    ],
+    "warnings": [
+     "offering"
+    ],
+    "latest": "Citigroup Adjusts Price Target on State Street",
+    "latest_at": "2026-12-24T00:03:26.334Z",
+    "latest_url": "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-state-street-to-192-from-190-ce7959dadc80f520",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "APO",
+    "n_24h": 1,
+    "n_7d": 9,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Apollo Global Management in Talks to Sell $300 Million in Soccer Transfer Debt to Pimco",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.marketscreener.com/news/apollo-in-talks-to-sell-300-million-in-soccer-transfer-debt-to-pimco-ce7959dbdb8dff20",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "FANG",
+    "n_24h": 1,
+    "n_7d": 9,
+    "labels": [
+     "13D stake"
+    ],
+    "warnings": [],
+    "latest": "FANG filed SCHEDULE 13D/A (Greth Lyndal)",
+    "latest_at": "2026-12-23T21:16:26.389Z",
+    "latest_url": "https://www.sec.gov/Archives/edgar/data/1539838/000114036126049449/0001140361-26-049449-index.htm",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "V",
+    "n_24h": 1,
+    "n_7d": 8,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Visa Releases Annual Holiday Retail Spend Monitor for Canada",
+    "latest_at": "2026-12-23T21:33:26.241Z",
+    "latest_url": "https://www.barchart.com/press-releases/9409745/canadian-holiday-spending-rises-3-5-as-online-shopping-surges-10-7",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38577,7 +38574,7 @@
    {
     "s": "KKR",
     "n_24h": 1,
-    "n_7d": 9,
+    "n_7d": 8,
     "labels": [
      "news"
     ],
@@ -38585,6 +38582,21 @@
     "latest": "KKR and Diamondback Energy Acquire Water-Management Company Deep Blue",
     "latest_at": "2026-12-24T13:03:26.354Z",
     "latest_url": "https://www.moomoo.com/hans/news/post/1008511681/dow-jones-top-energy-headlines-at-7-am-et-oil",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "GM",
+    "n_24h": 1,
+    "n_7d": 8,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "General Motors Provides 2027 Financial Outlook",
+    "latest_at": "2026-12-24T19:03:26.368Z",
+    "latest_url": "https://www.barchart.com/story/news/9428957/general-motors-outperformed-auto-stocks-this-year-what-gm-investors-can-expect-in-2027",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
