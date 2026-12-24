@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T19:17:14.841431+00:00",
+ "generated_at": "2026-12-24T19:28:34.625415+00:00",
  "log_day": "2026-12-24",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51652876535,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2026-12-24T19:28:00Z",
+    "updated_at": "2026-12-24T19:28:09Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51652876535"
+   },
+   {
     "id": 51651195130,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-24T19:16:35Z",
-    "updated_at": "2026-12-24T19:16:44Z",
+    "updated_at": "2026-12-24T19:17:21Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51651195130"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-24T14:46:34Z",
     "updated_at": "2026-12-24T14:48:50Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51607807626"
-   },
-   {
-    "id": 51605296158,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-24T14:31:35Z",
-    "updated_at": "2026-12-24T14:33:37Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51605296158"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -27784,7 +27784,7 @@
    "today_gbp": 0.69,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-24T14:17:14.275426-05:00"
+   "at": "2026-12-24T14:28:34.105480-05:00"
   },
   "account10_live": {
    "value_gbp": 1911.04,
@@ -27792,7 +27792,7 @@
    "today_gbp": -15.93,
    "positions": 10,
    "priced": 10,
-   "at": "2026-12-24T14:17:14.275426-05:00"
+   "at": "2026-12-24T14:28:34.105480-05:00"
   },
   "news_feeds": [
    {
@@ -34118,7 +34118,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-24T19:17:08.772612+00:00",
+  "fetched_at": "2026-12-24T19:28:28.645080+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -34132,22 +34132,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -35372,6 +35372,120 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-24T19:27:26.333Z",
+    "s": "GOOGN",
+    "label": "legal",
+    "title": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action - GOOGL, GOOG, GOOGM, GOOGN",
+    "url": "https://www.newsfilecorp.com/release/330227/ROSEN-SKILLED-INVESTOR-COUNSEL-Encourages-Alphabet-Inc.-Investors-to-Secure-Counsel-in-Securities-Class-Action-GOOGL-GOOG-GOOGM-GOOGN",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:27:26.333Z",
+    "s": "GOOGM",
+    "label": "legal",
+    "title": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action - GOOGL, GOOG, GOOGM, GOOGN",
+    "url": "https://www.newsfilecorp.com/release/330227/ROSEN-SKILLED-INVESTOR-COUNSEL-Encourages-Alphabet-Inc.-Investors-to-Secure-Counsel-in-Securities-Class-Action-GOOGL-GOOG-GOOGM-GOOGN",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:27:26.333Z",
+    "s": "GOOG",
+    "label": "legal",
+    "title": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action - GOOGL, GOOG, GOOGM, GOOGN",
+    "url": "https://www.newsfilecorp.com/release/330227/ROSEN-SKILLED-INVESTOR-COUNSEL-Encourages-Alphabet-Inc.-Investors-to-Secure-Counsel-in-Securities-Class-Action-GOOGL-GOOG-GOOGM-GOOGN",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3509937000000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:27:26.333Z",
+    "s": "GOOGL",
+    "label": "legal",
+    "title": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action - GOOGL, GOOG, GOOGM, GOOGN",
+    "url": "https://www.newsfilecorp.com/release/330227/ROSEN-SKILLED-INVESTOR-COUNSEL-Encourages-Alphabet-Inc.-Investors-to-Secure-Counsel-in-Securities-Class-Action-GOOGL-GOOG-GOOGM-GOOGN",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3558129480000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-24T19:25:26.267Z",
+    "s": "SPRC",
+    "label": "delayed-reaction",
+    "title": "SPRC up 28% in an hour on 1.1M shares (300% of shares out), after its 2026-12-23 news: SciSparc Announces Plans to Launch Agentic AI-Powered Capital Markets Int",
+    "url": "https://www.quantisnow.com/insight/scisparc-to-launch-its-first-agentic-ai-powered-capital-markets-intelligence-6838094",
+    "source": "crawler",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 137042,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-24T19:24:26.335Z",
+    "s": "NDAQ",
+    "label": "expansion",
+    "title": "Nasdaq Announces Mid-Month Open Short Interest Positions in Nasdaq Stocks as of Settlement Date December 15, 2026",
+    "url": "https://www.stocktitan.net/news/NDAQ/nasdaq-announces-mid-month-open-short-interest-positions-in-nasdaq-07iahbpx6i9y.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 61295635848,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
    {
     "at": "2026-12-24T19:03:26.368Z",
     "s": "SNEX",
@@ -37547,125 +37661,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-24T16:27:26.252Z",
-    "s": "SCLX",
-    "label": "mover 10%",
-    "title": "SCLX up 23% at $0.7954, 8.5M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 5359083,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:27:26.252Z",
-    "s": "KXIN",
-    "label": "mover 25%",
-    "title": "KXIN up 27% at $5.8577, 23.4M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 108338044,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:27:26.252Z",
-    "s": "GOF",
-    "label": "offering",
-    "title": "GOF INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Guggenheim Strategic Opportunities Fund (GOF) Investors of Securities Class Action Lawsuit Deadl",
-    "url": "https://www.newsfilecorp.com/release/329622/GOF-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-Guggenheim-Strategic-Opportunities-Fund-GOF-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-25-2027",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": null,
-    "warn": [
-     "offering"
-    ],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:27:26.252Z",
-    "s": "YRD",
-    "label": "legal",
-    "title": "YRD INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Yiren Digital (YRD) Investors of Securities Class Action Lawsuit Deadline on December 28, 2026",
-    "url": "https://www.newsfilecorp.com/release/329635/YRD-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-Yiren-Digital-YRD-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-December-28-2026",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 55024460,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:25:26.296Z",
-    "s": "MWYN",
-    "label": "mover 25%",
-    "title": "MWYN up 29% at $0.9608, 24.2M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 14289451,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-24T16:25:26.296Z",
-    "s": "TEAD",
-    "label": "mover 50%",
-    "title": "TEAD up 56% at $0.1674, 98.8M shares: TEAD: gone from IBKR's shortable list",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 12887272,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 5666,
+  "signals_3d": 5664,
   "ours": [
    {
     "s": "NVDA",
@@ -37854,6 +37852,22 @@
     "latest": "Morgan Stanley Increases Stake in On the Beach Group",
     "latest_at": "2026-12-24T19:03:26.368Z",
     "latest_url": "https://www.investegate.co.uk/announcement/rns/on-the-beach-group--otb/holding-s-in-company/9944057",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "NDAQ",
+    "n_24h": 3,
+    "n_7d": 8,
+    "labels": [
+     "news",
+     "expansion"
+    ],
+    "warnings": [],
+    "latest": "Nasdaq Announces Mid-Month Open Short Interest Positions in Nasdaq Stocks as of Settlement Date December 15, 2026",
+    "latest_at": "2026-12-24T19:24:26.335Z",
+    "latest_url": "https://www.stocktitan.net/news/NDAQ/nasdaq-announces-mid-month-open-short-interest-positions-in-nasdaq-07iahbpx6i9y.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -38126,21 +38140,6 @@
     "confirmed": false
    },
    {
-    "s": "NDAQ",
-    "n_24h": 2,
-    "n_7d": 7,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Nasdaq Issues Non-Compliance Notification to Maison Solutions Inc.",
-    "latest_at": "2026-12-24T16:03:26.336Z",
-    "latest_url": "https://www.quantisnow.com/insight/maison-solutions-inc-receives-additional-nasdaq-notification-regarding-delayed-filing-6840562",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "CRM",
     "n_24h": 2,
     "n_7d": 6,
@@ -38362,14 +38361,14 @@
    {
     "s": "GOOG",
     "n_24h": 1,
-    "n_7d": 18,
+    "n_7d": 19,
     "labels": [
      "legal"
     ],
     "warnings": [],
-    "latest": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action - GOOGL, GOOG, GOOGM, GOOG",
-    "latest_at": "2026-12-23T19:21:26.359Z",
-    "latest_url": "https://www.newsfilecorp.com/release/330097/ROSEN-TOP-RANKED-GLOBAL-COUNSEL-Encourages-Alphabet-Inc.-Investors-to-Secure-Counsel-in-Securities-Class-Action-GOOGL-GOOG-GOOGM-GOOGN",
+    "latest": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action - GOOGL, GOOG, GOOGM, GOOGN",
+    "latest_at": "2026-12-24T19:27:26.333Z",
+    "latest_url": "https://www.newsfilecorp.com/release/330227/ROSEN-SKILLED-INVESTOR-COUNSEL-Encourages-Alphabet-Inc.-Investors-to-Secure-Counsel-in-Securities-Class-Action-GOOGL-GOOG-GOOGM-GOOGN",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
