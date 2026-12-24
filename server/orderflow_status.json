@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T20:21:24.268050+00:00",
+ "time": "2026-12-24T20:31:57.611207+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "SGLY",
   "CLRB",
+  "SGLY",
   "WNW"
  ],
  "selection": "2026-12-11.strata3",
@@ -26,21 +26,21 @@
   "CSCO",
   "NFLX",
   "HOOD",
-  "AKAM",
   "BA",
   "CAT",
   "CRCL",
   "CRM",
-  "AAPL"
+  "AAPL",
+  "CRWD"
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "SGLY": "flex",
   "CLRB": "catalyst",
+  "SGLY": "flex",
   "WNW": "nonews"
  },
  "no_data": [],
- "last_tick_age_s": 0,
+ "last_tick_age_s": 1,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -49,7 +49,7 @@
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 331.0,
+ "l1_rows_per_min": 309.1,
  "watching": {
   "AAPL": [
    "liquid scanner MOST_ACTIVE_USD"
@@ -61,10 +61,6 @@
   "AGLT": [
    "news 13D stake #60442",
    "scanner TOP_PERC_GAIN #23"
-  ],
-  "AKAM": [
-   "news news #61294",
-   "liquid news news"
   ],
   "ALB": [
    "news legal #61804",
@@ -125,6 +121,10 @@
    "news legal #62067",
    "switcher tax_loss_rebound_long buy",
    "liquid news legal"
+  ],
+  "CRWD": [
+   "news news #60933",
+   "liquid news news"
   ],
   "CRWV": [
    "news news #61296",
@@ -459,16 +459,16 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 680,
+  "minutes": 690,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "SGLY": [
+  "CLRB": [
    "NASDAQ",
    "IEX"
   ],
-  "CLRB": [
+  "SGLY": [
    "NASDAQ",
    "IEX"
   ],
@@ -478,26 +478,14 @@
   ]
  },
  "rows": {
-  "l1": 1697505,
-  "trades": 580721,
-  "quotes": 390054,
-  "depth": 1629872,
-  "events": 1500
+  "l1": 1701097,
+  "trades": 581542,
+  "quotes": 390611,
+  "depth": 1631823,
+  "events": 1511
  },
  "errors": [
   {
-   "t": 1798138856,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798138856,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
    "t": 1798139757,
    "code": 101,
    "symbol": "TVGN",
@@ -541,6 +529,18 @@
   },
   {
    "t": 1798143359,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798144260,
+   "code": 101,
+   "symbol": "TVGN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798144260,
    "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
