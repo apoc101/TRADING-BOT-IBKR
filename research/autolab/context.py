@@ -18,13 +18,13 @@ from __future__ import annotations
 import csv
 import io
 import json
-import subprocess
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+import datasrc
 from controls import HERE, LEDGER, _append
 from families import BY_NAME, FAMILIES
 
@@ -35,17 +35,15 @@ PAST = Path("/mnt/project-files/backtesting-data/")
 
 def _git(path):
     try:
-        return subprocess.run(["git", "-C", str(REPO), "show", f"origin/paper-log:{path}"],
-                              capture_output=True, text=True, timeout=60, check=True).stdout
+        raw = datasrc.show("paper-log", path, timeout=60)
+        return None if raw is None else raw.decode()
     except Exception:
         return None
 
 
 def _ls(path):
     try:
-        out = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", f"origin/paper-log:{path}"],
-                             capture_output=True, text=True, timeout=60, check=True).stdout
-        return out.split()
+        return datasrc.ls("paper-log", path)
     except Exception:
         return []
 
@@ -82,7 +80,7 @@ def market_state(mkt) -> dict:
 
 
 def paper_state() -> dict:
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "paper-log"], capture_output=True, timeout=120)
+    datasrc.fetch("paper-log", timeout=120, fresh=True)
     out = {}
     for name, path in (("reclaim", "trades.csv"), ("squeeze", "squeeze/trades.csv")):
         txt = _git(path)

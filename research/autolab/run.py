@@ -36,6 +36,9 @@ def main():
     ap.add_argument("--force-daily", action="store_true", help="re-run the once-per-panel-date jobs anyway")
     a = ap.parse_args()
     sys.stdout.reconfigure(line_buffering=True)   # progress survives a kill
+    if not (Path(__file__).parent / "ledger" / "ideas.jsonl").exists():   # fresh clone: the ledger and reports
+        import datasrc                                                    # live on the results branch, not in
+        datasrc.pull_results()                                            # the code repo (see datasrc.py)
     restore_ledger()
     today = dt.date.today().isoformat()
     tiers = a.tiers.split(",")

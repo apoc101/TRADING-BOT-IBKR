@@ -2337,18 +2337,16 @@ class FadeBook(Family):
 # ---------- 5 Dec evening: books and re-referees (audit recommendations James approved) ----------
 def _sec_dir():
     """SEC data from the pipeline thread's research-data branch (sec/*.csv.gz), extracted once into the cache."""
-    import subprocess
-    from pathlib import Path
     from data import CACHE
     d = CACHE / "sec"
     names = ("insider", "sec_8k", "shares", "tickers", "tickers_old")
     if not all((d / f"{n}.csv.gz").exists() for n in names):
         d.mkdir(parents=True, exist_ok=True)
-        repo = Path(__file__).resolve().parents[2]
-        subprocess.run(["git", "-C", str(repo), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=300)
+        import datasrc
         for n in names:
-            raw = subprocess.run(["git", "-C", str(repo), "show", f"origin/research-data:sec/{n}.csv.gz"],
-                                 capture_output=True, timeout=300, check=True).stdout
+            raw = datasrc.show("research-data", f"sec/{n}.csv.gz")
+            if raw is None:
+                raise FileNotFoundError(f"research-data:sec/{n}.csv.gz could not be read")
             (d / f"{n}.csv.gz").write_bytes(raw)
     return d
 
