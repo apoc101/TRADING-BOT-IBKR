@@ -1,5 +1,5 @@
 {
- "time": "2026-12-24T21:53:26.680133+00:00",
+ "time": "2026-12-24T22:03:30.089718+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -9,7 +9,7 @@
  "hot": [
   "CLRB",
   "SGLY",
-  "WNW"
+  "REBN"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -37,10 +37,10 @@
  "hot_slots": {
   "CLRB": "catalyst",
   "SGLY": "flex",
-  "WNW": "nonews"
+  "REBN": "nonews"
  },
  "no_data": [],
- "last_tick_age_s": 0,
+ "last_tick_age_s": 8,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -49,7 +49,7 @@
   "TVGN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 346.3,
+ "l1_rows_per_min": 2.0,
  "watching": {
   "AAPL": [
    "liquid scanner MOST_ACTIVE_USD"
@@ -453,11 +453,23 @@
    "on": true,
    "slot": "catalyst",
    "score": 63.74
+  },
+  {
+   "t": "2026-12-24T22:01:41+00:00",
+   "symbol": "WNW",
+   "on": false
+  },
+  {
+   "t": "2026-12-24T22:01:41+00:00",
+   "symbol": "REBN",
+   "on": true,
+   "slot": "nonews",
+   "score": 28.85
   }
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 772,
+  "minutes": 782,
   "missing": 0,
   "gaps": []
  },
@@ -470,28 +482,22 @@
    "NASDAQ",
    "IEX"
   ],
-  "WNW": [
+  "REBN": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1725248,
-  "trades": 587320,
-  "quotes": 394415,
-  "depth": 1646327,
-  "events": 1580
+  "l1": 1728602,
+  "trades": 588041,
+  "quotes": 394848,
+  "depth": 1648826,
+  "events": 1586
  },
  "errors": [
   {
    "t": 1798143359,
    "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798143359,
-   "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
   },
@@ -542,6 +548,12 @@
    "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798149702,
+   "code": 2152,
+   "symbol": "REBN",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
