@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "written_uk": "23 Dec 2026 22:50",
+ "written_uk": "24 Dec 2026 00:36",
  "scorecard": {
   "sleeves": {
    "reclaim70": {
@@ -487,7 +487,7 @@
   },
   "overseer": {
    "cleared": [],
-   "checks": 8,
+   "checks": 9,
    "clear": 7,
    "alerts": [
     "alert: Only 7 of 26 passes ran today (27%)"
@@ -4488,25 +4488,105 @@
    "historic_variants": 26694,
    "external_ideas": 189,
    "external_variants": 1955,
-   "loop_ideas": 409,
-   "loop_variants": 3029
+   "loop_ideas": 421,
+   "loop_variants": 3089
   },
   "last_round": [
    {
-    "family": "insider_sell_silence_long",
+    "family": "opportunistic_insider_buy_long",
     "tier": "main",
     "verdict": "FAIL",
-    "oos_trades": 4615,
-    "oos_net": 0.011356541531907993,
-    "failed_at": "does not beat random stocks of the same volatility and liquidity"
+    "oos_trades": 2172,
+    "oos_net": 0.005635637180265795,
+    "failed_at": "not steady across years"
    },
    {
-    "family": "insider_sell_silence_long",
+    "family": "opportunistic_insider_buy_long",
     "tier": "small",
     "verdict": "FAIL",
-    "oos_trades": 2158,
-    "oos_net": 0.006943999599117901,
-    "failed_at": "does not beat random stocks"
+    "oos_trades": 2006,
+    "oos_net": 0.004157838596745539,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "insider_cluster_allyears_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "oos_trades": 608,
+    "oos_net": 0.005265993494886502,
+    "failed_at": "not steady across years"
+   },
+   {
+    "family": "insider_cluster_allyears_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "oos_trades": 622,
+    "oos_net": -0.0015787250518784835,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "insider_crowded_allyears_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "oos_trades": 555,
+    "oos_net": 0.0001228629852925044,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "insider_crowded_allyears_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "oos_trades": 362,
+    "oos_net": -0.00852772662180972,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "insider_big_bite_allyears_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "oos_trades": 181,
+    "oos_net": 0.003323230207650767,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "insider_big_bite_allyears_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "oos_trades": 563,
+    "oos_net": -0.0049233095613958125,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "insider_after_offering_allyears_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "oos_trades": 181,
+    "oos_net": 0.019495175560992506,
+    "failed_at": "too few out-of-sample trades"
+   },
+   {
+    "family": "insider_after_offering_allyears_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "oos_trades": 183,
+    "oos_net": 2.3684566846053232e-05,
+    "failed_at": "pass mark (+0.5%/trade net)"
+   },
+   {
+    "family": "insider_sell_cluster_allyears_short",
+    "tier": "main",
+    "verdict": "FAIL",
+    "oos_trades": 652,
+    "oos_net": 0.014226133926537318,
+    "failed_at": "not steady across years"
+   },
+   {
+    "family": "insider_sell_cluster_allyears_short",
+    "tier": "small",
+    "verdict": "FAIL",
+    "oos_trades": 290,
+    "oos_net": -0.007195795533074908,
+    "failed_at": "pass mark (+0.5%/trade net)"
    }
   ],
   "proposals": [
@@ -5347,7 +5427,7 @@
     "tier": "main",
     "backtest_net_pct": 2.52,
     "closed_trades": 1,
-    "net_pct": 1.17,
+    "net_pct": 0.93,
     "signals_today": 0
    },
    {
@@ -5419,7 +5499,7 @@
     "tier": "small",
     "backtest_net_pct": 5.84,
     "closed_trades": 1,
-    "net_pct": -0.59,
+    "net_pct": -1.2,
     "signals_today": 0
    },
    {
@@ -5547,47 +5627,47 @@
     "tier": "small",
     "backtest_net_pct": 5.96,
     "closed_trades": 6,
-    "net_pct": 0.89,
+    "net_pct": -0.61,
     "signals_today": 0
    },
    {
     "idea": "strategy_switch_book",
     "tier": "main",
     "backtest_net_pct": 2.27,
-    "closed_trades": 19,
-    "net_pct": -5.66,
+    "closed_trades": 20,
+    "net_pct": -6.38,
     "signals_today": 0
    },
    {
     "idea": "strategy_switch_book",
     "tier": "small",
     "backtest_net_pct": 2.27,
-    "closed_trades": 19,
-    "net_pct": -5.66,
+    "closed_trades": 20,
+    "net_pct": -6.38,
     "signals_today": 0
    },
    {
     "idea": "strategy_switch_v12",
     "tier": "main",
     "backtest_net_pct": 2.34,
-    "closed_trades": 20,
-    "net_pct": -2.11,
+    "closed_trades": 21,
+    "net_pct": -3.56,
     "signals_today": 0
    },
    {
     "idea": "strategy_switch_v13",
     "tier": "main",
     "backtest_net_pct": 2.35,
-    "closed_trades": 17,
-    "net_pct": -4.0,
+    "closed_trades": 18,
+    "net_pct": -4.89,
     "signals_today": 0
    },
    {
     "idea": "strategy_switch_v13",
     "tier": "small",
     "backtest_net_pct": 2.35,
-    "closed_trades": 17,
-    "net_pct": -4.0,
+    "closed_trades": 18,
+    "net_pct": -4.89,
     "signals_today": 0
    },
    {
@@ -5595,7 +5675,7 @@
     "tier": "main",
     "backtest_net_pct": 2.28,
     "closed_trades": 16,
-    "net_pct": -6.6,
+    "net_pct": -8.0,
     "signals_today": 0
    },
    {
@@ -5603,23 +5683,23 @@
     "tier": "small",
     "backtest_net_pct": 2.28,
     "closed_trades": 16,
-    "net_pct": -6.6,
+    "net_pct": -8.0,
     "signals_today": 0
    },
    {
     "idea": "strategy_switch_v5",
     "tier": "main",
     "backtest_net_pct": 2.32,
-    "closed_trades": 19,
-    "net_pct": -4.88,
+    "closed_trades": 20,
+    "net_pct": -5.7,
     "signals_today": 0
    },
    {
     "idea": "strategy_switch_v7",
     "tier": "main",
     "backtest_net_pct": 2.39,
-    "closed_trades": 18,
-    "net_pct": -6.97,
+    "closed_trades": 19,
+    "net_pct": -7.41,
     "signals_today": 0
    }
   ]
@@ -6138,21 +6218,12 @@
    "no_news_share": 0.6354581673306773
   },
   "nightly": {
-   "date": "2026-12-22",
-   "new_signals": 35,
-   "closed_today": 122,
-   "open": 1300,
-   "near_miss_signals": [
-    {
-     "family": "crash_drift_short",
-     "tier": "small",
-     "sym": "CGEM",
-     "borrow": "easy_to_borrow",
-     "ibkr_fee_pct": 0.3815,
-     "ibkr_shares": 600000.0
-    }
-   ],
-   "live_closed_trades_total": 511,
+   "date": "2026-12-23",
+   "new_signals": 116,
+   "closed_today": 81,
+   "open": 1301,
+   "near_miss_signals": [],
+   "live_closed_trades_total": 592,
    "provisional": true,
    "signals_source": "shared"
   },
@@ -8255,8 +8326,8 @@
   "borrow_live_as_of": null,
   "history": {
    "trades_taken": 439,
-   "skipped_slots_full": 1603,
-   "skipped_stock_already_held": 6
+   "skipped_slots_full": 1605,
+   "skipped_stock_already_held": 5
   }
  },
  "news_tracker": {
@@ -8269,11 +8340,11 @@
     "events": 82641,
     "stocks": 6825,
     "since": "2026-04-29",
-    "n_gap": 60909,
+    "n_gap": 60908,
     "x_gap_mean": 0.028,
     "x_gap_median": -0.03,
     "gap_up_share": 0.488,
-    "n_day": 80934,
+    "n_day": 80933,
     "x_day_mean": -0.078,
     "x_day_median": -0.13,
     "day_up_share": 0.474,
@@ -8834,97 +8905,22 @@
   "sent_to_research": []
  },
  "research_signals": {
-  "signal_date": "2026-12-22",
+  "signal_date": "2026-12-23",
   "has_verdict": true,
   "counts": {
-   "new signal": 35,
-   "open": 4936,
-   "closed today": 271,
-   "closed": 4309
+   "new signal": 116,
+   "open": 4862,
+   "closed today": 197,
+   "closed": 4631
   },
   "new": [
    {
-    "family": "crash_drift_short",
-    "tier": "small",
-    "sym": "CGEM",
-    "side": -1,
-    "price": 7.47,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": true,
-    "params": {
-     "d": 0.15,
-     "hold": 5,
-     "stop": null
-    }
-   },
-   {
-    "family": "bear_market_leader_long",
-    "tier": "small",
-    "sym": "TAC",
-    "side": 1,
-    "price": 15.42,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "k": 20,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "bear_rally_fade_short",
-    "tier": "main",
-    "sym": "FLO",
-    "side": -1,
-    "price": 5.33,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "jump": 0.08,
-     "hold": 5,
-     "stop": null
-    }
-   },
-   {
-    "family": "bear_rally_fade_short",
-    "tier": "main",
-    "sym": "MP",
-    "side": -1,
-    "price": 40.830002,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "jump": 0.08,
-     "hold": 5,
-     "stop": null
-    }
-   },
-   {
     "family": "dividend_month_long",
-    "tier": "small",
-    "sym": "CSR",
+    "tier": "main",
+    "sym": "ABCB",
     "side": 1,
-    "price": 58.73,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "lead": 5,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "dividend_month_long",
-    "tier": "small",
-    "sym": "HTLD",
-    "side": 1,
-    "price": 9.72,
-    "signal_date": "2026-12-22",
+    "price": 68.980003,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
@@ -8936,10 +8932,10 @@
    {
     "family": "dividend_month_long",
     "tier": "main",
-    "sym": "NOG",
+    "sym": "ABM",
     "side": 1,
-    "price": 20.49,
-    "signal_date": "2026-12-22",
+    "price": 53.009998,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
@@ -8951,10 +8947,10 @@
    {
     "family": "dividend_month_long",
     "tier": "main",
-    "sym": "ROP",
+    "sym": "AHR",
     "side": 1,
-    "price": 452.820007,
-    "signal_date": "2026-12-22",
+    "price": 65.040001,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
@@ -8964,426 +8960,863 @@
     }
    },
    {
-    "family": "earnings_premium_long",
+    "family": "dividend_month_long",
     "tier": "main",
-    "sym": "AZZ",
+    "sym": "AKR",
     "side": 1,
-    "price": 126.129997,
-    "signal_date": "2026-12-22",
+    "price": 19.91,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "lead": 10,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "earnings_premium_long",
+    "family": "dividend_month_long",
     "tier": "main",
-    "sym": "BAC",
+    "sym": "ARE",
     "side": 1,
-    "price": 46.529999,
-    "signal_date": "2026-12-22",
+    "price": 39.400002,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "lead": 10,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "earnings_premium_long",
+    "family": "dividend_month_long",
     "tier": "main",
-    "sym": "BLK",
+    "sym": "AXS",
     "side": 1,
-    "price": 1118.569946,
-    "signal_date": "2026-12-22",
+    "price": 100.730003,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "lead": 10,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "earnings_premium_long",
+    "family": "dividend_month_long",
     "tier": "main",
-    "sym": "FAST",
+    "sym": "BANF",
     "side": 1,
-    "price": 51.220001,
-    "signal_date": "2026-12-22",
+    "price": 97.57,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "lead": 10,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "earnings_premium_long",
-    "tier": "main",
-    "sym": "MS",
-    "side": 1,
-    "price": 167.289993,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "lead": 10,
-     "hold": 10,
-     "stop": null
-    }
-   },
-   {
-    "family": "earnings_premium_long",
-    "tier": "main",
-    "sym": "PGR",
-    "side": 1,
-    "price": 227.429993,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "lead": 10,
-     "hold": 10,
-     "stop": null
-    }
-   },
-   {
-    "family": "earnings_premium_long",
-    "tier": "main",
-    "sym": "STT",
-    "side": 1,
-    "price": 156.330002,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "lead": 10,
-     "hold": 10,
-     "stop": null
-    }
-   },
-   {
-    "family": "earnings_premium_long",
-    "tier": "main",
-    "sym": "VSTM",
-    "side": 1,
-    "price": 8.18,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "lead": 10,
-     "hold": 10,
-     "stop": null
-    }
-   },
-   {
-    "family": "earnings_premium_long",
+    "family": "dividend_month_long",
     "tier": "small",
-    "sym": "WINA",
+    "sym": "BHE",
     "side": 1,
-    "price": 237.369995,
-    "signal_date": "2026-12-22",
+    "price": 60.299999,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "lead": 10,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "industry_relative_dip_long",
+    "family": "dividend_month_long",
     "tier": "main",
-    "sym": "CAMT",
+    "sym": "BNL",
     "side": 1,
-    "price": 80.415001,
-    "signal_date": "2026-12-22",
+    "price": 18.32,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "drop": 0.1,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "industry_relative_dip_long",
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "BXMT",
+    "side": 1,
+    "price": 10.68,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "BXP",
+    "side": 1,
+    "price": 63.240002,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "CDP",
+    "side": 1,
+    "price": 31.469999,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
     "tier": "small",
-    "sym": "DSP",
+    "sym": "CGBD",
     "side": 1,
-    "price": 10.05,
-    "signal_date": "2026-12-22",
+    "price": 10.96,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "drop": 0.15,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "industry_relative_dip_long",
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "CLDT",
+    "side": 1,
+    "price": 12.78,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
     "tier": "main",
-    "sym": "NVMI",
+    "sym": "COLD",
     "side": 1,
-    "price": 287.140015,
-    "signal_date": "2026-12-22",
+    "price": 15.8,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "drop": 0.1,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "industry_relative_dip_long",
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "CPB",
+    "side": 1,
+    "price": 20.07,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "CTRE",
+    "side": 1,
+    "price": 39.630001,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "DE",
+    "side": 1,
+    "price": 638.080017,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "DEI",
+    "side": 1,
+    "price": 9.88,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "DOX",
+    "side": 1,
+    "price": 46.619999,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "DRH",
+    "side": 1,
+    "price": 14.04,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "EGP",
+    "side": 1,
+    "price": 201.690002,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "EPRT",
+    "side": 1,
+    "price": 28.68,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "EQBK",
+    "side": 1,
+    "price": 41.52,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "ESS",
+    "side": 1,
+    "price": 278.26001,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "FBNC",
+    "side": 1,
+    "price": 54.450001,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "FBRT",
+    "side": 1,
+    "price": 6.49,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "FITB",
+    "side": 1,
+    "price": 46.880001,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "FR",
+    "side": 1,
+    "price": 57.16,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "FSV",
+    "side": 1,
+    "price": 153.389999,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "FVR",
+    "side": 1,
+    "price": 18.139999,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "HST",
+    "side": 1,
+    "price": 24.040001,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "IIPR",
+    "side": 1,
+    "price": 44.470001,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "ISTR",
+    "side": 1,
+    "price": 24.620001,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "ITW",
+    "side": 1,
+    "price": 278.790009,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "IVT",
+    "side": 1,
+    "price": 30.559999,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "KBDC",
+    "side": 1,
+    "price": 12.1,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "KRC",
+    "side": 1,
+    "price": 33.689999,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "LADR",
+    "side": 1,
+    "price": 9.23,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "LECO",
+    "side": 1,
+    "price": 261.899994,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "LII",
+    "side": 1,
+    "price": 352.25,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "LINE",
+    "side": 1,
+    "price": 30.969999,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "MDLZ",
+    "side": 1,
+    "price": 63.27,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "MPWR",
+    "side": 1,
+    "price": 1449.619995,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "NCDL",
+    "side": 1,
+    "price": 11.11,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "NFG",
+    "side": 1,
+    "price": 70.129997,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "sym": "NHC",
+    "side": 1,
+    "price": 184.440002,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "NHI",
+    "side": 1,
+    "price": 64.889999,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "NLY",
+    "side": 1,
+    "price": 17.99,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "NUE",
+    "side": 1,
+    "price": 274.079987,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "OFG",
+    "side": 1,
+    "price": 42.98,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "OR",
+    "side": 1,
+    "price": 34.52,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "PCG",
+    "side": 1,
+    "price": 14.79,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "PK",
+    "side": 1,
+    "price": 16.1,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "REXR",
+    "side": 1,
+    "price": 37.130001,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "RHP",
+    "side": 1,
+    "price": 129.339996,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "RITM",
+    "side": 1,
+    "price": 8.61,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
     "tier": "main",
     "sym": "RLJ",
     "side": 1,
-    "price": 11.84,
-    "signal_date": "2026-12-22",
+    "price": 11.68,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "drop": 0.1,
-     "hold": 10,
+     "lead": 5,
+     "hold": 20,
      "stop": null
     }
    },
    {
-    "family": "industry_relative_dip_long",
+    "family": "dividend_month_long",
+    "tier": "main",
+    "sym": "RRX",
+    "side": 1,
+    "price": 171.270004,
+    "signal_date": "2026-12-23",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "params": {
+     "lead": 5,
+     "hold": 20,
+     "stop": null
+    }
+   },
+   {
+    "family": "dividend_month_long",
     "tier": "small",
-    "sym": "YEXT",
+    "sym": "SAFE",
     "side": 1,
-    "price": 7.27,
-    "signal_date": "2026-12-22",
+    "price": 8.19,
+    "signal_date": "2026-12-23",
     "verdict": "FAIL",
     "near_miss": false,
     "params": {
-     "drop": 0.15,
-     "hold": 10,
-     "stop": null
-    }
-   },
-   {
-    "family": "leader_pullback_long",
-    "tier": "main",
-    "sym": "DXC",
-    "side": 1,
-    "price": 14.89,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "gain": 0.5,
-     "k": 3,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "new_low_capitulation_long",
-    "tier": "small",
-    "sym": "CGEM",
-    "side": 1,
-    "price": 7.47,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "d": 0.05,
-     "vr": 2,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "volume_quiet_long",
-    "tier": "small",
-    "sym": "INMD",
-    "side": 1,
-    "price": 12.11,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "vr": 3,
-     "absret": 0.01,
-     "hold": 20,
-     "stop": 0.1
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "sym": "ACI",
-    "side": 1,
-    "price": 10.96,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.3,
-     "quiet": 3,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "sym": "ALKT",
-    "side": 1,
-    "price": 12.07,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.3,
-     "quiet": 3,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "sym": "ANRO",
-    "side": 1,
-    "price": 33.439999,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.3,
-     "quiet": 3,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "sym": "ANT",
-    "side": 1,
-    "price": 137.850006,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.3,
-     "quiet": 3,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "sym": "BLDR",
-    "side": 1,
-    "price": 46.57,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.3,
-     "quiet": 3,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "sym": "CRC",
-    "side": 1,
-    "price": 40.950001,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.3,
-     "quiet": 3,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "small",
-    "sym": "JILL",
-    "side": 1,
-    "price": 11.58,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.6,
-     "quiet": 5,
-     "hold": 20,
-     "stop": 0.15
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "small",
-    "sym": "LOVE",
-    "side": 1,
-    "price": 5.87,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.6,
-     "quiet": 5,
-     "hold": 20,
-     "stop": 0.15
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "sym": "SANM",
-    "side": 1,
-    "price": 176.960007,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.3,
-     "quiet": 3,
-     "hold": 20,
-     "stop": null
-    }
-   },
-   {
-    "family": "washout_long",
-    "tier": "main",
-    "sym": "XRAY",
-    "side": 1,
-    "price": 7.64,
-    "signal_date": "2026-12-22",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "params": {
-     "fall": 0.3,
-     "quiet": 3,
+     "lead": 5,
      "hold": 20,
      "stop": null
     }
    }
   ],
-  "new_promising": 1,
-  "ideas_with_new": 14,
+  "new_promising": 0,
+  "ideas_with_new": 17,
   "board": [
    {
     "family": "overnight_momentum_long",
@@ -9408,26 +9841,37 @@
     "net_pct": 7.06
    },
    {
-    "family": "leader_pullback_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 1,
-    "open": 26,
-    "closed": 13,
-    "wins": 9,
-    "net_pct": 6.15
-   },
-   {
     "family": "crash_drift_short",
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": true,
-    "new": 1,
-    "open": 5,
+    "new": 0,
+    "open": 6,
     "closed": 28,
     "wins": 21,
     "net_pct": 5.67
+   },
+   {
+    "family": "leader_pullback_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 1,
+    "open": 7,
+    "closed": 12,
+    "wins": 7,
+    "net_pct": 4.49
+   },
+   {
+    "family": "leader_pullback_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 24,
+    "closed": 16,
+    "wins": 10,
+    "net_pct": 4.3
    },
    {
     "family": "inplay_crash_short",
@@ -9490,10 +9934,10 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 6,
-    "closed": 31,
-    "wins": 22,
-    "net_pct": 2.2
+    "open": 5,
+    "closed": 32,
+    "wins": 23,
+    "net_pct": 2.15
    },
    {
     "family": "dtc_short",
@@ -9540,6 +9984,17 @@
     "net_pct": 1.29
    },
    {
+    "family": "pre_holiday_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 0,
+    "closed": 60,
+    "wins": 40,
+    "net_pct": 1.22
+   },
+   {
     "family": "intraday_reversal_long",
     "tier": "main",
     "verdict": "FAIL",
@@ -9555,33 +10010,33 @@
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 0,
+    "new": 2,
     "open": 10,
     "closed": 31,
     "wins": 16,
     "net_pct": 0.95
    },
    {
-    "family": "volume_quiet_long",
+    "family": "new_low_capitulation_long",
     "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 0,
-    "open": 202,
-    "closed": 27,
-    "wins": 15,
-    "net_pct": 0.93
+    "new": 1,
+    "open": 3,
+    "closed": 17,
+    "wins": 6,
+    "net_pct": 0.83
    },
    {
     "family": "pre_holiday_long",
-    "tier": "main",
+    "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
     "open": 0,
-    "closed": 60,
-    "wins": 36,
-    "net_pct": 0.75
+    "closed": 20,
+    "wins": 9,
+    "net_pct": 0.56
    },
    {
     "family": "theme_laggard_long",
@@ -9589,10 +10044,10 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 31,
-    "closed": 188,
-    "wins": 86,
-    "net_pct": 0.52
+    "open": 29,
+    "closed": 190,
+    "wins": 87,
+    "net_pct": 0.51
    },
    {
     "family": "post_exdiv_rebound_long",
@@ -9606,26 +10061,15 @@
     "net_pct": 0.5
    },
    {
-    "family": "new_low_capitulation_long",
+    "family": "volume_quiet_long",
     "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 0,
-    "open": 5,
-    "closed": 15,
-    "wins": 5,
-    "net_pct": 0.43
-   },
-   {
-    "family": "pre_holiday_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 0,
-    "open": 0,
-    "closed": 20,
-    "wins": 8,
-    "net_pct": 0.02
+    "new": 1,
+    "open": 201,
+    "closed": 28,
+    "wins": 15,
+    "net_pct": 0.48
    },
    {
     "family": "lottery_short",
@@ -9639,37 +10083,26 @@
     "net_pct": -0.29
    },
    {
-    "family": "theme_laggard_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 0,
-    "open": 96,
-    "closed": 479,
-    "wins": 229,
-    "net_pct": -0.29
-   },
-   {
     "family": "post_exdiv_rebound_long",
     "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 2,
-    "closed": 49,
-    "wins": 23,
-    "net_pct": -0.37
+    "open": 1,
+    "closed": 50,
+    "wins": 24,
+    "net_pct": -0.31
    },
    {
-    "family": "short_capitulation_long",
+    "family": "theme_laggard_long",
     "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 18,
-    "closed": 40,
-    "wins": 20,
-    "net_pct": -0.54
+    "open": 86,
+    "closed": 489,
+    "wins": 229,
+    "net_pct": -0.36
    },
    {
     "family": "close_location_long",
@@ -9683,6 +10116,17 @@
     "net_pct": -0.84
    },
    {
+    "family": "short_capitulation_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 16,
+    "closed": 42,
+    "wins": 20,
+    "net_pct": -0.86
+   },
+   {
     "family": "newsless_reversal_long",
     "tier": "small",
     "verdict": "FAIL",
@@ -9694,15 +10138,15 @@
     "net_pct": -0.98
    },
    {
-    "family": "follow_through_long",
+    "family": "results_volume_long",
     "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 14,
-    "closed": 294,
-    "wins": 127,
-    "net_pct": -1.23
+    "open": 16,
+    "closed": 43,
+    "wins": 19,
+    "net_pct": -1.04
    },
    {
     "family": "dividend_capture_long",
@@ -9710,10 +10154,21 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 19,
-    "closed": 452,
-    "wins": 166,
-    "net_pct": -1.34
+    "open": 18,
+    "closed": 459,
+    "wins": 171,
+    "net_pct": -1.3
+   },
+   {
+    "family": "follow_through_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 2,
+    "open": 3,
+    "closed": 305,
+    "wins": 129,
+    "net_pct": -1.46
    },
    {
     "family": "short_ratio_low_long",
@@ -9760,6 +10215,17 @@
     "net_pct": -1.86
    },
    {
+    "family": "results_volume_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 4,
+    "closed": 30,
+    "wins": 13,
+    "net_pct": -2.05
+   },
+   {
     "family": "peer_surprise_long",
     "tier": "main",
     "verdict": "FAIL",
@@ -9776,21 +10242,32 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 3,
-    "open": 49,
-    "closed": 181,
-    "wins": 62,
-    "net_pct": -2.27
+    "open": 45,
+    "closed": 188,
+    "wins": 65,
+    "net_pct": -2.2
    },
    {
     "family": "industry_relative_dip_long",
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 2,
-    "open": 5,
-    "closed": 37,
-    "wins": 15,
-    "net_pct": -2.91
+    "new": 0,
+    "open": 6,
+    "closed": 38,
+    "wins": 16,
+    "net_pct": -2.52
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 60,
+    "open": 216,
+    "closed": 179,
+    "wins": 70,
+    "net_pct": -2.59
    },
    {
     "family": "bear_rally_fade_short",
@@ -9804,37 +10281,15 @@
     "net_pct": -3.01
    },
    {
-    "family": "dividend_month_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 2,
-    "open": 262,
-    "closed": 131,
-    "wins": 46,
-    "net_pct": -3.24
-   },
-   {
     "family": "dividend_capture_long",
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 2,
-    "closed": 12,
-    "wins": 2,
-    "net_pct": -3.49
-   },
-   {
-    "family": "volume_quiet_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 1,
-    "open": 88,
-    "closed": 14,
+    "open": 4,
+    "closed": 13,
     "wins": 3,
-    "net_pct": -3.51
+    "net_pct": -3.11
    },
    {
     "family": "passive_13g_long",
@@ -9842,10 +10297,32 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 8,
-    "closed": 178,
-    "wins": 57,
-    "net_pct": -3.68
+    "open": 6,
+    "closed": 180,
+    "wins": 59,
+    "net_pct": -3.45
+   },
+   {
+    "family": "dividend_month_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 19,
+    "open": 82,
+    "closed": 61,
+    "wins": 20,
+    "net_pct": -3.57
+   },
+   {
+    "family": "volume_quiet_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 2,
+    "open": 87,
+    "closed": 16,
+    "wins": 3,
+    "net_pct": -3.6
    },
    {
     "family": "earnings_acceleration_long",
@@ -9864,10 +10341,10 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 9,
-    "closed": 18,
+    "open": 7,
+    "closed": 20,
     "wins": 7,
-    "net_pct": -3.84
+    "net_pct": -4.16
    },
    {
     "family": "rs_crash_day_long",
@@ -9885,22 +10362,22 @@
     "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 2,
+    "new": 0,
     "open": 11,
-    "closed": 15,
+    "closed": 17,
     "wins": 7,
-    "net_pct": -4.65
+    "net_pct": -4.83
    },
    {
-    "family": "dividend_month_long",
-    "tier": "small",
+    "family": "earnings_premium_long",
+    "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 2,
-    "open": 94,
-    "closed": 47,
-    "wins": 14,
-    "net_pct": -4.74
+    "new": 9,
+    "open": 28,
+    "closed": 76,
+    "wins": 15,
+    "net_pct": -4.91
    },
    {
     "family": "month_end_losers_long",
@@ -9914,23 +10391,12 @@
     "net_pct": -4.92
    },
    {
-    "family": "earnings_premium_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 8,
-    "open": 24,
-    "closed": 72,
-    "wins": 14,
-    "net_pct": -5.09
-   },
-   {
     "family": "new_low_capitulation_long",
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 1,
-    "open": 18,
+    "new": 0,
+    "open": 19,
     "closed": 26,
     "wins": 10,
     "net_pct": -5.25
@@ -9958,6 +10424,17 @@
     "net_pct": -6.22
    },
    {
+    "family": "lockup_short",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 0,
+    "closed": 10,
+    "wins": 4,
+    "net_pct": -6.35
+   },
+   {
     "family": "industry_leadlag_long",
     "tier": "small",
     "verdict": "FAIL",
@@ -9969,15 +10446,26 @@
     "net_pct": -6.5
    },
    {
+    "family": "lev_etf_panic_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 1,
+    "closed": 13,
+    "wins": 5,
+    "net_pct": -6.67
+   },
+   {
     "family": "washout_long",
     "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 8,
-    "open": 281,
-    "closed": 317,
-    "wins": 82,
-    "net_pct": -7.11
+    "new": 9,
+    "open": 283,
+    "closed": 323,
+    "wins": 84,
+    "net_pct": -6.96
    },
    {
     "family": "earn_gapdown_rebound_long",
@@ -9991,26 +10479,15 @@
     "net_pct": -7.11
    },
    {
-    "family": "washout_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 2,
-    "open": 20,
-    "closed": 13,
-    "wins": 3,
-    "net_pct": -7.29
-   },
-   {
     "family": "earnings_premium_long",
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 1,
+    "new": 2,
     "open": 9,
-    "closed": 31,
+    "closed": 32,
     "wins": 5,
-    "net_pct": -7.6
+    "net_pct": -7.97
    },
    {
     "family": "month_end_losers_long",
@@ -10022,6 +10499,17 @@
     "closed": 10,
     "wins": 1,
     "net_pct": -8.07
+   },
+   {
+    "family": "washout_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 1,
+    "open": 20,
+    "closed": 15,
+    "wins": 3,
+    "net_pct": -9.21
    },
    {
     "family": "earn_gapdown_rebound_long",
@@ -10090,6 +10578,17 @@
     "net_pct": 35.48
    },
    {
+    "family": "early_filer_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 4,
+    "closed": 2,
+    "wins": 2,
+    "net_pct": 19.34
+   },
+   {
     "family": "leader_shock_long",
     "tier": "small",
     "verdict": "FAIL",
@@ -10112,33 +10611,11 @@
     "net_pct": 13.04
    },
    {
-    "family": "early_filer_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 0,
-    "open": 5,
-    "closed": 1,
-    "wins": 1,
-    "net_pct": 11.69
-   },
-   {
-    "family": "crash_reclaim_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 0,
-    "open": 3,
-    "closed": 5,
-    "wins": 5,
-    "net_pct": 11.01
-   },
-   {
     "family": "up_streak_long",
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 0,
+    "new": 1,
     "open": 5,
     "closed": 1,
     "wins": 1,
@@ -10156,6 +10633,17 @@
     "net_pct": 10.52
    },
    {
+    "family": "convert_issue_rebound_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 1,
+    "closed": 7,
+    "wins": 6,
+    "net_pct": 10.0
+   },
+   {
     "family": "agreement_termination_short",
     "tier": "small",
     "verdict": "FAIL",
@@ -10171,7 +10659,7 @@
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 0,
+    "new": 1,
     "open": 1,
     "closed": 4,
     "wins": 4,
@@ -10189,6 +10677,17 @@
     "net_pct": 9.61
    },
    {
+    "family": "crash_reclaim_long",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 2,
+    "closed": 6,
+    "wins": 6,
+    "net_pct": 9.36
+   },
+   {
     "family": "rights_plan_long",
     "tier": "main",
     "verdict": "FAIL",
@@ -10198,6 +10697,17 @@
     "closed": 1,
     "wins": 1,
     "net_pct": 7.68
+   },
+   {
+    "family": "close_spike_nonews_short",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 2,
+    "closed": 2,
+    "wins": 2,
+    "net_pct": 6.8
    },
    {
     "family": "offering_gapdown_short",
@@ -10220,17 +10730,6 @@
     "closed": 7,
     "wins": 4,
     "net_pct": 6.2
-   },
-   {
-    "family": "leader_pullback_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 0,
-    "open": 10,
-    "closed": 9,
-    "wins": 6,
-    "net_pct": 6.19
    },
    {
     "family": "reverse_split_short",
@@ -10266,6 +10765,17 @@
     "net_pct": 5.24
    },
    {
+    "family": "convert_issue_rebound_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 1,
+    "closed": 2,
+    "wins": 2,
+    "net_pct": 5.03
+   },
+   {
     "family": "preannounce_drop_short",
     "tier": "small",
     "verdict": "FAIL",
@@ -10275,17 +10785,6 @@
     "closed": 2,
     "wins": 2,
     "net_pct": 4.49
-   },
-   {
-    "family": "gap_hold_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 0,
-    "open": 5,
-    "closed": 4,
-    "wins": 2,
-    "net_pct": 4.03
    },
    {
     "family": "holder_selldown_short",
@@ -10310,17 +10809,6 @@
     "net_pct": 3.56
    },
    {
-    "family": "bear_market_leader_long",
-    "tier": "small",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 1,
-    "open": 47,
-    "closed": 5,
-    "wins": 3,
-    "net_pct": 3.06
-   },
-   {
     "family": "borrow_squeeze_long",
     "tier": "small",
     "verdict": "FAIL",
@@ -10343,6 +10831,17 @@
     "net_pct": 1.94
    },
    {
+    "family": "gap_hold_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 4,
+    "closed": 5,
+    "wins": 2,
+    "net_pct": 1.92
+   },
+   {
     "family": "holder_selldown_short",
     "tier": "main",
     "verdict": "FAIL",
@@ -10363,6 +10862,28 @@
     "closed": 4,
     "wins": 2,
     "net_pct": 1.63
+   },
+   {
+    "family": "offering_after_fall_short",
+    "tier": "main",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 0,
+    "closed": 7,
+    "wins": 6,
+    "net_pct": 1.51
+   },
+   {
+    "family": "bear_market_leader_long",
+    "tier": "small",
+    "verdict": "FAIL",
+    "near_miss": false,
+    "new": 0,
+    "open": 45,
+    "closed": 8,
+    "wins": 3,
+    "net_pct": 1.4
    },
    {
     "family": "resale_effective_short",
@@ -10486,15 +11007,15 @@
     "net_pct": -0.78
    },
    {
-    "family": "late_results_short",
-    "tier": "main",
+    "family": "offering_after_fall_short",
+    "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 12,
-    "closed": 2,
-    "wins": 1,
-    "net_pct": -1.09
+    "open": 0,
+    "closed": 9,
+    "wins": 4,
+    "net_pct": -1.06
    },
    {
     "family": "spike_raise_short",
@@ -10622,7 +11143,7 @@
     "tier": "small",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 0,
+    "new": 1,
     "open": 1,
     "closed": 5,
     "wins": 2,
@@ -10634,10 +11155,10 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 4,
-    "closed": 4,
+    "open": 3,
+    "closed": 5,
     "wins": 2,
-    "net_pct": -3.52
+    "net_pct": -3.95
    },
    {
     "family": "lev_etf_trend_dip_long",
@@ -10662,15 +11183,15 @@
     "net_pct": -4.25
    },
    {
-    "family": "lockup_short",
-    "tier": "small",
+    "family": "late_results_short",
+    "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 1,
-    "closed": 9,
-    "wins": 4,
-    "net_pct": -4.75
+    "open": 11,
+    "closed": 3,
+    "wins": 1,
+    "net_pct": -5.14
    },
    {
     "family": "close_spike_nonews_short",
@@ -10820,7 +11341,7 @@
     "tier": "main",
     "verdict": "FAIL",
     "near_miss": false,
-    "new": 0,
+    "new": 1,
     "open": 1,
     "closed": 5,
     "wins": 0,
@@ -10891,17 +11412,6 @@
     "closed": 1,
     "wins": 0,
     "net_pct": -12.97
-   },
-   {
-    "family": "lev_etf_panic_long",
-    "tier": "main",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 0,
-    "open": 5,
-    "closed": 9,
-    "wins": 1,
-    "net_pct": -14.13
    },
    {
     "family": "quiet_catalyst_long",
@@ -11274,7 +11784,7 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 47,
+    "open": 48,
     "closed": 0,
     "wins": 0,
     "net_sum": 0.0,
@@ -11286,7 +11796,7 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 44,
+    "open": 45,
     "closed": 0,
     "wins": 0,
     "net_sum": 0.0,
@@ -11370,7 +11880,7 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 59,
+    "open": 63,
     "closed": 0,
     "wins": 0,
     "net_sum": 0.0,
@@ -11382,7 +11892,7 @@
     "verdict": "FAIL",
     "near_miss": false,
     "new": 0,
-    "open": 52,
+    "open": 56,
     "closed": 0,
     "wins": 0,
     "net_sum": 0.0,
@@ -11563,18 +12073,6 @@
     "near_miss": false,
     "new": 0,
     "open": 30,
-    "closed": 0,
-    "wins": 0,
-    "net_sum": 0.0,
-    "net_pct": null
-   },
-   {
-    "family": "close_spike_nonews_short",
-    "tier": "main",
-    "verdict": "FAIL",
-    "near_miss": false,
-    "new": 0,
-    "open": 4,
     "closed": 0,
     "wins": 0,
     "net_sum": 0.0,
@@ -12617,10 +13115,10 @@
  "fill_sim": null,
  "situations": {
   "date": "2026-12-23",
-  "cell": "<20|down|normal",
+  "cell": "<20|up|normal",
   "market": {
    "vix": "<20",
-   "spy_trend": "down",
+   "spy_trend": "up",
    "spy_vol": "normal",
    "movers": "normal",
    "follow": "running"
@@ -12811,9 +13309,8 @@
   "SWITCHER account: \u00a32,018 on \u00a32,000 paid in (+18 since the forward test began on 4 Dec), 5 of 5 slots in use; full record 28 open, 23 closed at -0.64% a trade.",
   "SWITCHER 10-slot account (recorded only): \u00a31,927 (-73 since 4 Dec), 10 of 10 slots in use, against \u00a32,018 for the 5-slot account.",
   "WEEKLY PATTERNS: week ['2026-12-14', '2026-12-18']; indexes SPY 0.0346942, QQQ 0.0582762, IWM 0.0176208; moves with no news 64%",
-  "DAILY REVIEW: 1 near-miss signal(s) on 2026-12-22: CGEM",
   "NEWS TRACKER (descriptive): biggest differences within a news type: offering, price under $5: -6.2% d5 vs -2.1% for the type (1103 events); offering, size under $300m: -6.2% d5 vs -2.1% for the type (1063 events); offering, own_history big movers before (5%+): -6.2% d5 vs -2.1% for the type (584 events)",
-  "SIGNALS (research loop, records only): 35 new signal(s) on the 2026-12-22 close from 14 idea(s), 1 from ideas that passed or nearly passed; 4936 trades open across all tested ideas.",
+  "SIGNALS (research loop, records only): 116 new signal(s) on the 2026-12-23 close from 17 idea(s), 0 from ideas that passed or nearly passed; 4862 trades open across all tested ideas.",
   "SIGNALS forward (last 45 days): best is overnight_momentum_long main at +7.62% a trade over 20 closed (11 wins) [FAIL].",
   "BOOK RISK (records only): the forward-test account is over name NOV 10.01% (cap 10%).",
   "SITUATIONS: held or set up today and in a named event: RETO (halt_reopen)."
