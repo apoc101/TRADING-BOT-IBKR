@@ -2,8 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-24T06:17:10+00:00 <server> python[708436]: 2026-12-24 06:17:10,105 INFO Synchronization complete
-2026-12-24T06:17:17+00:00 <server> python[708436]: 2026-12-24 06:17:17,772 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
 2026-12-24T06:28:30+00:00 <server> python[708436]: 2026-12-24 06:28:30,709 INFO 2025-05-27|HOLO: trades done (40866) quotes done (11584), 57 requests so far
 2026-12-24T06:29:07+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
 2026-12-24T06:29:07+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
@@ -82,3 +80,5 @@ ActiveState=activating
 2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,830 INFO API connection ready
 2026-12-25T01:45:08+00:00 <server> python[767875]: 2026-12-25 01:45:08,040 INFO Synchronization complete
 2026-12-25T02:48:11+00:00 <server> python[767875]: 2026-12-25 02:48:11,646 ERROR Error 162, reqId 475: Historical Market Data Service error message:HMDS query returned no data: SVAQU@SMART Trades, contract: Stock(conId=839412769, symbol='SVAQU', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='SVAQU', tradingClass='NMS')
+2026-12-25T03:05:39+00:00 <server> python[767875]: 2026-12-25 03:05:39,309 ERROR Error 200, reqId 606: No security definition has been found for the request, contract: Stock(symbol='IPXXW', exchange='SMART', currency='USD')
+2026-12-25T03:05:39+00:00 <server> python[767875]: 2026-12-25 03:05:39,310 WARNING Unknown contract: Stock(symbol='IPXXW', exchange='SMART', currency='USD')
