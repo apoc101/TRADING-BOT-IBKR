@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-25T18:17:23.715775+00:00",
+ "generated_at": "2026-12-25T18:32:10.397978+00:00",
  "log_day": "2026-12-25",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51829669505,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-25T18:31:34Z",
+    "updated_at": "2026-12-25T18:31:44Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51829669505"
+   },
+   {
     "id": 51827815926,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-25T18:16:34Z",
-    "updated_at": "2026-12-25T18:16:58Z",
+    "updated_at": "2026-12-25T18:17:29Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51827815926"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-24T23:50:36Z",
     "updated_at": "2026-12-24T23:50:47Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51689233531"
-   },
-   {
-    "id": 51688288410,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "started_at": "2026-12-24T23:43:09Z",
-    "updated_at": "2026-12-24T23:43:21Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51688288410"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -17634,7 +17634,7 @@
    "today_gbp": 0.09,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-25T13:17:23.291724-05:00"
+   "at": "2026-12-25T13:32:09.932483-05:00"
   },
   "account10_live": {
    "value_gbp": 1914.31,
@@ -17642,7 +17642,7 @@
    "today_gbp": 0.52,
    "positions": 9,
    "priced": 9,
-   "at": "2026-12-25T13:17:23.291724-05:00"
+   "at": "2026-12-25T13:32:09.932483-05:00"
   },
   "news_feeds": [
    {
@@ -23881,7 +23881,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-25T18:17:19.495843+00:00",
+  "fetched_at": "2026-12-25T18:32:04.712123+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -23895,22 +23895,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -24687,6 +24687,25 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-25T18:17:26.241Z",
+    "s": "PTLO",
+    "label": "legal",
+    "title": "PORTILLO'S DEADLINE: ROSEN, A RANKED AND LEADING LAW FIRM, Encourages Portillo's Inc. Investors to Secure Counsel Before Important Deadline in Securities Class ",
+    "url": "https://www.newsfilecorp.com/release/329515/PORTILLOS-DEADLINE-ROSEN-A-RANKED-AND-LEADING-LAW-FIRM-Encourages-Portillos-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-PTLO",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 406861991,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-25T18:03:26.276Z",
     "s": "ADM",
@@ -26951,28 +26970,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-25T11:45:26.307Z",
-    "s": "BA",
-    "label": "legal",
-    "title": "The Boeing Company (BA) Investors: Class Action Lawsuit Filed - Lead Plaintiff Deadline February 2, 2027 - Contact Bronstein, Gewirtz & Grossman",
-    "url": "https://www.newsfilecorp.com/release/327756/The-Boeing-Company-BA-Investors-Class-Action-Lawsuit-Filed-Lead-Plaintiff-Deadline-February-2-2027-Contact-Bronstein-Gewirtz-Grossman",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 128551229267,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 3935,
+  "signals_3d": 3924,
   "ours": []
  }
 }
