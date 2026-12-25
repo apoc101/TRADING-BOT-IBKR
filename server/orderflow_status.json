@@ -1,5 +1,5 @@
 {
- "time": "2026-12-25T00:36:20.073067+00:00",
+ "time": "2026-12-25T00:46:25.031523+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -40,7 +40,7 @@
   "SGLY": "flex"
  },
  "no_data": [],
- "last_tick_age_s": 168,
+ "last_tick_age_s": 231,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -534,19 +534,9 @@
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 935,
-  "missing": 58,
+  "minutes": 945,
+  "missing": 66,
   "gaps": [
-   {
-    "from": "18:14",
-    "to": "18:15",
-    "minutes": 1
-   },
-   {
-    "from": "18:18",
-    "to": "18:23",
-    "minutes": 5
-   },
    {
     "from": "18:24",
     "to": "18:26",
@@ -634,8 +624,18 @@
    },
    {
     "from": "19:34",
-    "to": "19:36",
+    "to": "19:39",
+    "minutes": 5
+   },
+   {
+    "from": "19:40",
+    "to": "19:42",
     "minutes": 2
+   },
+   {
+    "from": "19:43",
+    "to": "19:46",
+    "minutes": 3
    }
   ]
  },
@@ -654,26 +654,14 @@
   ]
  },
  "rows": {
-  "l1": 1731171,
+  "l1": 1731173,
   "trades": 588041,
   "quotes": 394848,
   "depth": 1648826,
-  "events": 2203
+  "events": 2211
  },
  "errors": [
   {
-   "t": 1798157764,
-   "code": 101,
-   "symbol": "TVGN",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798157764,
-   "code": 101,
-   "symbol": "CYCU",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
    "t": 1798158087,
    "code": 2152,
    "symbol": "FLD",
@@ -720,6 +708,18 @@
    "code": 2152,
    "symbol": "SGLY",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798159565,
+   "code": 101,
+   "symbol": "TVGN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798159565,
+   "code": 101,
+   "symbol": "CYCU",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
