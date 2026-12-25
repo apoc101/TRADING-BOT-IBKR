@@ -225,3 +225,39 @@ tests every untested tier.
 - Halts: forward only. The recorder exports paper-log server/orderflow_pool/halts/<date>.csv from 9 Dec 2026 (date,
   symbol, halted_at, resumed_at UTC, halt_code, reason, news_halt, source). Use it for forward-log and signal checks;
   multi-year halt history needs a crawler hand-off (Nasdaq Trader historical halts), not built.
+
+## Added 21 Dec: GitHub sweep inbox
+
+- Thread "Mine quant repos for testable ideas" (James, 21 Dec) writes `/mnt/project-files/github-sweep/autolab_inbox.jsonl`
+  (ids `G<date>-<n>`, same fields as the W-/N-/H- inboxes plus `code`, `nearest_tested`). Merge new lines into
+  `ledger/idea_backlog.jsonl` EVERY round and set `status` when tested, as for the other three inboxes.
+- That thread hands over code in `/mnt/project-files/github-sweep/code/<G id>.py` (signal function + Family entry).
+  Paste it into `families.py`, credit the source repo, and run every gated test here: one ledger, one trial count.
+  It does no gated runs of its own and never touches the gates, the holdout or the cache.
+
+## Added 23 Dec: GitHub job minutes, and a public repo
+
+GitHub stopped starting jobs on 23 Dec at about 16:07 UTC (the account's free minutes for the month were used up).
+James made the bot repo public that evening and jobs have started again since about 22:20 UTC. What stays:
+
+- At most ONE push a day to the open code PR branch (the 10 PM round), never one per round: each push starts the
+  Tests job. Commit code on the work branch in the other rounds (no PR, so no job) and push ledger and reports
+  with push_data.py as usual; neither starts a job. December 2026 cost before this rule: about 125 minutes of
+  Tests runs from this loop's branches, plus 180 from one stalled download.
+- A data download on GitHub still needs James's pick each time, a time budget, a give-up rule and a save step
+  that always runs. Prefer fetching from the always-on server where the source allows it.
+- The repo is PUBLIC: keep results (verdicts, returns, trade counts, symbols) out of commit messages and PR text.
+  Say what changed in the code; results go to the ledger, the reports and project memory.
+- The ledger, reports and the three data branches are moving to a private data repo (setting: config/data_repo.txt,
+  helper src/tradebot/data/datarepo.py). Until that switch is confirmed, write to the bot repo as before.
+- Research code never names a remote or a repository: read and write the data branches through
+  `research/autolab/datasrc.py` (fetch, show, ls, api_raw, api_ls, remote). At the start of a round in a fresh clone
+  run `python research/autolab/datasrc.py` to pull ledger/ and reports/ from the results branch (run.py does it by
+  itself when the ledger is missing). Both folders are in .gitignore: results travel with push_data.py only. For
+  the by-hand reads of paper-log in this file, use `datasrc.api_raw("paper-log", path)` or the repo named by
+  `datasrc.repo_name()` in a gh api path.
+- The four idea inboxes are checked with `python research/autolab/inbox_check.py` at the start of every round
+  (it prints the lines not yet in the backlog and writes nothing). Merge each new line into
+  `ledger/idea_backlog.jsonl` by hand, keeping the inbox id in the backlog line, and set its status when tested.
+- Signals built on stale short-volume data are marked provisional in the signals file; say so in the daily
+  summary rather than work around it.

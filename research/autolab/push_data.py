@@ -13,10 +13,12 @@ import tempfile
 import time
 from pathlib import Path
 
+import datasrc
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-BRANCH = "autolab-data"
-TRAILER = ("\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+BRANCH = datasrc.RESULTS_BRANCH
+TRAILER = ("\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n"
            "Claude-Session: https://claude.ai/code/session_01UUCKzw7dkgFoX6W92s39Fr")
 
 
@@ -28,7 +30,7 @@ def push(message: str) -> bool:
     with tempfile.TemporaryDirectory() as tmp:
         wt = Path(tmp) / "data"
         for attempt in range(4):
-            _run("git", "fetch", "-q", "origin", BRANCH)
+            _run("git", "fetch", "-q", datasrc.remote(), BRANCH)
             if wt.exists():
                 _run("git", "worktree", "remove", "--force", str(wt))
             r = _run("git", "worktree", "add", "-q", "--detach", str(wt), "FETCH_HEAD")
@@ -41,7 +43,7 @@ def push(message: str) -> bool:
             if not _run("git", "status", "--porcelain", cwd=wt).stdout.strip():
                 print("push_data: nothing changed"); _run("git", "worktree", "remove", "--force", str(wt)); return True
             _run("git", "commit", "-q", "-m", message + TRAILER, cwd=wt)
-            r = _run("git", "push", "-q", "origin", f"HEAD:{BRANCH}", cwd=wt)
+            r = _run("git", "push", "-q", datasrc.remote(), f"HEAD:{BRANCH}", cwd=wt)
             _run("git", "worktree", "remove", "--force", str(wt))
             if r.returncode == 0:
                 print(f"push_data: ledger + reports pushed to {BRANCH}"); return True

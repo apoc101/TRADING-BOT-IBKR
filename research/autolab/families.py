@@ -76,6 +76,11 @@ def clear_cache(keep_borrow: bool = False):
     import gc
     _cache.clear()
     _owner.clear()
+    try:                                  # refdata keeps its own memo: one [T, N] float matrix (~260 MB) per accounts
+        import refdata                    # item. Never cleared before 21 Dec, so the forward log grew past 13 GB
+        refdata._MEMO.clear()             # once ~40 accounts ideas existed, and the machine killed it.
+    except Exception:
+        pass
     if not keep_borrow:
         try:
             import borrow_est
@@ -806,8 +811,16 @@ def s_exec_exit(mkt, tier, drop):
     return ev & (np.nan_to_num(mkt.c / pc - 1) <= -drop) & tier_mask(mkt, tier)
 
 
+SHORT_VOLUME = {"calls": 0, "through": None}   # the signals file uses these to mark provisional rows (shadow.py)
+
+
 def short_ratio_panel(mkt):
-    """FINRA Reg SHO daily short volume / total volume as [T, N] (2018 on), with 5- and 60-day averages."""
+    """FINRA Reg SHO daily short volume / total volume as [T, N] (2018 on), with 5- and 60-day averages.
+    SHORT_VOLUME["through"] is the last session the shared store has rows for: FINRA posts a day's file in the US
+    evening, after the nightly run may have read the store, and a 5-day average missing its newest day can sit on
+    the other side of a rule's bar (TXG, 21 Dec 2026)."""
+    SHORT_VOLUME["calls"] += 1
+
     def f():
         import borrow_est
         borrow_est._movers()
@@ -822,6 +835,8 @@ def short_ratio_panel(mkt):
         match = dd[ti] == pd.to_datetime(sv.date).values.astype("datetime64[D]")
         R = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
         R[ti[match], sv.symbol[match].map(col).to_numpy()] = sv.short_ratio[match].to_numpy("float32")
+        have = np.flatnonzero(np.isfinite(R).sum(axis=1) >= min(100, max(1, mkt.N // 4)))
+        SHORT_VOLUME["through"] = str(mkt.dates[have[-1]].date()) if len(have) else None
         df = pd.DataFrame(R)
         r5 = df.rolling(5, min_periods=3).mean().to_numpy("float32")
         r60 = df.rolling(60, min_periods=40).mean().to_numpy("float32")
@@ -840,13 +855,21 @@ def s_short_ratio_low(mkt, tier, k):
     return _top_k(-ab, first, mask, k)
 
 
+def _no_plan(col):
+    """True where no filing in the row is marked as a pre-arranged (Rule 10b5-1) plan trade. Form 4 only has the
+    plan box from April 2023: before that the column is empty; after it reads 0/1/true/false, joined by | when a day
+    holds several filings. Until 23 Dec 2026 the insider ideas kept only the EMPTY rows, which silently dropped every
+    filing after March 2023 (found while reviewing GitHub sweep idea G2026-12-23-1)."""
+    return ~col.astype(str).str.contains("1|true", case=False).to_numpy()
+
+
 def s_insider_cluster(mkt, tier, n, window):
     """n+ open-market insider purchase filings (Form 4, excluding 10b5-1 plans) in `window` sessions; signal the
     session after the filing that completes the cluster (filings land late, so wait a day)."""
     def build():
         d = _sec_dir()
         ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "filings", "plan_10b5_1"])
-        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)]
         col = {c: i for i, c in enumerate(mkt.cols)}
         ins = ins[ins.ticker.isin(col)]
         dd = mkt.dates.values.astype("datetime64[D]")
@@ -1162,7 +1185,7 @@ def s_insider_big_bite(mkt, tier, frac):
     def build():
         d = _sec_dir()
         ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "value_usd", "plan_10b5_1"])
-        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)]
         col = {c: i for i, c in enumerate(mkt.cols)}
         ins = ins[ins.ticker.isin(col)]
         dd = mkt.dates.values.astype("datetime64[D]")
@@ -1188,7 +1211,7 @@ def s_insider_after_offering(mkt, tier, window):
     def build():
         d = _sec_dir()
         ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "value_usd", "plan_10b5_1"])
-        ins = ins[(ins.side == "buy") & ins.plan_10b5_1.isna()]
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)]
         col = {c: i for i, c in enumerate(mkt.cols)}
         ins = ins[ins.ticker.isin(col)]
         dd = mkt.dates.values.astype("datetime64[D]")
@@ -1687,6 +1710,1696 @@ def s_daytime_reversal_neg(mkt, tier, k):
     return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
 
 
+def s_gross_profitability(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest gross profit / total assets (latest annual gross
+    profit and latest balance sheet, both known before that session) (Novy-Marx 2013: profitable firms earn more)."""
+    def f():
+        import refdata
+        gp = refdata.fact(mkt, "GrossProfit", period="a")
+        at = refdata.fact(mkt, "Assets")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.where(at > 0, gp / at, np.nan).astype("float32")
+    score = _memo(mkt, "gp_assets", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_cash_runway(mkt, tier, q):
+    """A new quarterly report (first session after a 10-Q/10-K net income filing) shows a loss and cash covering fewer
+    than `q` quarters of that loss: short the next open (firms about to run out of cash raise equity at a discount)."""
+    def f():
+        import refdata
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="q")
+        cash = refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue")
+        new = np.zeros_like(ni, dtype=bool)
+        new[1:] = np.isfinite(ni[1:]) & (ni[1:] != ni[:-1])
+        with np.errstate(invalid="ignore", divide="ignore"):
+            run = np.where(ni < 0, cash / -ni, np.inf)
+        return new, run.astype("float32")
+    new, run = _memo(mkt, "cash_runway", f)
+    return new & (np.nan_to_num(run, nan=np.inf) < q) & tier_mask(mkt, tier)
+
+
+def s_sp500_deletion(mkt, tier):
+    """The first session a stock is no longer in the S&P 500 while it still trades (deleted, not taken over): buy
+    the next open (Chen, Noronha and Singal 2004: deletion selling overshoots and the price recovers)."""
+    import refdata
+    sp = refdata.sp500(mkt)
+    gone = np.zeros_like(sp)
+    gone[1:] = sp[:-1] & ~sp[1:]
+    return gone & np.isfinite(mkt.c) & tier_mask(mkt, tier)
+
+
+def s_accruals(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the lowest accruals, (annual net income - annual operating
+    cash flow) / total assets, all from filings public before that session (Sloan 1996: earnings made of accruals
+    rather than cash don't last, and the market over-prices them; low-accrual firms earn more)."""
+    def f():
+        import refdata
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        ocf = refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")
+        at = refdata.fact(mkt, "Assets")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.where(at > 0, (ni - ocf) / at, np.nan).astype("float32")
+    acc = _memo(mkt, "accruals", f).astype("float64")
+    score = np.where(np.abs(acc) < 1, -acc, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_industry_momentum(mkt, tier, k):
+    """Each month's first session: rank SIC two-digit industries (5+ stocks in the tier) by the average 126-session
+    return of their stocks to the prior close; buy k stocks from the best industries, best own return first inside an
+    industry (Moskowitz and Grinblatt 1999: industry momentum explains much of stock momentum)."""
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    c = mkt.c
+    r = np.full_like(c, np.nan, dtype="float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r[127:] = c[126:-1] / c[:-127] - 1
+    mask = tier_mask(mkt, tier)
+    score = np.full(c.shape, np.nan)
+    for t in _month_firsts(mkt):
+        ok = mask[t] & np.isfinite(r[t]) & (sec > 0) & (np.abs(r[t]) < 5)
+        if ok.sum() < 50:
+            continue
+        df = pd.DataFrame({"s": sec[ok], "r": r[t][ok]})
+        g = df.groupby("s")["r"].agg(["mean", "size"])
+        g = g[g["size"] >= 5]["mean"]
+        ind = pd.Series(sec).map(g).to_numpy("float64")
+        score[t] = np.where(ok, ind + 1e-4 * np.tanh(r[t]), np.nan)
+    return _top_k(score, _month_firsts(mkt), mask & np.isfinite(score), k)
+
+
+def _sue(mkt):
+    """[T, N]: standardised unexpected earnings on the first session a new quarterly diluted EPS is usable, else NaN.
+    SUE = (EPS - EPS of the same quarter a year earlier) / std of the last 8 such changes (4+ needed); first-filed
+    values only (Foster, Olsen and Shevlin 1984)."""
+    def f():
+        import refdata
+        df = refdata.facts_table("EarningsPerShareDiluted")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals = g["end"].to_numpy(), g["val"].to_numpy("float64")
+            diffs = []
+            for i in range(len(g)):
+                lag = ends[i] - np.timedelta64(365, "D")
+                j = np.flatnonzero(np.abs((ends[:i] - lag) / np.timedelta64(1, "D")) <= 20)
+                if len(j) == 0:
+                    continue
+                d = vals[i] - vals[j[-1]]
+                prev = diffs[-8:]
+                if len(prev) >= 4:
+                    sd = np.std(prev, ddof=1)
+                    if sd > 0:
+                        t = refdata._known_from(mkt, pd.Series([g["filed"].iloc[i]]))[0]
+                        if t < mkt.T:
+                            out[t, col[tk]] = d / sd
+                diffs.append(d)
+        return out
+    return _memo(mkt, "sue", f)
+
+
+def s_sue(mkt, tier, z):
+    """A new quarterly report with SUE of `z` or more: buy the next open (post-earnings announcement drift, Bernard
+    and Thomas 1989; measured from reported EPS, not price gaps)."""
+    s = _sue(mkt).astype("float64")
+    return (np.nan_to_num(s, nan=-np.inf) >= z) & tier_mask(mkt, tier)
+
+
+def _mcap(mkt):
+    """[T, N] market value: latest cover-page shares outstanding x raw close (NaN when either is missing)."""
+    def f():
+        import refdata
+        sh = refdata.fact(mkt, "EntityCommonStockSharesOutstanding")
+        rc = getattr(mkt, "rc", mkt.c)
+        return np.where(sh > 0, sh * rc, np.nan).astype("float64")
+    return _memo(mkt, "mcap_sec", f)
+
+
+def _year_ago(x, lag=252):
+    out = np.full_like(x, np.nan)
+    out[lag:] = x[:-lag]
+    return out
+
+
+def s_asset_growth(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the lowest growth in total assets over the past year (latest
+    balance sheet vs the one known 252 sessions earlier) (Cooper, Gulen and Schill 2008: fast asset growers, often
+    after acquisitions or share sales, under-perform; slow growers out-perform)."""
+    def f():
+        import refdata
+        at = refdata.fact(mkt, "Assets")
+        prev = _year_ago(at)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.where((prev > 0) & (at > 0), at / prev - 1, np.nan).astype("float32")
+    g = _memo(mkt, "asset_growth", f).astype("float64")
+    score = np.where((g > -0.9) & (g < 10), -g, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def _fscore(mkt):
+    """[T, N] Piotroski F-score (0-9) from the latest annual figures vs those known a year earlier, NaN if inputs are
+    missing: ROA>0, CFO>0, ROA up, CFO>NI, leverage down, current ratio up, no new shares, gross margin up,
+    asset turnover up."""
+    def f():
+        import refdata
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        cfo = refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")
+        at = refdata.fact(mkt, "Assets")
+        ltd = np.nan_to_num(refdata.fact(mkt, "long_debt"), nan=0.0)
+        ca = refdata.fact(mkt, "AssetsCurrent")
+        cl = refdata.fact(mkt, "LiabilitiesCurrent")
+        sh = refdata.fact(mkt, "WeightedAverageNumberOfDilutedSharesOutstanding", period="a")
+        gp = refdata.fact(mkt, "GrossProfit", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            roa = ni / at
+            lev = ltd / at
+            cr = ca / cl
+            gm = gp / rev
+            turn = rev / at
+            Y = _year_ago
+            pts = [roa > 0, cfo > 0, roa > Y(roa), cfo > ni, lev <= Y(lev), cr > Y(cr), sh <= Y(sh) * 1.01,
+                   gm > Y(gm), turn > Y(turn)]
+            ok = np.isfinite(roa) & np.isfinite(Y(roa)) & np.isfinite(cfo) & np.isfinite(Y(turn))
+        return np.where(ok, np.sum(pts, axis=0), np.nan).astype("float32")
+    return _memo(mkt, "fscore", f)
+
+
+def s_piotroski(mkt, tier, k):
+    """Each month's first session: among the cheapest fifth of the tier by book-to-market (latest equity / market
+    value), buy the k with the highest F-score, F-score 7+ only (Piotroski 2000: within value stocks, strong
+    accounts separate the winners from the losers)."""
+    import refdata
+    fs = _fscore(mkt).astype("float64")
+    eq = refdata.fact(mkt, "StockholdersEquity")
+    mc = _mcap(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        bm = np.where((eq > 0) & (mc > 0), eq / mc, np.nan)
+    mask = tier_mask(mkt, tier)
+    score = np.full(fs.shape, np.nan)
+    for t in _month_firsts(mkt):
+        ok = mask[t] & np.isfinite(bm[t]) & np.isfinite(fs[t]) & (bm[t] < 20)
+        if ok.sum() < 50:
+            continue
+        cut = np.nanquantile(bm[t][ok], 0.8)
+        good = ok & (bm[t] >= cut) & (fs[t] >= 7)
+        score[t] = np.where(good, fs[t] + 1e-3 * np.tanh(bm[t]), np.nan)
+    return _top_k(score, _month_firsts(mkt), mask & np.isfinite(score), k)
+
+
+def s_rd_intensity(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest annual R&D spending / market value (R&D is
+    expensed, so heavy spenders look unprofitable and are under-priced; Chan, Lakonishok and Sougiannis 2001)."""
+    def f():
+        import refdata
+        rd = refdata.fact(mkt, "ResearchAndDevelopmentExpense", period="a")
+        mc = _mcap(mkt)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.where((rd > 0) & (mc > 0), rd / mc, np.nan).astype("float32")
+    r = _memo(mkt, "rd_mcap", f).astype("float64")
+    score = np.where(r < 5, r, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_net_net(mkt, tier, k):
+    """Each month's first session: buy up to k stocks whose current assets minus ALL liabilities exceed their market
+    value (Graham's net-net), most discounted first, with a filing under ~15 months old (Oppenheimer 1986: net-nets
+    out-earned the market by a wide margin)."""
+    import refdata
+    ca = refdata.fact(mkt, "AssetsCurrent")
+    li = refdata.fact(mkt, "Liabilities")
+    mc = _mcap(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ratio = np.where(mc > 0, (ca - li) / mc, np.nan)
+    score = np.where((ratio > 1) & (ratio < 20), ratio, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_earnings_yield(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest earnings yield (latest annual net income /
+    market value, profitable firms only, yield under 50% to drop broken data) (Basu 1977: low price-to-earnings
+    stocks earn more)."""
+    import refdata
+    ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    mc = _mcap(mkt)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ey = np.where((mc > 0) & (ni > 0), ni / mc, np.nan)
+    score = np.where(ey < 0.5, ey, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def _revenue_surprise(mkt):
+    """[T, N]: standardised revenue surprise on the first session a new quarterly revenue figure is usable, else NaN.
+    (Revenue - same quarter a year earlier) / std of the last 8 such changes (4+ needed); first-filed values only;
+    the preferred revenue tag per company and quarter (Jegadeesh and Livnat 2006)."""
+    def f():
+        import refdata
+        frames = []
+        for pri, c in enumerate(refdata.ALIASES["revenue"]):
+            try:
+                d = refdata.facts_table(c)
+            except FileNotFoundError:
+                continue
+            d["pri"] = pri
+            frames.append(d)
+        df = pd.concat(frames)
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "pri", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        for tk, g in df.groupby("ticker"):
+            g = g.sort_values("end").reset_index(drop=True)
+            ends, vals = g["end"].to_numpy(), g["val"].to_numpy("float64")
+            diffs = []
+            for i in range(len(g)):
+                lag = ends[i] - np.timedelta64(365, "D")
+                j = np.flatnonzero(np.abs((ends[:i] - lag) / np.timedelta64(1, "D")) <= 20)
+                if len(j) == 0:
+                    continue
+                d = vals[i] - vals[j[-1]]
+                prev = diffs[-8:]
+                if len(prev) >= 4:
+                    sd = np.std(prev, ddof=1)
+                    if sd > 0:
+                        t = refdata._known_from(mkt, pd.Series([g["filed"].iloc[i]]))[0]
+                        if t < mkt.T:
+                            out[t, col[tk]] = d / sd
+                diffs.append(d)
+        return out
+    return _memo(mkt, "rev_surprise", f)
+
+
+def s_revenue_surprise(mkt, tier, z):
+    """A new quarterly report whose revenue beats the same quarter a year earlier by `z`+ standard deviations of past
+    changes: buy the next open (revenue surprises drift like earnings surprises and are harder to manage)."""
+    s = _revenue_surprise(mkt).astype("float64")
+    return (np.nan_to_num(s, nan=-np.inf) >= z) & tier_mask(mkt, tier)
+
+
+def s_shareholder_yield(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest (annual dividends paid + annual buybacks) /
+    market value (Boudoukh, Michaely, Richardson and Roberts 2007: total payout yield predicts returns better than
+    dividend yield alone)."""
+    def f():
+        import refdata
+        dv = np.nan_to_num(refdata.fact(mkt, "PaymentsOfDividends", period="a"), nan=0.0)
+        bb = np.nan_to_num(refdata.fact(mkt, "PaymentsForRepurchaseOfCommonStock", period="a"), nan=0.0)
+        mc = _mcap(mkt)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            y = np.where((mc > 0) & (dv + bb > 0), (dv + bb) / mc, np.nan)
+        return np.where(y < 0.5, y, np.nan).astype("float32")
+    score = _memo(mkt, "payout_yield", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_industry_leadlag(mkt, tier, k):
+    """Every 5th session: in each SIC two-digit industry with 5+ large ($20m+/day) stocks and 5+ stocks in the tier,
+    take the large stocks' average 5-session return; in the 3 industries where it is highest (and positive), buy the
+    k tier stocks that rose least over the same 5 sessions (Hou 2007: big firms lead small firms in the same
+    industry because news reaches the small ones slowly)."""
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    c = mkt.c
+    r5 = np.full_like(c, np.nan, dtype="float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r5[6:] = c[5:-1] / c[:-6] - 1          # to the prior close
+    big = mkt.main
+    mask = tier_mask(mkt, tier)
+    rows = np.arange(260, mkt.T, 5)
+    score = np.full(c.shape, np.nan)
+    for t in rows:
+        okb = big[t] & np.isfinite(r5[t]) & (sec > 0) & (np.abs(r5[t]) < 1)
+        okf = mask[t] & np.isfinite(r5[t]) & (sec > 0) & (np.abs(r5[t]) < 1)
+        db = pd.DataFrame({"s": sec[okb], "r": r5[t][okb]}).groupby("s")["r"].agg(["mean", "size"])
+        nf = pd.Series(sec[okf]).value_counts()
+        db = db[(db["size"] >= 5) & (db["mean"] > 0)]
+        db = db[db.index.isin(nf[nf >= 5].index)]
+        if db.empty:
+            continue
+        top = db["mean"].nlargest(3).index
+        pick = okf & np.isin(sec, top)
+        score[t] = np.where(pick, -r5[t], np.nan)
+    return _top_k(score, rows, mask & np.isfinite(score), k)
+
+
+def s_peer_surprise(mkt, tier, digits):
+    """The session after a $20m+/day company's quarterly EPS beats a year earlier by 3+ standard deviations (SUE),
+    buy the tier stocks in the same SIC industry (`digits` digits) that have not reported in the last 45 sessions,
+    up to 10 by dollar volume (Foster 1981; Thomas and Zhang 2008: one firm's good results raise the outlook for
+    its peers, and peers' prices catch up slowly)."""
+    def f():
+        import refdata
+        eps = refdata.fact(mkt, "EarningsPerShareDiluted", period="q")
+        new = np.zeros(eps.shape, dtype=bool)
+        new[1:] = np.isfinite(eps[1:]) & (eps[1:] != eps[:-1])
+        idx = np.where(new, np.arange(mkt.T)[:, None], -10 ** 6).astype("int64")
+        last = np.maximum.accumulate(idx, axis=0)
+        return np.arange(mkt.T)[:, None] - last >= 45
+    quiet = _memo(mkt, "eps_quiet45", f)
+    import refdata
+    sec = refdata.sector(mkt, digits)
+    sue = np.nan_to_num(_sue(mkt).astype("float64"), nan=-np.inf)
+    lead = (sue >= 3) & mkt.main
+    dv = np.nan_to_num(mkt.c * mkt.v)
+    mask = tier_mask(mkt, tier)
+    sig = np.zeros(mkt.c.shape, dtype=bool)
+    for t in np.flatnonzero(lead.any(axis=1)):
+        inds = set(sec[lead[t]]) - {0}
+        for s in inds:
+            peers = np.flatnonzero(mask[t] & quiet[t] & (sec == s) & ~lead[t])
+            if len(peers):
+                sig[t, peers[np.argsort(-dv[t, peers])[:10]]] = True
+    return sig
+
+
+def s_first_profit(mkt, tier, n):
+    """The session a quarterly report shows a profit (net income > 0) after `n`+ straight quarterly losses: buy the
+    next open (a first profit moves a company from 'cash burner' to 'earner' and widens the buyer pool; analysts and
+    funds that screen on profitability arrive over the following weeks)."""
+    def f():
+        import refdata
+        df = refdata.facts_table("NetIncomeLoss")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.zeros((mkt.T, mkt.N), dtype="int16")      # losses before this profit, at its known session
+        for tk, g in df.groupby("ticker"):
+            vals = g["val"].to_numpy("float64"); filed = g["filed"].to_numpy()
+            run = 0
+            for i in range(len(g)):
+                if vals[i] > 0 and run > 0:
+                    t = refdata._known_from(mkt, pd.Series([filed[i]]))[0]
+                    if t < mkt.T:
+                        out[t, col[tk]] = min(run, 999)
+                run = run + 1 if vals[i] < 0 else 0
+        return out
+    runs = _memo(mkt, "first_profit", f)
+    return (runs >= n) & tier_mask(mkt, tier)
+
+
+def s_zombie(mkt, tier, k):
+    """Each month's first session: short the k stocks whose latest annual operating income covers less than their
+    annual interest expense (interest cover < 1) and whose debt is at least 30% of assets: 'zombie' firms living on
+    refinancing (Banerjee and Hofmann 2018)."""
+    def f():
+        import refdata
+        oi = refdata.fact(mkt, "OperatingIncomeLoss", period="a")
+        ie = refdata.fact(mkt, "InterestExpense", period="a")
+        ltd = refdata.fact(mkt, "long_debt")
+        at = refdata.fact(mkt, "Assets")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            cover = np.where(ie > 0, oi / ie, np.nan)
+            lev = np.where(at > 0, ltd / at, np.nan)
+        return np.where((cover < 1) & (lev >= 0.3), -cover, np.nan).astype("float32")
+    score = _memo(mkt, "zombie", f).astype("float64")
+    score = np.where(np.isfinite(score) & (score < 1e3), score, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_early_filer(mkt, tier, days):
+    """The session a quarterly report (10-Q net income) becomes usable, when the company filed it `days`+ days sooner
+    after the quarter end than it filed the same quarter a year earlier: buy the next open (Chambers and Penman 1984;
+    Givoly and Palmon 1982: good news is released early, bad news late)."""
+    def f():
+        import refdata
+        df = refdata.facts_table("NetIncomeLoss")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"]); df["filed"] = pd.to_datetime(df["filed"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        df["lag"] = (df["filed"] - df["end"]).dt.days
+        df = df[(df["lag"] > 0) & (df["lag"] < 120)]
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")     # days sooner than a year earlier
+        for tk, g in df.groupby("ticker"):
+            ends, lags, filed = g["end"].to_numpy(), g["lag"].to_numpy(), g["filed"]
+            for i in range(len(g)):
+                j = np.flatnonzero(np.abs((ends[:i] - (ends[i] - np.timedelta64(365, "D"))) / np.timedelta64(1, "D")) <= 20)
+                if len(j):
+                    t = refdata._known_from(mkt, filed.iloc[[i]])[0]
+                    if t < mkt.T:
+                        out[t, col[tk]] = lags[j[-1]] - lags[i]
+        return out
+    sooner = _memo(mkt, "filing_sooner", f).astype("float64")
+    return (np.nan_to_num(sooner, nan=-999) >= days) & tier_mask(mkt, tier)
+
+
+def s_inventory_glut(mkt, tier, k):
+    """Each month's first session: short the k stocks whose inventory grew most faster than their sales over the
+    past year (inventory growth minus annual revenue growth, 20 points or more; inventory 10%+ of assets) (Thomas
+    and Zhang 2002: inventory building up ahead of sales signals weak demand and coming write-downs)."""
+    def f():
+        import refdata
+        inv = refdata.fact(mkt, "InventoryNet")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        at = refdata.fact(mkt, "Assets")
+        Y = _year_ago
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gi = inv / Y(inv) - 1
+            gr = rev / Y(rev) - 1
+            gap = gi - gr
+            ok = (inv > 0) & (Y(inv) > 0) & (rev > 0) & (Y(rev) > 0) & (inv >= 0.1 * at) & (gap >= 0.2) & (gap < 10)
+        return np.where(ok, gap, np.nan).astype("float32")
+    score = _memo(mkt, "inventory_glut", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_debt_paydown(mkt, tier, k):
+    """Each month's first session: buy the k stocks whose long-term debt fell most over the past year (25%+ cut,
+    debt at least 10% of assets a year ago) while annual operating cash flow is positive (deleveraging funded by
+    operations, not distress: lower default risk the market prices slowly)."""
+    def f():
+        import refdata
+        d = refdata.fact(mkt, "long_debt")
+        at = refdata.fact(mkt, "Assets")
+        cfo = refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")
+        Y = _year_ago
+        with np.errstate(invalid="ignore", divide="ignore"):
+            cut = 1 - d / Y(d)
+            ok = (Y(d) >= 0.1 * Y(at)) & (cut >= 0.25) & (cut <= 1) & (cfo > 0)
+        return np.where(ok, cut, np.nan).astype("float32")
+    score = _memo(mkt, "debt_paydown", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_industry_relative_dip(mkt, tier, drop):
+    """A profitable stock (latest annual net income > 0) falls `drop`+ over 10 sessions while its SIC two-digit
+    industry (5+ tier stocks) is flat or up over the same span: buy the next open (Da, Liu and Schaumburg 2014:
+    reversals come from the stock-specific part of a move; profitable firms make an overreaction more likely)."""
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    c = mkt.c
+    r10 = np.full_like(c, np.nan, dtype="float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r10[10:] = c[10:] / c[:-10] - 1
+    mask = tier_mask(mkt, tier)
+    sig = np.zeros(c.shape, dtype=bool)
+    codes = np.unique(sec[sec > 0])
+    for s in codes:
+        cols = np.flatnonzero(sec == s)
+        sub = np.where(mask[:, cols] & np.isfinite(r10[:, cols]) & (np.abs(r10[:, cols]) < 1), r10[:, cols], np.nan)
+        n = np.isfinite(sub).sum(axis=1)
+        with np.errstate(invalid="ignore"):
+            ind = np.where(n >= 5, np.nanmean(sub, axis=1), np.nan)
+        hit = (np.nan_to_num(r10[:, cols], nan=0) <= -drop) & (np.nan_to_num(ind, nan=-1)[:, None] >= 0) \
+              & mask[:, cols] & (np.nan_to_num(ni[:, cols]) > 0)
+        sig[:, cols] |= hit
+    first = sig.copy()
+    first[1:] &= ~sig[:-1]                    # first day of a dip only
+    return first
+
+
+def s_sp500_addition(mkt, tier):
+    """The first session a stock is an S&P 500 member after trading as a non-member for 60+ sessions: short that day's
+    open (signal set the day before, which is public: additions are announced about a week ahead) (Patel and Welch
+    2017; Greenwood and Sammon 2022: the inclusion pop now reverses after the effective date)."""
+    import refdata
+    sp = refdata.sp500(mkt)
+    was_out = pd.DataFrame((~sp & np.isfinite(mkt.c)).astype("int8")).rolling(60).sum().to_numpy() >= 60
+    sig = np.zeros_like(sp)
+    sig[:-1] = sp[1:] & was_out[:-1]          # day before the first member session
+    return sig & tier_mask(mkt, tier)
+
+
+def s_margin_expansion(mkt, tier, k):
+    """Each month's first session: buy the k stocks whose annual gross margin rose most versus the year before (at
+    least 3 points, profitable, revenue growing) (Lev and Thiagarajan 1993: gross margin gains signal pricing power
+    the market prices late)."""
+    def f():
+        import refdata
+        gp = refdata.fact(mkt, "GrossProfit", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        Y = _year_ago
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gm = gp / rev
+            d = gm - Y(gm)
+            ok = (rev > 0) & (Y(rev) > 0) & (rev > Y(rev)) & (ni > 0) & (d >= 0.03) & (d < 0.5) & (gm < 1)
+        return np.where(ok, d, np.nan).astype("float32")
+    score = _memo(mkt, "margin_expansion", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_loss_debt_raise(mkt, tier, q):
+    """A new direct financial obligation (8-K item 2.03: notes, credit lines, convertibles) filed by a company whose
+    latest annual net loss is larger than `q` of its cash: short the next open (loss-makers that borrow against a
+    thin cash pile are usually funding losses with convertibles that later convert into stock)."""
+    import refdata
+    ev = filings_8k(mkt, r"2\.03")
+    ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    cash = refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        burn = np.where((ni < 0) & (cash > 0), -ni / cash, np.nan)
+    return ev & (np.nan_to_num(burn) >= q) & tier_mask(mkt, tier)
+
+
+def s_cash_rich_low(mkt, tier, cover):
+    """A profitable stock (latest annual net income > 0) closes at a new 1-year low while its cash covers `cover`+ of
+    its market value: buy the next open (a cash cushion limits the downside of a capitulation low; Graham-style
+    margin of safety timed to the selling climax)."""
+    import refdata
+    cash = refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue")
+    li = refdata.fact(mkt, "Liabilities")
+    ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    mc = _mcap(mkt)
+    c = mkt.df["close"]
+    low = (c <= c.rolling(252, min_periods=200).min()).to_numpy(bool)
+    first = low.copy()
+    first[1:] &= ~low[:-1]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        cov = np.where((mc > 0) & (cash > 0), (cash - 0.5 * np.nan_to_num(li)) / mc, np.nan)
+    return first & (np.nan_to_num(cov) >= cover) & (np.nan_to_num(ni) > 0) & tier_mask(mkt, tier)
+
+
+def s_growth_dip(mkt, tier, k):
+    """Each month's first session: among stocks whose latest quarterly revenue is 30%+ above the quarter known a year
+    earlier, with positive quarterly gross profit, that close 40%+ under their 1-year high, buy the k fastest growers
+    (growth at a discount: the price fall is often a re-rating of the whole group, while the business keeps growing)."""
+    def f():
+        import refdata
+        rev = refdata.fact(mkt, "revenue", period="q")
+        gp = refdata.fact(mkt, "GrossProfit", period="q")
+        prev = _year_ago(rev)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            g = np.where((prev > 0) & (rev > 0) & (np.nan_to_num(gp) > 0), rev / prev - 1, np.nan)
+        return g.astype("float32")
+    g = _memo(mkt, "rev_growth_gp", f).astype("float64")
+    c = mkt.df["close"]
+    dd = (c / c.rolling(252, min_periods=200).max() - 1).to_numpy("float64")
+    score = np.where((g >= 0.3) & (g < 20) & (dd <= -0.4), g, np.nan)
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_dividend_capture(mkt, tier, rate):
+    """Two sessions before an ex-dividend date (ex-dates are announced weeks ahead), flag stocks with 4+ earlier
+    ex-dates whose raw price got back to the pre-ex close within 5 sessions at least `rate` of the time; the trade buys
+    the next open (the last day with the dividend) and holds through the ex-date (dividend capture, filtered to names
+    whose price has made up the dividend before)."""
+    d = _div_steps(mkt)
+    rc = mkt.rc
+    sig = np.zeros(d.shape, bool)
+    for j in np.flatnonzero(d.sum(axis=0) >= 5):
+        ev = np.flatnonzero(d[:, j])
+        rec = []
+        for t in ev:
+            w = rc[t:t + 5, j]
+            base = rc[t - 1, j] if t >= 1 else np.nan
+            rec.append(bool(np.isfinite(base) and np.isfinite(w).any() and np.nanmax(w) >= base))
+        for i, t in enumerate(ev):
+            st = t - 2
+            if st < 0:
+                continue
+            past = [r for te, r in zip(ev[:i], rec[:i]) if te + 5 <= st]
+            if len(past) >= 4 and np.mean(past) >= rate:
+                sig[st, j] = True
+    return sig & tier_mask(mkt, tier)
+
+
+def s_sp500_candidate(mkt, tier, k):
+    """First session of February, May, August and November (about a month before each quarterly S&P 500 change is
+    announced): buy the k biggest stocks by market value that are not in the index and meet its profit test (latest
+    annual and latest quarterly net income both positive; quarterly filers only, so foreign 20-F filers drop out).
+    The committee draws additions from this list, and index funds must buy them."""
+    import refdata
+    sp = refdata.sp500(mkt)
+    ni_a = refdata.fact(mkt, "NetIncomeLoss", period="a")
+    ni_q = refdata.fact(mkt, "NetIncomeLoss", period="q")
+    mc = _mcap(mkt)
+    score = np.where(~sp & (np.nan_to_num(ni_a) > 0) & (np.nan_to_num(ni_q) > 0) & (mc > 0), mc, np.nan)
+    firsts = _month_firsts(mkt)
+    rows = firsts[np.isin(mkt.dates[firsts].month, (2, 5, 8, 11))]
+    return _top_k(score, rows, tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_dividend_raise(mkt, tier, k):
+    """Each month's first session: among profitable companies whose annual dividends paid are 10%+ above the figure
+    known a year earlier and take 60% or less of annual net income, buy the k with the biggest increase (a raise the
+    company can afford signals management's confidence in future earnings; Lintner 1956, Benartzi, Michaely and
+    Thaler 1997 on dividend changes)."""
+    def f():
+        import refdata
+        dv = refdata.fact(mkt, "PaymentsOfDividends", period="a")
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        prev = _year_ago(dv)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            g = dv / prev - 1
+            pay = dv / ni
+        ok = (prev > 0) & (dv > 0) & (ni > 0) & (pay <= 0.6) & (g >= 0.10) & (g <= 2.0)
+        return np.where(ok, g, np.nan).astype("float32")
+    score = _memo(mkt, "dividend_raise", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_book_to_market(mkt, tier, k):
+    """Each month's first session: buy the k stocks with the highest book-to-market ratio (latest stockholders' equity
+    / market value, equity positive, ratio under 5) (Fama and French 1992: high book-to-market stocks earn more)."""
+    def f():
+        import refdata
+        be = refdata.fact(mkt, "StockholdersEquity")
+        mc = _mcap(mkt)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            bm = np.where((be > 0) & (mc > 0), be / mc, np.nan)
+        return np.where(bm < 5, bm, np.nan).astype("float32")
+    score = _memo(mkt, "book_to_market", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def _eps_streak(mkt):
+    """[T, N] int16 at the session a quarterly diluted EPS becomes usable: +s when it is the s-th straight quarter above
+    the same quarter a year earlier, -s when it falls short after s straight rises, 0 elsewhere. First-filed values
+    only; fourth quarters are not reported separately, so a streak counts the quarters that are."""
+    def f():
+        import refdata
+        df = refdata.facts_table("EarningsPerShareDiluted")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.zeros((mkt.T, mkt.N), dtype="int16")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals, filed = g["end"].to_numpy(), g["val"].to_numpy("float64"), g["filed"]
+            run = 0
+            for i in range(len(g)):
+                lag = ends[i] - np.timedelta64(365, "D")
+                j = np.flatnonzero(np.abs((ends[:i] - lag) / np.timedelta64(1, "D")) <= 20)
+                if len(j) == 0:
+                    run = 0
+                    continue
+                up = vals[i] > vals[j[-1]]
+                mark = run + 1 if up else -run
+                if mark:
+                    t = refdata._known_from(mkt, pd.Series([filed.iloc[i]]))[0]
+                    if t < mkt.T:
+                        out[t, col[tk]] = max(min(mark, 999), -999)
+                run = run + 1 if up else 0
+        return out
+    return _memo(mkt, "eps_streak", f)
+
+
+def s_eps_streak(mkt, tier, n):
+    """The session a quarterly report makes it exactly `n` straight quarters of diluted EPS above the same quarter a
+    year earlier: buy the next open (Barth, Elliott and Finn 1999: strings of rising earnings earn a growing
+    premium while they last)."""
+    return (_eps_streak(mkt) == n) & tier_mask(mkt, tier)
+
+
+def s_eps_streak_break(mkt, tier, n):
+    """The session a quarterly report shows diluted EPS below the same quarter a year earlier after `n`+ straight
+    rises: short the next open (the premium for an earnings string is lost when it breaks, and the re-rating takes
+    weeks)."""
+    return (_eps_streak(mkt) <= -n) & tier_mask(mkt, tier)
+
+
+def s_low_noa(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks with the lowest net operating assets, ((total assets
+    - cash) - (total liabilities - long-term debt)) / total assets known a year earlier (Hirshleifer, Hou, Teoh and
+    Zhang 2004: a bloated balance sheet means past earnings ran ahead of cash, and investors over-price it; lean
+    balance sheets earn more)."""
+    def f():
+        import refdata
+        at = refdata.fact(mkt, "Assets")
+        cash = np.nan_to_num(refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue"), nan=0.0)
+        li = refdata.fact(mkt, "Liabilities")
+        debt = np.nan_to_num(refdata.fact(mkt, "long_debt"), nan=0.0)
+        prev = _year_ago(at)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            noa = ((at - cash) - (li - debt)) / prev
+        fin = (refdata.sector(mkt, 2) >= 60) & (refdata.sector(mkt, 2) <= 69)
+        ok = (prev > 0) & (at > 0) & np.isfinite(li) & (noa > -1) & (noa < 5) & ~fin[None, :] & (refdata.sector(mkt, 2) > 0)[None, :]
+        return np.where(ok, -noa, np.nan).astype("float32")
+    score = _memo(mkt, "low_noa", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_margin_trough(mkt, tier, k):
+    """Each month's first session: among companies whose annual operating margin is 5+ points below the average of
+    the margins known one, two and three years earlier (that average above 5%), with revenue no more than 10% down
+    on the year, buy the k with the biggest shortfall (margins revert to a company's own norm: a temporary cost
+    squeeze on a business whose sales have held up tends to unwind, and the price recovers with it)."""
+    def f():
+        import refdata
+        oi = refdata.fact(mkt, "OperatingIncomeLoss", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            m = np.where(rev > 0, oi / rev, np.nan)
+            norm = (_year_ago(m, 252) + _year_ago(m, 504) + _year_ago(m, 756)) / 3
+            gap = norm - m
+            ok = (norm > 0.05) & (norm < 0.6) & (gap >= 0.05) & (m > -0.5) & (rev >= 0.9 * _year_ago(rev))
+        return np.where(ok, gap, np.nan).astype("float32")
+    score = _memo(mkt, "margin_trough", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def _eps_accel(mkt):
+    """[T, N] float32 at the session a quarterly diluted EPS becomes usable: (this quarter's change on the same quarter
+    a year earlier) minus (the previous quarter's change on its year-earlier quarter), in dollars a share; NaN
+    elsewhere or when either change is missing. A second array holds this quarter's change itself. First-filed
+    values only; fourth quarters are not reported separately, so the report after a year-end has no value."""
+    def f():
+        import refdata
+        df = refdata.facts_table("EarningsPerShareDiluted")
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed"]).drop_duplicates(["ticker", "end"], keep="first")
+        acc = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        chg = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        day = np.timedelta64(1, "D")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals, filed = g["end"].to_numpy(), g["val"].to_numpy("float64"), g["filed"]
+            d = np.full(len(g), np.nan)
+            for i in range(len(g)):
+                j = np.flatnonzero(np.abs((ends[:i] - (ends[i] - 365 * day)) / day) <= 20)
+                if len(j):
+                    d[i] = vals[i] - vals[j[-1]]
+            for i in range(1, len(g)):
+                near = abs((ends[i] - ends[i - 1]) / day - 91) <= 20
+                if near and np.isfinite(d[i]) and np.isfinite(d[i - 1]):
+                    t = refdata._known_from(mkt, pd.Series([filed.iloc[i]]))[0]
+                    if t < mkt.T:
+                        acc[t, col[tk]] = d[i] - d[i - 1]
+                        chg[t, col[tk]] = d[i]
+        return acc, chg
+    return _memo(mkt, "eps_accel", f)
+
+
+def s_eps_accel(mkt, tier, thr):
+    """A new quarterly report where diluted EPS is up on the same quarter a year earlier AND that year-on-year gain is
+    bigger than the previous quarter's gain by `thr`+ of the share price (raw close of the session before): buy the
+    next open (He and Narayanamoorthy 2020, 'Earnings acceleration and stock returns': investors price the level of
+    growth but are slow to price a pick-up in it). Jumps above 20% of the price are dropped as split or data
+    artefacts."""
+    acc, chg = _eps_accel(mkt)
+    rc = getattr(mkt, "rc", mkt.c)
+    px = np.full_like(rc, np.nan, dtype="float64")
+    px[1:] = rc[:-1]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        a = acc.astype("float64") / px
+        m = (a >= thr) & (a <= 0.20) & (chg.astype("float64") > 0)
+    return m & tier_mask(mkt, tier)
+
+
+def s_holder_selldown(mkt, tier):
+    """A resale prospectus for shares sold by existing holders (SEC form 424B7) known the session after filing, at a
+    company that had already traded for 120+ sessions: short the next open (large holders such as buyout sponsors
+    and founders choose when to sell, and pure secondary sales are followed by weak returns: Clarke, Dunbar and
+    Kahle 2004). The first such filing in 20 sessions only, so one deal's supplements count once."""
+    ev = sec_forms(mkt, r"424B7")
+    c = mkt.c
+    traded = np.zeros_like(ev)
+    traded[120:] = np.isfinite(c[:-120])
+    cs = np.cumsum(ev, axis=0)
+    prior = np.zeros_like(cs)
+    prior[1:] = cs[:-1]
+    back = np.zeros_like(cs)
+    back[21:] = cs[:-21]
+    return ev & traded & ((prior - back) == 0) & tier_mask(mkt, tier)
+
+
+def s_receivables_bloat(mkt, tier, k):
+    """Each month's first session: short the k non-financial stocks whose trade receivables grew most faster than
+    their sales over the past year (receivables growth minus annual revenue growth, 20 points or more; receivables
+    10%+ of assets) (Abarbanell and Bushee 1997, 1998: receivables running ahead of sales point to sales booked
+    early or customers paying late, and earnings disappoint later)."""
+    def f():
+        import refdata
+        rec = refdata.fact(mkt, "AccountsReceivableNetCurrent")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        at = refdata.fact(mkt, "Assets")
+        Y = _year_ago
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gap = (rec / Y(rec) - 1) - (rev / Y(rev) - 1)
+            ok = ((rec > 0) & (Y(rec) > 0) & (rev > 0) & (Y(rev) > 0) & (rec >= 0.1 * at) & (gap >= 0.2) & (gap < 10)
+                  & ~fin[None, :] & (sec > 0)[None, :])
+        return np.where(ok, gap, np.nan).astype("float32")
+    score = _memo(mkt, "receivables_bloat", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_revenue_inflection(mkt, tier, n):
+    """The session a quarterly report shows revenue 2%+ above the same quarter a year earlier after `n`+ straight
+    quarters below it: buy the next open (a business that has stopped shrinking gets re-rated from 'in decline' to
+    'recovering', and estimates built on the old trend are too low). First-filed values only; fourth quarters are
+    not reported separately, so the run counts the quarters that are. Changes beyond +/-100% are ignored as deals
+    or tag changes."""
+    def f():
+        import refdata
+        df = pd.concat([refdata.facts_table(c).assign(pri=i) for i, c in enumerate(refdata.ALIASES["revenue"])])
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed", "pri"]).drop_duplicates(["ticker", "end"], keep="first")
+        out = np.zeros((mkt.T, mkt.N), dtype="int16")      # straight declines before this rise, at its known session
+        day = np.timedelta64(1, "D")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals, filed = g["end"].to_numpy(), g["val"].to_numpy("float64"), g["filed"]
+            run = 0
+            for i in range(len(g)):
+                j = np.flatnonzero(np.abs((ends[:i] - (ends[i] - 365 * day)) / day) <= 20)
+                if len(j) == 0 or not vals[j[-1]] > 0:
+                    run = 0
+                    continue
+                ch = vals[i] / vals[j[-1]] - 1
+                if abs(ch) > 1:
+                    run = 0
+                    continue
+                if ch >= 0.02 and run > 0:
+                    t = refdata._known_from(mkt, pd.Series([filed.iloc[i]]))[0]
+                    if t < mkt.T:
+                        out[t, col[tk]] = min(run, 999)
+                run = run + 1 if ch < 0 else 0
+        return out
+    runs = _memo(mkt, "revenue_inflection", f)
+    return (runs >= n) & tier_mask(mkt, tier)
+
+
+def _q_yoy_change(mkt, concept):
+    """[T, N] float32 at the session a quarterly value of `concept` (a facts tag or a refdata ALIASES group) becomes
+    usable: that quarter's value minus the same quarter a year earlier; NaN elsewhere. A second array holds the
+    quarter's own value. First-filed values only; fourth quarters are not reported separately."""
+    def f():
+        import refdata
+        names = refdata.ALIASES.get(concept, [concept])
+        df = pd.concat([refdata.facts_table(c).assign(pri=i) for i, c in enumerate(names)])
+        span = (pd.to_datetime(df["end"]) - pd.to_datetime(df["start"])).dt.days
+        df = df[(span >= 75) & (span <= 105)].copy()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["ticker"].isin(col)]
+        df["end"] = pd.to_datetime(df["end"])
+        df = df.sort_values(["ticker", "end", "filed", "pri"]).drop_duplicates(["ticker", "end"], keep="first")
+        chg = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        lvl = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        day = np.timedelta64(1, "D")
+        for tk, g in df.groupby("ticker"):
+            g = g.reset_index(drop=True)
+            ends, vals, filed = g["end"].to_numpy(), g["val"].to_numpy("float64"), g["filed"]
+            for i in range(len(g)):
+                j = np.flatnonzero(np.abs((ends[:i] - (ends[i] - 365 * day)) / day) <= 20)
+                if len(j) == 0:
+                    continue
+                t = refdata._known_from(mkt, pd.Series([filed.iloc[i]]))[0]
+                if t < mkt.T:
+                    chg[t, col[tk]] = vals[i] - vals[j[-1]]
+                    lvl[t, col[tk]] = vals[i]
+        return chg, lvl
+    return _memo(mkt, ("q_yoy_change", concept), f)
+
+
+def s_tax_momentum(mkt, tier, thr):
+    """A new quarterly report where income tax expense is positive and up on the same quarter a year earlier by `thr`+
+    of total assets: buy the next open (Thomas and Zhang 2011, 'Tax expense momentum': a rise in tax expense signals
+    a rise in the profit the company itself treats as real and lasting, and prices are slow to take it in, beyond
+    the earnings surprise). Changes above 10% of assets are dropped as data artefacts."""
+    import refdata
+    chg, lvl = _q_yoy_change(mkt, "IncomeTaxExpenseBenefit")
+    at = refdata.fact(mkt, "Assets")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        x = np.where(at > 0, chg.astype("float64") / at, np.nan)
+        m = (x >= thr) & (x <= 0.10) & (lvl.astype("float64") > 0)
+    return m & tier_mask(mkt, tier)
+
+
+def s_deferred_revenue_growth(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks whose deferred revenue (cash already collected from
+    customers for goods or services not yet delivered) grew most over the past year relative to total assets a year
+    earlier, where it is 2%+ of assets (Prakash and Sinha 2013: a growing deferred revenue balance is revenue
+    already in the bag for coming quarters, while its costs are expensed now, so current profits understate the
+    business and the market under-reacts). Growth above 50% of assets is dropped as a deal or tag change."""
+    def f():
+        import refdata
+        dr = refdata.fact(mkt, "deferred_revenue")
+        at = refdata.fact(mkt, "Assets")
+        Y = _year_ago
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            g = (dr - Y(dr)) / Y(at)
+            ok = ((dr > 0) & (Y(dr) > 0) & (Y(at) > 0) & (dr >= 0.02 * at) & (g > 0) & (g < 0.5)
+                  & ~fin[None, :] & (sec > 0)[None, :])
+        return np.where(ok, g, np.nan).astype("float32")
+    score = _memo(mkt, "deferred_revenue_growth", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_order_book_growth(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks whose remaining performance obligation (signed
+    customer contracts not yet delivered or billed, disclosed since 2018) grew most over the past year relative to
+    annual revenue, where it is 10%+ of revenue (a growing order book is future revenue already contracted; it is
+    a footnote number that screens and headline results leave out). Growth above 2x revenue is dropped as a deal
+    or a change in what is disclosed."""
+    def f():
+        import refdata
+        rpo = refdata.fact(mkt, "RevenueRemainingPerformanceObligation")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        Y = _year_ago
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            g = (rpo - Y(rpo)) / rev
+            ok = ((rpo > 0) & (Y(rpo) > 0) & (rev > 0) & (rpo >= 0.1 * rev) & (g > 0) & (g < 2)
+                  & ~fin[None, :] & (sec > 0)[None, :])
+        return np.where(ok, g, np.nan).astype("float32")
+    score = _memo(mkt, "order_book_growth", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_organisation_capital(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks with the most organisation capital for their size,
+    measured against their own industry: the last five years of selling, general and administrative spending, each
+    year written down 15% a year, over total assets, minus the median of the same 2-digit SIC industry (Eisfeldt and
+    Papanikolaou 2013: spending on people, systems and brand builds an asset the balance sheet leaves out, and
+    companies rich in it have earned more). Needs 3+ years of annual figures."""
+    def f():
+        import refdata
+        sga = refdata.fact(mkt, "SellingGeneralAndAdministrativeExpense", period="a")
+        at = refdata.fact(mkt, "Assets")
+        stock = np.zeros_like(sga)
+        n = np.zeros_like(sga)
+        for j in range(5):
+            x = sga if j == 0 else _year_ago(sga, 252 * j)
+            good = np.isfinite(x) & (x > 0)
+            stock += np.where(good, x * 0.85 ** j, 0.0)
+            n += good
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            oc = np.where((n >= 3) & (at > 0) & ~fin[None, :] & (sec > 0)[None, :], stock / at, np.nan)
+        oc = np.where(oc < 20, oc, np.nan)
+        out = np.full(oc.shape, np.nan, dtype="float32")
+        for t in _month_firsts(mkt):
+            row = pd.Series(oc[t])
+            med = row.groupby(sec).transform("median")
+            cnt = row.groupby(sec).transform("count")
+            out[t] = np.where(cnt >= 5, row - med, np.nan)
+        return out
+    score = _memo(mkt, "organisation_capital", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_goodwill_bloat(mkt, tier, k):
+    """Each month's first session: short the k non-financial stocks with the most goodwill relative to total assets
+    (20%+) whose annual operating income is under 3% of assets (Li and Sloan 2017: goodwill from past deals that no
+    longer earns its keep is written down late, and the shares lag until it is)."""
+    def f():
+        import refdata
+        gw = refdata.fact(mkt, "Goodwill")
+        at = refdata.fact(mkt, "Assets")
+        oi = refdata.fact(mkt, "OperatingIncomeLoss", period="a")
+        sec = refdata.sector(mkt, 2)
+        fin = (sec >= 60) & (sec <= 69)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            share = gw / at
+            ok = (gw > 0) & (at > 0) & (share >= 0.2) & (share <= 1) & (oi / at < 0.03) & ~fin[None, :] & (sec > 0)[None, :]
+        return np.where(ok, share, np.nan).astype("float32")
+    score = _memo(mkt, "goodwill_bloat", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def extra_forms(mkt, pattern):
+    """[T, N] bool from our own extra SEC form history (research-data sec/forms_extra.csv.gz, 2015 on; built by
+    research/news_history/fundamentals_backfill.py part `forms`: spin-off registrations, late-filing notices, staff
+    share plans, going-private, new listings, merger proxies, proxy fights). A filing whose form matches `pattern`
+    counts on the session AFTER its filing date. Rows map to tickers by cik through our point-in-time observations
+    (nearest within 2 years), falling back to the ticker stored with the row, as sec_forms does."""
+    def f():
+        import io
+        import refdata
+        x = pd.read_csv(io.BytesIO(refdata._rd_file("sec/forms_extra.csv.gz")), compression="gzip", dtype={"ticker": str})
+        x = x[x.form.astype(str).str.fullmatch(pattern)]
+        x = x.assign(date=pd.to_datetime(x.filing_date).astype("datetime64[ns]"),
+                     cik=pd.to_numeric(x.cik, errors="coerce")).dropna(subset=["cik"]).sort_values("date")
+        obs = _cik_ticker_obs()
+        obs = obs.assign(date=obs.date.astype("datetime64[ns]"))
+        m = pd.merge_asof(x, obs.rename(columns={"ticker": "pit"}), on="date", by="cik", direction="nearest",
+                          tolerance=pd.Timedelta(days=730))
+        m["sym"] = m.pit.where(m.pit.notna(), m.ticker)
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        m = m[m.sym.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, m.date.values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        out = np.zeros((mkt.T, mkt.N), bool)
+        out[ti[keep], m.sym[keep].map(col).to_numpy()] = True
+        return out
+    return _memo(mkt, ("extraforms", pattern), f)
+
+
+def _first_in(ev, quiet):
+    """Keep an event only when the stock had none in the `quiet` sessions before it."""
+    cs = np.cumsum(ev, axis=0)
+    prior = np.zeros_like(cs)
+    prior[1:] = cs[:-1]
+    back = np.zeros_like(cs)
+    back[quiet + 1:] = cs[:-(quiet + 1)]
+    return ev & ((prior - back) == 0)
+
+
+def s_spinoff_child(mkt, tier, lag):
+    """A company that filed a Form 10 share registration (10-12B, how a spin-off's new shares are registered) in the
+    400 sessions before its first trading day, or within 5 after: buy `lag` sessions after that first day (B148.
+    Cusatis, Miles and Woolridge 1993; McConnell and Ovtchinnikov 2004: spun-off companies are sold at first by
+    holders who never chose them, then outperform once that selling is done)."""
+    ev = extra_forms(mkt, r"10-12B(/A)?")
+    first = _first_day(mkt)
+    sig = np.zeros((mkt.T, mkt.N), bool)
+    for n in np.flatnonzero(first < mkt.T):
+        f0 = int(first[n])
+        if ev[max(0, f0 - 400):f0 + 6, n].any() and f0 + lag < mkt.T:
+            sig[f0 + lag, n] = True
+    return sig & tier_mask(mkt, tier)
+
+
+def s_late_notice(mkt, tier):
+    """A notice that the annual or quarterly report will be late (NT 10-K or NT 10-Q), the first in 250 sessions,
+    known the session after filing: short the next open (B149. Bartov, DeFond and Konchitchki 2017: late-filing
+    notices are followed by weeks of weak returns, more so when the reason is an accounting problem)."""
+    return _first_in(extra_forms(mkt, r"NT 10-[KQ]"), 250) & tier_mask(mkt, tier)
+
+
+def s_proxy_fight(mkt, tier):
+    """The first contested-proxy filing in 250 sessions (DEFC14A, PREC14A or DFAN14A: a shareholder asks holders to
+    vote against the board), known the session after filing: buy the next open (B150. Mulherin and Poulsen 1998;
+    Fos 2017: proxy contests lift value through the changes they force, and part of the gain comes after the
+    first filing)."""
+    return _first_in(extra_forms(mkt, r"DEFC14A|PREC14A|DFAN14A"), 250) & tier_mask(mkt, tier)
+
+
+def s_s8_young_listing(mkt, tier):
+    """Same rule as the untestable s8_young_short of 10 Dec, now with a form history that holds S-8s: a Form S-8
+    at a company that started trading 20-250 sessions ago, known the session after filing: short the next open
+    (B151)."""
+    ev = extra_forms(mkt, r"S-8")
+    first = _first_day(mkt)
+    age = np.arange(mkt.T)[:, None] - first[None, :]
+    return ev & (age >= 20) & (age <= 250) & tier_mask(mkt, tier)
+
+
+def s_offering_gapdown(mkt, tier):
+    """A priced share offering (424B4 or 424B5 prospectus, known the session after filing) or an unregistered share
+    sale (8-K item 3.02, known by that day's close) where the stock closed 10%+ down on the day it became known or
+    the session before (the pricing day), at a stock that had traded 120+ sessions: short the next open (B152, weekly
+    pattern study W2026-12-11-1: new supply and discounted holders sell into bounces, so the gap down continues)."""
+    c = mkt.c
+    ret = day_ret(mkt)
+    prev = np.full_like(ret, np.nan)
+    prev[1:] = ret[:-1]
+    with np.errstate(invalid="ignore"):
+        fell_two = (np.fmin(ret, prev) <= -0.10)
+        fell_one = ret <= -0.10
+    ev = (sec_forms(mkt, r"424B[45]") & fell_two) | (filings_8k(mkt, r"3\.02") & fell_one)
+    traded = np.zeros_like(ev)
+    traded[120:] = np.isfinite(c[:-120])
+    return ev & traded & (c >= 5) & tier_mask(mkt, tier)
+
+
+def s_gap_hold_follow(mkt, tier, g):
+    """gap_hold_long's signal, taken only when the follow-through gauge known before the entry day's open (average
+    next-day return of the last 5 sessions' 10%+ movers) is positive (B154, weekly pattern study W2026-12-18-1: big
+    movers keep running in some weeks and reverse in others, and a defended gap should only be bought in the
+    former). One pre-set condition."""
+    ft = follow_through(mkt)
+    nxt = np.r_[ft[1:], np.nan]                       # the gauge for day t+1 uses moves up to day t's close
+    with np.errstate(invalid="ignore"):
+        on = np.nan_to_num(nxt, nan=-1.0) > 0
+    return s_gap_hold(mkt, tier, g) & on[:, None]
+
+
+def _run_length(on):
+    """Sessions in a row that `on` has been true, counted at each session (0 when it is false)."""
+    out = np.zeros(on.shape, np.int32)
+    out[0] = on[0]
+    for t in range(1, on.shape[0]):
+        out[t] = np.where(on[t], out[t - 1] + 1, 0)
+    return out
+
+
+def s_threshold_entry(mkt, tier):
+    """A stock appears on an exchange Regulation SHO threshold list (10,000+ shares and 0.5% of the share count
+    undelivered for 5 settlement days) after 60 sessions off it. The list comes out that evening: short the next open
+    (B162. Autore, Boulton and Braga-Alves 2015: stocks with persistent delivery failures are hard to short,
+    overvalued, and lag afterwards). NOT registered until research-data fails/threshold.csv.gz exists."""
+    import refdata
+    return _first_in(refdata.threshold_list(mkt), 60) & tier_mask(mkt, tier)
+
+
+def s_threshold_closeout(mkt, tier, days):
+    """A stock has been on a threshold list `days` sessions in a row: buy the next open (B163. Rule 203(b)(3) forces
+    a failure in a threshold stock that lasts 13 settlement days to be closed out by buying the shares, so the days
+    after session 8-10 on the list carry forced buying). NOT registered until fails/threshold.csv.gz exists."""
+    import refdata
+    return (_run_length(refdata.threshold_list(mkt)) == days) & tier_mask(mkt, tier)
+
+
+def s_ftd_heavy(mkt, tier, thr):
+    """The newest public SEC fails-to-deliver file shows a peak balance of at least `thr` of the share count, and the
+    one before it did not (nor any in the last 40 sessions): short the next open (B164. Stratmann and Welborn 2016:
+    heavy failures come before weak returns). The files are public two to five weeks late; refdata.ftd_peak uses a
+    cautious public date. NOT registered until research-data fails/ftd_<year>.csv.gz exists."""
+    import refdata
+    import sec_shares
+    with np.errstate(invalid="ignore", divide="ignore"):
+        frac = refdata.ftd_peak(mkt) / sec_shares.load(mkt)
+    heavy = np.nan_to_num(frac) >= thr
+    heavy &= np.nan_to_num(frac) <= 0.5                        # above half the share count is a split or data error
+    edge = heavy.copy()
+    edge[1:] &= ~heavy[:-1]
+    edge[0] = False
+    return _first_in(edge, 40) & tier_mask(mkt, tier)
+
+
+def s_trend_factor(mkt, tier, k):
+    """Han, Zhou and Zhu (2016) trend factor, price only. At each month end, the stock's moving averages of the close
+    over 3, 5, 10, 20, 50, 100 and 200 sessions, each divided by today's close, are the features. Every month the
+    cross-section of the month's return is regressed on last month-end's features (tier stocks only); the forecast
+    is today's features times the average of the last 12 monthly slopes (at least 6). Buy the k highest forecasts.
+    Only data up to the month-end close is used: the newest slope pairs last month's features with this month's
+    return, which is known at today's close."""
+    lags = (3, 5, 10, 20, 50, 100, 200)
+    me = _month_ends(mkt)
+    mask = tier_mask(mkt, tier)
+
+    def feats():
+        c = mkt.df["close"]
+        out = []
+        for L in lags:
+            ma = c.rolling(L, min_periods=L).mean().to_numpy("float64")[me]
+            out.append(ma / mkt.c[me])
+        return np.stack(out, axis=-1)                   # [M, N, F]
+    X = _memo(mkt, ("trend_feats", tuple(lags)), feats)
+    cme = mkt.c[me]
+    score = np.full((mkt.T, mkt.N), np.nan)
+    betas = []
+    for j in range(1, len(me)):
+        r = cme[j] / cme[j - 1] - 1
+        x = X[j - 1]
+        ok = mask[me[j - 1]] & np.isfinite(r) & np.isfinite(x).all(axis=1) & (np.abs(r) < 3)
+        if ok.sum() >= 100:
+            A = np.c_[np.ones(ok.sum()), x[ok]]
+            b, *_ = np.linalg.lstsq(A, r[ok], rcond=None)
+            betas.append(b[1:])
+        else:
+            betas.append(None)
+        recent = [b for b in betas[-12:] if b is not None]
+        if len(recent) >= 6:
+            bavg = np.mean(recent, axis=0)
+            xj = X[j]
+            good = np.isfinite(xj).all(axis=1)
+            s = np.full(mkt.N, np.nan)
+            s[good] = xj[good] @ bavg
+            score[me[j]] = s
+    return _top_k(score, me, mask, k)
+
+
+def _industry_gap(mkt, x, min_names=5):
+    """[T, N] float32, filled on each month's first session only: x minus the median of the same 2-digit SIC industry
+    (5+ names with a value), financials (SIC 60-69) and stocks with no industry code left out."""
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    ok = ~((sec >= 60) & (sec <= 69)) & (sec > 0)
+    x = np.where(ok[None, :], x, np.nan)
+    out = np.full(x.shape, np.nan, dtype="float32")
+    for t in _month_firsts(mkt):
+        row = pd.Series(x[t])
+        med = row.groupby(sec).transform("median")
+        cnt = row.groupby(sec).transform("count")
+        out[t] = np.where(cnt >= min_names, row - med, np.nan)
+    return out
+
+
+def s_cash_conversion_cycle(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks with the shortest cash conversion cycle against
+    their own industry: days of stock held plus days customers take to pay, minus days the company takes to pay its
+    suppliers (inventory and payables over annual cost of sales, receivables over annual revenue, times 365). Wang
+    2019, 'The cash conversion cycle spread': companies that turn stock and bills into cash fastest have earned
+    about 7% a year more than the slowest, within industries too. A missing inventory figure counts as none (service
+    companies); cycles outside -365 to +730 days are dropped as data artefacts."""
+    def f():
+        import refdata
+        inv = np.nan_to_num(refdata.fact(mkt, "InventoryNet"), nan=0.0)
+        ar = refdata.fact(mkt, "AccountsReceivableNetCurrent")
+        ap = refdata.fact(mkt, "AccountsPayableCurrent")
+        cogs = refdata.fact(mkt, "cost_of_sales", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ccc = 365.0 * (inv / cogs + ar / rev - ap / cogs)
+        good = (cogs > 0) & (rev > 0) & (ar >= 0) & (ap >= 0) & (inv >= 0) & (ccc > -365) & (ccc < 730)
+        return _industry_gap(mkt, np.where(good, ccc, np.nan))
+    score = -_memo(mkt, "cash_conversion_cycle", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_operating_leverage(mkt, tier, k):
+    """Each month's first session: buy the k non-financial stocks with the highest operating leverage against their
+    own industry: annual running costs (cost of sales plus selling, general and administrative expense) over total
+    assets (Novy-Marx 2011, 'Operating leverage': companies that push the most cost through each dollar of assets
+    have earned more, and the measure is not the same as cheapness). Needs both cost lines; ratios above 20 are
+    dropped as data artefacts."""
+    def f():
+        import refdata
+        cogs = refdata.fact(mkt, "cost_of_sales", period="a")
+        sga = refdata.fact(mkt, "SellingGeneralAndAdministrativeExpense", period="a")
+        at = refdata.fact(mkt, "Assets")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ol = (cogs + sga) / at
+        good = (cogs > 0) & (sga > 0) & (at > 0) & (ol < 20)
+        return _industry_gap(mkt, np.where(good, ol, np.nan))
+    score = _memo(mkt, "operating_leverage", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_cash_tax_gap(mkt, tier, k):
+    """Each month's first session: short the k non-financial stocks whose reported profit is least backed by tax
+    actually paid: annual pre-tax profit of 2%+ of assets, with cash taxes paid under 10% of it, ranked by the unpaid
+    part (21% of pre-tax profit minus cash taxes paid) over total assets (Lev and Nissim 2004, 'Taxable income,
+    future earnings, and equity values'; Hanlon 2005: profit that the tax return does not show tends not to last).
+    Gaps above 10% of assets are dropped as data artefacts."""
+    def f():
+        import refdata
+        pti = refdata.fact(mkt, "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                           period="a")
+        paid = refdata.fact(mkt, "IncomeTaxesPaidNet", period="a")
+        at = refdata.fact(mkt, "Assets")
+        sec = refdata.sector(mkt, 2)
+        ok = ~((sec >= 60) & (sec <= 69)) & (sec > 0)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gap = (0.21 * pti - paid) / at
+            good = ok[None, :] & (at > 0) & (pti / at >= 0.02) & np.isfinite(paid) & (paid < 0.10 * pti) & (gap < 0.10)
+        return np.where(good, gap, np.nan).astype("float32")
+    score = _memo(mkt, "cash_tax_gap", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_newsy_month_industry(mkt, tier, k):
+    """Each month's first session: buy k stocks from the three 2-digit SIC industries (10+ stocks at $3m+/day) that
+    the earnings calendar favours for the coming month, at most a third of k from each, most liquid first. An
+    industry's reading is its average return over the whole market's in the last four 'newsy' months (January,
+    April, July, October: the first month of a quarter, when the first results of the season arrive; 3+ needed).
+    If the coming month is itself newsy, the industries with the LOWEST reading are bought; otherwise the highest
+    (Guo 2025, 'Earnings extrapolation and predictable stock market returns'; Guo and Wachter 2026: investors treat
+    the later results in a season as fresh news although they repeat the first month's, so first-month returns carry
+    on through the quarter and reverse when the next season opens; present across industries)."""
+    def f():
+        import refdata
+        sec = refdata.sector(mkt, 2)
+        c = mkt.c
+        firsts = _month_firsts(mkt)
+        liquid = mkt.main | mkt.small
+        cal = mkt.dates.month.to_numpy()
+        exc = {}                                                  # month number j -> Series(industry -> excess return)
+        for j in range(1, len(firsts) - 1):
+            a, b = firsts[j], firsts[j + 1]
+            if cal[a] not in (1, 4, 7, 10):
+                continue
+            with np.errstate(invalid="ignore", divide="ignore"):
+                r = c[b - 1] / c[a - 1] - 1
+            ok = liquid[a] & np.isfinite(r) & (sec > 0) & (np.abs(r) < 5)
+            if ok.sum() < 200:
+                continue
+            g = pd.DataFrame({"s": sec[ok], "r": r[ok]}).groupby("s")["r"].agg(["mean", "size"])
+            exc[j] = g[g["size"] >= 10]["mean"] - r[ok].mean()
+        out = np.full(c.shape, np.nan, dtype="float32")
+        dv = (mkt.df["close"] * mkt.df["volume"]).rolling(20, min_periods=10).mean().shift(1).to_numpy("float64")
+        for j in range(1, len(firsts)):
+            t = firsts[j]
+            past = [exc[i] for i in sorted(exc) if i < j][-4:]
+            if len(past) < 4:
+                continue
+            tab = pd.concat(past, axis=1)
+            x = tab.mean(axis=1)[tab.notna().sum(axis=1) >= 3]
+            if cal[t] in (1, 4, 7, 10):
+                x = -x
+            ind = pd.Series(sec).map(x).to_numpy("float64")
+            liq = pd.Series(dv[t]).rank(pct=True).to_numpy("float64")
+            out[t] = ind + 1e-6 * np.nan_to_num(liq)              # industry reading, most liquid first inside it
+        return out
+    score = _memo(mkt, "newsy_month_industry", f).astype("float64")
+    import refdata
+    sec = refdata.sector(mkt, 2)
+    mask = tier_mask(mkt, tier)
+    sig = np.zeros(score.shape, dtype=bool)
+    per = -(-k // 3)
+    for t in _month_firsts(mkt):
+        ok = mask[t] & np.isfinite(score[t])
+        if not ok.any():
+            continue
+        order = np.flatnonzero(ok)[np.argsort(-score[t][ok])]
+        took, n = {}, 0
+        best = list(dict.fromkeys(sec[order]))[:3]                # the three best industries with a tier stock
+        for i in order:
+            if sec[i] in best and took.get(sec[i], 0) < per and n < k:
+                sig[t, i] = True
+                took[sec[i]] = took.get(sec[i], 0) + 1
+                n += 1
+    return sig
+
+
+def s_sbc_heavy(mkt, tier, k):
+    """Each month's first session: short the k non-financial stocks paying the most in shares for their size against
+    their own industry: annual stock-based compensation over annual revenue, minus the industry median (Mohanram,
+    White and Zhao 2020, 'Stock-based compensation, financial analysts, and equity overvaluation': analysts leave
+    share pay out of the profit they value, so heavy payers are priced too high and returned about 5% a year less).
+    Needs revenue; ratios above 2 (next to no revenue) are dropped."""
+    def f():
+        import refdata
+        sbc = refdata.fact(mkt, "ShareBasedCompensation", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            x = sbc / rev
+        good = (sbc > 0) & (rev > 0) & (x <= 2)
+        return _industry_gap(mkt, np.where(good, x, np.nan))
+    score = _memo(mkt, "sbc_heavy", f).astype("float64")
+    return _top_k(score, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(score), k)
+
+
+def s_offering_after_fall(mkt, tier):
+    """A priced share offering (424B4 or 424B5 prospectus, known the session after filing) or an unregistered share
+    sale (8-K item 3.02, known by that day's close) at a stock already down 15%+ over the 20 sessions to the prior
+    close, traded 120+ sessions: short the next open (news tracker inbox N-offering-run_up_20d-down_15%plus-x_d1:
+    a company that sells shares into a falling price is selling because it must, and the fall continues). The
+    tracker enters at the close of the reaction day; filing dates carry no time, so this enters one to two sessions
+    later."""
+    c = mkt.c
+    r20 = np.full(c.shape, np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r20[21:] = c[20:-1] / c[:-21] - 1
+        fell = r20 <= -0.15
+    ev = sec_forms(mkt, r"424B[45]") | filings_8k(mkt, r"3\.02")
+    traded = np.zeros_like(ev)
+    traded[120:] = np.isfinite(c[:-120])
+    return ev & fell & traded & tier_mask(mkt, tier)
+
+
+def s_results_volume(mkt, tier, m):
+    """A results 8-K (item 2.02) became known by the close and that session's volume was `m`+ times the stock's
+    average over the prior 60 sessions (40+ needed), whichever way the price went: buy the next open (Garfinkel and
+    Sokobin 2006, 'Volume, opinion divergence, and returns': returns after results rise steadily with the part of
+    results-day volume that normal trading does not explain; heavy volume marks disagreement that settles upward
+    as the doubters are priced out)."""
+    ev = filings_8k(mkt, r"2\.02")
+    vol = mkt.df["volume"]
+    norm = _memo(mkt, "vol60_prior", lambda: vol.rolling(60, min_periods=40).mean().shift(1).to_numpy("float64"))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        heavy = np.nan_to_num(vol.to_numpy("float64") / norm) >= m
+    return ev & heavy & tier_mask(mkt, tier)
+
+
+def s_convert_issue(mkt, tier):
+    """An 8-K known by the close that reports a new agreement (item 1.01), a new debt obligation (2.03) and an
+    unregistered sale of equity (3.02) together, with no deal closing or change of control (2.01, 5.01) in it: the
+    usual filing when a privately placed convertible note closes, a few days after pricing. Stock traded 120+
+    sessions: buy the next open (de Jong, Dutordoir, van Genuchten and Verwijmeren 2012, 'Convertible arbitrage
+    price pressure and short-sale constraints': much of the fall around a convertible issue is hedge funds shorting
+    the shares against the notes they bought, selling that says nothing about the company; the test is whether the
+    price comes back once that selling is done)."""
+    ev = filings_8k(mkt, r"^(?=.*1\.01)(?=.*2\.03)(?=.*3\.02)(?!.*2\.01)(?!.*5\.01)")
+    traded = np.zeros_like(ev)
+    traded[120:] = np.isfinite(mkt.c[:-120])
+    return ev & traded & tier_mask(mkt, tier)
+
+
+def s_insider_sell_silence(mkt, tier, years):
+    """Each month's first session: buy stocks whose insiders filed open-market SALES in the calendar month just
+    ended in each of the previous `years` years but filed none in it this year (Hong and Li 2019, 'The information
+    content of sudden insider silence': insiders who sell on a routine go quiet when they know good news is coming,
+    and investors under-react to a trade that did not happen). The paper follows each insider; the store has no
+    person ids, so the routine is judged for the company as a whole. Months after the store's last filing are never
+    read as silence."""
+    def build():
+        ins = pd.read_csv(_sec_dir() / "insider.csv.gz", usecols=["ticker", "filing_date", "side"])
+        ins = ins[ins.side == "sell"]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        when = pd.to_datetime(ins.filing_date)
+        last = when.max().to_period("M")
+        if when.max() < last.to_timestamp(how="end").normalize():
+            last -= 1                                        # the store's final month is not complete
+        ym = when.dt.to_period("M")
+        sold = set(zip(ins.ticker.map(col).to_numpy(), ym.astype(str)))
+        by_month = {}
+        for n, m in sold:
+            by_month.setdefault(m, set()).add(n)
+        return by_month, last
+    by_month, last = _memo(mkt, "insider_sell_months", build)
+    sig = np.zeros((mkt.T, mkt.N), dtype=bool)
+    mask = tier_mask(mkt, tier)
+    for t in _month_firsts(mkt):
+        prev = mkt.dates[t].to_period("M") - 1
+        if prev > last:
+            continue
+        need = [by_month.get(str(prev - 12 * j), set()) for j in range(1, years + 1)]
+        routine = set.intersection(*need) - by_month.get(str(prev), set())
+        if routine:
+            idx = np.fromiter(routine, dtype=int)
+            sig[t, idx] = mask[t, idx]
+    return sig
+
+
+def s_opportunistic_insider(mkt, tier, floor):
+    """GitHub sweep G2026-12-23-1 (bagoldbe/form4lab is_routine flag; Cohen, Malloy and Pomorski 2012). First
+    open-market insider purchase filing (Form 4, not a 10b5-1 plan trade, value >= floor) in 60 sessions at a company
+    whose insiders did NOT file buys in that calendar month in each of the last 3 years (not a routine,
+    calendar-driven buyer). Signal the session after the filing (filings land after the close). The store has no
+    person ids, so routine is judged for the company as a whole. Handed-over code changed in one place: its plan
+    filter kept only empty rows, which dropped every filing after March 2023 (see _no_plan)."""
+    def build():
+        d = _sec_dir()
+        ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "value_usd", "plan_10b5_1"])
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)].copy()
+        fd = pd.to_datetime(ins.filing_date)
+        ins["y"], ins["m"] = fd.dt.year, fd.dt.month
+        seen = set(zip(ins.ticker, ins.y, ins.m))
+        ins["routine"] = [all((t, y - k, m) in seen for k in (1, 2, 3)) for t, y, m in zip(ins.ticker, ins.y, ins.m)]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        ins, ti = ins[keep], ti[keep]
+        j = ins.ticker.map(col).to_numpy()
+        ANY = np.zeros((mkt.T, mkt.N), dtype="float32")          # any buy filing (for the 60-session quiet rule)
+        np.add.at(ANY, (ti, j), 1)
+        V = np.zeros((mkt.T, mkt.N), dtype="float64")            # value of opportunistic buys that session
+        opp = ~ins.routine.to_numpy()
+        np.add.at(V, (ti[opp], j[opp]), ins.value_usd.fillna(0).to_numpy("float64")[opp])
+        prior = pd.DataFrame(ANY).rolling(60, min_periods=1).sum().shift(1).fillna(0).to_numpy()
+        return V, prior
+    V, prior = _memo(mkt, "insider_opportunistic", build)
+    return tier_mask(mkt, tier) & (V > 0) & (V >= floor) & (prior == 0)
+
+
+def _atypicality(mkt):
+    """[T, N] float, filled on each month's first session: how badly a firm's profile fits the usual pattern
+    (Weibels 2026, 'Hard to process: atypical firms and the cross-section of expected stock returns', CFR working
+    paper 26-05). The paper fits an autoencoder to 117 characteristics and scores each firm by its reconstruction
+    error. Here, fixed before any result: twelve characteristics we hold (size by traded value, leverage, return on
+    assets, gross profit to assets, asset growth, sales growth, cash to assets, accruals, asset turnover, 12-1 month
+    momentum, 60-day volatility, distance from the 52-week high), each ranked across the $3m+/day universe that day
+    (missing = middle, at least nine present); a 4-component linear fit (the linear form of an autoencoder) learned
+    on the 36 earlier months only; score = root mean squared error of the firm's own profile under that fit."""
+    def f():
+        import refdata
+        c = mkt.df["close"]
+        at = refdata.fact(mkt, "Assets")
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            pos = at > 0
+            feats = [
+                np.log(mkt.dollar_vol.to_numpy("float64")),
+                np.where(pos, refdata.fact(mkt, "Liabilities") / at, np.nan),
+                np.where(pos, ni / at, np.nan),
+                np.where(pos, refdata.fact(mkt, "GrossProfit", period="a") / at, np.nan),
+                np.where(pos & (_year_ago(at) > 0), at / _year_ago(at) - 1, np.nan),
+                np.where((rev > 0) & (_year_ago(rev) > 0), rev / _year_ago(rev) - 1, np.nan),
+                np.where(pos, refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue") / at, np.nan),
+                np.where(pos, (ni - refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")) / at, np.nan),
+                np.where(pos, rev / at, np.nan),
+                (c.shift(21) / c.shift(252) - 1).to_numpy("float64"),
+                pd.DataFrame(day_ret(mkt)).rolling(60, min_periods=40).std().to_numpy("float64"),
+                (c / c.rolling(252, min_periods=120).max()).to_numpy("float64"),
+            ]
+        univ = mkt.main | mkt.small
+        rows, X = _month_firsts(mkt), {}
+        for t in rows:
+            F = np.stack([a[t] for a in feats], axis=1)
+            F[~np.isfinite(F)] = np.nan
+            idx = np.flatnonzero(univ[t] & (np.isfinite(F).sum(axis=1) >= 9))
+            if len(idx) < 200:
+                continue
+            R = pd.DataFrame(F[idx]).rank(pct=True).to_numpy() - 0.5      # each characteristic to (-0.5, 0.5]
+            X[t] = (idx, np.nan_to_num(R, nan=0.0))
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        keys = sorted(X)
+        for i, t in enumerate(keys):
+            past = keys[max(0, i - 36):i]                                   # earlier months only
+            if len(past) < 12:
+                continue
+            P = np.vstack([X[q][1] for q in past])
+            mu = P.mean(axis=0)
+            V = np.linalg.svd(P - mu, full_matrices=False)[2][:4].T
+            idx, R = X[t]
+            Z = R - mu
+            err = Z - Z @ V @ V.T
+            out[t, idx] = np.sqrt((err ** 2).mean(axis=1))
+        return out
+    return _memo(mkt, "atypicality", f).astype("float64")
+
+
+def s_atypical_firm(mkt, tier, k, side):
+    """Each month's first session: the k most atypical firms in the tier (side -1, to short) or the k most typical
+    (side +1, to buy). See _atypicality."""
+    a = _atypicality(mkt)
+    return _top_k(-side * a, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
+
+
+def _daily_return_info(mkt):
+    """[T, N] float, filled on each month's last session: next month's expected return read from the shape of the
+    last 21 daily returns (Cakici, Fieberg, Neszveda, Bianchi and Zaremba, January 2026, 'A unified framework for
+    anomalies based on daily returns'). As in the paper: two views of the same 21 returns, in time order (when in
+    the month the moves came) and sorted by size (how extreme they were), mapped to the next month's return by an
+    elastic net re-fitted once a year on everything earlier. Fixed before any result: $3m+/day stocks at $5 or
+    more with all 21 returns present; every input and the target taken relative to that day's other stocks after
+    clipping at the 1st and 99th percentile; target = the next 21 sessions (next open to the 21st close); elastic
+    net half lasso, half ridge, penalty picked by 5-fold cross-validation over blocks of training months; a year's
+    fit uses only months whose 21-session outcome was complete before that year's first scored month; at least 24
+    training months; a fit that keeps no input scores nothing that year."""
+    def f():
+        from sklearn.linear_model import ElasticNetCV
+        r = day_ret(mkt)
+        univ = mkt.main | mkt.small                                    # both tiers already need a $5 share price
+
+        def rel(a):
+            lo, hi = np.nanpercentile(a, [1, 99], axis=0)
+            a = np.clip(a, lo, hi)
+            return a - a.mean(axis=0)
+
+        rows = {}
+        for t in _month_ends(mkt):
+            if t < 21:
+                continue
+            w = r[t - 20:t + 1]
+            idx = np.flatnonzero(univ[t] & np.isfinite(w).all(axis=0))
+            if len(idx) < 200:
+                continue
+            x = w[:, idx].T                                              # [stocks, 21], oldest day first
+            X = np.hstack([rel(x), rel(np.sort(x, axis=1))])
+            y = None
+            if t + 21 < mkt.T:
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    y = mkt.c[t + 21, idx] / mkt.o[t + 1, idx] - 1
+            rows[t] = (idx, X, y)
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        keys = sorted(rows)
+        for year in sorted({mkt.dates[t].year for t in keys}):
+            score = [t for t in keys if mkt.dates[t].year == year]
+            train = [t for t in keys if t + 21 < score[0] and rows[t][2] is not None]
+            if len(train) < 24:
+                continue
+            Xs, ys = [], []
+            for t in train:
+                _, X, y = rows[t]
+                ok = np.isfinite(y)
+                if ok.sum() < 200:
+                    continue
+                Xs.append(X[ok]); ys.append(rel(y[ok][:, None])[:, 0])
+            X, y = np.vstack(Xs), np.concatenate(ys)
+            sd = X.std(axis=0)
+            sd[sd == 0] = 1.0
+            Z = X / sd
+            top = np.abs(Z.T @ (y - y.mean())).max() / (len(y) * 0.5)      # smallest penalty that keeps no input
+            fit = ElasticNetCV(l1_ratio=0.5, cv=5, alphas=top * np.logspace(0, -3, 20), max_iter=5000).fit(Z, y)
+            if not np.any(fit.coef_):
+                continue
+            for t in score:
+                idx, Xt, _ = rows[t]
+                out[t, idx] = fit.predict(Xt / sd)
+        return out
+    return _memo(mkt, "daily_return_info", f).astype("float64")
+
+
+def s_daily_return_info(mkt, tier, k, side):
+    """Each month's last session: the k stocks in the tier with the highest expected return from the shape of their
+    last 21 daily returns (side +1, to buy) or the lowest (side -1, to short). See _daily_return_info."""
+    a = _daily_return_info(mkt)
+    return _top_k(side * a, _month_ends(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
+
+
+def s_meeting_runup(mkt, tier, worst):
+    """The 40 sessions before a company's annual meeting, for the year's poor performers (Dimitrov and Jain 2011,
+    'It's showtime: do managers report better news before annual shareholder meetings?': the worst tenth by past
+    return earned about 3.4% above normal over the 40 days before the meeting). The meeting is expected a year
+    (252 sessions) after last year's vote-results filing (8-K item 5.07), so the signal day is 212 sessions after
+    that filing became known; the stock's 252-session return must be in the worst `worst` share of its tier that
+    day. Item 5.07 also follows special meetings; those are not told apart."""
+    ev = filings_8k(mkt, r"5\.07")
+    due = np.zeros_like(ev)
+    due[212:] = ev[:-212]
+    c = mkt.c
+    r12 = np.full_like(c, np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r12[252:] = c[252:] / c[:-252] - 1
+    m = tier_mask(mkt, tier)
+    rk = pd.DataFrame(np.where(m, r12, np.nan)).rank(axis=1, pct=True).to_numpy()
+    return due & m & (np.nan_to_num(rk, nan=1.0) <= worst)
+
+
+def _friday_evening_8k(mkt, pattern):
+    """[T, N] bool on a Friday's row: an 8-K with an item matching `pattern` was accepted after 16:00 New York that
+    Friday or over the weekend. It is public before Monday's open, which is where a trade taken from this row
+    enters. Fridays the market was shut are skipped."""
+    def f():
+        k = pd.read_csv(_sec_dir() / "sec_8k.csv.gz", usecols=["ticker", "accepted", "items"])
+        k = k[k["items"].astype(str).str.contains(pattern, regex=True)]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        k = k[k.ticker.isin(col)]
+        ts = pd.to_datetime(k.accepted, errors="coerce").dt.tz_localize("UTC").dt.tz_convert("America/New_York")
+        dow = ts.dt.dayofweek
+        late = ((dow == 4) & (ts.dt.hour >= 16)) | (dow >= 5)
+        k, ts, dow = k[late], ts[late], dow[late]
+        fri = (ts.dt.normalize().dt.tz_localize(None) - pd.to_timedelta(dow - 4, unit="D")).values.astype("datetime64[D]")
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, fri)
+        ok = (ti < mkt.T - 1) & (dd[np.minimum(ti, mkt.T - 1)] == fri)
+        out = np.zeros((mkt.T, mkt.N), bool)
+        out[ti[ok], k.ticker.map(col).to_numpy()[ok]] = True
+        return out
+    return _memo(mkt, ("8k_fri_eve", pattern), f)
+
+
+def s_friday_evening_8k(mkt, tier, items):
+    """A company that files an 8-K after Friday's close or over the weekend (items "2.02" = results only, "any" =
+    every 8-K): short Monday's open. Michaely, Rubin and Vedrashko 2016 ('Further evidence on the strategic timing
+    of earnings news'): Friday-evening announcements carry the worst news and are followed by the most negative
+    drift."""
+    return _friday_evening_8k(mkt, r"2\.02" if items == "2.02" else r".") & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -2063,7 +3776,7 @@ def s_insider_sell_cluster(mkt, tier, n, window):
     def build():
         d = _sec_dir()
         ins = pd.read_csv(d / "insider.csv.gz", usecols=["ticker", "filing_date", "side", "filings", "plan_10b5_1"])
-        ins = ins[(ins.side == "sell") & ins.plan_10b5_1.isna()]
+        ins = ins[(ins.side == "sell") & _no_plan(ins.plan_10b5_1)]
         col = {c: i for i, c in enumerate(mkt.cols)}
         ins = ins[ins.ticker.isin(col)]
         dd = mkt.dates.values.astype("datetime64[D]")
@@ -2337,18 +4050,16 @@ class FadeBook(Family):
 # ---------- 5 Dec evening: books and re-referees (audit recommendations James approved) ----------
 def _sec_dir():
     """SEC data from the pipeline thread's research-data branch (sec/*.csv.gz), extracted once into the cache."""
-    import subprocess
-    from pathlib import Path
     from data import CACHE
     d = CACHE / "sec"
     names = ("insider", "sec_8k", "shares", "tickers", "tickers_old")
     if not all((d / f"{n}.csv.gz").exists() for n in names):
         d.mkdir(parents=True, exist_ok=True)
-        repo = Path(__file__).resolve().parents[2]
-        subprocess.run(["git", "-C", str(repo), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=300)
+        import datasrc
         for n in names:
-            raw = subprocess.run(["git", "-C", str(repo), "show", f"origin/research-data:sec/{n}.csv.gz"],
-                                 capture_output=True, timeout=300, check=True).stdout
+            raw = datasrc.show("research-data", f"sec/{n}.csv.gz")
+            if raw is None:
+                raise FileNotFoundError(f"research-data:sec/{n}.csv.gz could not be read")
             (d / f"{n}.csv.gz").write_bytes(raw)
     return d
 
@@ -2463,6 +4174,59 @@ class InsiderBuybackBook(Family):
                         slip=SLIP["small" if part == "buyback_shrink_long" else "main"], borrow=0.0)
             total += random_benchmark(mkt, g, rule, m, draws) * len(g); w += len(g)
         return total / w
+
+
+class FundamentalLongBook(Family):
+    """B147: one long-only book of the four accounts-based longs that beat random on their own (14-15 Dec):
+    industry momentum k=30, lowest asset growth k=30, lowest accruals k=30 (all hold 40) and SUE 3+ events (hold
+    60). Settings fixed before the run (no grid, no walk-forward choice); one position per stock per day."""
+    PARTS = (("industry_momentum_long", {"k": 30, "hold": 40, "stop": None}),
+             ("asset_growth_long", {"k": 30, "hold": 40, "stop": None}),
+             ("accruals_long", {"k": 30, "hold": 40, "stop": None}),
+             ("sue_drift_long", {"z": 3, "hold": 60, "stop": None}))
+
+    def _pool(self, mkt, tier):
+        def build():
+            from engine import events, simulate
+            out = []
+            for name, p in self.PARTS:
+                fam = BY_NAME[name]
+                rule = fam.rule(tier, p)
+                sig = fam.sig(mkt, tier, p)
+                ti, ni = events(mkt, sig, rule.hold, DATA_START, "2100-01-01")
+                tr = simulate(mkt, ti, ni, rule)
+                tr["part"] = name; tr["hold"] = rule.hold
+                out.append(tr)
+            df = pd.concat(out, ignore_index=True).drop_duplicates(["entry_date", "sym"])
+            return df.sort_values("entry_date").reset_index(drop=True)
+        return _memo(mkt, (getattr(self, "KEY", "fund_book_pool"), tier), build)
+
+    def trades(self, mkt, tier, p, lo, hi):
+        df = self._pool(mkt, tier)
+        df = df[df["entry_date"] >= (lo or DATA_START)]
+        if hi is not None:
+            df = df[df["entry_date"] < hi]
+        return df.reset_index(drop=True)
+
+    def random(self, mkt, tier, grp, p, draws):
+        from controls import random_benchmark
+        from engine import Rule
+        total = np.zeros(draws); w = 0
+        for hold, g in grp.groupby("hold"):
+            rule = Rule(side=1, hold=int(hold), stop=None, target=None, slip=SLIP[tier], borrow=0.0)
+            total += random_benchmark(mkt, g, rule, tier_mask(mkt, tier), draws) * len(g); w += len(g)
+        return total / w
+
+
+class AccountsEventBook(FundamentalLongBook):
+    """One long-only book of the three filing-day 'accounts are improving' events that came close on 18 Dec: tax
+    expense jump (0.5% of assets, hold 60), sales turning up after 4+ falling quarters (hold 60) and earnings
+    acceleration (1% of price, hold 40). Settings fixed before the run by one rule, the strictest trigger and the
+    longest hold of each part's grid (no grid, no walk-forward choice); one position per stock per day."""
+    KEY = "accounts_event_book_pool"
+    PARTS = (("tax_momentum_long", {"thr": 0.005, "hold": 60, "stop": None}),
+             ("revenue_inflection_long", {"n": 4, "hold": 60, "stop": None}),
+             ("earnings_acceleration_long", {"thr": 0.01, "hold": 40, "stop": None}))
 
 
 class SqueezeShortLive(Family):
@@ -3087,6 +4851,468 @@ FAMILIES = [
            "day; hold 20 or 40 days. Needs a margin account.",
            -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
            s_daytime_reversal_neg, ("k",), added="2026-12-13"),
+    Family("gross_profitability_long", "New data (SEC XBRL fundamentals). Web research (Novy-Marx 2013, 'The Other Side "
+           "of Value'). Each month buy the 10 or 30 stocks with the highest gross profit / total assets, using only "
+           "filings already public; hold 20 or 40 days. Reason: profitable firms are under-priced relative to their "
+           "future earnings. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_gross_profitability, ("k",), added="2026-12-14"),
+    Family("cash_runway_short", "New data (SEC XBRL fundamentals). When a quarterly report shows a loss and cash "
+           "covering under 1 or 2 quarters of it, short the next open, hold 20 or 40 days. Reason: firms about to run out "
+           "of cash must sell stock at a discount soon (McLean, Pontiff and Watanabe 2009 on financing need; the "
+           "project's dilution shorts reacted to the filing, this front-runs it). Needs a margin account.",
+           -1, {"q": [1, 2], "hold": [20, 40], "stop": [None]},
+           s_cash_runway, ("q",), added="2026-12-14"),
+    Family("sp500_deletion_long", "New data (S&P 500 membership history). Buy the next open after a stock leaves the "
+           "S&P 500 but keeps trading; hold 20 or 60 days. Reason: index funds must sell on the deletion date whatever "
+           "the price, and the overshoot reverses (Chen, Noronha and Singal 2004). Long-only.",
+           1, {"hold": [20, 60], "stop": [None]},
+           s_sp500_deletion, (), added="2026-12-14"),
+    Family("accruals_long", "New data (SEC XBRL fundamentals). Web research (Sloan 1996, 'Do Stock Prices Fully "
+           "Reflect Information in Accruals and Cash Flows'). Each month buy the 10 or 30 stocks with the lowest "
+           "(annual net income - annual operating cash flow) / total assets, filings already public; hold 20 or 40 "
+           "days. Reason: profits backed by cash last, profits made of accruals fade, and the market prices both "
+           "alike. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_accruals, ("k",), added="2026-12-14"),
+    Family("industry_momentum_long", "New data (SEC SIC codes). Web research (Moskowitz and Grinblatt 1999, 'Do "
+           "Industries Explain Momentum?'). Each month rank two-digit SIC industries by their stocks' average 6-month "
+           "return and buy 10 or 30 stocks from the top industries (own 6-month return breaks ties); hold 20 or 40 "
+           "days. Reason: news spreads slowly across an industry. Different from the failed stock momentum tests "
+           "(ranks industries, not stocks). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_industry_momentum, ("k",), added="2026-12-14"),
+    Family("sue_drift_long", "New data (SEC XBRL quarterly EPS). Web research (Bernard and Thomas 1989; Foster, Olsen "
+           "and Shevlin 1984). Buy the next open after a quarterly report whose diluted EPS beats the same quarter a "
+           "year earlier by 2 or 3 standard deviations of past changes (SUE); hold 20 or 60 days. Reason: the market "
+           "under-reacts to earnings surprises and the price keeps drifting. Different from the failed earnings-gap "
+           "tests (uses reported EPS, not the price gap). Long-only.",
+           1, {"z": [2, 3], "hold": [20, 60], "stop": [None]},
+           s_sue, ("z",), added="2026-12-14"),
+    Family("asset_growth_long", "New data (SEC XBRL fundamentals). Web research (Cooper, Gulen and Schill 2008, "
+           "'Asset Growth and the Cross-Section of Stock Returns'). Each month buy the 10 or 30 stocks whose total "
+           "assets grew least over the past year (filings already public); hold 20 or 40 days. Reason: investors "
+           "over-extrapolate fast growth (acquisitions, share sales) and under-price slow growers. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_asset_growth, ("k",), added="2026-12-15"),
+    Family("piotroski_long", "New data (SEC XBRL fundamentals). Web research (Piotroski 2000, 'Value Investing: The "
+           "Use of Historical Financial Statement Information'). Each month, among the cheapest fifth by book-to-"
+           "market, buy the 10 or 30 with the highest F-score (7+ of 9 accounting tests vs a year earlier); hold 20 or "
+           "40 days. Reason: in cheap stocks, improving accounts mark the ones that recover. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_piotroski, ("k",), added="2026-12-15"),
+    Family("rd_intensity_long", "New data (SEC XBRL fundamentals). Web research (Chan, Lakonishok and Sougiannis "
+           "2001, 'The Stock Market Valuation of Research and Development Expenditures'). Each month buy the 10 or 30 "
+           "stocks with the highest annual R&D / market value; hold 20 or 40 days. Reason: R&D is expensed, so heavy "
+           "spenders look unprofitable and the market under-prices their future. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_rd_intensity, ("k",), added="2026-12-15"),
+    Family("net_net_long", "New data (SEC XBRL fundamentals). Web research (Graham's net-net; Oppenheimer 1986, "
+           "'Ben Graham's Net Current Asset Values: A Performance Update'). Each month buy up to 10 or 30 stocks whose "
+           "current assets minus all liabilities exceed their market value, most discounted first; hold 20 or 40 "
+           "days. Reason: the market prices them below liquidation value. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_net_net, ("k",), added="2026-12-15"),
+    Family("earnings_yield_long", "New data (SEC XBRL fundamentals). Web research (Basu 1977, low P/E). Each month "
+           "buy the 10 or 30 profitable stocks with the highest annual net income / market value; hold 20 or 40 days. "
+           "Reason: cheap earnings are under-priced because investors over-extrapolate weak growth. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_earnings_yield, ("k",), added="2026-12-15"),
+    Family("revenue_surprise_long", "New data (SEC XBRL quarterly revenue). Web research (Jegadeesh and Livnat 2006, "
+           "'Revenue Surprises and Stock Returns'). Buy the next open after a quarterly report whose revenue beats the "
+           "same quarter a year earlier by 2 or 3 standard deviations of past changes; hold 20 or 60 days. Reason: "
+           "sales are harder to manage than earnings, and the market under-reacts to real demand surprises. Different "
+           "data from the failed EPS surprise test. Long-only.",
+           1, {"z": [2, 3], "hold": [20, 60], "stop": [None]},
+           s_revenue_surprise, ("z",), added="2026-12-15"),
+    Family("shareholder_yield_long", "New data (SEC XBRL cash-flow statement). Web research (Boudoukh, Michaely, "
+           "Richardson and Roberts 2007, 'On the Importance of Measuring Payout Yield'). Each month buy the 10 or 30 "
+           "stocks with the highest (dividends + buybacks paid last year) / market value; hold 20 or 40 days. Reason: "
+           "cash returned is a credible signal of value. Different from the failed share-count test (uses cash paid). "
+           "Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_shareholder_yield, ("k",), added="2026-12-15"),
+    Family("industry_leadlag_long", "New data (SEC SIC codes). Web research (Hou 2007, 'Industry Information "
+           "Diffusion and the Lead-lag Effect in Stock Returns'). Every week find the 3 industries whose large stocks "
+           "rose most over 5 sessions and buy the 10 or 30 stocks of the tier in them that rose least; hold 5 or 10 "
+           "days. Reason: industry news reaches big firms first and smaller ones later. Long-only.",
+           1, {"k": [10, 30], "hold": [5, 10], "stop": [None]},
+           s_industry_leadlag, ("k",), added="2026-12-15"),
+    Family("peer_surprise_long", "New data (SEC XBRL EPS + SIC codes). Web research (Foster 1981; Thomas and Zhang "
+           "2008, 'Overreaction to Intra-industry Information Transfers?'). The session after a large company "
+           "reports a big earnings beat (SUE 3+), buy up to 10 same-industry peers (3- or 4-digit SIC) that have not "
+           "reported yet; hold 10 or 20 days. Reason: one firm's results carry news about its peers, priced in "
+           "slowly. Long-only.",
+           1, {"digits": [3, 4], "hold": [10, 20], "stop": [None]},
+           s_peer_surprise, ("digits",), added="2026-12-15"),
+    Family("first_profit_long", "New data (SEC XBRL quarterly net income). Buy the next open after a quarterly "
+           "report shows a profit following 4 or 8+ straight quarterly losses; hold 20 or 60 days. Reason: crossing "
+           "into profit opens the stock to funds and screens that require earnings, and that buying arrives slowly. "
+           "Different from the failed earnings-gap and turnaround-hire tests (uses the accounts, not a price gap or "
+           "a filing type). Long-only.",
+           1, {"n": [4, 8], "hold": [20, 60], "stop": [None]},
+           s_first_profit, ("n",), added="2026-12-16"),
+    Family("zombie_short", "New data (SEC XBRL fundamentals). Web research (Banerjee and Hofmann 2018, 'The Rise of "
+           "Zombie Firms'). Each month short the 10 or 30 stocks whose annual operating income is below their interest "
+           "bill and whose debt is 30%+ of assets, worst cover first; hold 20 or 40 days. Reason: firms that cannot "
+           "pay interest from operations depend on refinancing, which gets dearer while rates stay high. Different "
+           "from the failed cash-runway short (debt cover, not cash). Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_zombie, ("k",), added="2026-12-16"),
+    Family("early_filer_long", "New data (SEC XBRL filing dates). Web research (Chambers and Penman 1984, 'Timeliness "
+           "of Reporting and the Stock Price Reaction to Earnings Announcements'). Buy the next open after a company "
+           "files its quarterly report 7 or 14+ days sooner after quarter end than it did a year earlier; hold 20 or "
+           "40 days. Reason: managers release good news early and hold bad news back. Different from the failed "
+           "late-results short (8-K results timing, short side). Long-only.",
+           1, {"days": [7, 14], "hold": [20, 40], "stop": [None]},
+           s_early_filer, ("days",), added="2026-12-16"),
+    Family("inventory_glut_short", "New data (SEC XBRL fundamentals). Web research (Thomas and Zhang 2002, 'Inventory "
+           "Changes and Future Returns'). Each month short the 10 or 30 stocks whose inventory grew 20+ points faster "
+           "than sales over the year (inventory 10%+ of assets); hold 20 or 40 days. Reason: unsold stock piling up "
+           "means demand is weaker than reported profits show. Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_inventory_glut, ("k",), added="2026-12-16"),
+    Family("debt_paydown_long", "New data (SEC XBRL fundamentals). Each month buy the 10 or 30 stocks that cut "
+           "long-term debt most (25%+ in a year, debt 10%+ of assets before) while operating cash flow stays positive; "
+           "hold 20 or 40 days. Reason: deleveraging from operations lowers default risk and frees cash for owners, "
+           "which the market prices slowly. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_debt_paydown, ("k",), added="2026-12-16"),
+    Family("industry_relative_dip_long", "New data (SEC SIC codes + accounts). Web research (Da, Liu and Schaumburg 2014, "
+           "'A Closer Look at the Short-Term Return Reversal'). Buy the next open when a profitable stock falls 10% or "
+           "15%+ over 10 sessions while its industry is flat or up; hold 5 or 10 days. Reason: a drop that is not the "
+           "industry's is more likely an overreaction to stock-specific noise. Different from the failed plain dip "
+           "and reversal tests (needs the industry to hold up and the firm to be profitable). Long-only.",
+           1, {"drop": [0.10, 0.15], "hold": [5, 10], "stop": [None]},
+           s_industry_relative_dip, ("drop",), added="2026-12-16"),
+    Family("sp500_addition_short", "New data (S&P 500 membership history). Web research (Greenwood and Sammon 2022, "
+           "'The Disappearing Index Effect'). Short at the open of the first day a stock is in the S&P 500 (the "
+           "addition is public a week before); hold 20 or 40 days. Reason: index funds buy at the close before, and the "
+           "pre-inclusion run-up has reversed after the effective date in recent years. Needs a margin account.",
+           -1, {"hold": [20, 40], "stop": [None]},
+           s_sp500_addition, (), added="2026-12-16"),
+    Family("margin_expansion_long", "New data (SEC XBRL fundamentals). Web research (Lev and Thiagarajan 1993, "
+           "'Fundamental Information Analysis'). Each month buy the 10 or 30 profitable, growing stocks whose annual "
+           "gross margin rose most (3+ points) versus the year before; hold 20 or 40 days. Reason: widening margins "
+           "show pricing power that analysts and prices catch up with slowly. Different from the failed gross "
+           "profitability level test (uses the change). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_margin_expansion, ("k",), added="2026-12-16"),
+    Family("loss_debt_raise_short", "SEC 8-K store (item 2.03, not tested before) + XBRL accounts. Short the next "
+           "open after a company files a new debt obligation while its yearly net loss is 50% or 100%+ of its cash; "
+           "hold 10 or 20 days. Reason: loss-makers borrowing on a thin cash pile usually issue convertibles that "
+           "turn into stock sold into the market. Different from the failed cash-runway short (needs the financing "
+           "event). Needs a margin account.",
+           -1, {"q": [0.5, 1.0], "hold": [10, 20], "stop": [None]},
+           s_loss_debt_raise, ("q",), added="2026-12-17"),
+    Family("cash_rich_low_long", "New data (SEC XBRL cash, liabilities, net income). Buy the next open after a "
+           "profitable stock first closes at a 1-year low while cash minus half its liabilities is 30% or 50%+ of its "
+           "market value; hold 20 or 40 days. Reason: a big cash cushion caps the downside of a selling climax. "
+           "Different from the failed net-net and 52-week-low tests (needs both the cash cover and the fresh low). "
+           "Long-only.",
+           1, {"cover": [0.3, 0.5], "hold": [20, 40], "stop": [None]},
+           s_cash_rich_low, ("cover",), added="2026-12-17"),
+    Family("growth_dip_long", "New data (SEC XBRL quarterly revenue and gross profit). Each month buy the 10 or 20 "
+           "stocks with the fastest revenue growth (30%+ vs a year earlier, gross profit positive) among those 40%+ "
+           "below their 1-year high; hold 20 or 40 days. Reason: growth stocks get sold as a group in de-ratings while "
+           "the business keeps growing. Different from the failed revenue-surprise (no price fall needed) and cash-rich "
+           "low (cash cover, fresh low) tests. Long-only.",
+           1, {"k": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_growth_dip, ("k",), added="2026-12-17"),
+    Family("dividend_capture_long", "Backlog B075 (James 7 Dec, Alphanume Strategy Lab). Buy the open of the last "
+           "day before an ex-dividend date in stocks whose price recovered the dividend within 5 sessions at 60% or "
+           "80%+ of their 4+ earlier ex-dates; hold 3 or 5 days (prices adjusted for the dividend, so the payout counts). "
+           "Reason: names that reliably make up the ex-date drop pay the dividend nearly free. Different from the failed "
+           "dividend-month (weeks before, no recovery filter) and post-ex rebound tests. Ignores US withholding tax. "
+           "Long-only.",
+           1, {"rate": [0.6, 0.8], "hold": [3, 5], "stop": [None]},
+           s_dividend_capture, ("rate",), added="2026-12-17"),
+    Family("sp500_candidate_long", "New data (S&P 500 membership history, SEC shares and net income). About a month "
+           "before each quarterly index change, buy the 10 or 20 biggest profitable stocks not yet in the S&P 500; hold "
+           "30 or 45 days. Reason: additions are drawn from this short list and index funds must buy them. Different "
+           "from the failed addition short and deletion long (those trade after the change). Membership list ends "
+           "18 Aug 2026. Long-only.",
+           1, {"k": [10, 20], "hold": [30, 45], "stop": [None]},
+           s_sp500_candidate, ("k",), added="2026-12-17"),
+    Family("dividend_raise_long", "New data (SEC XBRL dividends paid and net income). Each month buy the 20 or 40 "
+           "profitable stocks with the biggest affordable dividend increase (annual dividends up 10%+ on a year "
+           "earlier, payout 60% or less of profit); hold 20 or 40 days. Reason: a raise the company can afford signals "
+           "confidence in earnings. Different from the failed initiation, dividend-month, capture and payout-yield "
+           "tests (this is the change in the dividend). Long-only.",
+           1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_dividend_raise, ("k",), added="2026-12-17"),
+    Family("book_to_market_long", "New data (SEC XBRL stockholders' equity, shares). Web research (Fama and French "
+           "1992). Each month buy the 20 or 40 stocks with the highest book value to market value; hold 20 or 40 days. "
+           "Reason: the classic value premium. Different from the failed earnings-yield and net-net tests (book value, "
+           "not profit or liquidation value). Long-only.",
+           1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_book_to_market, ("k",), added="2026-12-17"),
+    Family("eps_streak_long", "New data (SEC XBRL quarterly EPS). Web research (Barth, Elliott and Finn 1999). Buy the "
+           "next open after a report makes it exactly 4 or 6 straight quarters of EPS above the year-ago quarter; hold "
+           "20 or 40 days. Reason: strings of rising earnings earn a growing premium. Different from the failed "
+           "earnings-surprise drift (size of one surprise) and first-profit tests. Long-only.",
+           1, {"n": [4, 6], "hold": [20, 40], "stop": [None]},
+           s_eps_streak, ("n",), added="2026-12-17"),
+    Family("eps_streak_break_short", "New data (SEC XBRL quarterly EPS). Short the next open after a report shows EPS "
+           "below the year-ago quarter following 4 or 6+ straight rises; hold 20 or 40 days. Reason: the premium for an "
+           "earnings string is lost when it breaks and the re-rating takes weeks. Needs a margin account.",
+           -1, {"n": [4, 6], "hold": [20, 40], "stop": [None]},
+           s_eps_streak_break, ("n",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-17"),
+    Family("low_noa_long", "New data (SEC XBRL balance sheet, SIC codes). Web research (Hirshleifer, Hou, Teoh and "
+           "Zhang 2004, 'Do investors overvalue firms with bloated balance sheets?'). Each month buy the 20 or 40 "
+           "non-financial stocks with the lowest net operating assets relative to last year's total assets; hold 20 or "
+           "40 days. Reason: lean balance sheets mean earnings were backed by cash. Different from the failed accruals "
+           "(one year's flow) and asset-growth (change in size) tests: this is the level built up over time. Long-only.",
+           1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_low_noa, ("k",), added="2026-12-18"),
+    Family("margin_trough_long", "New data (SEC XBRL operating income and revenue). Each month buy the 20 or 40 stocks "
+           "whose annual operating margin is furthest (5+ points) below their own 3-year norm while revenue has held "
+           "up; hold 20 or 40 days. Reason: a cost squeeze on a business with steady sales tends to unwind. Different "
+           "from the failed margin-expansion test (that bought margins already rising). Long-only.",
+           1, {"k": [20, 40], "hold": [20, 40], "stop": [None]},
+           s_margin_trough, ("k",), added="2026-12-18"),
+    Family("earnings_acceleration_long", "New data (SEC XBRL quarterly EPS). Web research (He and Narayanamoorthy 2020, "
+           "'Earnings acceleration and stock returns'). Buy the next open after a quarterly report where EPS is up on "
+           "the year and the year-on-year gain has grown since the previous quarter by 0.5% or 1% of the share price; "
+           "hold 20 or 40 days. Reason: investors price growth but are slow to price a pick-up in growth. Different "
+           "from the failed SUE drift (size of one surprise) and EPS streak (count of rises) tests: this is the change "
+           "in the growth rate. Long-only.",
+           1, {"thr": [0.005, 0.01], "hold": [20, 40], "stop": [None]},
+           s_eps_accel, ("thr",), added="2026-12-18"),
+    Family("holder_selldown_short", "Crawler project's SEC form history, a form not used before (424B7). Short the next "
+           "open after a resale prospectus for shares sold by existing holders at a seasoned company; hold 20 or 40 "
+           "days. Reason: buyout sponsors and founders pick their moment to sell, and pure secondary sales are followed "
+           "by weak returns (Clarke, Dunbar and Kahle 2004). Different from the failed registration and follow-on "
+           "tests (those were new shares sold by the company). Needs a margin account.",
+           -1, {"hold": [20, 40], "stop": [None]},
+           s_holder_selldown, (), borrow={"main": 0.03, "small": 0.10}, added="2026-12-18"),
+    Family("revenue_inflection_long", "New data (SEC XBRL quarterly revenue). Buy the next open after a quarterly "
+           "report where revenue is 2%+ above the same quarter a year earlier after 3 or 4 straight quarters below it; "
+           "hold 20 or 60 days. Reason: a business that has stopped shrinking gets re-rated, and forecasts built on the "
+           "old trend are too low. Different from the failed first-profit (earnings turning positive) and revenue "
+           "surprise (size of one beat) tests: this is the turn in the sales trend. Long-only.",
+           1, {"n": [3, 4], "hold": [20, 60], "stop": [None]},
+           s_revenue_inflection, ("n",), added="2026-12-18"),
+    Family("receivables_bloat_short", "New data (SEC XBRL receivables, not used before). Web research (Abarbanell and "
+           "Bushee 1997, 1998). Each month short the 10 or 30 non-financial stocks whose receivables grew 20+ points "
+           "faster than sales over the year (receivables 10%+ of assets); hold 20 or 40 days. Reason: receivables "
+           "running ahead of sales point to sales booked early or customers paying late. Same shape as the failed "
+           "inventory test but a different account and cause. Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_receivables_bloat, ("k",), added="2026-12-18"),
+    Family("tax_momentum_long", "New data (SEC XBRL income tax expense, added 18 Dec). Web research (Thomas and Zhang "
+           "2011, 'Tax expense momentum'). Buy the next open after a quarterly report where tax expense is positive and "
+           "up on the same quarter a year earlier by 0.25% or 0.5% of total assets; hold 20 or 60 days. Reason: a rise "
+           "in tax expense signals a rise in lasting taxable profit, and prices are slow to take it in. Different from "
+           "the failed SUE drift and earnings acceleration tests (those used EPS). Long-only.",
+           1, {"thr": [0.0025, 0.005], "hold": [20, 60], "stop": [None]},
+           s_tax_momentum, ("thr",), added="2026-12-18"),
+    Family("deferred_revenue_growth_long", "New data (SEC XBRL deferred revenue, added 18 Dec). Web research (Prakash "
+           "and Sinha 2013, 'Deferred revenues and the matching of revenues and expenses'). Each month buy the 10 or 30 "
+           "non-financial stocks whose deferred revenue grew most over the year relative to assets; hold 20 or 40 "
+           "days. Reason: cash collected for work not yet delivered is revenue already secured for coming quarters, "
+           "and current profits understate it. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_deferred_revenue_growth, ("k",), added="2026-12-18"),
+    Family("order_book_growth_long", "New data (SEC XBRL remaining performance obligation, added 18 Dec). Each month "
+           "buy the 10 or 30 non-financial stocks whose contracted order book grew most over the year relative to "
+           "revenue (order book 10%+ of revenue); hold 20 or 40 days. Reason: signed contracts not yet delivered are "
+           "future revenue, and the number sits in a footnote that screens leave out. Related to the failed deferred "
+           "revenue test but a wider measure (includes work not yet billed). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_order_book_growth, ("k",), added="2026-12-19"),
+    Family("organisation_capital_long", "New data (SEC XBRL selling, general and administrative expense, added 18 Dec). "
+           "Web research (Eisfeldt and Papanikolaou 2013, 'Organization capital and the cross-section of expected "
+           "returns'). Each month buy the 10 or 30 non-financial stocks with the most built-up SG&A spending relative "
+           "to assets, measured against their own industry; hold 20 or 40 days. Reason: spending on people, systems "
+           "and brand is an asset the balance sheet leaves out. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_organisation_capital, ("k",), added="2026-12-19"),
+    Family("goodwill_bloat_short", "New data (SEC XBRL goodwill, added 18 Dec). Web research (Li and Sloan 2017, 'Has "
+           "goodwill accounting gone bad?'). Each month short the 10 or 30 non-financial stocks with the most goodwill "
+           "relative to assets (20%+) and operating income under 3% of assets; hold 20 or 40 days. Reason: goodwill "
+           "that no longer earns its keep is written down late and the shares lag until it is. Different from the "
+           "failed impairment test (that waited for the write-down filing). Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_goodwill_bloat, ("k",), added="2026-12-19"),
+    Family("offering_gapdown_short", "B152, weekly pattern study W2026-12-11-1. Short the next open after a priced "
+           "share offering (424B4/424B5) or unregistered share sale (8-K 3.02) on which the stock closed 10%+ down, "
+           "$5+; hold 1, 3 or 5 days. Reason: new supply and discounted holders sell into bounces. Different from the "
+           "failed registration-spike short (that needed a run-up first) and dilution short (no price condition). "
+           "Needs a margin account.",
+           -1, {"hold": [1, 3, 5], "stop": [None]},
+           s_offering_gapdown, (), borrow={"main": 0.05, "small": 0.20}, added="2026-12-19"),
+    Family("gap_hold_follow_long", "B154, weekly pattern study W2026-12-18-1. gap_hold_long (big gap up that closes "
+           "strong on 3x volume) taken only when the follow-through gauge is positive (last 5 sessions' 10%+ movers "
+           "gained the day after). One pre-set condition, counted as its own idea. Reason: mover continuation flips "
+           "week to week with market breadth. Long-only.",
+           1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
+           s_gap_hold_follow, ("g",), added="2026-12-19"),
+    Family("trend_factor_long", "GitHub sweep G2026-12-21-1 (OpenSourceAP/CrossSection signal TrendFactor; Han, "
+           "Zhou and Zhu 2016, 'A trend factor'). Each month end, regress the cross-section of monthly returns on "
+           "moving averages of the close (3 to 200 sessions, over today's close), average the last 12 monthly slopes and "
+           "buy the 10 or 30 stocks with the highest forecast; hold 20 or 40 days. Reason: it blends short-term "
+           "reversal, momentum and long-term trend into one signal that published tests found far stronger than "
+           "each alone (1.6%/month long-short); risk: the slopes chase whatever worked last year. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_trend_factor, ("k",), added="2026-12-21"),
+    Family("cash_conversion_cycle_long", "Company accounts (SEC XBRL payables, inventory, receivables, cost of sales; "
+           "payables and cost of sales not used by any earlier test). Web research (Wang 2019, 'The cash conversion "
+           "cycle spread'). Each month buy the 10 or 30 non-financial stocks that turn stock and customer bills into "
+           "cash fastest relative to how slowly they pay suppliers, against their own industry; hold 20 or 40 days. "
+           "Reason: a short cycle means the business funds itself and needs less outside money; the published spread "
+           "is about 7% a year. Different from the failed inventory-glut and receivables-bloat shorts (those traded "
+           "a one-year jump in one line; this ranks the level of the whole cycle). Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_cash_conversion_cycle, ("k",), added="2026-12-22"),
+    Family("operating_leverage_long", "Company accounts (SEC XBRL cost of sales, not used by any earlier test, plus "
+           "SG&A and assets). Web research (Novy-Marx 2011, 'Operating leverage'). Each month buy the 10 or 30 "
+           "non-financial stocks with the highest annual running costs over total assets, against their own "
+           "industry; hold 20 or 40 days. Reason: companies that push the most cost through each dollar of assets "
+           "are riskier in a downturn and have been paid for it. Shares the SG&A line with the failed "
+           "organisation-capital test, but that one built a five-year stock of spending; this ranks one year of all "
+           "running costs. Long-only.",
+           1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_operating_leverage, ("k",), added="2026-12-22"),
+    Family("cash_tax_gap_short", "Company accounts (SEC XBRL cash taxes paid and pre-tax profit, neither used by any "
+           "earlier test). Web research (Lev and Nissim 2004, 'Taxable income, future earnings, and equity values'; "
+           "Hanlon 2005). Each month short the 10 or 30 non-financial stocks reporting a pre-tax profit of 2%+ of "
+           "assets while paying under 10% of it in cash tax, ranked by the unpaid part over assets; hold 20 or 40 "
+           "days. Reason: profit that the tax return does not show tends not to last. Different from the failed "
+           "tax-momentum test (that bought a rise in the tax charge at results). Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_cash_tax_gap, ("k",), added="2026-12-22"),
+    Family("newsy_month_industry_long", "SIC industries. Web research (Guo 2025, 'Earnings extrapolation and "
+           "predictable stock market returns', Review of Financial Studies; Guo and Wachter 2026, 'Correlation neglect "
+           "in asset prices', NBER 35753). Each month buy 10 or 30 stocks from the three industries the earnings "
+           "calendar favours: going into the first month of a quarter (January, April, July, October), the "
+           "industries that did WORST against the market in the last four such months; going into any other "
+           "month, the ones that did best in them. Hold 20 days. Reason: investors read the later results in a "
+           "season as fresh news although they repeat the first month's, so first-month moves carry on and then "
+           "reverse when the next season opens. Different from the failed industry-momentum test (that ranked "
+           "on the last six months of every kind and never reversed). Long-only.",
+           1, {"k": [10, 30], "hold": [20], "stop": [None]},
+           s_newsy_month_industry, ("k",), added="2026-12-22"),
+    Family("sbc_heavy_short", "Company accounts (SEC XBRL stock-based compensation, not used by any earlier test). "
+           "Web research (Mohanram, White and Zhao 2020, 'Stock-based compensation, financial analysts, and equity "
+           "overvaluation', Review of Accounting Studies). Each month short the 10 or 30 non-financial stocks whose "
+           "share pay is highest relative to revenue against their own industry; hold 20 or 40 days. Reason: "
+           "analysts leave share pay out of the profit they value, so heavy payers are priced too high. Risk: these "
+           "are growth names that ran hard in 2023-25. Needs a margin account.",
+           -1, {"k": [10, 30], "hold": [20, 40], "stop": [None]},
+           s_sbc_heavy, ("k",), added="2026-12-22"),
+    Family("offering_after_fall_short", "B173, news tracker inbox N-offering-run_up_20d-down_15%plus-x_d1 (830 "
+           "offering headlines since 29 Apr 2026 at stocks already down 15%+ in 20 days: -2.3% against the market the "
+           "next day, same direction in 7 of 9 months; that history sits inside the locked final year, so it is tested "
+           "here on SEC filings 2021-25). Short the next open after a priced share offering (424B4/424B5) or "
+           "unregistered share sale (8-K 3.02) at a stock down 15%+ over the prior 20 sessions; hold 1 or 3 days. "
+           "Reason: a company selling shares into a falling price is selling because it must. Filing dates carry no "
+           "time, so entry is one to two sessions later than the tracker's. Different from the offering gap-down "
+           "test (that needed a 10%+ fall on the offering day itself and $5+). Needs a margin account.",
+           -1, {"hold": [1, 3], "stop": [None]},
+           s_offering_after_fall, (), added="2026-12-22"),
+    Family("results_volume_long", "SEC 8-K store. Web research (Garfinkel and Sokobin 2006, 'Volume, opinion "
+           "divergence, and returns: a study of post-earnings announcement drift', Journal of Accounting Research). "
+           "On a results day (8-K item 2.02) with volume 3 or 5 times the stock's 60-day average, whichever way the "
+           "price moved, buy the next open; hold 20 or 40 days. Reason: unusually heavy results-day volume marks "
+           "disagreement, and published tests found later returns rise steadily with it. Different from the "
+           "failed results tests, which all conditioned on the size or direction of the price move or the "
+           "surprise, and from the quiet high-volume day test (any day, no price change). Long-only.",
+           1, {"m": [3.0, 5.0], "hold": [20, 40], "stop": [None]},
+           s_results_volume, ("m",), added="2026-12-23"),
+    Family("convert_issue_rebound_long", "SEC 8-K store. Web research (de Jong, Dutordoir, van Genuchten and "
+           "Verwijmeren 2012, 'Convertible arbitrage price pressure and short-sale constraints', Financial Analysts "
+           "Journal). Buy the next open after an 8-K that reports a new agreement, a new debt obligation and an "
+           "unregistered equity sale together (items 1.01, 2.03 and 3.02, no deal closing), the usual filing when "
+           "a convertible note placement closes; hold 10 or 20 days. Reason: much of the fall around a convertible "
+           "issue is hedge funds shorting the shares against the notes, and that selling ends once the deal is "
+           "placed; risk: the filing pattern also catches other financings, and the company did just add debt. "
+           "Different from the failed dilution and debt-raise shorts (those shorted single items; this buys the "
+           "three together). Long-only.",
+           1, {"hold": [10, 20], "stop": [None]},
+           s_convert_issue, (), added="2026-12-23"),
+    Family("insider_sell_silence_long", "SEC insider store. Web research (Hong and Li 2019, 'The information content "
+           "of sudden insider silence', Journal of Financial and Quantitative Analysis). Each month buy stocks whose "
+           "insiders sold in the same calendar month in each of the last 2 or 3 years but did not sell in it this "
+           "year; hold 20 or 40 days. Reason: insiders who sell on a routine go quiet when they expect good news, "
+           "and investors under-react to a trade that did not happen (the paper's long-short return is 6-10% a "
+           "year). The store has no person ids, so the routine is the company's, not each insider's. Different "
+           "from every earlier insider test, which all traded on filings that were made. Long-only.",
+           1, {"years": [2, 3], "hold": [20, 40], "stop": [None]},
+           s_insider_sell_silence, ("years",), added="2026-12-23"),
+    Family("opportunistic_insider_buy_long", "GitHub sweep G2026-12-23-1 (bagoldbe/form4lab is_routine flag; Cohen, "
+           "Malloy and Pomorski 2012). Buy the session after a company's first open-market insider purchase filing in "
+           "60 sessions (no 10b5-1 plan, value $0+ or $100k+) when its insiders are NOT routine buyers (no buy filings "
+           "in that calendar month in each of the last 3 years); hold 5, 10 or 20 days. Reason: routine, calendar-driven "
+           "insider buying carries no information; the published return is all in the opportunistic trades, which our "
+           "earlier insider families mixed in. Company-level proxy for the per-insider rule. Long-only.",
+           1, {"floor": [0.0, 100000.0], "hold": [5, 10, 20], "stop": [None]},
+           s_opportunistic_insider, ("floor",), added="2026-12-23"),
+    Family("insider_cluster_allyears_long", "CORRECTED RE-TEST (23 Dec 2026) of insider_cluster_long. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: 3 or 5+ open-market insider buy filings in 10 or 20 sessions; buy the session after the filing that "
+           "completes the cluster; hold 20 or 40 days. Long-only.",
+           1, {"n": [3, 5], "window": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_insider_cluster, ("n", "window"), added="2026-12-23"),
+    Family("insider_crowded_allyears_long", "CORRECTED RE-TEST (23 Dec 2026) of insider_crowded_long. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: an open-market insider buy in a stock with short interest of 10%+ or 20%+ of its shares; hold 10 or "
+           "20 days. Long-only.",
+           1, {"min_si": [0.10, 0.20], "hold": [10, 20], "stop": [None]},
+           s_insider_crowded, ("min_si",), added="2026-12-23"),
+    Family("insider_big_bite_allyears_long", "CORRECTED RE-TEST (23 Dec 2026) of insider_big_bite_long. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: buy the session after open-market insider buying worth 0.1%+ or 0.5%+ of the company's market value; "
+           "hold 20 or 40 days. Long-only.",
+           1, {"frac": [0.001, 0.005], "hold": [20, 40], "stop": [None]},
+           s_insider_big_bite, ("frac",), added="2026-12-23"),
+    Family("insider_after_offering_allyears_long", "CORRECTED RE-TEST (23 Dec 2026) of insider_after_offering_long. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: buy the session after an open-market insider buy that follows the company's own share offering "
+           "(424B5) by 10 or 20 sessions; hold 20 or 40 days. Long-only.",
+           1, {"window": [10, 20], "hold": [20, 40], "stop": [None]},
+           s_insider_after_offering, ("window",), added="2026-12-23"),
+    Family("insider_sell_cluster_allyears_short", "CORRECTED RE-TEST (23 Dec 2026) of insider_sell_cluster_short. The first test kept only insider filings with an empty 10b5-1 plan box, and the box is filled in on every Form 4 from April 2023, so it saw no filings after March 2023 and had no trades in 2024 or 2025. Same rule, same settings, now with every year's filings (plan trades still left out). "
+           "Rule: 3 or 5 open-market insider sale filings (no plan trades) in 10 sessions at a stock up 30%+ in 60 "
+           "sessions; short the next session; hold 10 or 20 days.",
+           -1, {"n": [3, 5], "window": [10], "hold": [10, 20], "stop": [None]},
+           s_insider_sell_cluster, ("n", "window"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-23"),
+    Family("atypical_firm_short", "Web research (Weibels 2026, CFR working paper 26-05, 'Hard to process: atypical "
+           "firms'). Each month short the 10 or 30 stocks whose mix of twelve characteristics (size, leverage, "
+           "profitability, growth, cash, accruals, turnover, momentum, volatility, distance from the high) fits the "
+           "usual pattern worst, the usual pattern being learned from the 36 earlier months only; hold 20 days. "
+           "Reason given: firms that are hard to compare with others are hard to value, attract optimists and earn "
+           "less afterwards. Simple linear stand-in for the paper's 117-characteristic autoencoder. Needs margin.",
+           -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
+           s_atypical_firm, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-24"),
+    Family("typical_firm_long", "Web research (Weibels 2026, same measure as atypical_firm_short, other end). Each "
+           "month buy the 10 or 30 stocks whose mix of twelve characteristics fits the usual pattern best; hold 20 "
+           "days. Reason: the paper's most typical firms earn the most. Long-only.",
+           1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
+           s_atypical_firm, ("k", "side"), added="2026-12-24"),
+    Family("daily_return_info_long", "Web research (Cakici, Fieberg, Neszveda, Bianchi and Zaremba, January 2026, "
+           "'A unified framework for anomalies based on daily returns'). Each month end buy the 10 or 30 stocks with "
+           "the highest expected return read from the shape of their last 21 daily returns: when in the month the "
+           "moves came and how extreme they were, mapped to the next month by an elastic net re-fitted once a year "
+           "on earlier months only; hold 20 days. Reason given: the order of recent moves carries short-term price "
+           "pressure, their extremes carry lottery demand, and one model of both beats each known rule. Long-only.",
+           1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
+           s_daily_return_info, ("k", "side"), added="2026-12-25"),
+    Family("daily_return_info_short", "Web research (same paper and model as daily_return_info_long, other end). "
+           "Each month end short the 10 or 30 stocks with the lowest expected return from the shape of their last "
+           "21 daily returns; hold 20 days. Needs margin.",
+           -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
+           s_daily_return_info, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-25"),
+    Family("meeting_runup_long", "SEC 8-K store plus web research (Dimitrov and Jain 2011, 'It's showtime: do "
+           "managers report better news before annual shareholder meetings?'). Buy a poor performer (12-month "
+           "return in the worst 10% or 20% of its tier) 40 sessions before its annual meeting is due, the meeting "
+           "being expected a year after last year's vote-results filing (8-K item 5.07); hold 20 or 40 days. "
+           "Reason given: managers facing unhappy holders time good news ahead of the meeting. Long-only.",
+           1, {"worst": [0.1, 0.2], "hold": [20, 40], "stop": [None]},
+           s_meeting_runup, ("worst",), added="2026-12-25"),
+    Family("friday_evening_8k_short", "SEC 8-K store plus web research (Michaely, Rubin and Vedrashko 2016, "
+           "'Further evidence on the strategic timing of earnings news'). Short at Monday's open a company that "
+           "filed an 8-K after Friday's close or over the weekend (results filings only, or any 8-K); hold 5 or 20 "
+           "days. Reason given: the worst news is released when fewest are watching and prices keep drifting "
+           "down. Uses the filing's time of day, which no earlier idea did. Needs margin.",
+           -1, {"items": ["2.02", "any"], "hold": [5, 20], "stop": [None]},
+           s_friday_evening_8k, ("items",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-25"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
@@ -3537,6 +5763,20 @@ FAMILIES = [
                        "count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses "
                        "the settings its own walk-forward chose for that year. Long-only.",
                        1, {"hold": [20]}, None, (), added="2026-12-05"),
+    FundamentalLongBook("fundamental_long_book", "B147. One long-only book of the four accounts-based longs that "
+                        "beat random alone but fell too hard (industry momentum, slow asset growth, low accruals, "
+                        "earnings surprise): fixed settings k=30 hold 40 (SUE 3+ hold 60), one position per stock. "
+                        "Reason: the parts lost in different years, so pooled they may fall less. Counted as one "
+                        "idea. Long-only.",
+                        1, {"hold": [40]}, None, (), added="2026-12-15"),
+    AccountsEventBook("accounts_event_long_book", "Told to James 18 Dec 23:00. One long-only book of the three "
+                      "filing-day 'accounts are improving' events that came close alone: tax expense jump, sales "
+                      "turning up after 4+ falling quarters, earnings acceleration. Fixed settings (strictest "
+                      "trigger and longest hold of each part's grid), one position per stock. Reason: the parts fire "
+                      "on different companies and quarters, so pooled the result may be steadier. Different from the "
+                      "failed fundamental_long_book (monthly rankings); these are dated events. Counted as one idea. "
+                      "Long-only.",
+                      1, {"hold": [60]}, None, (), added="2026-12-19"),
     SqueezeShortLive("squeeze_short_live_rule", "The live paper squeeze short, unchanged (close 3x its 10-day low on "
                      "$5m+, $3+, short after 3 days with no new high, stop just above the peak capped at +50%, cover "
                      "day 10, 100%/yr borrow), re-refereed with 2021 in the test years. Needs a margin account.",

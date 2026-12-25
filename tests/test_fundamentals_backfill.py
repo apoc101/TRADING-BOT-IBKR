@@ -75,3 +75,19 @@ def test_sp500_snapshots_spells(tmp_path, monkeypatch):
     sp = {(r["ticker"], r["start"], r["end"]) for r in csv.DictReader(open(tmp_path / "index" / "sp500_members.csv"))}
     assert sp == {("AAA", "2020-01-02", "2022-05-02"), ("BBB", "2020-01-02", "2021-03-01"), ("CCC", "2021-03-01", ""),
                   ("BRK-B", "2022-05-02", "")}
+
+
+def test_forms_keeps_listed_event_forms_only(tmp_path, monkeypatch):
+    rec = {"form": ["10-12B", "8-K", "NT 10-K", "S-8"], "filingDate": ["2024-03-01", "2024-03-02", "2014-01-05", "2024-06-01"],
+           "acceptanceDateTime": ["2024-03-01T21:05:00.000Z", "", "", "2024-06-01T12:00:00.000Z"],
+           "accessionNumber": ["a1", "a2", "a3", "a4"]}
+    zp = tmp_path / "submissions.zip"
+    with zipfile.ZipFile(zp, "w") as z:
+        z.writestr("CIK0000000042.json", json.dumps({"filings": {"recent": rec}}))
+        z.writestr("CIK0000000043.json", json.dumps({"filings": {"recent": rec}}))      # no ticker: skipped
+    monkeypatch.setattr(fb, "download", lambda url, dest: zp)
+    (tmp_path / "out").mkdir()
+    fb.forms(tmp_path / "out", tmp_path, {42: "ABC"}, 2015)
+    r = _rows(tmp_path / "out" / "forms_extra.csv.gz")
+    assert [(x["form"], x["filing_date"], x["accepted"]) for x in r] == [
+        ("10-12B", "2024-03-01", "2024-03-01T21:05:00"), ("S-8", "2024-06-01", "2024-06-01T12:00:00")]   # no 8-K, no pre-2015

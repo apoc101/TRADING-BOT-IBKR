@@ -18,15 +18,15 @@ from __future__ import annotations
 import csv
 import io
 import json
-import subprocess
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+import datasrc
 from controls import HERE, LEDGER, _append
-from families import BY_NAME, FAMILIES
+from families import BY_NAME, FAMILIES, clear_cache
 
 REPO = HERE.parents[1]
 VAULT_DIRS = [Path("/home/user/trading-bot-vault"), Path("/mnt/project-files/obsidian-vault-seed/")]
@@ -35,17 +35,15 @@ PAST = Path("/mnt/project-files/backtesting-data/")
 
 def _git(path):
     try:
-        return subprocess.run(["git", "-C", str(REPO), "show", f"origin/paper-log:{path}"],
-                              capture_output=True, text=True, timeout=60, check=True).stdout
+        raw = datasrc.show("paper-log", path, timeout=60)
+        return None if raw is None else raw.decode()
     except Exception:
         return None
 
 
 def _ls(path):
     try:
-        out = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", f"origin/paper-log:{path}"],
-                             capture_output=True, text=True, timeout=60, check=True).stdout
-        return out.split()
+        return datasrc.ls("paper-log", path)
     except Exception:
         return []
 
@@ -77,12 +75,13 @@ def market_state(mkt) -> dict:
                 continue
             usual = float(per_day[-252:].mean() * 5)
             offer[f"{fam.name}@{tier}"] = {"last_5_days": int(per_day[-5:].sum()), "usual_5_days": round(usual, 1)}
+        clear_cache()   # ~300 families' memoised arrays at once ran out of memory (14 Dec)
     out["signals_on_offer"] = offer
     return out
 
 
 def paper_state() -> dict:
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "paper-log"], capture_output=True, timeout=120)
+    datasrc.fetch("paper-log", timeout=120, fresh=True)
     out = {}
     for name, path in (("reclaim", "trades.csv"), ("squeeze", "squeeze/trades.csv")):
         txt = _git(path)
