@@ -3278,6 +3278,78 @@ def s_atypical_firm(mkt, tier, k, side):
     return _top_k(-side * a, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
 
 
+def _daily_return_info(mkt):
+    """[T, N] float, filled on each month's last session: next month's expected return read from the shape of the
+    last 21 daily returns (Cakici, Fieberg, Neszveda, Bianchi and Zaremba, January 2026, 'A unified framework for
+    anomalies based on daily returns'). As in the paper: two views of the same 21 returns, in time order (when in
+    the month the moves came) and sorted by size (how extreme they were), mapped to the next month's return by an
+    elastic net re-fitted once a year on everything earlier. Fixed before any result: $3m+/day stocks at $5 or
+    more with all 21 returns present; every input and the target taken relative to that day's other stocks after
+    clipping at the 1st and 99th percentile; target = the next 21 sessions (next open to the 21st close); elastic
+    net half lasso, half ridge, penalty picked by 5-fold cross-validation over blocks of training months; a year's
+    fit uses only months whose 21-session outcome was complete before that year's first scored month; at least 24
+    training months; a fit that keeps no input scores nothing that year."""
+    def f():
+        from sklearn.linear_model import ElasticNetCV
+        r = day_ret(mkt)
+        univ = mkt.main | mkt.small                                    # both tiers already need a $5 share price
+
+        def rel(a):
+            lo, hi = np.nanpercentile(a, [1, 99], axis=0)
+            a = np.clip(a, lo, hi)
+            return a - a.mean(axis=0)
+
+        rows = {}
+        for t in _month_ends(mkt):
+            if t < 21:
+                continue
+            w = r[t - 20:t + 1]
+            idx = np.flatnonzero(univ[t] & np.isfinite(w).all(axis=0))
+            if len(idx) < 200:
+                continue
+            x = w[:, idx].T                                              # [stocks, 21], oldest day first
+            X = np.hstack([rel(x), rel(np.sort(x, axis=1))])
+            y = None
+            if t + 21 < mkt.T:
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    y = mkt.c[t + 21, idx] / mkt.o[t + 1, idx] - 1
+            rows[t] = (idx, X, y)
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        keys = sorted(rows)
+        for year in sorted({mkt.dates[t].year for t in keys}):
+            score = [t for t in keys if mkt.dates[t].year == year]
+            train = [t for t in keys if t + 21 < score[0] and rows[t][2] is not None]
+            if len(train) < 24:
+                continue
+            Xs, ys = [], []
+            for t in train:
+                _, X, y = rows[t]
+                ok = np.isfinite(y)
+                if ok.sum() < 200:
+                    continue
+                Xs.append(X[ok]); ys.append(rel(y[ok][:, None])[:, 0])
+            X, y = np.vstack(Xs), np.concatenate(ys)
+            sd = X.std(axis=0)
+            sd[sd == 0] = 1.0
+            Z = X / sd
+            top = np.abs(Z.T @ (y - y.mean())).max() / (len(y) * 0.5)      # smallest penalty that keeps no input
+            fit = ElasticNetCV(l1_ratio=0.5, cv=5, alphas=top * np.logspace(0, -3, 20), max_iter=5000).fit(Z, y)
+            if not np.any(fit.coef_):
+                continue
+            for t in score:
+                idx, Xt, _ = rows[t]
+                out[t, idx] = fit.predict(Xt / sd)
+        return out
+    return _memo(mkt, "daily_return_info", f).astype("float64")
+
+
+def s_daily_return_info(mkt, tier, k, side):
+    """Each month's last session: the k stocks in the tier with the highest expected return from the shape of their
+    last 21 daily returns (side +1, to buy) or the lowest (side -1, to short). See _daily_return_info."""
+    a = _daily_return_info(mkt)
+    return _top_k(side * a, _month_ends(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -5164,6 +5236,19 @@ FAMILIES = [
            "days. Reason: the paper's most typical firms earn the most. Long-only.",
            1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
            s_atypical_firm, ("k", "side"), added="2026-12-24"),
+    Family("daily_return_info_long", "Web research (Cakici, Fieberg, Neszveda, Bianchi and Zaremba, January 2026, "
+           "'A unified framework for anomalies based on daily returns'). Each month end buy the 10 or 30 stocks with "
+           "the highest expected return read from the shape of their last 21 daily returns: when in the month the "
+           "moves came and how extreme they were, mapped to the next month by an elastic net re-fitted once a year "
+           "on earlier months only; hold 20 days. Reason given: the order of recent moves carries short-term price "
+           "pressure, their extremes carry lottery demand, and one model of both beats each known rule. Long-only.",
+           1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
+           s_daily_return_info, ("k", "side"), added="2026-12-25"),
+    Family("daily_return_info_short", "Web research (same paper and model as daily_return_info_long, other end). "
+           "Each month end short the 10 or 30 stocks with the lowest expected return from the shape of their last "
+           "21 daily returns; hold 20 days. Needs margin.",
+           -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
+           s_daily_return_info, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-25"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "

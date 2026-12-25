@@ -217,3 +217,39 @@ def test_switcher_account_never_takes_a_short_it_could_not_borrow(monkeypatch):
     book = pd.DataFrame({"side": [-1, -1, -1, 1], "sym": ["AAA", "BBB", "CCC", "BBB"],
                          "entry_date": pd.to_datetime(["2026-12-22"] * 4)})
     assert switch_capped.no_borrow(book).tolist() == [False, True, False, False]
+
+
+def _reverting_market(T=1000, N=220, seed=3, change_after=None):
+    """Stocks whose month-long moves partly reverse, so a model of the last 21 daily returns has something to find."""
+    rng = np.random.default_rng(seed)
+    e = rng.normal(0, 0.02, (T, N))
+    if change_after is not None:
+        e[change_after + 1:] = np.random.default_rng(seed + 1).normal(0, 0.02, (T - change_after - 1, N))
+    r = np.zeros((T, N))
+    for t in range(T):
+        r[t] = e[t] - 0.03 * r[max(0, t - 21):t].sum(axis=0)
+    dates = pd.bdate_range("2017-01-02", periods=T)
+    c = 50 * np.exp(np.cumsum(r, axis=0))
+    o = np.vstack([c[:1], c[:-1]])
+    f = lambda a: pd.DataFrame(a, index=dates, columns=[f"S{i}" for i in range(N)])
+    return Market({"open": f(o), "high": f(np.maximum(o, c)), "low": f(np.minimum(o, c)), "close": f(c),
+                   "volume": f(np.full((T, N), 2e6)), "rclose": f(c)})
+
+
+def test_daily_return_pattern_score_never_reads_later_prices():
+    import families
+    a = _reverting_market()
+    ends = families._month_ends(a)
+    cut = int(ends[-8])                                  # a month end with later months after it
+    b = _reverting_market(change_after=cut)
+    sa, sb = families._daily_return_info(a), families._daily_return_info(b)
+    assert np.isfinite(sa[cut]).sum() >= 200             # the model found the planted pattern and scored that month
+    assert np.allclose(sa[:cut + 1], sb[:cut + 1], equal_nan=True)   # nothing up to the cut depends on what came after
+    assert not np.allclose(sa[cut + 1:], sb[cut + 1:], equal_nan=True)
+    rows = np.flatnonzero(np.isfinite(sa).any(axis=1))
+    assert set(rows) <= set(ends) and a.dates[rows[0]] >= a.dates[ends[24]]   # month ends only, after 24 months of history
+    low = families.s_daily_return_info(a, "main", 10, -1)[cut]
+    high = families.s_daily_return_info(a, "main", 10, 1)[cut]
+    assert low.sum() == 10 and high.sum() == 10 and not (low & high).any()
+    month = np.log(a.c[cut] / a.c[cut - 21])
+    assert month[high].mean() < month[low].mean()        # buys what fell over the month, shorts what rose
