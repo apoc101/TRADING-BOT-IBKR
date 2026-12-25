@@ -114,6 +114,7 @@ def _borrowable_at_entry(sym, day):
     if "days" not in _BORROW:
         _BORROW["days"] = {}
         try:
+            import datasrc  # noqa: F401  (puts the repo's src/ on the path when run outside run.py)
             from tradebot.data import shortdata
             b = shortdata.borrow(refresh=True)
             for d, x in b.groupby("date"):

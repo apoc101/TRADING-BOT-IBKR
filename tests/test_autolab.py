@@ -207,3 +207,13 @@ def test_forward_log_counts_apart_shorts_that_could_not_be_borrowed_on_the_entry
     got = shadow._borrow_split(tr, -1)
     assert got["closed_not_borrowable"] == 1 and abs(got["net_borrowable"] + 0.01) < 1e-9
     assert shadow._borrow_split(tr, 1) == {}                                  # long ideas are left alone
+
+
+def test_switcher_account_never_takes_a_short_it_could_not_borrow(monkeypatch):
+    import shadow
+    import switch_capped
+    monkeypatch.setattr(shadow, "_borrowable_at_entry",
+                        lambda sym, day: {"AAA": True, "BBB": False}.get(sym))      # CCC: day not on record
+    book = pd.DataFrame({"side": [-1, -1, -1, 1], "sym": ["AAA", "BBB", "CCC", "BBB"],
+                         "entry_date": pd.to_datetime(["2026-12-22"] * 4)})
+    assert switch_capped.no_borrow(book).tolist() == [False, True, False, False]

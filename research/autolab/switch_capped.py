@@ -101,18 +101,31 @@ def account(mkt, book, slots=5, frac=0.05, start="2023-01-01", gbp=2000.0, dep=2
             "positions": rows}
 
 
+def no_borrow(book) -> np.ndarray:
+    """True for a short whose stock IBKR showed no shares to lend on the entry day: the account never takes it, the
+    same rule the live forward test follows (James, 6 Dec 2026). Known only for days IBKR's full list was saved
+    (5 Dec 2026 on); earlier trades are left as they were."""
+    from shadow import _borrowable_at_entry
+    return np.array([sd < 0 and _borrowable_at_entry(str(sym), day) is False
+                     for sd, sym, day in zip(book.side, book.sym, book.entry_date)], dtype=bool)
+
+
 def build(mkt) -> dict:
     import switchbook as sb
     b = sb.book(mkt, THR, LAYERS, MAX_DAY)
-    out = account(mkt, b)
-    out["also"] = {f"{s}x{int(f * 100)}pct": {k: v for k, v in account(mkt, b, s, f).items()
+    bar = no_borrow(b)
+    out = account(mkt, b, skip=bar)
+    out["also"] = {f"{s}x{int(f * 100)}pct": {k: v for k, v in account(mkt, b, s, f, skip=bar).items()
                                               if k in ("value_gbp", "paid_in_gbp", "positions")}
                    for s, f in ((5, 0.10), (10, 0.05))}
+    out["not_borrowable"] = [{"sym": str(r.sym), "entry_date": str(r.entry_date.date()), "part": str(r.part)}
+                             for r in b[bar].itertuples()]
     fs = HERE / "switch_forward_start.json"       # James 6 Dec: the forward test starts at GBP 2,000 at the 4 Dec close
     if fs.exists():
         out["forward_start"] = json.loads(fs.read_text())
     out["note"] = ("Open results are entry open to last close, before costs. The value includes the holdout year "
-                   "that research had already seen. Records only.")
+                   "that research had already seen. Shorts IBKR had no shares to lend on the entry day are not "
+                   "taken (listed under not_borrowable; known from 5 Dec 2026). Records only.")
     (HERE / "reports").mkdir(exist_ok=True)
     (HERE / "reports" / "switch_account.json").write_text(json.dumps(out, indent=1))
     return out

@@ -137,7 +137,7 @@
    ]
   },
   "10x5pct": {
-   "value_gbp": 42976,
+   "value_gbp": 41088,
    "paid_in_gbp": 13750,
    "positions": [
     {
@@ -208,18 +208,6 @@
      "expect": 0.033
     },
     {
-     "sym": "RETO",
-     "dir": "short",
-     "part": "reverse_split_short|small",
-     "entry_date": "2026-12-22",
-     "hold": 5,
-     "sessions_left": 2,
-     "stake_gbp": 2102,
-     "open_pnl_pct": 94.7,
-     "expect": 0.05,
-     "borrowable_at_entry": false
-    },
-    {
      "sym": "CGEM",
      "dir": "long",
      "part": "new_low_capitulation_long|small",
@@ -233,6 +221,18 @@
    ]
   }
  },
+ "not_borrowable": [
+  {
+   "sym": "EZGO",
+   "entry_date": "2026-12-15",
+   "part": "squeeze_short_live_rule|small"
+  },
+  {
+   "sym": "RETO",
+   "entry_date": "2026-12-22",
+   "part": "reverse_split_short|small"
+  }
+ ],
  "forward_start": {
   "as_of": "2026-12-04",
   "start_value_gbp": 2000,
@@ -242,5 +242,5 @@
   "free_slots": 5,
   "positions": []
  },
- "note": "Open results are entry open to last close, before costs. The value includes the holdout year that research had already seen. Records only."
+ "note": "Open results are entry open to last close, before costs. The value includes the holdout year that research had already seen. Shorts IBKR had no shares to lend on the entry day are not taken (listed under not_borrowable; known from 5 Dec 2026). Records only."
 }
