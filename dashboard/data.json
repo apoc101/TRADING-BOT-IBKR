@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-25T15:32:14.024330+00:00",
+ "generated_at": "2026-12-25T15:47:08.892961+00:00",
  "log_day": "2026-12-25",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51809418746,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-25T15:46:35Z",
+    "updated_at": "2026-12-25T15:46:44Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51809418746"
+   },
+   {
     "id": 51807558157,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-25T15:31:34Z",
-    "updated_at": "2026-12-25T15:31:44Z",
+    "updated_at": "2026-12-25T15:32:21Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51807558157"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-24T19:16:35Z",
     "updated_at": "2026-12-24T19:17:21Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51651195130"
-   },
-   {
-    "id": 51648938451,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-24T19:01:34Z",
-    "updated_at": "2026-12-24T19:02:27Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51648938451"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -14047,7 +14047,7 @@
  },
  "research": {
   "updated": "2026-12-25",
-  "age_days": 0.6,
+  "age_days": 0.7,
   "stale": false,
   "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
   "counts": {
@@ -17634,7 +17634,7 @@
    "today_gbp": 0.09,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-25T10:32:13.546659-05:00"
+   "at": "2026-12-25T10:47:08.479199-05:00"
   },
   "account10_live": {
    "value_gbp": 1914.31,
@@ -17642,7 +17642,7 @@
    "today_gbp": 0.52,
    "positions": 9,
    "priced": 9,
-   "at": "2026-12-25T10:32:13.546659-05:00"
+   "at": "2026-12-25T10:47:08.479199-05:00"
   },
   "news_feeds": [
    {
@@ -23881,7 +23881,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-25T15:32:07.508825+00:00",
+  "fetched_at": "2026-12-25T15:47:03.809105+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -23895,22 +23895,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -24687,6 +24687,63 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-25T15:33:26.275Z",
+    "s": "PLTK",
+    "label": "news",
+    "title": "Playtika Announces Landmark IP Collaboration Featuring Marilyn Monroe",
+    "url": "https://www.globenewswire.com/news-release/2026/12/25/3427409/0/en/playtika-brings-marilyn-monroe-to-its-slots-games-in-a-landmark-collaboration-celebrating-her-100th-birthday.html",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 742389215,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-25T15:33:26.275Z",
+    "s": "ASML",
+    "label": "news",
+    "title": "U.S. Representative Kevin Hern Discloses Sale of ASML Holding N.V. Shares",
+    "url": "https://www.moomoo.com/stock/ASML-US?chain_id=Name1K9-3FXPhg.1lioo40&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A59%2C%22f%22%3A%22www.moomoo.com%2Foptions%2FQQQ261223P693000-US%22%7D",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 526098966902,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-25T15:33:26.275Z",
+    "s": "ROP",
+    "label": "news",
+    "title": "Roche Diagnostics Saudi Arabia Appoints Mohammed Alnamnakani as Institutional Relations and External Affairs Lead",
+    "url": "https://www.provokemedia.com/article/mohammed-alnamnakani-to-lead-external-affairs-for-roche-diagnostics-in-saudi-arabia/",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 44777340644,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-25T15:19:26.319Z",
     "s": "TIGR",
@@ -26911,66 +26968,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-25T11:23:26.317Z",
-    "s": "CAT",
-    "label": "legal",
-    "title": "ROSEN, A RANKED AND LEADING LAW FIRM, Encourages Caterpillar Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - CAT",
-    "url": "https://www.newsfilecorp.com/release/329788/ROSEN-A-RANKED-AND-LEADING-LAW-FIRM-Encourages-Caterpillar-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-CAT",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 269422297768,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-25T11:19:26.345Z",
-    "s": "ALHC",
-    "label": "legal",
-    "title": "ROSEN, A LEADING LAW FIRM, Encourages Alignment Healthcare, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - ALHC",
-    "url": "https://www.newsfilecorp.com/release/329811/ROSEN-A-LEADING-LAW-FIRM-Encourages-Alignment-Healthcare-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-ALHC",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1460693390,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-25T11:05:26.314Z",
-    "s": "MDLN",
-    "label": "legal",
-    "title": "ROSEN, LEADING INVESTOR COUNSEL, Encourages Medline Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - MDLN",
-    "url": "https://www.newsfilecorp.com/release/329518/ROSEN-LEADING-INVESTOR-COUNSEL-Encourages-Medline-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-MDLN",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 54809444155,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 4126,
+  "signals_3d": 4106,
   "ours": []
  }
 }
