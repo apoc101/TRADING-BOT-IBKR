@@ -244,3 +244,8 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Half-day session (Christmas Eve). No near-miss signals fired and none closed.
+- **RETO (reverse_split_short) +93.4% could not have been traded.** The research loop checked it: the prices are real (a registered direct offering of about $6m was reported on 24 Dec, and the stock fell about 91% before the open). But RETO was not on IBKR's shortable list on 21 or 22 Dec, so the short couldn't be opened, and Alpaca also marks it not shortable. From tonight, short rows the research loop flags with no IBKR borrow at entry are labelled "could not be traded" and left out of live results (2 closed shorts excluded so far).
+- WOLF and MBX (gap_hold_long, both with share-sale news) are at their 10% stops. JBL is +3.1%. MEI (deadcat_short) is -44.2% on day 9 of 10.
