@@ -1,0 +1,24 @@
+-- 14:47:15 crawler (exit 0, 1 lines)
+crawler: ok=True new signals=3 backfilled=0 errors=[] shape problems=[] reasons=[]
+-- 14:47:15 paper (exit 0, 1 lines)
+Market closed; nothing to do.
+-- 14:47:16 shorts (exit 0, 1 lines)
+Market closed; nothing to do.
+-- 14:47:36 finra_backfill (exit 0, 3 lines)
+ibkr ftp ftp3.interactivebrokers.com failed: [Errno 113] No route to host
+ibkr: 19851 rows, file date 2026-12-25, header ['sym', 'cur', 'name', 'con', 'isin', 'rebaterate', 'feerate', 'available', 'figi', '']
+ibkr month file 2026-12: 481474 rows
+-- 14:47:39 intraday (exit 0, 1 lines)
+intraday patterns: {'did': 'nothing due', 'next_due': '2026-12-26T14:00:00+00:00'}
+-- 14:47:39 situation (exit 0, 1 lines)
+Situations 2026-12-25: 30 stocks, 0 new or changed. Market <20|up|cold. quiet 30
+-- 14:47:39 risk (exit 0, 4 lines)
+forward_account: 5 positions, long 26.63%, short 0%. name NOV 10.01% (cap 10%)
+forward_all: 30 positions, long 140.0%, short 10.0%. gross 150.0% (cap 100%); long 140.0% (cap 80%); sector Health Care 35.0% (cap 30%)
+alpaca_paper: 0 positions, long 0%, short 0%. inside every cap
+ibkr_paper: 0 positions, long 0%, short 0%. inside every cap
+-- 14:47:40 overseer (exit 0, 1 lines)
+Market closed; nothing to check.
+-- 14:47:43 dashboard-build (exit 0, 2 lines)
+wrote paper-log/dashboard/data.json
+dashboard: published
