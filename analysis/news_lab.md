@@ -1,6 +1,6 @@
 ## News lab: what prices did after each kind of news
 
-38246 of 39384 stored signals measured over 16 day(s) from 2026-12-03; 17707 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+38246 of 39711 stored signals measured over 16 day(s) from 2026-12-03; 17707 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
@@ -26,11 +26,11 @@
 
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
-| news | 11032 | -0.20% | +1.41% (10748) | +2.23% (7946) | 44% | 0.54% | yes |
-| other news | 2817 | -0.32% | +3.58% (2750) | +22.91% (2149) | 43% | 0.89% | yes |
+| news | 11032 | -0.20% | +1.41% (10748) | +2.23% (7947) | 44% | 0.54% | yes |
+| other news | 2817 | -0.32% | +3.58% (2750) | +22.90% (2150) | 43% | 0.89% | yes |
 | sec 8k | 2359 | -0.65% | +5.97% (2243) | +14.77% (1601) | 42% | 1.06% | yes |
 | insider sell | 1819 | -0.23% | -0.38% (1735) | +2.24% (1243) | 44% | 0.36% | yes |
-| sec 6k | 1254 | -0.31% | +19.65% (1216) | +63.80% (875) | 47% | 1.40% | yes |
+| sec 6k | 1254 | -0.31% | +19.63% (1217) | +63.58% (878) | 47% | 1.40% | yes |
 | mover 10% | 1249 | -0.21% | +3.59% (1161) | +21.13% (811) | 38% | 1.59% | yes |
 | mover 25% | 770 | -0.18% | +5.13% (729) | +23.03% (516) | 37% | 1.56% | yes |
 | legal | 720 | -0.18% | -0.57% (667) | -0.52% (474) | 45% | 0.74% | yes |
@@ -40,7 +40,7 @@
 | 8 k 5.02 | 625 | -1.01% | -1.64% (591) | -3.47% (410) | 40% | 0.78% | yes |
 | offering | 434 | -1.14% | +16.61% (415) | +84.86% (298) | 39% | 1.98% | yes |
 | 8 k 1.01 | 420 | -0.75% | -1.12% (391) | +2.86% (251) | 41% | 1.17% | yes |
-| volatility pause | 334 | -0.28% | -5.11% (314) | -6.32% (235) | 38% | 0.66% | yes |
+| volatility pause | 334 | -0.28% | -5.15% (315) | -6.32% (235) | 38% | 0.66% | yes |
 
-By market mood (next day, against SPY): market up over 5 days +7.44% over 11579 events; market down over 5 days +2.46% over 25354 events.
+By market mood (next day, against SPY): market up over 5 days +7.43% over 11585 events; market down over 5 days +2.46% over 25354 events.
 
