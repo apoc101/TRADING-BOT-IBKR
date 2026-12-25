@@ -253,3 +253,23 @@ def test_daily_return_pattern_score_never_reads_later_prices():
     assert low.sum() == 10 and high.sum() == 10 and not (low & high).any()
     month = np.log(a.c[cut] / a.c[cut - 21])
     assert month[high].mean() < month[low].mean()        # buys what fell over the month, shorts what rose
+
+
+def test_friday_evening_filings_and_meeting_runup_use_only_what_was_public(tmp_path, monkeypatch):
+    import families
+    m = market(T=600, N=4)                                   # sessions from Mon 2 Jan 2017, business days only
+    fri = int(np.flatnonzero(m.dates == pd.Timestamp("2017-03-10"))[0])
+    pd.DataFrame({"ticker": ["S0", "S1", "S2", "S3", "S0"],
+                  "accepted": ["2017-03-10 22:30:00",        # Friday 17:30 New York: after the close
+                               "2017-03-10 19:00:00",        # Friday 14:00 New York: during the session
+                               "2017-03-12 15:00:00",        # Sunday
+                               "2017-03-09 23:00:00",        # Thursday evening
+                               "2017-04-03 14:00:00"],
+                  "items": ["2.02,9.01", "2.02", "8.01", "2.02", "5.07"]}).to_csv(tmp_path / "sec_8k.csv.gz", index=False)
+    monkeypatch.setattr(families, "_sec_dir", lambda: tmp_path)
+    monkeypatch.setattr(families, "tier_mask", lambda mkt, tier: np.ones((mkt.T, mkt.N), bool))
+    assert np.argwhere(families.s_friday_evening_8k(m, "main", "2.02")).tolist() == [[fri, 0]]
+    assert np.argwhere(families.s_friday_evening_8k(m, "main", "any")).tolist() == [[fri, 0], [fri, 2]]
+    vote = int(np.flatnonzero(m.dates == pd.Timestamp("2017-04-03"))[0])
+    got = np.argwhere(families.s_meeting_runup(m, "main", 1.0)).tolist()
+    assert got == [[vote + 212, 0]]                          # 40 sessions before the meeting is due a year on
