@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 682 ideas and about 31,756 settings tested (425 ideas / 3107 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 686 ideas and about 31,764 settings tested (429 ideas / 3115 settings by this loop, 189 / 1955 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -429,3 +429,7 @@ Project-wide count: 682 ideas and about 31,756 settings tested (425 ideas / 3107
 | atypical_firm_short | small | FAIL | 1056 | -0.42% | - | nan | -0.20% | pass mark (+0.5%/trade net) |
 | typical_firm_long | main | FAIL | 501 | +0.98% | +0.66% | 0.03 | +0.16% | does not beat random stocks |
 | typical_firm_long | small | FAIL | 509 | +0.39% | - | nan | -0.02% | pass mark (+0.5%/trade net) |
+| daily_return_info_long | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| daily_return_info_long | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| daily_return_info_short | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| daily_return_info_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
