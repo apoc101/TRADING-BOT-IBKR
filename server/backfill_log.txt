@@ -2,25 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-25T01:45:06+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,762 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,763 INFO Connected
-2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,786 INFO Logged on to server version 228
-2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,829 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,829 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
-2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,829 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
-2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,830 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
-2026-12-25T01:45:07+00:00 <server> python[767875]: 2026-12-25 01:45:07,830 INFO API connection ready
-2026-12-25T01:45:08+00:00 <server> python[767875]: 2026-12-25 01:45:08,040 INFO Synchronization complete
-2026-12-25T02:48:11+00:00 <server> python[767875]: 2026-12-25 02:48:11,646 ERROR Error 162, reqId 475: Historical Market Data Service error message:HMDS query returned no data: SVAQU@SMART Trades, contract: Stock(conId=839412769, symbol='SVAQU', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='SVAQU', tradingClass='NMS')
-2026-12-25T03:05:39+00:00 <server> python[767875]: 2026-12-25 03:05:39,309 ERROR Error 200, reqId 606: No security definition has been found for the request, contract: Stock(symbol='IPXXW', exchange='SMART', currency='USD')
-2026-12-25T03:05:39+00:00 <server> python[767875]: 2026-12-25 03:05:39,310 WARNING Unknown contract: Stock(symbol='IPXXW', exchange='SMART', currency='USD')
-2026-12-25T03:34:33+00:00 <server> python[767875]: 2026-12-25 03:34:33,399 INFO 2025-05-30|RRGB: trades partial (55276) quotes partial (57532), 546 requests so far
-2026-12-25T03:34:57+00:00 <server> python[767875]: 2026-12-25 03:34:57,035 INFO 2025-05-30|BMGL: trades empty (0) quotes empty (0), 548 requests so far
-2026-12-25T03:39:10+00:00 <server> python[767875]: 2026-12-25 03:39:10,147 INFO 2025-05-30|VIVO: trades done (11749) quotes done (8563), 569 requests so far
-2026-12-25T03:46:11+00:00 <server> python[767875]: 2026-12-25 03:46:11,769 INFO 2025-06-02|VERA: trades done (27972) quotes done (4207), 604 requests so far
-2026-12-25T03:50:00+00:00 <server> python[767875]: 2026-12-25 03:50:00,698 INFO 2025-06-02|KYMR: trades done (14960) quotes done (2937), 623 requests so far
-2026-12-25T04:00:38+00:00 <server> python[767875]: 2026-12-25 04:00:38,608 INFO 2025-06-02|IRD: trades mismatch (None) quotes skipped (None), 676 requests so far
 2026-12-25T04:01:02+00:00 <server> python[767875]: 2026-12-25 04:01:02,578 INFO 2025-06-02|MTRI: trades empty (0) quotes empty (0), 678 requests so far
 2026-12-25T04:01:26+00:00 <server> python[767875]: 2026-12-25 04:01:26,698 INFO 2025-06-02|BMGL: trades empty (0) quotes empty (0), 680 requests so far
 2026-12-25T04:01:26+00:00 <server> python[767875]: 2026-12-25 04:01:26,820 ERROR Error 200, reqId 905: No security definition has been found for the request, contract: Stock(symbol='RSLS', exchange='SMART', currency='USD')
@@ -82,3 +63,22 @@ ActiveState=activating
 2026-12-25T06:16:34+00:00 <server> python[767875]: 2026-12-25 06:16:34,567 INFO 2025-06-06|BJDX: trades empty (0) quotes empty (0), 1341 requests so far
 2026-12-25T06:16:58+00:00 <server> python[767875]: 2026-12-25 06:16:58,666 INFO 2025-06-09|USBC: trades empty (0) quotes empty (0), 1343 requests so far
 2026-12-25T06:17:22+00:00 <server> python[767875]: 2026-12-25 06:17:22,758 INFO 2025-06-09|TAOX: trades empty (0) quotes empty (0), 1345 requests so far
+2026-12-25T06:21:23+00:00 <server> python[767875]: 2026-12-25 06:21:23,617 INFO 2025-06-09|SOGP: trades done (13078) quotes done (5394), 1365 requests so far
+2026-12-25T06:23:59+00:00 <server> python[767875]: 2026-12-25 06:23:59,942 INFO 2025-06-09|TPST: trades done (9041) quotes done (2276), 1378 requests so far
+2026-12-25T06:24:00+00:00 <server> python[767875]: 2026-12-25 06:24:00,061 ERROR Error 200, reqId 477: No security definition has been found for the request, contract: Stock(symbol='RSLS', exchange='SMART', currency='USD')
+2026-12-25T06:24:00+00:00 <server> python[767875]: 2026-12-25 06:24:00,061 WARNING Unknown contract: Stock(symbol='RSLS', exchange='SMART', currency='USD')
+2026-12-25T06:24:00+00:00 <server> python[767875]: 2026-12-25 06:24:00,066 INFO 2025-06-09|RSLS: trades unknown (None) quotes unknown (None), 1378 requests so far
+2026-12-25T06:27:22+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
+2026-12-25T06:27:22+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
+2026-12-25T06:27:22+00:00 <server> systemd[1]: Stopped tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
+2026-12-25T06:27:22+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 34.945s CPU time, 244.7M memory peak, 0B memory swap peak.
+2026-12-25T06:27:22+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,287 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,288 INFO Connected
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,304 INFO Logged on to server version 228
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,347 INFO API connection ready
+2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,556 INFO Synchronization complete
