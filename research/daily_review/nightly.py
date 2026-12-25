@@ -61,6 +61,11 @@ def _ideas():
     return todo, BY_NAME
 
 
+def _no_borrow(b) -> bool:
+    """True only when the research loop recorded that IBKR could not lend the stock on the entry day."""
+    return isinstance(b, (bool, np.bool_)) and not bool(b)
+
+
 def _shared_rows(day: dt.date, todo: dict):
     """Rows from the research loop's signals-of-the-day file, or None when it is missing for this day."""
     f = SHARED_SIGNALS / f"{day}.jsonl"
@@ -84,7 +89,9 @@ def _shared_rows(day: dt.date, todo: dict):
                      "status": r.get("status"), "net": r.get("net"), "days": r.get("days", 0),
                      "entry_date": r.get("entry_date"),
                      # research loop marks new signals built before FINRA short volume for the day was in
-                     "provisional": r.get("provisional")})
+                     "provisional": r.get("provisional"),
+                     # research loop: was the short on IBKR's shortable list on the entry day (null = unknown)
+                     "borrowable_at_entry": r.get("borrowable_at_entry")})
     print(f"read {len(rows)} rows from {f}", flush=True)
     return rows
 
@@ -268,8 +275,11 @@ def main():
         if "provisional" not in df:
             df["provisional"] = None
         # mark provisional signals (FINRA short volume for the day not in yet); real only if open next night
-        df["idea_note"] = [" (provisional)" if isinstance(v, str) and v.strip() and st == "new signal" else ""
-                           for v, st in zip(df["provisional"], df["status"])]
+        if "borrowable_at_entry" not in df:
+            df["borrowable_at_entry"] = None
+        df["idea_note"] = [(" (provisional)" if isinstance(v, str) and v.strip() and st == "new signal" else "")
+                           + (" (could not be traded: no IBKR borrow at entry)" if _no_borrow(b) else "")
+                           for v, st, b in zip(df["provisional"], df["status"], df["borrowable_at_entry"])]
         nm = df[df["near_miss"]]
         out += ["# Near misses (the ideas closest to passing)", ""]
         table(nm[nm["status"] == "new signal"], ["idea", "sym", "side", "price", "news_tag", "headline", "movers_driver",
@@ -308,6 +318,12 @@ def main():
         out += ["No signals or open trades in the last few weeks for any idea.", ""]
 
     closed = L[L["status"].isin(["closed", "closed today"])] if len(L) else L
+    # shorts that IBKR could not lend on the entry day could not have been traded: keep them out of live results
+    n_nb = 0
+    if len(closed) and "borrowable_at_entry" in closed:
+        nb = closed["borrowable_at_entry"].map(_no_borrow)
+        n_nb = int(nb.sum())
+        closed = closed[~nb]
     if len(closed):
         g = closed.groupby(["family", "tier"])
         drift = pd.DataFrame({"live trades": g.size(), "live net/trade": g["net"].mean(),
@@ -317,7 +333,9 @@ def main():
         drift["gap vs backtest"] = drift["live net/trade"] - drift["backtest net/trade"].astype(float)
         for c_ in ("live net/trade", "live win rate", "backtest net/trade", "gap vs backtest"):
             drift[c_] = drift[c_].map(lambda x: C.pct(x, 1) if x is not None and np.isfinite(x) else "")
-        out += ["## Live vs backtest drift (all closed review trades so far)", "", C.to_md(drift), ""]
+        out += ["## Live vs backtest drift (all closed review trades so far)", "",
+                f"Excludes {n_nb} closed short(s) with no IBKR borrow on the entry day." if n_nb else "",
+                C.to_md(drift), ""]
         bytag = closed.groupby("news_tag")["net"].agg(["size", "mean", lambda s: (s > 0).mean()])
         bytag.columns = ["trades", "net/trade", "win rate"]
         bytag["net/trade"] = bytag["net/trade"].map(lambda x: C.pct(x, 1))
