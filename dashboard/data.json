@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-25T16:02:11.377627+00:00",
+ "generated_at": "2026-12-25T16:17:07.578900+00:00",
  "log_day": "2026-12-25",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 51813125941,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-25T16:16:34Z",
+    "updated_at": "2026-12-25T16:16:43Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51813125941"
+   },
+   {
     "id": 51811243668,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-25T16:01:35Z",
-    "updated_at": "2026-12-25T16:01:43Z",
+    "updated_at": "2026-12-25T16:02:18Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51811243668"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-24T19:31:35Z",
     "updated_at": "2026-12-24T19:32:23Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51653408730"
-   },
-   {
-    "id": 51652876535,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "started_at": "2026-12-24T19:28:00Z",
-    "updated_at": "2026-12-24T19:28:41Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51652876535"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -14055,41 +14055,41 @@
    "historic_variants": 26694,
    "external_ideas": 189,
    "external_variants": 1955,
-   "loop_ideas": 429,
-   "loop_variants": 3115
+   "loop_ideas": 433,
+   "loop_variants": 3131
   },
   "last_round": [
    {
-    "family": "daily_return_info_long",
+    "family": "meeting_runup_long",
     "tier": "main",
     "verdict": "FAIL",
-    "oos_trades": 0,
-    "oos_net": null,
-    "failed_at": "walk-forward (too few trades to choose settings)"
+    "oos_trades": 1103,
+    "oos_net": -0.0005647372685756611,
+    "failed_at": "pass mark (+0.5%/trade net)"
    },
    {
-    "family": "daily_return_info_long",
+    "family": "meeting_runup_long",
     "tier": "small",
     "verdict": "FAIL",
-    "oos_trades": 0,
-    "oos_net": null,
-    "failed_at": "walk-forward (too few trades to choose settings)"
+    "oos_trades": 450,
+    "oos_net": -0.011135412185993319,
+    "failed_at": "pass mark (+0.5%/trade net)"
    },
    {
-    "family": "daily_return_info_short",
+    "family": "friday_evening_8k_short",
     "tier": "main",
     "verdict": "FAIL",
-    "oos_trades": 0,
-    "oos_net": null,
-    "failed_at": "walk-forward (too few trades to choose settings)"
+    "oos_trades": 184,
+    "oos_net": -0.011833072685743424,
+    "failed_at": "pass mark (+0.5%/trade net)"
    },
    {
-    "family": "daily_return_info_short",
+    "family": "friday_evening_8k_short",
     "tier": "small",
     "verdict": "FAIL",
-    "oos_trades": 0,
-    "oos_net": null,
-    "failed_at": "walk-forward (too few trades to choose settings)"
+    "oos_trades": 216,
+    "oos_net": -0.010387493941963984,
+    "failed_at": "pass mark (+0.5%/trade net)"
    }
   ],
   "proposals": [
@@ -17634,7 +17634,7 @@
    "today_gbp": 0.09,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-25T11:02:10.710878-05:00"
+   "at": "2026-12-25T11:17:07.047792-05:00"
   },
   "account10_live": {
    "value_gbp": 1914.31,
@@ -17642,7 +17642,7 @@
    "today_gbp": 0.52,
    "positions": 9,
    "priced": 9,
-   "at": "2026-12-25T11:02:10.710878-05:00"
+   "at": "2026-12-25T11:17:07.047792-05:00"
   },
   "news_feeds": [
    {
@@ -23881,7 +23881,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-25T16:02:05.595570+00:00",
+  "fetched_at": "2026-12-25T16:17:02.543417+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -23895,22 +23895,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -24687,6 +24687,44 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-25T16:03:26.292Z",
+    "s": "SNOW",
+    "label": "news",
+    "title": "Mizuho Names Snowflake a Top Software Sector Pick for 2027",
+    "url": "https://www.moomoo.com/news/post/1008584182/global-research-picks-software-stocks-may-underperform-the-broader-market",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 105036256000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-25T16:03:26.292Z",
+    "s": "NOW",
+    "label": "news",
+    "title": "Mizuho Names ServiceNow as a Top Software Sector Pick for 2027",
+    "url": "https://www.moomoo.com/news/post/1008584182/global-research-picks-software-stocks-may-underperform-the-broader-market",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 82510620000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-25T15:33:26.275Z",
     "s": "PLTK",
@@ -26930,47 +26968,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-25T11:33:26.311Z",
-    "s": "NVDA",
-    "label": "news",
-    "title": "Reports Suggest Upcoming NVIDIA GeForce RTX 60 Series Launch",
-    "url": "https://www.moomoo.com/news/post/1008569046/a-surge-of-leaks-surrounding-nvidia-s-new-rtx-60",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 3403920000000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-25T11:33:26.311Z",
-    "s": "PCT",
-    "label": "legal",
-    "title": "Did You Lose Money on PureCycle Technologies, Inc. Stock? Faruqi & Faruqi, LLP Reminds Investors of February 16, 2027 Lead Plaintiff Deadline in Securities Clas",
-    "url": "https://www.newsfilecorp.com/release/329870/Did-You-Lose-Money-on-PureCycle-Technologies-Inc.-Stock-Faruqi-Faruqi-LLP-Reminds-Investors-of-February-16-2027-Lead-Plaintiff-Deadline-in-Securities-Class-Action-After-33-Share-Price-Decline",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 395974100,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 4093,
+  "signals_3d": 4052,
   "ours": []
  }
 }
