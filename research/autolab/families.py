@@ -3213,6 +3213,193 @@ def s_opportunistic_insider(mkt, tier, floor):
     return tier_mask(mkt, tier) & (V > 0) & (V >= floor) & (prior == 0)
 
 
+def _atypicality(mkt):
+    """[T, N] float, filled on each month's first session: how badly a firm's profile fits the usual pattern
+    (Weibels 2026, 'Hard to process: atypical firms and the cross-section of expected stock returns', CFR working
+    paper 26-05). The paper fits an autoencoder to 117 characteristics and scores each firm by its reconstruction
+    error. Here, fixed before any result: twelve characteristics we hold (size by traded value, leverage, return on
+    assets, gross profit to assets, asset growth, sales growth, cash to assets, accruals, asset turnover, 12-1 month
+    momentum, 60-day volatility, distance from the 52-week high), each ranked across the $3m+/day universe that day
+    (missing = middle, at least nine present); a 4-component linear fit (the linear form of an autoencoder) learned
+    on the 36 earlier months only; score = root mean squared error of the firm's own profile under that fit."""
+    def f():
+        import refdata
+        c = mkt.df["close"]
+        at = refdata.fact(mkt, "Assets")
+        ni = refdata.fact(mkt, "NetIncomeLoss", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            pos = at > 0
+            feats = [
+                np.log(mkt.dollar_vol.to_numpy("float64")),
+                np.where(pos, refdata.fact(mkt, "Liabilities") / at, np.nan),
+                np.where(pos, ni / at, np.nan),
+                np.where(pos, refdata.fact(mkt, "GrossProfit", period="a") / at, np.nan),
+                np.where(pos & (_year_ago(at) > 0), at / _year_ago(at) - 1, np.nan),
+                np.where((rev > 0) & (_year_ago(rev) > 0), rev / _year_ago(rev) - 1, np.nan),
+                np.where(pos, refdata.fact(mkt, "CashAndCashEquivalentsAtCarryingValue") / at, np.nan),
+                np.where(pos, (ni - refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")) / at, np.nan),
+                np.where(pos, rev / at, np.nan),
+                (c.shift(21) / c.shift(252) - 1).to_numpy("float64"),
+                pd.DataFrame(day_ret(mkt)).rolling(60, min_periods=40).std().to_numpy("float64"),
+                (c / c.rolling(252, min_periods=120).max()).to_numpy("float64"),
+            ]
+        univ = mkt.main | mkt.small
+        rows, X = _month_firsts(mkt), {}
+        for t in rows:
+            F = np.stack([a[t] for a in feats], axis=1)
+            F[~np.isfinite(F)] = np.nan
+            idx = np.flatnonzero(univ[t] & (np.isfinite(F).sum(axis=1) >= 9))
+            if len(idx) < 200:
+                continue
+            R = pd.DataFrame(F[idx]).rank(pct=True).to_numpy() - 0.5      # each characteristic to (-0.5, 0.5]
+            X[t] = (idx, np.nan_to_num(R, nan=0.0))
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        keys = sorted(X)
+        for i, t in enumerate(keys):
+            past = keys[max(0, i - 36):i]                                   # earlier months only
+            if len(past) < 12:
+                continue
+            P = np.vstack([X[q][1] for q in past])
+            mu = P.mean(axis=0)
+            V = np.linalg.svd(P - mu, full_matrices=False)[2][:4].T
+            idx, R = X[t]
+            Z = R - mu
+            err = Z - Z @ V @ V.T
+            out[t, idx] = np.sqrt((err ** 2).mean(axis=1))
+        return out
+    return _memo(mkt, "atypicality", f).astype("float64")
+
+
+def s_atypical_firm(mkt, tier, k, side):
+    """Each month's first session: the k most atypical firms in the tier (side -1, to short) or the k most typical
+    (side +1, to buy). See _atypicality."""
+    a = _atypicality(mkt)
+    return _top_k(-side * a, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
+
+
+def _daily_return_info(mkt):
+    """[T, N] float, filled on each month's last session: next month's expected return read from the shape of the
+    last 21 daily returns (Cakici, Fieberg, Neszveda, Bianchi and Zaremba, January 2026, 'A unified framework for
+    anomalies based on daily returns'). As in the paper: two views of the same 21 returns, in time order (when in
+    the month the moves came) and sorted by size (how extreme they were), mapped to the next month's return by an
+    elastic net re-fitted once a year on everything earlier. Fixed before any result: $3m+/day stocks at $5 or
+    more with all 21 returns present; every input and the target taken relative to that day's other stocks after
+    clipping at the 1st and 99th percentile; target = the next 21 sessions (next open to the 21st close); elastic
+    net half lasso, half ridge, penalty picked by 5-fold cross-validation over blocks of training months; a year's
+    fit uses only months whose 21-session outcome was complete before that year's first scored month; at least 24
+    training months; a fit that keeps no input scores nothing that year."""
+    def f():
+        from sklearn.linear_model import ElasticNetCV
+        r = day_ret(mkt)
+        univ = mkt.main | mkt.small                                    # both tiers already need a $5 share price
+
+        def rel(a):
+            lo, hi = np.nanpercentile(a, [1, 99], axis=0)
+            a = np.clip(a, lo, hi)
+            return a - a.mean(axis=0)
+
+        rows = {}
+        for t in _month_ends(mkt):
+            if t < 21:
+                continue
+            w = r[t - 20:t + 1]
+            idx = np.flatnonzero(univ[t] & np.isfinite(w).all(axis=0))
+            if len(idx) < 200:
+                continue
+            x = w[:, idx].T                                              # [stocks, 21], oldest day first
+            X = np.hstack([rel(x), rel(np.sort(x, axis=1))])
+            y = None
+            if t + 21 < mkt.T:
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    y = mkt.c[t + 21, idx] / mkt.o[t + 1, idx] - 1
+            rows[t] = (idx, X, y)
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        keys = sorted(rows)
+        for year in sorted({mkt.dates[t].year for t in keys}):
+            score = [t for t in keys if mkt.dates[t].year == year]
+            train = [t for t in keys if t + 21 < score[0] and rows[t][2] is not None]
+            if len(train) < 24:
+                continue
+            Xs, ys = [], []
+            for t in train:
+                _, X, y = rows[t]
+                ok = np.isfinite(y)
+                if ok.sum() < 200:
+                    continue
+                Xs.append(X[ok]); ys.append(rel(y[ok][:, None])[:, 0])
+            X, y = np.vstack(Xs), np.concatenate(ys)
+            sd = X.std(axis=0)
+            sd[sd == 0] = 1.0
+            Z = X / sd
+            top = np.abs(Z.T @ (y - y.mean())).max() / (len(y) * 0.5)      # smallest penalty that keeps no input
+            fit = ElasticNetCV(l1_ratio=0.5, cv=5, alphas=top * np.logspace(0, -3, 20), max_iter=5000).fit(Z, y)
+            if not np.any(fit.coef_):
+                continue
+            for t in score:
+                idx, Xt, _ = rows[t]
+                out[t, idx] = fit.predict(Xt / sd)
+        return out
+    return _memo(mkt, "daily_return_info", f).astype("float64")
+
+
+def s_daily_return_info(mkt, tier, k, side):
+    """Each month's last session: the k stocks in the tier with the highest expected return from the shape of their
+    last 21 daily returns (side +1, to buy) or the lowest (side -1, to short). See _daily_return_info."""
+    a = _daily_return_info(mkt)
+    return _top_k(side * a, _month_ends(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
+
+
+def s_meeting_runup(mkt, tier, worst):
+    """The 40 sessions before a company's annual meeting, for the year's poor performers (Dimitrov and Jain 2011,
+    'It's showtime: do managers report better news before annual shareholder meetings?': the worst tenth by past
+    return earned about 3.4% above normal over the 40 days before the meeting). The meeting is expected a year
+    (252 sessions) after last year's vote-results filing (8-K item 5.07), so the signal day is 212 sessions after
+    that filing became known; the stock's 252-session return must be in the worst `worst` share of its tier that
+    day. Item 5.07 also follows special meetings; those are not told apart."""
+    ev = filings_8k(mkt, r"5\.07")
+    due = np.zeros_like(ev)
+    due[212:] = ev[:-212]
+    c = mkt.c
+    r12 = np.full_like(c, np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r12[252:] = c[252:] / c[:-252] - 1
+    m = tier_mask(mkt, tier)
+    rk = pd.DataFrame(np.where(m, r12, np.nan)).rank(axis=1, pct=True).to_numpy()
+    return due & m & (np.nan_to_num(rk, nan=1.0) <= worst)
+
+
+def _friday_evening_8k(mkt, pattern):
+    """[T, N] bool on a Friday's row: an 8-K with an item matching `pattern` was accepted after 16:00 New York that
+    Friday or over the weekend. It is public before Monday's open, which is where a trade taken from this row
+    enters. Fridays the market was shut are skipped."""
+    def f():
+        k = pd.read_csv(_sec_dir() / "sec_8k.csv.gz", usecols=["ticker", "accepted", "items"])
+        k = k[k["items"].astype(str).str.contains(pattern, regex=True)]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        k = k[k.ticker.isin(col)]
+        ts = pd.to_datetime(k.accepted, errors="coerce").dt.tz_localize("UTC").dt.tz_convert("America/New_York")
+        dow = ts.dt.dayofweek
+        late = ((dow == 4) & (ts.dt.hour >= 16)) | (dow >= 5)
+        k, ts, dow = k[late], ts[late], dow[late]
+        fri = (ts.dt.normalize().dt.tz_localize(None) - pd.to_timedelta(dow - 4, unit="D")).values.astype("datetime64[D]")
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, fri)
+        ok = (ti < mkt.T - 1) & (dd[np.minimum(ti, mkt.T - 1)] == fri)
+        out = np.zeros((mkt.T, mkt.N), bool)
+        out[ti[ok], k.ticker.map(col).to_numpy()[ok]] = True
+        return out
+    return _memo(mkt, ("8k_fri_eve", pattern), f)
+
+
+def s_friday_evening_8k(mkt, tier, items):
+    """A company that files an 8-K after Friday's close or over the weekend (items "2.02" = results only, "any" =
+    every 8-K): short Monday's open. Michaely, Rubin and Vedrashko 2016 ('Further evidence on the strategic timing
+    of earnings news'): Friday-evening announcements carry the worst news and are followed by the most negative
+    drift."""
+    return _friday_evening_8k(mkt, r"2\.02" if items == "2.02" else r".") & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -5086,6 +5273,46 @@ FAMILIES = [
            "sessions; short the next session; hold 10 or 20 days.",
            -1, {"n": [3, 5], "window": [10], "hold": [10, 20], "stop": [None]},
            s_insider_sell_cluster, ("n", "window"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-23"),
+    Family("atypical_firm_short", "Web research (Weibels 2026, CFR working paper 26-05, 'Hard to process: atypical "
+           "firms'). Each month short the 10 or 30 stocks whose mix of twelve characteristics (size, leverage, "
+           "profitability, growth, cash, accruals, turnover, momentum, volatility, distance from the high) fits the "
+           "usual pattern worst, the usual pattern being learned from the 36 earlier months only; hold 20 days. "
+           "Reason given: firms that are hard to compare with others are hard to value, attract optimists and earn "
+           "less afterwards. Simple linear stand-in for the paper's 117-characteristic autoencoder. Needs margin.",
+           -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
+           s_atypical_firm, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-24"),
+    Family("typical_firm_long", "Web research (Weibels 2026, same measure as atypical_firm_short, other end). Each "
+           "month buy the 10 or 30 stocks whose mix of twelve characteristics fits the usual pattern best; hold 20 "
+           "days. Reason: the paper's most typical firms earn the most. Long-only.",
+           1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
+           s_atypical_firm, ("k", "side"), added="2026-12-24"),
+    Family("daily_return_info_long", "Web research (Cakici, Fieberg, Neszveda, Bianchi and Zaremba, January 2026, "
+           "'A unified framework for anomalies based on daily returns'). Each month end buy the 10 or 30 stocks with "
+           "the highest expected return read from the shape of their last 21 daily returns: when in the month the "
+           "moves came and how extreme they were, mapped to the next month by an elastic net re-fitted once a year "
+           "on earlier months only; hold 20 days. Reason given: the order of recent moves carries short-term price "
+           "pressure, their extremes carry lottery demand, and one model of both beats each known rule. Long-only.",
+           1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
+           s_daily_return_info, ("k", "side"), added="2026-12-25"),
+    Family("daily_return_info_short", "Web research (same paper and model as daily_return_info_long, other end). "
+           "Each month end short the 10 or 30 stocks with the lowest expected return from the shape of their last "
+           "21 daily returns; hold 20 days. Needs margin.",
+           -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
+           s_daily_return_info, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-25"),
+    Family("meeting_runup_long", "SEC 8-K store plus web research (Dimitrov and Jain 2011, 'It's showtime: do "
+           "managers report better news before annual shareholder meetings?'). Buy a poor performer (12-month "
+           "return in the worst 10% or 20% of its tier) 40 sessions before its annual meeting is due, the meeting "
+           "being expected a year after last year's vote-results filing (8-K item 5.07); hold 20 or 40 days. "
+           "Reason given: managers facing unhappy holders time good news ahead of the meeting. Long-only.",
+           1, {"worst": [0.1, 0.2], "hold": [20, 40], "stop": [None]},
+           s_meeting_runup, ("worst",), added="2026-12-25"),
+    Family("friday_evening_8k_short", "SEC 8-K store plus web research (Michaely, Rubin and Vedrashko 2016, "
+           "'Further evidence on the strategic timing of earnings news'). Short at Monday's open a company that "
+           "filed an 8-K after Friday's close or over the weekend (results filings only, or any 8-K); hold 5 or 20 "
+           "days. Reason given: the worst news is released when fewest are watching and prices keep drifting "
+           "down. Uses the filing's time of day, which no earlier idea did. Needs margin.",
+           -1, {"items": ["2.02", "any"], "hold": [5, 20], "stop": [None]},
+           s_friday_evening_8k, ("items",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-25"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "

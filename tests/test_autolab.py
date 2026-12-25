@@ -186,3 +186,90 @@ def test_plan_filter_keeps_filings_made_after_the_plan_box_existed():
     import families
     col = pd.Series([None, "0", "false", "0|false", "1", "true", "0|1", "false|true", "1|true"])
     assert families._no_plan(col).tolist() == [True, True, True, True, False, False, False, False, False]
+
+
+def test_forward_log_counts_apart_shorts_that_could_not_be_borrowed_on_the_entry_day(monkeypatch):
+    import shadow
+    from tradebot.data import shortdata
+    monkeypatch.setattr(shadow, "FULL_LIST", 3)
+    days = pd.to_datetime(["2026-12-21"] * 3 + ["2026-12-22"] * 3 + ["2026-12-04"])
+    tab = pd.DataFrame({"date": days, "symbol": ["AAA", "BBB", "CCC", "AAA", "BBB", "DDD", "AAA"],
+                        "fee": 5.0, "available": [1000.0, 0.0, 50.0, 1000.0, 200.0, 10.0, 1000.0]})
+    monkeypatch.setattr(shortdata, "borrow", lambda refresh=True: tab.copy())
+    monkeypatch.setattr(shadow, "_BORROW", {})
+    assert shadow._borrowable_at_entry("AAA", "2026-12-21") is True
+    assert shadow._borrowable_at_entry("BBB", "2026-12-21") is False          # listed, but no shares to lend
+    assert shadow._borrowable_at_entry("DDD", "2026-12-21") is False          # not on that day's list at all
+    assert shadow._borrowable_at_entry("DDD", "2026-12-22") is True
+    assert shadow._borrowable_at_entry("AAA", "2026-12-04") is None           # the full list was not saved that day
+    tr = pd.DataFrame({"sym": ["AAA", "DDD", "AAA"], "entry_date": pd.to_datetime(["2026-12-21", "2026-12-21", "2026-12-04"]),
+                       "net": [0.02, 0.90, -0.04]})
+    got = shadow._borrow_split(tr, -1)
+    assert got["closed_not_borrowable"] == 1 and abs(got["net_borrowable"] + 0.01) < 1e-9
+    assert shadow._borrow_split(tr, 1) == {}                                  # long ideas are left alone
+
+
+def test_switcher_account_never_takes_a_short_it_could_not_borrow(monkeypatch):
+    import shadow
+    import switch_capped
+    monkeypatch.setattr(shadow, "_borrowable_at_entry",
+                        lambda sym, day: {"AAA": True, "BBB": False}.get(sym))      # CCC: day not on record
+    book = pd.DataFrame({"side": [-1, -1, -1, 1], "sym": ["AAA", "BBB", "CCC", "BBB"],
+                         "entry_date": pd.to_datetime(["2026-12-22"] * 4)})
+    assert switch_capped.no_borrow(book).tolist() == [False, True, False, False]
+
+
+def _reverting_market(T=1000, N=220, seed=3, change_after=None):
+    """Stocks whose month-long moves partly reverse, so a model of the last 21 daily returns has something to find."""
+    rng = np.random.default_rng(seed)
+    e = rng.normal(0, 0.02, (T, N))
+    if change_after is not None:
+        e[change_after + 1:] = np.random.default_rng(seed + 1).normal(0, 0.02, (T - change_after - 1, N))
+    r = np.zeros((T, N))
+    for t in range(T):
+        r[t] = e[t] - 0.03 * r[max(0, t - 21):t].sum(axis=0)
+    dates = pd.bdate_range("2017-01-02", periods=T)
+    c = 50 * np.exp(np.cumsum(r, axis=0))
+    o = np.vstack([c[:1], c[:-1]])
+    f = lambda a: pd.DataFrame(a, index=dates, columns=[f"S{i}" for i in range(N)])
+    return Market({"open": f(o), "high": f(np.maximum(o, c)), "low": f(np.minimum(o, c)), "close": f(c),
+                   "volume": f(np.full((T, N), 2e6)), "rclose": f(c)})
+
+
+def test_daily_return_pattern_score_never_reads_later_prices():
+    import families
+    a = _reverting_market()
+    ends = families._month_ends(a)
+    cut = int(ends[-8])                                  # a month end with later months after it
+    b = _reverting_market(change_after=cut)
+    sa, sb = families._daily_return_info(a), families._daily_return_info(b)
+    assert np.isfinite(sa[cut]).sum() >= 200             # the model found the planted pattern and scored that month
+    assert np.allclose(sa[:cut + 1], sb[:cut + 1], equal_nan=True)   # nothing up to the cut depends on what came after
+    assert not np.allclose(sa[cut + 1:], sb[cut + 1:], equal_nan=True)
+    rows = np.flatnonzero(np.isfinite(sa).any(axis=1))
+    assert set(rows) <= set(ends) and a.dates[rows[0]] >= a.dates[ends[24]]   # month ends only, after 24 months of history
+    low = families.s_daily_return_info(a, "main", 10, -1)[cut]
+    high = families.s_daily_return_info(a, "main", 10, 1)[cut]
+    assert low.sum() == 10 and high.sum() == 10 and not (low & high).any()
+    month = np.log(a.c[cut] / a.c[cut - 21])
+    assert month[high].mean() < month[low].mean()        # buys what fell over the month, shorts what rose
+
+
+def test_friday_evening_filings_and_meeting_runup_use_only_what_was_public(tmp_path, monkeypatch):
+    import families
+    m = market(T=600, N=4)                                   # sessions from Mon 2 Jan 2017, business days only
+    fri = int(np.flatnonzero(m.dates == pd.Timestamp("2017-03-10"))[0])
+    pd.DataFrame({"ticker": ["S0", "S1", "S2", "S3", "S0"],
+                  "accepted": ["2017-03-10 22:30:00",        # Friday 17:30 New York: after the close
+                               "2017-03-10 19:00:00",        # Friday 14:00 New York: during the session
+                               "2017-03-12 15:00:00",        # Sunday
+                               "2017-03-09 23:00:00",        # Thursday evening
+                               "2017-04-03 14:00:00"],
+                  "items": ["2.02,9.01", "2.02", "8.01", "2.02", "5.07"]}).to_csv(tmp_path / "sec_8k.csv.gz", index=False)
+    monkeypatch.setattr(families, "_sec_dir", lambda: tmp_path)
+    monkeypatch.setattr(families, "tier_mask", lambda mkt, tier: np.ones((mkt.T, mkt.N), bool))
+    assert np.argwhere(families.s_friday_evening_8k(m, "main", "2.02")).tolist() == [[fri, 0]]
+    assert np.argwhere(families.s_friday_evening_8k(m, "main", "any")).tolist() == [[fri, 0], [fri, 2]]
+    vote = int(np.flatnonzero(m.dates == pd.Timestamp("2017-04-03"))[0])
+    got = np.argwhere(families.s_meeting_runup(m, "main", 1.0)).tolist()
+    assert got == [[vote + 212, 0]]                          # 40 sessions before the meeting is due a year on
