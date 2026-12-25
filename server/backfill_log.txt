@@ -2,12 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-24T06:29:07+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2026-12-24T06:29:08+00:00 <server> python[710901]: 2026-12-24 06:29:08,764 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-24T06:29:08+00:00 <server> python[710901]: 2026-12-24 06:29:08,764 INFO Disconnecting
-2026-12-24T06:29:08+00:00 <server> python[710901]: 2026-12-24 06:29:08,764 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-24T06:29:08+00:00 <server> python[710901]: 2026-12-24 06:29:08,764 ERROR Make sure API port on TWS/IBG is open
-2026-12-24T06:29:08+00:00 <server> python[710901]: 2026-12-24 06:29:08,764 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
 2026-12-24T06:30:08+00:00 <server> python[710901]: 2026-12-24 06:30:08,765 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-24T06:30:08+00:00 <server> python[710901]: 2026-12-24 06:30:08,766 INFO Connected
 2026-12-24T06:30:08+00:00 <server> python[710901]: 2026-12-24 06:30:08,785 INFO Logged on to server version 228
@@ -82,3 +76,9 @@ ActiveState=activating
 2026-12-25T03:39:10+00:00 <server> python[767875]: 2026-12-25 03:39:10,147 INFO 2025-05-30|VIVO: trades done (11749) quotes done (8563), 569 requests so far
 2026-12-25T03:46:11+00:00 <server> python[767875]: 2026-12-25 03:46:11,769 INFO 2025-06-02|VERA: trades done (27972) quotes done (4207), 604 requests so far
 2026-12-25T03:50:00+00:00 <server> python[767875]: 2026-12-25 03:50:00,698 INFO 2025-06-02|KYMR: trades done (14960) quotes done (2937), 623 requests so far
+2026-12-25T04:00:38+00:00 <server> python[767875]: 2026-12-25 04:00:38,608 INFO 2025-06-02|IRD: trades mismatch (None) quotes skipped (None), 676 requests so far
+2026-12-25T04:01:02+00:00 <server> python[767875]: 2026-12-25 04:01:02,578 INFO 2025-06-02|MTRI: trades empty (0) quotes empty (0), 678 requests so far
+2026-12-25T04:01:26+00:00 <server> python[767875]: 2026-12-25 04:01:26,698 INFO 2025-06-02|BMGL: trades empty (0) quotes empty (0), 680 requests so far
+2026-12-25T04:01:26+00:00 <server> python[767875]: 2026-12-25 04:01:26,820 ERROR Error 200, reqId 905: No security definition has been found for the request, contract: Stock(symbol='RSLS', exchange='SMART', currency='USD')
+2026-12-25T04:01:26+00:00 <server> python[767875]: 2026-12-25 04:01:26,821 WARNING Unknown contract: Stock(symbol='RSLS', exchange='SMART', currency='USD')
+2026-12-25T04:01:26+00:00 <server> python[767875]: 2026-12-25 04:01:26,825 INFO 2025-06-03|RSLS: trades unknown (None) quotes unknown (None), 680 requests so far
