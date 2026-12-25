@@ -1,5 +1,5 @@
 {
- "time": "2026-12-25T00:26:12.958738+00:00",
+ "time": "2026-12-25T00:36:20.073067+00:00",
  "state": "recording",
  "day": "2026-12-24",
  "connected": true,
@@ -40,7 +40,7 @@
   "SGLY": "flex"
  },
  "no_data": [],
- "last_tick_age_s": 221,
+ "last_tick_age_s": 168,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
@@ -130,7 +130,8 @@
    "news mover 10% #61631"
   ],
   "FLD": [
-   "hot"
+   "news mover 10% #62045",
+   "scanner TOP_PERC_GAIN #14"
   ],
   "HCAC": [
    "gap +16% pm $0.0m",
@@ -290,42 +291,6 @@
   ]
  },
  "hot_log": [
-  {
-   "t": "2026-12-24T13:45:54+00:00",
-   "symbol": "EHGO",
-   "on": false
-  },
-  {
-   "t": "2026-12-24T13:45:54+00:00",
-   "symbol": "CLRB",
-   "on": true,
-   "slot": "flex",
-   "score": 64.73
-  },
-  {
-   "t": "2026-12-24T14:51:00+00:00",
-   "symbol": "CLRB",
-   "on": false
-  },
-  {
-   "t": "2026-12-24T14:51:00+00:00",
-   "symbol": "AXNX",
-   "on": true,
-   "slot": "flex:halt",
-   "score": 69.4
-  },
-  {
-   "t": "2026-12-24T15:46:07+00:00",
-   "symbol": "AXNX",
-   "on": false
-  },
-  {
-   "t": "2026-12-24T15:46:07+00:00",
-   "symbol": "LIMN",
-   "on": true,
-   "slot": "flex:halt",
-   "score": 11.4
-  },
   {
    "t": "2026-12-24T16:01:09+00:00",
    "symbol": "LIMN",
@@ -529,23 +494,49 @@
    "on": true,
    "slot": "flex",
    "score": 0.0
+  },
+  {
+   "t": "2026-12-25T00:33:26+00:00",
+   "symbol": "FLD",
+   "on": false
+  },
+  {
+   "t": "2026-12-25T00:33:26+00:00",
+   "symbol": "REBN",
+   "on": false
+  },
+  {
+   "t": "2026-12-25T00:33:26+00:00",
+   "symbol": "SGLY",
+   "on": false
+  },
+  {
+   "t": "2026-12-25T00:33:29+00:00",
+   "symbol": "FLD",
+   "on": true,
+   "slot": "catalyst",
+   "score": 0.0
+  },
+  {
+   "t": "2026-12-25T00:33:29+00:00",
+   "symbol": "REBN",
+   "on": true,
+   "slot": "nonews",
+   "score": 0.0
+  },
+  {
+   "t": "2026-12-25T00:33:29+00:00",
+   "symbol": "SGLY",
+   "on": true,
+   "slot": "flex",
+   "score": 0.0
   }
  ],
  "quiet": {
   "since": "2026-12-24T09:00:08+00:00",
-  "minutes": 925,
-  "missing": 51,
+  "minutes": 935,
+  "missing": 58,
   "gaps": [
-   {
-    "from": "17:59",
-    "to": "18:00",
-    "minutes": 1
-   },
-   {
-    "from": "18:08",
-    "to": "18:09",
-    "minutes": 1
-   },
    {
     "from": "18:14",
     "to": "18:15",
@@ -635,6 +626,16 @@
     "from": "19:23",
     "to": "19:26",
     "minutes": 3
+   },
+   {
+    "from": "19:28",
+    "to": "19:33",
+    "minutes": 5
+   },
+   {
+    "from": "19:34",
+    "to": "19:36",
+    "minutes": 2
    }
   ]
  },
@@ -653,69 +654,69 @@
   ]
  },
  "rows": {
-  "l1": 1731040,
+  "l1": 1731171,
   "trades": 588041,
   "quotes": 394848,
   "depth": 1648826,
-  "events": 2076
+  "events": 2203
  },
  "errors": [
   {
-   "t": 1798156864,
+   "t": 1798157764,
    "code": 101,
    "symbol": "TVGN",
    "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1798156864,
+   "t": 1798157764,
    "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1798157603,
+   "t": 1798158087,
    "code": 2152,
    "symbol": "FLD",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   },
   {
-   "t": 1798157603,
+   "t": 1798158087,
    "code": 2152,
    "symbol": "REBN",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   },
   {
-   "t": 1798157603,
+   "t": 1798158087,
    "code": 2152,
    "symbol": "SGLY",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   },
   {
-   "t": 1798157764,
+   "t": 1798158665,
    "code": 101,
    "symbol": "TVGN",
    "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1798157764,
+   "t": 1798158665,
    "code": 101,
    "symbol": "CYCU",
    "msg": "Max number of tickers has been reached"
   },
   {
-   "t": 1798158087,
+   "t": 1798158811,
    "code": 2152,
    "symbol": "FLD",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   },
   {
-   "t": 1798158087,
+   "t": 1798158811,
    "code": 2152,
    "symbol": "REBN",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   },
   {
-   "t": 1798158087,
+   "t": 1798158811,
    "code": 2152,
    "symbol": "SGLY",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
