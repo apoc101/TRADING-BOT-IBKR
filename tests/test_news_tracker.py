@@ -19,6 +19,25 @@ def test_tags_keep_daily_review_names_and_fix_weak_spots():
     assert T.best_tag(["contract/deal", "offering", T.PRICE_ONLY]) == "offering" and T.best_tag([]) == T.NONE
 
 
+def test_law_firm_adverts_and_feed_alerts_are_not_catalysts():
+    ads = ["ROSEN, A LEADING NATIONAL FIRM, Encourages J.B. Hunt Transport Services, Inc. Investors to Inquire About "
+           "Securities Class Action Investigation", "Law Firms Investigate Cloudastructure, Inc. Regarding Merger",
+           "Ademi LLP Investigates Proposed Acquisition of Nu Skin Enterprises",
+           "SMR Investors Have Opportunity to Lead NuScale Power Corporation Securities Fraud Lawsuit"]
+    for t in ads:
+        for label in ("legal", "merger acquisition", "offering", "news", ""):   # whatever the crawler called it
+            assert T.tag_title(t, label) == T.LAW_AD, (t, label)
+    assert T.tag_title("OPTT halted 10:09:00.218 ET: regulatory concern (H11)", "regulatory halt") == T.FEED_ALERT
+    assert T.tag_title("CAN resumes trading 09:00:00 ET after news and resumption times halt", "news") == T.FEED_ALERT
+    # a company's own legal news and ordinary news are untouched
+    assert T.tag_title("American Express Agrees to $180 Million Settlement in Antitrust Class Actions") == "legal"
+    assert T.tag_title("Class Action Lawsuit Filed Against Acme, Inc.", "legal") == "legal"
+    assert T.tag_title("KinderCare Opens Scholarship Applications for 2027-2028 Academic Year") == T.OTHER
+    assert T.tag_title("Acme to Be Acquired by Bigco for $41.00 Per Share", "merger acquisition") == "m&a"
+    assert T.best_tag([T.LAW_AD, T.FEED_ALERT, T.PRICE_ONLY]) == T.NONE
+    assert T.best_tag([T.LAW_AD, "earnings"]) == "earnings"
+
+
 def _panel(days=30):
     idx = pd.bdate_range("2026-11-02", periods=days)
     syms = ["AAA", "BBB", "SPY"]
