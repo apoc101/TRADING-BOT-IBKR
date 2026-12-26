@@ -261,3 +261,11 @@ James made the bot repo public that evening and jobs have started again since ab
   `ledger/idea_backlog.jsonl` by hand, keeping the inbox id in the backlog line, and set its status when tested.
 - Signals built on stale short-volume data are marked provisional in the signals file; say so in the daily
   summary rather than work around it.
+
+## Added 26 Dec: data freshness
+
+`python research/autolab/freshness.py` (also run by the nightly jobs) writes `reports/data_freshness.json`: the newest
+day held in each research data store, and the ideas that read a store past its limit. Such an idea makes no
+forward-log signals after the store's newest day, so read this before judging a quiet idea or a near miss. The
+filings stores (8-K, insider, other forms, share counts) are only refreshed by the "Research backfill" job on
+GitHub, which needs James's pick each time.

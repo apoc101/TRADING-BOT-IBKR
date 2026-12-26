@@ -25,6 +25,13 @@ def main():
                                  "done_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}))
     else:
         print(f"switch tables failed (exit {r.returncode}); daily state not stamped, next round redoes the daily jobs")
+    try:                                   # which data stores have fallen behind, and which ideas that silences
+        import freshness
+        fr = freshness.write(today)
+        print("data stores:", ", ".join(f"{r['store']} to {r['through']}" for r in fr["stores"] if r["stale"]) or "all fresh",
+              "|", fr["ideas_on_a_stale_store"], "ideas read a stale store")
+    except Exception as e:
+        print("data freshness check skipped:", e)
     from controls import counts
     if "--no-publish" not in sys.argv:
         from publish import publish

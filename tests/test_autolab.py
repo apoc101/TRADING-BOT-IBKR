@@ -273,3 +273,114 @@ def test_friday_evening_filings_and_meeting_runup_use_only_what_was_public(tmp_p
     vote = int(np.flatnonzero(m.dates == pd.Timestamp("2017-04-03"))[0])
     got = np.argwhere(families.s_meeting_runup(m, "main", 1.0)).tolist()
     assert got == [[vote + 212, 0]]                          # 40 sessions before the meeting is due a year on
+
+
+def test_finance_chief_purchases_and_cash_flow_swings(tmp_path, monkeypatch):
+    import families, refdata
+    m = market(T=1300, N=4)
+    day = "2017-03-10"
+    t = int(np.flatnonzero(m.dates == pd.Timestamp(day))[0])
+    pd.DataFrame({"ticker": ["S0", "S1", "S2", "S3", "S0"], "filing_date": [day] * 5,
+                  "side": ["buy", "buy", "sell", "buy", "buy"], "value_usd": [30000, 80000, 90000, 70000, 30000],
+                  "shares": 1, "filings": 1,
+                  "roles": ["cfo|officer", "ceo|director|officer", "cfo|officer", "cfo|officer", "cfo|director|officer"],
+                  "plan_10b5_1": [0, 0, 0, 1, 0]}).to_csv(tmp_path / "insider.csv.gz", index=False)
+    monkeypatch.setattr(families, "_sec_dir", lambda: tmp_path)
+    monkeypatch.setattr(families, "tier_mask", lambda mkt, tier: np.ones((mkt.T, mkt.N), bool))
+    assert np.argwhere(families.s_cfo_buy(m, "main", 0.0)).tolist() == [[t + 1, 0]]       # the session after filing
+    assert np.argwhere(families.s_cfo_buy(m, "main", 50000.0)).tolist() == [[t + 1, 0]]   # two filings, $60,000 in all
+    assert not families.s_cfo_buy(m, "main", 100000.0).any()        # CEO buy, CFO sale and plan trade never count
+    year = np.arange(m.T) // 252                                     # one new yearly figure every 252 sessions
+    cf = np.stack([np.full(m.T, 10.0), 10.0 + 4 * (year % 2), 10.0 + 9 * (year % 2), -5.0 + 0 * year], axis=1)
+    table = {"Assets": np.full((m.T, m.N), 100.0), "NetCashProvidedByUsedInOperatingActivities": cf,
+             "revenue": np.full((m.T, m.N), 50.0)}
+    monkeypatch.setattr(refdata, "fact", lambda mkt, concept, period="any": table[concept])
+    sw = families._cashflow_swings(m)
+    assert np.isnan(sw[1007]).all() and np.isfinite(sw[1008, :3]).all()    # needs five yearly figures
+    assert np.isnan(sw[1100, 3])                                           # cash-burning company is left out
+    assert sw[1100, 0] < sw[1100, 1] < sw[1100, 2]
+    first = int(families._month_firsts(m)[families._month_firsts(m) > 1100][0])
+    assert np.argwhere(families.s_cashflow_swings(m, "main", 1, 1)[first]).ravel().tolist() == [0]
+    assert np.argwhere(families.s_cashflow_swings(m, "main", 1, -1)[first]).ravel().tolist() == [2]
+
+
+def test_earnings_season_scores_the_usual_big_quarter_from_filed_years_only(monkeypatch):
+    import families, refdata
+    m = market(T=1900, N=2)                                  # sessions from January 2017
+    rows = []
+    for tk, big in (("S0", 3), ("S1", None)):                # S0: third quarter always biggest; S1: no pattern
+        for fy in range(2017, 2023):
+            vals = [10.0, 11.0, 30.0, 9.0] if big else [10.0 + (fy + k) % 4 for k in range(4)]
+            for k, (a, b) in enumerate([("01-01", "03-31"), ("04-01", "06-30"), ("07-01", "09-30")]):
+                filed = pd.Timestamp(f"{fy}-{b}") + pd.Timedelta(days=35)
+                rows.append((tk, f"{fy}-{a}", f"{fy}-{b}", str(filed.date()), vals[k]))
+            rows.append((tk, f"{fy}-01-01", f"{fy}-12-31", f"{fy + 1}-02-20", sum(vals)))
+    table = pd.DataFrame(rows, columns=["ticker", "start", "end", "filed", "val"])
+    monkeypatch.setattr(refdata, "facts_table", lambda c: table.copy())
+    monkeypatch.setattr(families, "filings_8k", lambda mkt, pat: np.zeros((mkt.T, mkt.N), bool))
+    monkeypatch.setattr(families, "tier_mask", lambda mkt, tier: np.ones((mkt.T, mkt.N), bool))
+    s = families._earnings_season(m)
+    t0 = np.flatnonzero(np.isfinite(s[:, 0]))
+    assert len(t0) and m.dates[t0[0]] > pd.Timestamp("2021-02-20")     # needs four filed annual reports first
+    assert set(np.round(s[t0, 0], 6)) == {1.0, 2.0, 3.0, 4.0}          # one score per quarter position
+    q3 = [t for t in t0 if s[t, 0] == 4.0]
+    filed_q3 = pd.Timestamp("2020-09-30") + pd.Timedelta(days=35)      # filing itself stands in for the results 8-K
+    assert m.dates[q3[0]] == m.dates[m.dates.searchsorted(filed_q3) + 252 - 6]
+    sig = families.s_earnings_season(m, "main", 3.6)
+    assert sig[:, 0].sum() == len(q3) and not sig[:, 1].any()
+
+
+def test_freshness_names_the_ideas_a_stale_store_silences():
+    import freshness
+    source = '''
+def filings_8k(mkt, pattern):
+    return read("sec_8k.csv.gz")
+
+
+def _helper(mkt):
+    return filings_8k(mkt, "2.02")
+
+
+def s_uses_filings(mkt, tier):
+    return _helper(mkt)
+
+
+def s_uses_prices(mkt, tier):
+    return mkt.c > 5
+
+
+def s_uses_accounts(mkt, tier):
+    return refdata.fact(mkt, "Assets") > 0
+'''
+    use = freshness.users(source, {"a_long": "s_uses_filings", "b_long": "s_uses_prices", "c_long": "s_uses_accounts"})
+    assert use["8-K filings"] == ["a_long"] and use["company accounts"] == ["c_long"]
+    assert not any("b_long" in v for v in use.values())
+    held = {"8-K filings": "2026-12-03", "company accounts": "2026-12-17"}
+    rep = freshness.report("2026-12-26", held, use, watched={"a_long"})
+    rows = {r["store"]: r for r in rep["stores"]}
+    assert rows["8-K filings"]["age_days"] == 23 and rows["8-K filings"]["stale"]
+    assert rows["8-K filings"]["watched_near_misses"] == ["a_long"]
+    assert not rows["company accounts"]["stale"]                 # 9 days old, limit 21
+    assert rows["insider filings"]["stale"] and rows["insider filings"]["through"] is None   # unreadable counts as stale
+    assert rep["ideas_on_a_stale_store"] == 1
+
+
+def test_holiday_tape_marks_two_sessions_either_side_of_holidays_and_early_closes():
+    import families
+    days = pd.bdate_range("2024-06-24", "2024-12-31")
+    closed = pd.to_datetime(["2024-07-04", "2024-09-02", "2024-11-28", "2024-12-25"])
+    dates = days[~days.isin(closed)]
+    f = lambda v: pd.DataFrame(v, index=dates, columns=["S0", "S1"])
+    m = Market({k: f(50.0) for k in ("open", "high", "low", "close", "rclose")} | {"volume": f(2e6)})
+    band = pd.Series(families._holiday_tape(m), index=dates)
+    on = lambda *ds: all(band[pd.Timestamp(x)] for x in ds)
+    assert on("2024-07-01", "2024-07-02", "2024-07-03", "2024-07-05", "2024-07-08")      # 3 July early close widens it
+    assert not band[pd.Timestamp("2024-06-28")] and not band[pd.Timestamp("2024-07-09")]
+    assert on("2024-08-29", "2024-08-30", "2024-09-03", "2024-09-04") and not band[pd.Timestamp("2024-09-05")]
+    assert on("2024-11-26", "2024-11-27", "2024-11-29", "2024-12-02", "2024-12-03")      # Friday after Thanksgiving
+    assert not band[pd.Timestamp("2024-12-04")]
+    assert on("2024-12-20", "2024-12-23", "2024-12-24", "2024-12-26", "2024-12-27")
+    sig = np.ones((m.T, m.N), bool)
+    kept = pd.Series(families._outside_holiday_tape(m, sig)[:, 0], index=dates)
+    assert not kept[pd.Timestamp("2024-06-28")] and kept[pd.Timestamp("2024-06-27")]     # entry day decides, not signal day
+    assert kept[pd.Timestamp("2024-07-08")] and not kept[pd.Timestamp("2024-07-05")]

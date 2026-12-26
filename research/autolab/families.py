@@ -3400,6 +3400,161 @@ def s_friday_evening_8k(mkt, tier, items):
     return _friday_evening_8k(mkt, r"2\.02" if items == "2.02" else r".") & tier_mask(mkt, tier)
 
 
+def s_cfo_buy(mkt, tier, floor):
+    """An open-market share purchase by the company's finance chief (Form 4 filer with the CFO role, not a 10b5-1
+    plan trade, filings that day worth `floor` dollars or more). Wang, Shin and Francis 2012 ('Are CFOs' trades
+    more informative than CEOs' trades?'): CFO purchases are followed by higher returns than CEO purchases, the
+    finance chief knowing the numbers best. Signal the session after the filing date (filings land after the
+    close). First idea to use the filer's role."""
+    def build():
+        ins = pd.read_csv(_sec_dir() / "insider.csv.gz",
+                          usecols=["ticker", "filing_date", "side", "value_usd", "roles", "plan_10b5_1"])
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)
+                  & ins.roles.fillna("").astype(str).str.contains(r"(?:^|\|)cfo(?:\||$)", regex=True)]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        V = np.zeros((mkt.T, mkt.N), dtype="float64")
+        np.add.at(V, (ti[keep], ins.ticker.map(col).to_numpy()[keep]), ins.value_usd.fillna(0).to_numpy("float64")[keep])
+        return V
+    V = _memo(mkt, "insider_cfo_buy", build)
+    return tier_mask(mkt, tier) & (V > 0) & (V >= floor)
+
+
+def _cashflow_swings(mkt):
+    """[T, N] float: how much a company's yearly operating cash flow swings, as the standard deviation of annual
+    operating cash flow over total assets across the five latest fiscal years known that day (the yearly figure
+    known today and those known 252, 504, 756 and 1,008 sessions ago; all five needed). Only companies with sales
+    and a positive five-year average cash flow, so cash shells do not count as steady. Huang 2009 ('The cash flow
+    volatility anomaly'): steady cash generators earn more than erratic ones."""
+    def f():
+        import refdata
+        at = refdata.fact(mkt, "Assets")
+        cf = refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            x = np.where(at > 0, cf / at, np.nan)
+        ys = np.stack([x] + [_year_ago(x, 252 * k) for k in (1, 2, 3, 4)])
+        full = np.isfinite(ys).all(axis=0)
+        ys0 = np.where(full, ys, 0.0)
+        sd, mean = ys0.std(axis=0), ys0.mean(axis=0)
+        return np.where(full & (mean > 0) & (np.nan_to_num(rev) > 0), sd, np.nan).astype("float32")
+    return _memo(mkt, "cashflow_swings", f).astype("float64")
+
+
+def s_cashflow_swings(mkt, tier, k, side):
+    """Each month's first session: the k companies in the tier with the steadiest yearly cash flow (side +1, to
+    buy) or the most erratic (side -1, to short). See _cashflow_swings."""
+    a = _cashflow_swings(mkt)
+    return _top_k(-side * a, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
+
+
+def _earnings_season(mkt):
+    """[T, N] float, filled 6 sessions before a quarterly report is due: how big that quarter usually is within the
+    company's year (Chang, Hartzmark, Solomon and Soltes 2017, 'Being surprised by the unsurprising: earnings
+    seasonality and stock returns': companies reporting their seasonally biggest quarter earn more around the
+    report, investors under-weighting a pattern they could have looked up). Fixed before any result: quarterly net
+    income from the company-accounts store (first-filed figures; the fourth quarter is the year's figure less the
+    three reported quarters); each quarter ranked 1-4 within its own fiscal year (4 = biggest); score = the average
+    rank of the same quarter over the five latest fiscal years whose annual report was already filed (at least
+    four needed). The report is expected a year (252 sessions) after last year's report of the same quarter (its
+    results 8-K, else the filing itself). The paper ranks over 20 quarters; ranking inside each year is used here
+    so that plain growth does not look like a season."""
+    def f():
+        import refdata
+        d = refdata.facts_table("NetIncomeLoss")
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        d = d[d.ticker.isin(col)].copy()
+        d["start"], d["end"] = pd.to_datetime(d["start"]), pd.to_datetime(d["end"])
+        span = (d["end"] - d["start"]).dt.days
+        first = lambda x: x.sort_values("filed").drop_duplicates(["ticker", "end"], keep="first")
+        q = first(d[(span >= 75) & (span <= 105)])[["ticker", "start", "end", "filed", "val"]]
+        fy = first(d[(span >= 340) & (span <= 380)])[["ticker", "start", "end", "filed", "val"]]
+        ev = filings_8k(mkt, r"2\.02")
+        dd = mkt.dates.values.astype("datetime64[D]")
+        day = lambda x: np.searchsorted(dd, np.asarray(x, dtype="datetime64[D]"), side="left")
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        qs = {k: g.sort_values("end") for k, g in q.groupby("ticker")}
+        for tk, years in fy.groupby("ticker"):
+            if tk not in qs:
+                continue
+            qq, n = qs[tk], col[tk]
+            hits = np.flatnonzero(ev[:, n])
+            ranks, known, rows = [], [], []                     # per fiscal year, oldest first
+            for y in years.sort_values("end").itertuples():
+                three = qq[(qq.start >= y.start - pd.Timedelta(days=7)) & (qq.end <= y.end - pd.Timedelta(days=60))]
+                if len(three) != 3 or not np.isfinite(three.val).all() or not np.isfinite(y.val):
+                    continue
+                vals = np.append(three.val.to_numpy("float64"), y.val - three.val.sum())
+                ranks.append(pd.Series(vals).rank().to_numpy())
+                known.append(int(refdata._known_from(mkt, pd.Series([y.filed]))[0]))
+                ends = list(three.end) + [y.end]
+                filed = list(three.filed) + [y.filed]
+                for pos in range(4):
+                    lo, hi = int(day(ends[pos])), int(refdata._known_from(mkt, pd.Series([filed[pos]]))[0])
+                    h = hits[(hits > lo) & (hits <= hi)]         # results 8-K between the quarter's end and its filing
+                    rows.append((pos, int(h[-1]) if len(h) else hi - 1))
+            if len(ranks) < 4:
+                continue
+            ranks, known = np.array(ranks), np.array(known)
+            for pos, ann in rows:
+                t = ann + 252 - 6
+                if t >= mkt.T or t < 0:
+                    continue
+                use = np.flatnonzero(known < t)[-5:]
+                if len(use) >= 4:
+                    out[t, n] = ranks[use, pos].mean()
+        return out
+    return _memo(mkt, "earnings_season", f).astype("float64")
+
+
+def s_earnings_season(mkt, tier, thr):
+    """Six sessions before a quarterly report is due, when that quarter has on average ranked `thr` or higher (4 =
+    always the biggest of the company's four) over the last five fiscal years: buy the next open. See
+    _earnings_season."""
+    return (np.nan_to_num(_earnings_season(mkt), nan=0.0) >= thr) & tier_mask(mkt, tier)
+
+
+def _holiday_tape(mkt):
+    """[T] bool: the session lies in holiday tape, meaning within 2 sessions before or after a US market holiday (a
+    weekday with no session) or an early close (3 July ahead of a weekday holiday, the Friday after Thanksgiving,
+    24 December), the early-close day included. Weekly study inbox W2026-12-25-1. Worked out here from the panel's
+    own dates; the exchange publishes the calendar years ahead, so nothing in it is hindsight. The last sessions
+    of the panel only see holidays the panel already spans (plus the fixed 24 December rule)."""
+    d = mkt.dates.values.astype("datetime64[D]")
+    T = len(d)
+    band = np.zeros(T, bool)
+    gap = np.r_[np.busday_count(d[:-1], d[1:]) > 1, False]           # a holiday sits between session i and i+1
+    for i in np.flatnonzero(gap):
+        band[max(0, i - 1):i + 3] = True                             # two sessions before, two after
+    for i, ts in enumerate(mkt.dates):
+        early = ((ts.month == 12 and ts.day == 24) or (ts.month == 7 and ts.day == 3 and gap[i])
+                 or (ts.month == 11 and ts.dayofweek == 4 and 23 <= ts.day <= 29 and i > 0 and gap[i - 1]))
+        if early:
+            band[max(0, i - 2):i + 3] = True
+    return band
+
+
+def _outside_holiday_tape(mkt, sig):
+    """Drop signals whose entry (the next session's open) falls in holiday tape."""
+    entry = np.r_[_holiday_tape(mkt)[1:], False]
+    return sig & ~entry[:, None]
+
+
+def s_follow_long_noholiday(mkt, tier, thr):
+    return _outside_holiday_tape(mkt, s_follow_long(mkt, tier, thr))
+
+
+def s_gap_hold_noholiday(mkt, tier, g):
+    return _outside_holiday_tape(mkt, s_gap_hold(mkt, tier, g))
+
+
+def s_gap_hold_follow_noholiday(mkt, tier, g):
+    return _outside_holiday_tape(mkt, s_gap_hold_follow(mkt, tier, g))
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -5313,6 +5468,46 @@ FAMILIES = [
            "down. Uses the filing's time of day, which no earlier idea did. Needs margin.",
            -1, {"items": ["2.02", "any"], "hold": [5, 20], "stop": [None]},
            s_friday_evening_8k, ("items",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-25"),
+    Family("cfo_buy_long", "SEC insider store plus web research (Wang, Shin and Francis 2012, 'Are CFOs' trades "
+           "more informative than CEOs' trades?'). Buy the session after the finance chief files an open-market "
+           "purchase of the company's shares (no plan trades; any size, or $50,000 and up); hold 20 or 40 days. "
+           "Reason given: the finance chief knows the numbers best and buys less for show. First idea to use the "
+           "filer's role. Long-only.",
+           1, {"floor": [0.0, 50000.0], "hold": [20, 40], "stop": [None]},
+           s_cfo_buy, ("floor",), added="2026-12-26"),
+    Family("steady_cashflow_long", "SEC company accounts plus web research (Huang 2009, 'The cash flow volatility "
+           "anomaly'). Each month buy the 10 or 30 companies whose yearly operating cash flow (over total assets) "
+           "has swung least across the five latest fiscal years, among companies with sales and positive average "
+           "cash flow; hold 20 days. Reason given: steady cash generators are dull and under-priced. Long-only.",
+           1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
+           s_cashflow_swings, ("k", "side"), added="2026-12-26"),
+    Family("erratic_cashflow_short", "SEC company accounts plus web research (Huang 2009, same measure, other "
+           "end). Each month short the 10 or 30 companies whose yearly operating cash flow has swung most across "
+           "the five latest fiscal years; hold 20 days. Reason given: most of the paper's gap comes from erratic "
+           "companies doing badly. Needs margin.",
+           -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
+           s_cashflow_swings, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-26"),
+    Family("earnings_season_long", "SEC company accounts and 8-K store plus web research (Chang, Hartzmark, Solomon "
+           "and Soltes 2017, 'Being surprised by the unsurprising: earnings seasonality and stock returns'). Buy 5 "
+           "sessions before a company is due to report the quarter that is usually its biggest of the year (average "
+           "rank within the fiscal year 3.6+ or exactly 4 over the last five years); hold 10 or 20 days, through "
+           "the report. Reason given: investors under-weight a seasonal pattern that is in plain sight, so the "
+           "big quarter still surprises them. Long-only.",
+           1, {"thr": [3.6, 4.0], "hold": [10, 20], "stop": [None]},
+           s_earnings_season, ("thr",), added="2026-12-26"),
+    Family("follow_through_noholiday_long", "Weekly study inbox W2026-12-25-1 (holiday-tape band: the 2 sessions before and after a US market holiday or early close). The follow_through_long rule with one pre-set "
+           "condition: no entry in holiday tape. Reason given: thin holiday volume leaves movers without follow-on "
+           "buyers. Counts as new trials. Long-only.",
+           1, {"thr": [0.0, 0.005], "hold": [1, 3], "stop": [None]},
+           s_follow_long_noholiday, ("thr",), added="2026-12-26"),
+    Family("gap_hold_noholiday_long", "Weekly study inbox W2026-12-25-1 (holiday-tape band: the 2 sessions before and after a US market holiday or early close). The gap_hold_long rule with one pre-set condition: no entry in "
+           "holiday tape. Counts as new trials. Long-only.",
+           1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
+           s_gap_hold_noholiday, ("g",), added="2026-12-26"),
+    Family("gap_hold_follow_noholiday_long", "Weekly study inbox W2026-12-25-1 (holiday-tape band: the 2 sessions before and after a US market holiday or early close). The gap_hold_follow_long rule with one pre-set "
+           "condition: no entry in holiday tape. Counts as new trials. Long-only.",
+           1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
+           s_gap_hold_follow_noholiday, ("g",), added="2026-12-26"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "

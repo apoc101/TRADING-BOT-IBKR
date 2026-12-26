@@ -20,6 +20,7 @@ FILES = ("latest.json", "scoreboard.md", "proposals.md", "forward.md", "forward.
          "scenarios.json", "scenarios.md", "extended_hours_study.md", "deposit_sim.json", "switch_today.json",
          "switch_account.json",
          "intraday_ack.json",     # the receipt for the hourly intraday pattern engine (docs/intraday-patterns.md)
+         "data_freshness.json",   # newest day in each research data store and the ideas a stale one silences
          "tape_learnings.json")   # "what the bot learned" for the dashboard Server page (tape/learnings.py)     # the receipt for the hourly intraday pattern engine (docs/intraday-patterns.md)
 
 
