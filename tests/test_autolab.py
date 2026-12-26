@@ -273,3 +273,32 @@ def test_friday_evening_filings_and_meeting_runup_use_only_what_was_public(tmp_p
     vote = int(np.flatnonzero(m.dates == pd.Timestamp("2017-04-03"))[0])
     got = np.argwhere(families.s_meeting_runup(m, "main", 1.0)).tolist()
     assert got == [[vote + 212, 0]]                          # 40 sessions before the meeting is due a year on
+
+
+def test_finance_chief_purchases_and_cash_flow_swings(tmp_path, monkeypatch):
+    import families, refdata
+    m = market(T=1300, N=4)
+    day = "2017-03-10"
+    t = int(np.flatnonzero(m.dates == pd.Timestamp(day))[0])
+    pd.DataFrame({"ticker": ["S0", "S1", "S2", "S3", "S0"], "filing_date": [day] * 5,
+                  "side": ["buy", "buy", "sell", "buy", "buy"], "value_usd": [30000, 80000, 90000, 70000, 30000],
+                  "shares": 1, "filings": 1,
+                  "roles": ["cfo|officer", "ceo|director|officer", "cfo|officer", "cfo|officer", "cfo|director|officer"],
+                  "plan_10b5_1": [0, 0, 0, 1, 0]}).to_csv(tmp_path / "insider.csv.gz", index=False)
+    monkeypatch.setattr(families, "_sec_dir", lambda: tmp_path)
+    monkeypatch.setattr(families, "tier_mask", lambda mkt, tier: np.ones((mkt.T, mkt.N), bool))
+    assert np.argwhere(families.s_cfo_buy(m, "main", 0.0)).tolist() == [[t + 1, 0]]       # the session after filing
+    assert np.argwhere(families.s_cfo_buy(m, "main", 50000.0)).tolist() == [[t + 1, 0]]   # two filings, $60,000 in all
+    assert not families.s_cfo_buy(m, "main", 100000.0).any()        # CEO buy, CFO sale and plan trade never count
+    year = np.arange(m.T) // 252                                     # one new yearly figure every 252 sessions
+    cf = np.stack([np.full(m.T, 10.0), 10.0 + 4 * (year % 2), 10.0 + 9 * (year % 2), -5.0 + 0 * year], axis=1)
+    table = {"Assets": np.full((m.T, m.N), 100.0), "NetCashProvidedByUsedInOperatingActivities": cf,
+             "revenue": np.full((m.T, m.N), 50.0)}
+    monkeypatch.setattr(refdata, "fact", lambda mkt, concept, period="any": table[concept])
+    sw = families._cashflow_swings(m)
+    assert np.isnan(sw[1007]).all() and np.isfinite(sw[1008, :3]).all()    # needs five yearly figures
+    assert np.isnan(sw[1100, 3])                                           # cash-burning company is left out
+    assert sw[1100, 0] < sw[1100, 1] < sw[1100, 2]
+    first = int(families._month_firsts(m)[families._month_firsts(m) > 1100][0])
+    assert np.argwhere(families.s_cashflow_swings(m, "main", 1, 1)[first]).ravel().tolist() == [0]
+    assert np.argwhere(families.s_cashflow_swings(m, "main", 1, -1)[first]).ravel().tolist() == [2]

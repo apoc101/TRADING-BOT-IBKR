@@ -3400,6 +3400,57 @@ def s_friday_evening_8k(mkt, tier, items):
     return _friday_evening_8k(mkt, r"2\.02" if items == "2.02" else r".") & tier_mask(mkt, tier)
 
 
+def s_cfo_buy(mkt, tier, floor):
+    """An open-market share purchase by the company's finance chief (Form 4 filer with the CFO role, not a 10b5-1
+    plan trade, filings that day worth `floor` dollars or more). Wang, Shin and Francis 2012 ('Are CFOs' trades
+    more informative than CEOs' trades?'): CFO purchases are followed by higher returns than CEO purchases, the
+    finance chief knowing the numbers best. Signal the session after the filing date (filings land after the
+    close). First idea to use the filer's role."""
+    def build():
+        ins = pd.read_csv(_sec_dir() / "insider.csv.gz",
+                          usecols=["ticker", "filing_date", "side", "value_usd", "roles", "plan_10b5_1"])
+        ins = ins[(ins.side == "buy") & _no_plan(ins.plan_10b5_1)
+                  & ins.roles.fillna("").astype(str).str.contains(r"(?:^|\|)cfo(?:\||$)", regex=True)]
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        ins = ins[ins.ticker.isin(col)]
+        dd = mkt.dates.values.astype("datetime64[D]")
+        ti = np.searchsorted(dd, pd.to_datetime(ins.filing_date).values.astype("datetime64[D]"), side="right")
+        keep = ti < mkt.T
+        V = np.zeros((mkt.T, mkt.N), dtype="float64")
+        np.add.at(V, (ti[keep], ins.ticker.map(col).to_numpy()[keep]), ins.value_usd.fillna(0).to_numpy("float64")[keep])
+        return V
+    V = _memo(mkt, "insider_cfo_buy", build)
+    return tier_mask(mkt, tier) & (V > 0) & (V >= floor)
+
+
+def _cashflow_swings(mkt):
+    """[T, N] float: how much a company's yearly operating cash flow swings, as the standard deviation of annual
+    operating cash flow over total assets across the five latest fiscal years known that day (the yearly figure
+    known today and those known 252, 504, 756 and 1,008 sessions ago; all five needed). Only companies with sales
+    and a positive five-year average cash flow, so cash shells do not count as steady. Huang 2009 ('The cash flow
+    volatility anomaly'): steady cash generators earn more than erratic ones."""
+    def f():
+        import refdata
+        at = refdata.fact(mkt, "Assets")
+        cf = refdata.fact(mkt, "NetCashProvidedByUsedInOperatingActivities", period="a")
+        rev = refdata.fact(mkt, "revenue", period="a")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            x = np.where(at > 0, cf / at, np.nan)
+        ys = np.stack([x] + [_year_ago(x, 252 * k) for k in (1, 2, 3, 4)])
+        full = np.isfinite(ys).all(axis=0)
+        ys0 = np.where(full, ys, 0.0)
+        sd, mean = ys0.std(axis=0), ys0.mean(axis=0)
+        return np.where(full & (mean > 0) & (np.nan_to_num(rev) > 0), sd, np.nan).astype("float32")
+    return _memo(mkt, "cashflow_swings", f).astype("float64")
+
+
+def s_cashflow_swings(mkt, tier, k, side):
+    """Each month's first session: the k companies in the tier with the steadiest yearly cash flow (side +1, to
+    buy) or the most erratic (side -1, to short). See _cashflow_swings."""
+    a = _cashflow_swings(mkt)
+    return _top_k(-side * a, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -5313,6 +5364,25 @@ FAMILIES = [
            "down. Uses the filing's time of day, which no earlier idea did. Needs margin.",
            -1, {"items": ["2.02", "any"], "hold": [5, 20], "stop": [None]},
            s_friday_evening_8k, ("items",), borrow={"main": 0.03, "small": 0.10}, added="2026-12-25"),
+    Family("cfo_buy_long", "SEC insider store plus web research (Wang, Shin and Francis 2012, 'Are CFOs' trades "
+           "more informative than CEOs' trades?'). Buy the session after the finance chief files an open-market "
+           "purchase of the company's shares (no plan trades; any size, or $50,000 and up); hold 20 or 40 days. "
+           "Reason given: the finance chief knows the numbers best and buys less for show. First idea to use the "
+           "filer's role. Long-only.",
+           1, {"floor": [0.0, 50000.0], "hold": [20, 40], "stop": [None]},
+           s_cfo_buy, ("floor",), added="2026-12-26"),
+    Family("steady_cashflow_long", "SEC company accounts plus web research (Huang 2009, 'The cash flow volatility "
+           "anomaly'). Each month buy the 10 or 30 companies whose yearly operating cash flow (over total assets) "
+           "has swung least across the five latest fiscal years, among companies with sales and positive average "
+           "cash flow; hold 20 days. Reason given: steady cash generators are dull and under-priced. Long-only.",
+           1, {"k": [10, 30], "side": [1], "hold": [20], "stop": [None]},
+           s_cashflow_swings, ("k", "side"), added="2026-12-26"),
+    Family("erratic_cashflow_short", "SEC company accounts plus web research (Huang 2009, same measure, other "
+           "end). Each month short the 10 or 30 companies whose yearly operating cash flow has swung most across "
+           "the five latest fiscal years; hold 20 days. Reason given: most of the paper's gap comes from erratic "
+           "companies doing badly. Needs margin.",
+           -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
+           s_cashflow_swings, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-26"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
