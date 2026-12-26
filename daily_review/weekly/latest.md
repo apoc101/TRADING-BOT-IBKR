@@ -230,6 +230,8 @@ Not re-proposed: contract/deal fades (already W2026-12-11-2 and W2026-12-18-2), 
 | W2026-12-18-1 | Regime-gated large-cap gap-and-hold | B154 gap_hold_follow_long main | gated | FAIL on count (main +4.68%/93 against +3.13%/141 ungated, but 2021 alone is +21.8% on 14 trades and 2022 is -3.3%). Forward log only | 0 closed | n/a |
 | W2026-12-18-2 | Contract/deal veto on mover longs | B155 | forward-only | logged nightly from 23 Dec (nightly report section "Contract/deal veto check") | 74 closed mover longs: 1 vetoed, 73 kept | vetoed -7.2% (1), kept -1.9% (73); 30 vetoed needed |
 
+Update 26 Dec 22:07: the research loop tested W2026-12-25-1 the same evening (backlog B189). It FAILED, and history points the other way. The band covers about 41 sessions a year, not 20. Removing those sessions lowered most families, for example gap_hold main went from +3.13% to +2.14%. Inside the band, 2021 to Nov 2025, the mover longs actually did better than outside: follow_through main +0.34% against -0.34%, and gap_hold main +4.97% against +2.14%. The fade shorts stayed positive there too. So the week of 21-25 Dec was an exception, not a holiday pattern, and the breadth/follow-through break stays unexplained. Running patterns: holiday tape is not a cause.
+
 None of the W ideas is close to the forward-only pass rule (30+ closed live trades, +0.5%/trade net with real borrow and half-spread, t >= 2, beats matched random stocks, worst fall <= 25%). The forward signals they need are rare (no offering gap-down or regime-gated gap-hold signal has fired since 19 Dec), so expect months, not weeks. The research loop says untested ideas on stored data are nearly used up, so the holiday band is shaped to reuse existing families on existing data.
 
 ## Sources used
