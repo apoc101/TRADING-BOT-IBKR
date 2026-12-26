@@ -363,3 +363,24 @@ def s_uses_accounts(mkt, tier):
     assert not rows["company accounts"]["stale"]                 # 9 days old, limit 21
     assert rows["insider filings"]["stale"] and rows["insider filings"]["through"] is None   # unreadable counts as stale
     assert rep["ideas_on_a_stale_store"] == 1
+
+
+def test_holiday_tape_marks_two_sessions_either_side_of_holidays_and_early_closes():
+    import families
+    days = pd.bdate_range("2024-06-24", "2024-12-31")
+    closed = pd.to_datetime(["2024-07-04", "2024-09-02", "2024-11-28", "2024-12-25"])
+    dates = days[~days.isin(closed)]
+    f = lambda v: pd.DataFrame(v, index=dates, columns=["S0", "S1"])
+    m = Market({k: f(50.0) for k in ("open", "high", "low", "close", "rclose")} | {"volume": f(2e6)})
+    band = pd.Series(families._holiday_tape(m), index=dates)
+    on = lambda *ds: all(band[pd.Timestamp(x)] for x in ds)
+    assert on("2024-07-01", "2024-07-02", "2024-07-03", "2024-07-05", "2024-07-08")      # 3 July early close widens it
+    assert not band[pd.Timestamp("2024-06-28")] and not band[pd.Timestamp("2024-07-09")]
+    assert on("2024-08-29", "2024-08-30", "2024-09-03", "2024-09-04") and not band[pd.Timestamp("2024-09-05")]
+    assert on("2024-11-26", "2024-11-27", "2024-11-29", "2024-12-02", "2024-12-03")      # Friday after Thanksgiving
+    assert not band[pd.Timestamp("2024-12-04")]
+    assert on("2024-12-20", "2024-12-23", "2024-12-24", "2024-12-26", "2024-12-27")
+    sig = np.ones((m.T, m.N), bool)
+    kept = pd.Series(families._outside_holiday_tape(m, sig)[:, 0], index=dates)
+    assert not kept[pd.Timestamp("2024-06-28")] and kept[pd.Timestamp("2024-06-27")]     # entry day decides, not signal day
+    assert kept[pd.Timestamp("2024-07-08")] and not kept[pd.Timestamp("2024-07-05")]

@@ -3517,6 +3517,44 @@ def s_earnings_season(mkt, tier, thr):
     return (np.nan_to_num(_earnings_season(mkt), nan=0.0) >= thr) & tier_mask(mkt, tier)
 
 
+def _holiday_tape(mkt):
+    """[T] bool: the session lies in holiday tape, meaning within 2 sessions before or after a US market holiday (a
+    weekday with no session) or an early close (3 July ahead of a weekday holiday, the Friday after Thanksgiving,
+    24 December), the early-close day included. Weekly study inbox W2026-12-25-1. Worked out here from the panel's
+    own dates; the exchange publishes the calendar years ahead, so nothing in it is hindsight. The last sessions
+    of the panel only see holidays the panel already spans (plus the fixed 24 December rule)."""
+    d = mkt.dates.values.astype("datetime64[D]")
+    T = len(d)
+    band = np.zeros(T, bool)
+    gap = np.r_[np.busday_count(d[:-1], d[1:]) > 1, False]           # a holiday sits between session i and i+1
+    for i in np.flatnonzero(gap):
+        band[max(0, i - 1):i + 3] = True                             # two sessions before, two after
+    for i, ts in enumerate(mkt.dates):
+        early = ((ts.month == 12 and ts.day == 24) or (ts.month == 7 and ts.day == 3 and gap[i])
+                 or (ts.month == 11 and ts.dayofweek == 4 and 23 <= ts.day <= 29 and i > 0 and gap[i - 1]))
+        if early:
+            band[max(0, i - 2):i + 3] = True
+    return band
+
+
+def _outside_holiday_tape(mkt, sig):
+    """Drop signals whose entry (the next session's open) falls in holiday tape."""
+    entry = np.r_[_holiday_tape(mkt)[1:], False]
+    return sig & ~entry[:, None]
+
+
+def s_follow_long_noholiday(mkt, tier, thr):
+    return _outside_holiday_tape(mkt, s_follow_long(mkt, tier, thr))
+
+
+def s_gap_hold_noholiday(mkt, tier, g):
+    return _outside_holiday_tape(mkt, s_gap_hold(mkt, tier, g))
+
+
+def s_gap_hold_follow_noholiday(mkt, tier, g):
+    return _outside_holiday_tape(mkt, s_gap_hold_follow(mkt, tier, g))
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -5457,6 +5495,19 @@ FAMILIES = [
            "big quarter still surprises them. Long-only.",
            1, {"thr": [3.6, 4.0], "hold": [10, 20], "stop": [None]},
            s_earnings_season, ("thr",), added="2026-12-26"),
+    Family("follow_through_noholiday_long", "Weekly study inbox W2026-12-25-1 (holiday-tape band: the 2 sessions before and after a US market holiday or early close). The follow_through_long rule with one pre-set "
+           "condition: no entry in holiday tape. Reason given: thin holiday volume leaves movers without follow-on "
+           "buyers. Counts as new trials. Long-only.",
+           1, {"thr": [0.0, 0.005], "hold": [1, 3], "stop": [None]},
+           s_follow_long_noholiday, ("thr",), added="2026-12-26"),
+    Family("gap_hold_noholiday_long", "Weekly study inbox W2026-12-25-1 (holiday-tape band: the 2 sessions before and after a US market holiday or early close). The gap_hold_long rule with one pre-set condition: no entry in "
+           "holiday tape. Counts as new trials. Long-only.",
+           1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
+           s_gap_hold_noholiday, ("g",), added="2026-12-26"),
+    Family("gap_hold_follow_noholiday_long", "Weekly study inbox W2026-12-25-1 (holiday-tape band: the 2 sessions before and after a US market holiday or early close). The gap_hold_follow_long rule with one pre-set "
+           "condition: no entry in holiday tape. Counts as new trials. Long-only.",
+           1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
+           s_gap_hold_follow_noholiday, ("g",), added="2026-12-26"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
