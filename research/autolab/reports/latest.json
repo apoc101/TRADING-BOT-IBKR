@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
  "counts": {
   "historic_ideas": 68,
   "historic_variants": 26694,
   "external_ideas": 189,
   "external_variants": 1955,
-  "loop_ideas": 433,
-  "loop_variants": 3131
+  "loop_ideas": 439,
+  "loop_variants": 3147
  },
  "pass_mark": {
   "min_trades": 300,
@@ -21,35 +21,51 @@
  },
  "round": [
   {
-   "family": "meeting_runup_long",
+   "family": "cfo_buy_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 1103,
-   "oos_net": -0.0005647372685756611,
-   "failed_at": "pass mark (+0.5%/trade net)"
+   "oos_trades": 416,
+   "oos_net": 0.015544277610279381,
+   "failed_at": "does not beat random stocks"
   },
   {
-   "family": "meeting_runup_long",
+   "family": "cfo_buy_long",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 450,
-   "oos_net": -0.011135412185993319,
+   "oos_trades": 330,
+   "oos_net": -0.009674213897769676,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "friday_evening_8k_short",
+   "family": "steady_cashflow_long",
    "tier": "main",
    "verdict": "FAIL",
-   "oos_trades": 184,
-   "oos_net": -0.011833072685743424,
+   "oos_trades": 1148,
+   "oos_net": 0.00856135707125126,
+   "failed_at": "does not beat random stocks"
+  },
+  {
+   "family": "steady_cashflow_long",
+   "tier": "small",
+   "verdict": "FAIL",
+   "oos_trades": 854,
+   "oos_net": 0.004864884726323718,
    "failed_at": "pass mark (+0.5%/trade net)"
   },
   {
-   "family": "friday_evening_8k_short",
+   "family": "erratic_cashflow_short",
+   "tier": "main",
+   "verdict": "FAIL",
+   "oos_trades": 465,
+   "oos_net": -0.02474430632466453,
+   "failed_at": "pass mark (+0.5%/trade net)"
+  },
+  {
+   "family": "erratic_cashflow_short",
    "tier": "small",
    "verdict": "FAIL",
-   "oos_trades": 216,
-   "oos_net": -0.010387493941963984,
+   "oos_trades": 473,
+   "oos_net": -0.016116472680450692,
    "failed_at": "pass mark (+0.5%/trade net)"
   }
  ],

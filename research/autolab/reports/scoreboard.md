@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 690 ideas and about 31,780 settings tested (433 ideas / 3131 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 696 ideas and about 31,796 settings tested (439 ideas / 3147 settings by this loop, 189 / 1955 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -437,3 +437,9 @@ Project-wide count: 690 ideas and about 31,780 settings tested (433 ideas / 3131
 | meeting_runup_long | small | FAIL | 450 | -1.11% | - | nan | -0.10% | pass mark (+0.5%/trade net) |
 | friday_evening_8k_short | main | FAIL | 184 | -1.18% | - | nan | -0.07% | pass mark (+0.5%/trade net) |
 | friday_evening_8k_short | small | FAIL | 216 | -1.04% | - | nan | -0.15% | pass mark (+0.5%/trade net) |
+| cfo_buy_long | main | FAIL | 416 | +1.55% | +0.80% | 0.03 | +0.04% | does not beat random stocks |
+| cfo_buy_long | small | FAIL | 330 | -0.97% | - | nan | -0.34% | pass mark (+0.5%/trade net) |
+| steady_cashflow_long | main | FAIL | 1148 | +0.86% | +1.04% | 0.02 | +0.10% | does not beat random stocks |
+| steady_cashflow_long | small | FAIL | 854 | +0.49% | - | nan | +0.10% | pass mark (+0.5%/trade net) |
+| erratic_cashflow_short | main | FAIL | 465 | -2.47% | - | nan | -0.39% | pass mark (+0.5%/trade net) |
+| erratic_cashflow_short | small | FAIL | 473 | -1.61% | - | nan | -0.31% | pass mark (+0.5%/trade net) |
