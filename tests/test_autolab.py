@@ -302,3 +302,29 @@ def test_finance_chief_purchases_and_cash_flow_swings(tmp_path, monkeypatch):
     first = int(families._month_firsts(m)[families._month_firsts(m) > 1100][0])
     assert np.argwhere(families.s_cashflow_swings(m, "main", 1, 1)[first]).ravel().tolist() == [0]
     assert np.argwhere(families.s_cashflow_swings(m, "main", 1, -1)[first]).ravel().tolist() == [2]
+
+
+def test_earnings_season_scores_the_usual_big_quarter_from_filed_years_only(monkeypatch):
+    import families, refdata
+    m = market(T=1900, N=2)                                  # sessions from January 2017
+    rows = []
+    for tk, big in (("S0", 3), ("S1", None)):                # S0: third quarter always biggest; S1: no pattern
+        for fy in range(2017, 2023):
+            vals = [10.0, 11.0, 30.0, 9.0] if big else [10.0 + (fy + k) % 4 for k in range(4)]
+            for k, (a, b) in enumerate([("01-01", "03-31"), ("04-01", "06-30"), ("07-01", "09-30")]):
+                filed = pd.Timestamp(f"{fy}-{b}") + pd.Timedelta(days=35)
+                rows.append((tk, f"{fy}-{a}", f"{fy}-{b}", str(filed.date()), vals[k]))
+            rows.append((tk, f"{fy}-01-01", f"{fy}-12-31", f"{fy + 1}-02-20", sum(vals)))
+    table = pd.DataFrame(rows, columns=["ticker", "start", "end", "filed", "val"])
+    monkeypatch.setattr(refdata, "facts_table", lambda c: table.copy())
+    monkeypatch.setattr(families, "filings_8k", lambda mkt, pat: np.zeros((mkt.T, mkt.N), bool))
+    monkeypatch.setattr(families, "tier_mask", lambda mkt, tier: np.ones((mkt.T, mkt.N), bool))
+    s = families._earnings_season(m)
+    t0 = np.flatnonzero(np.isfinite(s[:, 0]))
+    assert len(t0) and m.dates[t0[0]] > pd.Timestamp("2021-02-20")     # needs four filed annual reports first
+    assert set(np.round(s[t0, 0], 6)) == {1.0, 2.0, 3.0, 4.0}          # one score per quarter position
+    q3 = [t for t in t0 if s[t, 0] == 4.0]
+    filed_q3 = pd.Timestamp("2020-09-30") + pd.Timedelta(days=35)      # filing itself stands in for the results 8-K
+    assert m.dates[q3[0]] == m.dates[m.dates.searchsorted(filed_q3) + 252 - 6]
+    sig = families.s_earnings_season(m, "main", 3.6)
+    assert sig[:, 0].sum() == len(q3) and not sig[:, 1].any()

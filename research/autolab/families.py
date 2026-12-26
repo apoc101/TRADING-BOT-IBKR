@@ -3451,6 +3451,72 @@ def s_cashflow_swings(mkt, tier, k, side):
     return _top_k(-side * a, _month_firsts(mkt), tier_mask(mkt, tier) & np.isfinite(a), k)
 
 
+def _earnings_season(mkt):
+    """[T, N] float, filled 6 sessions before a quarterly report is due: how big that quarter usually is within the
+    company's year (Chang, Hartzmark, Solomon and Soltes 2017, 'Being surprised by the unsurprising: earnings
+    seasonality and stock returns': companies reporting their seasonally biggest quarter earn more around the
+    report, investors under-weighting a pattern they could have looked up). Fixed before any result: quarterly net
+    income from the company-accounts store (first-filed figures; the fourth quarter is the year's figure less the
+    three reported quarters); each quarter ranked 1-4 within its own fiscal year (4 = biggest); score = the average
+    rank of the same quarter over the five latest fiscal years whose annual report was already filed (at least
+    four needed). The report is expected a year (252 sessions) after last year's report of the same quarter (its
+    results 8-K, else the filing itself). The paper ranks over 20 quarters; ranking inside each year is used here
+    so that plain growth does not look like a season."""
+    def f():
+        import refdata
+        d = refdata.facts_table("NetIncomeLoss")
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        d = d[d.ticker.isin(col)].copy()
+        d["start"], d["end"] = pd.to_datetime(d["start"]), pd.to_datetime(d["end"])
+        span = (d["end"] - d["start"]).dt.days
+        first = lambda x: x.sort_values("filed").drop_duplicates(["ticker", "end"], keep="first")
+        q = first(d[(span >= 75) & (span <= 105)])[["ticker", "start", "end", "filed", "val"]]
+        fy = first(d[(span >= 340) & (span <= 380)])[["ticker", "start", "end", "filed", "val"]]
+        ev = filings_8k(mkt, r"2\.02")
+        dd = mkt.dates.values.astype("datetime64[D]")
+        day = lambda x: np.searchsorted(dd, np.asarray(x, dtype="datetime64[D]"), side="left")
+        out = np.full((mkt.T, mkt.N), np.nan, dtype="float32")
+        qs = {k: g.sort_values("end") for k, g in q.groupby("ticker")}
+        for tk, years in fy.groupby("ticker"):
+            if tk not in qs:
+                continue
+            qq, n = qs[tk], col[tk]
+            hits = np.flatnonzero(ev[:, n])
+            ranks, known, rows = [], [], []                     # per fiscal year, oldest first
+            for y in years.sort_values("end").itertuples():
+                three = qq[(qq.start >= y.start - pd.Timedelta(days=7)) & (qq.end <= y.end - pd.Timedelta(days=60))]
+                if len(three) != 3 or not np.isfinite(three.val).all() or not np.isfinite(y.val):
+                    continue
+                vals = np.append(three.val.to_numpy("float64"), y.val - three.val.sum())
+                ranks.append(pd.Series(vals).rank().to_numpy())
+                known.append(int(refdata._known_from(mkt, pd.Series([y.filed]))[0]))
+                ends = list(three.end) + [y.end]
+                filed = list(three.filed) + [y.filed]
+                for pos in range(4):
+                    lo, hi = int(day(ends[pos])), int(refdata._known_from(mkt, pd.Series([filed[pos]]))[0])
+                    h = hits[(hits > lo) & (hits <= hi)]         # results 8-K between the quarter's end and its filing
+                    rows.append((pos, int(h[-1]) if len(h) else hi - 1))
+            if len(ranks) < 4:
+                continue
+            ranks, known = np.array(ranks), np.array(known)
+            for pos, ann in rows:
+                t = ann + 252 - 6
+                if t >= mkt.T or t < 0:
+                    continue
+                use = np.flatnonzero(known < t)[-5:]
+                if len(use) >= 4:
+                    out[t, n] = ranks[use, pos].mean()
+        return out
+    return _memo(mkt, "earnings_season", f).astype("float64")
+
+
+def s_earnings_season(mkt, tier, thr):
+    """Six sessions before a quarterly report is due, when that quarter has on average ranked `thr` or higher (4 =
+    always the biggest of the company's four) over the last five fiscal years: buy the next open. See
+    _earnings_season."""
+    return (np.nan_to_num(_earnings_season(mkt), nan=0.0) >= thr) & tier_mask(mkt, tier)
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -5383,6 +5449,14 @@ FAMILIES = [
            "companies doing badly. Needs margin.",
            -1, {"k": [10, 30], "side": [-1], "hold": [20], "stop": [None]},
            s_cashflow_swings, ("k", "side"), borrow={"main": 0.03, "small": 0.10}, added="2026-12-26"),
+    Family("earnings_season_long", "SEC company accounts and 8-K store plus web research (Chang, Hartzmark, Solomon "
+           "and Soltes 2017, 'Being surprised by the unsurprising: earnings seasonality and stock returns'). Buy 5 "
+           "sessions before a company is due to report the quarter that is usually its biggest of the year (average "
+           "rank within the fiscal year 3.6+ or exactly 4 over the last five years); hold 10 or 20 days, through "
+           "the report. Reason given: investors under-weight a seasonal pattern that is in plain sight, so the "
+           "big quarter still surprises them. Long-only.",
+           1, {"thr": [3.6, 4.0], "hold": [10, 20], "stop": [None]},
+           s_earnings_season, ("thr",), added="2026-12-26"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
