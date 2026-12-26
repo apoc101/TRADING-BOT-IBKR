@@ -2,8 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-26T05:54:00+00:00 <server> python[839265]: 2026-12-26 05:54:00,440 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-26T05:56:00+00:00 <server> python[839265]: 2026-12-26 05:56:00,441 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-26T05:56:00+00:00 <server> python[839265]: 2026-12-26 05:56:00,441 INFO Disconnecting
 2026-12-26T05:56:00+00:00 <server> python[839265]: 2026-12-26 05:56:00,441 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
 2026-12-26T05:56:00+00:00 <server> python[839265]: 2026-12-26 05:56:00,441 ERROR Make sure API port on TWS/IBG is open
@@ -82,3 +80,5 @@ ActiveState=activating
 2026-12-26T06:24:59+00:00 <server> python[853683]: 2026-12-26 06:24:59,050 ERROR Error 200, reqId 61: No security definition has been found for the request, contract: Stock(symbol='BF.A', exchange='SMART', currency='USD')
 2026-12-26T06:24:59+00:00 <server> python[853683]: 2026-12-26 06:24:59,051 WARNING Unknown contract: Stock(symbol='BF.A', exchange='SMART', currency='USD')
 2026-12-26T06:26:21+00:00 <server> python[853683]: 2026-12-26 06:26:21,150 INFO Warning 2188, reqId 72: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=280529588, symbol='BFLR', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BFLR', tradingClass='BFLR')
+2026-12-26T06:26:35+00:00 <server> python[853683]: 2026-12-26 06:26:35,001 INFO Warning 2188, reqId 73: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=280529588, symbol='BFLR', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BFLR', tradingClass='BFLR')
+2026-12-26T06:29:33+00:00 <server> python[853683]: 2026-12-26 06:29:33,685 ERROR Error 162, reqId 96: Historical Market Data Service error message:HMDS query returned no data: BHAIU@SMART Trades, contract: Stock(conId=939795399, symbol='BHAIU', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='BHAIU', tradingClass='NMS')

@@ -1,40 +1,7 @@
-Dec 26 06:16:00 <server> python[839265]: 2026-12-26 06:16:00,469 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-Dec 26 06:16:00 <server> python[839265]: 2026-12-26 06:16:00,469 ERROR Make sure API port on TWS/IBG is open
-Dec 26 06:16:00 <server> python[839265]: 2026-12-26 06:16:00,469 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-Dec 26 06:16:27 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
-Dec 26 06:16:28 <server> python[853683]: 2026-12-26 06:16:28,565 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-Dec 26 06:16:28 <server> python[853683]: 2026-12-26 06:16:28,565 ERROR Make sure API port on TWS/IBG is open
-Dec 26 06:16:28 <server> python[853683]: 2026-12-26 06:16:28,566 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     AcceptNonBrokerageAccountWarning=yes
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     BypassBondWarning=
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     BypassCalledBondWarning=
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     BypassPriceBasedVolatilityRiskWarning=
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     BypassRedirectOrderWarning=
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     BypassSameActionPairTradeWarning=
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     BypassUSStocksMarketDataInSharesWarning=
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     DismissPasswordExpiryWarning=no
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     FIXLoginId=
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     IbLoginId=***
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     LoginDialogDisplayTimeout=60
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     ReadOnlyLogin=no
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  |     ReloginAfterSecondFactorAuthenticationTimeout=
-Dec 26 06:16:28 <server> docker[853721]: ib-gateway-1  | 2026-12-26 06:16:28:900 IBC: using default login manager: will get username and password from settings; FIX username and password (if required) from settings
-Dec 26 06:16:29 <server> docker[853721]: ib-gateway-1  | 2026-12-26 06:16:29:082 IBC: Starting session: will exit if login dialog is not displayed within 60 seconds
-Dec 26 06:16:33 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:33:195 IBC: Login dialog WINDOW_OPENED: LoginState is LOGGED_OUT
-Dec 26 06:16:33 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:33:294 IBC: Login attempt: 1
-Dec 26 06:16:39 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:39:883 IBC: Login has completed
-Dec 26 06:16:39 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:39:883 IBC: detected dialog entitled: Warning; event=Opened
-Dec 26 06:16:39 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:39:965 IBC: detected dialog entitled: Warning; event=Activated
-Dec 26 06:16:39 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:39:965 IBC: detected dialog entitled: Warning; event=Focused
-Dec 26 06:16:40 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:40:275 IBC: detected dialog entitled: Warning; event=Lost focus
-Dec 26 06:16:40 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:40:276 IBC: detected dialog entitled: Warning; event=Deactivated
-Dec 26 06:16:40 <server> docker[853721]: ib-gateway-1  | 2026-12-26 01:16:40:277 IBC: detected dialog entitled: Warning; event=Closed
-Dec 26 06:17:28 <server> python[853683]: 2026-12-26 06:17:28,629 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-Dec 26 06:17:28 <server> python[853683]: 2026-12-26 06:17:28,629 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
-Dec 26 06:17:28 <server> python[853683]: 2026-12-26 06:17:28,630 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
-Dec 26 06:17:32 <server> python[853683]: 2026-12-26 06:17:32,984 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
 Dec 26 06:23:01 <server> python[853683]: 2026-12-26 06:23:01,649 ERROR Error 200, reqId 45: No security definition has been found for the request, contract: Stock(symbol='BEPC', exchange='SMART', currency='USD')
 Dec 26 06:23:01 <server> python[853683]: 2026-12-26 06:23:01,650 WARNING Unknown contract: Stock(symbol='BEPC', exchange='SMART', currency='USD')
 Dec 26 06:24:59 <server> python[853683]: 2026-12-26 06:24:59,050 ERROR Error 200, reqId 61: No security definition has been found for the request, contract: Stock(symbol='BF.A', exchange='SMART', currency='USD')
 Dec 26 06:24:59 <server> python[853683]: 2026-12-26 06:24:59,051 WARNING Unknown contract: Stock(symbol='BF.A', exchange='SMART', currency='USD')
 Dec 26 06:26:21 <server> python[853683]: 2026-12-26 06:26:21,150 INFO Warning 2188, reqId 72: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=280529588, symbol='BFLR', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BFLR', tradingClass='BFLR')
+Dec 26 06:26:35 <server> python[853683]: 2026-12-26 06:26:35,001 INFO Warning 2188, reqId 73: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=280529588, symbol='BFLR', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BFLR', tradingClass='BFLR')
+Dec 26 06:29:33 <server> python[853683]: 2026-12-26 06:29:33,685 ERROR Error 162, reqId 96: Historical Market Data Service error message:HMDS query returned no data: BHAIU@SMART Trades, contract: Stock(conId=939795399, symbol='BHAIU', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='BHAIU', tradingClass='NMS')
