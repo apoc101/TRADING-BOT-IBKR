@@ -2,8 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-26T06:06:00+00:00 <server> python[839265]: 2026-12-26 06:06:00,459 INFO Disconnecting
-2026-12-26T06:06:00+00:00 <server> python[839265]: 2026-12-26 06:06:00,459 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
 2026-12-26T06:06:00+00:00 <server> python[839265]: 2026-12-26 06:06:00,459 ERROR Make sure API port on TWS/IBG is open
 2026-12-26T06:06:00+00:00 <server> python[839265]: 2026-12-26 06:06:00,459 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
 2026-12-26T06:08:00+00:00 <server> python[839265]: 2026-12-26 06:08:00,460 INFO Connecting to 127.0.0.1:4002 with clientId 61...
@@ -82,3 +80,5 @@ ActiveState=activating
 2026-12-26T08:06:04+00:00 <server> python[853683]: 2026-12-26 08:06:04,292 ERROR Error 200, reqId 826: No security definition has been found for the request, contract: Stock(symbol='CINGW', exchange='SMART', currency='USD')
 2026-12-26T08:06:04+00:00 <server> python[853683]: 2026-12-26 08:06:04,293 WARNING Unknown contract: Stock(symbol='CINGW', exchange='SMART', currency='USD')
 2026-12-26T08:13:29+00:00 <server> python[853683]: 2026-12-26 08:13:29,602 ERROR Error 162, reqId 882: Historical Market Data Service error message:HMDS query returned no data: CLYD@SMART Trades, contract: Stock(conId=922960376, symbol='CLYD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CLYD', tradingClass='SCM')
+2026-12-26T08:21:07+00:00 <server> python[853683]: 2026-12-26 08:21:07,075 ERROR Error 162, reqId 939: Historical Market Data Service error message:HMDS query returned no data: CNEY@SMART Trades, contract: Stock(conId=785073993, symbol='CNEY', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CNEY', tradingClass='SCM')
+2026-12-26T08:21:21+00:00 <server> python[853683]: 2026-12-26 08:21:21,039 ERROR Error 162, reqId 940: Historical Market Data Service error message:HMDS query returned no data: CNEY@SMART Bid, contract: Stock(conId=785073993, symbol='CNEY', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CNEY', tradingClass='SCM')
