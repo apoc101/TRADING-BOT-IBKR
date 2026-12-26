@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 698 ideas and about 31,804 settings tested (441 ideas / 3155 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 704 ideas and about 31,884 settings tested (447 ideas / 3235 settings by this loop, 189 / 1955 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -445,3 +445,9 @@ Project-wide count: 698 ideas and about 31,804 settings tested (441 ideas / 3155
 | erratic_cashflow_short | small | FAIL | 473 | -1.61% | - | nan | -0.31% | pass mark (+0.5%/trade net) |
 | earnings_season_long | main | FAIL | 379 | +0.39% | - | nan | +0.01% | pass mark (+0.5%/trade net) |
 | earnings_season_long | small | FAIL | 449 | +0.68% | +0.22% | 0.01 | -0.09% | not steady across years |
+| follow_through_noholiday_long | main | FAIL | 2728 | -0.24% | - | nan | -0.21% | pass mark (+0.5%/trade net) |
+| follow_through_noholiday_long | small | FAIL | 2943 | -0.89% | - | nan | -0.16% | pass mark (+0.5%/trade net) |
+| gap_hold_noholiday_long | main | FAIL | 143 | +2.14% | +0.43% | 0.00 | +0.23% | too few out-of-sample trades |
+| gap_hold_noholiday_long | small | FAIL | 971 | -0.38% | - | nan | -0.54% | pass mark (+0.5%/trade net) |
+| gap_hold_follow_noholiday_long | main | FAIL | 171 | -1.53% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
+| gap_hold_follow_noholiday_long | small | FAIL | 80 | +1.32% | +0.06% | 0.00 | +0.08% | too few out-of-sample trades |
