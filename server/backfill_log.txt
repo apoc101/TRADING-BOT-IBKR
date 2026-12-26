@@ -2,9 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-26T06:14:00+00:00 <server> python[839265]: 2026-12-26 06:14:00,466 INFO Disconnecting
-2026-12-26T06:14:00+00:00 <server> python[839265]: 2026-12-26 06:14:00,466 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-26T06:14:00+00:00 <server> python[839265]: 2026-12-26 06:14:00,466 ERROR Make sure API port on TWS/IBG is open
 2026-12-26T06:14:00+00:00 <server> python[839265]: 2026-12-26 06:14:00,466 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
 2026-12-26T06:16:00+00:00 <server> python[839265]: 2026-12-26 06:16:00,467 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-26T06:16:00+00:00 <server> python[839265]: 2026-12-26 06:16:00,469 INFO Disconnecting
@@ -82,3 +79,6 @@ ActiveState=activating
 2026-12-26T10:03:27+00:00 <server> python[853683]: 2026-12-26 10:03:27,060 ERROR Error 162, reqId 1708: Historical Market Data Service error message:HMDS query returned no data: EEE@SMART Trades, contract: Stock(conId=850790278, symbol='EEE', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='EEE', tradingClass='NMS')
 2026-12-26T10:05:03+00:00 <server> python[853683]: 2026-12-26 10:05:03,255 ERROR Error 162, reqId 1720: Historical Market Data Service error message:HMDS query returned no data: EFTY@SMART Trades, contract: Stock(conId=935947421, symbol='EFTY', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='EFTY', tradingClass='SCM')
 2026-12-26T10:05:17+00:00 <server> python[853683]: 2026-12-26 10:05:17,018 ERROR Error 162, reqId 1721: Historical Market Data Service error message:HMDS query returned no data: EFTY@SMART Bid, contract: Stock(conId=935947421, symbol='EFTY', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='EFTY', tradingClass='SCM')
+2026-12-26T10:11:28+00:00 <server> python[853683]: 2026-12-26 10:11:28,468 ERROR Error 162, reqId 1768: Historical Market Data Service error message:HMDS query returned no data: ELLO@SMART Trades, contract: Stock(conId=89373031, symbol='ELLO', exchange='SMART', primaryExchange='AMEX', currency='USD', localSymbol='ELLO', tradingClass='ELLO')
+2026-12-26T10:14:05+00:00 <server> python[853683]: 2026-12-26 10:14:05,199 ERROR Error 200, reqId 1788: No security definition has been found for the request, contract: Stock(symbol='ELRYW', exchange='SMART', currency='USD')
+2026-12-26T10:14:05+00:00 <server> python[853683]: 2026-12-26 10:14:05,199 WARNING Unknown contract: Stock(symbol='ELRYW', exchange='SMART', currency='USD')
