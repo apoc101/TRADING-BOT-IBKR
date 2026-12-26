@@ -1,11 +1,7 @@
 Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
-ActiveState=activating
-2026-12-26T06:16:27+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
-2026-12-26T06:16:27+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
-2026-12-26T06:16:27+00:00 <server> systemd[1]: Stopped tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
-2026-12-26T06:16:27+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 26.496s CPU time, 103.5M memory peak, 0B memory swap peak.
+ActiveState=inactive
 2026-12-26T06:16:27+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
 2026-12-26T06:16:28+00:00 <server> python[853683]: 2026-12-26 06:16:28,565 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-26T06:16:28+00:00 <server> python[853683]: 2026-12-26 06:16:28,565 INFO Disconnecting
@@ -82,3 +78,7 @@ ActiveState=activating
 2026-12-26T10:41:33+00:00 <server> python[853683]: 2026-12-26 10:41:33,809 ERROR Error 162, reqId 1994: Historical Market Data Service error message:HMDS query returned no data: EURK@SMART Trades, contract: Stock(conId=727984339, symbol='EURK', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='EURK', tradingClass='SCM')
 2026-12-26T10:54:24+00:00 <server> python[853683]: 2026-12-26 10:54:24,825 ERROR Error 162, reqId 2090: Historical Market Data Service error message:HMDS query returned no data: FACT@SMART Trades, contract: Stock(conId=749047291, symbol='FACT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='FACT', tradingClass='NMS')
 2026-12-26T11:00:01+00:00 <server> python[853683]: 2026-12-26 11:00:01,950 ERROR Error 162, reqId 2132: Historical Market Data Service error message:HMDS query returned no data: FBYDP@SMART Trades, contract: Stock(conId=886084897, symbol='FBYDP', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='FBYDP', tradingClass='NMS')
+2026-12-26T11:06:42+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
+2026-12-26T11:06:42+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
+2026-12-26T11:06:42+00:00 <server> systemd[1]: Stopped tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
+2026-12-26T11:06:42+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 41.071s CPU time, 110.0M memory peak, 0B memory swap peak.

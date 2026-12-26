@@ -1,3 +1,5 @@
+ib-gateway-1  | os.version = 6.8.0-155-generic
+ib-gateway-1  | jxBrowserKey = DFCC36F12F75B7F60B399FC0FC4077DB3385A1D3014181D7063869BAFA234275B5F63A526998E90A2D5A90D31A6FB9F32A5184DC175B8DD80A5165BFEC2F69ABF52C77CD062779AEEC2E4878D6053A6D8FC2EB1A70A9DA0A418AA5D5306995FE5C82AFD3E9395394DC032C77D4013B7EB3D90A5CBBEF347DDF0A5C99D3022375AAD60D4685C4F82A4070BEE90639688CD60B447DB2E02B4079C3ED194F83B7F83367B8E50725589CD4FC
 ib-gateway-1  | java.runtime.name = OpenJDK Runtime Environment
 ib-gateway-1  | file.encoding = UTF-8
 ib-gateway-1  | java.vm.name = OpenJDK 64-Bit Server VM
@@ -18,83 +20,81 @@ ib-gateway-1  | stdin.encoding = ANSI_X3.4-1968
 ib-gateway-1  | sun.io.unicode.encoding = UnicodeLittle
 ib-gateway-1  | java.class.version = 69.0
 ib-gateway-1  | ------------------------------------------------------------
-ib-gateway-1  | 2026-12-26 06:16:28:900 IBC: using default settings provider: ini file is /home/ibgateway/ibc/config.ini
-ib-gateway-1  | 2026-12-26 06:16:28:901 IBC: using default main window manager
-ib-gateway-1  | 2026-12-26 06:16:28:901 IBC: using default trading mode manager: constructor parameter args but trading mode not present - will be taken from settings
-ib-gateway-1  | 2026-12-26 06:16:28:902 IBC: using default config dialog manager
-ib-gateway-1  | 2026-12-26 06:16:28:908 IBC: CommandServer is not started because the port is not configured
-ib-gateway-1  | 2026-12-26 06:16:29:081 IBC: TWS Settings directory is: /home/ibgateway/Jts
-ib-gateway-1  | 2026-12-26 06:16:29:082 IBC: Starting session: will exit if login dialog is not displayed within 60 seconds
-ib-gateway-1  | 2026-12-26 06:16:29:096 IBC: Ensuring /home/ibgateway/Jts/jts.ini contains required minimal lines
-ib-gateway-1  | 2026-12-26 06:16:29:099 IBC: Found setting: [Logon]/s3store=true
-ib-gateway-1  | 2026-12-26 06:16:29:099 IBC: Found setting: [Logon]/Locale=en
-ib-gateway-1  | 2026-12-26 06:16:29:100 IBC: Found setting: [Logon]/displayedproxymsg=1
-ib-gateway-1  | 2026-12-26 06:16:29:100 IBC: Found setting: [Logon]/UseSSL=true
-ib-gateway-1  | 2026-12-26 06:16:29:100 IBC: Found setting: [IBGateway]/ApiOnly=true
-ib-gateway-1  | 2026-12-26 06:16:29:101 IBC: Found setting: [IBGateway]/TrustedIPs=127.0.0.1
-ib-gateway-1  | 2026-12-26 06:16:29:101 IBC: Confirmed /home/ibgateway/Jts/jts.ini contains required minimal lines
-ib-gateway-1  | 2026-12-26 06:16:29:102 IBC: Starting Gateway
-ib-gateway-1  | 2026-12-26 01:16:31:837 IBC: Getting config dialog
-ib-gateway-1  | 2026-12-26 01:16:31:843 IBC: Creating config dialog future
-ib-gateway-1  | 2026-12-26 01:16:31:836 IBC: Getting config dialog
-ib-gateway-1  | 2026-12-26 01:16:31:849 IBC: Waiting for config dialog future to complete
-ib-gateway-1  | 2026-12-26 01:16:31:849 IBC: Getting main window
-ib-gateway-1  | 2026-12-26 01:16:31:849 IBC: Creating main window future
-ib-gateway-1  | 2026-12-26 01:16:33:193 IBC: detected frame entitled: IBKR Gateway; event=Opened
-ib-gateway-1  | 2026-12-26 01:16:33:195 IBC: Login dialog WINDOW_OPENED: LoginState is LOGGED_OUT
-ib-gateway-1  | 2026-12-26 01:16:33:196 IBC: trading mode from settings: tradingMode=paper
-ib-gateway-1  | 2026-12-26 01:16:33:196 IBC: Setting Trading mode = paper
-ib-gateway-1  | 2026-12-26 01:16:33:292 IBC: Setting user name
-ib-gateway-1  | 2026-12-26 01:16:33:294 IBC: Login attempt: 1
-ib-gateway-1  | 2026-12-26 01:16:33:295 IBC: trading mode from settings: tradingMode=paper
-ib-gateway-1  | 2026-12-26 01:16:33:295 IBC: detected frame entitled: IBKR Gateway; event=Activated
-ib-gateway-1  | 2026-12-26 01:16:33:300 IBC: detected frame entitled: IBKR Gateway; event=Focused
-ib-gateway-1  | 2026-12-26 01:16:33:323 IBC: Click button: Paper Log In
-ib-gateway-1  | 2026-12-26 01:16:33:776 IBC: Button now disabled: Paper Log In
-ib-gateway-1  | 2026-12-26 01:16:33:824 IBC: detected frame entitled: IBKR Gateway; event=Lost focus
-ib-gateway-1  | 2026-12-26 01:16:33:825 IBC: detected frame entitled: IBKR Gateway; event=Deactivated
-ib-gateway-1  | 2026-12-26 01:16:33:826 IBC: detected frame entitled: IBKR Gateway; event=Opened
-ib-gateway-1  | 2026-12-26 01:16:33:828 IBC: Found Gateway main window
-ib-gateway-1  | 2026-12-26 01:16:33:829 IBC: detected frame entitled: IBKR Gateway; event=Activated
-ib-gateway-1  | 2026-12-26 01:16:33:829 IBC: Got main window from future
-ib-gateway-1  | 2026-12-26 01:16:33:829 IBC: Invoking config dialog menu
-ib-gateway-1  | 2026-12-26 01:16:33:837 IBC: detected frame entitled: IBKR Gateway; event=Focused
-ib-gateway-1  | 2026-12-26 01:16:34:383 IBC: detected frame entitled: Connecting to server...; event=Opened
-ib-gateway-1  | 2026-12-26 01:16:34:434 IBC: detected frame entitled: IBKR Gateway; event=Lost focus
-ib-gateway-1  | 2026-12-26 01:16:34:435 IBC: detected frame entitled: IBKR Gateway; event=Deactivated
-ib-gateway-1  | 2026-12-26 01:16:34:435 IBC: detected frame entitled: Connecting to server...; event=Activated
-ib-gateway-1  | 2026-12-26 01:16:34:437 IBC: detected frame entitled: Connecting to server...; event=Focused
+ib-gateway-1  | 2026-12-26 11:06:58:241 IBC: using default settings provider: ini file is /home/ibgateway/ibc/config.ini
+ib-gateway-1  | 2026-12-26 11:06:58:241 IBC: using default main window manager
+ib-gateway-1  | 2026-12-26 11:06:58:242 IBC: using default trading mode manager: constructor parameter args but trading mode not present - will be taken from settings
+ib-gateway-1  | 2026-12-26 11:06:58:243 IBC: using default config dialog manager
+ib-gateway-1  | 2026-12-26 11:06:58:253 IBC: CommandServer is not started because the port is not configured
+ib-gateway-1  | 2026-12-26 11:06:58:426 IBC: TWS Settings directory is: /home/ibgateway/Jts
+ib-gateway-1  | 2026-12-26 11:06:58:426 IBC: Starting session: will exit if login dialog is not displayed within 60 seconds
+ib-gateway-1  | 2026-12-26 11:06:58:443 IBC: Ensuring /home/ibgateway/Jts/jts.ini contains required minimal lines
+ib-gateway-1  | 2026-12-26 11:06:58:444 IBC: Found setting: [Logon]/s3store=true
+ib-gateway-1  | 2026-12-26 11:06:58:444 IBC: Found setting: [Logon]/Locale=en
+ib-gateway-1  | 2026-12-26 11:06:58:444 IBC: Found setting: [Logon]/displayedproxymsg=1
+ib-gateway-1  | 2026-12-26 11:06:58:444 IBC: Found setting: [Logon]/UseSSL=true
+ib-gateway-1  | 2026-12-26 11:06:58:444 IBC: Found setting: [IBGateway]/ApiOnly=true
+ib-gateway-1  | 2026-12-26 11:06:58:444 IBC: Found setting: [IBGateway]/TrustedIPs=127.0.0.1
+ib-gateway-1  | 2026-12-26 11:06:58:444 IBC: Confirmed /home/ibgateway/Jts/jts.ini contains required minimal lines
+ib-gateway-1  | 2026-12-26 11:06:58:445 IBC: Starting Gateway
+ib-gateway-1  | 2026-12-26 06:07:00:602 IBC: Getting config dialog
+ib-gateway-1  | 2026-12-26 06:07:00:603 IBC: Creating config dialog future
+ib-gateway-1  | 2026-12-26 06:07:00:603 IBC: Getting config dialog
+ib-gateway-1  | 2026-12-26 06:07:00:605 IBC: Waiting for config dialog future to complete
+ib-gateway-1  | 2026-12-26 06:07:00:605 IBC: Getting main window
+ib-gateway-1  | 2026-12-26 06:07:00:605 IBC: Creating main window future
+ib-gateway-1  | 2026-12-26 06:07:01:955 IBC: detected frame entitled: IBKR Gateway; event=Opened
+ib-gateway-1  | 2026-12-26 06:07:01:957 IBC: Login dialog WINDOW_OPENED: LoginState is LOGGED_OUT
+ib-gateway-1  | 2026-12-26 06:07:01:958 IBC: trading mode from settings: tradingMode=paper
+ib-gateway-1  | 2026-12-26 06:07:01:958 IBC: Setting Trading mode = paper
+ib-gateway-1  | 2026-12-26 06:07:02:061 IBC: Setting user name
+ib-gateway-1  | 2026-12-26 06:07:02:064 IBC: Login attempt: 1
+ib-gateway-1  | 2026-12-26 06:07:02:065 IBC: trading mode from settings: tradingMode=paper
+ib-gateway-1  | 2026-12-26 06:07:02:065 IBC: detected frame entitled: IBKR Gateway; event=Activated
+ib-gateway-1  | 2026-12-26 06:07:02:071 IBC: detected frame entitled: IBKR Gateway; event=Focused
+ib-gateway-1  | 2026-12-26 06:07:02:103 IBC: Click button: Paper Log In
+ib-gateway-1  | 2026-12-26 06:07:02:634 IBC: Button now disabled: Paper Log In
+ib-gateway-1  | 2026-12-26 06:07:02:686 IBC: detected frame entitled: IBKR Gateway; event=Lost focus
+ib-gateway-1  | 2026-12-26 06:07:02:686 IBC: detected frame entitled: IBKR Gateway; event=Deactivated
+ib-gateway-1  | 2026-12-26 06:07:02:687 IBC: detected frame entitled: IBKR Gateway; event=Opened
+ib-gateway-1  | 2026-12-26 06:07:02:688 IBC: Found Gateway main window
+ib-gateway-1  | 2026-12-26 06:07:02:690 IBC: Got main window from future
+ib-gateway-1  | 2026-12-26 06:07:02:690 IBC: Invoking config dialog menu
+ib-gateway-1  | 2026-12-26 06:07:02:691 IBC: detected frame entitled: IBKR Gateway; event=Activated
+ib-gateway-1  | 2026-12-26 06:07:02:707 IBC: detected frame entitled: IBKR Gateway; event=Focused
+ib-gateway-1  | 2026-12-26 06:07:03:263 IBC: detected frame entitled: Connecting to server...; event=Opened
+ib-gateway-1  | 2026-12-26 06:07:03:289 IBC: detected frame entitled: IBKR Gateway; event=Lost focus
+ib-gateway-1  | 2026-12-26 06:07:03:289 IBC: detected frame entitled: IBKR Gateway; event=Deactivated
+ib-gateway-1  | 2026-12-26 06:07:03:289 IBC: detected frame entitled: Connecting to server...; event=Activated
+ib-gateway-1  | 2026-12-26 06:07:03:292 IBC: detected frame entitled: Connecting to server...; event=Focused
 ib-gateway-1  | LogModuleConfigurator-Init: Log4j Ver2.x found on classpath
 ib-gateway-1  | LogModuleConfigurator-Init: LogModuleConfigurator initialized with Log4j Verh.x
-ib-gateway-1  | 2026-12-26 01:16:39:882 IBC: detected frame entitled: Starting application...; event=Lost focus
-ib-gateway-1  | 2026-12-26 01:16:39:882 IBC: detected frame entitled: Starting application...; event=Closed
-ib-gateway-1  | 2026-12-26 01:16:39:883 IBC: Login has completed
-ib-gateway-1  | 2026-12-26 01:16:39:883 IBC: detected dialog entitled: Warning; event=Opened
-ib-gateway-1  | 2026-12-26 01:16:39:884 IBC: Click button: I understand and accept
-ib-gateway-1  | 2026-12-26 01:16:39:965 IBC: detected frame entitled: Starting application...; event=Deactivated
-ib-gateway-1  | 2026-12-26 01:16:39:965 IBC: detected dialog entitled: Warning; event=Activated
-ib-gateway-1  | 2026-12-26 01:16:39:965 IBC: detected dialog entitled: Warning; event=Focused
-ib-gateway-1  | 2026-12-26 01:16:40:053 IBC: detected dialog entitled: <account> Trader Workstation Configuration (Simulated Trading); event=Opened
-ib-gateway-1  | 2026-12-26 01:16:40:053 IBC: Got config dialog from future
-ib-gateway-1  | 2026-12-26 01:16:40:055 IBC: Got config dialog from future
-ib-gateway-1  | 2026-12-26 01:16:40:100 IBC: Setting ReadOnlyApi
-ib-gateway-1  | 2026-12-26 01:16:40:246 IBC: Read-Only API checkbox is now set to: false
-ib-gateway-1  | 2026-12-26 01:16:40:246 IBC: Setting Auto restart time
-ib-gateway-1  | 2026-12-26 01:16:40:272 IBC: Auto restart time set to 11:50 PM
-ib-gateway-1  | 2026-12-26 01:16:40:275 IBC: detected dialog entitled: Warning; event=Lost focus
-ib-gateway-1  | 2026-12-26 01:16:40:276 IBC: detected dialog entitled: Warning; event=Deactivated
-ib-gateway-1  | 2026-12-26 01:16:40:276 IBC: detected dialog entitled: Pending Tasks; event=Closed
-ib-gateway-1  | 2026-12-26 01:16:40:277 IBC: detected dialog entitled: Warning; event=Closed
-ib-gateway-1  | 2026-12-26 01:16:40:295 IBC: Configuration tasks completed
-ib-gateway-1  | 2026-12-26 01:16:40:295 IBC: Click button: OK
-ib-gateway-1  | 2026-12-26 01:16:40:534 IBC: detected dialog entitled: IBKR Gateway; event=Opened
-ib-gateway-1  | 2026-12-26 01:16:40:537 IBC: Click button: OK
-ib-gateway-1  | 2026-12-26 01:16:40:614 IBC: detected dialog entitled: IBKR Gateway; event=Activated
-ib-gateway-1  | 2026-12-26 01:16:40:615 IBC: detected dialog entitled: IBKR Gateway; event=Focused
-ib-gateway-1  | 2026-12-26 01:16:40:642 IBC: detected dialog entitled: IBKR Gateway; event=Lost focus
-ib-gateway-1  | 2026-12-26 01:16:40:644 IBC: detected dialog entitled: IBKR Gateway; event=Deactivated
-ib-gateway-1  | 2026-12-26 01:16:40:646 IBC: detected dialog entitled: IBKR Gateway; event=Closed
-ib-gateway-1  | 2026-12-26 01:16:40:647 IBC: detected dialog entitled: <account> Trader Workstation Configuration (Simulated Trading); event=Closed
+ib-gateway-1  | 2026-12-26 06:07:09:917 IBC: detected frame entitled: Starting application...; event=Lost focus
+ib-gateway-1  | 2026-12-26 06:07:09:917 IBC: detected frame entitled: Starting application...; event=Closed
+ib-gateway-1  | 2026-12-26 06:07:09:917 IBC: Login has completed
+ib-gateway-1  | 2026-12-26 06:07:09:919 IBC: detected dialog entitled: Warning; event=Opened
+ib-gateway-1  | 2026-12-26 06:07:09:919 IBC: Click button: I understand and accept
+ib-gateway-1  | 2026-12-26 06:07:10:001 IBC: detected frame entitled: Starting application...; event=Deactivated
+ib-gateway-1  | 2026-12-26 06:07:10:002 IBC: detected dialog entitled: Warning; event=Activated
+ib-gateway-1  | 2026-12-26 06:07:10:002 IBC: detected dialog entitled: Warning; event=Focused
+ib-gateway-1  | 2026-12-26 06:07:10:101 IBC: detected dialog entitled: <account> Trader Workstation Configuration (Simulated Trading); event=Opened
+ib-gateway-1  | 2026-12-26 06:07:10:102 IBC: Got config dialog from future
+ib-gateway-1  | 2026-12-26 06:07:10:104 IBC: detected dialog entitled: Warning; event=Lost focus
+ib-gateway-1  | 2026-12-26 06:07:10:105 IBC: detected dialog entitled: Warning; event=Deactivated
+ib-gateway-1  | 2026-12-26 06:07:10:105 IBC: Setting ReadOnlyApi
+ib-gateway-1  | 2026-12-26 06:07:10:102 IBC: Got config dialog from future
+ib-gateway-1  | 2026-12-26 06:07:10:340 IBC: Read-Only API checkbox is now set to: false
+ib-gateway-1  | 2026-12-26 06:07:10:340 IBC: detected dialog entitled: Pending Tasks; event=Closed
+ib-gateway-1  | 2026-12-26 06:07:10:341 IBC: detected dialog entitled: Warning; event=Closed
+ib-gateway-1  | 2026-12-26 06:07:10:341 IBC: Setting Auto restart time
+ib-gateway-1  | 2026-12-26 06:07:10:369 IBC: Auto restart time set to 11:50 PM
+ib-gateway-1  | 2026-12-26 06:07:10:406 IBC: Configuration tasks completed
+ib-gateway-1  | 2026-12-26 06:07:10:406 IBC: Click button: OK
+ib-gateway-1  | 2026-12-26 06:07:10:657 IBC: detected dialog entitled: IBKR Gateway; event=Opened
+ib-gateway-1  | 2026-12-26 06:07:10:661 IBC: Click button: OK
+ib-gateway-1  | 2026-12-26 06:07:10:738 IBC: detected dialog entitled: IBKR Gateway; event=Activated
+ib-gateway-1  | 2026-12-26 06:07:10:738 IBC: detected dialog entitled: IBKR Gateway; event=Focused
+ib-gateway-1  | 2026-12-26 06:07:10:758 IBC: detected dialog entitled: IBKR Gateway; event=Lost focus
+ib-gateway-1  | 2026-12-26 06:07:10:759 IBC: detected dialog entitled: IBKR Gateway; event=Deactivated
+ib-gateway-1  | 2026-12-26 06:07:10:760 IBC: detected dialog entitled: IBKR Gateway; event=Closed
+ib-gateway-1  | 2026-12-26 06:07:10:761 IBC: detected dialog entitled: <account> Trader Workstation Configuration (Simulated Trading); event=Closed
 ib-gateway-1  | remove Client 51
-ib-gateway-1  | remove Client 51
-ib-gateway-1  | remove Client 61
