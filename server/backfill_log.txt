@@ -2,10 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-25T06:27:22+00:00 <server> systemd[1]: Stopped tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
-2026-12-25T06:27:22+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 34.945s CPU time, 244.7M memory peak, 0B memory swap peak.
-2026-12-25T06:27:22+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,287 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,288 INFO Connected
 2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,304 INFO Logged on to server version 228
 2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
@@ -82,3 +78,7 @@ ActiveState=activating
 2026-12-26T01:45:03+00:00 <server> python[839265]: 2026-12-26 01:45:03,299 INFO Synchronization complete
 2026-12-26T02:38:28+00:00 <server> python[839265]: 2026-12-26 02:38:28,749 ERROR Error 162, reqId 403: Historical Market Data Service error message:HMDS query returned no data: ABLD@SMART Trades, contract: Stock(conId=532646868, symbol='ABLD', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ABLD', tradingClass='ABLD')
 2026-12-26T02:43:41+00:00 <server> python[839265]: 2026-12-26 02:43:41,981 ERROR Error 162, reqId 442: Historical Market Data Service error message:HMDS query returned no data: ACGC@SMART Trades, contract: Stock(conId=886847438, symbol='ACGC', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ACGC', tradingClass='NMS')
+2026-12-26T02:50:55+00:00 <server> python[839265]: 2026-12-26 02:50:55,073 ERROR Error 162, reqId 496: Historical Market Data Service error message:HMDS query returned no data: ADBT@SMART Trades, contract: Stock(conId=958647931, symbol='ADBT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ADBT', tradingClass='NMS')
+2026-12-26T02:51:08+00:00 <server> python[839265]: 2026-12-26 02:51:08,909 ERROR Error 162, reqId 497: Historical Market Data Service error message:HMDS query returned no data: ADBT@SMART Bid, contract: Stock(conId=958647931, symbol='ADBT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ADBT', tradingClass='NMS')
+2026-12-26T02:53:19+00:00 <server> python[839265]: 2026-12-26 02:53:19,497 ERROR Error 162, reqId 514: Historical Market Data Service error message:HMDS query returned no data: ADSE@SMART Trades, contract: Stock(conId=534614320, symbol='ADSE', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ADSE', tradingClass='SCM')
+2026-12-26T02:54:55+00:00 <server> python[839265]: 2026-12-26 02:54:55,860 ERROR Error 162, reqId 526: Historical Market Data Service error message:HMDS query returned no data: AECO@SMART Trades, contract: Stock(conId=951635449, symbol='AECO', exchange='SMART', primaryExchange='TXSE', currency='USD', localSymbol='AECO', tradingClass='AECO')
