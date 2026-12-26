@@ -328,3 +328,38 @@ def test_earnings_season_scores_the_usual_big_quarter_from_filed_years_only(monk
     assert m.dates[q3[0]] == m.dates[m.dates.searchsorted(filed_q3) + 252 - 6]
     sig = families.s_earnings_season(m, "main", 3.6)
     assert sig[:, 0].sum() == len(q3) and not sig[:, 1].any()
+
+
+def test_freshness_names_the_ideas_a_stale_store_silences():
+    import freshness
+    source = '''
+def filings_8k(mkt, pattern):
+    return read("sec_8k.csv.gz")
+
+
+def _helper(mkt):
+    return filings_8k(mkt, "2.02")
+
+
+def s_uses_filings(mkt, tier):
+    return _helper(mkt)
+
+
+def s_uses_prices(mkt, tier):
+    return mkt.c > 5
+
+
+def s_uses_accounts(mkt, tier):
+    return refdata.fact(mkt, "Assets") > 0
+'''
+    use = freshness.users(source, {"a_long": "s_uses_filings", "b_long": "s_uses_prices", "c_long": "s_uses_accounts"})
+    assert use["8-K filings"] == ["a_long"] and use["company accounts"] == ["c_long"]
+    assert not any("b_long" in v for v in use.values())
+    held = {"8-K filings": "2026-12-03", "company accounts": "2026-12-17"}
+    rep = freshness.report("2026-12-26", held, use, watched={"a_long"})
+    rows = {r["store"]: r for r in rep["stores"]}
+    assert rows["8-K filings"]["age_days"] == 23 and rows["8-K filings"]["stale"]
+    assert rows["8-K filings"]["watched_near_misses"] == ["a_long"]
+    assert not rows["company accounts"]["stale"]                 # 9 days old, limit 21
+    assert rows["insider filings"]["stale"] and rows["insider filings"]["through"] is None   # unreadable counts as stale
+    assert rep["ideas_on_a_stale_store"] == 1
