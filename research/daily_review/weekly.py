@@ -230,7 +230,7 @@ def main():
         gg = g[g["tag"] == tag] if len(g) else g
         heads.append(gg["title"].iloc[0][:110] if len(gg) else "")
         srcs.append(",".join(sorted({s.split(":")[0] for s in g["src"]})) if len(g) else "")
-        cr = g[g["src"].str.startswith("crawler") & (g["tag"] != "price-only")] if len(g) else g
+        cr = g[g["src"].str.startswith("crawler") & (~g["tag"].isin(C.IGNORED))] if len(g) else g
         crawl_has.append(bool(len(cr)))
         crawl_seen.append(cr["seen"].min() if len(cr) else pd.NaT)
         sh = g["shares"].dropna() if len(g) else pd.Series(dtype=float)
@@ -337,6 +337,8 @@ def main():
     stop = {"announces", "announce", "company", "inc.", "corp", "with", "from", "that", "this", "will", "into",
             "their", "shares", "stock", "today", "results", "first", "report", "reports", "update", "news",
             "files", "filed", "common", "class", "holdings", "group", "global", "limited", "corporation"}
+    # price alerts, law-firm adverts and the feed's own halt/borrow notices are not headlines
+    news = news[~news["tag"].isin(C.IGNORED)] if len(news) else news
     allw = Counter(w for t_ in news["title"].dropna().unique() for w in words(t_) - stop) if len(news) else Counter()
     mov_titles = news[news["sym"].isin(set(up["sym"]))]["title"].dropna().unique() if len(news) else []
     # count each word once per stock, so one heavily covered ticker cannot dominate
