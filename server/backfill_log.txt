@@ -2,12 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,288 INFO Connected
-2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,304 INFO Logged on to server version 228
-2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
-2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
-2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,346 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
 2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,347 INFO API connection ready
 2026-12-25T06:27:23+00:00 <server> python[780349]: 2026-12-25 06:27:23,556 INFO Synchronization complete
 2026-12-25T06:35:53+00:00 <server> python[780349]: 2026-12-25 06:35:53,034 INFO 2025-06-04|BAOS: trades done (30613) quotes done (10882), 43 requests so far
@@ -82,3 +76,9 @@ ActiveState=activating
 2026-12-26T02:51:08+00:00 <server> python[839265]: 2026-12-26 02:51:08,909 ERROR Error 162, reqId 497: Historical Market Data Service error message:HMDS query returned no data: ADBT@SMART Bid, contract: Stock(conId=958647931, symbol='ADBT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ADBT', tradingClass='NMS')
 2026-12-26T02:53:19+00:00 <server> python[839265]: 2026-12-26 02:53:19,497 ERROR Error 162, reqId 514: Historical Market Data Service error message:HMDS query returned no data: ADSE@SMART Trades, contract: Stock(conId=534614320, symbol='ADSE', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ADSE', tradingClass='SCM')
 2026-12-26T02:54:55+00:00 <server> python[839265]: 2026-12-26 02:54:55,860 ERROR Error 162, reqId 526: Historical Market Data Service error message:HMDS query returned no data: AECO@SMART Trades, contract: Stock(conId=951635449, symbol='AECO', exchange='SMART', primaryExchange='TXSE', currency='USD', localSymbol='AECO', tradingClass='AECO')
+2026-12-26T03:01:33+00:00 <server> python[839265]: 2026-12-26 03:01:33,463 ERROR Error 200, reqId 576: No security definition has been found for the request, contract: Stock(symbol='AFJK', exchange='SMART', currency='USD')
+2026-12-26T03:01:33+00:00 <server> python[839265]: 2026-12-26 03:01:33,463 WARNING Unknown contract: Stock(symbol='AFJK', exchange='SMART', currency='USD')
+2026-12-26T03:01:33+00:00 <server> python[839265]: 2026-12-26 03:01:33,566 ERROR Error 200, reqId 577: No security definition has been found for the request, contract: Stock(symbol='AFJKR', exchange='SMART', currency='USD')
+2026-12-26T03:01:33+00:00 <server> python[839265]: 2026-12-26 03:01:33,567 WARNING Unknown contract: Stock(symbol='AFJKR', exchange='SMART', currency='USD')
+2026-12-26T03:01:33+00:00 <server> python[839265]: 2026-12-26 03:01:33,670 ERROR Error 200, reqId 578: No security definition has been found for the request, contract: Stock(symbol='AFJKU', exchange='SMART', currency='USD')
+2026-12-26T03:01:33+00:00 <server> python[839265]: 2026-12-26 03:01:33,670 WARNING Unknown contract: Stock(symbol='AFJKU', exchange='SMART', currency='USD')
