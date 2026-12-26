@@ -255,6 +255,8 @@ from tradebot.newslab import tags as T  # noqa: E402
 
 TAGS, CRAWLER_LABEL, WEAK, RANK = T.TAGS, T.CRAWLER_LABEL, T.WEAK, T.RANK
 tag_title, best_tag, direction = T.tag_title, T.best_tag, T.direction
+# tags that are not news (pipeline PR 181 adds law-firm alert and feed alert; price-only before it)
+IGNORED = set(getattr(T, "IGNORED", {"price-only"}))
 
 
 def news_index(start: dt.datetime, end: dt.datetime, crawler_days: list[dt.date],
