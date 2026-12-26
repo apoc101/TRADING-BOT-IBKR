@@ -2,15 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-26T06:06:00+00:00 <server> python[839265]: 2026-12-26 06:06:00,459 ERROR Make sure API port on TWS/IBG is open
-2026-12-26T06:06:00+00:00 <server> python[839265]: 2026-12-26 06:06:00,459 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-26T06:08:00+00:00 <server> python[839265]: 2026-12-26 06:08:00,460 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-26T06:08:00+00:00 <server> python[839265]: 2026-12-26 06:08:00,461 INFO Disconnecting
-2026-12-26T06:08:00+00:00 <server> python[839265]: 2026-12-26 06:08:00,461 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-26T06:08:00+00:00 <server> python[839265]: 2026-12-26 06:08:00,461 ERROR Make sure API port on TWS/IBG is open
-2026-12-26T06:08:00+00:00 <server> python[839265]: 2026-12-26 06:08:00,461 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-26T06:10:00+00:00 <server> python[839265]: 2026-12-26 06:10:00,462 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-26T06:10:00+00:00 <server> python[839265]: 2026-12-26 06:10:00,462 INFO Disconnecting
 2026-12-26T06:10:00+00:00 <server> python[839265]: 2026-12-26 06:10:00,463 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
 2026-12-26T06:10:00+00:00 <server> python[839265]: 2026-12-26 06:10:00,463 ERROR Make sure API port on TWS/IBG is open
 2026-12-26T06:10:00+00:00 <server> python[839265]: 2026-12-26 06:10:00,463 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
@@ -82,3 +73,12 @@ ActiveState=activating
 2026-12-26T08:13:29+00:00 <server> python[853683]: 2026-12-26 08:13:29,602 ERROR Error 162, reqId 882: Historical Market Data Service error message:HMDS query returned no data: CLYD@SMART Trades, contract: Stock(conId=922960376, symbol='CLYD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CLYD', tradingClass='SCM')
 2026-12-26T08:21:07+00:00 <server> python[853683]: 2026-12-26 08:21:07,075 ERROR Error 162, reqId 939: Historical Market Data Service error message:HMDS query returned no data: CNEY@SMART Trades, contract: Stock(conId=785073993, symbol='CNEY', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CNEY', tradingClass='SCM')
 2026-12-26T08:21:21+00:00 <server> python[853683]: 2026-12-26 08:21:21,039 ERROR Error 162, reqId 940: Historical Market Data Service error message:HMDS query returned no data: CNEY@SMART Bid, contract: Stock(conId=785073993, symbol='CNEY', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CNEY', tradingClass='SCM')
+2026-12-26T08:36:46+00:00 <server> python[853683]: 2026-12-26 08:36:46,319 ERROR Error 162, reqId 1056: Historical Market Data Service error message:HMDS query returned no data: CPAC@SMART Trades, contract: Stock(conId=267760742, symbol='CPAC', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='CPAC', tradingClass='CPAC')
+2026-12-26T08:36:58+00:00 <server> python[853683]: 2026-12-26 08:36:58,412 ERROR Error 162, reqId 1057: Historical Market Data Service error message:HMDS query returned no data: CPAC@SMART Bid, contract: Stock(conId=267760742, symbol='CPAC', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='CPAC', tradingClass='CPAC')
+2026-12-26T08:38:22+00:00 <server> python[853683]: 2026-12-26 08:38:22,692 ERROR Error 162, reqId 1068: Historical Market Data Service error message:HMDS query returned no data: CPHY@SMART Trades, contract: Stock(conId=806005740, symbol='CPHY', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CPHY', tradingClass='NMS')
+2026-12-26T08:38:36+00:00 <server> python[853683]: 2026-12-26 08:38:36,546 ERROR Error 162, reqId 1069: Historical Market Data Service error message:HMDS query returned no data: CPHY@SMART Bid, contract: Stock(conId=806005740, symbol='CPHY', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='CPHY', tradingClass='NMS')
+2026-12-26T08:38:46+00:00 <server> python[853683]: 2026-12-26 08:38:46,718 ERROR Error 162, reqId 1071: Historical Market Data Service error message:HMDS query returned no data: CPMN@SMART Trades, contract: Stock(conId=951675933, symbol='CPMN', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='CPMN', tradingClass='CPMN')
+2026-12-26T08:42:11+00:00 <server> python[853683]: 2026-12-26 08:42:11,487 ERROR Error 200, reqId 1097: No security definition has been found for the request, contract: Stock(symbol='CRD.A', exchange='SMART', currency='USD')
+2026-12-26T08:42:11+00:00 <server> python[853683]: 2026-12-26 08:42:11,487 WARNING Unknown contract: Stock(symbol='CRD.A', exchange='SMART', currency='USD')
+2026-12-26T08:45:11+00:00 <server> python[853683]: 2026-12-26 08:45:11,936 INFO Warning 2188, reqId 1120: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=950571038, symbol='CRIS', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='CRIS', tradingClass='CRIS')
+2026-12-26T08:45:24+00:00 <server> python[853683]: 2026-12-26 08:45:24,024 INFO Warning 2188, reqId 1121: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=950571038, symbol='CRIS', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='CRIS', tradingClass='CRIS')
