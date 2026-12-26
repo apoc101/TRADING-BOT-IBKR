@@ -12,6 +12,11 @@ Fixes over the original (its own notes):
   "filing/other news", because nothing was announced yet.
 - Direction is a separate field (up, down or ""), so a price-target cut and an upgrade share the
   "analyst" tag but not the direction. The same applies to guidance raised or cut.
+- Two kinds of item are not catalysts and get their own tags, which best_tag drops like "price-only" (IGNORED):
+  "law-firm alert" = a law firm's press release looking for clients (investor alerts, deadline reminders,
+  "investigates ... on behalf of investors", merger "is the price fair" notices). They follow a move, whatever
+  label the crawler gave them. "feed alert" = the crawler's own halt and resume notices. A company's own legal
+  news (a suit filed, a settlement) stays "legal".
 """
 from __future__ import annotations
 
@@ -52,6 +57,8 @@ WEAK = {"mover 10%", "mover 25%", "mover 50%", "mover 100%", "volatility pause",
         "sec-8k", "sec-6k", "other news", "news", "insider sell", "8-K 5.07", "8-K 9.01", "earnings-date",
         "investor-event", "recognition"}
 OTHER, NONE, PRICE_ONLY = "filing/other news", "no news", "price-only"
+LAW_AD, FEED_ALERT = "law-firm alert", "feed alert"
+IGNORED = {PRICE_ONLY, LAW_AD, FEED_ALERT}   # never a catalyst: dropped by best_tag and by every count
 RANK = [t for t, _ in TAGS] + [OTHER, NONE]
 
 _RX = [(t, re.compile(rx, re.I)) for t, rx in TAGS]
@@ -59,6 +66,18 @@ _NOT_NEWS = re.compile(r"inducement (grant|award)s?|"
                        r"(to|will) (report|announce|release|host|present)\b.{0,60}(results|earnings|call|webcast|conference)|"
                        r"(conference call|webcast) (date|schedule|to discuss)|schedules? .{0,40}(call|webcast|release)|"
                        r"date (of|for) .{0,30}(results|earnings|release)", re.I)
+_LAW_AD = re.compile(
+    r"\brosen\b|pomerantz|levi & korsinsky|bragar|faruqi|kaplan fox|hagens berman|bronstein,? gewirtz|berger montague|"
+    r"robbins (llp|geller)|kaskela|\\bademi\\b|suewallst|block & leviton|\\bsbs law\\b|johnson fistel|halper sadeh|glancy|schall law|frank r\. cruz|"
+    r"\blaw (firms?|offices?|group)\b|shareholder rights firm|class action (firm|notice)|lead plaintiff|"
+    r"secure counsel|opportunity to lead|investors should contact|"
+    r"(investor|shareholder|stockholder|equity)s? (alert|notice|deadline|action reminder|investigation)\b|"
+    r"deadline (alert|approaching|reminder)|investigation notice|"
+    r"(encourages?|reminds?|notif(y|ies)|alerts?|urges?|advises?) .{0,80}(investors|shareholders|stockholders)|"
+    r"(investors|shareholders|stockholders) (with|who) .{0,40}loss|"
+    r"investigat\w+ .{0,80}(on behalf of|potential (securities )?claims|fair\b)|"
+    r"\b(llp|llc|pc)\b.{0,30}(investigat|announces (class action|investigation))", re.I)
+_FEED = re.compile(r"\b(halted|resumes trading) \d{1,2}:\d{2}", re.I)
 _UP = re.compile(r"upgrade|raises?|lifts?|boosts?|increases?|outperform|overweight|\bbuy\b|beats?|record|tops", re.I)
 _DOWN = re.compile(r"downgrade|cuts?|lowers?|trims?|reduces?|withdraws?|underperform|underweight|\bsell\b|misses|"
                    r"below|suspends?|halts?", re.I)
@@ -67,11 +86,15 @@ _DOWN = re.compile(r"downgrade|cuts?|lowers?|trims?|reduces?|withdraws?|underper
 def tag_title(title: str | None, label: str | None = None) -> str:
     """The catalyst tag for one headline (and the crawler's label, if it has one)."""
     label = (label or "").strip()
+    title = title or ""
     if label.startswith("mover") or label in ("volatility pause", "other halt"):
         return PRICE_ONLY
+    if label.lower().endswith(" halt") or _FEED.search(title):
+        return FEED_ALERT
+    if _LAW_AD.search(title):
+        return LAW_AD
     if label in CRAWLER_LABEL or label.lower() in CRAWLER_LABEL:
         return CRAWLER_LABEL.get(label) or CRAWLER_LABEL[label.lower()]
-    title = title or ""
     if _NOT_NEWS.search(title):
         return OTHER
     for t, rx in _RX:
@@ -88,7 +111,7 @@ def direction(title: str | None) -> str:
 
 def best_tag(tags) -> str:
     """One tag per stock-day: the highest-ranked tag among its headlines, else "no news"."""
-    tags = [t for t in tags if t and t != PRICE_ONLY]
+    tags = [t for t in tags if t and t not in IGNORED]
     if not tags:
         return NONE
     return min(tags, key=lambda t: RANK.index(t) if t in RANK else len(RANK))

@@ -44,7 +44,7 @@ EVENTS = [
     "quiet",
 ]
 CAUSE_EVENTS = {"offering": "offering", "reverse split": "reverse_split", "earnings": "earnings"}
-NO_CATALYST = {news_tags.NONE, news_tags.PRICE_ONLY, "", None}
+NO_CATALYST = {news_tags.NONE, *news_tags.IGNORED, "", None}
 MARKET_LAYERS = ("vix", "spy_trend", "spy_vol", "movers", "follow")      # research/autolab/scenarios.py LAYERS
 STOCK_LAYER = "stock_vol"
 

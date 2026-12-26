@@ -134,7 +134,7 @@ def to_events(h: pd.DataFrame, dates: pd.DatetimeIndex) -> pd.DataFrame:
         return pd.DataFrame(columns=EVENT_COLS)
     h = h.copy()
     h["tag"] = [T.tag_title(t, l) for t, l in zip(h["title"], h["label"])]
-    h = h[h["tag"] != T.PRICE_ONLY]
+    h = h[~h["tag"].isin(T.IGNORED)]
     t = pd.to_datetime(h["time"], utc=True, format="ISO8601").dt.tz_convert(NY)
     closes = pd.DatetimeIndex([pd.Timestamp(d.date()).tz_localize(NY) + pd.Timedelta(hours=16) for d in dates])
     k = closes.searchsorted(t, side="right")                  # first session whose close is after the news
