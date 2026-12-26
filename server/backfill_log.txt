@@ -2,10 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-26T06:00:00+00:00 <server> python[839265]: 2026-12-26 06:00:00,446 INFO Disconnecting
-2026-12-26T06:00:00+00:00 <server> python[839265]: 2026-12-26 06:00:00,446 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-26T06:00:00+00:00 <server> python[839265]: 2026-12-26 06:00:00,446 ERROR Make sure API port on TWS/IBG is open
-2026-12-26T06:00:00+00:00 <server> python[839265]: 2026-12-26 06:00:00,446 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
 2026-12-26T06:02:00+00:00 <server> python[839265]: 2026-12-26 06:02:00,452 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2026-12-26T06:02:00+00:00 <server> python[839265]: 2026-12-26 06:02:00,453 INFO Disconnecting
 2026-12-26T06:02:00+00:00 <server> python[839265]: 2026-12-26 06:02:00,453 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
@@ -82,3 +78,7 @@ ActiveState=activating
 2026-12-26T06:59:51+00:00 <server> python[853683]: 2026-12-26 06:59:51,715 WARNING Unknown contract: Stock(symbol='BRK.A', exchange='SMART', currency='USD')
 2026-12-26T07:13:18+00:00 <server> python[853683]: 2026-12-26 07:13:18,037 INFO Warning 2188, reqId 427: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=919775450, symbol='BURU', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BURU', tradingClass='BURU')
 2026-12-26T07:13:31+00:00 <server> python[853683]: 2026-12-26 07:13:31,907 INFO Warning 2188, reqId 428: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=919775450, symbol='BURU', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BURU', tradingClass='BURU')
+2026-12-26T07:22:19+00:00 <server> python[853683]: 2026-12-26 07:22:19,886 ERROR Error 200, reqId 495: No security definition has been found for the request, contract: Stock(symbol='BZFDW', exchange='SMART', currency='USD')
+2026-12-26T07:22:19+00:00 <server> python[853683]: 2026-12-26 07:22:19,886 WARNING Unknown contract: Stock(symbol='BZFDW', exchange='SMART', currency='USD')
+2026-12-26T07:23:19+00:00 <server> python[853683]: 2026-12-26 07:23:19,856 INFO Warning 2188, reqId 503: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=196477597, symbol='CABO', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='CABO', tradingClass='CABO')
+2026-12-26T07:23:31+00:00 <server> python[853683]: 2026-12-26 07:23:31,808 INFO Warning 2188, reqId 504: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=196477597, symbol='CABO', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='CABO', tradingClass='CABO')
