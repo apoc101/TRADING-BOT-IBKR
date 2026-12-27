@@ -1,4 +1,4 @@
-# What the loop knows, 2026-12-24
+# What the loop knows, 2026-12-27
 
 ## Market (daily bars to 2026-12-24)
 - Regime: uptrend, stressed volatility. S&P 500 fund 1.0% vs its 200-day average, 3.6% over 20 days, volatility 21.2% a year (higher than 82% of the last 5 years).
@@ -47,7 +47,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | accumulation_breakout_long@main | 7 | 18.6 |
 | accumulation_breakout_long@small | 0 | 9.2 |
 | ipo_breakdown_short@main | 0 | 1.2 |
-| ipo_breakdown_short@small | 1 | 2.4 |
+| ipo_breakdown_short@small | 1 | 2.5 |
 | follow_through_long@main | 20 | 43.3 |
 | follow_through_long@small | 25 | 29.3 |
 | theme_laggard_long@main | 79 | 72.9 |
@@ -254,6 +254,28 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | atypical_firm_short@small | 0 | 2.4 |
 | typical_firm_long@main | 0 | 2.4 |
 | typical_firm_long@small | 0 | 2.4 |
+| daily_return_info_long@main | 0 | 0.0 |
+| daily_return_info_long@small | 0 | 0.0 |
+| daily_return_info_short@main | 0 | 0.0 |
+| daily_return_info_short@small | 0 | 0.0 |
+| meeting_runup_long@main | 0 | 3.3 |
+| meeting_runup_long@small | 0 | 1.5 |
+| friday_evening_8k_short@main | 0 | 1.0 |
+| friday_evening_8k_short@small | 0 | 0.7 |
+| cfo_buy_long@main | 0 | 0.7 |
+| cfo_buy_long@small | 0 | 0.6 |
+| steady_cashflow_long@main | 0 | 2.4 |
+| steady_cashflow_long@small | 0 | 2.4 |
+| erratic_cashflow_short@main | 0 | 2.4 |
+| erratic_cashflow_short@small | 0 | 2.4 |
+| earnings_season_long@main | 0 | 4.9 |
+| earnings_season_long@small | 0 | 1.4 |
+| follow_through_noholiday_long@main | 12 | 37.3 |
+| follow_through_noholiday_long@small | 9 | 24.8 |
+| gap_hold_noholiday_long@main | 0 | 6.3 |
+| gap_hold_noholiday_long@small | 0 | 3.9 |
+| gap_hold_follow_noholiday_long@main | 0 | 3.6 |
+| gap_hold_follow_noholiday_long@small | 0 | 2.5 |
 | late_results_short@main | 3 | 2.0 |
 | late_results_short@small | 1 | 2.3 |
 | issuer_tender_long@main | 0 | 0.2 |
@@ -357,7 +379,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | impairment_short@main | 0 | 0.5 |
 | impairment_short@small | 0 | 0.1 |
 | short_capitulation_long@main | 5 | 29.9 |
-| short_capitulation_long@small | 10 | 33.4 |
+| short_capitulation_long@small | 11 | 33.4 |
 | auditor_change_short@main | 0 | 1.0 |
 | auditor_change_short@small | 0 | 0.6 |
 | restructure_turnaround_long@main | 0 | 0.5 |
@@ -378,16 +400,16 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0
 - squeeze: 0 trades, 0 closed, net $0
-- Nightly reviewer (2026-12-24): go-live gate too early to judge (4 of 8 weeks); 0 proposals.
+- Nightly reviewer (2026-12-25): go-live gate too early to judge (4 of 8 weeks); 0 proposals.
   - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 4 week(s). Too early to judge (4 of 8 weeks).
-  - PLUMBING: 12 of 25 passes did not run
   - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
   - Signal ledger: 0 reclaim signal(s) recorded today, 18 in all.
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
-- Crawler news, 2026-12-22, 2026-12-23, 2026-12-24: news 1677, other news 364, legal 320, sec-8k 308, insider sell 283, mover 10% 260, sec-6k 192, mover 25% 136, volatility pause 125, 8-K 7.01 89, 8-K 8.01 85, insider buy 81
+  - RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
+- Crawler news, 2026-12-23, 2026-12-24, 2026-12-25: news 1145, legal 285, mover 10% 189, other news 182, sec-8k 159, insider sell 123, sec-6k 108, mover 25% 92, volatility pause 68, offering 51, 8-K 1.01 43, 8-K 7.01 43
 
 ## Past research to read before choosing ideas
-- Vault: /mnt/project-files/obsidian-vault-seed (27 notes)
+- Vault: /mnt/project-files/obsidian-vault-seed (28 notes)
 - Earlier backtests (project files backtesting-data/): 2026-11-24 alpaca intraday candidate; 2026-11-25 axiom retest; 2026-12-01 axiom momentum retest; 2026-12-02 rsi fear greed; 2026-12-02 stat arb; 2026-12-02 tsmom; 2026-12-02 vol arb; 2026-12-02 weekly target; 2026-12-03 ema retest; 2026-12-04 news history; 2026-12-04 smart money patterns; raw-alpaca-bars
 - `FAILED_ALREADY.md`, `reports/scoreboard.md`, `reports/forward.md`, `ledger/idea_backlog.jsonl`
