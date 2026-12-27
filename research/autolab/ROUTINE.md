@@ -269,3 +269,10 @@ day held in each research data store, and the ideas that read a store past its l
 forward-log signals after the store's newest day, so read this before judging a quiet idea or a near miss. The
 filings stores (8-K, insider, other forms, share counts) are only refreshed by the "Research backfill" job on
 GitHub, which needs James's pick each time.
+
+## Added 27 Dec: the cross-thread ideas index stays current
+
+`daily_finish.py` (the last step of the nightly jobs) now rebuilds project files `research-index/ideas_index.md` and
+`.json` with `research/index/ideas_index.py`, just before publishing. The index had last been built on 11 Dec, so other
+threads searching it before proposing an idea were missing everything tested since. It is a read-only summary of the
+ledgers. After a hand-run test outside the nightly, refresh it with `python3 -I research/index/ideas_index.py`.

@@ -28,3 +28,8 @@ def test_near_misses_and_search(tmp_path, monkeypatch):
     assert len(ix.search(data, ["deadcat"])) == 1
     md = ix.render(data)
     assert "Near misses anywhere" in md and "washout_long" in md
+
+
+def test_search_copes_with_a_movers_row_that_has_no_date():
+    data = {"ideas": [], "backlog": [], "historic": [], "movers": [{"idea": "frenzy long", "verdict": "FAIL"}]}
+    assert len(ix.search(data, ["frenzy"])) == 1

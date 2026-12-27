@@ -168,7 +168,7 @@ def search(data: dict, words: list[str]) -> list[str]:
              f"net {_pct(i['oos_net'])}: {i['idea']}") for i in data["ideas"]]
     pool += [f"[backlog] {b.get('id')} {b.get('status')}: {b.get('idea')} ({b.get('source')})" for b in data["backlog"]]
     pool += [f"[older study] {s['date']} {s['study']}: {s.get('result')}" for s in data["historic"]]
-    pool += [f"[movers lab] {t['date']} {t.get('idea')}: {t.get('verdict')}" for t in data["movers"]]
+    pool += [f"[movers lab] {t.get('date', '')} {t.get('idea')}: {t.get('verdict')}" for t in data["movers"]]
     for line in pool:
         low = line.lower().replace("_", " ")
         if all(w in low for w in words):
