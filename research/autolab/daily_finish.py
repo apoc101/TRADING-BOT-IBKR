@@ -34,6 +34,13 @@ def main():
         print("data freshness check skipped:", e)
     from controls import counts
     if "--no-publish" not in sys.argv:
+        try:                               # the cross-thread list of every idea tested (project files research-index/)
+            ix = subprocess.run([sys.executable, "-I", str(HERE.resolve().parents[1] / "research" / "index" / "ideas_index.py")],
+                                capture_output=True, text=True, timeout=300)
+            said = [x for x in ix.stdout.splitlines() if x.startswith(("wrote", "project files"))]
+            print("ideas index:", said[0] if said else f"no confirmation (exit {ix.returncode}) {ix.stderr.strip()[-200:]}")
+        except Exception as e:
+            print("ideas index not refreshed:", e)
         from publish import publish
         publish(today)
     print(counts())
