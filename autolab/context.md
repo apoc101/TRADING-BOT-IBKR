@@ -1,57 +1,57 @@
-# What the loop knows, 2026-12-27
+# What the loop knows, 2026-12-28
 
-## Market (daily bars to 2026-12-24)
-- Regime: uptrend, stressed volatility. S&P 500 fund 1.0% vs its 200-day average, 3.6% over 20 days, volatility 21.2% a year (higher than 82% of the last 5 years).
-- 50% of liquid stocks are above their 50-day average.
+## Market (daily bars to 2026-12-28)
+- Regime: uptrend, stressed volatility. S&P 500 fund 0.7% vs its 200-day average, 1.7% over 20 days, volatility 20.6% a year (higher than 80% of the last 5 years).
+- 48% of liquid stocks are above their 50-day average.
 
 Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 
 | Idea | Last 5 days | Usual |
 |---|---|---|
-| gap_fail_short@main | 3 | 11.4 |
-| gap_fail_short@small | 4 | 5.8 |
-| gap_hold_long@main | 0 | 7.2 |
+| gap_fail_short@main | 2 | 11.4 |
+| gap_fail_short@small | 3 | 5.8 |
+| gap_hold_long@main | 1 | 7.2 |
 | gap_hold_long@small | 0 | 4.3 |
 | gap_down_reclaim_long@main | 3 | 10.2 |
 | gap_down_reclaim_long@small | 1 | 3.9 |
 | crash_drift_short@main | 1 | 9.7 |
-| crash_drift_short@small | 5 | 6.1 |
+| crash_drift_short@small | 1 | 6.1 |
 | deadcat_short@main | 0 | 3.1 |
 | deadcat_short@small | 1 | 2.2 |
-| washout_long@main | 141 | 106.9 |
-| washout_long@small | 115 | 60.9 |
+| washout_long@main | 121 | 106.8 |
+| washout_long@small | 100 | 61.0 |
 | reverse_split_short@main | 0 | 0.2 |
-| reverse_split_short@small | 1 | 1.3 |
+| reverse_split_short@small | 2 | 1.4 |
 | forward_split_long@main | 0 | 0.4 |
 | forward_split_long@small | 0 | 0.2 |
 | lockup_short@main | 2 | 1.1 |
 | lockup_short@small | 3 | 1.2 |
 | extension_short@main | 2 | 3.8 |
-| extension_short@small | 2 | 3.4 |
-| coil_breakout_long@main | 1 | 5.1 |
-| coil_breakout_long@small | 2 | 3.0 |
-| first_new_high_long@main | 5 | 6.2 |
+| extension_short@small | 1 | 3.4 |
+| coil_breakout_long@main | 0 | 5.1 |
+| coil_breakout_long@small | 1 | 3.0 |
+| first_new_high_long@main | 0 | 6.2 |
 | first_new_high_long@small | 0 | 3.9 |
 | new_low_capitulation_long@main | 1 | 14.2 |
-| new_low_capitulation_long@small | 4 | 7.3 |
+| new_low_capitulation_long@small | 1 | 7.3 |
 | tax_loss_rebound_long@main | 0 | 1.5 |
 | tax_loss_rebound_long@small | 0 | 1.3 |
 | same_month_seasonality_long@main | 0 | 2.4 |
 | same_month_seasonality_long@small | 0 | 2.4 |
-| volume_quiet_long@main | 72 | 19.6 |
-| volume_quiet_long@small | 56 | 17.1 |
+| volume_quiet_long@main | 4 | 19.6 |
+| volume_quiet_long@small | 6 | 17.1 |
 | lottery_short@main | 0 | 2.4 |
 | lottery_short@small | 0 | 2.4 |
-| ipo_base_breakout_long@main | 1 | 1.5 |
-| ipo_base_breakout_long@small | 4 | 2.4 |
-| accumulation_breakout_long@main | 7 | 18.6 |
+| ipo_base_breakout_long@main | 0 | 1.5 |
+| ipo_base_breakout_long@small | 1 | 2.4 |
+| accumulation_breakout_long@main | 3 | 18.6 |
 | accumulation_breakout_long@small | 0 | 9.2 |
 | ipo_breakdown_short@main | 0 | 1.2 |
 | ipo_breakdown_short@small | 1 | 2.5 |
-| follow_through_long@main | 20 | 43.3 |
-| follow_through_long@small | 25 | 29.3 |
-| theme_laggard_long@main | 79 | 72.9 |
-| theme_laggard_long@small | 32 | 28.8 |
+| follow_through_long@main | 8 | 43.3 |
+| follow_through_long@small | 16 | 29.2 |
+| theme_laggard_long@main | 18 | 72.9 |
+| theme_laggard_long@small | 8 | 28.8 |
 | si_cover_long@main | 0 | 2.2 |
 | si_cover_long@small | 0 | 1.4 |
 | dtc_short@main | 0 | 4.6 |
@@ -60,8 +60,8 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | russell_climbers_long@small | 0 | 0.6 |
 | spike_raise_short@main | 0 | 0.1 |
 | spike_raise_short@small | 0 | 0.2 |
-| short_ratio_low_long@main | 10 | 10.3 |
-| short_ratio_low_long@small | 10 | 10.3 |
+| short_ratio_low_long@main | 20 | 10.5 |
+| short_ratio_low_long@small | 20 | 10.5 |
 | insider_cluster_long@main | 0 | 1.2 |
 | insider_cluster_long@small | 0 | 1.0 |
 | rsplit_weak_mkt_short@main | 0 | 0.1 |
@@ -80,30 +80,30 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | default_short@small | 0 | 0.1 |
 | new_boss_turnaround_long@main | 0 | 3.2 |
 | new_boss_turnaround_long@small | 0 | 1.5 |
-| earn_second_leg_long@main | 1 | 4.0 |
+| earn_second_leg_long@main | 0 | 4.0 |
 | earn_second_leg_long@small | 0 | 1.6 |
-| bear_rally_fade_short@main | 9 | 0.9 |
-| bear_rally_fade_short@small | 5 | 0.8 |
+| bear_rally_fade_short@main | 4 | 0.9 |
+| bear_rally_fade_short@small | 2 | 0.8 |
 | washout_leaders_bull_long@main | 0 | 0.4 |
 | washout_leaders_bull_long@small | 0 | 0.4 |
 | lev_etf_trend_dip_long@main | 0 | 5.3 |
 | lev_etf_trend_dip_long@small | 0 | 2.4 |
-| leader_pullback_long@main | 8 | 10.3 |
-| leader_pullback_long@small | 6 | 7.3 |
+| leader_pullback_long@main | 5 | 10.3 |
+| leader_pullback_long@small | 3 | 7.3 |
 | lev_etf_panic_long@main | 1 | 0.6 |
 | lev_etf_panic_long@small | 0 | 0.1 |
 | washout_leaders_long@main | 0 | 1.2 |
 | washout_leaders_long@small | 0 | 1.2 |
-| si_breakout_long@main | 5 | 10.9 |
-| si_breakout_long@small | 1 | 4.9 |
+| si_breakout_long@main | 0 | 10.9 |
+| si_breakout_long@small | 1 | 4.8 |
 | turn_of_month_momentum_long@main | 10 | 2.6 |
 | turn_of_month_momentum_long@small | 10 | 2.6 |
-| insider_sell_cluster_short@main | 0 | 2.1 |
+| insider_sell_cluster_short@main | 0 | 2.0 |
 | insider_sell_cluster_short@small | 0 | 0.4 |
-| bear_market_leader_long@main | 8 | 2.6 |
-| bear_market_leader_long@small | 12 | 2.4 |
-| earnings_premium_long@main | 10 | 106.3 |
-| earnings_premium_long@small | 7 | 43.8 |
+| bear_market_leader_long@main | 3 | 2.6 |
+| bear_market_leader_long@small | 7 | 2.4 |
+| earnings_premium_long@main | 9 | 106.2 |
+| earnings_premium_long@small | 7 | 43.7 |
 | friday_results_drift_long@main | 0 | 6.3 |
 | friday_results_drift_long@small | 0 | 3.3 |
 | preannounce_drop_short@main | 0 | 2.7 |
@@ -112,18 +112,18 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | crypto_laggard_long@small | 0 | 0.3 |
 | dividend_stop_short@main | 0 | 2.7 |
 | dividend_stop_short@small | 0 | 1.0 |
-| dividend_month_long@main | 89 | 58.0 |
-| dividend_month_long@small | 33 | 20.7 |
+| dividend_month_long@main | 92 | 57.8 |
+| dividend_month_long@small | 32 | 20.6 |
 | pr_pump_fade_short@main | 0 | 0.6 |
 | pr_pump_fade_short@small | 0 | 0.3 |
 | amihud_illiquid_long@main | 0 | 2.4 |
 | amihud_illiquid_long@small | 0 | 2.4 |
 | price_delay_long@main | 0 | 2.4 |
 | price_delay_long@small | 0 | 2.4 |
-| post_exdiv_rebound_long@main | 0 | 7.8 |
-| post_exdiv_rebound_long@small | 2 | 5.6 |
-| short_into_rally_short@main | 3 | 2.1 |
-| short_into_rally_short@small | 2 | 2.8 |
+| post_exdiv_rebound_long@main | 2 | 7.8 |
+| post_exdiv_rebound_long@small | 4 | 5.6 |
+| short_into_rally_short@main | 1 | 2.1 |
+| short_into_rally_short@small | 1 | 2.8 |
 | daytime_reversal_long@main | 0 | 2.4 |
 | daytime_reversal_long@small | 0 | 2.4 |
 | daytime_reversal_short@main | 0 | 2.4 |
@@ -150,7 +150,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | net_net_long@small | 0 | 1.2 |
 | earnings_yield_long@main | 0 | 2.4 |
 | earnings_yield_long@small | 0 | 2.4 |
-| revenue_surprise_long@main | 1 | 34.9 |
+| revenue_surprise_long@main | 0 | 34.9 |
 | revenue_surprise_long@small | 0 | 7.3 |
 | shareholder_yield_long@main | 0 | 2.4 |
 | shareholder_yield_long@small | 0 | 2.4 |
@@ -162,14 +162,14 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | first_profit_long@small | 0 | 0.6 |
 | zombie_short@main | 0 | 2.4 |
 | zombie_short@small | 0 | 2.4 |
-| early_filer_long@main | 0 | 5.1 |
+| early_filer_long@main | 0 | 5.0 |
 | early_filer_long@small | 0 | 2.2 |
 | inventory_glut_short@main | 0 | 2.4 |
 | inventory_glut_short@small | 0 | 2.4 |
 | debt_paydown_long@main | 0 | 2.4 |
 | debt_paydown_long@small | 0 | 2.4 |
-| industry_relative_dip_long@main | 42 | 48.7 |
-| industry_relative_dip_long@small | 26 | 17.4 |
+| industry_relative_dip_long@main | 38 | 48.8 |
+| industry_relative_dip_long@small | 21 | 17.4 |
 | sp500_addition_short@main | 0 | 0.3 |
 | sp500_addition_short@small | 0 | 0.0 |
 | margin_expansion_long@main | 0 | 2.4 |
@@ -180,15 +180,15 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | cash_rich_low_long@small | 1 | 0.7 |
 | growth_dip_long@main | 0 | 2.4 |
 | growth_dip_long@small | 0 | 2.1 |
-| dividend_capture_long@main | 17 | 60.3 |
-| dividend_capture_long@small | 10 | 20.2 |
+| dividend_capture_long@main | 20 | 60.3 |
+| dividend_capture_long@small | 14 | 20.2 |
 | sp500_candidate_long@main | 0 | 0.8 |
 | sp500_candidate_long@small | 0 | 0.8 |
 | dividend_raise_long@main | 0 | 4.8 |
 | dividend_raise_long@small | 0 | 4.5 |
 | book_to_market_long@main | 0 | 4.8 |
 | book_to_market_long@small | 0 | 4.8 |
-| eps_streak_long@main | 1 | 6.7 |
+| eps_streak_long@main | 0 | 6.7 |
 | eps_streak_long@small | 0 | 2.6 |
 | eps_streak_break_short@main | 0 | 4.9 |
 | eps_streak_break_short@small | 0 | 1.9 |
@@ -196,9 +196,9 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | low_noa_long@small | 0 | 4.8 |
 | margin_trough_long@main | 0 | 4.8 |
 | margin_trough_long@small | 0 | 4.8 |
-| earnings_acceleration_long@main | 1 | 11.7 |
+| earnings_acceleration_long@main | 0 | 11.7 |
 | earnings_acceleration_long@small | 0 | 6.0 |
-| holder_selldown_short@main | 0 | 2.2 |
+| holder_selldown_short@main | 0 | 2.1 |
 | holder_selldown_short@small | 0 | 0.6 |
 | revenue_inflection_long@main | 0 | 2.2 |
 | revenue_inflection_long@small | 0 | 1.1 |
@@ -216,7 +216,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | goodwill_bloat_short@small | 0 | 2.4 |
 | offering_gapdown_short@main | 0 | 1.6 |
 | offering_gapdown_short@small | 0 | 1.2 |
-| gap_hold_follow_long@main | 0 | 4.0 |
+| gap_hold_follow_long@main | 0 | 3.9 |
 | gap_hold_follow_long@small | 0 | 2.6 |
 | trend_factor_long@main | 0 | 2.4 |
 | trend_factor_long@small | 0 | 2.4 |
@@ -239,7 +239,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | insider_sell_silence_long@main | 0 | 8.4 |
 | insider_sell_silence_long@small | 0 | 3.1 |
 | opportunistic_insider_buy_long@main | 0 | 5.1 |
-| opportunistic_insider_buy_long@small | 0 | 2.6 |
+| opportunistic_insider_buy_long@small | 0 | 2.5 |
 | insider_cluster_allyears_long@main | 0 | 1.2 |
 | insider_cluster_allyears_long@small | 0 | 1.0 |
 | insider_crowded_allyears_long@main | 0 | 1.9 |
@@ -248,7 +248,7 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | insider_big_bite_allyears_long@small | 0 | 0.9 |
 | insider_after_offering_allyears_long@main | 0 | 0.3 |
 | insider_after_offering_allyears_long@small | 0 | 0.2 |
-| insider_sell_cluster_allyears_short@main | 0 | 2.1 |
+| insider_sell_cluster_allyears_short@main | 0 | 2.0 |
 | insider_sell_cluster_allyears_short@small | 0 | 0.4 |
 | atypical_firm_short@main | 0 | 2.4 |
 | atypical_firm_short@small | 0 | 2.4 |
@@ -270,23 +270,23 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | erratic_cashflow_short@small | 0 | 2.4 |
 | earnings_season_long@main | 0 | 4.9 |
 | earnings_season_long@small | 0 | 1.4 |
-| follow_through_noholiday_long@main | 12 | 37.3 |
-| follow_through_noholiday_long@small | 9 | 24.8 |
-| gap_hold_noholiday_long@main | 0 | 6.3 |
+| follow_through_noholiday_long@main | 0 | 37.3 |
+| follow_through_noholiday_long@small | 0 | 24.8 |
+| gap_hold_noholiday_long@main | 1 | 6.4 |
 | gap_hold_noholiday_long@small | 0 | 3.9 |
 | gap_hold_follow_noholiday_long@main | 0 | 3.6 |
 | gap_hold_follow_noholiday_long@small | 0 | 2.5 |
 | late_results_short@main | 3 | 2.0 |
-| late_results_short@small | 1 | 2.3 |
+| late_results_short@small | 3 | 2.4 |
 | issuer_tender_long@main | 0 | 0.2 |
 | issuer_tender_long@small | 0 | 0.1 |
 | resale_effective_short@main | 0 | 0.4 |
 | resale_effective_short@small | 0 | 0.6 |
-| low_vol_long@main | 10 | 10.3 |
-| low_vol_long@small | 10 | 10.3 |
+| low_vol_long@main | 20 | 10.5 |
+| low_vol_long@small | 20 | 10.5 |
 | followon_discount_long@main | 0 | 0.0 |
 | followon_discount_long@small | 0 | 0.0 |
-| upsized_ipo_long@main | 1 | 0.2 |
+| upsized_ipo_long@main | 0 | 0.2 |
 | upsized_ipo_long@small | 0 | 0.5 |
 | foreign_ipo_short@main | 0 | 0.1 |
 | foreign_ipo_short@small | 0 | 0.0 |
@@ -298,14 +298,14 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | rights_plan_long@small | 0 | 0.3 |
 | agreement_termination_short@main | 0 | 1.1 |
 | agreement_termination_short@small | 0 | 0.5 |
-| pre_holiday_long@main | 10 | 2.0 |
-| pre_holiday_long@small | 10 | 2.0 |
+| pre_holiday_long@main | 20 | 2.2 |
+| pre_holiday_long@small | 20 | 2.2 |
 | ipo_followon_short@main | 0 | 0.3 |
 | ipo_followon_short@small | 0 | 0.2 |
 | shelf_takedown_absorbed_long@main | 0 | 8.8 |
 | shelf_takedown_absorbed_long@small | 0 | 2.4 |
-| overnight_momentum_long@main | 10 | 10.3 |
-| overnight_momentum_long@small | 10 | 10.3 |
+| overnight_momentum_long@main | 20 | 10.5 |
+| overnight_momentum_long@small | 20 | 10.5 |
 | residual_momentum_long@main | 0 | 2.4 |
 | residual_momentum_long@small | 0 | 2.4 |
 | smooth_momentum_long@main | 0 | 2.4 |
@@ -318,10 +318,10 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | dividend_initiation_long@small | 0 | 0.2 |
 | breadth_thrust_long@main | 0 | 0.0 |
 | breadth_thrust_long@small | 0 | 0.0 |
-| up_streak_long@main | 4 | 16.9 |
+| up_streak_long@main | 6 | 17.0 |
 | up_streak_long@small | 5 | 8.9 |
 | crash_reclaim_long@main | 0 | 1.4 |
-| crash_reclaim_long@small | 1 | 0.6 |
+| crash_reclaim_long@small | 2 | 0.6 |
 | quiet_period_long@main | 0 | 0.8 |
 | quiet_period_long@small | 0 | 1.2 |
 | s8_young_short@main | 0 | 0.0 |
@@ -340,16 +340,16 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | close_spike_nonews_short@small | 2 | 0.6 |
 | low_turnover_momentum_long@main | 0 | 2.4 |
 | low_turnover_momentum_long@small | 0 | 2.4 |
-| intraday_reversal_long@main | 10 | 10.3 |
-| intraday_reversal_long@small | 10 | 10.3 |
+| intraday_reversal_long@main | 20 | 10.5 |
+| intraday_reversal_long@small | 20 | 10.5 |
 | low_skew_long@main | 0 | 2.4 |
 | low_skew_long@small | 0 | 2.4 |
-| close_location_long@main | 10 | 10.3 |
-| close_location_long@small | 10 | 10.3 |
-| high52_proximity_long@main | 10 | 10.3 |
-| high52_proximity_long@small | 10 | 10.3 |
-| newsless_reversal_long@main | 10 | 10.3 |
-| newsless_reversal_long@small | 10 | 10.3 |
+| close_location_long@main | 20 | 10.5 |
+| close_location_long@small | 20 | 10.5 |
+| high52_proximity_long@main | 20 | 10.5 |
+| high52_proximity_long@small | 20 | 10.5 |
+| newsless_reversal_long@main | 20 | 10.5 |
+| newsless_reversal_long@small | 20 | 10.5 |
 | borrow_squeeze_long@main | 0 | 0.8 |
 | borrow_squeeze_long@small | 0 | 2.1 |
 | ipo_first_results_long@main | 0 | 0.2 |
@@ -378,8 +378,8 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 | activist_13d_long@small | 0 | 1.5 |
 | impairment_short@main | 0 | 0.5 |
 | impairment_short@small | 0 | 0.1 |
-| short_capitulation_long@main | 5 | 29.9 |
-| short_capitulation_long@small | 11 | 33.4 |
+| short_capitulation_long@main | 5 | 29.8 |
+| short_capitulation_long@small | 9 | 33.3 |
 | auditor_change_short@main | 0 | 1.0 |
 | auditor_change_short@small | 0 | 0.6 |
 | restructure_turnaround_long@main | 0 | 0.5 |
@@ -400,14 +400,14 @@ Signals the market is producing now (last 5 sessions vs a usual 5 sessions):
 ## Paper trading (branch paper-log)
 - reclaim: 0 trades, 0 closed, net $0
 - squeeze: 0 trades, 0 closed, net $0
-- Nightly reviewer (2026-12-25): go-live gate too early to judge (4 of 8 weeks); 0 proposals.
-  - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 4 week(s). Too early to judge (4 of 8 weeks).
+- Nightly reviewer (2026-12-28): go-live gate too early to judge (5 of 8 weeks); 0 proposals.
+  - GO-LIVE GATE (2-5% a week after fees): +0.00% a week on average over 5 week(s). Too early to judge (5 of 8 weeks).
   - Paper trades so far: strategy 0 ($+0.00), random benchmark 0 ($+0.00). No matched pairs yet (30 needed to judge).
   - Signal ledger: 0 reclaim signal(s) recorded today, 18 in all.
   - Live vs history: too few (1 live shadow signals of the current rule; judging needs 20).
   - No rule change proposed (best challenger failed: beats current rule by enough, probably not luck, re-tuning has helped before).
   - RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
-- Crawler news, 2026-12-23, 2026-12-24, 2026-12-25: news 1145, legal 285, mover 10% 189, other news 182, sec-8k 159, insider sell 123, sec-6k 108, mover 25% 92, volatility pause 68, offering 51, 8-K 1.01 43, 8-K 7.01 43
+- Crawler news, 2026-12-26, 2026-12-27, 2026-12-28: news 251, legal 200, mover 10% 94, sec-6k 79, other news 70, sec-8k 57, mover 25% 49, volatility pause 46, insider sell 29, 8-K 8.01 22, 8-K 1.01 20, offering 19
 
 ## Past research to read before choosing ideas
 - Vault: /mnt/project-files/obsidian-vault-seed (28 notes)
