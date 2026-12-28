@@ -1,0 +1,21 @@
+-- 20:47:09 paper (exit 0, 2 lines)
+{"time": "15:47:09", "kind": "scan", "stocks": 491, "live_70_plus": 11, "evening_70_plus": 14, "dropped_waiting": 0, "reclaimed": 0, "opportunities": 0}
+{"time": "15:47:09", "kind": "pass", "bar": 24, "open": 0, "rules_version": "47fbb31/65f6b3d5"}
+-- 20:47:13 shorts (exit 0, 2 lines)
+{"time": "15:47:13", "kind": "exit", "sleeve": "fade_book", "symbol": "MEI", "entry_date": "2026-12-14", "entry_time": "09:33:56", "entry_price": 5.58, "qty": 26, "stop_price": 11.16, "exit_date": "2026-12-28", "exit_time": "15:47:12", "exit_price": 7.83, "exit_reason": "day 10 exit", "days_held": 15, "gross_usd": -58.5, "fees_usd": 0.87, "borrow_usd": 0.02, "net_usd": -59.4, "run_pct": null, "matched_to": null, "part": "deadcat_short", "signal_date": "2026-12-11", "borrow_rate_pct_year": 0.4091, "rules_version": "47fbb31/65f6b3d5"}
+{"time": "15:47:13", "kind": "pass", "open": 0, "rules_version": "47fbb31/65f6b3d5"}
+-- 20:47:22 intraday (exit 0, 1 lines)
+intraday patterns: {'did': ["2026-12-28: windows ['1530'], 85 rows, 179 revisits, 0 ideas"], 'requests': 43}
+-- 20:47:22 situation (exit 0, 1 lines)
+Situations 2026-12-28: 120 stocks, 4 new or changed. Market <20|up|cold. halt_reopen 8, offering 3, reverse_split 1, earnings 1, news_gap_up 3, news_gap_down 2, no_news_gap_up 6, no_news_gap_down 3, news_mover_up 5, news_mover_down 1, no_news_mover_up 30, no_news_mover_down 12, news_no_move 5, quiet 40
+-- 20:47:22 risk (exit 0, 4 lines)
+forward_account: 5 positions, long 26.63%, short 0%. name NOV 10.01% (cap 10%)
+forward_all: 30 positions, long 140.0%, short 10.0%. gross 150.0% (cap 100%); long 140.0% (cap 80%); sector Health Care 35.0% (cap 30%)
+alpaca_paper: 0 positions, long 0%, short 0%. inside every cap
+ibkr_paper: 0 positions, long 0%, short 0%. inside every cap
+-- 20:47:23 overseer (exit 0, 2 lines)
+overseer: warn
+  warn: fade_book has lost 2.4% today ($59); it should be opening no new trades
+-- 20:47:25 dashboard-build (exit 0, 2 lines)
+wrote paper-log/dashboard/data.json
+dashboard: published
