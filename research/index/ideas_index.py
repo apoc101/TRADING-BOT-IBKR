@@ -29,6 +29,8 @@ AUTOLAB_LEDGERS = [PF / "autolab" / "ledger", ROOT / "research" / "autolab" / "l
 AUTOLAB_REPORTS = [PF / "autolab" / "reports", ROOT / "research" / "autolab" / "reports"]
 NEWS_LEDGERS = [PF / "backtesting-data" / "2026-12-04 news history" / "ledger", ROOT / "research" / "newsevents" / "ledger"]
 MOVERS = [PF / "movers-research", ROOT / "research" / "movers" / "ledger"]
+# Ledgers other threads keep with the same gates (the research loop's list of them)
+EXTERNAL = [PF / "autolab" / "ledger" / "external.json", ROOT / "research" / "autolab" / "ledger" / "external.json"]
 
 # Rough themes, so the same underlying effect tested under different names shows up together.
 THEMES = [
@@ -72,9 +74,33 @@ def themes_of(family: str, side: int | None) -> list[str]:
     return out or ["other"]
 
 
+def _external() -> tuple[list[tuple[str, list[Path]]], list[dict]]:
+    """Other threads' ledgers from external.json: (gated ledgers with an ideas.jsonl, summary rows for the search)."""
+    cfg = None
+    for f in EXTERNAL:
+        try:
+            cfg = json.loads(f.read_text())
+            break
+        except (OSError, ValueError):
+            continue
+    gated, summaries = [], []
+    known = {str(p).rstrip("/") for p in NEWS_LEDGERS + MOVERS}
+    for led in (cfg or {}).get("ledgers", []):
+        d = Path(led.get("path", ""))
+        if not led.get("path") or str(d).rstrip("/") in known:
+            continue
+        name = re.sub(r"\s*\(thread:.*\)\s*$", "", led.get("name", d.name)).strip().lower()
+        if led.get("format") == "summary":
+            summaries += [dict(r, source=name) for r in _read_jsonl([d], "trials.jsonl")]
+        else:
+            gated.append((name, [d]))
+    return gated, summaries
+
+
 def collect() -> dict:
     ideas = []
-    for src, paths in (("autolab", AUTOLAB_LEDGERS), ("news/filing study", NEWS_LEDGERS)):
+    ext_gated, ext_summaries = _external()
+    for src, paths in [("autolab", AUTOLAB_LEDGERS), ("news/filing study", NEWS_LEDGERS)] + ext_gated:
         for r in _read_jsonl(paths, "ideas.jsonl"):
             acct = r.get("account") or {}
             ideas.append({
@@ -90,7 +116,8 @@ def collect() -> dict:
     movers = _read_jsonl(MOVERS, "trials.jsonl")
     backlog = _read_jsonl(AUTOLAB_LEDGERS, "idea_backlog.jsonl")
     forward = _read_json(AUTOLAB_REPORTS, "forward.json") or []
-    return {"ideas": ideas, "historic": historic, "movers": movers, "backlog": backlog, "forward": forward}
+    return {"ideas": ideas, "historic": historic, "movers": movers, "backlog": backlog, "forward": forward,
+            "other_studies": ext_summaries}
 
 
 def near_misses(ideas: list[dict]) -> list[dict]:
@@ -114,7 +141,8 @@ def render(data: dict) -> str:
            "",
            "Built by `research/index/ideas_index.py` (read-only summary of the ledgers; it changes nothing).",
            f"Gated ideas: {len(families)} families / {len(ideas)} family-tier tests "
-           f"(autolab + news/filing study); older studies {n_hist} ideas; movers lab {n_mov} ideas. "
+           f"(autolab, news/filing study and other threads' gated ledgers); older studies {n_hist} ideas; "
+           f"movers lab {n_mov} ideas; other studies {sum(t.get('ideas', 0) for t in data.get('other_studies', []))} ideas. "
            f"Passes: {sum(i['verdict'] == 'PASS' for i in ideas)}.",
            "",
            "## Near misses anywhere (cleared +0.5%/trade, failed only on evidence)",
@@ -169,6 +197,8 @@ def search(data: dict, words: list[str]) -> list[str]:
     pool += [f"[backlog] {b.get('id')} {b.get('status')}: {b.get('idea')} ({b.get('source')})" for b in data["backlog"]]
     pool += [f"[older study] {s['date']} {s['study']}: {s.get('result')}" for s in data["historic"]]
     pool += [f"[movers lab] {t.get('date', '')} {t.get('idea')}: {t.get('verdict')}" for t in data["movers"]]
+    pool += [f"[{t.get('source')}] {t.get('date', '')} {t.get('study', '')}: {t.get('idea', '')} {t.get('verdict', '')}"
+             for t in data.get("other_studies", [])]
     for line in pool:
         low = line.lower().replace("_", " ")
         if all(w in low for w in words):

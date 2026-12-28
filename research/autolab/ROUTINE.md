@@ -276,3 +276,5 @@ GitHub, which needs James's pick each time.
 `.json` with `research/index/ideas_index.py`, just before publishing. The index had last been built on 11 Dec, so other
 threads searching it before proposing an idea were missing everything tested since. It is a read-only summary of the
 ledgers. After a hand-run test outside the nightly, refresh it with `python3 -I research/index/ideas_index.py`.
+The index also reads the other threads' ledgers named in `ledger/external.json` (added 28 Dec), so add a new outside
+ledger there and it appears in the index and its search as well as in the trial count.
