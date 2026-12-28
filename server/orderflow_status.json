@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T12:35:33.221583+00:00",
+ "time": "2026-12-28T12:45:35.817324+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -9,7 +9,7 @@
  "hot": [
   "SPPL",
   "COOT",
-  "RFL"
+  "EHGO"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -37,7 +37,7 @@
  "hot_slots": {
   "SPPL": "catalyst",
   "COOT": "flex",
-  "RFL": "nonews"
+  "EHGO": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -46,7 +46,7 @@
  "depth_slots": 3,
  "line_refused": [],
  "line_cap": 50,
- "l1_rows_per_min": 1126.9,
+ "l1_rows_per_min": 985.9,
  "watching": {
   "AFRI": [
    "news merger-acquisition #63704",
@@ -287,11 +287,23 @@
    "on": true,
    "slot": "nonews",
    "score": 37.59
+  },
+  {
+   "t": "2026-12-28T12:41:37+00:00",
+   "symbol": "RFL",
+   "on": false
+  },
+  {
+   "t": "2026-12-28T12:41:37+00:00",
+   "symbol": "EHGO",
+   "on": true,
+   "slot": "nonews",
+   "score": 15.04
   }
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 214,
+  "minutes": 224,
   "missing": 0,
   "gaps": []
  },
@@ -304,17 +316,17 @@
    "NASDAQ",
    "IEX"
   ],
-  "RFL": [
+  "EHGO": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 173645,
-  "trades": 270506,
-  "quotes": 202161,
-  "depth": 559992,
-  "events": 461
+  "l1": 184218,
+  "trades": 295636,
+  "quotes": 211005,
+  "depth": 586947,
+  "events": 474
  },
  "errors": [
   {
@@ -370,6 +382,12 @@
    "code": 2152,
    "symbol": "RFL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798461699,
+   "code": 2152,
+   "symbol": "EHGO",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
