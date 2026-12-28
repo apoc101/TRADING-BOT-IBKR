@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T17:10:56.320145+00:00",
+ "time": "2026-12-28T17:21:29.682678+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -48,7 +48,7 @@
   "MSC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 4535.9,
+ "l1_rows_per_min": 4105.7,
  "watching": {
   "AMD": [
    "news news #63769",
@@ -72,12 +72,12 @@
   "BDAI": [
    "news mover 10% #64368",
    "crawler watchlist #31",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "BODI": [
    "news product-launch #63944",
    "crawler watchlist #11",
-   "scanner HOT_BY_VOLUME #9"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "CBRS": [
    "news legal #63413",
@@ -90,7 +90,7 @@
   "COOT": [
    "gap +44% pm $34.1m",
    "news mover 50% #64273",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "CRML": [
    "gap +16% pm $13.8m",
@@ -104,13 +104,13 @@
   "DPU": [
    "news volatility pause #64435",
    "crawler watchlist #34",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "EHGO": [
    "gap +25% pm $16.9m",
    "news mover 25% #64279",
-   "crawler watchlist #5",
-   "scanner TOP_PERC_GAIN #19"
+   "crawler watchlist #6",
+   "scanner TOP_PERC_GAIN #14"
   ],
   "FEDU": [
    "gap +20% pm $0.0m",
@@ -122,7 +122,7 @@
   ],
   "GVAI": [
    "news mover 10% #64295",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "HTCO": [
    "news sec-6k #64209",
@@ -130,7 +130,7 @@
   ],
   "IDT": [
    "news 13D stake #63599",
-   "crawler watchlist #46"
+   "crawler watchlist #47"
   ],
   "INTC": [
    "news legal #63349",
@@ -174,7 +174,7 @@
   "NFE": [
    "news 8-K 8.01 #64457",
    "crawler watchlist #28",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "NFLX": [
    "news news #63263",
@@ -186,7 +186,7 @@
   ],
   "NUCL": [
    "news merger-acquisition #63765",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "NVDA": [
    "news legal #63353",
@@ -206,16 +206,16 @@
   "RPGL": [
    "news mover 10% #64532",
    "crawler watchlist #27",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "SDOT": [
    "news mover 10% #64483",
-   "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #20"
+   "crawler watchlist #8"
   ],
   "SMX": [
    "gap +273% pm $0.1m",
-   "news other halt #63402"
+   "news other halt #63402",
+   "scanner TOP_PERC_LOSE #14"
   ],
   "SNDK": [
    "news news #63976",
@@ -229,22 +229,22 @@
    "gap +38% pm $61.7m",
    "news other news #63617",
    "crawler watchlist #2",
-   "scanner HOT_BY_VOLUME #2"
+   "scanner HOT_BY_VOLUME #1"
   ],
   "SPY": [
    "core"
   ],
   "SSAC": [
    "news 8-K 1.01 #63990",
-   "crawler watchlist #44"
+   "crawler watchlist #45"
   ],
   "TII": [
    "news mover 10% #64385",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "TNXP": [
    "news 8-K 8.01 #63724",
-   "crawler watchlist #42"
+   "crawler watchlist #43"
   ],
   "TONT": [
    "news 8-K 1.01 #63603",
@@ -264,8 +264,8 @@
   ],
   "VEEE": [
    "news mover 10% #64358",
-   "crawler watchlist #6",
-   "scanner TOP_PERC_GAIN #8"
+   "crawler watchlist #5",
+   "scanner TOP_PERC_GAIN #7"
   ],
   "WW": [
    "news fda #63961",
@@ -274,7 +274,7 @@
   "XCUR": [
    "news mover 10% #64381",
    "crawler watchlist #10",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "XRX": [
    "gap +11% pm $3.4m",
@@ -438,7 +438,7 @@
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 489,
+  "minutes": 500,
   "missing": 0,
   "gaps": []
  },
@@ -457,19 +457,13 @@
   ]
  },
  "rows": {
-  "l1": 1291933,
-  "trades": 752107,
-  "quotes": 498174,
-  "depth": 1759447,
-  "events": 1284
+  "l1": 1337749,
+  "trades": 755949,
+  "quotes": 500250,
+  "depth": 1777577,
+  "events": 1298
  },
  "errors": [
-  {
-   "t": 1798469512,
-   "code": 2152,
-   "symbol": "COOT",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798470414,
    "code": 2152,
@@ -520,6 +514,12 @@
   },
   {
    "t": 1798477289,
+   "code": 101,
+   "symbol": "MSC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798478189,
    "code": 101,
    "symbol": "MSC",
    "msg": "Max number of tickers has been reached"
