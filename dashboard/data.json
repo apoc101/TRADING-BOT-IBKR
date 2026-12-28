@@ -1,24 +1,33 @@
 {
  "version": 1,
- "generated_at": "2026-12-28T14:17:11.249903+00:00",
+ "generated_at": "2026-12-28T14:32:10.820820+00:00",
  "log_day": "2026-12-28",
  "market": {
-  "is_open": false,
-  "next_open": "2026-12-28T09:30:00-05:00",
+  "is_open": true,
+  "next_open": "2026-12-29T09:30:00-05:00",
   "next_close": "2026-12-28T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-24T12:47:08-05:00",
-  "last_bar": 12,
+  "last_pass_at": "2026-12-28T09:32:06-05:00",
+  "last_bar": -1,
   "last_error": null,
   "runs": [
+   {
+    "id": 52315923616,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-28T14:31:34Z",
+    "updated_at": "2026-12-28T14:31:45Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52315923616"
+   },
    {
     "id": 52313227095,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-28T14:16:34Z",
-    "updated_at": "2026-12-28T14:16:43Z",
+    "updated_at": "2026-12-28T14:17:19Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52313227095"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-25T17:46:35Z",
     "updated_at": "2026-12-25T17:47:15Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51824173652"
-   },
-   {
-    "id": 51822345428,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-25T17:31:34Z",
-    "updated_at": "2026-12-25T17:32:21Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/51822345428"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -1042,7 +1042,13 @@
     "kind": "premarket"
    }
   ],
-  "passes": []
+  "passes": [
+   {
+    "at": "2026-12-28T09:32:06-05:00",
+    "bar": -1,
+    "open": 0
+   }
+  ]
  },
  "safety_events": [
   {
@@ -1295,7 +1301,7 @@
   },
   {
    "date": "2026-12-28",
-   "passes": 0,
+   "passes": 1,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -14509,11 +14515,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-26T00:16:12+00:00",
-  "mode": "end of day",
+  "checked_at": "2026-12-28T14:32:09+00:00",
+  "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 0,
+  "passes_today": 1,
   "open_trades": 1,
   "halt": {
    "halted": false
@@ -16754,8 +16760,8 @@
     "open_pct": 0.67,
     "sessions_held": 38,
     "sessions_left": 2,
-    "now": 12.02,
-    "now_pct": 0.75
+    "now": 11.975,
+    "now_pct": 0.38
    },
    {
     "symbol": "RETO",
@@ -16777,10 +16783,11 @@
     "open_pct": 94.69,
     "sessions_held": 3,
     "sessions_left": 2,
-    "now": 0.3012,
-    "now_pct": 94.83,
-    "n": 25,
-    "nl": "mover 10%, mover 25%, volatility pause, mover 50%, mover 100%, offering",
+    "now": 0.1227,
+    "now_pct": 97.9,
+    "flag": "large move since the last close; check for a split before trusting the live result",
+    "n": 24,
+    "nl": "mover 25%, volatility pause, mover 50%, mover 100%, mover 10%, offering",
     "nw": "offering"
    },
    {
@@ -16803,8 +16810,8 @@
     "open_pct": 13.11,
     "sessions_held": 18,
     "sessions_left": 2,
-    "now": 22.58,
-    "now_pct": 12.96,
+    "now": 22.62,
+    "now_pct": 13.16,
     "n": 1,
     "nl": "news"
    },
@@ -16828,8 +16835,8 @@
     "open_pct": -1.8,
     "sessions_held": 36,
     "sessions_left": 4,
-    "now": 151.795,
-    "now_pct": -1.85
+    "now": 151.55,
+    "now_pct": -2.0
    },
    {
     "symbol": "DEO",
@@ -16877,11 +16884,11 @@
     "sessions_held": 12,
     "sessions_left": 8,
     "acct_pct": -6.02,
-    "now": 66.43,
-    "now_pct": -6.11,
-    "acct_now_pct": -6.11,
-    "pnl_gbp": -3.06,
-    "pnl10_gbp": -3.06,
+    "now": 65.47,
+    "now_pct": -7.46,
+    "acct_now_pct": -7.46,
+    "pnl_gbp": -3.73,
+    "pnl10_gbp": -3.73,
     "n": 3,
     "nl": "sec-6k, other news, news"
    },
@@ -16906,11 +16913,11 @@
     "sessions_held": 12,
     "sessions_left": 8,
     "acct_pct": -15.24,
-    "now": 12.665,
-    "now_pct": -15.34,
-    "acct_now_pct": -15.34,
-    "pnl_gbp": -7.67,
-    "pnl10_gbp": -7.67
+    "now": 12.66,
+    "now_pct": -15.37,
+    "acct_now_pct": -15.37,
+    "pnl_gbp": -7.68,
+    "pnl10_gbp": -7.68
    },
    {
     "symbol": "ABVX",
@@ -16932,8 +16939,8 @@
     "open_pct": -2.98,
     "sessions_held": 1,
     "sessions_left": 9,
-    "now": 79.5,
-    "now_pct": -2.87,
+    "now": 79.81,
+    "now_pct": -2.49,
     "n": 1,
     "nl": "fda"
    },
@@ -16957,8 +16964,8 @@
     "open_pct": 1.13,
     "sessions_held": 1,
     "sessions_left": 9,
-    "now": 209.43,
-    "now_pct": 1.19,
+    "now": 208.01,
+    "now_pct": 0.51,
     "n": 3,
     "nl": "news"
    },
@@ -16982,8 +16989,8 @@
     "open_pct": 1.68,
     "sessions_held": 1,
     "sessions_left": 9,
-    "now": 82.75,
-    "now_pct": 1.73,
+    "now": 81.66,
+    "now_pct": 0.39,
     "n": 3,
     "nl": "news, legal, other news"
    },
@@ -17060,9 +17067,9 @@
     "open_pct": -1.54,
     "sessions_held": 10,
     "sessions_left": 10,
-    "now": 14.37,
-    "now_pct": -1.51,
-    "pnl10_gbp": -2.59
+    "now": 14.23,
+    "now_pct": -2.47,
+    "pnl10_gbp": -4.24
    },
    {
     "symbol": "MATW",
@@ -17108,8 +17115,8 @@
     "open_pct": 2.52,
     "sessions_held": 9,
     "sessions_left": 11,
-    "now": 64.97,
-    "now_pct": 2.51,
+    "now": 64.85,
+    "now_pct": 2.32,
     "n": 16,
     "nl": "news, other news, sec-8k, 8-K 7.01"
    },
@@ -17210,8 +17217,8 @@
     "open_pct": -8.29,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 13.18,
-    "now_pct": -8.15
+    "now": 13.16,
+    "now_pct": -8.29
    },
    {
     "symbol": "NOV",
@@ -17287,8 +17294,8 @@
     "open_pct": 1.03,
     "sessions_held": 21,
     "sessions_left": 19,
-    "now": 54.195,
-    "now_pct": 1.04,
+    "now": 53.96,
+    "now_pct": 0.61,
     "n": 4,
     "nl": "news, other news, trial completed"
    },
@@ -17312,10 +17319,10 @@
     "open_pct": 33.1,
     "sessions_held": 18,
     "sessions_left": 22,
-    "now": 17.01,
-    "now_pct": 33.1,
-    "n": 2,
-    "nl": "mover 25%, news"
+    "now": 17.015,
+    "now_pct": 33.14,
+    "n": 1,
+    "nl": "news"
    },
    {
     "symbol": "YEXT",
@@ -17385,8 +17392,8 @@
     "open_pct": -4.92,
     "sessions_held": 4,
     "sessions_left": 36,
-    "now": 34.54,
-    "now_pct": -5.11,
+    "now": 34.51,
+    "now_pct": -5.19,
     "n": 3,
     "nl": "other news, sec-6k, 13D stake"
    },
@@ -17410,8 +17417,8 @@
     "open_pct": 2.15,
     "sessions_held": 4,
     "sessions_left": 36,
-    "now": 133.06,
-    "now_pct": 2.02,
+    "now": 132.935,
+    "now_pct": 1.92,
     "n": 2,
     "nl": "news"
    }
@@ -18155,8 +18162,8 @@
     "close": 17.86,
     "stage": "near",
     "rank": null,
-    "now": 17.85,
-    "move_pct": -0.06,
+    "now": 17.305,
+    "move_pct": -3.11,
     "n": 4,
     "nl": "insider sell, news, 13D stake, mover 10%"
    }
@@ -18191,20 +18198,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2018.37,
-   "since_start_gbp": 18.37,
-   "today_gbp": 0.09,
+   "value_gbp": 2017.68,
+   "since_start_gbp": 17.68,
+   "today_gbp": -0.6,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-28T09:17:10.783974-05:00"
+   "at": "2026-12-28T09:32:10.173238-05:00"
   },
   "account10_live": {
-   "value_gbp": 1914.31,
-   "since_start_gbp": -85.69,
-   "today_gbp": 0.52,
+   "value_gbp": 1911.97,
+   "since_start_gbp": -88.03,
+   "today_gbp": -1.82,
    "positions": 9,
    "priced": 9,
-   "at": "2026-12-28T09:17:10.783974-05:00"
+   "at": "2026-12-28T09:32:10.173238-05:00"
   },
   "news_feeds": [
    {
@@ -24634,7 +24641,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-28T14:17:04.266856+00:00",
+  "fetched_at": "2026-12-28T14:32:04.501971+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -24648,22 +24655,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -24841,7 +24848,7 @@
   },
   "watchlist": {
    "date": "2026-12-28",
-   "count": 30,
+   "count": 32,
    "items": [
     {
      "s": "WW",
@@ -24959,21 +24966,6 @@
      ]
     },
     {
-     "s": "NUCL",
-     "score": 4,
-     "shares": 29683966,
-     "bucket": "20-50M",
-     "move": null,
-     "flags": [],
-     "catalysts": [
-      {
-       "label": "merger-acquisition",
-       "title": "Eagle Nuclear Energy Enters into Definitive Agreement to Acquire Noble Plains Uranium",
-       "url": "https://www.stocktitan.net/news/NUCL/eagle-nuclear-energy-enters-into-definitive-agreement-to-acquire-bdoknqnjccbw.html"
-      }
-     ]
-    },
-    {
      "s": "PBM",
      "score": 4,
      "shares": 2293277,
@@ -25073,6 +25065,24 @@
      ]
     },
     {
+     "s": "MEDS",
+     "score": 3,
+     "shares": 5724857,
+     "bucket": "under 10M",
+     "move": null,
+     "flags": [
+      "unregistered share sale (30d)",
+      "offering"
+     ],
+     "catalysts": [
+      {
+       "label": "8-K 1.01",
+       "title": "MEDS 8-K Item 1.01: Entry into a Material Definitive Agreement",
+       "url": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058358/0001493152-26-058358-index.htm"
+      }
+     ]
+    },
+    {
      "s": "LABT",
      "score": 3,
      "shares": 8950088,
@@ -25110,6 +25120,23 @@
        "label": "8-K 5.02",
        "title": "NMAD 8-K Item 5.02: Departure or Appointment of Directors or Officers",
        "url": "https://www.sec.gov/Archives/edgar/data/1335105/000149315226058352/0001493152-26-058352-index.htm"
+      }
+     ]
+    },
+    {
+     "s": "NUCL",
+     "score": 2.5,
+     "shares": 29683966,
+     "bucket": "20-50M",
+     "move": null,
+     "flags": [
+      "unregistered share sale"
+     ],
+     "catalysts": [
+      {
+       "label": "merger-acquisition",
+       "title": "Eagle Nuclear Energy Enters into Definitive Agreement to Acquire Noble Plains Uranium",
+       "url": "https://www.stocktitan.net/news/NUCL/eagle-nuclear-energy-enters-into-definitive-agreement-to-acquire-bdoknqnjccbw.html"
       }
      ]
     },
@@ -25242,24 +25269,6 @@
        "label": "8-K 8.01",
        "title": "KAPA 8-K Item 8.01: Other Events",
        "url": "https://www.sec.gov/Archives/edgar/data/1962011/000149315226058334/0001493152-26-058334-index.htm"
-      }
-     ]
-    },
-    {
-     "s": "SPEG",
-     "score": 2,
-     "shares": 15333333,
-     "bucket": "10-20M",
-     "move": null,
-     "flags": [
-      "unregistered share sale (30d)",
-      "unregistered share sale"
-     ],
-     "catalysts": [
-      {
-       "label": "8-K 1.01",
-       "title": "SPEG 8-K Item 1.01: Entry into a Material Definitive Agreement",
-       "url": "https://www.sec.gov/Archives/edgar/data/2028735/000121390026132810/0001213900-26-132810-index.htm"
       }
      ]
     }
@@ -25861,6 +25870,451 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-28T14:30:26.344Z",
+    "s": "GSHD",
+    "label": "legal",
+    "title": "Kaplan Fox is Investigating Goosehead Insurance, Inc. (GSHD) on Behalf of Investors for Potential Securities Law Violations",
+    "url": "https://www.newsfilecorp.com/release/330375/Kaplan-Fox-is-Investigating-Goosehead-Insurance-Inc.-GSHD-on-Behalf-of-Investors-for-Potential-Securities-Law-Violations",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1453310833,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:30:26.344Z",
+    "s": "DOX",
+    "label": "legal",
+    "title": "Kaplan Fox is Investigating Amdocs Limited (DOX) on Behalf of Investors for Potential Securities Law Violations",
+    "url": "https://www.newsfilecorp.com/release/330376/Kaplan-Fox-is-Investigating-Amdocs-Limited-DOX-on-Behalf-of-Investors-for-Potential-Securities-Law-Violations",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 4794084950,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:28:26.399Z",
+    "s": "PSHG",
+    "label": "other news",
+    "title": "Performance Shipping Inc. Issues 2025 ESG Report",
+    "url": "https://www.stocktitan.net/news/PSHG/performance-shipping-inc-issues-2025-esg-klhuyf1d8lez.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 26422912,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:26:26.271Z",
+    "s": "AMD",
+    "label": "legal",
+    "title": "Kaplan Fox Encourages Advanced Micro Devices, Inc. (AMD) Investors Who Suffered Losses to Contact the Firm About the Securities Investigation",
+    "url": "https://www.newsfilecorp.com/release/330374/Kaplan-Fox-Encourages-Advanced-Micro-Devices-Inc.-AMD-Investors-Who-Suffered-Losses-to-Contact-the-Firm-About-the-Securities-Investigation",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 799739345333,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-28T14:26:26.271Z",
+    "s": "KSCP",
+    "label": "other news",
+    "title": "Knightscope Caps Record Revenue Year, Targets EBITDA Breakeven in 2028",
+    "url": "https://www.stocktitan.net/news/KSCP/knightscope-caps-record-revenue-year-targets-ebitda-breakeven-in-c3ycxocjqbzr.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 13240688,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:26:26.271Z",
+    "s": "LITS",
+    "label": "listing notice",
+    "title": "LITS 8-K Item 3.01: Notice of Delisting or Failure to Satisfy a Listing Rule",
+    "url": "https://www.sec.gov/Archives/edgar/data/1262104/000092963826004789/0000929638-26-004789-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [
+     "listing notice"
+    ],
+    "lc": false,
+    "cap": 23465289,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:26:26.271Z",
+    "s": "MEDS",
+    "label": "offering",
+    "title": "MEDS filed 424B5",
+    "url": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058360/0001493152-26-058360-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [
+     "offering"
+    ],
+    "lc": false,
+    "cap": 3004977,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:26:26.271Z",
+    "s": "LITS",
+    "label": "sec-8k",
+    "title": "LITS filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1262104/000092963826004789/0000929638-26-004789-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 23465289,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:24:26.385Z",
+    "s": "NUCL",
+    "label": "8-K 7.01",
+    "title": "NUCL 8-K Item 7.01: Regulation FD Disclosure",
+    "url": "https://www.sec.gov/Archives/edgar/data/2089283/000110465926140824/0001104659-26-140824-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 105081240,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:24:26.385Z",
+    "s": "NUCL",
+    "label": "unregistered share sale",
+    "title": "NUCL 8-K Item 3.02: Unregistered Sales of Equity Securities",
+    "url": "https://www.sec.gov/Archives/edgar/data/2089283/000110465926140824/0001104659-26-140824-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [
+     "unregistered share sale"
+    ],
+    "lc": false,
+    "cap": 105081240,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:24:26.385Z",
+    "s": "NUCL",
+    "label": "8-K 1.01",
+    "title": "NUCL 8-K Item 1.01: Entry into a Material Definitive Agreement",
+    "url": "https://www.sec.gov/Archives/edgar/data/2089283/000110465926140824/0001104659-26-140824-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 105081240,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:24:26.385Z",
+    "s": "NUCL",
+    "label": "sec-8k",
+    "title": "NUCL filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2089283/000110465926140824/0001104659-26-140824-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 105081240,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:22:26.264Z",
+    "s": "QTEX",
+    "label": "guidance",
+    "title": "QTREX Provides 2027 Financial Outlook and Preliminary 2026 Revenue Estimate",
+    "url": "https://www.stocktitan.net/news/QTEX/qtrex-provides-2027-financial-outlook-and-preliminary-2026-revenue-kluqwtw1bm1z.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 27253124,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:22:26.264Z",
+    "s": "NFE",
+    "label": "other news",
+    "title": "New Fortress Energy's FLNG 1 Is Back Online and Producing LNG Offshore Altamira",
+    "url": "https://www.stocktitan.net/news/NFE/new-fortress-energy-s-flng-1-is-back-online-and-producing-lng-h6p9ud8ryfcs.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 71651626,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:22:26.264Z",
+    "s": "TRON",
+    "label": "expansion",
+    "title": "HTX Adds Support to TRONt, Opens TRON Network Deposits",
+    "url": "https://www.prnewswire.com/news-releases/htx-adds-support-to-tront-opens-tron-network-deposits-302975331.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 778068585,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:22:26.264Z",
+    "s": "MEDS",
+    "label": "8-K 1.01",
+    "title": "MEDS 8-K Item 1.01: Entry into a Material Definitive Agreement",
+    "url": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058358/0001493152-26-058358-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3004977,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:22:26.264Z",
+    "s": "MEDS",
+    "label": "sec-8k",
+    "title": "MEDS filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058358/0001493152-26-058358-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3004977,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:20:26.259Z",
+    "s": "ONCY",
+    "label": "8-K 3.03",
+    "title": "ONCY 8-K Item 3.03: Material Modification to Rights of Security Holders",
+    "url": "https://www.sec.gov/Archives/edgar/data/1129928/000112992826000094/0001129928-26-000094-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 31911326,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:20:26.259Z",
+    "s": "PLAB",
+    "label": "8-K 8.01",
+    "title": "PLAB 8-K Item 8.01: Other Events",
+    "url": "https://www.sec.gov/Archives/edgar/data/810136/000081013626000013/0000810136-26-000013-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1117575030,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:18:26.331Z",
+    "s": "SENS",
+    "label": "legal",
+    "title": "SHAREHOLDER ALERT: Purcell & Lefkowitz LLP Announces Shareholder Investigation of Senseonics Holdings, Inc. (NASDAQ: SENS)",
+    "url": "https://www.prnewswire.com/news-releases/shareholder-alert-purcell--lefkowitz-llp-announces-shareholder-investigation-of-senseonics-holdings-inc-nasdaq-sens-302975104.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 620115351,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:18:26.331Z",
+    "s": "MEDS",
+    "label": "offering",
+    "title": "MEDS filed 424B5",
+    "url": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058356/0001493152-26-058356-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [
+     "offering"
+    ],
+    "lc": false,
+    "cap": 3004977,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:18:26.331Z",
+    "s": "ONCY",
+    "label": "sec-8k",
+    "title": "ONCY filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1129928/000112992826000094/0001129928-26-000094-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 31911326,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T14:18:26.331Z",
+    "s": "PLAB",
+    "label": "sec-8k",
+    "title": "PLAB filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/810136/000081013626000013/0000810136-26-000013-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 1117575030,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-28T14:16:26.359Z",
     "s": "INOD",
@@ -27776,450 +28230,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-28T13:37:26.331Z",
-    "s": "LLY",
-    "label": "trial completed",
-    "title": "Phase 2 trial completed: A Study of LY3938577 in Participants With Type 2 Diabetes Previously Treated With Basal Insulin",
-    "url": "https://clinicaltrials.gov/study/NCT07215312",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1269827050294,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-28T13:37:26.331Z",
-    "s": "AZN",
-    "label": "trial stopped",
-    "title": "Phase 1 trial terminated: A Study of AZD2962, an IRAK4 Inhibitor (IRAK4 [a Body Protein] Blocker), in Participants With Haematologic Neoplasms (Blood Cancers)",
-    "url": "https://clinicaltrials.gov/study/NCT07064122",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 276799461232,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:37:26.331Z",
-    "s": "BSX",
-    "label": "trial results posted",
-    "title": "Trial results posted: Obsidio\u2122 Conformable Embolic Registry",
-    "url": "https://clinicaltrials.gov/study/NCT06170619",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 68197715095,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-28T13:37:26.331Z",
-    "s": "NVS",
-    "label": "trial results posted",
-    "title": "Phase 2 trial results posted: Study of Effect of CSJ117 on Symptoms, Pharmacodynamics and Safety in Patients With COPD",
-    "url": "https://clinicaltrials.gov/study/NCT04882124",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 291088538631,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:37:26.331Z",
-    "s": "NVS",
-    "label": "trial stopped",
-    "title": "Phase 2 trial terminated: A Phase II Study of AAA617 Alone and AAA617 in Combination With ARPI in Patients With PSMA PET Scan Positive CRPC",
-    "url": "https://clinicaltrials.gov/study/NCT05849298",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 291088538631,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:36:26.338Z",
-    "s": "SKHY",
-    "label": "offering",
-    "title": "Kaplan Fox Advises SK hynix Inc. (SKHY) Investors to Act Regarding the Securities Class Action",
-    "url": "https://www.newsfilecorp.com/release/330370/Kaplan-Fox-Advises-SK-hynix-Inc.-SKHY-Investors-to-Act-Regarding-the-Securities-Class-Action",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": null,
-    "warn": [
-     "offering"
-    ],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:36:26.338Z",
-    "s": "OXLC",
-    "label": "13D stake",
-    "title": "OXLC filed SCHEDULE 13D/A (Saba Capital Management, L.P.)",
-    "url": "https://www.sec.gov/Archives/edgar/data/1495222/000106299326006688/0001062993-26-006688-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:34:26.386Z",
-    "s": "QXL",
-    "label": "other news",
-    "title": "Quantum X Labs Announces a U.S. Patent Allowance for Its Exclusively Licensed Core AI-Powered Quantum Error Correction Decoder, Following Benchmark Results on D",
-    "url": "https://www.stocktitan.net/news/QXL/quantum-x-labs-announces-a-u-s-patent-allowance-for-its-exclusively-f5hi6inlmdux.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 87618647,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:34:26.386Z",
-    "s": "NMAD",
-    "label": "8-K 7.01",
-    "title": "NMAD 8-K Item 7.01: Regulation FD Disclosure",
-    "url": "https://www.sec.gov/Archives/edgar/data/1335105/000149315226058336/0001493152-26-058336-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 57285056,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:34:26.386Z",
-    "s": "NMAD",
-    "label": "charter change (reverse split?)",
-    "title": "NMAD 8-K Item 5.03: Amendments to Articles of Incorporation or Bylaws",
-    "url": "https://www.sec.gov/Archives/edgar/data/1335105/000149315226058336/0001493152-26-058336-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [
-     "charter change (reverse split?)"
-    ],
-    "lc": false,
-    "cap": 57285056,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:34:26.386Z",
-    "s": "NMAD",
-    "label": "8-K 3.03",
-    "title": "NMAD 8-K Item 3.03: Material Modification to Rights of Security Holders",
-    "url": "https://www.sec.gov/Archives/edgar/data/1335105/000149315226058336/0001493152-26-058336-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 57285056,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:34:26.386Z",
-    "s": "NMAD",
-    "label": "8-K 1.01",
-    "title": "NMAD 8-K Item 1.01: Entry into a Material Definitive Agreement",
-    "url": "https://www.sec.gov/Archives/edgar/data/1335105/000149315226058335/0001493152-26-058335-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 57285056,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:34:26.386Z",
-    "s": "KAPA",
-    "label": "8-K 8.01",
-    "title": "KAPA 8-K Item 8.01: Other Events",
-    "url": "https://www.sec.gov/Archives/edgar/data/1962011/000149315226058334/0001493152-26-058334-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 8198794,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:33:26.321Z",
-    "s": "LABT",
-    "label": "trial stopped",
-    "title": "Phase 2 trial suspended: Phase 2a Dose Finding Study of Nu-3 Gel in Subjects With Mild iDFU",
-    "url": "https://clinicaltrials.gov/study/NCT07565506",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 28192777,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:33:26.321Z",
-    "s": "AZN",
-    "label": "trial stopped",
-    "title": "Trial terminated: Chronic Kidney Disease Registry Platform Study",
-    "url": "https://clinicaltrials.gov/study/NCT06117852",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 276799461232,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:33:26.321Z",
-    "s": "EW",
-    "label": "trial results posted",
-    "title": "Trial results posted: TRISCEND II Pivotal Trial",
-    "url": "https://clinicaltrials.gov/study/NCT04482062",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 61019000000,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-28T13:33:26.321Z",
-    "s": "AMGN",
-    "label": "trial completed",
-    "title": "Phase 2 trial completed: A Phase 2 Study of Anvumetostat in Participants With MTAP-deleted Advanced NSCLC (MTAPESTRY 201)",
-    "url": "https://clinicaltrials.gov/study/NCT06593522",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 256327136881,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-28T13:33:26.321Z",
-    "s": "GILD",
-    "label": "trial stopped",
-    "title": "Phase 1 trial terminated: Study of GS-4528 in Adults With Solid Tumors",
-    "url": "https://clinicaltrials.gov/study/NCT05840224",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 200897645310,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-28T13:33:26.321Z",
-    "s": "GILD",
-    "label": "trial results posted",
-    "title": "Phase 2 trial results posted: Study of GS-5718 in Participants With Cutaneous Lupus Erythematosus (CLE)",
-    "url": "https://clinicaltrials.gov/study/NCT05629208",
-    "source": "gov-ctgov",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 200897645310,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-28T13:32:26.368Z",
-    "s": "HDB",
-    "label": "news",
-    "title": "HDFC Bank Reports Technical Disruption in Select Merchant Services",
-    "url": "https://www.varindia.com/news/hdfc-bank-s-select-merchant-services-hit-by-external-saas-provider-issue",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 433477252116,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:32:26.368Z",
-    "s": "PMAX",
-    "label": "other news",
-    "title": "Powell Max Announces Remington Firearms\u2019 Participation in IWA OutdoorClassics 2027",
-    "url": "https://www.stocktitan.net/news/PMAX/powell-max-announces-remington-firearms-participation-in-iwa-outdoor-e1lfzmuf1lzp.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 217531,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:32:26.368Z",
-    "s": "DUO",
-    "label": "other news",
-    "title": "FangDD Announces US$96 Million Acquisition Agreement to Deepen Synergies Between Its Online Platform and Real Estate Transaction Business",
-    "url": "https://www.stocktitan.net/news/DUO/fang-dd-announces-us-96-million-acquisition-agreement-to-deepen-66ec1eowwxsb.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 17103931,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T13:32:26.368Z",
-    "s": "MWC",
-    "label": "other news",
-    "title": "Micware Founder and CEO Kenji Narushima Outlines Vision for the Company\u2019s Evolution Toward a Global IT Platform Enterprise in Newsweek Feature",
-    "url": "https://www.stocktitan.net/news/MWC/micware-founder-and-ceo-kenji-narushima-outlines-vision-for-the-qeg6esfylcf7.html",
-    "source": "news-stocktitan",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 96002673,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 769,
+  "signals_3d": 791,
   "ours": [
    {
     "s": "NVDA",
@@ -28422,6 +28435,22 @@
     "confirmed": false
    },
    {
+    "s": "AMD",
+    "n_24h": 2,
+    "n_7d": 7,
+    "labels": [
+     "news",
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "Kaplan Fox Encourages Advanced Micro Devices, Inc. (AMD) Investors Who Suffered Losses to Contact the Firm About the Securities Investigatio",
+    "latest_at": "2026-12-28T14:26:26.271Z",
+    "latest_url": "https://www.newsfilecorp.com/release/330374/Kaplan-Fox-Encourages-Advanced-Micro-Devices-Inc.-AMD-Investors-Who-Suffered-Losses-to-Contact-the-Firm-About-the-Securities-Investigation",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
     "s": "BKR",
     "n_24h": 2,
     "n_7d": 6,
@@ -28584,21 +28613,6 @@
     "latest": "Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.",
     "latest_at": "2026-12-28T13:02:26.379Z",
     "latest_url": "https://www.prnewswire.com/news-releases/ecarx-announces-receipt-of-nasdaq-minimum-bid-price-notification-and-reaffirms-its-ai-native-compute-strategy-302975193.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "AMD",
-    "n_24h": 1,
-    "n_7d": 6,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions",
-    "latest_at": "2026-12-28T12:32:26.328Z",
-    "latest_url": "https://www.marketscreener.com/news/ai-tech-stocks-fall-after-trump-says-he-would-allow-export-controls-act-to-pass-ce7959dbde8eff23",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
