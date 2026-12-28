@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T22:57:55.659543+00:00",
+ "time": "2026-12-28T23:07:58.492383+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -9,7 +9,7 @@
  "hot": [
   "BDAI",
   "UCAR",
-  "AXNX"
+  "SNWV"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -37,7 +37,7 @@
  "hot_slots": {
   "BDAI": "catalyst",
   "UCAR": "flex",
-  "AXNX": "nonews"
+  "SNWV": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "MSC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 361.0,
+ "l1_rows_per_min": 573.3,
  "watching": {
   "AAPL": [
    "news news #65066",
@@ -185,10 +185,6 @@
    "news news #64745",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
-  "PBM": [
-   "news merger-acquisition #63709",
-   "crawler watchlist #50"
-  ],
   "PW": [
    "news 13D stake #64133",
    "crawler watchlist #2"
@@ -216,6 +212,10 @@
   "SNDK": [
    "news news #63976",
    "liquid news news, scanner MOST_ACTIVE_USD"
+  ],
+  "SNWV": [
+   "crawler watchlist #1",
+   "scanner TOP_PERC_GAIN #10"
   ],
   "SPCX": [
    "news news #63649",
@@ -465,11 +465,23 @@
    "on": true,
    "slot": "flex",
    "score": 46.66
+  },
+  {
+   "t": "2026-12-28T23:02:43+00:00",
+   "symbol": "AXNX",
+   "on": false
+  },
+  {
+   "t": "2026-12-28T23:02:43+00:00",
+   "symbol": "SNWV",
+   "on": true,
+   "slot": "nonews",
+   "score": 19.11
   }
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 836,
+  "minutes": 846,
   "missing": 0,
   "gaps": []
  },
@@ -482,31 +494,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "AXNX": [
+  "SNWV": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 2336972,
-  "trades": 825204,
-  "quotes": 542630,
-  "depth": 2071393,
-  "events": 2017
+  "l1": 2343508,
+  "trades": 825492,
+  "quotes": 542816,
+  "depth": 2071980,
+  "events": 2069
  },
  "errors": [
-  {
-   "t": 1798489897,
-   "code": 101,
-   "symbol": "MSC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798490797,
-   "code": 101,
-   "symbol": "MSC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798491698,
    "code": 101,
@@ -554,6 +554,18 @@
    "code": 101,
    "symbol": "MSC",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798498902,
+   "code": 101,
+   "symbol": "MSC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798498965,
+   "code": 2152,
+   "symbol": "SNWV",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
