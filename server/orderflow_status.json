@@ -1,14 +1,14 @@
 {
- "time": "2026-12-28T11:44:09.966223+00:00",
+ "time": "2026-12-28T11:54:42.930537+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 48,
+ "streaming": 50,
  "hot": [
-  "COOT",
   "SPPL",
+  "COOT",
   "EHGO"
  ],
  "selection": "2026-12-11.strata3",
@@ -18,6 +18,9 @@
   "NVDA",
   "TSLA",
   "INTC",
+  "SPCX",
+  "GOOG",
+  "AMZN",
   "ASX",
   "BIIB",
   "BKR",
@@ -28,15 +31,12 @@
   "ELV",
   "HSBC",
   "LEN",
-  "LULU",
-  "MDLN",
-  "NFLX",
-  "NOW"
+  "LULU"
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "COOT": "flex",
   "SPPL": "catalyst",
+  "COOT": "flex",
   "EHGO": "nonews"
  },
  "no_data": [],
@@ -46,10 +46,14 @@
  "depth_slots": 3,
  "line_refused": [],
  "line_cap": 50,
- "l1_rows_per_min": 721.6,
+ "l1_rows_per_min": 761.5,
  "watching": {
   "AGLT": [
    "switcher near close"
+  ],
+  "AMZN": [
+   "news news #63650",
+   "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "ASX": [
    "news news #63491",
@@ -67,7 +71,7 @@
    "liquid news news"
   ],
   "BSY": [
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "CAT": [
    "news legal #63373",
@@ -83,9 +87,6 @@
   "CGTL": [
    "scanner TOP_PERC_LOSE #14"
   ],
-  "CLRB": [
-   "scanner HOT_BY_VOLUME #25"
-  ],
   "CNC": [
    "news news #63266",
    "liquid news news"
@@ -94,28 +95,32 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "CRML": [
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "CTNT": [
    "scanner TOP_PERC_LOSE #20"
   ],
   "DQ": [
    "news other news #63510",
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "DRIO": [
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "DUK": [
    "news news #63268",
    "liquid news news"
   ],
   "EHGO": [
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "ELV": [
    "news news #63267",
    "liquid news news"
+  ],
+  "GOOG": [
+   "news news #63652",
+   "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "GRAN": [
    "scanner TOP_PERC_LOSE #2"
@@ -136,7 +141,7 @@
    "core"
   ],
   "JDZG": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "LEN": [
    "news legal #63213",
@@ -147,8 +152,7 @@
    "liquid news legal"
   ],
   "MDLN": [
-   "news legal #63391",
-   "liquid news legal"
+   "news legal #63391"
   ],
   "MRX": [
    "news merger-acquisition #63341"
@@ -157,28 +161,26 @@
    "scanner TOP_PERC_LOSE #3"
   ],
   "NCI": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "NFLX": [
-   "news news #63263",
-   "liquid news news"
+   "news news #63263"
   ],
   "NOW": [
-   "news legal #63376",
-   "liquid news legal"
+   "news legal #63376"
   ],
   "NTCL": [
-   "scanner HOT_BY_VOLUME #2"
+   "scanner HOT_BY_VOLUME #3"
   ],
   "NVDA": [
    "news legal #63353",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
   "PAX": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "PFAI": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "PIII": [
    "scanner HOT_BY_VOLUME #16"
@@ -190,14 +192,18 @@
    "scanner HOT_BY_VOLUME #14"
   ],
   "SHIP": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "SMR": [
    "news legal #63212"
   ],
+  "SPCX": [
+   "news news #63649",
+   "liquid news news, scanner MOST_ACTIVE_USD"
+  ],
   "SPPL": [
    "news other news #63617",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner HOT_BY_VOLUME #1"
   ],
   "SPY": [
    "core"
@@ -276,16 +282,16 @@
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 163,
+  "minutes": 173,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "COOT": [
+  "SPPL": [
    "NASDAQ",
    "IEX"
   ],
-  "SPPL": [
+  "COOT": [
    "NASDAQ",
    "IEX"
   ],
@@ -295,11 +301,11 @@
   ]
  },
  "rows": {
-  "l1": 120993,
-  "trades": 134289,
-  "quotes": 144741,
-  "depth": 407004,
-  "events": 343
+  "l1": 128628,
+  "trades": 153171,
+  "quotes": 151581,
+  "depth": 424197,
+  "events": 355
  },
  "errors": [
   {
