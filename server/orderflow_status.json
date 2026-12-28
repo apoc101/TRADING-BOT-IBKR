@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T18:02:20.885206+00:00",
+ "time": "2026-12-28T18:12:24.065916+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -8,7 +8,7 @@
  "streaming": 55,
  "hot": [
   "BDAI",
-  "DPU",
+  "COOT",
   "AXNX"
  ],
  "selection": "2026-12-11.strata3",
@@ -36,7 +36,7 @@
  "liquid_universe": 841,
  "hot_slots": {
   "BDAI": "catalyst",
-  "DPU": "flex:halt",
+  "COOT": "flex",
   "AXNX": "nonews"
  },
  "no_data": [],
@@ -48,7 +48,7 @@
   "MSC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 3748.2,
+ "l1_rows_per_min": 3473.5,
  "watching": {
   "AMD": [
    "news news #63769",
@@ -433,11 +433,23 @@
    "on": true,
    "slot": "flex:halt",
    "score": 25.63
+  },
+  {
+   "t": "2026-12-28T18:12:13+00:00",
+   "symbol": "DPU",
+   "on": false
+  },
+  {
+   "t": "2026-12-28T18:12:13+00:00",
+   "symbol": "COOT",
+   "on": true,
+   "slot": "flex",
+   "score": 39.47
   }
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 541,
+  "minutes": 551,
   "missing": 0,
   "gaps": []
  },
@@ -446,7 +458,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "DPU": [
+  "COOT": [
    "NASDAQ",
    "IEX"
   ],
@@ -456,19 +468,13 @@
   ]
  },
  "rows": {
-  "l1": 1502227,
-  "trades": 778644,
-  "quotes": 510698,
-  "depth": 1864724,
-  "events": 1345
+  "l1": 1539684,
+  "trades": 781315,
+  "quotes": 512066,
+  "depth": 1875484,
+  "events": 1353
  },
  "errors": [
-  {
-   "t": 1798471886,
-   "code": 101,
-   "symbol": "MSC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798472786,
    "code": 101,
@@ -522,6 +528,12 @@
    "code": 101,
    "symbol": "MSC",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798481534,
+   "code": 2152,
+   "symbol": "COOT",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
