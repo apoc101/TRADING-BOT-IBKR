@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T21:57:27.720682+00:00",
+ "time": "2026-12-28T22:07:31.658606+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -20,18 +20,18 @@
   "ANT",
   "SPCX",
   "TSLA",
+  "AAPL",
   "AMD",
+  "AVGO",
   "SNDK",
   "META",
-  "AVGO",
   "AMZN",
   "INTC",
   "GOOG",
   "MSTR",
   "CBRS",
   "ORCL",
-  "NFLX",
-  "AAPL"
+  "NFLX"
  ],
  "liquid_universe": 841,
  "hot_slots": {
@@ -48,7 +48,7 @@
   "MSC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 575.9,
+ "l1_rows_per_min": 400.0,
  "watching": {
   "AAPL": [
    "news news #65066",
@@ -160,7 +160,7 @@
   "NFE": [
    "news 8-K 8.01 #64457",
    "crawler watchlist #19",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "NFLX": [
    "news news #63263",
@@ -169,7 +169,7 @@
   "NMAD": [
    "news 8-K 1.01 #64098",
    "crawler watchlist #23",
-   "scanner TOP_PERC_GAIN #25"
+   "scanner TOP_PERC_GAIN #24"
   ],
   "NUCL": [
    "news merger-acquisition #63765",
@@ -197,7 +197,7 @@
   "RPGL": [
    "news mover 10% #64532",
    "crawler watchlist #41",
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "SCAG": [
    "news mover 10% #64463",
@@ -238,7 +238,7 @@
   ],
   "TII": [
    "news mover 10% #64385",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "TONT": [
    "news 8-K 1.01 #63603",
@@ -262,7 +262,8 @@
   ],
   "VEEE": [
    "news mover 10% #64358",
-   "crawler watchlist #8"
+   "crawler watchlist #8",
+   "scanner TOP_PERC_GAIN #25"
   ],
   "WW": [
    "news fda #63961",
@@ -471,7 +472,7 @@
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 776,
+  "minutes": 786,
   "missing": 0,
   "gaps": []
  },
@@ -490,19 +491,13 @@
   ]
  },
  "rows": {
-  "l1": 2311938,
-  "trades": 822979,
-  "quotes": 541327,
-  "depth": 2065071,
-  "events": 1824
+  "l1": 2316925,
+  "trades": 823512,
+  "quotes": 541627,
+  "depth": 2067166,
+  "events": 1857
  },
  "errors": [
-  {
-   "t": 1798486296,
-   "code": 101,
-   "symbol": "MSC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798487244,
    "code": 2152,
@@ -553,6 +548,12 @@
   },
   {
    "t": 1798494398,
+   "code": 101,
+   "symbol": "MSC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798495299,
    "code": 101,
    "symbol": "MSC",
    "msg": "Max number of tickers has been reached"
