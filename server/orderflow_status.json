@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T20:15:39.199194+00:00",
+ "time": "2026-12-28T20:25:48.972370+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -14,8 +14,8 @@
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
  "liquid": [
-  "TSM",
   "NVDA",
+  "TSM",
   "MU",
   "ANT",
   "SPCX",
@@ -48,7 +48,7 @@
   "MSC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 4520.7,
+ "l1_rows_per_min": 4395.4,
  "watching": {
   "AMD": [
    "news news #63769",
@@ -67,7 +67,7 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "AXNX": [
-   "scanner TOP_PERC_LOSE #5"
+   "hot"
   ],
   "BDAI": [
    "news mover 10% #64368",
@@ -86,7 +86,7 @@
   "COOT": [
    "gap +44% pm $34.1m",
    "news mover 50% #64273",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "CRML": [
    "gap +16% pm $13.8m",
@@ -94,7 +94,7 @@
   ],
   "CTW": [
    "news mover 10% #64680",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "EHGO": [
    "gap +25% pm $16.9m",
@@ -111,7 +111,7 @@
   ],
   "GVAI": [
    "news mover 10% #64295",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "INTC": [
    "news legal #63349",
@@ -146,7 +146,7 @@
   ],
   "MTC": [
    "news mover 10% #64437",
-   "scanner HOT_BY_VOLUME #12"
+   "scanner HOT_BY_VOLUME #11"
   ],
   "MU": [
    "news news #63768",
@@ -155,7 +155,7 @@
   "NFE": [
    "news 8-K 8.01 #64457",
    "crawler watchlist #13",
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "NFLX": [
    "news news #63263",
@@ -192,7 +192,7 @@
   "RPGL": [
    "news mover 10% #64532",
    "crawler watchlist #32",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "SCAG": [
    "news mover 10% #64463",
@@ -205,7 +205,7 @@
   "SMX": [
    "gap +273% pm $0.1m",
    "news other halt #63402",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "SNDK": [
    "news news #63976",
@@ -217,7 +217,7 @@
   ],
   "SPEG": [
    "news 8-K 1.01 #64000",
-   "scanner HOT_BY_VOLUME #11"
+   "scanner HOT_BY_VOLUME #10"
   ],
   "SPPL": [
    "gap +38% pm $61.7m",
@@ -234,7 +234,7 @@
   ],
   "TII": [
    "news mover 10% #64385",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "TNXP": [
    "news 8-K 8.01 #63724",
@@ -258,12 +258,12 @@
   ],
   "UCAR": [
    "news volatility pause #64632",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "VEEE": [
    "news mover 10% #64358",
    "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #25"
+   "scanner TOP_PERC_GAIN #24"
   ],
   "WW": [
    "news fda #63961",
@@ -276,7 +276,7 @@
   "XRX": [
    "gap +11% pm $3.4m",
    "news mover 10% #64285",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #13"
   ]
  },
  "hot_log": [
@@ -472,7 +472,7 @@
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 674,
+  "minutes": 684,
   "missing": 0,
   "gaps": []
  },
@@ -491,19 +491,13 @@
   ]
  },
  "rows": {
-  "l1": 2027009,
-  "trades": 803671,
-  "quotes": 532414,
-  "depth": 1991778,
-  "events": 1529
+  "l1": 2069101,
+  "trades": 805051,
+  "quotes": 533229,
+  "depth": 1998764,
+  "events": 1534
  },
  "errors": [
-  {
-   "t": 1798481534,
-   "code": 2152,
-   "symbol": "COOT",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798481793,
    "code": 101,
@@ -554,6 +548,12 @@
   },
   {
    "t": 1798488096,
+   "code": 101,
+   "symbol": "MSC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798488997,
    "code": 101,
    "symbol": "MSC",
    "msg": "Max number of tickers has been reached"
