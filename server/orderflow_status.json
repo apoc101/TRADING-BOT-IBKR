@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T11:23:03.930429+00:00",
+ "time": "2026-12-28T11:33:36.695644+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -9,15 +9,15 @@
  "hot": [
   "COOT",
   "EHGO",
-  "NVDA"
+  "SPPL"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
  "liquid": [
+  "TSM",
   "NVDA",
   "TSLA",
   "INTC",
-  "TSM",
   "ASX",
   "BIIB",
   "BKR",
@@ -37,7 +37,7 @@
  "hot_slots": {
   "COOT": "flex",
   "EHGO": "nonews",
-  "NVDA": "catalyst"
+  "SPPL": "catalyst"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -45,8 +45,8 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [],
- "line_cap": 48,
- "l1_rows_per_min": 540.9,
+ "line_cap": 50,
+ "l1_rows_per_min": 708.9,
  "watching": {
   "AGLT": [
    "switcher near close"
@@ -84,7 +84,7 @@
    "scanner TOP_PERC_LOSE #14"
   ],
   "CLRB": [
-   "scanner HOT_BY_VOLUME #23"
+   "scanner HOT_BY_VOLUME #25"
   ],
   "CNC": [
    "news news #63266",
@@ -94,14 +94,14 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "CRML": [
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "CTNT": [
    "scanner TOP_PERC_LOSE #20"
   ],
   "DQ": [
    "news other news #63510",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "DRIO": [
    "scanner TOP_PERC_GAIN #2"
@@ -111,7 +111,7 @@
    "liquid news news"
   ],
   "EHGO": [
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "ELV": [
    "news news #63267",
@@ -136,7 +136,7 @@
    "core"
   ],
   "JDZG": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "LEN": [
    "news legal #63213",
@@ -175,19 +175,19 @@
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
   "PAX": [
-   "scanner TOP_PERC_GAIN #10"
-  ],
-  "PFAI": [
    "scanner TOP_PERC_GAIN #9"
   ],
+  "PFAI": [
+   "scanner TOP_PERC_GAIN #8"
+  ],
   "PIII": [
-   "scanner HOT_BY_VOLUME #14"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "QQQ": [
    "core"
   ],
   "RBNE": [
-   "scanner HOT_BY_VOLUME #13"
+   "scanner HOT_BY_VOLUME #14"
   ],
   "SHIP": [
    "scanner TOP_PERC_LOSE #16"
@@ -195,15 +195,16 @@
   "SMR": [
    "news legal #63212"
   ],
+  "SPPL": [
+   "news other news #63617",
+   "scanner HOT_BY_VOLUME #3"
+  ],
   "SPY": [
    "core"
   ],
   "TONT": [
    "news 8-K 1.01 #63603",
    "crawler watchlist #1"
-  ],
-  "TPET": [
-   "scanner HOT_BY_VOLUME #25"
   ],
   "TSLA": [
    "news news #63264",
@@ -259,11 +260,23 @@
    "on": true,
    "slot": "nonews",
    "score": 25.55
+  },
+  {
+   "t": "2026-12-28T11:31:30+00:00",
+   "symbol": "NVDA",
+   "on": false
+  },
+  {
+   "t": "2026-12-28T11:31:30+00:00",
+   "symbol": "SPPL",
+   "on": true,
+   "slot": "catalyst",
+   "score": 13.08
   }
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 142,
+  "minutes": 152,
   "missing": 0,
   "gaps": []
  },
@@ -276,17 +289,17 @@
    "NASDAQ",
    "IEX"
   ],
-  "NVDA": [
+  "SPPL": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 107177,
-  "trades": 107776,
-  "quotes": 132427,
-  "depth": 373662,
-  "events": 315
+  "l1": 112631,
+  "trades": 111154,
+  "quotes": 135793,
+  "depth": 387066,
+  "events": 324
  },
  "errors": [
   {
@@ -330,6 +343,12 @@
    "code": 2152,
    "symbol": "EHGO",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798457491,
+   "code": 2152,
+   "symbol": "SPPL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
