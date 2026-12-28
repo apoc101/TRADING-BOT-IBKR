@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T14:47:53.719224+00:00",
+ "time": "2026-12-28T14:58:27.641390+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "COOT",
   "EHGO",
-  "SPPL",
   "AXNX"
  ],
  "selection": "2026-12-11.strata3",
@@ -35,8 +35,8 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
+  "COOT": "catalyst",
   "EHGO": "flex:halt",
-  "SPPL": "catalyst",
   "AXNX": "nonews"
  },
  "no_data": [],
@@ -49,7 +49,7 @@
   "SMX"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 7823.6,
+ "l1_rows_per_min": 7130.4,
  "watching": {
   "AFRI": [
    "news merger-acquisition #63704",
@@ -391,20 +391,32 @@
    "on": true,
    "slot": "flex:halt",
    "score": 38.68
+  },
+  {
+   "t": "2026-12-28T14:51:51+00:00",
+   "symbol": "SPPL",
+   "on": false
+  },
+  {
+   "t": "2026-12-28T14:51:51+00:00",
+   "symbol": "COOT",
+   "on": true,
+   "slot": "catalyst",
+   "score": 57.77
   }
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 346,
+  "minutes": 357,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "EHGO": [
+  "COOT": [
    "NASDAQ",
    "IEX"
   ],
-  "SPPL": [
+  "EHGO": [
    "NASDAQ",
    "IEX"
   ],
@@ -414,19 +426,13 @@
   ]
  },
  "rows": {
-  "l1": 479557,
-  "trades": 465000,
-  "quotes": 344354,
-  "depth": 1034579,
-  "events": 1027
+  "l1": 560118,
+  "trades": 504727,
+  "quotes": 369191,
+  "depth": 1163364,
+  "events": 1052
  },
  "errors": [
-  {
-   "t": 1798451179,
-   "code": 2152,
-   "symbol": "EHGO",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798457491,
    "code": 2152,
@@ -480,6 +486,12 @@
    "code": 101,
    "symbol": "SMX",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798469512,
+   "code": 2152,
+   "symbol": "COOT",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
