@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T09:40:30.804171+00:00",
+ "time": "2026-12-28T09:50:34.740406+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -8,7 +8,7 @@
  "streaming": 55,
  "hot": [
   "COOT",
-  "BRLS",
+  "EHGO",
   "NVDA"
  ],
  "selection": "2026-12-11.strata3",
@@ -36,7 +36,7 @@
  "liquid_universe": 841,
  "hot_slots": {
   "COOT": "flex",
-  "BRLS": "nonews",
+  "EHGO": "nonews",
   "NVDA": "catalyst"
  },
  "no_data": [],
@@ -44,11 +44,9 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "CBRS"
- ],
- "line_cap": 55,
- "l1_rows_per_min": 793.7,
+ "line_refused": [],
+ "line_cap": 57,
+ "l1_rows_per_min": 773.6,
  "watching": {
   "AGLT": [
    "switcher near close"
@@ -72,7 +70,7 @@
    "hot"
   ],
   "BSY": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "C": [
    "news news #63162",
@@ -82,14 +80,18 @@
    "news legal #63373",
    "liquid news legal"
   ],
+  "CBRS": [
+   "news legal #63413",
+   "liquid news legal"
+  ],
   "CDLR": [
    "news contract-award #63340"
   ],
   "CGTL": [
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "CLRB": [
-   "scanner HOT_BY_VOLUME #15"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "CNC": [
    "news news #63266",
@@ -99,10 +101,10 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "CRML": [
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "CTNT": [
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "DRIO": [
    "scanner TOP_PERC_GAIN #2"
@@ -163,10 +165,10 @@
    "news merger-acquisition #63341"
   ],
   "MTEK": [
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "NCI": [
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "NFLX": [
    "news news #63263",
@@ -184,28 +186,28 @@
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
   "PAX": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "PFAI": [
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "PIII": [
-   "scanner HOT_BY_VOLUME #9"
+   "scanner HOT_BY_VOLUME #11"
   ],
   "QQQ": [
    "core"
   ],
   "RBNE": [
-   "scanner HOT_BY_VOLUME #8"
+   "scanner HOT_BY_VOLUME #10"
   ],
   "SBMT": [
    "news news #63170"
   ],
   "SGLY": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "SHIP": [
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "SMR": [
    "news legal #63161"
@@ -217,14 +219,11 @@
    "news news #63166"
   ],
   "TPET": [
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #19"
   ],
   "TSLA": [
    "news news #63264",
    "liquid news news, scanner MOST_ACTIVE_USD"
-  ],
-  "USAR": [
-   "scanner HOT_BY_VOLUME #24"
   ],
   "VITL": [
    "news news #63173"
@@ -266,11 +265,23 @@
    "on": true,
    "slot": "catalyst",
    "score": 9.07
+  },
+  {
+   "t": "2026-12-28T09:46:17+00:00",
+   "symbol": "BRLS",
+   "on": false
+  },
+  {
+   "t": "2026-12-28T09:46:17+00:00",
+   "symbol": "EHGO",
+   "on": true,
+   "slot": "nonews",
+   "score": 25.55
   }
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 39,
+  "minutes": 49,
   "missing": 0,
   "gaps": []
  },
@@ -279,7 +290,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "BRLS": [
+  "EHGO": [
    "NASDAQ",
    "IEX"
   ],
@@ -289,11 +300,11 @@
   ]
  },
  "rows": {
-  "l1": 39960,
-  "trades": 40966,
-  "quotes": 54342,
-  "depth": 156128,
-  "events": 191
+  "l1": 48146,
+  "trades": 48126,
+  "quotes": 62486,
+  "depth": 179227,
+  "events": 205
  },
  "errors": [
   {
@@ -331,6 +342,12 @@
    "code": 101,
    "symbol": "CBRS",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798451179,
+   "code": 2152,
+   "symbol": "EHGO",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
