@@ -1,14 +1,14 @@
 {
- "time": "2026-12-28T09:10:15.111283+00:00",
+ "time": "2026-12-28T09:20:18.919651+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 60,
+ "streaming": 57,
  "hot": [
-  "BRLS",
   "COOT",
+  "BRLS",
   "SMR"
  ],
  "selection": "2026-12-11.strata3",
@@ -17,6 +17,7 @@
   "NVDA",
   "TSLA",
   "INTC",
+  "CBRS",
   "BIIB",
   "BKR",
   "BLK",
@@ -25,7 +26,6 @@
   "CNC",
   "DUK",
   "DUOL",
-  "EG",
   "ELV",
   "LEN",
   "LULU",
@@ -35,8 +35,8 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "BRLS": "nonews",
   "COOT": "flex",
+  "BRLS": "nonews",
   "SMR": "catalyst"
  },
  "no_data": [],
@@ -44,15 +44,14 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
- "line_cap": null,
- "l1_rows_per_min": 1068.3,
+ "line_refused": [
+  "CBRS"
+ ],
+ "line_cap": 57,
+ "l1_rows_per_min": 1048.9,
  "watching": {
   "AGLT": [
    "switcher near close"
-  ],
-  "AIFC": [
-   "scanner TOP_PERC_LOSE #15"
   ],
   "AXNX": [
    "scanner TOP_PERC_LOSE #1"
@@ -70,10 +69,10 @@
    "liquid news news"
   ],
   "BRLS": [
-   "scanner TOP_PERC_GAIN #1"
+   "scanner HOT_BY_VOLUME #1"
   ],
   "BSY": [
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #16"
   ],
   "C": [
    "news news #63162",
@@ -90,20 +89,20 @@
    "scanner TOP_PERC_LOSE #14"
   ],
   "CLRB": [
-   "scanner HOT_BY_VOLUME #19"
+   "scanner HOT_BY_VOLUME #18"
   ],
   "CNC": [
    "news news #63266",
    "liquid news news"
   ],
   "COOT": [
-   "scanner HOT_BY_VOLUME #2"
+   "scanner TOP_PERC_GAIN #1"
   ],
   "CRML": [
    "scanner TOP_PERC_GAIN #10"
   ],
   "CTNT": [
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "DRIO": [
    "scanner TOP_PERC_GAIN #2"
@@ -116,10 +115,6 @@
    "news news #63176",
    "liquid news news"
   ],
-  "EG": [
-   "news legal #63160",
-   "liquid news legal"
-  ],
   "EHGO": [
    "scanner TOP_PERC_GAIN #7"
   ],
@@ -127,11 +122,8 @@
    "news news #63267",
    "liquid news news"
   ],
-  "ETS": [
-   "scanner TOP_PERC_GAIN #13"
-  ],
   "GRAN": [
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "HUBG": [
    "news news #63172"
@@ -147,7 +139,7 @@
    "core"
   ],
   "JDZG": [
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "JOBY": [
    "news news #63165"
@@ -174,43 +166,43 @@
    "news merger-acquisition #63341"
   ],
   "MTEK": [
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "NCI": [
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "NFLX": [
    "news news #63263",
    "liquid news news"
   ],
   "NOW": [
-   "news legal #63159",
+   "news legal #63376",
    "liquid news legal"
   ],
   "NTCL": [
-   "scanner TOP_PERC_LOSE #2"
+   "scanner HOT_BY_VOLUME #3"
   ],
   "NVDA": [
    "news legal #63353",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
   "PARA": [
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "PAX": [
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "PFAI": [
    "scanner TOP_PERC_GAIN #12"
   ],
   "PIII": [
-   "scanner HOT_BY_VOLUME #7"
+   "scanner HOT_BY_VOLUME #8"
   ],
   "QQQ": [
    "core"
   ],
   "RBNE": [
-   "scanner HOT_BY_VOLUME #6"
+   "scanner HOT_BY_VOLUME #7"
   ],
   "SBMT": [
    "news news #63170"
@@ -219,7 +211,7 @@
    "scanner TOP_PERC_LOSE #9"
   ],
   "SHIP": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "SMR": [
    "news legal #63161"
@@ -231,7 +223,7 @@
    "news news #63166"
   ],
   "TPET": [
-   "scanner HOT_BY_VOLUME #17"
+   "scanner HOT_BY_VOLUME #16"
   ],
   "TSLA": [
    "news news #63264",
@@ -272,16 +264,16 @@
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 9,
+  "minutes": 19,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "BRLS": [
+  "COOT": [
    "NASDAQ",
    "IEX"
   ],
-  "COOT": [
+  "BRLS": [
    "NASDAQ",
    "IEX"
   ],
@@ -291,11 +283,11 @@
   ]
  },
  "rows": {
-  "l1": 10941,
-  "trades": 10891,
-  "quotes": 6067,
-  "depth": 13087,
-  "events": 159
+  "l1": 22060,
+  "trades": 28643,
+  "quotes": 32365,
+  "depth": 85960,
+  "events": 172
  },
  "errors": [
   {
@@ -315,6 +307,12 @@
    "code": 2152,
    "symbol": "BRLS",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; TXSE; AMEX; T24X; PSX; MEMX; EDGEA; EARLY; LTSE; ISE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions "
+  },
+  {
+   "t": 1798449360,
+   "code": 101,
+   "symbol": "CBRS",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
