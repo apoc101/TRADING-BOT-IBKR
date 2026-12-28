@@ -1,11 +1,12 @@
 # Strategy switcher (forward test, records only)
 
-Signals from 2026-12-24. Conditions: VIX <20, S&P trend up, movers cold.
+Signals from 2026-12-28. Conditions: VIX <20, S&P trend up, movers cold (from an older research file).
 
-Picks for the next open: none.
+Picks for the next open:
 
+1. SMX (short) from reverse_split_short small, expected +3.25%
 
-Record (started on 2026-12-04 with 27 positions already held): 24 closed at -1.91% a trade, 30 open; picks made live: 27, closed 7 at -12.82%.
+Record (started on 2026-12-04 with 27 positions already held): 25 closed at -3.66% a trade, 29 open; picks made live: 27, closed 8 at -16.93%.
 
 | Strategy | Tier | Side | On | Expected | Source | Candidates |
 |---|---|---|---|---|---|---|
@@ -14,7 +15,7 @@ Record (started on 2026-12-04 with 27 positions already held): 24 closed at -1.9
 | crash_odds_short | main | short | ON | +5.51% | not wired (needs the crash-odds model; taken from the research loop's own signals when they are for the same day) | - |
 | squeeze_short_live_rule | small | short | ON | +3.97% | bot | - |
 | extension_short | main | short | ON | +3.88% | bot | - |
-| reverse_split_short | small | short | ON | +3.25% | bot | - |
+| reverse_split_short | small | short | ON | +3.25% | bot | SMX |
 | first_new_high_long | main | long | ON | +2.11% | bot | - |
 | deadcat_short | small | short | ON | +1.68% | bot | - |
 | ext_volume_gap_fade_short | main | short | ON | +1.42% | not wired (decided at 09:00 New York from pre-market volume; the bot's own list is under cross-check (records only)) | - |
