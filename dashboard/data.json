@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-28T20:47:23.969585+00:00",
+ "generated_at": "2026-12-28T20:54:49.682317+00:00",
  "log_day": "2026-12-28",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-28T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-28T15:47:09-05:00",
+  "last_pass_at": "2026-12-28T15:54:45-05:00",
   "last_bar": 24,
   "last_error": null,
   "runs": [
+   {
+    "id": 52383537581,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-28T20:54:12Z",
+    "updated_at": "2026-12-28T20:54:21Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52383537581"
+   },
    {
     "id": 52382260243,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-28T20:46:34Z",
-    "updated_at": "2026-12-28T20:46:43Z",
+    "updated_at": "2026-12-28T20:47:30Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52382260243"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-28T16:31:35Z",
     "updated_at": "2026-12-28T16:32:34Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52337541188"
-   },
-   {
-    "id": 52334820438,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-28T16:16:34Z",
-    "updated_at": "2026-12-28T16:17:19Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52334820438"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-28T15:47:00-05:00",
+  "as_of": "2026-12-28T15:54:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 11,
@@ -8232,6 +8232,11 @@
     "at": "2026-12-28T15:47:09-05:00",
     "bar": 24,
     "open": 0
+   },
+   {
+    "at": "2026-12-28T15:54:45-05:00",
+    "bar": 24,
+    "open": 0
    }
   ]
  },
@@ -8486,7 +8491,7 @@
   },
   {
    "date": "2026-12-28",
-   "passes": 27,
+   "passes": 28,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -21700,7 +21705,7 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-28T20:47:22+00:00",
+  "checked_at": "2026-12-28T20:54:48+00:00",
   "mode": "pass",
   "status": "warn",
   "findings": [
@@ -21711,7 +21716,7 @@
     "halt": false
    }
   ],
-  "passes_today": 27,
+  "passes_today": 28,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -23878,9 +23883,9 @@
     "open_pct": -43.27,
     "sessions_held": 9,
     "sessions_left": 1,
-    "now": 7.885,
-    "now_pct": -43.36,
-    "pnl10_gbp": -64.55,
+    "now": 7.84,
+    "now_pct": -42.55,
+    "pnl10_gbp": -63.35,
     "n": 1,
     "nl": "news"
    },
@@ -23904,8 +23909,8 @@
     "open_pct": -21.36,
     "sessions_held": 38,
     "sessions_left": 2,
-    "now": 57.07,
-    "now_pct": -22.67,
+    "now": 57.06,
+    "now_pct": -22.68,
     "n": 1,
     "nl": "insider sell"
    },
@@ -23929,8 +23934,8 @@
     "open_pct": -5.71,
     "sessions_held": 38,
     "sessions_left": 2,
-    "now": 27.865,
-    "now_pct": -7.46
+    "now": 27.78,
+    "now_pct": -7.74
    },
    {
     "symbol": "NOMD",
@@ -23952,8 +23957,8 @@
     "open_pct": 0.67,
     "sessions_held": 38,
     "sessions_left": 2,
-    "now": 12.07,
-    "now_pct": 1.17
+    "now": 12.075,
+    "now_pct": 1.22
    },
    {
     "symbol": "RETO",
@@ -23975,8 +23980,8 @@
     "open_pct": 94.69,
     "sessions_held": 3,
     "sessions_left": 2,
-    "now": 0.1275,
-    "now_pct": 97.81,
+    "now": 0.1293,
+    "now_pct": 97.78,
     "flag": "large move since the last close; check for a split before trusting the live result",
     "n": 24,
     "nl": "mover 25%, volatility pause, mover 50%, mover 100%, mover 10%, offering",
@@ -24002,8 +24007,8 @@
     "open_pct": 13.11,
     "sessions_held": 18,
     "sessions_left": 2,
-    "now": 22.03,
-    "now_pct": 10.21,
+    "now": 21.9,
+    "now_pct": 9.55,
     "n": 1,
     "nl": "news"
    },
@@ -24027,8 +24032,8 @@
     "open_pct": -1.8,
     "sessions_held": 36,
     "sessions_left": 4,
-    "now": 153.5,
-    "now_pct": -0.74
+    "now": 153.52,
+    "now_pct": -0.73
    },
    {
     "symbol": "DEO",
@@ -24050,8 +24055,8 @@
     "open_pct": 0.32,
     "sessions_held": 34,
     "sessions_left": 6,
-    "now": 98.17,
-    "now_pct": -0.02,
+    "now": 98.205,
+    "now_pct": 0.02,
     "n": 3,
     "nl": "news"
    },
@@ -24076,11 +24081,11 @@
     "sessions_held": 12,
     "sessions_left": 8,
     "acct_pct": -6.02,
-    "now": 65.55,
-    "now_pct": -7.35,
-    "acct_now_pct": -7.35,
-    "pnl_gbp": -3.67,
-    "pnl10_gbp": -3.67,
+    "now": 65.45,
+    "now_pct": -7.49,
+    "acct_now_pct": -7.49,
+    "pnl_gbp": -3.75,
+    "pnl10_gbp": -3.75,
     "n": 3,
     "nl": "sec-6k, other news, news"
    },
@@ -24105,11 +24110,11 @@
     "sessions_held": 12,
     "sessions_left": 8,
     "acct_pct": -15.24,
-    "now": 12.18,
-    "now_pct": -18.58,
-    "acct_now_pct": -18.58,
-    "pnl_gbp": -9.29,
-    "pnl10_gbp": -9.29
+    "now": 12.25,
+    "now_pct": -18.11,
+    "acct_now_pct": -18.11,
+    "pnl_gbp": -9.05,
+    "pnl10_gbp": -9.05
    },
    {
     "symbol": "ABVX",
@@ -24131,8 +24136,8 @@
     "open_pct": -2.98,
     "sessions_held": 1,
     "sessions_left": 9,
-    "now": 80.3,
-    "now_pct": -1.89,
+    "now": 80.245,
+    "now_pct": -1.96,
     "n": 1,
     "nl": "fda"
    },
@@ -24156,8 +24161,8 @@
     "open_pct": 1.13,
     "sessions_held": 1,
     "sessions_left": 9,
-    "now": 207.22,
-    "now_pct": 0.13,
+    "now": 207.18,
+    "now_pct": 0.11,
     "n": 2,
     "nl": "news"
    },
@@ -24181,8 +24186,8 @@
     "open_pct": 1.68,
     "sessions_held": 1,
     "sessions_left": 9,
-    "now": 82.39,
-    "now_pct": 1.29,
+    "now": 82.365,
+    "now_pct": 1.26,
     "n": 3,
     "nl": "news, legal, other news"
    },
@@ -24207,11 +24212,11 @@
     "sessions_held": 11,
     "sessions_left": 9,
     "acct_pct": 7.71,
-    "now": 9.935,
-    "now_pct": 8.64,
-    "acct_now_pct": 8.64,
-    "pnl_gbp": 5.39,
-    "pnl10_gbp": 5.39,
+    "now": 9.925,
+    "now_pct": 8.53,
+    "acct_now_pct": 8.53,
+    "pnl_gbp": 5.32,
+    "pnl10_gbp": 5.32,
     "n": 1,
     "nl": "other news"
    },
@@ -24235,9 +24240,9 @@
     "open_pct": 5.43,
     "sessions_held": 10,
     "sessions_left": 10,
-    "now": 13.97,
-    "now_pct": 8.29,
-    "pnl10_gbp": 14.22
+    "now": 14.005,
+    "now_pct": 8.57,
+    "pnl10_gbp": 14.7
    },
    {
     "symbol": "DAKT",
@@ -24259,9 +24264,9 @@
     "open_pct": -1.54,
     "sessions_held": 10,
     "sessions_left": 10,
-    "now": 14.04,
-    "now_pct": -3.77,
-    "pnl10_gbp": -6.47
+    "now": 14.05,
+    "now_pct": -3.7,
+    "pnl10_gbp": -6.35
    },
    {
     "symbol": "MATW",
@@ -24283,9 +24288,9 @@
     "open_pct": -8.0,
     "sessions_held": 10,
     "sessions_left": 10,
-    "now": 19.05,
-    "now_pct": -7.61,
-    "pnl10_gbp": -14.36
+    "now": 19.075,
+    "now_pct": -7.49,
+    "pnl10_gbp": -14.14
    },
    {
     "symbol": "SF",
@@ -24307,8 +24312,8 @@
     "open_pct": 2.52,
     "sessions_held": 9,
     "sessions_left": 11,
-    "now": 64.925,
-    "now_pct": 2.44,
+    "now": 64.815,
+    "now_pct": 2.26,
     "n": 15,
     "nl": "other news, sec-8k, 8-K 7.01, news"
    },
@@ -24333,11 +24338,11 @@
     "sessions_held": 6,
     "sessions_left": 14,
     "acct_pct": 2.48,
-    "now": 66.16,
-    "now_pct": 1.94,
-    "acct_now_pct": 1.94,
-    "pnl_gbp": 3.35,
-    "pnl10_gbp": 3.33
+    "now": 66.415,
+    "now_pct": 2.33,
+    "acct_now_pct": 2.33,
+    "pnl_gbp": 4.03,
+    "pnl10_gbp": 4.0
    },
    {
     "symbol": "MLKN",
@@ -24359,8 +24364,8 @@
     "open_pct": 5.62,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 13.43,
-    "now_pct": 3.47,
+    "now": 13.46,
+    "now_pct": 3.7,
     "n": 1,
     "nl": "other news"
    },
@@ -24384,8 +24389,8 @@
     "open_pct": -8.41,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 8.085,
-    "now_pct": -8.12,
+    "now": 8.095,
+    "now_pct": -8.01,
     "n": 2,
     "nl": "news"
    },
@@ -24409,8 +24414,8 @@
     "open_pct": -8.29,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 13.355,
-    "now_pct": -6.93
+    "now": 13.34,
+    "now_pct": -7.04
    },
    {
     "symbol": "NOV",
@@ -24433,13 +24438,13 @@
     "sessions_held": 3,
     "sessions_left": 17,
     "acct_pct": 0.73,
-    "now": 17.96,
-    "now_pct": 0.67,
-    "acct_now_pct": 0.67,
-    "pnl_gbp": 1.35,
-    "pnl10_gbp": 1.31,
-    "n": 7,
-    "nl": "insider buy, other news, news, sec-8k, 8-K 5.02, 8-K 7.01"
+    "now": 17.99,
+    "now_pct": 0.84,
+    "acct_now_pct": 0.84,
+    "pnl_gbp": 1.7,
+    "pnl10_gbp": 1.65,
+    "n": 6,
+    "nl": "other news, news, sec-8k, 8-K 5.02, 8-K 7.01, insider sell"
    },
    {
     "symbol": "CGEM",
@@ -24461,8 +24466,8 @@
     "open_pct": 0.4,
     "sessions_held": 2,
     "sessions_left": 18,
-    "now": 7.15,
-    "now_pct": -5.3,
+    "now": 7.225,
+    "now_pct": -4.3,
     "n": 10,
     "nl": "earnings-date, other news, sec-8k, 8-K 7.01, 8-K 8.01, news"
    },
@@ -24486,8 +24491,8 @@
     "open_pct": 1.03,
     "sessions_held": 21,
     "sessions_left": 19,
-    "now": 53.49,
-    "now_pct": -0.27,
+    "now": 53.485,
+    "now_pct": -0.28,
     "n": 3,
     "nl": "other news, news, trial completed"
    },
@@ -24511,8 +24516,8 @@
     "open_pct": 33.1,
     "sessions_held": 18,
     "sessions_left": 22,
-    "now": 16.995,
-    "now_pct": 32.98,
+    "now": 17.015,
+    "now_pct": 33.14,
     "n": 1,
     "nl": "news"
    },
@@ -24536,8 +24541,8 @@
     "open_pct": -8.77,
     "sessions_held": 18,
     "sessions_left": 22,
-    "now": 7.055,
-    "now_pct": -7.66,
+    "now": 7.05,
+    "now_pct": -7.72,
     "n": 4,
     "nl": "insider sell, sec-8k, 8-K 5.07, leadership-change"
    },
@@ -24561,8 +24566,8 @@
     "open_pct": -7.02,
     "sessions_held": 25,
     "sessions_left": 35,
-    "now": 91.95,
-    "now_pct": -6.5
+    "now": 91.67,
+    "now_pct": -6.78
    },
    {
     "symbol": "BEP",
@@ -24584,8 +24589,8 @@
     "open_pct": -4.92,
     "sessions_held": 4,
     "sessions_left": 36,
-    "now": 34.35,
-    "now_pct": -5.63,
+    "now": 34.5,
+    "now_pct": -5.22,
     "n": 3,
     "nl": "other news, sec-6k, 13D stake"
    },
@@ -24609,8 +24614,8 @@
     "open_pct": 2.15,
     "sessions_held": 4,
     "sessions_left": 36,
-    "now": 131.83,
-    "now_pct": 1.07,
+    "now": 131.9,
+    "now_pct": 1.13,
     "n": 2,
     "nl": "news"
    }
@@ -25354,8 +25359,8 @@
     "close": 17.86,
     "stage": "near",
     "rank": null,
-    "now": 15.795,
-    "move_pct": -11.56,
+    "now": 15.875,
+    "move_pct": -11.11,
     "n": 4,
     "nl": "insider sell, news, 13D stake, mover 10%"
    }
@@ -25390,20 +25395,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2015.47,
-   "since_start_gbp": 15.47,
-   "today_gbp": -2.81,
+   "value_gbp": 2016.58,
+   "since_start_gbp": 16.58,
+   "today_gbp": -1.7,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-28T15:47:23.481418-05:00"
+   "at": "2026-12-28T15:54:49.163976-05:00"
   },
   "account10_live": {
-   "value_gbp": 1912.67,
-   "since_start_gbp": -87.33,
-   "today_gbp": -1.12,
+   "value_gbp": 1915.81,
+   "since_start_gbp": -84.19,
+   "today_gbp": 2.02,
    "positions": 9,
    "priced": 9,
-   "at": "2026-12-28T15:47:23.481418-05:00"
+   "at": "2026-12-28T15:54:49.163976-05:00"
   },
   "news_feeds": [
    {
@@ -31878,7 +31883,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-28T20:47:00.081725+00:00",
+  "fetched_at": "2026-12-28T20:54:37.006573+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -31892,22 +31897,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -32071,12 +32076,12 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 96,
-    "up_10": 96,
+    "listed": 97,
+    "up_10": 97,
     "up_25": 50,
     "up_50": 14,
     "up_100": 2,
-    "low_float": 43
+    "low_float": 44
    }
   },
   "themes": {
@@ -32189,9 +32194,9 @@
     },
     {
      "theme": "metals-mining",
-     "movers": 5,
-     "avg": 26,
-     "low_float": 0,
+     "movers": 6,
+     "avg": 25.7,
+     "low_float": 1,
      "tickers": [
       {
        "ticker": "BGL",
@@ -32202,6 +32207,11 @@
        "ticker": "TII",
        "percent_change": 25,
        "low_float": false
+      },
+      {
+       "ticker": "AOMC",
+       "percent_change": 24,
+       "low_float": true
       },
       {
        "ticker": "CHWM",
@@ -32548,6 +32558,15 @@
      "catalysts": []
     },
     {
+     "s": "AOMC",
+     "score": 4,
+     "shares": 2347568,
+     "bucket": "under 10M",
+     "move": 23.78,
+     "flags": [],
+     "catalysts": []
+    },
+    {
      "s": "RFAI",
      "score": 4,
      "shares": 3512500,
@@ -32589,15 +32608,6 @@
      "shares": 6632441,
      "bucket": "under 10M",
      "move": 18.06,
-     "flags": [],
-     "catalysts": []
-    },
-    {
-     "s": "NHTC",
-     "score": 4,
-     "shares": 8492557,
-     "bucket": "under 10M",
-     "move": 19.74,
      "flags": [],
      "catalysts": []
     }
@@ -33199,6 +33209,139 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-28T20:54:26.358Z",
+    "s": "TDTH",
+    "label": "volatility pause",
+    "title": "TDTH halted 15:51:57.156 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 83789615,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T20:52:26.247Z",
+    "s": "PTLO",
+    "label": "legal",
+    "title": "What's Next for Portillo's Inc. Shareholders After 23.2% Stock Drop? Glancy Prongay Wolke & Rotter LLP Explains Securities Fraud Class Action Lead Plaintiff Dea",
+    "url": "https://www.prnewswire.com/news-releases/whats-next-for-portillos-inc-shareholders-after-23-2-stock-drop-glancy-prongay-wolke--rotter-llp-explains-securities-fraud-class-action-lead-plaintiff-deadline-302975496.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 406861991,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T20:52:26.247Z",
+    "s": "LULU",
+    "label": "legal",
+    "title": "What's Next for Lululemon Athletica, Inc Shareholders After 17.38% Stock Drop? Glancy Prongay Wolke & Rotter LLP Explains Securities Fraud Class Action Lead Pla",
+    "url": "https://www.prnewswire.com/news-releases/whats-next-for-lululemon-athletica-inc-shareholders-after-17-38-stock-drop-glancy-prongay-wolke--rotter-llp-explains-securities-fraud-class-action-lead-plaintiff-deadline-302975492.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 9814470184,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-28T20:50:26.347Z",
+    "s": "AOMC",
+    "label": "mover 10%",
+    "title": "AOMC up 24% at $13.43, 2.3M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 25377210,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T20:50:26.347Z",
+    "s": "VMAR",
+    "label": "volatility pause",
+    "title": "VMAR halted 15:47:53.533 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 3943275,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T20:48:26.281Z",
+    "s": "BMNR",
+    "label": "other news",
+    "title": "Bitmine Immersion Technologies (BMNR) gibt bekannt, dass der ETH-Bestand 6,117 Millionen Token erreicht hat und sich der Gesamtbestand an Kryptow\u00e4hrungen sowie ",
+    "url": "https://www.prnewswire.com/news-releases/bitmine-immersion-technologies-bmnr-gibt-bekannt-dass-der-eth-bestand-6-117-millionen-token-erreicht-hat-und-sich-der-gesamtbestand-an-kryptowahrungen-sowie-barmitteln-und-marktfahigen-wertpapieren-auf-10-1-milliarden-us-dollar-302975520.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 8582378988,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-28T20:48:26.281Z",
+    "s": "NAK",
+    "label": "sec-6k",
+    "title": "NAK filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1164771/000165495426010836/0001654954-26-010836-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 163294044,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-28T20:46:26.355Z",
     "s": "NXAT",
@@ -35494,205 +35637,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-28T18:28:26.365Z",
-    "s": "DPU",
-    "label": "volatility pause",
-    "title": "DPU halted 13:27:11.933 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 63668674,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T18:26:26.344Z",
-    "s": "BBCI",
-    "label": "insider buy",
-    "title": "BBCI Chief Executive Officer LOO SEE YUEN bought 114,153 shares at about $3.82",
-    "url": "https://www.sec.gov/Archives/edgar/data/1986694/000149315226058366/0001493152-26-058366-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": {
-     "role": "Chief Executive Officer",
-     "roles": [
-      "director",
-      "officer",
-      "10% owner"
-     ],
-     "owner": "LOO SEE YUEN",
-     "transaction_code": "P",
-     "shares": 114153,
-     "price": 3.8183,
-     "value_usd": 435872,
-     "shares_after": 1344277,
-     "trade_dates": [
-      "2026-12-17",
-      "2026-12-18",
-      "2026-12-21",
-      "2026-12-22",
-      "2026-12-23",
-      "2026-12-24"
-     ],
-     "filed_at": "2026-12-28T18:22:02.000Z",
-     "planned_10b5_1": false,
-     "value": 435872,
-     "pct_of_holding": 0.0849
-    },
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T18:22:26.325Z",
-    "s": "QH",
-    "label": "volatility pause",
-    "title": "QH halted 13:19:53.770 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 3589020500,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T18:20:26.263Z",
-    "s": "CTW",
-    "label": "mover 50%",
-    "title": "CTW up 57% at $1.6, 62.5M shares: CTW Launches Original RPG \"Godpact Academy\" on G123.jp",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 64404919,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T18:16:26.344Z",
-    "s": "RFL",
-    "label": "mover 10%",
-    "title": "RFL up 23% at $1.0899, 52.2M shares: Rafael Holdings Announces FDA Acceptance and Priority Review for Remibetadex NDA",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 46089438,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T18:16:26.344Z",
-    "s": "NEGG",
-    "label": "insider sell",
-    "title": "NEGG director, 10% owner CHANG FRED FACHING sold 7,164 shares at about $8.93",
-    "url": "https://www.sec.gov/Archives/edgar/data/1474627/000147793226007750/0001477932-26-007750-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 178685743,
-    "ins": {
-     "role": "director, 10% owner",
-     "roles": [
-      "director",
-      "10% owner"
-     ],
-     "owner": "CHANG FRED FACHING",
-     "transaction_code": "S",
-     "shares": 7164,
-     "price": 8.9289,
-     "value_usd": 63967,
-     "shares_after": 2739793,
-     "trade_dates": [
-      "2026-12-22-05:00",
-      "2026-12-23-05:00"
-     ],
-     "filed_at": "2026-12-28T18:12:41.000Z",
-     "planned_10b5_1": true,
-     "value": 63967,
-     "pct_of_holding": 0.0026
-    },
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-28T18:16:26.344Z",
-    "s": "DRI",
-    "label": "insider sell",
-    "title": "DRI SVP, Chief Supply Chain Ofcr Milanes Douglas J. sold 3,744 shares at about $243.81",
-    "url": "https://www.sec.gov/Archives/edgar/data/940944/000122520826009851/0001225208-26-009851-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 27704249829,
-    "ins": {
-     "role": "SVP, Chief Supply Chain Ofcr",
-     "roles": [
-      "officer"
-     ],
-     "owner": "Milanes Douglas J.",
-     "transaction_code": "S",
-     "shares": 3744,
-     "price": 243.8077,
-     "value_usd": 912816,
-     "shares_after": 125.203,
-     "trade_dates": [
-      "2026-12-22"
-     ],
-     "filed_at": "2026-12-28T18:12:46.000Z",
-     "planned_10b5_1": false,
-     "value": 912816,
-     "pct_of_holding": 0.9676
-    },
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
    }
   ],
-  "signals_3d": 1172,
+  "signals_3d": 1179,
   "ours": [
    {
     "s": "NVDA",
@@ -35843,7 +35790,7 @@
     "latest": "Kaplan Fox Urges Investors of lululemon athletica inc. (LULU) to Seek a Leadership Role Before January 4, 2027",
     "latest_at": "2026-12-28T09:40:26.353Z",
     "latest_url": "https://www.newsfilecorp.com/release/330355/Kaplan-Fox-Urges-Investors-of-lululemon-athletica-inc.-LULU-to-Seek-a-Leadership-Role-Before-January-4-2027",
-    "weak_24h": 0,
+    "weak_24h": 1,
     "halted_24h": false,
     "confirmed": false
    },
@@ -35910,21 +35857,6 @@
     "confirmed": false
    },
    {
-    "s": "EG",
-    "n_24h": 2,
-    "n_7d": 15,
-    "labels": [
-     "legal"
-    ],
-    "warnings": [],
-    "latest": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Everest Group, Ltd. (EG) - Investors Who Suffered Losses",
-    "latest_at": "2026-12-28T17:00:26.369Z",
-    "latest_url": "https://www.newsfilecorp.com/release/321643/SHAREHOLDER-ALERT-Bronstein-Gewirtz-Grossman-LLC-Announces-Class-Action-Against-Everest-Group-Ltd.-EG-Investors-Who-Suffered-Losses-Are-Encouraged-to-Contact-the-Firm",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "LEN",
     "n_24h": 2,
     "n_7d": 15,
@@ -35935,6 +35867,21 @@
     "latest": "Kaplan Fox Encourages Investors of Lennar Corporation (LEN) to Contact the Firm Before the Securities Class Action Deadline on January 11, 2",
     "latest_at": "2026-12-28T12:10:26.368Z",
     "latest_url": "https://www.newsfilecorp.com/release/330363/Kaplan-Fox-Encourages-Investors-of-Lennar-Corporation-LEN-to-Contact-the-Firm-Before-the-Securities-Class-Action-Deadline-on-January-11-2027",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "EG",
+    "n_24h": 2,
+    "n_7d": 14,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Everest Group, Ltd. (EG) - Investors Who Suffered Losses",
+    "latest_at": "2026-12-28T17:00:26.369Z",
+    "latest_url": "https://www.newsfilecorp.com/release/321643/SHAREHOLDER-ALERT-Bronstein-Gewirtz-Grossman-LLC-Announces-Class-Action-Against-Everest-Group-Ltd.-EG-Investors-Who-Suffered-Losses-Are-Encouraged-to-Contact-the-Firm",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
