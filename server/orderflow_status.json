@@ -1,11 +1,11 @@
 {
- "time": "2026-12-28T09:30:21.810176+00:00",
+ "time": "2026-12-28T09:40:30.804171+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 57,
+ "streaming": 55,
  "hot": [
   "COOT",
   "BRLS",
@@ -17,12 +17,12 @@
   "NVDA",
   "TSLA",
   "INTC",
-  "CBRS",
   "BIIB",
   "BKR",
   "BLK",
   "C",
   "CAT",
+  "CBRS",
   "CNC",
   "DUK",
   "DUOL",
@@ -47,8 +47,8 @@
  "line_refused": [
   "CBRS"
  ],
- "line_cap": 57,
- "l1_rows_per_min": 953.4,
+ "line_cap": 55,
+ "l1_rows_per_min": 793.7,
  "watching": {
   "AGLT": [
    "switcher near close"
@@ -69,10 +69,10 @@
    "liquid news news"
   ],
   "BRLS": [
-   "scanner HOT_BY_VOLUME #1"
+   "hot"
   ],
   "BSY": [
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "C": [
    "news news #63162",
@@ -86,10 +86,10 @@
    "news contract-award #63340"
   ],
   "CGTL": [
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "CLRB": [
-   "scanner HOT_BY_VOLUME #18"
+   "scanner HOT_BY_VOLUME #15"
   ],
   "CNC": [
    "news news #63266",
@@ -99,10 +99,10 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "CRML": [
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "CTNT": [
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "DRIO": [
    "scanner TOP_PERC_GAIN #2"
@@ -116,7 +116,7 @@
    "liquid news news"
   ],
   "EHGO": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "ELV": [
    "news news #63267",
@@ -132,14 +132,11 @@
    "news legal #63211",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
-  "ITOC": [
-   "scanner TOP_PERC_GAIN #8"
-  ],
   "IWM": [
    "core"
   ],
   "JDZG": [
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "JOBY": [
    "news news #63165"
@@ -180,38 +177,35 @@
    "liquid news legal"
   ],
   "NTCL": [
-   "scanner HOT_BY_VOLUME #3"
+   "scanner HOT_BY_VOLUME #2"
   ],
   "NVDA": [
    "news legal #63353",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
-  "PARA": [
-   "scanner TOP_PERC_LOSE #10"
-  ],
   "PAX": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "PFAI": [
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "PIII": [
-   "scanner HOT_BY_VOLUME #8"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "QQQ": [
    "core"
   ],
   "RBNE": [
-   "scanner HOT_BY_VOLUME #7"
+   "scanner HOT_BY_VOLUME #8"
   ],
   "SBMT": [
    "news news #63170"
   ],
   "SGLY": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "SHIP": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "SMR": [
    "news legal #63161"
@@ -230,7 +224,7 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "USAR": [
-   "scanner TOP_PERC_GAIN #16"
+   "scanner HOT_BY_VOLUME #24"
   ],
   "VITL": [
    "news news #63173"
@@ -276,7 +270,7 @@
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 29,
+  "minutes": 39,
   "missing": 0,
   "gaps": []
  },
@@ -295,11 +289,11 @@
   ]
  },
  "rows": {
-  "l1": 31150,
-  "trades": 35642,
-  "quotes": 45488,
-  "depth": 127011,
-  "events": 179
+  "l1": 39960,
+  "trades": 40966,
+  "quotes": 54342,
+  "depth": 156128,
+  "events": 191
  },
  "errors": [
   {
@@ -331,6 +325,12 @@
    "code": 2152,
    "symbol": "NVDA",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; EARLY; EDGEA; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknow"
+  },
+  {
+   "t": 1798450259,
+   "code": 101,
+   "symbol": "CBRS",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
