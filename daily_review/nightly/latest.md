@@ -247,3 +247,8 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Near-miss signal: reverse_split_short small on SMX (Security Matters, $7.71). It announced a 1-for-3.74 reverse split on 23 Dec. Alpaca marks it hard to borrow. The research loop's file has IBKR at about 240%/yr with 40,000 shares as of 25 Dec. That costs about 3.3% over the 5-day hold, so the short is possible at IBKR but expensive. Tonight's IBKR borrow list has no row for it.
+- Closed: MEI (deadcat_short small) -45.7% after 10 days. That's the worst near-miss loss so far. The short ran into Methode's sale of its Hetronic business, and there was no stop. Today's headline is a law-firm investor alert, not news. FLEX (short_into_rally) closed +4.7% and UTI +0.5%.
+- Open: RETO +96.3% is still paper-only (no IBKR borrow at entry). MBX and WOLF are held at their 10% stops. JBL is +2.0%, CGEM +3.2% and VVVV +6.8%.
