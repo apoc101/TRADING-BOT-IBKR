@@ -1,5 +1,5 @@
 {
- "time": "2026-12-29T13:28:43.075279+00:00",
+ "time": "2026-12-29T13:39:46.863638+00:00",
  "state": "recording",
  "day": "2026-12-29",
  "connected": true,
@@ -24,14 +24,14 @@
   "AVGO",
   "MSTR",
   "GOOG",
-  "MRVL",
   "AAPL",
+  "MRVL",
   "MSFT",
   "PANW",
   "META",
-  "DG",
   "DVN",
-  "JNJ"
+  "JNJ",
+  "CRWD"
  ],
  "liquid_universe": 841,
  "hot_slots": {
@@ -44,11 +44,9 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "BWAY"
- ],
+ "line_refused": [],
  "line_cap": 55,
- "l1_rows_per_min": 873.3,
+ "l1_rows_per_min": 1411.3,
  "watching": {
   "AAOI": [
    "news news #64780"
@@ -77,42 +75,52 @@
   ],
   "BOSC": [
    "news merger-acquisition #66722",
-   "crawler watchlist #1"
+   "crawler watchlist #2"
   ],
   "BTTC": [
    "scanner TOP_PERC_LOSE #6"
   ],
+  "BWAY": [
+   "news partnership #66670",
+   "crawler watchlist #9"
+  ],
+  "CMND": [
+   "news clinical-trial #66739",
+   "crawler watchlist #1"
+  ],
+  "CRWD": [
+   "news insider sell #65468",
+   "liquid news insider sell, scanner MOST_ACTIVE_USD"
+  ],
   "CTSO": [
    "news 8-K 1.01 #66216",
-   "crawler watchlist #2"
-  ],
-  "CTW": [
-   "news mover 10% #64680"
+   "crawler watchlist #3"
   ],
   "CURX": [
    "scanner TOP_PERC_GAIN #4"
   ],
   "CYAB": [
    "news 8-K 1.01 #64915",
-   "scanner TOP_PERC_LOSE #13"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "DERM": [
    "news 8-K 1.01 #65257",
-   "crawler watchlist #5"
+   "crawler watchlist #7"
   ],
-  "DG": [
-   "news insider sell #65351",
-   "liquid news insider sell, scanner TOP_PERC_LOSE"
+  "DLXY": [
+   "news earnings #66735",
+   "crawler watchlist #4"
   ],
   "DVN": [
    "news 8-K 5.02 #65013",
    "liquid news 8-K 5.02"
   ],
   "FDVS": [
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "GEMI": [
-   "news 13D stake #65352"
+   "news 13D stake #65352",
+   "scanner TOP_PERC_GAIN #25"
   ],
   "GLOP PRA": [
    "scanner TOP_PERC_LOSE #5"
@@ -121,16 +129,12 @@
    "news news #66202",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
-  "HTI": [
-   "news other halt #65890",
-   "scanner TOP_PERC_LOSE #25"
-  ],
   "IH": [
    "news earnings #65969",
-   "scanner HOT_BY_VOLUME #5"
+   "scanner HOT_BY_VOLUME #6"
   ],
   "IOND": [
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #15"
   ],
   "IONQ": [
    "news news #65388",
@@ -151,10 +155,7 @@
   ],
   "LZM": [
    "news other news #66264",
-   "scanner HOT_BY_VOLUME #3"
-  ],
-  "MDXG": [
-   "news merger-acquisition #64708"
+   "scanner HOT_BY_VOLUME #4"
   ],
   "META": [
    "news news #64748",
@@ -162,7 +163,7 @@
   ],
   "MOBX": [
    "news other news #66253",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "MRSH": [
    "news news #65480",
@@ -190,7 +191,7 @@
   ],
   "NEXR": [
    "news fda #66322",
-   "crawler watchlist #4",
+   "crawler watchlist #6",
    "scanner HOT_BY_VOLUME #1"
   ],
   "NVDA": [
@@ -212,7 +213,7 @@
   ],
   "SCAG": [
    "news mover 25% #64816",
-   "scanner TOP_PERC_LOSE #24"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "SGLY": [
    "news mover 10% #64798",
@@ -226,7 +227,7 @@
   ],
   "SPWH": [
    "news tender offer #66642",
-   "crawler watchlist #3"
+   "crawler watchlist #5"
   ],
   "SPY": [
    "core"
@@ -239,15 +240,15 @@
    "scanner TOP_PERC_LOSE #3"
   ],
   "XCUR": [
-   "news 8-K 1.01 #64678"
+   "news 8-K 1.01 #64678",
+   "scanner TOP_PERC_GAIN #19"
   ],
   "XRX": [
-   "news mover 25% #64664",
-   "scanner TOP_PERC_GAIN #25"
+   "news mover 25% #64664"
   ],
   "ZOAR": [
    "news sec-6k #65226",
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #8"
   ]
  },
  "hot_log": [
@@ -311,7 +312,7 @@
  ],
  "quiet": {
   "since": "2026-12-29T09:00:14+00:00",
-  "minutes": 267,
+  "minutes": 278,
   "missing": 0,
   "gaps": []
  },
@@ -330,11 +331,11 @@
   ]
  },
  "rows": {
-  "l1": 236255,
-  "trades": 103158,
-  "quotes": 144050,
-  "depth": 319148,
-  "events": 634
+  "l1": 248365,
+  "trades": 106195,
+  "quotes": 148434,
+  "depth": 328788,
+  "events": 678
  },
  "errors": [
   {
