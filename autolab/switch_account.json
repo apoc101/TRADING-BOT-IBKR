@@ -1,152 +1,70 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "account": "GBP 2,000 on 1 Jan 2023 + GBP 250 a month, 5% of equity a position, max 5 open, same-day signals ranked by expected net, no second position in a stock already held",
  "slots": 5,
  "stake_frac": 0.05,
- "value_gbp": 27674,
+ "value_gbp": 25263,
  "paid_in_gbp": 13750,
- "trades_taken": 439,
- "worst_fall": -0.165,
- "days": 1000,
- "avg_capital_in_use": 0.214,
- "avg_slots_used": 4.46,
- "skipped_slots_full": 1608,
+ "trades_taken": 448,
+ "worst_fall": -0.169,
+ "days": 1001,
+ "avg_capital_in_use": 0.215,
+ "avg_slots_used": 4.45,
+ "skipped_slots_full": 1599,
  "skipped_stock_already_held": 5,
  "skipped_share_above_stake": 0,
- "skipped_barred": 0,
+ "skipped_barred": 1,
  "free_slots": 2,
  "positions": [
-  {
-   "sym": "NVRI",
-   "dir": "long",
-   "part": "buyback_shrink_long|small",
-   "entry_date": "2026-11-02",
-   "hold": 40,
-   "sessions_left": 1,
-   "stake_gbp": 1284,
-   "open_pnl_pct": 29.7,
-   "expect": 0.044
-  },
-  {
-   "sym": "PRKS",
-   "dir": "long",
-   "part": "buyback_shrink_long|small",
-   "entry_date": "2026-11-02",
-   "hold": 40,
-   "sessions_left": 1,
-   "stake_gbp": 1284,
-   "open_pnl_pct": 0.4,
-   "expect": 0.044
-  },
   {
    "sym": "WOR",
    "dir": "long",
    "part": "gap_hold_long|small",
    "entry_date": "2026-12-17",
    "hold": 20,
-   "sessions_left": 13,
-   "stake_gbp": 1380,
-   "open_pnl_pct": 2.9,
+   "sessions_left": 12,
+   "stake_gbp": 1304,
+   "open_pnl_pct": 2.2,
    "expect": 0.033
+  },
+  {
+   "sym": "CGEM",
+   "dir": "long",
+   "part": "new_low_capitulation_long|small",
+   "entry_date": "2026-12-23",
+   "hold": 20,
+   "sessions_left": 16,
+   "stake_gbp": 1285,
+   "open_pnl_pct": -4.2,
+   "expect": 0.023
+  },
+  {
+   "sym": "EUDA",
+   "dir": "short",
+   "part": "squeeze_short_live_rule|small",
+   "entry_date": "2026-12-29",
+   "hold": 10,
+   "sessions_left": 9,
+   "stake_gbp": 1265,
+   "open_pnl_pct": 14.6,
+   "expect": 0.054,
+   "borrowable_at_entry": true
   }
  ],
  "also": {
   "5x10pct": {
-   "value_gbp": 55578,
+   "value_gbp": 46514,
    "paid_in_gbp": 13750,
    "positions": [
-    {
-     "sym": "NVRI",
-     "dir": "long",
-     "part": "buyback_shrink_long|small",
-     "entry_date": "2026-11-02",
-     "hold": 40,
-     "sessions_left": 1,
-     "stake_gbp": 4874,
-     "open_pnl_pct": 29.7,
-     "expect": 0.044
-    },
-    {
-     "sym": "PRKS",
-     "dir": "long",
-     "part": "buyback_shrink_long|small",
-     "entry_date": "2026-11-02",
-     "hold": 40,
-     "sessions_left": 1,
-     "stake_gbp": 4874,
-     "open_pnl_pct": 0.4,
-     "expect": 0.044
-    },
     {
      "sym": "WOR",
      "dir": "long",
      "part": "gap_hold_long|small",
      "entry_date": "2026-12-17",
      "hold": 20,
-     "sessions_left": 13,
-     "stake_gbp": 5536,
-     "open_pnl_pct": 2.9,
-     "expect": 0.033
-    }
-   ]
-  },
-  "10x5pct": {
-   "value_gbp": 39114,
-   "paid_in_gbp": 13750,
-   "positions": [
-    {
-     "sym": "NVRI",
-     "dir": "long",
-     "part": "buyback_shrink_long|small",
-     "entry_date": "2026-11-02",
-     "hold": 40,
-     "sessions_left": 1,
-     "stake_gbp": 1752,
-     "open_pnl_pct": 29.7,
-     "expect": 0.044
-    },
-    {
-     "sym": "PRKS",
-     "dir": "long",
-     "part": "buyback_shrink_long|small",
-     "entry_date": "2026-11-02",
-     "hold": 40,
-     "sessions_left": 1,
-     "stake_gbp": 1752,
-     "open_pnl_pct": 0.4,
-     "expect": 0.044
-    },
-    {
-     "sym": "DD",
-     "dir": "long",
-     "part": "first_new_high_long|main",
-     "entry_date": "2026-11-04",
-     "hold": 40,
-     "sessions_left": 3,
-     "stake_gbp": 1798,
-     "open_pnl_pct": -0.8,
-     "expect": 0.044
-    },
-    {
-     "sym": "JJSF",
-     "dir": "long",
-     "part": "first_new_high_long|small",
-     "entry_date": "2026-11-19",
-     "hold": 60,
-     "sessions_left": 34,
-     "stake_gbp": 1812,
-     "open_pnl_pct": -6.7,
-     "expect": 0.01
-    },
-    {
-     "sym": "WOR",
-     "dir": "long",
-     "part": "gap_hold_long|small",
-     "entry_date": "2026-12-17",
-     "hold": 20,
-     "sessions_left": 13,
-     "stake_gbp": 1972,
-     "open_pnl_pct": 2.9,
+     "sessions_left": 12,
+     "stake_gbp": 4958,
+     "open_pnl_pct": 2.2,
      "expect": 0.033
     },
     {
@@ -155,21 +73,95 @@
      "part": "new_low_capitulation_long|small",
      "entry_date": "2026-12-23",
      "hold": 20,
-     "sessions_left": 17,
-     "stake_gbp": 1958,
-     "open_pnl_pct": -3.8,
+     "sessions_left": 16,
+     "stake_gbp": 4818,
+     "open_pnl_pct": -4.2,
      "expect": 0.023
     },
     {
-     "sym": "XIFR",
+     "sym": "EUDA",
      "dir": "short",
-     "part": "ext_volume_gap_fade_short|small",
-     "entry_date": "2026-12-24",
-     "hold": 3,
-     "sessions_left": 1,
-     "stake_gbp": 1961,
-     "open_pnl_pct": 1.0,
-     "expect": 0.04,
+     "part": "squeeze_short_live_rule|small",
+     "entry_date": "2026-12-29",
+     "hold": 10,
+     "sessions_left": 9,
+     "stake_gbp": 4668,
+     "open_pnl_pct": 14.6,
+     "expect": 0.054,
+     "borrowable_at_entry": true
+    }
+   ]
+  },
+  "10x5pct": {
+   "value_gbp": 30905,
+   "paid_in_gbp": 13750,
+   "positions": [
+    {
+     "sym": "DD",
+     "dir": "long",
+     "part": "first_new_high_long|main",
+     "entry_date": "2026-11-04",
+     "hold": 40,
+     "sessions_left": 2,
+     "stake_gbp": 1492,
+     "open_pnl_pct": -1.0,
+     "expect": 0.044
+    },
+    {
+     "sym": "JJSF",
+     "dir": "long",
+     "part": "first_new_high_long|small",
+     "entry_date": "2026-11-19",
+     "hold": 60,
+     "sessions_left": 33,
+     "stake_gbp": 1475,
+     "open_pnl_pct": -8.6,
+     "expect": 0.01
+    },
+    {
+     "sym": "WOR",
+     "dir": "long",
+     "part": "gap_hold_long|small",
+     "entry_date": "2026-12-17",
+     "hold": 20,
+     "sessions_left": 12,
+     "stake_gbp": 1609,
+     "open_pnl_pct": 2.2,
+     "expect": 0.033
+    },
+    {
+     "sym": "CGEM",
+     "dir": "long",
+     "part": "new_low_capitulation_long|small",
+     "entry_date": "2026-12-23",
+     "hold": 20,
+     "sessions_left": 16,
+     "stake_gbp": 1572,
+     "open_pnl_pct": -4.2,
+     "expect": 0.023
+    },
+    {
+     "sym": "EUDA",
+     "dir": "short",
+     "part": "squeeze_short_live_rule|small",
+     "entry_date": "2026-12-29",
+     "hold": 10,
+     "sessions_left": 9,
+     "stake_gbp": 1554,
+     "open_pnl_pct": 14.6,
+     "expect": 0.054,
+     "borrowable_at_entry": true
+    },
+    {
+     "sym": "SMX",
+     "dir": "short",
+     "part": "reverse_split_short|small",
+     "entry_date": "2026-12-29",
+     "hold": 5,
+     "sessions_left": 4,
+     "stake_gbp": 1554,
+     "open_pnl_pct": 0.1,
+     "expect": 0.025,
      "borrowable_at_entry": true
     }
    ]
