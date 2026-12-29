@@ -2,10 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-29T01:45:08+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2026-12-29T01:45:09+00:00 <server> python[146218]: 2026-12-29 01:45:09,131 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-29T01:45:09+00:00 <server> python[146218]: 2026-12-29 01:45:09,132 INFO Connected
-2026-12-29T01:45:09+00:00 <server> python[146218]: 2026-12-29 01:45:09,154 INFO Logged on to server version 228
 2026-12-29T01:45:09+00:00 <server> python[146218]: 2026-12-29 01:45:09,171 INFO API connection ready
 2026-12-29T01:45:09+00:00 <server> python[146218]: 2026-12-29 01:45:09,172 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
 2026-12-29T01:45:09+00:00 <server> python[146218]: 2026-12-29 01:45:09,172 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
@@ -80,3 +76,9 @@ ActiveState=activating
 2026-12-29T05:15:29+00:00 <server> python[146218]: 2026-12-29 05:15:29,386 INFO 2025-06-24|UPXI: trades done (11826) quotes done (4923), 1038 requests so far
 2026-12-29T05:16:29+00:00 <server> python[146218]: 2026-12-29 05:16:29,567 INFO 2025-06-24|MAAS: trades done (3280) quotes done (632), 1043 requests so far
 2026-12-29T05:16:53+00:00 <server> python[146218]: 2026-12-29 05:16:53,434 INFO 2025-06-25|QS: trades empty (0) quotes empty (0), 1045 requests so far
+2026-12-29T05:26:39+00:00 <server> python[146218]: 2026-12-29 05:26:39,928 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
+2026-12-29T05:26:40+00:00 <server> python[146218]: 2026-12-29 05:26:40,806 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
+2026-12-29T05:27:06+00:00 <server> python[146218]: 2026-12-29 05:27:06,970 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
+2026-12-29T05:27:07+00:00 <server> python[146218]: 2026-12-29 05:27:07,112 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
+2026-12-29T05:27:09+00:00 <server> python[146218]: 2026-12-29 05:27:09,269 INFO Warning 1102, reqId -1: Connectivity between IBKR and Trader Workstation has been restored - data maintained. All data farms are connected: eufarm; euhmds; ushmds; secdefeu.
+2026-12-29T05:29:10+00:00 <server> python[146218]: 2026-12-29 05:29:10,574 INFO 2025-06-25|SRFM: trades mismatch (None) quotes skipped (None), 1105 requests so far
