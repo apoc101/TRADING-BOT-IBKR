@@ -1,5 +1,5 @@
 {
- "time": "2026-12-29T17:24:46.326311+00:00",
+ "time": "2026-12-29T17:34:50.354680+00:00",
  "state": "recording",
  "day": "2026-12-29",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "AUC",
   "SNTI",
+  "AUC",
   "SAGT"
  ],
  "selection": "2026-12-11.strata3",
@@ -28,15 +28,15 @@
   "CRWD",
   "OKTA",
   "CSCO",
-  "DVN",
   "JCI",
   "JNJ",
-  "KEYS"
+  "KEYS",
+  "CBRS"
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "AUC": "catalyst",
   "SNTI": "flex",
+  "AUC": "catalyst",
   "SAGT": "nonews"
  },
  "no_data": [],
@@ -48,7 +48,7 @@
   "PETS"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 3164.4,
+ "l1_rows_per_min": 3027.9,
  "watching": {
   "AAPL": [
    "news news #65066",
@@ -87,15 +87,23 @@
   "BODI": [
    "news mover 10% #67048",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "BOSC": [
    "news merger-acquisition #66722",
    "crawler watchlist #4"
   ],
+  "CBRS": [
+   "news legal #65241",
+   "liquid news legal, scanner TOP_PERC_LOSE"
+  ],
   "CCOI": [
    "news 8-K 5.02 #65199",
    "scanner TOP_PERC_LOSE #4"
+  ],
+  "CLDI": [
+   "news insider buy #65467",
+   "scanner TOP_PERC_GAIN #22"
   ],
   "CMND": [
    "news clinical-trial #66739",
@@ -108,7 +116,7 @@
   "CSAI": [
    "news mover 10% #67159",
    "crawler watchlist #42",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "CSCO": [
    "news news #65472",
@@ -129,15 +137,11 @@
   ],
   "DUO": [
    "gap +813% pm $0.0m",
-   "scanner TOP_PERC_LOSE #7"
-  ],
-  "DVN": [
-   "news 8-K 5.02 #65013",
-   "liquid news 8-K 5.02"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "EIGQ": [
    "news merger-acquisition #66025",
-   "scanner TOP_PERC_LOSE #16"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "GEMI": [
    "gap +11% pm $0.2m",
@@ -158,18 +162,9 @@
    "news earnings #66804",
    "liquid news earnings"
   ],
-  "JEM": [
-   "gap +2041% pm $4.7m",
-   "scanner TOP_PERC_GAIN #16"
-  ],
   "JNJ": [
    "news FDA approval #65847",
    "liquid news FDA approval"
-  ],
-  "JUNS": [
-   "news 13D stake #65587",
-   "crawler watchlist #50",
-   "scanner TOP_PERC_GAIN #24"
   ],
   "KEYS": [
    "news DoD contract #66248",
@@ -178,6 +173,10 @@
   "LZM": [
    "news other news #66264",
    "scanner HOT_BY_VOLUME #20"
+  ],
+  "MAAS": [
+   "news volatility pause #67056",
+   "scanner TOP_PERC_LOSE #1"
   ],
   "META": [
    "news news #65595",
@@ -195,7 +194,7 @@
   "NFE": [
    "news news #66915",
    "crawler watchlist #35",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "NNVC": [
    "news clinical-trial #66805",
@@ -217,17 +216,18 @@
    "core"
   ],
   "SAGT": [
-   "hot"
+   "crawler watchlist #15",
+   "scanner TOP_PERC_GAIN #16"
   ],
   "SGLY": [
    "gap +26% pm $16.7m",
    "news mover 25% #67033",
    "crawler watchlist #3",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "SGRX": [
    "news offering #66848",
-   "scanner HOT_BY_VOLUME #9"
+   "scanner HOT_BY_VOLUME #8"
   ],
   "SMX": [
    "news mover 10% #67088",
@@ -252,7 +252,7 @@
   "THH": [
    "news mover 10% #67342",
    "crawler watchlist #44",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "TSLA": [
    "news news #66223",
@@ -261,22 +261,22 @@
   "UP": [
    "news mover 10% #67155",
    "crawler watchlist #39",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "VAI": [
    "news mover 10% #67316",
    "crawler watchlist #36",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "XCH": [
    "gap +17% pm $0.2m",
    "news mover 10% #67040",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #24"
   ],
   "YAAS": [
    "news mover 10% #67147",
    "crawler watchlist #43",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "ZOAR": [
    "gap +12% pm $0.0m",
@@ -428,16 +428,16 @@
  ],
  "quiet": {
   "since": "2026-12-29T09:00:14+00:00",
-  "minutes": 503,
+  "minutes": 513,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "AUC": [
+  "SNTI": [
    "NASDAQ",
    "IEX"
   ],
-  "SNTI": [
+  "AUC": [
    "NASDAQ",
    "IEX"
   ],
@@ -447,11 +447,11 @@
   ]
  },
  "rows": {
-  "l1": 1142837,
-  "trades": 262662,
-  "quotes": 266737,
-  "depth": 968296,
-  "events": 1379
+  "l1": 1176429,
+  "trades": 263730,
+  "quotes": 267679,
+  "depth": 974322,
+  "events": 1394
  },
  "errors": [
   {
