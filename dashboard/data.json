@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-29T20:32:17.123676+00:00",
+ "generated_at": "2026-12-29T20:42:14.968929+00:00",
  "log_day": "2026-12-29",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-29T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-29T15:32:13-05:00",
+  "last_pass_at": "2026-12-29T15:42:11-05:00",
   "last_bar": 23,
   "last_error": null,
   "runs": [
+   {
+    "id": 52609524197,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2026-12-29T20:41:36Z",
+    "updated_at": "2026-12-29T20:41:43Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52609524197"
+   },
    {
     "id": 52607774138,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-29T20:31:34Z",
-    "updated_at": "2026-12-29T20:31:43Z",
+    "updated_at": "2026-12-29T20:32:24Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52607774138"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-29T16:16:35Z",
     "updated_at": "2026-12-29T16:17:23Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52561685397"
-   },
-   {
-    "id": 52558823610,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-29T16:01:34Z",
-    "updated_at": "2026-12-29T16:02:27Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52558823610"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-29T15:32:00-05:00",
+  "as_of": "2026-12-29T15:42:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 17,
@@ -8279,6 +8279,10 @@
    {
     "at": "2026-12-29T15:32:13-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-29T15:42:11-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8409,6 +8413,11 @@
    },
    {
     "at": "2026-12-29T15:32:13-05:00",
+    "bar": 23,
+    "open": 0
+   },
+   {
+    "at": "2026-12-29T15:42:11-05:00",
     "bar": 23,
     "open": 0
    }
@@ -8678,7 +8687,7 @@
   },
   {
    "date": "2026-12-29",
-   "passes": 26,
+   "passes": 27,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -22110,11 +22119,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-29T20:32:15+00:00",
+  "checked_at": "2026-12-29T20:42:13+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 26,
+  "passes_today": 27,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -24404,8 +24413,8 @@
     "open_pct": -7.97,
     "sessions_held": 39,
     "sessions_left": 1,
-    "now": 27.97,
-    "now_pct": -7.11
+    "now": 27.96,
+    "now_pct": -7.14
    },
    {
     "symbol": "NOMD",
@@ -24427,8 +24436,8 @@
     "open_pct": 1.01,
     "sessions_held": 39,
     "sessions_left": 1,
-    "now": 12.02,
-    "now_pct": 0.75
+    "now": 12.0,
+    "now_pct": 0.59
    },
    {
     "symbol": "RETO",
@@ -24450,8 +24459,8 @@
     "open_pct": 97.8,
     "sessions_held": 4,
     "sessions_left": 1,
-    "now": 0.124,
-    "now_pct": 97.87,
+    "now": 0.1252,
+    "now_pct": 97.85,
     "n": 25,
     "nl": "mover 25%, volatility pause, mover 50%, mover 100%, mover 10%, offering",
     "nw": "offering"
@@ -24476,8 +24485,8 @@
     "open_pct": 10.11,
     "sessions_held": 19,
     "sessions_left": 1,
-    "now": 21.735,
-    "now_pct": 8.73
+    "now": 21.65,
+    "now_pct": 8.3
    },
    {
     "symbol": "DD",
@@ -24499,8 +24508,8 @@
     "open_pct": -0.76,
     "sessions_held": 37,
     "sessions_left": 3,
-    "now": 153.5,
-    "now_pct": -0.74
+    "now": 153.29,
+    "now_pct": -0.88
    },
    {
     "symbol": "DEO",
@@ -24522,8 +24531,8 @@
     "open_pct": -0.01,
     "sessions_held": 35,
     "sessions_left": 5,
-    "now": 97.405,
-    "now_pct": -0.8,
+    "now": 97.42,
+    "now_pct": -0.78,
     "n": 2,
     "nl": "news"
    },
@@ -24548,11 +24557,11 @@
     "sessions_held": 13,
     "sessions_left": 7,
     "acct_pct": -6.86,
-    "now": 64.425,
-    "now_pct": -8.94,
-    "acct_now_pct": -8.94,
-    "pnl_gbp": -4.47,
-    "pnl10_gbp": -4.47,
+    "now": 64.365,
+    "now_pct": -9.02,
+    "acct_now_pct": -9.02,
+    "pnl_gbp": -4.51,
+    "pnl10_gbp": -4.51,
     "n": 4,
     "nl": "sec-6k, other news, news"
    },
@@ -24577,11 +24586,11 @@
     "sessions_held": 13,
     "sessions_left": 7,
     "acct_pct": -18.05,
-    "now": 12.285,
-    "now_pct": -17.88,
-    "acct_now_pct": -17.88,
-    "pnl_gbp": -8.94,
-    "pnl10_gbp": -8.94
+    "now": 12.24,
+    "now_pct": -18.18,
+    "acct_now_pct": -18.18,
+    "pnl_gbp": -9.09,
+    "pnl10_gbp": -9.09
    },
    {
     "symbol": "ABVX",
@@ -24628,8 +24637,8 @@
     "open_pct": 0.14,
     "sessions_held": 2,
     "sessions_left": 8,
-    "now": 204.82,
-    "now_pct": -1.03,
+    "now": 204.89,
+    "now_pct": -1.0,
     "n": 2,
     "nl": "news"
    },
@@ -24653,8 +24662,8 @@
     "open_pct": 1.56,
     "sessions_held": 2,
     "sessions_left": 8,
-    "now": 81.54,
-    "now_pct": 0.25,
+    "now": 81.59,
+    "now_pct": 0.31,
     "n": 2,
     "nl": "legal, other news"
    },
@@ -24679,11 +24688,11 @@
     "sessions_held": 12,
     "sessions_left": 8,
     "acct_pct": 8.37,
-    "now": 9.855,
-    "now_pct": 7.76,
-    "acct_now_pct": 7.76,
-    "pnl_gbp": 4.84,
-    "pnl10_gbp": 4.84,
+    "now": 9.865,
+    "now_pct": 7.87,
+    "acct_now_pct": 7.87,
+    "pnl_gbp": 4.91,
+    "pnl10_gbp": 4.91,
     "n": 1,
     "nl": "other news"
    },
@@ -24707,9 +24716,9 @@
     "open_pct": 8.6,
     "sessions_held": 11,
     "sessions_left": 9,
-    "now": 14.185,
-    "now_pct": 9.96,
-    "pnl10_gbp": 17.09
+    "now": 14.18,
+    "now_pct": 9.92,
+    "pnl10_gbp": 17.02
    },
    {
     "symbol": "DAKT",
@@ -24755,9 +24764,9 @@
     "open_pct": -7.37,
     "sessions_held": 11,
     "sessions_left": 9,
-    "now": 19.305,
-    "now_pct": -6.38,
-    "pnl10_gbp": -12.04
+    "now": 19.33,
+    "now_pct": -6.26,
+    "pnl10_gbp": -11.82
    },
    {
     "symbol": "SF",
@@ -24779,8 +24788,8 @@
     "open_pct": 2.51,
     "sessions_held": 10,
     "sessions_left": 10,
-    "now": 64.095,
-    "now_pct": 1.13,
+    "now": 64.005,
+    "now_pct": 0.99,
     "n": 6,
     "nl": "news"
    },
@@ -24805,11 +24814,11 @@
     "sessions_held": 7,
     "sessions_left": 13,
     "acct_pct": 2.88,
-    "now": 66.59,
-    "now_pct": 2.6,
-    "acct_now_pct": 2.6,
-    "pnl_gbp": 4.49,
-    "pnl10_gbp": 4.46
+    "now": 66.44,
+    "now_pct": 2.37,
+    "acct_now_pct": 2.37,
+    "pnl_gbp": 4.1,
+    "pnl10_gbp": 4.07
    },
    {
     "symbol": "MLKN",
@@ -24831,8 +24840,8 @@
     "open_pct": 3.78,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 13.665,
-    "now_pct": 5.28,
+    "now": 13.655,
+    "now_pct": 5.2,
     "n": 1,
     "nl": "other news"
    },
@@ -24856,8 +24865,8 @@
     "open_pct": -7.27,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 8.035,
-    "now_pct": -8.69,
+    "now": 8.03,
+    "now_pct": -8.75,
     "n": 2,
     "nl": "news"
    },
@@ -24881,8 +24890,8 @@
     "open_pct": -7.39,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 12.895,
-    "now_pct": -10.14,
+    "now": 12.905,
+    "now_pct": -10.07,
     "n": 1,
     "nl": "FDA approval"
    },
@@ -24907,11 +24916,11 @@
     "sessions_held": 4,
     "sessions_left": 16,
     "acct_pct": 1.01,
-    "now": 17.995,
-    "now_pct": 0.87,
-    "acct_now_pct": 0.87,
-    "pnl_gbp": 1.76,
-    "pnl10_gbp": 1.7,
+    "now": 18.005,
+    "now_pct": 0.92,
+    "acct_now_pct": 0.92,
+    "pnl_gbp": 1.86,
+    "pnl10_gbp": 1.8,
     "n": 3,
     "nl": "insider sell, earnings, news"
    },
@@ -24935,8 +24944,8 @@
     "open_pct": -3.84,
     "sessions_held": 3,
     "sessions_left": 17,
-    "now": 7.285,
-    "now_pct": -3.51,
+    "now": 7.25,
+    "now_pct": -3.97,
     "n": 4,
     "nl": "insider sell"
    },
@@ -24960,8 +24969,8 @@
     "open_pct": -0.29,
     "sessions_held": 22,
     "sessions_left": 18,
-    "now": 53.59,
-    "now_pct": -0.08,
+    "now": 53.565,
+    "now_pct": -0.13,
     "n": 1,
     "nl": "trial completed"
    },
@@ -24985,8 +24994,8 @@
     "open_pct": 33.57,
     "sessions_held": 19,
     "sessions_left": 21,
-    "now": 17.03,
-    "now_pct": 33.26,
+    "now": 17.025,
+    "now_pct": 33.22,
     "n": 1,
     "nl": "news"
    },
@@ -25010,8 +25019,8 @@
     "open_pct": -7.2,
     "sessions_held": 19,
     "sessions_left": 21,
-    "now": 7.195,
-    "now_pct": -5.82,
+    "now": 7.185,
+    "now_pct": -5.96,
     "n": 3,
     "nl": "sec-8k, 8-K 5.07, leadership-change"
    },
@@ -25058,8 +25067,8 @@
     "open_pct": -4.75,
     "sessions_held": 5,
     "sessions_left": 35,
-    "now": 36.9,
-    "now_pct": 1.37,
+    "now": 36.91,
+    "now_pct": 1.4,
     "n": 4,
     "nl": "sec-6k, 13D stake, other news"
    },
@@ -25083,8 +25092,8 @@
     "open_pct": 1.36,
     "sessions_held": 5,
     "sessions_left": 35,
-    "now": 135.175,
-    "now_pct": 3.64,
+    "now": 135.11,
+    "now_pct": 3.59,
     "n": 3,
     "nl": "news"
    },
@@ -25905,20 +25914,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2016.03,
-   "since_start_gbp": 16.03,
-   "today_gbp": -2.1,
+   "value_gbp": 2015.61,
+   "since_start_gbp": 15.61,
+   "today_gbp": -2.52,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-29T15:32:16.637302-05:00"
+   "at": "2026-12-29T15:42:14.395328-05:00"
   },
   "account10_live": {
-   "value_gbp": 1915.98,
-   "since_start_gbp": -84.02,
-   "today_gbp": 3.28,
+   "value_gbp": 1915.72,
+   "since_start_gbp": -84.28,
+   "today_gbp": 3.02,
    "positions": 8,
    "priced": 8,
-   "at": "2026-12-29T15:32:16.637302-05:00"
+   "at": "2026-12-29T15:42:14.395328-05:00"
   },
   "news_feeds": [
    {
@@ -26169,6 +26178,32 @@
     "value": null
    },
    {
+    "s": "CULP",
+    "kind": "Insider bought $10,000+",
+    "part": "insider_buyback_book_long",
+    "side": "buy",
+    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
+    "on": false,
+    "at": "2026-12-29T20:39:26.307Z",
+    "title": "CULP President & CEO CULP ROBERT GEORGE IV bought 4,417 shares at about $4.17",
+    "url": "https://www.sec.gov/Archives/edgar/data/723603/000129428026000010/0001294280-26-000010-index.htm",
+    "cap": 57867178,
+    "value": 18419
+   },
+   {
+    "s": "BPRE",
+    "kind": "Insider bought $10,000+",
+    "part": "insider_buyback_book_long",
+    "side": "buy",
+    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
+    "on": false,
+    "at": "2026-12-29T20:33:26.273Z",
+    "title": "BPRE  KAMFAR RAMIN bought 75,000 shares at about $11.64",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551047/000139834426022410/0001398344-26-022410-index.htm",
+    "cap": null,
+    "value": 872828
+   },
+   {
     "s": "BY",
     "kind": "Insider bought $10,000+",
     "part": "insider_buyback_book_long",
@@ -26338,19 +26373,6 @@
     "value": 12700
    },
    {
-    "s": "BPRE",
-    "kind": "Insider bought $10,000+",
-    "part": "insider_buyback_book_long",
-    "side": "buy",
-    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
-    "on": false,
-    "at": "2026-12-28T22:42:26.349Z",
-    "title": "BPRE  KAMFAR RAMIN bought 30,000 shares at about $11.51",
-    "url": "https://www.sec.gov/Archives/edgar/data/1551047/000139834426022295/0001398344-26-022295-index.htm",
-    "cap": null,
-    "value": 345246
-   },
-   {
     "s": "XBP",
     "kind": "Insider bought $10,000+",
     "part": "insider_buyback_book_long",
@@ -26427,19 +26449,6 @@
     "url": "https://www.sec.gov/Archives/edgar/data/65433/000151028126000572/0001510281-26-000572-index.htm",
     "cap": null,
     "value": 139558
-   },
-   {
-    "s": "BBCI",
-    "kind": "Insider bought $10,000+",
-    "part": "insider_buyback_book_long",
-    "side": "buy",
-    "next": "Feeds the insiders-and-buybacks book: a signal when $100k+ of buys in 10 sessions at a $1bn+ company.",
-    "on": false,
-    "at": "2026-12-28T18:26:26.344Z",
-    "title": "BBCI Chief Executive Officer LOO SEE YUEN bought 114,153 shares at about $3.82",
-    "url": "https://www.sec.gov/Archives/edgar/data/1986694/000149315226058366/0001493152-26-058366-index.htm",
-    "cap": null,
-    "value": 435872
    }
   ]
  },
@@ -32324,7 +32333,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-29T20:32:04.739963+00:00",
+  "fetched_at": "2026-12-29T20:42:01.578332+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -32529,8 +32538,8 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 91,
-    "up_10": 91,
+    "listed": 92,
+    "up_10": 92,
     "up_25": 60,
     "up_50": 14,
     "up_100": 3,
@@ -32659,8 +32668,8 @@
     },
     {
      "theme": "other",
-     "movers": 76,
-     "avg": 30.6,
+     "movers": 77,
+     "avg": 30.5,
      "low_float": 36,
      "tickers": [
       {
@@ -33630,6 +33639,271 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-29T20:41:26.328Z",
+    "s": "NXST",
+    "label": "insider sell",
+    "title": "NXST EVP, Operations Russell Blake sold 1,326 shares at about $216.04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526513282/0001193125-26-513282-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": true,
+    "cap": 6622206076,
+    "ins": {
+     "role": "EVP, Operations",
+     "roles": [
+      "officer"
+     ],
+     "owner": "Russell Blake",
+     "transaction_code": "S",
+     "shares": 1326,
+     "price": 216.04,
+     "value_usd": 286469,
+     "shares_after": 2757,
+     "trade_dates": [
+      "2026-12-28"
+     ],
+     "filed_at": "2026-12-29T20:40:52.000Z",
+     "planned_10b5_1": false,
+     "value": 286469,
+     "pct_of_holding": 0.3248
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T20:41:26.328Z",
+    "s": "RICK",
+    "label": "small insider buy",
+    "title": "RICK Interim CFO Molina Albert M. bought 400 shares at about $21.50",
+    "url": "https://www.sec.gov/Archives/edgar/data/935419/000162828026081401/0001628280-26-081401-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 164815420,
+    "ins": {
+     "role": "Interim CFO",
+     "roles": [
+      "officer"
+     ],
+     "owner": "Molina Albert M.",
+     "transaction_code": "P",
+     "shares": 400,
+     "price": 21.5,
+     "value_usd": 8600,
+     "shares_after": 500,
+     "trade_dates": [
+      "2026-12-29"
+     ],
+     "filed_at": "2026-12-29T20:37:17.000Z",
+     "planned_10b5_1": false,
+     "value": 8600,
+     "pct_of_holding": 0.8
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T20:40:26.323Z",
+    "s": "INTC",
+    "label": "legal",
+    "title": "INTC DEADLINE: ROSEN, SKILLED INVESTOR RIGHTS COUNSEL, Encourages Intel Corporation Investors to Secure Counsel Before Important January 12 Deadline in Securiti",
+    "url": "https://www.newsfilecorp.com/release/330501/INTC-DEADLINE-ROSEN-SKILLED-INVESTOR-RIGHTS-COUNSEL-Encourages-Intel-Corporation-Investors-to-Secure-Counsel-Before-Important-January-12-Deadline-in-Securities-Class-Action-Lawsuit-INTC",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 308270000000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-29T20:39:26.307Z",
+    "s": "CULP",
+    "label": "insider buy",
+    "title": "CULP President & CEO CULP ROBERT GEORGE IV bought 4,417 shares at about $4.17",
+    "url": "https://www.sec.gov/Archives/edgar/data/723603/000129428026000010/0001294280-26-000010-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 57867178,
+    "ins": {
+     "role": "President & CEO",
+     "roles": [
+      "director",
+      "officer"
+     ],
+     "owner": "CULP ROBERT GEORGE IV",
+     "transaction_code": "P",
+     "shares": 4417,
+     "price": 4.17,
+     "value_usd": 18419,
+     "shares_after": 150008,
+     "trade_dates": [
+      "2026-12-28"
+     ],
+     "filed_at": "2026-12-29T20:35:29.000Z",
+     "planned_10b5_1": false,
+     "value": 18419,
+     "pct_of_holding": 0.0294
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T20:36:26.322Z",
+    "s": "RC",
+    "label": "mover 10%",
+    "title": "RC up 24% at $5.3, 160.2M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 695392853,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T20:36:26.322Z",
+    "s": "TCOM",
+    "label": "legal",
+    "title": "ROSEN, RECOGNIZED INVESTOR COUNSEL, Encourages Trip.com Group Limited Investors to Secure Counsel Before Important Deadline in Securities Class Action - TCOM",
+    "url": "https://www.newsfilecorp.com/release/330544/ROSEN-RECOGNIZED-INVESTOR-COUNSEL-Encourages-Trip.com-Group-Limited-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-TCOM",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 28062010397,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T20:34:26.348Z",
+    "s": "IRS",
+    "label": "news",
+    "title": "IRSA Inversiones y Representaciones S.A. Reports Share Repurchase Details",
+    "url": "https://www.nasdaq.com/articles/irsa-inversiones-y-representaciones-sociedad-anonima-reports-share-repurchase-details",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 10085701790,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T20:34:26.348Z",
+    "s": "IRS",
+    "label": "news",
+    "title": "IRSA Inversiones y Representaciones S.A. Reports Common Shares Acquisition",
+    "url": "https://www.nasdaq.com/articles/irsa-inversiones-y-representaciones-sociedad-anonima-reports-common-shares-acquisition-2",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 10085701790,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T20:33:26.273Z",
+    "s": "BPRE",
+    "label": "insider buy",
+    "title": "BPRE  KAMFAR RAMIN bought 75,000 shares at about $11.64",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551047/000139834426022410/0001398344-26-022410-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": {
+     "role": "director",
+     "roles": [
+      "director"
+     ],
+     "owner": "KAMFAR RAMIN",
+     "transaction_code": "P",
+     "shares": 75000,
+     "price": 11.6377,
+     "value_usd": 872828,
+     "shares_after": 4742986,
+     "trade_dates": [
+      "2026-12-28"
+     ],
+     "filed_at": "2026-12-29T20:30:31.000Z",
+     "planned_10b5_1": false,
+     "value": 872828,
+     "pct_of_holding": 0.0158
+    },
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T20:33:26.273Z",
+    "s": "AMUB",
+    "label": "offering",
+    "title": "AMUB filed 424B3",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114446/000183988226061895/0001839882-26-061895-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [
+     "offering"
+    ],
+    "lc": true,
+    "cap": 82946135998,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-29T20:31:26.246Z",
     "s": "GWRS",
@@ -35785,199 +36059,9 @@
     "halt": null,
     "first": false,
     "ours": true
-   },
-   {
-    "at": "2026-12-29T18:16:26.289Z",
-    "s": "QNME",
-    "label": "mover 10%",
-    "title": "QNME up 23% at $3.2243, 35.0M shares: QNME 8-K Item 7.01: Regulation FD Disclosure",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 96515588,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:16:26.289Z",
-    "s": "GDHG",
-    "label": "mover 25%",
-    "title": "GDHG up 25% at $1.28, 2.5M shares: GDHG: IBKR borrow fee more than doubled (72.8164% to 215.7317%)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 2582737,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:16:26.289Z",
-    "s": "BRFH",
-    "label": "mover 25%",
-    "title": "BRFH up 26% at $0.6049, 16.5M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 6266954,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:16:26.289Z",
-    "s": "SFWL",
-    "label": "volatility pause",
-    "title": "SFWL halted 13:15:30.166 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 433111943,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:16:26.289Z",
-    "s": "INUV",
-    "label": "sec-8k",
-    "title": "INUV filed 8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/829323/000165495426010873/0001654954-26-010873-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 3233162,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:14:26.284Z",
-    "s": "GDHG",
-    "label": "mover 10%",
-    "title": "GDHG up 23% at $1.25, 2.5M shares: GDHG: IBKR borrow fee more than doubled (72.8164% to 215.7317%)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 2582737,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:14:26.284Z",
-    "s": "JEM",
-    "label": "mover 25%",
-    "title": "JEM up 25% at $6.19, 26.3M shares: JEM resumes trading 08:00:00 ET after corporate action halt",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 11162892,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:14:26.284Z",
-    "s": "QNME",
-    "label": "mover 25%",
-    "title": "QNME up 25% at $3.2899, 35.0M shares: QNME 8-K Item 7.01: Regulation FD Disclosure",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 96515588,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:10:26.253Z",
-    "s": "NCT",
-    "label": "mover 25%",
-    "title": "NCT up 27% at $10.7, 0.3M shares: NCT resumes trading 13:05:04 ET after volatility trading pause halt",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 2236995,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T18:08:26.354Z",
-    "s": "NCT",
-    "label": "mover 10%",
-    "title": "NCT up 23% at $10.38, 0.3M shares: NCT resumes trading 13:05:04 ET after volatility trading pause halt",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 2236995,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 2554,
+  "signals_3d": 2563,
   "ours": [
    {
     "s": "MS",
@@ -36729,14 +36813,14 @@
    {
     "s": "INTC",
     "n_24h": 1,
-    "n_7d": 16,
+    "n_7d": 17,
     "labels": [
      "legal"
     ],
     "warnings": [],
-    "latest": "INTC DEADLINE: ROSEN, GLOBAL INVESTOR COUNSEL, Encourages Intel Corporation Investors to Secure Counsel Before Important Deadline in Securit",
-    "latest_at": "2026-12-28T20:36:26.270Z",
-    "latest_url": "https://www.newsfilecorp.com/release/330422/INTC-DEADLINE-ROSEN-GLOBAL-INVESTOR-COUNSEL-Encourages-Intel-Corporation-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-Lawsuit-INTC",
+    "latest": "INTC DEADLINE: ROSEN, SKILLED INVESTOR RIGHTS COUNSEL, Encourages Intel Corporation Investors to Secure Counsel Before Important January 12 ",
+    "latest_at": "2026-12-29T20:40:26.323Z",
+    "latest_url": "https://www.newsfilecorp.com/release/330501/INTC-DEADLINE-ROSEN-SKILLED-INVESTOR-RIGHTS-COUNSEL-Encourages-Intel-Corporation-Investors-to-Secure-Counsel-Before-Important-January-12-Deadline-in-Securities-Class-Action-Lawsuit-INTC",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
