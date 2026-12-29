@@ -1,14 +1,14 @@
 {
- "time": "2026-12-29T21:30:30.713359+00:00",
+ "time": "2026-12-29T21:41:05.271263+00:00",
  "state": "recording",
  "day": "2026-12-29",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 55,
+ "streaming": 54,
  "hot": [
+  "SNTI",
   "CSAI",
-  "AUC",
   "SAGT"
  ],
  "selection": "2026-12-11.strata3",
@@ -24,19 +24,19 @@
   "META",
   "GOOG",
   "PANW",
+  "LLY",
   "V",
+  "S",
   "CRWD",
+  "SITM",
   "JCI",
   "JNJ",
-  "KEYS",
-  "LIND",
-  "LLY",
-  "S"
+  "KEYS"
  ],
  "liquid_universe": 841,
  "hot_slots": {
+  "SNTI": "catalyst",
   "CSAI": "flex",
-  "AUC": "catalyst",
   "SAGT": "nonews"
  },
  "no_data": [],
@@ -48,7 +48,7 @@
   "COHN"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 595.9,
+ "l1_rows_per_min": 445.0,
  "watching": {
   "AAPL": [
    "news news #67577",
@@ -86,7 +86,7 @@
   ],
   "CMND": [
    "news clinical-trial #66739",
-   "crawler watchlist #2"
+   "crawler watchlist #3"
   ],
   "CRWD": [
    "news news #67485",
@@ -94,7 +94,7 @@
   ],
   "CSAI": [
    "news mover 10% #67159",
-   "crawler watchlist #46",
+   "crawler watchlist #48",
    "scanner TOP_PERC_GAIN #5"
   ],
   "CTSO": [
@@ -147,10 +147,6 @@
    "news DoD contract #66248",
    "liquid news DoD contract"
   ],
-  "LIND": [
-   "news merger-acquisition #65982",
-   "liquid news merger-acquisition"
-  ],
   "LLY": [
    "news news #67303",
    "liquid news news, scanner MOST_ACTIVE_USD"
@@ -180,15 +176,11 @@
   ],
   "NEXR": [
    "news fda #66322",
-   "crawler watchlist #45"
-  ],
-  "NFE": [
-   "news news #66915",
-   "crawler watchlist #39"
+   "crawler watchlist #47"
   ],
   "NNVC": [
    "news clinical-trial #66805",
-   "crawler watchlist #44"
+   "crawler watchlist #46"
   ],
   "ONCO": [
    "crawler watchlist #7",
@@ -222,13 +214,17 @@
   ],
   "SGLY": [
    "gap +26% pm $16.7m",
-   "news mover 25% #67033",
-   "crawler watchlist #4",
+   "news 8-K 8.01 #67789",
+   "crawler watchlist #2",
    "scanner TOP_PERC_GAIN #24"
   ],
   "SGRX": [
    "news offering #66848",
    "scanner HOT_BY_VOLUME #20"
+  ],
+  "SITM": [
+   "news insider sell #67764",
+   "liquid news insider sell, scanner TOP_PERC_LOSE"
   ],
   "SMX": [
    "news mover 10% #67088",
@@ -433,20 +429,32 @@
    "on": true,
    "slot": "flex",
    "score": 52.91
+  },
+  {
+   "t": "2026-12-29T21:36:55+00:00",
+   "symbol": "AUC",
+   "on": false
+  },
+  {
+   "t": "2026-12-29T21:36:55+00:00",
+   "symbol": "SNTI",
+   "on": true,
+   "slot": "catalyst",
+   "score": 37.73
   }
  ],
  "quiet": {
   "since": "2026-12-29T09:00:14+00:00",
-  "minutes": 749,
+  "minutes": 760,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "CSAI": [
+  "SNTI": [
    "NASDAQ",
    "IEX"
   ],
-  "AUC": [
+  "CSAI": [
    "NASDAQ",
    "IEX"
   ],
@@ -456,19 +464,13 @@
   ]
  },
  "rows": {
-  "l1": 1862528,
-  "trades": 307328,
-  "quotes": 308876,
-  "depth": 1356489,
-  "events": 1860
+  "l1": 1867595,
+  "trades": 308018,
+  "quotes": 309475,
+  "depth": 1360566,
+  "events": 1923
  },
  "errors": [
-  {
-   "t": 1798566355,
-   "code": 101,
-   "symbol": "PETS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798568156,
    "code": 101,
@@ -522,6 +524,12 @@
    "code": 101,
    "symbol": "COHN",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798580217,
+   "code": 2152,
+   "symbol": "SNTI",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
