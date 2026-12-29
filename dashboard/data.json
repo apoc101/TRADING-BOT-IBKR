@@ -1,24 +1,33 @@
 {
  "version": 1,
- "generated_at": "2026-12-29T14:17:11.973232+00:00",
+ "generated_at": "2026-12-29T14:32:13.143196+00:00",
  "log_day": "2026-12-29",
  "market": {
-  "is_open": false,
-  "next_open": "2026-12-29T09:30:00-05:00",
+  "is_open": true,
+  "next_open": "2026-12-30T09:30:00-05:00",
   "next_close": "2026-12-29T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-28T15:54:45-05:00",
-  "last_bar": 24,
+  "last_pass_at": "2026-12-29T09:32:09-05:00",
+  "last_bar": -1,
   "last_error": null,
   "runs": [
+   {
+    "id": 52542029635,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-29T14:31:34Z",
+    "updated_at": "2026-12-29T14:31:49Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52542029635"
+   },
    {
     "id": 52539293380,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-29T14:16:35Z",
-    "updated_at": "2026-12-29T14:16:44Z",
+    "updated_at": "2026-12-29T14:17:19Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52539293380"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-28T17:46:35Z",
     "updated_at": "2026-12-28T17:47:38Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52350888522"
-   },
-   {
-    "id": 52348262854,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-28T17:31:35Z",
-    "updated_at": "2026-12-28T17:32:24Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52348262854"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -1058,9 +1058,19 @@
    {
     "at": "2026-12-29T09:17:08-05:00",
     "kind": "premarket"
+   },
+   {
+    "at": "2026-12-29T09:32:09-05:00",
+    "kind": "switcher_recheck"
    }
   ],
-  "passes": []
+  "passes": [
+   {
+    "at": "2026-12-29T09:32:09-05:00",
+    "bar": -1,
+    "open": 0
+   }
+  ]
  },
  "safety_events": [
   {
@@ -1326,7 +1336,7 @@
   },
   {
    "date": "2026-12-29",
-   "passes": 0,
+   "passes": 1,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -14758,18 +14768,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-29T03:04:07+00:00",
-  "mode": "end of day",
-  "status": "warn",
-  "findings": [
-   {
-    "key": "loss:fade_book",
-    "level": "warn",
-    "message": "fade_book has lost 2.4% today ($59); it should be opening no new trades",
-    "halt": false
-   }
-  ],
-  "passes_today": 28,
+  "checked_at": "2026-12-29T14:32:12+00:00",
+  "mode": "pass",
+  "status": "ok",
+  "findings": [],
+  "passes_today": 1,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -17059,8 +17062,8 @@
     "open_pct": -7.97,
     "sessions_held": 39,
     "sessions_left": 1,
-    "now": 27.75,
-    "now_pct": -7.84
+    "now": 27.6,
+    "now_pct": -8.34
    },
    {
     "symbol": "NOMD",
@@ -17082,8 +17085,8 @@
     "open_pct": 1.01,
     "sessions_held": 39,
     "sessions_left": 1,
-    "now": 12.05,
-    "now_pct": 1.01
+    "now": 11.93,
+    "now_pct": 0.0
    },
    {
     "symbol": "RETO",
@@ -17131,8 +17134,8 @@
     "open_pct": 10.11,
     "sessions_held": 19,
     "sessions_left": 1,
-    "now": 22.02,
-    "now_pct": 10.16,
+    "now": 22.215,
+    "now_pct": 11.13,
     "n": 1,
     "nl": "news"
    },
@@ -17156,8 +17159,8 @@
     "open_pct": -0.76,
     "sessions_held": 37,
     "sessions_left": 3,
-    "now": 153.495,
-    "now_pct": -0.75
+    "now": 153.01,
+    "now_pct": -1.06
    },
    {
     "symbol": "DEO",
@@ -17234,11 +17237,11 @@
     "sessions_held": 13,
     "sessions_left": 7,
     "acct_pct": -18.05,
-    "now": 12.26,
-    "now_pct": -18.05,
-    "acct_now_pct": -18.05,
-    "pnl_gbp": -9.03,
-    "pnl10_gbp": -9.03
+    "now": 12.31,
+    "now_pct": -17.71,
+    "acct_now_pct": -17.71,
+    "pnl_gbp": -8.86,
+    "pnl10_gbp": -8.86
    },
    {
     "symbol": "ABVX",
@@ -17260,8 +17263,8 @@
     "open_pct": -1.97,
     "sessions_held": 2,
     "sessions_left": 8,
-    "now": 80.21,
-    "now_pct": -2.0,
+    "now": 80.385,
+    "now_pct": -1.79,
     "n": 1,
     "nl": "fda"
    },
@@ -17285,8 +17288,8 @@
     "open_pct": 0.14,
     "sessions_held": 2,
     "sessions_left": 8,
-    "now": 207.265,
-    "now_pct": 0.15,
+    "now": 207.29,
+    "now_pct": 0.16,
     "n": 2,
     "nl": "news"
    },
@@ -17310,8 +17313,8 @@
     "open_pct": 1.56,
     "sessions_held": 2,
     "sessions_left": 8,
-    "now": 82.6,
-    "now_pct": 1.55,
+    "now": 82.4,
+    "now_pct": 1.3,
     "n": 3,
     "nl": "news, legal, other news"
    },
@@ -17336,11 +17339,11 @@
     "sessions_held": 12,
     "sessions_left": 8,
     "acct_pct": 8.37,
-    "now": 9.915,
-    "now_pct": 8.42,
-    "acct_now_pct": 8.42,
-    "pnl_gbp": 5.26,
-    "pnl10_gbp": 5.26,
+    "now": 9.875,
+    "now_pct": 7.98,
+    "acct_now_pct": 7.98,
+    "pnl_gbp": 4.98,
+    "pnl10_gbp": 4.98,
     "n": 1,
     "nl": "other news"
    },
@@ -17488,8 +17491,8 @@
     "open_pct": 3.78,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 13.48,
-    "now_pct": 3.85,
+    "now": 13.575,
+    "now_pct": 4.58,
     "n": 1,
     "nl": "other news"
    },
@@ -17513,8 +17516,8 @@
     "open_pct": -7.27,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 8.15,
-    "now_pct": -7.39,
+    "now": 8.24,
+    "now_pct": -6.36,
     "n": 2,
     "nl": "news"
    },
@@ -17564,11 +17567,11 @@
     "sessions_held": 4,
     "sessions_left": 16,
     "acct_pct": 1.01,
-    "now": 18.03,
-    "now_pct": 1.07,
-    "acct_now_pct": 1.07,
-    "pnl_gbp": 2.16,
-    "pnl10_gbp": 2.1,
+    "now": 17.95,
+    "now_pct": 0.62,
+    "acct_now_pct": 0.62,
+    "pnl_gbp": 1.25,
+    "pnl10_gbp": 1.21,
     "n": 6,
     "nl": "sec-8k, 8-K 5.02, 8-K 7.01, insider sell, earnings, news"
    },
@@ -17592,8 +17595,8 @@
     "open_pct": -3.84,
     "sessions_held": 3,
     "sessions_left": 17,
-    "now": 7.255,
-    "now_pct": -3.91,
+    "now": 7.35,
+    "now_pct": -2.65,
     "n": 4,
     "nl": "insider sell"
    },
@@ -17617,8 +17620,8 @@
     "open_pct": -0.29,
     "sessions_held": 22,
     "sessions_left": 18,
-    "now": 53.49,
-    "now_pct": -0.27,
+    "now": 53.675,
+    "now_pct": 0.07,
     "n": 1,
     "nl": "trial completed"
    },
@@ -17642,8 +17645,8 @@
     "open_pct": 33.57,
     "sessions_held": 19,
     "sessions_left": 21,
-    "now": 17.07,
-    "now_pct": 33.57,
+    "now": 17.01,
+    "now_pct": 33.1,
     "n": 1,
     "nl": "news"
    },
@@ -17715,8 +17718,8 @@
     "open_pct": -4.75,
     "sessions_held": 5,
     "sessions_left": 35,
-    "now": 34.67,
-    "now_pct": -4.75,
+    "now": 35.44,
+    "now_pct": -2.64,
     "n": 4,
     "nl": "sec-6k, 13D stake, other news"
    },
@@ -17740,8 +17743,8 @@
     "open_pct": 1.36,
     "sessions_held": 5,
     "sessions_left": 35,
-    "now": 132.21,
-    "now_pct": 1.36,
+    "now": 132.66,
+    "now_pct": 1.71,
     "n": 3,
     "nl": "news"
    },
@@ -18558,20 +18561,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2017.77,
-   "since_start_gbp": 17.77,
-   "today_gbp": -0.36,
+   "value_gbp": 2016.76,
+   "since_start_gbp": 16.76,
+   "today_gbp": -1.37,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-29T09:17:11.307072-05:00"
+   "at": "2026-12-29T09:32:12.596378-05:00"
   },
   "account10_live": {
-   "value_gbp": 1912.32,
-   "since_start_gbp": -87.68,
-   "today_gbp": -0.38,
+   "value_gbp": 1911.33,
+   "since_start_gbp": -88.67,
+   "today_gbp": -1.37,
    "positions": 8,
    "priced": 8,
-   "at": "2026-12-29T09:17:11.307072-05:00"
+   "at": "2026-12-29T09:32:12.596378-05:00"
   },
   "news_feeds": [
    {
@@ -20349,10 +20352,23 @@
    }
   ],
   "signals_date": "2026-12-29",
-  "signals": [],
+  "signals": [
+   {
+    "symbol": "SMX",
+    "part": "reverse_split_short",
+    "tier": "small",
+    "signal_date": "2026-12-28",
+    "hold_days": 5,
+    "price": 7.705,
+    "borrow_fee_pct": 240.1849,
+    "shares_available": 40000.0,
+    "source": "research_signals"
+   }
+  ],
   "why": {
    "shorted": 4,
-   "not shortable at Alpaca": 1
+   "not shortable at Alpaca": 1,
+   "IBKR borrow fee 240% a year is above the 150% limit": 1
   },
   "feed": [
    {
@@ -20470,6 +20486,16 @@
     "exit_reason": "day 10 exit",
     "exit_price": 7.83,
     "net_usd": -59.4
+   },
+   {
+    "date": "2026-12-29",
+    "time": "09:32:10",
+    "kind": "signal",
+    "symbol": "SMX",
+    "part": "reverse_split_short",
+    "decision": "skip",
+    "why": "IBKR borrow fee 240% a year is above the 150% limit",
+    "borrow_fee_pct": 240.1849
    }
   ]
  },
@@ -24944,7 +24970,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-29T14:17:03.391894+00:00",
+  "fetched_at": "2026-12-29T14:32:07.807808+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -24958,22 +24984,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -25163,7 +25189,7 @@
   },
   "watchlist": {
    "date": "2026-12-29",
-   "count": 21,
+   "count": 23,
    "items": [
     {
      "s": "CMND",
@@ -25345,6 +25371,23 @@
      ]
     },
     {
+     "s": "CLIK",
+     "score": 4,
+     "shares": 8563033,
+     "bucket": "under 10M",
+     "move": null,
+     "flags": [
+      "listing notice (30d)"
+     ],
+     "catalysts": [
+      {
+       "label": "trial results posted",
+       "title": "Trial results posted: A Randomized, Double-Blind, Sham Comparator Controlled Trial to Evaluate a Digital Therapeutic (CT-155) as an Adjunct ",
+       "url": "https://clinicaltrials.gov/study/NCT05838625"
+      }
+     ]
+    },
+    {
      "s": "SAGT",
      "score": 4,
      "shares": 19650000,
@@ -25489,6 +25532,24 @@
        "label": "8-K 5.02",
        "title": "NODK 8-K Item 5.02: Departure or Appointment of Directors or Officers",
        "url": "https://www.sec.gov/Archives/edgar/data/1681206/000117494726001068/0001174947-26-001068-index.htm"
+      }
+     ]
+    },
+    {
+     "s": "AIM",
+     "score": 1,
+     "shares": 39919844,
+     "bucket": "20-50M",
+     "move": null,
+     "flags": [
+      "unregistered share sale",
+      "charter change (reverse split?)"
+     ],
+     "catalysts": [
+      {
+       "label": "8-K 1.01",
+       "title": "AIM 8-K Item 1.01: Entry into a Material Definitive Agreement",
+       "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226058554/0001493152-26-058554-index.htm"
       }
      ]
     },
@@ -26112,6 +26173,318 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-29T14:30:26.371Z",
+    "s": "FRVO",
+    "label": "offering",
+    "title": "FRVO SHAREHOLDER NOTICE: Faruqi & Faruqi, LLP Reminds Fervo Energy (FRVO) Investors of Securities Class Action Lawsuit Deadline on January 19, 2027",
+    "url": "https://www.newsfilecorp.com/release/330448/FRVO-SHAREHOLDER-NOTICE-Faruqi-Faruqi-LLP-Reminds-Fervo-Energy-FRVO-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-19-2027",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [
+     "offering"
+    ],
+    "lc": true,
+    "cap": 5204167812,
+    "ins": null,
+    "weak": "name match",
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:30:26.371Z",
+    "s": "ABR",
+    "label": "legal",
+    "title": "Arbor Realty Trust, Inc. Sued for Securities Law Violations - Contact the DJS Law Group to Discuss Your Rights - ABR",
+    "url": "https://www.prnewswire.com/news-releases/arbor-realty-trust-inc-sued-for-securities-law-violations---contact-the-djs-law-group-to-discuss-your-rights--abr-302975105.html",
+    "source": "news-prnewswire",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 151964138,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:30:26.371Z",
+    "s": "AIM",
+    "label": "charter change (reverse split?)",
+    "title": "AIM 8-K Item 5.03: Amendments to Articles of Incorporation or Bylaws",
+    "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226058554/0001493152-26-058554-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [
+     "charter change (reverse split?)"
+    ],
+    "lc": false,
+    "cap": 6239472,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:30:26.371Z",
+    "s": "AIM",
+    "label": "8-K 3.03",
+    "title": "AIM 8-K Item 3.03: Material Modification to Rights of Security Holders",
+    "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226058554/0001493152-26-058554-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 6239472,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:30:26.371Z",
+    "s": "AIM",
+    "label": "unregistered share sale",
+    "title": "AIM 8-K Item 3.02: Unregistered Sales of Equity Securities",
+    "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226058554/0001493152-26-058554-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [
+     "unregistered share sale"
+    ],
+    "lc": false,
+    "cap": 6239472,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:30:26.371Z",
+    "s": "AIM",
+    "label": "8-K 1.01",
+    "title": "AIM 8-K Item 1.01: Entry into a Material Definitive Agreement",
+    "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226058554/0001493152-26-058554-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 6239472,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:30:26.371Z",
+    "s": "AIM",
+    "label": "sec-8k",
+    "title": "AIM filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226058554/0001493152-26-058554-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 6239472,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:28:26.337Z",
+    "s": "GOOG",
+    "label": "8-K 1.05",
+    "title": "GOOG 8-K Item 1.05: Material Cybersecurity Incidents",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3509937000000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-29T14:26:26.331Z",
+    "s": "NEA",
+    "label": "offering",
+    "title": "NEA filed 424B3",
+    "url": "https://www.sec.gov/Archives/edgar/data/1195737/000199937126028670/0001999371-26-028670-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": null,
+    "warn": [
+     "offering"
+    ],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:26:26.331Z",
+    "s": "GOOG",
+    "label": "sec-8k",
+    "title": "GOOG filed 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3509937000000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": true
+   },
+   {
+    "at": "2026-12-29T14:24:26.664Z",
+    "s": "CLIK",
+    "label": "trial results posted",
+    "title": "Trial results posted: A Randomized, Double-Blind, Sham Comparator Controlled Trial to Evaluate a Digital Therapeutic (CT-155) as an Adjunct to Antipsychotic The",
+    "url": "https://clinicaltrials.gov/study/NCT05838625",
+    "source": "gov-ctgov",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 4367147,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:22:26.357Z",
+    "s": "EVRL",
+    "label": "other news",
+    "title": "Everli Is Building Autonomous Grocery Shopping for the Age of AI Agents",
+    "url": "https://www.stocktitan.net/news/EVRL/everli-is-building-autonomous-grocery-shopping-for-the-age-of-ai-02go57pypaw6.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:18:26.313Z",
+    "s": "GITS",
+    "label": "product-launch",
+    "title": "Global Interactive Technologies Launches Monthly Subscriptions for Official Fan Clubs on Faning",
+    "url": "https://www.stocktitan.net/news/GITS/global-interactive-technologies-launches-monthly-subscriptions-for-dgtjt364tspq.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 6084330,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:18:26.313Z",
+    "s": "HWC",
+    "label": "earnings-date",
+    "title": "Hancock Whitney Corporation to Announce Fourth Quarter 2026 Financial Results and Host Conference Call January 19",
+    "url": "https://www.stocktitan.net/news/HWC/hancock-whitney-corporation-to-announce-fourth-quarter-2026-84alu5wg4x2m.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 4052292529,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:18:26.313Z",
+    "s": "ONCY",
+    "label": "other news",
+    "title": "Oncolytics Biotech(R) Announces Two Poster Presentations at the SITC Spring Scientific Meeting",
+    "url": "https://www.stocktitan.net/news/ONCY/oncolytics-biotech-r-announces-two-poster-presentations-at-the-sitc-2ahn3m9ipvdr.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 31911326,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-29T14:18:26.313Z",
+    "s": "VEON",
+    "label": "other news",
+    "title": "VEON Returns USD 306 Million to Shareholders in 2026, Exceeding Annual Target by 53%",
+    "url": "https://www.stocktitan.net/news/VEON/veon-returns-usd-306-million-to-shareholders-in-2026-exceeding-yna0ikyata0l.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 140575474505,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-29T14:16:26.314Z",
     "s": "LGHL",
@@ -28106,313 +28479,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "CARL",
-    "label": "news",
-    "title": "Carlsmed Announces Up to $125 Million Non-Dilutive Financing",
-    "url": "https://www.globenewswire.com/news-release/2026/12/29/3428000/0/en/carlsmed-announces-up-to-125-million-non-dilutive-financing-with-customers-bank-and-hercules-capital.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 731415109,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "TRON",
-    "label": "news",
-    "title": "HTX Adds Support for TRONt Tokenized Stock",
-    "url": "https://www.newswire.ca/news-releases/htx-adds-support-to-tront-opens-tron-network-deposits-847066848.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 778068585,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "PRKS",
-    "label": "news",
-    "title": "United Parks & Resorts Inc. Schedules Fourth-Quarter and Full-Year 2026 Earnings Conference Call",
-    "url": "https://caribbeannewsglobal.com/category/news/page/826/?filter_by=random_posts",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1448992723,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "IHS",
-    "label": "news",
-    "title": "South Africa's Competition Tribunal Approves MTN's Acquisition of IHS Holding",
-    "url": "https://bolden.world/pt/africa/news/?industry=Agriculture%20and%20Food%20Systems",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 2848575175,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "TDAY",
-    "label": "news",
-    "title": "Mediaplanet Launches Small Business Campaign in USA TODAY",
-    "url": "https://www.prnewswire.com/news-releases/mediaplanet-and-smallbizlady-melinda-emerson-team-up-to-empower-american-small-businesses-302970726.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 925465348,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "CSR",
-    "label": "news",
-    "title": "Aveanna Healthcare Holdings to Replace Centerspace in S&P SmallCap 600",
-    "url": "https://www.prnewswire.com/news-releases/flex-set-to-join-sp-500-ionq-to-join-sp-midcap-400-others-to-join-sp-smallcap-600-302975560.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": true,
-    "cap": 1026596841,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "ASST",
-    "label": "news",
-    "title": "Strive, Inc. Series A Preferred Stock (SATS) Declares Dividend",
-    "url": "https://www.moomoo.com/hant/news/post/1008690238/strive-inc-perp-15-pfd-ser-a-to-go-ex",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1441388154,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "ASST",
-    "label": "news",
-    "title": "Strive, Inc. Variable Rate Preferred Stock (SATA) Declares Dividend",
-    "url": "https://www.moomoo.com/news/post/1008690006/strive-inc-perp-pfd-ser-a-var-rate-to-go",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1441388154,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "TRIN",
-    "label": "news",
-    "title": "Trinity Capital Inc. Insiders Purchase $277,223 in Shares",
-    "url": "https://www.dividendchannel.com/articles/?ticker=",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1613667517,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "VOR",
-    "label": "news",
-    "title": "Jefferies Names Vor Biopharma a Top Pick in 2027 US Biotech Outlook",
-    "url": "https://www.moomoo.com/hant/news/post/1008648875",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1234215971,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "RYAAY",
-    "label": "news",
-    "title": "Ryanair Expects to Carry Over 214 Million Passengers in FY26",
-    "url": "https://www.marketscreener.com/news/ryanair-expects-214-million-passengers-in-fy26-ce7959d8d881fe21",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 62113936626,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "JBLU",
-    "label": "news",
-    "title": "JetBlue Airways and Other Airlines Face Flight Restrictions Following US Airstrikes on Cuba",
-    "url": "https://www.moomoo.com/news/post/1008654282/update-cruise-line-airline-stocks-fall-pre-bell-after-us",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1296203618,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "UBS",
-    "label": "news",
-    "title": "UBS Adjusts Price Target on Generac Holdings",
-    "url": "https://www.marketscreener.com/news/ubs-adjusts-price-target-on-generac-to-360-from-340-ce7959d8d880f126",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 147564248490,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "UTI",
-    "label": "news",
-    "title": "Analysts Update Ratings and Price Targets for Universal Technical Institute, Inc.",
-    "url": "https://www.futunn.com/hk/options/UTI270115P12500-US/news",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1460118174,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "SNN",
-    "label": "news",
-    "title": "Smith & Nephew Announces Share Buyback Update",
-    "url": "https://www.investegate.co.uk/announcement/rns/smith-nephew--sn./transaction-in-own-shares/9946455",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 28438284978,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-29T14:04:26.271Z",
-    "s": "VOD",
-    "label": "news",
-    "title": "Vodafone Group Plc Publishes TR-1 Notification of Major Holdings",
-    "url": "https://www.sec.gov/Archives/edgar/data/839923/000165495426010862/a9706i.htm",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 397769807430,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 2154,
+  "signals_3d": 2168,
   "ours": [
    {
     "s": "MS",
@@ -28517,6 +28586,23 @@
     "latest": "Kaplan Fox Announces a Securities Class Action Filed Against Caterpillar Inc. (CAT) - Lead Plaintiff Deadline is February 19, 2027",
     "latest_at": "2026-12-29T09:16:26.308Z",
     "latest_url": "https://www.newsfilecorp.com/release/330466/Kaplan-Fox-Announces-a-Securities-Class-Action-Filed-Against-Caterpillar-Inc.-CAT-Lead-Plaintiff-Deadline-is-February-19-2027",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "GOOG",
+    "n_24h": 3,
+    "n_7d": 15,
+    "labels": [
+     "news",
+     "sec-8k",
+     "8-K 1.05"
+    ],
+    "warnings": [],
+    "latest": "GOOG 8-K Item 1.05: Material Cybersecurity Incidents",
+    "latest_at": "2026-12-29T14:28:26.337Z",
+    "latest_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -28795,21 +28881,6 @@
     "latest": "American Water Charitable Foundation Awards $28,000 in Grants to Virginia Nonprofits",
     "latest_at": "2026-12-28T23:02:26.347Z",
     "latest_url": "https://www.prnewswire.com/news-releases/american-water-charitable-foundation-announces-final-wave-of-2026-state-strategic-impact-grants-in-virginia-totaling-28-000--302975543.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
-    "s": "AMD",
-    "n_24h": 2,
-    "n_7d": 7,
-    "labels": [
-     "legal"
-    ],
-    "warnings": [],
-    "latest": "ROSEN, RECOGNIZED INVESTOR COUNSEL, Encourages Advanced Micro Devices, Inc. Investors to Inquire About Securities Class Action Investigation",
-    "latest_at": "2026-12-29T01:12:26.252Z",
-    "latest_url": "https://www.newsfilecorp.com/release/330401/ROSEN-RECOGNIZED-INVESTOR-COUNSEL-Encourages-Advanced-Micro-Devices-Inc.-Investors-to-Inquire-About-Securities-Class-Action-Investigation-AMD",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
@@ -29263,21 +29334,6 @@
     "confirmed": false
    },
    {
-    "s": "GOOG",
-    "n_24h": 1,
-    "n_7d": 13,
-    "labels": [
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Evercore ISI Projects Significant 2027 Capital Expenditure for Alphabet and Major Tech Peers",
-    "latest_at": "2026-12-29T11:32:26.307Z",
-    "latest_url": "https://www.moomoo.com/hans/news/post/1008742527",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "MU",
     "n_24h": 1,
     "n_7d": 9,
@@ -29303,6 +29359,21 @@
     "latest": "Raymond James Adjusts Price Target on Broadridge Financial Solutions",
     "latest_at": "2026-12-29T12:34:26.357Z",
     "latest_url": "https://www.marketscreener.com/news/raymond-james-adjusts-price-target-on-broadridge-financial-solutions-to-260-from-230-ce7959d8d880f227",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "AMD",
+    "n_24h": 1,
+    "n_7d": 7,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "ROSEN, RECOGNIZED INVESTOR COUNSEL, Encourages Advanced Micro Devices, Inc. Investors to Inquire About Securities Class Action Investigation",
+    "latest_at": "2026-12-29T01:12:26.252Z",
+    "latest_url": "https://www.newsfilecorp.com/release/330401/ROSEN-RECOGNIZED-INVESTOR-COUNSEL-Encourages-Advanced-Micro-Devices-Inc.-Investors-to-Inquire-About-Securities-Class-Action-Investigation-AMD",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
