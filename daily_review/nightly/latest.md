@@ -253,3 +253,11 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- Three new near-miss signals, all reverse_split_short small. Each is hard to borrow at Alpaca, but tonight's IBKR list has all three:
+  - SES (8-K 5.03 charter change for its reverse split): about 21%/yr, 1.7m shares, so it's easily shortable at IBKR.
+  - FFAI (Faraday Future; today's headline is an AI/CES product release): about 24%/yr, 150k shares.
+  - JEM (707 Cayman, the micro-float spike from the 3 Dec study): about 324%/yr with only 100 shares, so it can't really be traded at a $500 stake ($5.88 a share needs about 85 shares, and the fee is about 4.4% over 5 days).
+- RETO closed +96.1% after 5 days, paper only (no IBKR borrow at entry). It isn't counted in live results.
+- SMX (yesterday's signal, about 240%/yr) is -0.6% after day 1. CGEM is +3.5%, VVVV has slipped to +1.6%, JBL is +1.4%, and MBX and WOLF are held at their 10% stops.
