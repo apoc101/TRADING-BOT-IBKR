@@ -1,5 +1,5 @@
 {
- "time": "2026-12-29T12:36:58.763371+00:00",
+ "time": "2026-12-29T12:47:01.263107+00:00",
  "state": "recording",
  "day": "2026-12-29",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "SNTI",
-  "POAS",
-  "MOBX"
+  "SGLY",
+  "POAS"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -31,22 +31,24 @@
   "ALAB",
   "DVN",
   "JNJ",
-  "NTRA"
+  "PANW"
  ],
  "liquid_universe": 841,
  "hot_slots": {
   "SNTI": "flex",
-  "POAS": "nonews",
-  "MOBX": "catalyst"
+  "SGLY": "catalyst",
+  "POAS": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "SCAG"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 845.6,
+ "l1_rows_per_min": 1160.1,
  "watching": {
   "AAOI": [
    "news news #64780"
@@ -89,7 +91,7 @@
   ],
   "CURX": [
    "news volatility pause #64600",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "CYAB": [
    "news 8-K 1.01 #64915",
@@ -100,7 +102,7 @@
    "liquid news 8-K 5.02"
   ],
   "FDVS": [
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "GEMI": [
    "news 13D stake #65352"
@@ -114,11 +116,11 @@
   ],
   "IH": [
    "news earnings #65969",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner HOT_BY_VOLUME #4"
   ],
   "ILAG": [
    "news sec-6k #64912",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #24"
   ],
   "IOND": [
    "scanner TOP_PERC_LOSE #17"
@@ -135,7 +137,7 @@
    "liquid news FDA approval"
   ],
   "LABT": [
-   "scanner TOP_PERC_GAIN #21"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "LITE": [
    "news news #64750"
@@ -145,7 +147,7 @@
   ],
   "LZM": [
    "news other news #66264",
-   "scanner HOT_BY_VOLUME #5"
+   "scanner HOT_BY_VOLUME #6"
   ],
   "MDXG": [
    "news merger-acquisition #64708"
@@ -156,7 +158,7 @@
   ],
   "MOBX": [
    "news other news #66253",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "MRSH": [
    "news news #65480",
@@ -182,13 +184,18 @@
    "news mover 10% #64707",
    "scanner TOP_PERC_LOSE #12"
   ],
-  "NTRA": [
-   "news investor-event #66254",
-   "liquid news investor-event"
+  "NEXR": [
+   "news fda #66322",
+   "crawler watchlist #2",
+   "scanner HOT_BY_VOLUME #1"
   ],
   "NVDA": [
    "news legal #64607",
    "liquid news legal, scanner MOST_ACTIVE_USD"
+  ],
+  "PANW": [
+   "news news #66278",
+   "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "POAS": [
    "scanner TOP_PERC_GAIN #2"
@@ -198,17 +205,14 @@
   ],
   "PRFX": [
    "news 13D stake #64597",
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "QQQ": [
    "core"
   ],
-  "REBN": [
-   "scanner TOP_PERC_GAIN #9"
-  ],
   "SGLY": [
    "news mover 10% #64798",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "SMX": [
    "switcher reverse_split_short short"
@@ -231,15 +235,15 @@
    "scanner TOP_PERC_LOSE #9"
   ],
   "WRN": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "XCUR": [
    "news 8-K 1.01 #64678",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "XRX": [
    "news mover 25% #64664",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "ZOAR": [
    "news sec-6k #65226",
@@ -291,11 +295,23 @@
    "on": true,
    "slot": "catalyst",
    "score": 17.58
+  },
+  {
+   "t": "2026-12-29T12:46:01+00:00",
+   "symbol": "MOBX",
+   "on": false
+  },
+  {
+   "t": "2026-12-29T12:46:01+00:00",
+   "symbol": "SGLY",
+   "on": true,
+   "slot": "catalyst",
+   "score": 21.8
   }
  ],
  "quiet": {
   "since": "2026-12-29T09:00:14+00:00",
-  "minutes": 215,
+  "minutes": 226,
   "missing": 0,
   "gaps": []
  },
@@ -304,35 +320,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "POAS": [
+  "SGLY": [
    "NASDAQ",
    "IEX"
   ],
-  "MOBX": [
+  "POAS": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 178415,
-  "trades": 84713,
-  "quotes": 130137,
-  "depth": 282035,
-  "events": 513
+  "l1": 188288,
+  "trades": 87508,
+  "quotes": 132295,
+  "depth": 288089,
+  "events": 526
  },
  "errors": [
-  {
-   "t": 1798536625,
-   "code": 300,
-   "symbol": null,
-   "msg": "Can't find EId with tickerId:175"
-  },
-  {
-   "t": 1798536626,
-   "code": 101,
-   "symbol": "AS",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798537526,
    "code": 101,
@@ -380,6 +384,18 @@
    "code": 2152,
    "symbol": "MOBX",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798548354,
+   "code": 101,
+   "symbol": "SCAG",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798548363,
+   "code": 2152,
+   "symbol": "SGLY",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
