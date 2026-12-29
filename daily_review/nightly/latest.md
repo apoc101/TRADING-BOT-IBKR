@@ -1,4 +1,4 @@
-# Nightly strategy review: 2026-12-28
+# Nightly strategy review: 2026-12-29
 
 The research loop's ideas applied to today's real prices and news. Records only, no orders. Net = after IBKR Tiered fees, slippage and (shorts) borrow, $500 trades, next-open entry. * = near miss being watched.
 
@@ -6,194 +6,197 @@ _Per-trade figures are PROVISIONAL: the shared price panel still lacks most stoc
 
 Signals: research loop's shared signals-of-the-day file.
 
-Market: SPY -0.2% | QQQ -0.3% | IWM -0.3% | VIXY -3.5%
+Market: SPY -0.3% | QQQ -0.6% | IWM -0.2% | VIXY +1.2%
 
 # Near misses (the ideas closest to passing)
 
-## New signals (would enter at the next open; borrow = Alpaca, ibkr_fee_pct = IBKR fee % a year) (1)
+## New signals (would enter at the next open; borrow = Alpaca, ibkr_fee_pct = IBKR fee % a year) (3)
 
 | idea | sym | side | price | news_tag | headline | movers_driver | borrow | ibkr_fee_pct | ibkr_shares |
 |---|---|---|---|---|---|---|---|---|---|
-| reverse_split_short * (small) | SMX | -1 | 7.705 | no news |  | None | hard_to_borrow |  |  |
+| reverse_split_short * (small) | FFAI | -1 | 3.42 | ai/tech theme | Faraday Future Announces FFR Embodied AI Ecosystem Acceleration and CES 2027 Product Debuts | None | hard_to_borrow | 23.8218 | 150000.0 |
+| reverse_split_short * (small) | JEM | -1 | 5.88 | no news |  | None | hard_to_borrow | 324.2918 | 100.0 |
+| reverse_split_short * (small) | SES | -1 | 8.29 | reverse split | SES 8-K Item 5.03: Amendments to Articles of Incorporation or Bylaws | None | hard_to_borrow | 20.8725 | 1700000.0 |
 
-## Trades that closed today (3)
+## Trades that closed today (1)
 
 | idea | sym | signal_date | days | net | news_tag | headline |
 |---|---|---|---|---|---|---|
-| deadcat_short * (small) | MEI | 2026-12-11 | 10 | -45.7% | analyst | Levi & Korsinsky Initiates Investigation into Methode Electronics |
-| short_into_rally_short * (main) | FLEX | 2026-12-18 | 5 | +4.7% | filing/other news | FLEX filed 8-K |
-| short_into_rally_short * (main) | UTI | 2026-12-18 | 5 | +0.5% | filing/other news | Universal Technical Institute Announces New Skilled Trades Campus in Columbus, Ohio |
+| reverse_split_short * (small) (could not be traded: no IBKR borrow at entry) | RETO | 2026-12-21 | 5 | +96.1% | filing/other news | ReTo Eco-Solutions, Inc. Announces Share Consolidation |
 
 ## Open trades, marked at today's close (6)
 
 | idea | sym | signal_date | days | net | news_tag |
 |---|---|---|---|---|---|
-| crash_drift_short * (small) | CGEM | 2026-12-22 | 3 | +3.2% | fda/clinical |
-| foreign_ipo_short * (small) | VVVV | 2026-12-16 | 7 | +6.8% | filing/other news |
+| crash_drift_short * (small) | CGEM | 2026-12-22 | 4 | +3.5% | fda/clinical |
+| foreign_ipo_short * (small) | VVVV | 2026-12-16 | 8 | +1.6% | filing/other news |
 | gap_hold_long * (main) | MBX | 2026-12-09 | 8 | -10.3% | offering |
-| gap_hold_long * (main) | JBL | 2026-12-16 | 7 | +2.0% | earnings |
+| gap_hold_long * (main) | JBL | 2026-12-16 | 8 | +1.4% | earnings |
 | gap_hold_long * (main) | WOLF | 2026-12-17 | 4 | -10.3% | offering |
-| reverse_split_short * (small) (could not be traded: no IBKR borrow at entry) | RETO | 2026-12-21 | 4 | +96.3% | filing/other news |
+| reverse_split_short * (small) | SMX | 2026-12-28 | 1 | -0.6% | no news |
 
 # Other ideas (failed the gates; watched in case they start working)
 
 | family | tier | new signals | closed today | closed today net | open | open mark |
 |---|---|---|---|---|---|---|
-| accumulation_breakout_long | small | 0 | 0 |  | 1 | -6.0% |
-| activist_13d_long | small | 0 | 0 |  | 1 | -1.9% |
-| bear_market_leader_long | main | 0 | 0 |  | 32 | -1.1% |
-| bear_market_leader_long | small | 0 | 0 |  | 37 | +0.5% |
-| bear_rally_fade_short | main | 0 | 5 | +4.3% | 4 | +6.6% |
-| bear_rally_fade_short | small | 0 | 2 | -2.2% | 1 | +6.9% |
-| cash_runway_short | small | 0 | 0 |  | 2 | -34.1% |
-| close_location_long | main | 6 | 0 |  | 11 | +0.5% |
-| close_location_long | small | 13 | 0 |  | 23 | -0.6% |
-| close_spike_nonews_short | main | 0 | 0 |  | 2 | +4.2% |
-| close_spike_nonews_short | small | 0 | 0 |  | 1 | -0.2% |
-| coil_breakout_long | main | 0 | 0 |  | 1 | -4.5% |
-| coil_breakout_long | small | 1 | 0 |  | 3 | -3.9% |
-| crash_drift_short | main | 0 | 2 | +4.8% | 2 | -7.8% |
-| crash_reclaim_long | small | 1 | 0 |  | 1 | -0.6% |
-| deadcat_short | main | 0 | 0 |  | 1 | -6.5% |
-| dividend_capture_long | main | 0 | 6 | +1.0% | 20 | +1.7% |
-| dividend_capture_long | small | 0 | 1 | -0.2% | 4 | +0.9% |
-| dividend_month_long | main | 9 | 0 |  | 105 | +1.0% |
-| dividend_month_long | small | 1 | 0 |  | 41 | +1.3% |
-| dividend_stop_short | small | 0 | 0 |  | 1 | -6.4% |
-| earn_second_leg_long | main | 0 | 0 |  | 1 | +4.0% |
-| earnings_acceleration_long | main | 0 | 0 |  | 1 | +4.6% |
-| earnings_premium_long | main | 5 | 1 | -4.6% | 46 | +0.4% |
-| earnings_premium_long | small | 0 | 0 |  | 15 | +0.5% |
-| first_new_high_long | main | 0 | 0 |  | 2 | -2.0% |
-| first_new_high_long | small | 0 | 0 |  | 2 | +2.8% |
-| follow_through_long | main | 0 | 0 |  | 2 | -2.7% |
-| forward_split_long | main | 0 | 0 |  | 1 | +19.1% |
-| gap_down_reclaim_long | main | 0 | 0 |  | 2 | -2.4% |
-| gap_down_reclaim_long | small | 0 | 0 |  | 1 | -5.8% |
-| gap_fail_short | small | 0 | 0 |  | 3 | +20.4% |
-| gap_hold_long | small | 0 | 0 |  | 2 | -2.7% |
-| high52_proximity_long | main | 7 | 0 |  | 15 | -0.8% |
-| high52_proximity_long | small | 5 | 0 |  | 14 | +0.2% |
-| industry_leadlag_long | main | 0 | 0 |  | 40 | -1.0% |
-| industry_leadlag_long | small | 0 | 0 |  | 18 | +0.2% |
-| industry_relative_dip_long | main | 6 | 0 |  | 31 | -0.0% |
-| industry_relative_dip_long | small | 0 | 0 |  | 7 | -1.1% |
-| intraday_reversal_long | main | 19 | 0 |  | 36 | +4.0% |
-| intraday_reversal_long | small | 15 | 0 |  | 40 | +4.5% |
-| ipo_base_breakout_long | main | 0 | 0 |  | 3 | +0.9% |
-| ipo_base_breakout_long | small | 0 | 0 |  | 5 | -6.0% |
-| ipo_breakdown_short | small | 0 | 1 | +6.0% | 0 |  |
-| late_results_short | main | 2 | 0 |  | 6 | +10.2% |
-| late_results_short | small | 2 | 0 |  | 1 | -2.7% |
-| leader_pullback_long | main | 0 | 0 |  | 14 | +1.0% |
-| leader_pullback_long | small | 0 | 0 |  | 6 | -5.7% |
-| leader_shock_long | main | 1 | 1 | +4.2% | 2 | -0.5% |
-| lockup_short | main | 0 | 2 | -6.5% | 1 | +1.0% |
-| low_vol_long | main | 2 | 0 |  | 11 | +0.8% |
-| low_vol_long | small | 1 | 0 |  | 5 | +0.3% |
-| month_end_losers_long | main | 0 | 0 |  | 30 | +0.7% |
-| month_end_losers_long | small | 0 | 0 |  | 10 | +0.3% |
-| new_low_capitulation_long | main | 0 | 2 | -4.6% | 1 | +2.9% |
-| new_low_capitulation_long | small | 0 | 0 |  | 16 | +7.3% |
-| newsless_reversal_long | main | 26 | 0 |  | 55 | +2.2% |
-| newsless_reversal_long | small | 21 | 0 |  | 55 | -1.2% |
-| overnight_momentum_long | main | 6 | 0 |  | 7 | -1.4% |
-| overnight_momentum_long | small | 7 | 0 |  | 5 | -2.9% |
-| post_exdiv_rebound_long | main | 2 | 0 |  | 0 |  |
-| post_exdiv_rebound_long | small | 1 | 0 |  | 0 |  |
-| pre_holiday_long | main | 0 | 14 | +0.2% | 0 |  |
-| pre_holiday_long | small | 0 | 7 | -0.2% | 0 |  |
-| quiet_period_long | main | 0 | 0 |  | 1 | +7.2% |
-| quiet_period_long | small | 0 | 0 |  | 1 | -1.0% |
-| revenue_surprise_long | main | 0 | 0 |  | 3 | +1.4% |
-| revenue_surprise_long | small | 0 | 0 |  | 1 | -6.6% |
+| accumulation_breakout_long | small | 0 | 0 |  | 1 | -6.4% |
+| activist_13d_long | small | 0 | 0 |  | 1 | -0.8% |
+| bear_market_leader_long | main | 0 | 0 |  | 32 | -0.8% |
+| bear_market_leader_long | small | 0 | 0 |  | 37 | +1.0% |
+| bear_rally_fade_short | main | 0 | 2 | +11.4% | 2 | +1.7% |
+| bear_rally_fade_short | small | 0 | 1 | +7.4% | 0 |  |
+| cash_runway_short | small | 0 | 0 |  | 2 | -33.3% |
+| close_location_long | main | 0 | 0 |  | 17 | -0.3% |
+| close_location_long | small | 0 | 0 |  | 36 | -0.3% |
+| close_spike_nonews_short | main | 0 | 0 |  | 2 | +6.1% |
+| close_spike_nonews_short | small | 0 | 0 |  | 1 | -0.5% |
+| coil_breakout_long | main | 0 | 0 |  | 1 | -4.7% |
+| coil_breakout_long | small | 1 | 0 |  | 4 | -4.3% |
+| crash_drift_short | main | 0 | 0 |  | 2 | -6.0% |
+| crash_reclaim_long | small | 0 | 0 |  | 2 | -1.7% |
+| deadcat_short | main | 0 | 0 |  | 1 | -2.2% |
+| dividend_capture_long | main | 0 | 6 | +1.2% | 16 | +0.8% |
+| dividend_capture_long | small | 0 | 3 | +2.6% | 1 | +1.9% |
+| dividend_month_long | main | 8 | 0 |  | 114 | +0.7% |
+| dividend_month_long | small | 0 | 0 |  | 42 | +1.4% |
+| dividend_stop_short | small | 1 | 0 |  | 1 | -6.6% |
+| earn_second_leg_long | main | 0 | 0 |  | 1 | +6.9% |
+| earnings_acceleration_long | main | 0 | 0 |  | 1 | +3.4% |
+| earnings_premium_long | main | 30 | 2 | -1.9% | 49 | -0.0% |
+| earnings_premium_long | small | 7 | 1 | -1.0% | 14 | +0.9% |
+| first_new_high_long | main | 0 | 0 |  | 2 | +2.4% |
+| first_new_high_long | small | 0 | 0 |  | 2 | +2.2% |
+| follow_through_long | main | 0 | 2 | -2.6% | 0 |  |
+| forward_split_long | main | 0 | 0 |  | 1 | +12.9% |
+| gap_down_reclaim_long | main | 0 | 0 |  | 2 | -4.4% |
+| gap_down_reclaim_long | small | 0 | 0 |  | 1 | +1.4% |
+| gap_fail_short | small | 0 | 1 | -1.5% | 2 | +31.8% |
+| gap_hold_long | small | 0 | 0 |  | 2 | -2.6% |
+| high52_proximity_long | main | 0 | 0 |  | 23 | +0.4% |
+| high52_proximity_long | small | 0 | 0 |  | 21 | -0.5% |
+| industry_leadlag_long | main | 0 | 0 |  | 40 | -1.3% |
+| industry_leadlag_long | small | 0 | 0 |  | 18 | -1.1% |
+| industry_relative_dip_long | main | 2 | 0 |  | 37 | -0.3% |
+| industry_relative_dip_long | small | 0 | 0 |  | 7 | -0.6% |
+| intraday_reversal_long | main | 0 | 0 |  | 55 | +1.6% |
+| intraday_reversal_long | small | 0 | 0 |  | 55 | +3.3% |
+| ipo_base_breakout_long | main | 0 | 0 |  | 3 | -0.4% |
+| ipo_base_breakout_long | small | 0 | 1 | -4.8% | 4 | -7.2% |
+| late_results_short | main | 6 | 0 |  | 8 | +8.5% |
+| late_results_short | small | 1 | 0 |  | 3 | -2.1% |
+| leader_pullback_long | main | 0 | 0 |  | 14 | +1.2% |
+| leader_pullback_long | small | 0 | 0 |  | 6 | -5.9% |
+| leader_shock_long | main | 0 | 2 | -1.6% | 1 | -10.3% |
+| lockup_short | main | 0 | 0 |  | 1 | +4.3% |
+| low_vol_long | main | 0 | 0 |  | 13 | +0.4% |
+| low_vol_long | small | 0 | 0 |  | 6 | -0.5% |
+| month_end_losers_long | main | 0 | 0 |  | 30 | -0.7% |
+| month_end_losers_long | small | 0 | 0 |  | 10 | +0.1% |
+| new_low_capitulation_long | main | 0 | 0 |  | 1 | +0.4% |
+| new_low_capitulation_long | small | 0 | 0 |  | 16 | +7.1% |
+| newsless_reversal_long | main | 0 | 27 | +5.1% | 54 | -1.5% |
+| newsless_reversal_long | small | 0 | 27 | +4.6% | 49 | -4.7% |
+| overnight_momentum_long | main | 0 | 0 |  | 13 | -0.3% |
+| overnight_momentum_long | small | 0 | 5 | -2.3% | 7 | -0.8% |
+| post_exdiv_rebound_long | main | 2 | 0 |  | 2 | -1.2% |
+| post_exdiv_rebound_long | small | 0 | 0 |  | 1 | +1.0% |
+| pre_holiday_long | main | 0 | 30 | -0.5% | 0 |  |
+| pre_holiday_long | small | 0 | 10 | +0.4% | 0 |  |
+| quiet_period_long | main | 0 | 0 |  | 1 | +4.5% |
+| quiet_period_long | small | 0 | 1 | -3.4% | 0 |  |
+| revenue_surprise_long | main | 0 | 0 |  | 3 | +1.3% |
+| revenue_surprise_long | small | 0 | 0 |  | 1 | -6.9% |
 | reverse_split_short | main | 0 | 0 |  | 1 | -31.2% |
-| short_capitulation_long | main | 0 | 0 |  | 14 | +0.5% |
-| short_capitulation_long | small | 0 | 0 |  | 12 | -1.6% |
-| short_into_rally_short | small | 0 | 0 |  | 2 | +5.4% |
-| short_ratio_low_long | main | 9 | 0 |  | 13 | +1.6% |
-| short_ratio_low_long | small | 20 | 0 |  | 42 | +0.2% |
-| si_breakout_long | main | 0 | 0 |  | 8 | -0.3% |
-| si_breakout_long | small | 0 | 0 |  | 1 | +0.3% |
-| sue_drift_long | main | 0 | 0 |  | 1 | +2.5% |
-| theme_laggard_long | main | 0 | 29 | -2.5% | 4 | -5.1% |
-| theme_laggard_long | small | 0 | 11 | -5.3% | 1 | -1.9% |
-| turn_of_month_momentum_long | main | 0 | 0 |  | 18 | +0.3% |
-| turn_of_month_momentum_long | small | 0 | 0 |  | 13 | +0.3% |
-| up_streak_long | main | 0 | 0 |  | 2 | +1.0% |
-| up_streak_long | small | 1 | 0 |  | 2 | -9.0% |
-| volume_quiet_long | main | 1 | 0 |  | 171 | +1.7% |
-| volume_quiet_long | small | 1 | 0 |  | 77 | +0.9% |
-| washout_leaders_long | main | 0 | 0 |  | 7 | +3.5% |
-| washout_leaders_long | small | 0 | 0 |  | 10 | +3.0% |
-| washout_long | main | 3 | 0 |  | 108 | +0.7% |
-| washout_long | small | 2 | 0 |  | 6 | +1.7% |
+| short_capitulation_long | main | 0 | 5 | +0.1% | 9 | -0.6% |
+| short_capitulation_long | small | 1 | 1 | +4.9% | 12 | -2.4% |
+| short_into_rally_short | small | 0 | 0 |  | 2 | +8.3% |
+| short_ratio_low_long | main | 0 | 6 | +3.8% | 16 | -0.9% |
+| short_ratio_low_long | small | 0 | 21 | +1.3% | 41 | -1.0% |
+| si_breakout_long | main | 0 | 1 | +0.2% | 7 | +0.0% |
+| si_breakout_long | small | 0 | 1 | +0.3% | 0 |  |
+| sue_drift_long | main | 0 | 0 |  | 1 | +2.9% |
+| theme_laggard_long | main | 0 | 4 | -6.1% | 0 |  |
+| theme_laggard_long | small | 0 | 1 | -6.0% | 0 |  |
+| turn_of_month_momentum_long | main | 0 | 0 |  | 19 | +0.7% |
+| turn_of_month_momentum_long | small | 0 | 0 |  | 14 | +0.2% |
+| up_streak_long | main | 8 | 0 |  | 2 | +1.5% |
+| up_streak_long | small | 3 | 0 |  | 3 | -2.8% |
+| volume_quiet_long | main | 2 | 0 |  | 172 | +1.3% |
+| volume_quiet_long | small | 1 | 0 |  | 78 | +0.4% |
+| washout_leaders_long | main | 0 | 0 |  | 7 | +5.3% |
+| washout_leaders_long | small | 0 | 0 |  | 10 | +4.4% |
+| washout_long | main | 12 | 0 |  | 104 | +0.7% |
+| washout_long | small | 0 | 0 |  | 8 | +4.5% |
 
 Their new signals today:
 
 | idea | sym | side | price | news_tag | headline | movers_driver |
 |---|---|---|---|---|---|---|
-| close_location_long (main) | ANET | 1 | 234.690002 | no news |  | None |
-| close_location_long (main) | ATI | 1 | 223.070007 | no news |  | None |
-| close_location_long (main) | P | 1 | 137.759995 | no news |  | None |
-| close_location_long (main) | RAL | 1 | 81.029999 | no news |  | None |
-| close_location_long (main) | STX | 1 | 606.51001 | no news |  | None |
-| close_location_long (main) | VOD | 1 | 16.23 | filing/other news | Vodafone Group Plc Reports Cyberattack Affecting Customer Information | None |
-| close_location_long (small) | ACCV | 1 | 14.56 | no news |  | None |
-| close_location_long (small) | ATHM | 1 | 23.290001 | no news |  | None |
-| close_location_long (small) | BATRA | 1 | 63.650002 | no news |  | None |
-| close_location_long (small) | BST | 1 | 44.689999 | no news |  | None |
-| close_location_long (small) | CMBT | 1 | 20.83 | no news |  | None |
-| close_location_long (small) | EGG | 1 | 13.23 | no news |  | None |
-| close_location_long (small) | GTN | 1 | 7.98 | no news |  | None |
-| close_location_long (small) | IOND | 1 | 59.029999 | legal | SHAREHOLDER ALERT: Purcell & Lefkowitz LLP Announces Shareholder Investigation of Ionic Digital Inc. | None |
-| close_location_long (small) | IQMX | 1 | 12.73 | no news |  | None |
-| close_location_long (small) | ITG | 1 | 7.93 | no news |  | None |
-| close_location_long (small) | NTGR | 1 | 22.57 | filing/other news | NETGEAR Implements Additional Price Increases on Business Switches | None |
-| close_location_long (small) | PKX | 1 | 51.93 | no news |  | None |
-| close_location_long (small) | TEN | 1 | 48.509998 | no news |  | None |
-| coil_breakout_long (small) | DRTS | 1 | 13.25 | fda/clinical | Alpha Tau Receives Marketing Approval for Alpha DaRT® in Locally Advanced or Metastatic Pancreatic C | None |
-| crash_reclaim_long (small) | PLAY | 1 | 10.03 | no news |  | None |
-| dividend_month_long (main) | BMY | 1 | 56.93 | no news |  | None |
-| dividend_month_long (main) | BRX | 1 | 29.99 | no news |  | None |
-| dividend_month_long (main) | ERIE | 1 | 254.710007 | no news |  | None |
-| dividend_month_long (main) | HASI | 1 | 37.790001 | no news |  | None |
+| coil_breakout_long (small) | MPTI | 1 | 70.370003 | no news |  | None |
+| dividend_month_long (main) | CUZ | 1 | 29.950001 | no news |  | None |
+| dividend_month_long (main) | DGX | 1 | 273.309998 | no news |  | None |
+| dividend_month_long (main) | GL | 1 | 142.970001 | no news |  | None |
+| dividend_month_long (main) | LEN | 1 | 63.290001 | legal | LEN DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages Lennar Corporation Investors to Secure Cou | None |
+| dividend_month_long (main) | MRP | 1 | 22.65 | no news |  | None |
+| dividend_month_long (main) | OGE | 1 | 50.450001 | no news |  | None |
+| dividend_month_long (main) | WERN | 1 | 26.25 | no news |  | None |
+| dividend_month_long (main) | ZBH | 1 | 105.339996 | filing/other news | Zimmer Biomet to Present at the 45th Annual J.P. Morgan Healthcare Conference | None |
+| dividend_stop_short (small) | TEN | -1 | 50.220001 | no news |  | None |
+| earnings_premium_long (main) | AGNC | 1 | 8.15 | no news |  | None |
+| earnings_premium_long (main) | ALLY | 1 | 37.59 | no news |  | None |
+| earnings_premium_long (main) | AUB | 1 | 32.669998 | earnings | Atlantic Union Bankshares Corporation Announces Fourth Quarter and Full Year 2026 Earnings Webcast | None |
+| earnings_premium_long (main) | BOKF | 1 | 113.07 | filing/other news | BOK Financial Executive Comments on Oil Market Impact of Recent Geopolitical Events | None |
+| earnings_premium_long (main) | CBSH | 1 | 45.009998 | no news |  | None |
+| earnings_premium_long (main) | CCK | 1 | 122.269997 | no news |  | None |
+| earnings_premium_long (main) | EFX | 1 | 172.720001 | no news |  | None |
+| earnings_premium_long (main) | FNB | 1 | 15.1 | no news |  | None |
+| earnings_premium_long (main) | GE | 1 | 354.470001 | no news |  | None |
+| earnings_premium_long (main) | GM | 1 | 90.620003 | filing/other news | General Motors Reaches $52.5 Million Settlement with Texas Attorney General | None |
+| earnings_premium_long (main) | GPC | 1 | 118.220001 | filing/other news | GPC EVP and Chief People Officer Hulett Jennifer sold 2,420 shares at about $119.08 | None |
+| earnings_premium_long (main) | HAL | 1 | 31.52 | no news |  | None |
+| earnings_premium_long (main) | HAS | 1 | 106.370003 | no news |  | None |
+| earnings_premium_long (main) | KEY | 1 | 18.120001 | no news |  | None |
+| earnings_premium_long (main) | MLI | 1 | 52.299999 | no news |  | None |
 
 Other ideas' trades closed today, by catalyst on the signal day:
 
 | news_tag | trades | net/trade |
 |---|---|---|
-| ai/tech theme | 1 | +6.6% |
-| analyst | 6 | +3.0% |
-| contract/deal | 2 | -8.4% |
-| earnings | 3 | -3.6% |
-| filing/other news | 13 | +0.3% |
-| legal | 2 | +4.7% |
-| no news | 55 | -2.1% |
-| offering | 2 | -4.5% |
+| analyst | 6 | -1.9% |
+| contract/deal | 10 | +3.6% |
+| earnings | 1 | +5.8% |
+| fda/clinical | 9 | -5.5% |
+| filing/other news | 17 | +0.8% |
+| guidance | 1 | -2.3% |
+| insider/stake | 2 | +3.6% |
+| legal | 2 | -13.7% |
+| m&a | 3 | -0.3% |
+| no news | 107 | +2.3% |
+| offering | 3 | +24.1% |
 
 ## Live vs backtest drift (all closed review trades so far)
 
-Excludes 2 closed short(s) with no IBKR borrow on the entry day.
+Excludes 3 closed short(s) with no IBKR borrow on the entry day.
 | family | tier | live trades | live net/trade | live win rate | backtest net/trade | gap vs backtest |
 |---|---|---|---|---|---|---|
-| bear_rally_fade_short | main | 15 | -0.2% | +53.3% | -0.6% | +0.4% |
-| bear_rally_fade_short | small | 15 | -1.3% | +60.0% | -1.2% | -0.1% |
+| bear_rally_fade_short | main | 17 | +1.2% | +58.8% | -0.6% | +1.8% |
+| bear_rally_fade_short | small | 16 | -0.7% | +62.5% | -1.2% | +0.5% |
 | close_spike_nonews_short | small | 2 | -5.5% | +0.0% | -0.1% | -5.3% |
 | crash_drift_short | main | 8 | -3.2% | +50.0% | -1.4% | -1.8% |
 | deadcat_short | main | 1 | -5.0% | +0.0% | -0.6% | -4.4% |
 | deadcat_short | small | 1 | -45.7% | +0.0% | +4.1% | -49.8% |
-| dividend_capture_long | main | 12 | -0.2% | +58.3% | -0.1% | -0.0% |
-| dividend_capture_long | small | 1 | -0.2% | +0.0% | -0.3% | +0.1% |
-| earnings_premium_long | main | 6 | -2.4% | +16.7% | +0.4% | -2.9% |
-| earnings_premium_long | small | 1 | -19.6% | +0.0% | +0.5% | -20.1% |
-| follow_through_long | main | 70 | -2.2% | +31.4% | -0.2% | -2.0% |
+| dividend_capture_long | main | 18 | +0.3% | +61.1% | -0.1% | +0.4% |
+| dividend_capture_long | small | 4 | +1.9% | +75.0% | -0.3% | +2.2% |
+| earnings_premium_long | main | 8 | -2.3% | +12.5% | +0.4% | -2.7% |
+| earnings_premium_long | small | 2 | -10.3% | +0.0% | +0.5% | -10.8% |
+| follow_through_long | main | 72 | -2.2% | +31.9% | -0.2% | -2.0% |
 | follow_through_long | small | 4 | +1.6% | +50.0% | -1.2% | +2.8% |
 | gap_down_reclaim_long | small | 1 | +3.3% | +100.0% | -1.7% | +5.0% |
 | gap_fail_short | main | 1 | -31.1% | +0.0% | -0.8% | -30.3% |
-| gap_fail_short | small | 2 | +9.6% | +100.0% | -1.3% | +11.0% |
+| gap_fail_short | small | 3 | +5.9% | +66.7% | -1.3% | +7.2% |
+| ipo_base_breakout_long | small | 1 | -4.8% | +0.0% | -5.3% | +0.5% |
 | ipo_breakdown_short | small | 1 | +6.0% | +100.0% | +0.4% | +5.6% |
-| leader_shock_long | main | 8 | +0.1% | +62.5% | -0.3% | +0.3% |
+| leader_shock_long | main | 10 | -0.3% | +60.0% | -0.3% | -0.0% |
 | lev_etf_panic_long | main | 7 | +3.3% | +57.1% | +0.8% | +2.5% |
 | lev_etf_panic_long | small | 3 | +4.8% | +66.7% | +0.2% | +4.6% |
 | lev_etf_trend_dip_long | main | 1 | -7.3% | +0.0% | +4.3% | -11.6% |
@@ -201,40 +204,43 @@ Excludes 2 closed short(s) with no IBKR borrow on the entry day.
 | lockup_short | main | 3 | -8.7% | +0.0% | +2.1% | -10.7% |
 | lockup_short | small | 4 | -13.1% | +0.0% | -1.0% | -12.1% |
 | new_low_capitulation_long | main | 8 | -3.2% | +37.5% | +0.6% | -3.8% |
-| overnight_momentum_long | small | 8 | +12.7% | +75.0% | -0.4% | +13.1% |
+| newsless_reversal_long | main | 27 | +5.1% | +66.7% | +0.1% | +5.0% |
+| newsless_reversal_long | small | 27 | +4.6% | +63.0% | -0.4% | +5.0% |
+| overnight_momentum_long | small | 13 | +6.9% | +61.5% | -0.4% | +7.4% |
 | post_exdiv_rebound_long | main | 19 | +2.6% | +94.7% | -0.1% | +2.8% |
 | post_exdiv_rebound_long | small | 3 | +0.9% | +66.7% | -0.4% | +1.3% |
-| pre_holiday_long | main | 314 | -0.3% | +43.0% | -0.3% | +0.0% |
-| pre_holiday_long | small | 107 | -0.3% | +35.5% | -0.3% | -0.0% |
-| quiet_period_long | small | 2 | +0.6% | +50.0% | -1.9% | +2.4% |
+| pre_holiday_long | main | 344 | -0.3% | +43.6% | -0.3% | -0.0% |
+| pre_holiday_long | small | 117 | -0.3% | +36.8% | -0.3% | +0.0% |
+| quiet_period_long | small | 3 | -0.8% | +33.3% | -1.9% | +1.1% |
 | reverse_split_short | small | 3 | +7.7% | +66.7% | +8.3% | -0.6% |
-| short_capitulation_long | main | 6 | -0.2% | +50.0% | +1.3% | -1.5% |
-| short_capitulation_long | small | 1 | -2.0% | +0.0% | +0.2% | -2.2% |
+| short_capitulation_long | main | 11 | -0.1% | +54.5% | +1.3% | -1.4% |
+| short_capitulation_long | small | 2 | +1.4% | +50.0% | +0.2% | +1.3% |
 | short_into_rally_short | main | 2 | +2.6% | +100.0% | +2.3% | +0.3% |
-| short_ratio_low_long | main | 8 | -1.2% | +25.0% | -0.1% | -1.0% |
-| short_ratio_low_long | small | 24 | -6.0% | +12.5% | -0.2% | -5.8% |
-| si_breakout_long | small | 3 | -5.5% | +33.3% | -0.6% | -4.9% |
-| theme_laggard_long | main | 106 | -1.3% | +37.7% | -0.8% | -0.5% |
-| theme_laggard_long | small | 33 | -2.3% | +36.4% | -1.0% | -1.3% |
+| short_ratio_low_long | main | 14 | +0.9% | +42.9% | -0.1% | +1.1% |
+| short_ratio_low_long | small | 45 | -2.6% | +33.3% | -0.2% | -2.4% |
+| si_breakout_long | main | 1 | +0.2% | +100.0% | +0.6% | -0.5% |
+| si_breakout_long | small | 4 | -4.0% | +50.0% | -0.6% | -3.4% |
+| theme_laggard_long | main | 110 | -1.4% | +37.3% | -0.8% | -0.7% |
+| theme_laggard_long | small | 34 | -2.4% | +35.3% | -1.0% | -1.4% |
 
 ## Does the news explain it? Closed trades by catalyst on the signal day
 
 | news_tag | trades | net/trade | win rate |
 |---|---|---|---|
 | ai/tech theme | 12 | +0.2% | 58% |
-| analyst | 41 | -2.3% | 39% |
+| analyst | 47 | -2.2% | 38% |
 | buyback/dividend | 3 | -4.2% | 33% |
-| contract/deal | 22 | +0.1% | 45% |
+| contract/deal | 32 | +1.2% | 53% |
 | crypto/treasury | 2 | +1.2% | 50% |
-| earnings | 29 | -1.8% | 48% |
-| fda/clinical | 14 | -1.6% | 36% |
-| filing/other news | 87 | -0.8% | 39% |
-| guidance | 5 | +0.1% | 40% |
-| insider/stake | 11 | -0.2% | 36% |
-| legal | 7 | -6.8% | 43% |
-| m&a | 21 | -1.0% | 48% |
-| no news | 546 | -0.7% | 41% |
-| offering | 13 | -0.6% | 54% |
+| earnings | 29 | -1.9% | 48% |
+| fda/clinical | 23 | -3.1% | 35% |
+| filing/other news | 105 | -0.6% | 41% |
+| guidance | 6 | -0.3% | 33% |
+| insider/stake | 13 | +0.4% | 46% |
+| legal | 9 | -8.3% | 33% |
+| m&a | 24 | -0.9% | 50% |
+| no news | 653 | -0.2% | 44% |
+| offering | 16 | +4.0% | 62% |
 | reverse split | 2 | +10.6% | 50% |
 
 ## Contract/deal veto check (W2026-12-18-2, forward-only, research B155)
@@ -242,13 +248,8 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 | index | trades | net/trade | win rate |
 |---|---|---|---|
-| vetoed (contract/deal) | 1 | -7.2% | 0% |
-| kept | 73 | -1.9% | 33% |
+| vetoed (contract/deal) | 2 | -9.4% | 0% |
+| kept | 74 | -1.8% | 34% |
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
-
-## Notes
-- Near-miss signal: reverse_split_short small on SMX (Security Matters, $7.71). It announced a 1-for-3.74 reverse split on 23 Dec. Alpaca marks it hard to borrow. The research loop's file has IBKR at about 240%/yr with 40,000 shares as of 25 Dec. That costs about 3.3% over the 5-day hold, so the short is possible at IBKR but expensive. Tonight's IBKR borrow list has no row for it.
-- Closed: MEI (deadcat_short small) -45.7% after 10 days. That's the worst near-miss loss so far. The short ran into Methode's sale of its Hetronic business, and there was no stop. Today's headline is a law-firm investor alert, not news. FLEX (short_into_rally) closed +4.7% and UTI +0.5%.
-- Open: RETO +96.3% is still paper-only (no IBKR borrow at entry). MBX and WOLF are held at their 10% stops. JBL is +2.0%, CGEM +3.2% and VVVV +6.8%.
