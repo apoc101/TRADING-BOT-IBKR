@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T23:58:43.362368+00:00",
+ "time": "2026-12-29T00:08:47.349738+00:00",
  "state": "recording",
  "day": "2026-12-28",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "XRX",
   "BDAI",
-  "UCAR",
   "SNWV"
  ],
  "selection": "2026-12-11.strata3",
@@ -35,8 +35,8 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
+  "XRX": "flex",
   "BDAI": "catalyst",
-  "UCAR": "flex",
   "SNWV": "nonews"
  },
  "no_data": [],
@@ -48,7 +48,7 @@
   "MSC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 439.2,
+ "l1_rows_per_min": 829.8,
  "watching": {
   "AAPL": [
    "news news #65066",
@@ -138,7 +138,7 @@
   ],
   "LVO": [
    "news guidance #64078",
-   "crawler watchlist #42"
+   "crawler watchlist #43"
   ],
   "META": [
    "news news #63973",
@@ -162,7 +162,7 @@
   ],
   "NFE": [
    "news 8-K 8.01 #64457",
-   "crawler watchlist #19",
+   "crawler watchlist #20",
    "scanner TOP_PERC_GAIN #21"
   ],
   "NFLX": [
@@ -171,7 +171,7 @@
   ],
   "NMAD": [
    "news 8-K 1.01 #64098",
-   "crawler watchlist #23",
+   "crawler watchlist #24",
    "scanner TOP_PERC_GAIN #25"
   ],
   "NUCL": [
@@ -245,7 +245,7 @@
   ],
   "TONT": [
    "news 8-K 1.01 #63603",
-   "crawler watchlist #43"
+   "crawler watchlist #44"
   ],
   "TSM": [
    "news insider buy #63586",
@@ -269,7 +269,7 @@
   ],
   "XCUR": [
    "news 8-K 1.01 #64678",
-   "crawler watchlist #21"
+   "crawler watchlist #22"
   ],
   "XRX": [
    "gap +11% pm $3.4m",
@@ -478,20 +478,32 @@
    "on": true,
    "slot": "nonews",
    "score": 19.11
+  },
+  {
+   "t": "2026-12-29T00:07:49+00:00",
+   "symbol": "UCAR",
+   "on": false
+  },
+  {
+   "t": "2026-12-29T00:07:49+00:00",
+   "symbol": "XRX",
+   "on": true,
+   "slot": "flex",
+   "score": 39.69
   }
  ],
  "quiet": {
   "since": "2026-12-28T09:00:50+00:00",
-  "minutes": 897,
+  "minutes": 907,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "BDAI": [
+  "XRX": [
    "NASDAQ",
    "IEX"
   ],
-  "UCAR": [
+  "BDAI": [
    "NASDAQ",
    "IEX"
   ],
@@ -501,25 +513,13 @@
   ]
  },
  "rows": {
-  "l1": 2375070,
-  "trades": 826427,
-  "quotes": 543436,
-  "depth": 2073634,
-  "events": 2102
+  "l1": 2383311,
+  "trades": 826763,
+  "quotes": 543758,
+  "depth": 2074843,
+  "events": 2118
  },
  "errors": [
-  {
-   "t": 1798494398,
-   "code": 101,
-   "symbol": "MSC",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798495299,
-   "code": 101,
-   "symbol": "MSC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798496200,
    "code": 101,
@@ -567,6 +567,18 @@
    "code": 101,
    "symbol": "MSC",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798502504,
+   "code": 101,
+   "symbol": "MSC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798502871,
+   "code": 2152,
+   "symbol": "XRX",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
