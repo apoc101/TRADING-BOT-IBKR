@@ -1,11 +1,11 @@
 {
- "time": "2026-12-29T09:43:16.985462+00:00",
+ "time": "2026-12-29T09:53:27.483233+00:00",
  "state": "recording",
  "day": "2026-12-29",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 56,
+ "streaming": 55,
  "hot": [
   "SNTI",
   "POAS",
@@ -14,8 +14,8 @@
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
  "liquid": [
-  "IONQ",
   "NVDA",
+  "IONQ",
   "MU",
   "ANT",
   "AMD",
@@ -25,13 +25,13 @@
   "MRVL",
   "AAPL",
   "MSFT",
-  "HDB",
   "META",
   "LITE",
-  "AMGN",
   "AS",
   "AAOI",
-  "NVO"
+  "NVO",
+  "DVN",
+  "JNJ"
  ],
  "liquid_universe": 841,
  "hot_slots": {
@@ -45,10 +45,10 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "AS"
+  "ILAG"
  ],
- "line_cap": 56,
- "l1_rows_per_min": 1009.5,
+ "line_cap": 55,
+ "l1_rows_per_min": 767.9,
  "watching": {
   "AAOI": [
    "news news #64780",
@@ -65,10 +65,6 @@
    "news legal #64242",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
-  "AMGN": [
-   "news trial completed #64093",
-   "liquid news trial completed"
-  ],
   "ANT": [
    "news news #64739",
    "liquid news news, scanner MOST_ACTIVE_USD"
@@ -76,33 +72,42 @@
   "API": [
    "news insider buy #65432"
   ],
+  "AS": [
+   "news partnership #64490",
+   "liquid news partnership"
+  ],
   "AVGO": [
    "news news #64254",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "BODI": [
-   "news mover 10% #64430"
+   "news mover 10% #64430",
+   "scanner TOP_PERC_GAIN #25"
   ],
   "BTTC": [
    "scanner TOP_PERC_LOSE #6"
   ],
   "CTW": [
    "news mover 10% #64680",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #13"
+  ],
+  "DVN": [
+   "news 8-K 5.02 #65013",
+   "liquid news 8-K 5.02"
   ],
   "FDVS": [
    "scanner TOP_PERC_GAIN #4"
   ],
+  "GEMI": [
+   "news 13D stake #65352",
+   "scanner TOP_PERC_GAIN #21"
+  ],
   "GLOP PRA": [
    "scanner TOP_PERC_LOSE #5"
   ],
-  "HDB": [
-   "news news #64087",
-   "liquid news news, scanner TOP_PERC_LOSE"
-  ],
   "IOND": [
    "news legal #64371",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "IONQ": [
    "news news #65388",
@@ -112,11 +117,11 @@
    "core"
   ],
   "JNJ": [
-   "news FDA approval #65847"
+   "news FDA approval #65847",
+   "liquid news FDA approval"
   ],
   "LABT": [
-   "news trial stopped #64096",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "LITE": [
    "news news #64750",
@@ -154,7 +159,6 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "MWC": [
-   "news other news #64084",
    "scanner TOP_PERC_LOSE #24"
   ],
   "MWG": [
@@ -165,11 +169,10 @@
    "news mover 10% #64290"
   ],
   "MYND": [
-   "news mover 10% #64360",
-   "scanner TOP_PERC_LOSE #23"
+   "news mover 10% #64360"
   ],
   "NTCL": [
-   "scanner HOT_BY_VOLUME #8"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "NVDA": [
    "news legal #64469",
@@ -180,7 +183,7 @@
    "liquid news news"
   ],
   "OCCIN": [
-   "scanner HOT_BY_VOLUME #10"
+   "scanner HOT_BY_VOLUME #12"
   ],
   "POAS": [
    "scanner TOP_PERC_GAIN #2"
@@ -200,12 +203,6 @@
   "SATS": [
    "scanner TOP_PERC_GAIN #9"
   ],
-  "SBC": [
-   "news merger-acquisition #65423"
-  ],
-  "SMTI": [
-   "news merger-acquisition #64709"
-  ],
   "SMX": [
    "switcher reverse_split_short short"
   ],
@@ -218,11 +215,12 @@
   "TDTH": [
    "scanner TOP_PERC_LOSE #10"
   ],
-  "TII": [
-   "news mover 10% #64385"
-  ],
   "TRNO": [
    "news merger-acquisition #64215"
+  ],
+  "UCAR": [
+   "news volatility pause #64632",
+   "scanner TOP_PERC_LOSE #17"
   ],
   "UNFI": [
    "scanner TOP_PERC_LOSE #2"
@@ -244,7 +242,7 @@
   ],
   "ZOAR": [
    "news sec-6k #65226",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #12"
   ]
  },
  "hot_log": [
@@ -272,7 +270,7 @@
  ],
  "quiet": {
   "since": "2026-12-29T09:00:14+00:00",
-  "minutes": 42,
+  "minutes": 52,
   "missing": 0,
   "gaps": []
  },
@@ -291,19 +289,13 @@
   ]
  },
  "rows": {
-  "l1": 45789,
-  "trades": 34497,
-  "quotes": 53564,
-  "depth": 117773,
-  "events": 228
+  "l1": 54157,
+  "trades": 37355,
+  "quotes": 62814,
+  "depth": 133106,
+  "events": 246
  },
  "errors": [
-  {
-   "t": 1798534836,
-   "code": 2152,
-   "symbol": "SNTI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798534836,
    "code": 2152,
@@ -356,6 +348,12 @@
    "t": 1798536626,
    "code": 101,
    "symbol": "AS",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798537526,
+   "code": 101,
+   "symbol": "ILAG",
    "msg": "Max number of tickers has been reached"
   }
  ]
