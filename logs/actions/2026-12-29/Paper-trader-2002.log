@@ -1,0 +1,22 @@
+-- 20:02:19 crawler (exit 0, 1 lines)
+crawler: ok=True new signals=2 backfilled=0 errors=[] shape problems=[] reasons=[]
+-- 20:02:25 paper (exit 0, 3 lines)
+{"time": "15:02:25", "kind": "scan", "stocks": 491, "live_70_plus": 10, "evening_70_plus": 12, "dropped_waiting": 0, "reclaimed": 0, "opportunities": 0}
+{"time": "15:02:25", "kind": "switcher_recheck", "phase": "scan", "candidates": 1, "moved": ["SMX -6.5%"]}
+{"time": "15:02:25", "kind": "pass", "bar": 21, "open": 0, "rules_version": "47fbb31/65f6b3d5"}
+-- 20:02:25 shorts (exit 0, 1 lines)
+{"time": "15:02:25", "kind": "pass", "open": 0, "rules_version": "47fbb31/65f6b3d5"}
+-- 20:02:26 intraday (exit 0, 1 lines)
+intraday patterns: {'did': 'nothing due', 'next_due': '2026-12-29T20:45:30+00:00'}
+-- 20:02:26 situation (exit 0, 1 lines)
+Situations 2026-12-29: 131 stocks, 0 new or changed. Market <20|up|cold. halt_reopen 8, offering 3, reverse_split 1, earnings 2, news_gap_up 4, no_news_gap_up 7, no_news_gap_down 1, news_mover_up 6, news_mover_down 5, no_news_mover_up 28, no_news_mover_down 14, news_no_move 8, quiet 44
+-- 20:02:27 risk (exit 0, 4 lines)
+forward_account: 5 positions, long 26.63%, short 0%. name NOV 10.01% (cap 10%)
+forward_all: 30 positions, long 140.0%, short 10.0%. gross 150.0% (cap 100%); long 140.0% (cap 80%); sector Health Care 35.0% (cap 30%)
+alpaca_paper: 0 positions, long 0%, short 0%. inside every cap
+ibkr_paper: 0 positions, long 0%, short 0%. inside every cap
+-- 20:02:27 overseer (exit 0, 1 lines)
+overseer: ok
+-- 20:02:29 dashboard-build (exit 0, 2 lines)
+wrote paper-log/dashboard/data.json
+dashboard: published
