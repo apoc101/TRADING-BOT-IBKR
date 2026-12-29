@@ -1,21 +1,49 @@
 {
- "signal_date": "2026-12-28",
- "for_session": "2026-12-29",
- "made": "2026-12-28T21:32:42.987312+00:00",
+ "signal_date": "2026-12-29",
+ "for_session": "2026-12-30",
+ "made": "2026-12-29T21:32:11.218359+00:00",
  "version": 3,
  "candidates": [
   {
    "strategy": "reverse_split_short",
    "tier": "small",
    "side": "short",
-   "symbol": "SMX",
+   "symbol": "FFAI",
    "settings": {
     "f": 2,
     "hold": 5,
     "stop": null
    },
-   "close": 7.705,
-   "dollar_vol_m": 1.17,
+   "close": 3.42,
+   "dollar_vol_m": 1.38,
+   "easy_to_borrow": false
+  },
+  {
+   "strategy": "reverse_split_short",
+   "tier": "small",
+   "side": "short",
+   "symbol": "JEM",
+   "settings": {
+    "f": 2,
+    "hold": 5,
+    "stop": null
+   },
+   "close": 5.88,
+   "dollar_vol_m": 7.76,
+   "easy_to_borrow": false
+  },
+  {
+   "strategy": "reverse_split_short",
+   "tier": "small",
+   "side": "short",
+   "symbol": "SES",
+   "settings": {
+    "f": 2,
+    "hold": 5,
+    "stop": null
+   },
+   "close": 8.29,
+   "dollar_vol_m": 6.62,
    "easy_to_borrow": false
   }
  ],
@@ -72,7 +100,9 @@
    "wired": "bot",
    "why": null,
    "candidates": [
-    "SMX"
+    "FFAI",
+    "JEM",
+    "SES"
    ],
    "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows)."
   },
@@ -122,51 +152,37 @@
    "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
    "bot_near": [
     {
-     "symbol": "BBCI",
-     "value10_usd": 1255152,
+     "symbol": "BPRE",
+     "value10_usd": 10190009,
      "cap_usd": null,
      "cap_source": null,
-     "why": "not in the bot's price panel (under $1m a day traded)"
+     "why": "outside the main size tier"
     },
     {
-     "symbol": "BNC",
-     "value10_usd": 1505458,
-     "cap_usd": 149249799,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "DMAC",
-     "value10_usd": 12461250,
-     "cap_usd": 452703225,
+     "symbol": "BY",
+     "value10_usd": 112395,
+     "cap_usd": 1495305614,
      "cap_source": "sec shares",
      "why": "outside the main size tier"
     },
     {
-     "symbol": "GF",
-     "value10_usd": 7501843,
-     "cap_usd": null,
-     "cap_source": null,
-     "why": "not in the bot's price panel (under $1m a day traded)"
+     "symbol": "MDXG",
+     "value10_usd": 958371,
+     "cap_usd": 496147023,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
     },
     {
-     "symbol": "MXF",
-     "value10_usd": 2817887,
-     "cap_usd": null,
-     "cap_source": null,
-     "why": "not in the bot's price panel (under $1m a day traded)"
+     "symbol": "NTB",
+     "value10_usd": 254534,
+     "cap_usd": 2071317427,
+     "cap_source": "sec shares",
+     "why": "outside the main size tier"
     },
     {
-     "symbol": "VANI",
-     "value10_usd": 491804,
-     "cap_usd": 128990799,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "YSG",
-     "value10_usd": 831864,
-     "cap_usd": 9311090773,
+     "symbol": "SAGT",
+     "value10_usd": 5775000,
+     "cap_usd": 15918465,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     }
@@ -182,15 +198,6 @@
    "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only."
   },
   {
-   "strategy": "gap_hold_long",
-   "tier": "small",
-   "side": "long",
-   "wired": "bot",
-   "why": null,
-   "candidates": [],
-   "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap)."
-  },
-  {
    "strategy": "deadcat_short",
    "tier": "main",
    "side": "short",
@@ -198,6 +205,15 @@
    "why": null,
    "candidates": [],
    "idea": "Short the first bounce after a crash day (relief rally fades)."
+  },
+  {
+   "strategy": "gap_hold_long",
+   "tier": "small",
+   "side": "long",
+   "wired": "bot",
+   "why": null,
+   "candidates": [],
+   "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap)."
   },
   {
    "strategy": "tax_loss_rebound_long",
@@ -291,6 +307,6 @@
   }
  ],
  "near_close": {
-  "AGLT": 15.86
+  "SMX": 8.27
  }
 }
