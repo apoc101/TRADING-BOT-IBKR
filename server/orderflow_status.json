@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T19:09:42.633278+00:00",
+ "time": "2026-12-30T19:19:46.408913+00:00",
  "state": "recording",
  "day": "2026-12-30",
  "connected": true,
@@ -21,17 +21,17 @@
   "AAPL",
   "MSFT",
   "AMZN",
-  "S",
   "PANW",
+  "S",
   "ETSY",
   "NTSK",
   "GOOG",
   "INTC",
   "TSM",
   "ORCL",
+  "HUT",
   "MSTR",
-  "BE",
-  "COGT"
+  "BE"
  ],
  "liquid_universe": 841,
  "hot_slots": {
@@ -48,7 +48,7 @@
   "NVX"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 3911.6,
+ "l1_rows_per_min": 4657.2,
  "watching": {
   "AAPL": [
    "news news #68093",
@@ -67,7 +67,7 @@
   ],
   "APWC": [
    "gap +23% pm $2.7m",
-   "scanner HOT_BY_VOLUME #6"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "AUC": [
    "news mover 10% #69430",
@@ -76,7 +76,7 @@
   ],
   "BALY": [
    "news news #69324",
-   "scanner TOP_PERC_LOSE #21"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "BE": [
    "news news #68205",
@@ -99,10 +99,6 @@
    "news merger-acquisition #69294",
    "crawler watchlist #2"
   ],
-  "COGT": [
-   "news 8-K 8.01 #69240",
-   "liquid news 8-K 8.01"
-  ],
   "CYCU": [
    "news other news #69184",
    "crawler watchlist #38",
@@ -110,7 +106,7 @@
   ],
   "CYPH": [
    "news mover 10% #69468",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "DDI": [
    "news tender offer #68754",
@@ -124,7 +120,7 @@
   ],
   "EIGQ": [
    "news mover 10% #69423",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "ELTK": [
    "news insider buy #68646",
@@ -138,9 +134,9 @@
    "switcher reverse_split_short short",
    "scanner TOP_PERC_LOSE #2"
   ],
-  "FGC": [
-   "news mover 10% #69609",
-   "scanner TOP_PERC_GAIN #17"
+  "FRMI": [
+   "news 8-K 1.01 #69258",
+   "scanner TOP_PERC_LOSE #18"
   ],
   "GOOG": [
    "news news #68708",
@@ -149,11 +145,15 @@
   "HSCS": [
    "news mover 10% #69432",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "HTOO": [
    "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #25"
+  ],
+  "HUT": [
+   "news news #69939",
+   "liquid news news, scanner TOP_PERC_LOSE"
   ],
   "INTC": [
    "news legal #68179",
@@ -170,7 +170,7 @@
    "gap +34% pm $24.5m",
    "news mover 50% #69417",
    "crawler watchlist #39",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "JUNS": [
    "gap +12% pm $0.3m",
@@ -206,7 +206,7 @@
   ],
   "NWGL": [
    "news mover 10% #69770",
-   "scanner TOP_PERC_GAIN #4"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "ORCL": [
    "news news #68706",
@@ -234,19 +234,19 @@
   ],
   "SES": [
    "switcher reverse_split_short short",
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "SGLY": [
    "gap +35% pm $26.8m",
    "news mover 25% #69419",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #17"
   ],
   "SMX": [
    "news mover 10% #69443",
    "crawler watchlist #41",
    "switcher near close",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "SPCX": [
    "news news #69733",
@@ -258,7 +258,7 @@
   "SVRN": [
    "news mover 10% #69497",
    "crawler watchlist #11",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "TRNR": [
    "news merger-acquisition #69231",
@@ -270,7 +270,7 @@
   ],
   "TVRD": [
    "crawler watchlist #34",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "VRAX": [
    "gap +321% pm $0.0m",
@@ -438,7 +438,7 @@
  ],
  "quiet": {
   "since": "2026-12-30T09:00:19+00:00",
-  "minutes": 608,
+  "minutes": 618,
   "missing": 0,
   "gaps": []
  },
@@ -457,19 +457,13 @@
   ]
  },
  "rows": {
-  "l1": 1783827,
-  "trades": 1044392,
-  "quotes": 536792,
-  "depth": 2499744,
-  "events": 1449
+  "l1": 1825175,
+  "trades": 1053126,
+  "quotes": 541232,
+  "depth": 2529438,
+  "events": 1470
  },
  "errors": [
-  {
-   "t": 1798650970,
-   "code": 101,
-   "symbol": "NVX",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798651871,
    "code": 101,
@@ -520,6 +514,12 @@
   },
   {
    "t": 1798657274,
+   "code": 101,
+   "symbol": "NVX",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798658175,
    "code": 101,
    "symbol": "NVX",
    "msg": "Max number of tickers has been reached"
