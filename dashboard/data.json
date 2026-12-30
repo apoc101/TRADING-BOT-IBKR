@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-30T19:47:32.917487+00:00",
+ "generated_at": "2026-12-30T19:54:50.078811+00:00",
  "log_day": "2026-12-30",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-30T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-30T14:47:19-05:00",
+  "last_pass_at": "2026-12-30T14:54:47-05:00",
   "last_bar": 20,
   "last_error": null,
   "runs": [
+   {
+    "id": 52827972712,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-30T19:54:12Z",
+    "updated_at": "2026-12-30T19:54:20Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52827972712"
+   },
    {
     "id": 52826683199,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-30T19:46:35Z",
-    "updated_at": "2026-12-30T19:46:44Z",
+    "updated_at": "2026-12-30T19:47:40Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52826683199"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-30T15:16:34Z",
     "updated_at": "2026-12-30T15:17:27Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52778748381"
-   },
-   {
-    "id": 52776000003,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-30T15:01:35Z",
-    "updated_at": "2026-12-30T15:02:22Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52776000003"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-30T14:47:00-05:00",
+  "as_of": "2026-12-30T14:54:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 8,
@@ -8226,6 +8226,10 @@
    {
     "at": "2026-12-30T14:47:19-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-30T14:54:47-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8336,6 +8340,11 @@
    },
    {
     "at": "2026-12-30T14:47:19-05:00",
+    "bar": 20,
+    "open": 0
+   },
+   {
+    "at": "2026-12-30T14:54:47-05:00",
     "bar": 20,
     "open": 0
    }
@@ -8618,7 +8627,7 @@
   },
   {
    "date": "2026-12-30",
-   "passes": 22,
+   "passes": 23,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -22071,11 +22080,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-30T19:47:31+00:00",
+  "checked_at": "2026-12-30T19:54:49+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 22,
+  "passes_today": 23,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -24417,8 +24426,8 @@
     "open_pct": -0.99,
     "sessions_held": 38,
     "sessions_left": 2,
-    "now": 151.395,
-    "now_pct": -2.1
+    "now": 151.49,
+    "now_pct": -2.04
    },
    {
     "symbol": "DEO",
@@ -24521,11 +24530,11 @@
     "sessions_held": 14,
     "sessions_left": 6,
     "acct_pct": -18.25,
-    "now": 11.86,
-    "now_pct": -20.72,
-    "acct_now_pct": -20.72,
-    "pnl_gbp": -10.36,
-    "pnl10_gbp": -10.36
+    "now": 11.79,
+    "now_pct": -21.19,
+    "acct_now_pct": -21.19,
+    "pnl_gbp": -10.6,
+    "pnl10_gbp": -10.6
    },
    {
     "symbol": "ABVX",
@@ -24547,8 +24556,8 @@
     "open_pct": -4.43,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 75.28,
-    "now_pct": -8.03,
+    "now": 74.815,
+    "now_pct": -8.59,
     "n": 1,
     "nl": "fda"
    },
@@ -24572,8 +24581,8 @@
     "open_pct": -0.9,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 201.81,
-    "now_pct": -2.49,
+    "now": 201.61,
+    "now_pct": -2.59,
     "n": 1,
     "nl": "news"
    },
@@ -24597,8 +24606,8 @@
     "open_pct": 0.33,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 79.815,
-    "now_pct": -1.87,
+    "now": 79.84,
+    "now_pct": -1.84,
     "n": 2,
     "nl": "legal, other news"
    },
@@ -24623,11 +24632,11 @@
     "sessions_held": 13,
     "sessions_left": 7,
     "acct_pct": 7.6,
-    "now": 9.97,
-    "now_pct": 9.02,
-    "acct_now_pct": 9.02,
-    "pnl_gbp": 5.63,
-    "pnl10_gbp": 5.63,
+    "now": 9.98,
+    "now_pct": 9.13,
+    "acct_now_pct": 9.13,
+    "pnl_gbp": 5.7,
+    "pnl10_gbp": 5.7,
     "n": 1,
     "nl": "other news"
    },
@@ -24651,9 +24660,9 @@
     "open_pct": 10.39,
     "sessions_held": 12,
     "sessions_left": 8,
-    "now": 13.64,
-    "now_pct": 5.74,
-    "pnl10_gbp": 9.85
+    "now": 13.58,
+    "now_pct": 5.27,
+    "pnl10_gbp": 9.04
    },
    {
     "symbol": "DAKT",
@@ -24675,9 +24684,9 @@
     "open_pct": -2.81,
     "sessions_held": 12,
     "sessions_left": 8,
-    "now": 13.96,
-    "now_pct": -4.32,
-    "pnl10_gbp": -7.41
+    "now": 14.0,
+    "now_pct": -4.04,
+    "pnl10_gbp": -6.93
    },
    {
     "symbol": "MATW",
@@ -24699,9 +24708,9 @@
     "open_pct": -6.55,
     "sessions_held": 12,
     "sessions_left": 8,
-    "now": 18.69,
-    "now_pct": -9.36,
-    "pnl10_gbp": -17.67
+    "now": 18.7,
+    "now_pct": -9.31,
+    "pnl10_gbp": -17.57
    },
    {
     "symbol": "SF",
@@ -24749,11 +24758,11 @@
     "sessions_held": 8,
     "sessions_left": 12,
     "acct_pct": 2.2,
-    "now": 64.82,
-    "now_pct": -0.12,
-    "acct_now_pct": -0.12,
-    "pnl_gbp": -0.21,
-    "pnl10_gbp": -0.21
+    "now": 64.72,
+    "now_pct": -0.28,
+    "acct_now_pct": -0.28,
+    "pnl_gbp": -0.48,
+    "pnl10_gbp": -0.48
    },
    {
     "symbol": "MLKN",
@@ -24800,8 +24809,8 @@
     "open_pct": -7.5,
     "sessions_held": 7,
     "sessions_left": 13,
-    "now": 7.675,
-    "now_pct": -12.78,
+    "now": 7.695,
+    "now_pct": -12.56,
     "n": 2,
     "nl": "news"
    },
@@ -24851,11 +24860,11 @@
     "sessions_held": 5,
     "sessions_left": 15,
     "acct_pct": 0.62,
-    "now": 17.605,
-    "now_pct": -1.32,
-    "acct_now_pct": -1.32,
-    "pnl_gbp": -2.67,
-    "pnl10_gbp": -2.59,
+    "now": 17.615,
+    "now_pct": -1.26,
+    "acct_now_pct": -1.26,
+    "pnl_gbp": -2.55,
+    "pnl10_gbp": -2.47,
     "n": 3,
     "nl": "insider sell, earnings, news"
    },
@@ -24879,8 +24888,8 @@
     "open_pct": -4.24,
     "sessions_held": 4,
     "sessions_left": 16,
-    "now": 7.11,
-    "now_pct": -5.83,
+    "now": 7.13,
+    "now_pct": -5.56,
     "n": 1,
     "nl": "insider sell"
    },
@@ -24904,8 +24913,8 @@
     "open_pct": 0.1,
     "sessions_held": 23,
     "sessions_left": 17,
-    "now": 53.175,
-    "now_pct": -0.86,
+    "now": 53.155,
+    "now_pct": -0.89,
     "n": 1,
     "nl": "trial completed"
    },
@@ -24929,8 +24938,8 @@
     "open_pct": 33.65,
     "sessions_held": 20,
     "sessions_left": 20,
-    "now": 17.0,
-    "now_pct": 33.02
+    "now": 16.995,
+    "now_pct": 32.98
    },
    {
     "symbol": "YEXT",
@@ -24998,8 +25007,8 @@
     "open_pct": 1.84,
     "sessions_held": 6,
     "sessions_left": 34,
-    "now": 36.76,
-    "now_pct": 0.99,
+    "now": 36.8,
+    "now_pct": 1.1,
     "n": 4,
     "nl": "sec-6k, 13D stake, other news"
    },
@@ -25023,8 +25032,8 @@
     "open_pct": 3.47,
     "sessions_held": 6,
     "sessions_left": 34,
-    "now": 136.75,
-    "now_pct": 4.85,
+    "now": 137.06,
+    "now_pct": 5.08,
     "n": 2,
     "nl": "news"
    },
@@ -25087,9 +25096,9 @@
     "stake10_gbp": 153.99,
     "entry": 7.65,
     "entry_live": true,
-    "now": 6.435,
-    "now_pct": 15.88,
-    "pnl10_gbp": 24.45,
+    "now": 6.27,
+    "now_pct": 18.04,
+    "pnl10_gbp": 27.78,
     "n": 6,
     "nl": "mover 10%, sec-8k, 8-K 3.03, charter change (reverse split?), other news, news",
     "nw": "charter change (reverse split?)"
@@ -25968,8 +25977,8 @@
     "stake_floor_pct": 8.04,
     "stage": "pick",
     "rank": 3,
-    "now": 6.435,
-    "move_pct": -22.38,
+    "now": 6.27,
+    "move_pct": -24.37,
     "n": 6,
     "nl": "mover 10%, sec-8k, 8-K 3.03, charter change (reverse split?), other news, news",
     "nw": "charter change (reverse split?)"
@@ -26005,20 +26014,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2005.62,
-   "since_start_gbp": 5.62,
-   "today_gbp": -9.01,
+   "value_gbp": 2005.3,
+   "since_start_gbp": 5.3,
+   "today_gbp": -9.33,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-30T14:47:32.332133-05:00"
+   "at": "2026-12-30T14:54:49.589473-05:00"
   },
   "account10_live": {
-   "value_gbp": 1914.99,
-   "since_start_gbp": -85.01,
-   "today_gbp": -0.28,
+   "value_gbp": 1917.76,
+   "since_start_gbp": -82.24,
+   "today_gbp": 2.49,
    "positions": 9,
    "priced": 9,
-   "at": "2026-12-30T14:47:32.332133-05:00"
+   "at": "2026-12-30T14:54:49.589473-05:00"
   },
   "news_feeds": [
    {
@@ -32389,7 +32398,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-30T19:47:07.044568+00:00",
+  "fetched_at": "2026-12-30T19:54:38.089353+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -32403,22 +32412,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -32606,12 +32615,12 @@
    ],
    "movers": {
     "source": "top-50 gainers list",
-    "listed": 95,
-    "up_10": 95,
-    "up_25": 38,
+    "listed": 96,
+    "up_10": 96,
+    "up_25": 39,
     "up_50": 13,
     "up_100": 3,
-    "low_float": 44
+    "low_float": 45
    }
   },
   "themes": {
@@ -32791,9 +32800,9 @@
     },
     {
      "theme": "other",
-     "movers": 70,
+     "movers": 71,
      "avg": 27.8,
-     "low_float": 31,
+     "low_float": 32,
      "tickers": [
       {
        "ticker": "DFLI",
@@ -33767,6 +33776,63 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-30T19:50:26.367Z",
+    "s": "VIVK",
+    "label": "mover 10%",
+    "title": "VIVK up 25% at $0.6373, 10.0M shares: VIVK: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 6609927,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-30T19:50:26.367Z",
+    "s": "BBW",
+    "label": "legal",
+    "title": "Kaplan Fox Announces the Lead Plaintiff Deadline of January 19, 2027 in the Securities Class Action Against Build-A-Bear Workshop, Inc. (BBW)",
+    "url": "https://www.newsfilecorp.com/release/330665/Kaplan-Fox-Announces-the-Lead-Plaintiff-Deadline-of-January-19-2027-in-the-Securities-Class-Action-Against-BuildABear-Workshop-Inc.-BBW",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 235211253,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-30T19:48:26.288Z",
+    "s": "VIVK",
+    "label": "mover 25%",
+    "title": "VIVK up 26% at $0.6411, 10.0M shares: VIVK: gone from IBKR's shortable list",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 6609927,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
    {
     "at": "2026-12-30T19:46:26.259Z",
     "s": "DPU",
@@ -36145,66 +36211,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-30T17:26:26.253Z",
-    "s": "INTZ",
-    "label": "mover 25%",
-    "title": "INTZ up 25% at $0.1877, 27.6M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 4600824,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-30T17:26:26.253Z",
-    "s": "BTMD",
-    "label": "mover 25%",
-    "title": "BTMD up 29% at $0.8999, 35.9M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 25648802,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-30T17:24:26.386Z",
-    "s": "LXEH",
-    "label": "volatility pause",
-    "title": "LXEH halted 12:20:29.306 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 4005834030,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 3750,
+  "signals_3d": 3753,
   "ours": [
    {
     "s": "INTC",
@@ -36287,21 +36296,6 @@
     "confirmed": false
    },
    {
-    "s": "BA",
-    "n_24h": 3,
-    "n_7d": 21,
-    "labels": [
-     "legal"
-    ],
-    "warnings": [],
-    "latest": "BA DEADLINE ALERT: Faruqi & Faruqi, LLP Reminds Boeing (NYSE: BA) Investors of Securities Class Action Lawsuit Deadline on February 2, 2027",
-    "latest_at": "2026-12-30T15:58:26.347Z",
-    "latest_url": "https://www.prnewswire.com/news-releases/ba-deadline-alert-faruqi--faruqi-llp-reminds-boeing-nyse-ba-investors-of-securities-class-action-lawsuit-deadline-on-february-2-2027-302975934.html",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
-   {
     "s": "NVDA",
     "n_24h": 3,
     "n_7d": 21,
@@ -36328,6 +36322,21 @@
     "latest": "BlackRock, Inc. Increases Stake in Hollywood Bowl Group",
     "latest_at": "2026-12-30T14:32:27.149Z",
     "latest_url": "https://www.investegate.co.uk/announcement/rns/hollywood-bowl-group--bowl/holding-s-in-company/9948969",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "BA",
+    "n_24h": 3,
+    "n_7d": 20,
+    "labels": [
+     "legal"
+    ],
+    "warnings": [],
+    "latest": "BA DEADLINE ALERT: Faruqi & Faruqi, LLP Reminds Boeing (NYSE: BA) Investors of Securities Class Action Lawsuit Deadline on February 2, 2027",
+    "latest_at": "2026-12-30T15:58:26.347Z",
+    "latest_url": "https://www.prnewswire.com/news-releases/ba-deadline-alert-faruqi--faruqi-llp-reminds-boeing-nyse-ba-investors-of-securities-class-action-lawsuit-deadline-on-february-2-2027-302975934.html",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
