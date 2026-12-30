@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T16:46:51.925115+00:00",
+ "time": "2026-12-30T16:57:55.333396+00:00",
  "state": "recording",
  "day": "2026-12-30",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "DFLI",
-  "SMX",
-  "RFL"
+  "RFL",
+  "LXEH"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -36,8 +36,8 @@
  "liquid_universe": 841,
  "hot_slots": {
   "DFLI": "catalyst",
-  "SMX": "flex:halt",
-  "RFL": "nonews"
+  "RFL": "nonews",
+  "LXEH": "flex:halt"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "NVX"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 4908.6,
+ "l1_rows_per_min": 4496.6,
  "watching": {
   "AAPL": [
    "news news #68093",
@@ -386,11 +386,23 @@
    "on": true,
    "slot": "flex:halt",
    "score": 28.1
+  },
+  {
+   "t": "2026-12-30T16:56:32+00:00",
+   "symbol": "SMX",
+   "on": false
+  },
+  {
+   "t": "2026-12-30T16:56:32+00:00",
+   "symbol": "LXEH",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 0.0
   }
  ],
  "quiet": {
   "since": "2026-12-30T09:00:19+00:00",
-  "minutes": 465,
+  "minutes": 476,
   "missing": 0,
   "gaps": []
  },
@@ -399,29 +411,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "SMX": [
+  "RFL": [
    "NASDAQ",
    "IEX"
   ],
-  "RFL": [
+  "LXEH": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 1130377,
-  "trades": 894139,
-  "quotes": 461978,
-  "depth": 1941655,
-  "events": 1220
+  "l1": 1185861,
+  "trades": 910524,
+  "quotes": 470221,
+  "depth": 1997404,
+  "events": 1244
  },
  "errors": [
-  {
-   "t": 1798641378,
-   "code": 2152,
-   "symbol": "DFLI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798641966,
    "code": 101,
@@ -475,6 +481,12 @@
    "code": 101,
    "symbol": "NVX",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798649794,
+   "code": 2152,
+   "symbol": "LXEH",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
