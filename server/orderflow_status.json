@@ -1,5 +1,5 @@
 {
- "time": "2026-12-29T23:55:01.819059+00:00",
+ "time": "2026-12-30T00:05:35.222266+00:00",
  "state": "recording",
  "day": "2026-12-29",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "SGLY",
   "SNTI",
+  "SGLY",
   "ONCO"
  ],
  "selection": "2026-12-11.strata3",
@@ -35,8 +35,8 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "SGLY": "flex",
   "SNTI": "catalyst",
+  "SGLY": "flex",
   "ONCO": "nonews"
  },
  "no_data": [],
@@ -44,9 +44,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
- "line_cap": 57,
- "l1_rows_per_min": 337.3,
+ "line_refused": [
+  "CRAC"
+ ],
+ "line_cap": 55,
+ "l1_rows_per_min": 355.3,
  "watching": {
   "AAPL": [
    "news news #67577",
@@ -189,7 +191,7 @@
   ],
   "ONCO": [
    "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #14"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "PANW": [
    "news news #66278",
@@ -254,7 +256,7 @@
   ],
   "UP": [
    "news mover 10% #67155",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "V": [
    "news news #66205",
@@ -471,16 +473,16 @@
  ],
  "quiet": {
   "since": "2026-12-29T09:00:14+00:00",
-  "minutes": 894,
+  "minutes": 904,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "SGLY": [
+  "SNTI": [
    "NASDAQ",
    "IEX"
   ],
-  "SNTI": [
+  "SGLY": [
    "NASDAQ",
    "IEX"
   ],
@@ -490,19 +492,13 @@
   ]
  },
  "rows": {
-  "l1": 1917984,
-  "trades": 321252,
-  "quotes": 315708,
-  "depth": 1395018,
-  "events": 2127
+  "l1": 1921755,
+  "trades": 321487,
+  "quotes": 315830,
+  "depth": 1395556,
+  "events": 2137
  },
  "errors": [
-  {
-   "t": 1798570868,
-   "code": 101,
-   "symbol": "GLTK",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798572658,
    "code": 101,
@@ -556,6 +552,12 @@
    "code": 2152,
    "symbol": "SGLY",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798588877,
+   "code": 101,
+   "symbol": "CRAC",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
