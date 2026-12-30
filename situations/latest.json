@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-30T16:02:29Z",
+ "updated": "2026-12-30T16:17:17Z",
  "version": 1,
  "market": {
   "vix": "<20",
@@ -17,7 +17,8 @@
    "EIGQ",
    "JLHL",
    "NCT",
-   "ONCY"
+   "ONCY",
+   "SMX"
   ],
   "earnings": [
    "S"
@@ -75,7 +76,6 @@
    "RDWR",
    "RPD",
    "SKIL",
-   "SMX",
    "WTF"
   ],
   "no_news_mover_down": [
@@ -303,6 +303,36 @@
     "continuation_down",
     "failed_breakout",
     "vwap_loss"
+   ],
+   "halted": true,
+   "tier": "micro",
+   "stock_vol": "",
+   "cell": "<20|up|cold",
+   "vix": "<20",
+   "spy_trend": "up",
+   "spy_vol": "normal",
+   "movers": "cold",
+   "follow": "fading"
+  },
+  {
+   "v": 1,
+   "date": "2026-12-30",
+   "time": "11:17",
+   "sym": "SMX",
+   "source": "forward_book",
+   "strategy": "reverse_split_short",
+   "event": "halt_reopen",
+   "catalyst": "no news",
+   "direction": "down",
+   "key": "halt_reopen",
+   "move": "up 10-15%",
+   "gap_pct": 4.84,
+   "move_pct": 12.58,
+   "rvol": 0.54,
+   "tape": "bear",
+   "patterns": [
+    "decl_vol_advance",
+    "vol_spike"
    ],
    "halted": true,
    "tier": "micro",
@@ -1569,36 +1599,6 @@
    ],
    "halted": false,
    "tier": "",
-   "stock_vol": "",
-   "cell": "<20|up|cold",
-   "vix": "<20",
-   "spy_trend": "up",
-   "spy_vol": "normal",
-   "movers": "cold",
-   "follow": "fading"
-  },
-  {
-   "v": 1,
-   "date": "2026-12-30",
-   "time": "10:47",
-   "sym": "SMX",
-   "source": "forward_book",
-   "strategy": "reverse_split_short",
-   "event": "no_news_mover_up",
-   "catalyst": "no news",
-   "direction": "down",
-   "key": "no_news_mover_up",
-   "move": "up 10-15%",
-   "gap_pct": 4.84,
-   "move_pct": 12.58,
-   "rvol": 0.54,
-   "tape": "bear",
-   "patterns": [
-    "decl_vol_advance",
-    "vol_spike"
-   ],
-   "halted": false,
-   "tier": "micro",
    "stock_vol": "",
    "cell": "<20|up|cold",
    "vix": "<20",
