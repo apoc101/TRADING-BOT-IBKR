@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T12:39:36.025297+00:00",
+ "time": "2026-12-30T12:49:39.080315+00:00",
  "state": "recording",
  "day": "2026-12-30",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "JLHL",
   "AKAN",
+  "JLHL",
   "SGLY"
  ],
  "selection": "2026-12-11.strata3",
@@ -22,21 +22,21 @@
   "PANW",
   "MSTR",
   "INTC",
-  "GOOG",
   "META",
   "CRWD",
+  "GOOG",
   "PLTR",
   "AMZN",
   "MSFT",
-  "AAPL",
   "BE",
-  "ZS",
+  "AAPL",
+  "EBAY",
   "AXON"
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "JLHL": "flex",
   "AKAN": "nonews",
+  "JLHL": "flex",
   "SGLY": "catalyst"
  },
  "no_data": [],
@@ -44,22 +44,24 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
+ "line_refused": [
+  "DFLI"
+ ],
  "line_cap": 55,
- "l1_rows_per_min": 949.4,
+ "l1_rows_per_min": 983.3,
  "watching": {
   "AAPL": [
    "news news #67577",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "ADGM": [
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "AIDX": [
-   "scanner TOP_PERC_LOSE #22"
+   "scanner TOP_PERC_LOSE #23"
   ],
   "AKAN": [
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #1"
   ],
   "AMZN": [
    "news news #68704",
@@ -84,8 +86,7 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "BGLC": [
-   "news 8-K 5.02 #67936",
-   "scanner TOP_PERC_LOSE #24"
+   "news 8-K 5.02 #67936"
   ],
   "BNAI": [
    "news 8-K 1.01 #68763",
@@ -96,18 +97,19 @@
   ],
   "CRAC": [
    "news sec-8k #67724",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "CRWD": [
    "news news #67485",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
-  "CYPH": [
-   "scanner TOP_PERC_GAIN #23"
-  ],
   "DDI": [
    "news tender offer #68754",
    "crawler watchlist #1"
+  ],
+  "EBAY": [
+   "news news #69088",
+   "liquid news news, scanner TOP_PERC_LOSE"
   ],
   "ELTK": [
    "news insider buy #68646",
@@ -124,8 +126,7 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "HSCS": [
-   "news mover 25% #67567",
-   "scanner TOP_PERC_GAIN #20"
+   "news mover 25% #67567"
   ],
   "INTC": [
    "news legal #68179",
@@ -138,7 +139,7 @@
    "switcher reverse_split_short short"
   ],
   "JLHL": [
-   "scanner TOP_PERC_GAIN #1"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "JOB": [
    "news earnings #67811",
@@ -149,14 +150,14 @@
    "crawler watchlist #6"
   ],
   "JUNS": [
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #15"
   ],
   "JWEL": [
    "news mover 10% #67410",
-   "scanner HOT_BY_VOLUME #2"
+   "scanner HOT_BY_VOLUME #3"
   ],
   "LXEH": [
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "META": [
    "news news #67509",
@@ -211,11 +212,11 @@
   ],
   "SGLY": [
    "news 8-K 8.01 #67789",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "SHAZ": [
-   "news other news #68739",
-   "scanner TOP_PERC_GAIN #16"
+   "news 8-K 1.01 #69085",
+   "scanner TOP_PERC_GAIN #20"
   ],
   "SMX": [
    "switcher near close"
@@ -235,15 +236,13 @@
    "scanner TOP_PERC_LOSE #4"
   ],
   "VBIO": [
-   "news shelf/registration #67943",
-   "scanner TOP_PERC_LOSE #13"
+   "news shelf/registration #67943"
   ],
   "XCH": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "ZS": [
-   "news insider sell #68040",
-   "liquid news insider sell, scanner TOP_PERC_GAIN"
+   "news insider sell #68040"
   ]
  },
  "hot_log": [
@@ -295,16 +294,16 @@
  ],
  "quiet": {
   "since": "2026-12-30T09:00:19+00:00",
-  "minutes": 218,
+  "minutes": 228,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "JLHL": [
+  "AKAN": [
    "NASDAQ",
    "IEX"
   ],
-  "AKAN": [
+  "JLHL": [
    "NASDAQ",
    "IEX"
   ],
@@ -314,19 +313,13 @@
   ]
  },
  "rows": {
-  "l1": 154799,
-  "trades": 129655,
-  "quotes": 46278,
-  "depth": 143475,
-  "events": 490
+  "l1": 165058,
+  "trades": 145804,
+  "quotes": 60728,
+  "depth": 159653,
+  "events": 502
  },
  "errors": [
-  {
-   "t": 1798621254,
-   "code": 2152,
-   "symbol": "SGLY",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; U"
-  },
   {
    "t": 1798621254,
    "code": 2152,
@@ -380,6 +373,12 @@
    "code": 2152,
    "symbol": "AKAN",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798634760,
+   "code": 101,
+   "symbol": "DFLI",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
