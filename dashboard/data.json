@@ -1,24 +1,33 @@
 {
  "version": 1,
- "generated_at": "2026-12-30T14:17:09.165376+00:00",
+ "generated_at": "2026-12-30T14:32:13.843300+00:00",
  "log_day": "2026-12-30",
  "market": {
-  "is_open": false,
-  "next_open": "2026-12-30T09:30:00-05:00",
+  "is_open": true,
+  "next_open": "2026-12-31T09:30:00-05:00",
   "next_close": "2026-12-30T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-29T15:54:58-05:00",
-  "last_bar": 24,
+  "last_pass_at": "2026-12-30T09:32:10-05:00",
+  "last_bar": -1,
   "last_error": null,
   "runs": [
+   {
+    "id": 52770678088,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-30T14:31:35Z",
+    "updated_at": "2026-12-30T14:31:45Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52770678088"
+   },
    {
     "id": 52768032533,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-30T14:16:35Z",
-    "updated_at": "2026-12-30T14:16:44Z",
+    "updated_at": "2026-12-30T14:17:15Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52768032533"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-29T18:01:35Z",
     "updated_at": "2026-12-29T18:02:19Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52581015195"
-   },
-   {
-    "id": 52578328707,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-29T17:46:35Z",
-    "updated_at": "2026-12-29T17:47:24Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52578328707"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -1042,9 +1042,19 @@
    {
     "at": "2026-12-30T09:17:05-05:00",
     "kind": "premarket"
+   },
+   {
+    "at": "2026-12-30T09:32:10-05:00",
+    "kind": "switcher_recheck"
    }
   ],
-  "passes": []
+  "passes": [
+   {
+    "at": "2026-12-30T09:32:10-05:00",
+    "bar": -1,
+    "open": 0
+   }
+  ]
  },
  "safety_events": [
   {
@@ -1323,7 +1333,7 @@
   },
   {
    "date": "2026-12-30",
-   "passes": 0,
+   "passes": 1,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -14776,11 +14786,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-30T01:24:38+00:00",
-  "mode": "end of day",
+  "checked_at": "2026-12-30T14:32:12+00:00",
+  "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 29,
+  "passes_today": 1,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -17145,8 +17155,8 @@
     "open_pct": -0.63,
     "sessions_held": 36,
     "sessions_left": 4,
-    "now": 97.535,
-    "now_pct": -0.67,
+    "now": 97.39,
+    "now_pct": -0.81,
     "n": 1,
     "nl": "news"
    },
@@ -17251,8 +17261,8 @@
     "open_pct": -4.43,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 78.29,
-    "now_pct": -4.35,
+    "now": 79.24,
+    "now_pct": -3.19,
     "n": 1,
     "nl": "fda"
    },
@@ -17276,8 +17286,8 @@
     "open_pct": -0.9,
     "sessions_held": 3,
     "sessions_left": 7,
-    "now": 204.65,
-    "now_pct": -1.12,
+    "now": 204.775,
+    "now_pct": -1.06,
     "n": 1,
     "nl": "news"
    },
@@ -17355,9 +17365,9 @@
     "open_pct": 10.39,
     "sessions_held": 12,
     "sessions_left": 8,
-    "now": 14.225,
-    "now_pct": 10.27,
-    "pnl10_gbp": 17.62
+    "now": 14.2,
+    "now_pct": 10.08,
+    "pnl10_gbp": 17.3
    },
    {
     "symbol": "DAKT",
@@ -17504,8 +17514,8 @@
     "open_pct": -7.5,
     "sessions_held": 7,
     "sessions_left": 13,
-    "now": 8.13,
-    "now_pct": -7.61,
+    "now": 8.08,
+    "now_pct": -8.18,
     "n": 2,
     "nl": "news"
    },
@@ -17529,8 +17539,8 @@
     "open_pct": -9.83,
     "sessions_held": 6,
     "sessions_left": 14,
-    "now": 12.955,
-    "now_pct": -9.72,
+    "now": 12.95,
+    "now_pct": -9.76,
     "n": 1,
     "nl": "FDA approval"
    },
@@ -17555,11 +17565,11 @@
     "sessions_held": 5,
     "sessions_left": 15,
     "acct_pct": 0.62,
-    "now": 17.95,
-    "now_pct": 0.62,
-    "acct_now_pct": 0.62,
-    "pnl_gbp": 1.25,
-    "pnl10_gbp": 1.21,
+    "now": 17.85,
+    "now_pct": 0.06,
+    "acct_now_pct": 0.06,
+    "pnl_gbp": 0.12,
+    "pnl10_gbp": 0.12,
     "n": 3,
     "nl": "insider sell, earnings, news"
    },
@@ -17608,8 +17618,8 @@
     "open_pct": 0.1,
     "sessions_held": 23,
     "sessions_left": 17,
-    "now": 53.69,
-    "now_pct": 0.1,
+    "now": 53.6,
+    "now_pct": -0.07,
     "n": 1,
     "nl": "trial completed"
    },
@@ -17656,8 +17666,8 @@
     "open_pct": -5.37,
     "sessions_held": 20,
     "sessions_left": 20,
-    "now": 7.23,
-    "now_pct": -5.37,
+    "now": 7.24,
+    "now_pct": -5.24,
     "n": 1,
     "nl": "leadership-change"
    },
@@ -17704,8 +17714,8 @@
     "open_pct": 1.84,
     "sessions_held": 6,
     "sessions_left": 34,
-    "now": 37.04,
-    "now_pct": 1.76,
+    "now": 36.675,
+    "now_pct": 0.76,
     "n": 4,
     "nl": "sec-6k, 13D stake, other news"
    },
@@ -17729,8 +17739,8 @@
     "open_pct": 3.47,
     "sessions_held": 6,
     "sessions_left": 34,
-    "now": 135.05,
-    "now_pct": 3.54,
+    "now": 137.8,
+    "now_pct": 5.65,
     "n": 2,
     "nl": "news"
    },
@@ -17783,6 +17793,11 @@
     "stake_gbp": null,
     "account10": true,
     "stake10_gbp": 153.99,
+    "entry": 7.65,
+    "entry_live": true,
+    "now": 7.65,
+    "now_pct": -0.0,
+    "pnl10_gbp": -0.0,
     "n": 6,
     "nl": "mover 10%, sec-8k, 8-K 3.03, charter change (reverse split?), other news, news",
     "nw": "charter change (reverse split?)"
@@ -18661,8 +18676,8 @@
     "stake_floor_pct": 8.04,
     "stage": "pick",
     "rank": 3,
-    "now": 8.05,
-    "move_pct": -2.9,
+    "now": 7.65,
+    "move_pct": -7.72,
     "n": 6,
     "nl": "mover 10%, sec-8k, 8-K 3.03, charter change (reverse split?), other news, news",
     "nw": "charter change (reverse split?)"
@@ -18698,20 +18713,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2014.47,
-   "since_start_gbp": 14.47,
-   "today_gbp": -0.16,
+   "value_gbp": 2013.34,
+   "since_start_gbp": 13.34,
+   "today_gbp": -1.29,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-30T09:17:08.663456-05:00"
+   "at": "2026-12-30T09:32:13.331612-05:00"
   },
   "account10_live": {
-   "value_gbp": 1915.1,
-   "since_start_gbp": -84.9,
-   "today_gbp": -0.17,
+   "value_gbp": 1913.67,
+   "since_start_gbp": -86.33,
+   "today_gbp": -1.6,
    "positions": 9,
-   "priced": 8,
-   "at": "2026-12-30T09:17:08.663456-05:00"
+   "priced": 9,
+   "at": "2026-12-30T09:32:13.331612-05:00"
   },
   "news_feeds": [
    {
@@ -20507,11 +20522,46 @@
    }
   ],
   "signals_date": "2026-12-30",
-  "signals": [],
+  "signals": [
+   {
+    "symbol": "FFAI",
+    "part": "reverse_split_short",
+    "tier": "small",
+    "signal_date": "2026-12-29",
+    "hold_days": 5,
+    "price": 3.42,
+    "borrow_fee_pct": 23.8218,
+    "shares_available": 150000.0,
+    "source": "research_signals"
+   },
+   {
+    "symbol": "JEM",
+    "part": "reverse_split_short",
+    "tier": "small",
+    "signal_date": "2026-12-29",
+    "hold_days": 5,
+    "price": 5.88,
+    "borrow_fee_pct": 324.2918,
+    "shares_available": 100.0,
+    "source": "research_signals"
+   },
+   {
+    "symbol": "SES",
+    "part": "reverse_split_short",
+    "tier": "small",
+    "signal_date": "2026-12-29",
+    "hold_days": 5,
+    "price": 8.29,
+    "borrow_fee_pct": 20.8725,
+    "shares_available": 1700000.0,
+    "source": "research_signals"
+   }
+  ],
   "why": {
    "shorted": 4,
-   "not shortable at Alpaca": 1,
-   "IBKR borrow fee 240% a year is above the 150% limit": 1
+   "not shortable at Alpaca": 3,
+   "IBKR borrow fee 240% a year is above the 150% limit": 1,
+   "IBKR borrow fee 324% a year is above the 150% limit": 1
   },
   "feed": [
    {
@@ -20639,6 +20689,36 @@
     "decision": "skip",
     "why": "IBKR borrow fee 240% a year is above the 150% limit",
     "borrow_fee_pct": 240.1849
+   },
+   {
+    "date": "2026-12-30",
+    "time": "09:32:10",
+    "kind": "signal",
+    "symbol": "FFAI",
+    "part": "reverse_split_short",
+    "decision": "skip",
+    "why": "not shortable at Alpaca (no shares to borrow)",
+    "borrow_fee_pct": 23.8218
+   },
+   {
+    "date": "2026-12-30",
+    "time": "09:32:10",
+    "kind": "signal",
+    "symbol": "JEM",
+    "part": "reverse_split_short",
+    "decision": "skip",
+    "why": "IBKR borrow fee 324% a year is above the 150% limit",
+    "borrow_fee_pct": 324.2918
+   },
+   {
+    "date": "2026-12-30",
+    "time": "09:32:10",
+    "kind": "signal",
+    "symbol": "SES",
+    "part": "reverse_split_short",
+    "decision": "skip",
+    "why": "not shortable at Alpaca (no shares to borrow)",
+    "borrow_fee_pct": 20.8725
    }
   ]
  },
@@ -24979,7 +25059,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-30T14:17:03.005021+00:00",
+  "fetched_at": "2026-12-30T14:32:07.695949+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -24993,22 +25073,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -26130,6 +26210,86 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-30T14:29:26.350Z",
+    "s": "WXM",
+    "label": "sec-6k",
+    "title": "WXM filed 6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979610/000173112226001579/0001731122-26-001579-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "under 10M",
+    "warn": [],
+    "lc": false,
+    "cap": 6700590,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-30T14:29:26.350Z",
+    "s": "PRE",
+    "label": "shelf/registration",
+    "title": "PRE filed F-1/A",
+    "url": "https://www.sec.gov/Archives/edgar/data/1876431/000162828026081468/0001628280-26-081468-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [
+     "shelf/registration"
+    ],
+    "lc": false,
+    "cap": 148154501,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-30T14:24:26.328Z",
+    "s": "MCRP",
+    "label": "other news",
+    "title": "Micropolis Robotics and Orbital Gridworks Partner to Develop Advanced Nuclear Power Systems for Autonomous Robotics",
+    "url": "https://www.stocktitan.net/news/MCRP/micropolis-robotics-and-orbital-gridworks-partner-to-develop-kt4s7wy95yym.html",
+    "source": "news-stocktitan",
+    "trust": "medium",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 11760000,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-30T14:19:26.285Z",
+    "s": "ANVS",
+    "label": "shelf/registration",
+    "title": "ANVS filed S-3/A",
+    "url": "https://www.sec.gov/Archives/edgar/data/1477845/000110465926141528/0001104659-26-141528-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "over 50M",
+    "warn": [
+     "shelf/registration"
+    ],
+    "lc": false,
+    "cap": 107919185,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-30T14:16:26.246Z",
     "s": "TRNO",
@@ -28371,105 +28531,10 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-30T13:49:26.434Z",
-    "s": "OBAI",
-    "label": "charter change (reverse split?)",
-    "title": "OBAI 8-K Item 5.03: Amendments to Articles of Incorporation or Bylaws",
-    "url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226058714/0001493152-26-058714-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [
-     "charter change (reverse split?)"
-    ],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-30T13:49:26.434Z",
-    "s": "FRMI",
-    "label": "8-K 1.01",
-    "title": "FRMI 8-K Item 1.01: Entry into a Material Definitive Agreement",
-    "url": "https://www.sec.gov/Archives/edgar/data/2071778/000121390026133866/0001213900-26-133866-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1449175706,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-30T13:47:26.252Z",
-    "s": "OBAI",
-    "label": "sec-8k",
-    "title": "OBAI filed 8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226058714/0001493152-26-058714-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-30T13:47:26.252Z",
-    "s": "FRMI",
-    "label": "sec-8k",
-    "title": "FRMI filed 8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2071778/000121390026133866/0001213900-26-133866-index.htm",
-    "source": "sec-edgar",
-    "trust": "high",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 1449175706,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 3374,
+  "signals_3d": 3378,
   "ours": [
-   {
-    "s": "GOOG",
-    "n_24h": 5,
-    "n_7d": 12,
-    "labels": [
-     "sec-8k",
-     "8-K 1.05",
-     "news"
-    ],
-    "warnings": [],
-    "latest": "Rosenblatt Adjusts Alphabet Price Target",
-    "latest_at": "2026-12-30T11:32:26.321Z",
-    "latest_url": "https://www.marketscreener.com/news/rosenblatt-adjusts-price-target-on-alphabet-to-380-from-410-ce7959d8de88fe24",
-    "weak_24h": 0,
-    "halted_24h": false,
-    "confirmed": false
-   },
    {
     "s": "SPGI",
     "n_24h": 4,
@@ -28560,6 +28625,21 @@
     "latest": "ROSEN, LEADING INVESTOR COUNSEL, Encourages ServiceNow, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Actio",
     "latest_at": "2026-12-30T09:26:26.318Z",
     "latest_url": "https://www.newsfilecorp.com/release/330551/ROSEN-LEADING-INVESTOR-COUNSEL-Encourages-ServiceNow-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-NOW",
+    "weak_24h": 0,
+    "halted_24h": false,
+    "confirmed": false
+   },
+   {
+    "s": "GOOG",
+    "n_24h": 3,
+    "n_7d": 12,
+    "labels": [
+     "news"
+    ],
+    "warnings": [],
+    "latest": "Rosenblatt Adjusts Alphabet Price Target",
+    "latest_at": "2026-12-30T11:32:26.321Z",
+    "latest_url": "https://www.marketscreener.com/news/rosenblatt-adjusts-price-target-on-alphabet-to-380-from-410-ce7959d8de88fe24",
     "weak_24h": 0,
     "halted_24h": false,
     "confirmed": false
