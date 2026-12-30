@@ -21,7 +21,7 @@ Descriptive only: the news history starts 29 Apr 2026, inside the research loop'
 | buyback/dividend | 4,024 | 1,758 | +0.33% | +0.32% | -0.07% | -0.45% | 45% |
 | analyst down | 3,805 | 1,701 | -0.86% | -0.84% | -0.08% | -0.03% | 50% |
 | insider/stake | 3,086 | 1,807 | +0.38% | +0.57% | -0.14% | -1.22% | 39% |
-| reverse split | 1,879 | 695 | -1.06% | -1.68% | -1.03% | -3.70% | 36% |
+| reverse split | 1,879 | 695 | -1.05% | -1.68% | -1.03% | -3.70% | 36% |
 | crypto/treasury | 934 | 279 | +0.12% | -0.19% | -0.07% | -1.62% | 40% |
 | listing/compliance | 572 | 411 | -0.19% | -1.62% | -0.96% | -3.67% | 39% |
 | guidance down | 144 | 124 | -1.14% | -1.36% | -0.05% | -0.15% | 50% |
