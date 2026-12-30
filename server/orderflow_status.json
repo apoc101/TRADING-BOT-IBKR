@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T17:07:58.479963+00:00",
+ "time": "2026-12-30T17:18:02.124118+00:00",
  "state": "recording",
  "day": "2026-12-30",
  "connected": true,
@@ -17,21 +17,21 @@
   "NVDA",
   "ANT",
   "SPCX",
-  "META",
   "S",
+  "META",
   "AAPL",
   "PLTR",
   "PANW",
   "MSFT",
   "AMZN",
   "CRWD",
-  "ORKA",
   "GOOG",
   "INTC",
   "TSM",
   "ORCL",
   "BE",
-  "MSTR"
+  "MSTR",
+  "NTSK"
  ],
  "liquid_universe": 841,
  "hot_slots": {
@@ -48,7 +48,7 @@
   "NVX"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 4656.6,
+ "l1_rows_per_min": 4591.9,
  "watching": {
   "AAPL": [
    "news news #68093",
@@ -72,7 +72,8 @@
   ],
   "AUC": [
    "news mover 10% #69430",
-   "crawler watchlist #12"
+   "crawler watchlist #12",
+   "scanner TOP_PERC_GAIN #20"
   ],
   "BE": [
    "news news #68205",
@@ -99,9 +100,9 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "CYCU": [
-   "news 8-K 1.01 #67704",
+   "news other news #69184",
    "crawler watchlist #35",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "CYPH": [
    "news mover 10% #69468",
@@ -119,7 +120,7 @@
   ],
   "EIGQ": [
    "news mover 10% #69423",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "ELTK": [
    "news insider buy #68646",
@@ -136,11 +137,11 @@
   "HSCS": [
    "news mover 10% #69432",
    "crawler watchlist #9",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "HTOO": [
    "crawler watchlist #7",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "INTC": [
    "news legal #68179",
@@ -168,17 +169,11 @@
    "scanner HOT_BY_VOLUME #12"
   ],
   "LXEH": [
-   "news volatility pause #69759",
-   "scanner TOP_PERC_LOSE #4"
+   "hot"
   ],
   "META": [
    "news news #69112",
    "liquid news news, scanner MOST_ACTIVE_USD"
-  ],
-  "MSAI": [
-   "news mover 10% #69576",
-   "crawler watchlist #19",
-   "scanner TOP_PERC_GAIN #25"
   ],
   "MSFT": [
    "news news #68198",
@@ -188,21 +183,21 @@
    "news other news #67929",
    "liquid news other news, scanner MOST_ACTIVE_USD"
   ],
+  "NTSK": [
+   "news news #69456",
+   "liquid news news, scanner TOP_PERC_GAIN"
+  ],
   "NVDA": [
    "news legal #68568",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
   "NWGL": [
    "news mover 10% #69770",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "ORCL": [
    "news news #68706",
    "liquid news news, scanner MOST_ACTIVE_USD"
-  ],
-  "ORKA": [
-   "news insider sell #68048",
-   "liquid news insider sell, scanner TOP_PERC_LOSE"
   ],
   "PANW": [
    "news insider sell #67874",
@@ -229,7 +224,7 @@
   ],
   "RIBBU": [
    "news volatility pause #69530",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #25"
   ],
   "S": [
    "news news #69335",
@@ -237,19 +232,19 @@
   ],
   "SES": [
    "switcher reverse_split_short short",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #9"
   ],
   "SGLY": [
    "gap +35% pm $26.8m",
    "news 8-K 8.01 #67789",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "SMX": [
    "news mover 10% #69443",
    "crawler watchlist #38",
    "switcher near close",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "SPCX": [
    "news news #69733",
@@ -261,7 +256,7 @@
   "SVRN": [
    "news mover 10% #69497",
    "crawler watchlist #11",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "TRNR": [
    "news merger-acquisition #69231",
@@ -271,6 +266,10 @@
   "TSM": [
    "news news #68569",
    "liquid news news, scanner MOST_ACTIVE_USD"
+  ],
+  "VBIO": [
+   "news shelf/registration #67943",
+   "scanner TOP_PERC_LOSE #21"
   ],
   "VRAX": [
    "gap +321% pm $0.0m",
@@ -402,7 +401,7 @@
  ],
  "quiet": {
   "since": "2026-12-30T09:00:19+00:00",
-  "minutes": 486,
+  "minutes": 497,
   "missing": 0,
   "gaps": []
  },
@@ -421,19 +420,13 @@
   ]
  },
  "rows": {
-  "l1": 1233189,
-  "trades": 927009,
-  "quotes": 479010,
-  "depth": 2057030,
-  "events": 1269
+  "l1": 1280153,
+  "trades": 936214,
+  "quotes": 484442,
+  "depth": 2103845,
+  "events": 1285
  },
  "errors": [
-  {
-   "t": 1798642866,
-   "code": 101,
-   "symbol": "NVX",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798644667,
    "code": 101,
@@ -484,6 +477,12 @@
   },
   {
    "t": 1798650070,
+   "code": 101,
+   "symbol": "NVX",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798650970,
    "code": 101,
    "symbol": "NVX",
    "msg": "Max number of tickers has been reached"
