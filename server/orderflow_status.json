@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T00:25:50.199017+00:00",
+ "time": "2026-12-30T00:36:53.864773+00:00",
  "state": "recording",
  "day": "2026-12-29",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "SGLY",
   "SNTI",
+  "SGLY",
   "ONCO"
  ],
  "selection": "2026-12-11.strata3",
@@ -35,8 +35,8 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "SGLY": "flex",
   "SNTI": "catalyst",
+  "SGLY": "flex",
   "ONCO": "nonews"
  },
  "no_data": [],
@@ -48,7 +48,7 @@
   "CRAC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 327.4,
+ "l1_rows_per_min": 578.3,
  "watching": {
   "AAPL": [
    "news news #67577",
@@ -228,7 +228,7 @@
   ],
   "SGRX": [
    "news offering #66848",
-   "scanner HOT_BY_VOLUME #21"
+   "scanner HOT_BY_VOLUME #22"
   ],
   "SITM": [
    "news insider sell #67764",
@@ -473,16 +473,16 @@
  ],
  "quiet": {
   "since": "2026-12-29T09:00:14+00:00",
-  "minutes": 924,
+  "minutes": 935,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "SGLY": [
+  "SNTI": [
    "NASDAQ",
    "IEX"
   ],
-  "SNTI": [
+  "SGLY": [
    "NASDAQ",
    "IEX"
   ],
@@ -492,19 +492,13 @@
   ]
  },
  "rows": {
-  "l1": 1929591,
-  "trades": 322338,
-  "quotes": 316294,
-  "depth": 1396901,
-  "events": 2146
+  "l1": 1934217,
+  "trades": 322649,
+  "quotes": 316531,
+  "depth": 1397331,
+  "events": 2157
  },
  "errors": [
-  {
-   "t": 1798572658,
-   "code": 101,
-   "symbol": "GLTK",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798573559,
    "code": 101,
@@ -555,6 +549,12 @@
   },
   {
    "t": 1798588877,
+   "code": 101,
+   "symbol": "CRAC",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798590668,
    "code": 101,
    "symbol": "CRAC",
    "msg": "Max number of tickers has been reached"
