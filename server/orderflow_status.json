@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T12:19:29.983326+00:00",
+ "time": "2026-12-30T12:29:32.599257+00:00",
  "state": "recording",
  "day": "2026-12-30",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "JLHL",
-  "SGLY",
-  "WXM"
+  "AKAN",
+  "SGLY"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -36,8 +36,8 @@
  "liquid_universe": 841,
  "hot_slots": {
   "JLHL": "flex",
-  "SGLY": "catalyst",
-  "WXM": "nonews"
+  "AKAN": "nonews",
+  "SGLY": "catalyst"
  },
  "no_data": [],
  "last_tick_age_s": 1,
@@ -48,7 +48,7 @@
   "JSPR"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 805.4,
+ "l1_rows_per_min": 1046.9,
  "watching": {
   "AAPL": [
    "news news #67577",
@@ -277,11 +277,23 @@
    "on": true,
    "slot": "flex",
    "score": 25.79
+  },
+  {
+   "t": "2026-12-30T12:26:04+00:00",
+   "symbol": "WXM",
+   "on": false
+  },
+  {
+   "t": "2026-12-30T12:26:04+00:00",
+   "symbol": "AKAN",
+   "on": true,
+   "slot": "nonews",
+   "score": 24.8
   }
  ],
  "quiet": {
   "since": "2026-12-30T09:00:19+00:00",
-  "minutes": 198,
+  "minutes": 208,
   "missing": 0,
   "gaps": []
  },
@@ -290,29 +302,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "SGLY": [
+  "AKAN": [
    "NASDAQ",
    "IEX"
   ],
-  "WXM": [
+  "SGLY": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 135452,
-  "trades": 107666,
-  "quotes": 34302,
-  "depth": 120860,
-  "events": 427
+  "l1": 145281,
+  "trades": 119109,
+  "quotes": 39386,
+  "depth": 131596,
+  "events": 432
  },
  "errors": [
-  {
-   "t": 1798621244,
-   "code": 2152,
-   "symbol": "WXM",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798621254,
    "code": 2152,
@@ -366,6 +372,12 @@
    "code": 101,
    "symbol": "JSPR",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798633566,
+   "code": 2152,
+   "symbol": "AKAN",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
