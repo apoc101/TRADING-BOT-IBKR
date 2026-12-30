@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T00:36:53.864773+00:00",
+ "time": "2026-12-30T00:46:57.594747+00:00",
  "state": "recording",
  "day": "2026-12-29",
  "connected": true,
@@ -8,7 +8,7 @@
  "streaming": 55,
  "hot": [
   "SNTI",
-  "SGLY",
+  "JWEL",
   "ONCO"
  ],
  "selection": "2026-12-11.strata3",
@@ -36,7 +36,7 @@
  "liquid_universe": 841,
  "hot_slots": {
   "SNTI": "catalyst",
-  "SGLY": "flex",
+  "JWEL": "flex",
   "ONCO": "nonews"
  },
  "no_data": [],
@@ -48,7 +48,7 @@
   "CRAC"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 578.3,
+ "l1_rows_per_min": 405.2,
  "watching": {
   "AAPL": [
    "news news #67577",
@@ -160,7 +160,7 @@
   "JWEL": [
    "news mover 10% #67410",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner HOT_BY_VOLUME #12"
   ],
   "LLY": [
    "news news #67303",
@@ -178,7 +178,7 @@
    "gap +13% pm $6.6m",
    "news other news #66253",
    "crawler watchlist #37",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "MRNA": [
    "news other news #67429",
@@ -273,7 +273,7 @@
   "XCH": [
    "gap +17% pm $0.2m",
    "news mover 10% #67040",
-   "scanner TOP_PERC_GAIN #24"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "YAAS": [
    "news mover 10% #67147",
@@ -469,11 +469,23 @@
    "on": true,
    "slot": "flex",
    "score": 38.45
+  },
+  {
+   "t": "2026-12-30T00:37:12+00:00",
+   "symbol": "SGLY",
+   "on": false
+  },
+  {
+   "t": "2026-12-30T00:37:12+00:00",
+   "symbol": "JWEL",
+   "on": true,
+   "slot": "flex",
+   "score": 33.76
   }
  ],
  "quiet": {
   "since": "2026-12-29T09:00:14+00:00",
-  "minutes": 935,
+  "minutes": 945,
   "missing": 0,
   "gaps": []
  },
@@ -482,7 +494,7 @@
    "NASDAQ",
    "IEX"
   ],
-  "SGLY": [
+  "JWEL": [
    "NASDAQ",
    "IEX"
   ],
@@ -492,19 +504,13 @@
   ]
  },
  "rows": {
-  "l1": 1934217,
-  "trades": 322649,
-  "quotes": 316531,
-  "depth": 1397331,
-  "events": 2157
+  "l1": 1938575,
+  "trades": 323580,
+  "quotes": 317062,
+  "depth": 1399199,
+  "events": 2161
  },
  "errors": [
-  {
-   "t": 1798573559,
-   "code": 101,
-   "symbol": "GLTK",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798574459,
    "code": 101,
@@ -558,6 +564,12 @@
    "code": 101,
    "symbol": "CRAC",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798591033,
+   "code": 2152,
+   "symbol": "JWEL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
