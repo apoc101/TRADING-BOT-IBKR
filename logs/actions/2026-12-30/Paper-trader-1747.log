@@ -1,0 +1,22 @@
+-- 17:47:04 crawler (exit 0, 1 lines)
+crawler: ok=True new signals=9 backfilled=0 errors=[] shape problems=[] reasons=[]
+-- 17:47:11 paper (exit 0, 3 lines)
+{"time": "12:47:10", "kind": "scan", "stocks": 491, "live_70_plus": 7, "evening_70_plus": 16, "dropped_waiting": 0, "reclaimed": 0, "opportunities": 0}
+{"time": "12:47:10", "kind": "switcher_recheck", "phase": "scan", "candidates": 3, "moved": ["FFAI +44.7%", "JEM +42.2%", "SES +21.9%"]}
+{"time": "12:47:10", "kind": "pass", "bar": 12, "open": 0, "rules_version": "47fbb31/65f6b3d5"}
+-- 17:47:11 shorts (exit 0, 1 lines)
+{"time": "12:47:11", "kind": "pass", "open": 0, "rules_version": "47fbb31/65f6b3d5"}
+-- 17:47:19 intraday (exit 0, 1 lines)
+intraday patterns: {'did': ["2026-12-30: windows ['1230'], 204 rows, 288 revisits, 0 ideas"], 'requests': 41}
+-- 17:47:19 situation (exit 0, 1 lines)
+Situations 2026-12-30: 141 stocks, 16 new or changed. Market <20|up|cold. halt_reopen 7, offering 2, earnings 2, news_gap_up 2, news_gap_down 1, no_news_gap_up 5, no_news_gap_down 3, news_mover_up 4, news_mover_down 8, no_news_mover_up 24, no_news_mover_down 38, news_no_move 3, quiet 42
+-- 17:47:19 risk (exit 0, 4 lines)
+forward_account: 5 positions, long 26.67%, short 0%. name NOV 10.03% (cap 10%)
+forward_all: 28 positions, long 120.0%, short 20.0%. gross 140.0% (cap 100%); long 120.0% (cap 80%)
+alpaca_paper: 0 positions, long 0%, short 0%. inside every cap
+ibkr_paper: 0 positions, long 0%, short 0%. inside every cap
+-- 17:47:20 overseer (exit 0, 1 lines)
+overseer: ok
+-- 17:47:23 dashboard-build (exit 0, 2 lines)
+wrote paper-log/dashboard/data.json
+dashboard: published
