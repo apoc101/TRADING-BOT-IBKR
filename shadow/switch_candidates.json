@@ -1,50 +1,1247 @@
 {
- "signal_date": "2026-12-29",
- "for_session": "2026-12-30",
- "made": "2026-12-29T21:32:11.218359+00:00",
+ "signal_date": "2026-12-30",
+ "for_session": "2026-12-31",
+ "made": "2026-12-30T21:30:14.066219+00:00",
  "version": 3,
  "candidates": [
   {
-   "strategy": "reverse_split_short",
-   "tier": "small",
-   "side": "short",
-   "symbol": "FFAI",
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "EFC",
    "settings": {
-    "f": 2,
-    "hold": 5,
-    "stop": null
+    "hold": 20,
+    "part": "news_insider_buy_long"
    },
-   "close": 3.42,
-   "dollar_vol_m": 1.38,
-   "easy_to_borrow": false
+   "close": 11.59,
+   "dollar_vol_m": 21.49,
+   "easy_to_borrow": null,
+   "insider_value10_usd": 115973,
+   "market_cap_usd": 1504319897,
+   "cap_source": "sec shares",
+   "ret20_pct": 3.2
   },
   {
-   "strategy": "reverse_split_short",
-   "tier": "small",
-   "side": "short",
-   "symbol": "JEM",
+   "strategy": "insider_buyback_book_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "STRL",
    "settings": {
-    "f": 2,
-    "hold": 5,
-    "stop": null
+    "hold": 20,
+    "part": "news_insider_buy_long"
+   },
+   "close": 285.62,
+   "dollar_vol_m": 194.94,
+   "easy_to_borrow": null,
+   "insider_value10_usd": 296607,
+   "market_cap_usd": 8712134469,
+   "cap_source": "sec shares",
+   "ret20_pct": -8.6
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ALIT",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 11.32,
+   "dollar_vol_m": 6.47,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ALKT",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 12.24,
+   "dollar_vol_m": 19.13,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "AMSF",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 17.63,
+   "dollar_vol_m": 6.81,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "AORT",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 20.48,
+   "dollar_vol_m": 8.92,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ARVN",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.87,
+   "dollar_vol_m": 6.94,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "AVBP",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 10.03,
+   "dollar_vol_m": 8.21,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "AVRX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 24.1,
+   "dollar_vol_m": 3.97,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "AVTX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 7.21,
+   "dollar_vol_m": 7.73,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "BBAR",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.88,
+   "dollar_vol_m": 4.94,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "BCAX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 8.83,
+   "dollar_vol_m": 6.78,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "BETR",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 10.27,
+   "dollar_vol_m": 4.46,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "BGSI",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 79.14,
+   "dollar_vol_m": 4.58,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CCB",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 35.54,
+   "dollar_vol_m": 9.22,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CDNL",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.9,
+   "dollar_vol_m": 6.04,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CIM",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.5,
+   "dollar_vol_m": 10.64,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CLB",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 8.44,
+   "dollar_vol_m": 7.66,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CLPT",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.28,
+   "dollar_vol_m": 4.16,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "COLL",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 25.78,
+   "dollar_vol_m": 13.37,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CPS",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 17.72,
+   "dollar_vol_m": 4.74,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CRMD",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
    },
    "close": 5.88,
-   "dollar_vol_m": 7.76,
-   "easy_to_borrow": false
+   "dollar_vol_m": 7.86,
+   "easy_to_borrow": null
   },
   {
-   "strategy": "reverse_split_short",
+   "strategy": "tax_loss_rebound_long",
    "tier": "small",
-   "side": "short",
+   "side": "buy",
+   "symbol": "CTGO",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.57,
+   "dollar_vol_m": 5.67,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "DBVT",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 8.48,
+   "dollar_vol_m": 3.35,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "DFH",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.95,
+   "dollar_vol_m": 9.05,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "DQ",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.39,
+   "dollar_vol_m": 4.19,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "DRUG",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 35.29,
+   "dollar_vol_m": 6.42,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "EBS",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.51,
+   "dollar_vol_m": 4.06,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ERII",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 7.14,
+   "dollar_vol_m": 4.1,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "FUBO",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.67,
+   "dollar_vol_m": 9.47,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "FVRR",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.95,
+   "dollar_vol_m": 5.23,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "GOOS",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.6,
+   "dollar_vol_m": 6.33,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "GRRR",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.15,
+   "dollar_vol_m": 5.4,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "GSHD",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 36.2,
+   "dollar_vol_m": 13.01,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "HNRG",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.25,
+   "dollar_vol_m": 6.8,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "HOV",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 48.31,
+   "dollar_vol_m": 7.28,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "IDR",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 14.25,
+   "dollar_vol_m": 3.37,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "IE",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.28,
+   "dollar_vol_m": 13.04,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "IMTX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.14,
+   "dollar_vol_m": 5.2,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "IRLA",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 58.15,
+   "dollar_vol_m": 9.2,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "JKS",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.71,
+   "dollar_vol_m": 4.41,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "KRUS",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 20.55,
+   "dollar_vol_m": 7.3,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "KYTX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.19,
+   "dollar_vol_m": 3.71,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "LOVE",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.32,
+   "dollar_vol_m": 4.68,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "LYEL",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 13.545,
+   "dollar_vol_m": 3.42,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "MEC",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 10.59,
+   "dollar_vol_m": 7.5,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "METC",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.49,
+   "dollar_vol_m": 13.03,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "MNRO",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 7.16,
+   "dollar_vol_m": 13.46,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "MNSO",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.08,
+   "dollar_vol_m": 7.82,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "MNTN",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.84,
+   "dollar_vol_m": 4.95,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "MUX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.92,
+   "dollar_vol_m": 11.97,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NAVI",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.08,
+   "dollar_vol_m": 11.1,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NN",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.32,
+   "dollar_vol_m": 17.06,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NNE",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 7.53,
+   "dollar_vol_m": 18.42,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NPCE",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 8.95,
+   "dollar_vol_m": 3.11,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NRDS",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 7.78,
+   "dollar_vol_m": 4.69,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NUS",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.17,
+   "dollar_vol_m": 3.92,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NXRT",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 15.84,
+   "dollar_vol_m": 6.68,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "OCUL",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.17,
+   "dollar_vol_m": 14.21,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ODD",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 11.27,
+   "dollar_vol_m": 7.39,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "OFIX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.9,
+   "dollar_vol_m": 3.24,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "OLMA",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 7.05,
+   "dollar_vol_m": 12.84,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "OPFI",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.18,
+   "dollar_vol_m": 3.5,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "OXLC",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.0,
+   "dollar_vol_m": 6.46,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "PAR",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 19.83,
+   "dollar_vol_m": 13.67,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "PHAT",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.49,
+   "dollar_vol_m": 3.68,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "PWP",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 7.7,
+   "dollar_vol_m": 14.76,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "REAX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 8.9,
+   "dollar_vol_m": 6.21,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "RGNX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 7.03,
+   "dollar_vol_m": 7.56,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "RMIX",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.03,
+   "dollar_vol_m": 3.9,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ROCK",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 23.31,
+   "dollar_vol_m": 12.91,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ROOT",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 36.49,
+   "dollar_vol_m": 6.13,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "SECZ",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.07,
+   "dollar_vol_m": 11.89,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
    "symbol": "SES",
    "settings": {
-    "f": 2,
-    "hold": 5,
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.4,
+   "dollar_vol_m": 6.66,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "SRAD",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 13.1,
+   "dollar_vol_m": 16.52,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "SUPV",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.41,
+   "dollar_vol_m": 3.84,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "SVC",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.17,
+   "dollar_vol_m": 7.29,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "TLK",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 11.41,
+   "dollar_vol_m": 10.08,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "TRLN",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 23.23,
+   "dollar_vol_m": 4.08,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "TTAM",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.46,
+   "dollar_vol_m": 4.82,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "TTI",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.6,
+   "dollar_vol_m": 10.28,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "VITL",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 9.86,
+   "dollar_vol_m": 12.59,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "VNDA",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 5.05,
+   "dollar_vol_m": 10.54,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "WINA",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 231.93,
+   "dollar_vol_m": 14.08,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "WYFI",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 6.62,
+   "dollar_vol_m": 13.85,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "YELP",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 17.45,
+   "dollar_vol_m": 17.17,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "tax_loss_rebound_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ZUMZ",
+   "settings": {
+    "fall": 0.4,
+    "days_before": 1,
+    "hold": 10
+   },
+   "close": 10.92,
+   "dollar_vol_m": 3.63,
+   "easy_to_borrow": null
+  },
+  {
+   "strategy": "new_low_capitulation_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "SES",
+   "settings": {
+    "d": 0.05,
+    "vr": 2,
+    "hold": 20,
     "stop": null
    },
-   "close": 8.29,
-   "dollar_vol_m": 6.62,
-   "easy_to_borrow": false
+   "close": 6.4,
+   "dollar_vol_m": 6.66,
+   "easy_to_borrow": null
   }
  ],
  "parts": [
@@ -99,11 +1296,7 @@
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "FFAI",
-    "JEM",
-    "SES"
-   ],
+   "candidates": [],
    "idea": "Short on the day a reverse split takes effect (distressed issuers, dilution follows)."
   },
   {
@@ -148,41 +1341,51 @@
    "side": "long",
    "wired": "bot",
    "why": "buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run",
-   "candidates": [],
+   "candidates": [
+    "EFC",
+    "STRL"
+   ],
    "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
    "bot_near": [
     {
-     "symbol": "BPRE",
-     "value10_usd": 10190009,
-     "cap_usd": null,
-     "cap_source": null,
-     "why": "outside the main size tier"
-    },
-    {
-     "symbol": "BY",
-     "value10_usd": 112395,
-     "cap_usd": 1495305614,
+     "symbol": "BORR",
+     "value10_usd": 21114250,
+     "cap_usd": 1431623806,
      "cap_source": "sec shares",
      "why": "outside the main size tier"
     },
     {
-     "symbol": "MDXG",
-     "value10_usd": 958371,
-     "cap_usd": 496147023,
+     "symbol": "COE",
+     "value10_usd": 129794,
+     "cap_usd": 7082482183,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "GAIA",
+     "value10_usd": 400627,
+     "cap_usd": 35596110,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "LEE",
+     "value10_usd": 389043,
+     "cap_usd": 152260120,
+     "cap_source": "crawler",
+     "why": "not in the bot's price panel (under $1m a day traded)"
+    },
+    {
+     "symbol": "PRTA",
+     "value10_usd": 1398525,
+     "cap_usd": 385636980,
      "cap_source": "sec shares",
      "why": "outside the main size tier"
     },
     {
-     "symbol": "NTB",
-     "value10_usd": 254534,
-     "cap_usd": 2071317427,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
-    },
-    {
-     "symbol": "SAGT",
-     "value10_usd": 5775000,
-     "cap_usd": 15918465,
+     "symbol": "YSG",
+     "value10_usd": 848746,
+     "cap_usd": 9311090773,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     }
@@ -221,7 +1424,93 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "ALIT",
+    "ALKT",
+    "AMSF",
+    "AORT",
+    "ARVN",
+    "AVBP",
+    "AVRX",
+    "AVTX",
+    "BBAR",
+    "BCAX",
+    "BETR",
+    "BGSI",
+    "CCB",
+    "CDNL",
+    "CIM",
+    "CLB",
+    "CLPT",
+    "COLL",
+    "CPS",
+    "CRMD",
+    "CTGO",
+    "DBVT",
+    "DFH",
+    "DQ",
+    "DRUG",
+    "EBS",
+    "ERII",
+    "FUBO",
+    "FVRR",
+    "GOOS",
+    "GRRR",
+    "GSHD",
+    "HNRG",
+    "HOV",
+    "IDR",
+    "IE",
+    "IMTX",
+    "IRLA",
+    "JKS",
+    "KRUS",
+    "KYTX",
+    "LOVE",
+    "LYEL",
+    "MEC",
+    "METC",
+    "MNRO",
+    "MNSO",
+    "MNTN",
+    "MUX",
+    "NAVI",
+    "NN",
+    "NNE",
+    "NPCE",
+    "NRDS",
+    "NUS",
+    "NXRT",
+    "OCUL",
+    "ODD",
+    "OFIX",
+    "OLMA",
+    "OPFI",
+    "OXLC",
+    "PAR",
+    "PHAT",
+    "PWP",
+    "REAX",
+    "RGNX",
+    "RMIX",
+    "ROCK",
+    "ROOT",
+    "SECZ",
+    "SES",
+    "SRAD",
+    "SUPV",
+    "SVC",
+    "TLK",
+    "TRLN",
+    "TTAM",
+    "TTI",
+    "VITL",
+    "VNDA",
+    "WINA",
+    "WYFI",
+    "YELP",
+    "ZUMZ"
+   ],
    "idea": "Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only."
   },
   {
@@ -275,7 +1564,9 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "SES"
+   ],
    "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only."
   },
   {
@@ -307,6 +1598,8 @@
   }
  ],
  "near_close": {
-  "SMX": 8.27
+  "FFAI": 2.38,
+  "JEM": 3.36,
+  "SES": 6.4
  }
 }
