@@ -245,3 +245,13 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- No new signals. Closed: CGEM (crash_drift_short small) +4.0% after 5 days. The market sided with the price, not the "deep and durable responses" headline, as FRHC did on 8 Dec.
+- The reverse-split shorts had a wild first day. I checked against Alpaca's raw SIP bars, and the moves are real, not split artefacts.
+  - FFAI: opened $3.27 and closed $2.38, +26.3%.
+  - JEM: opened $5.66 and closed $3.36, +39.8%.
+  - SES: opened $7.69 and closed $6.40, +16.0%. That's despite a drone-battery letter of intent this morning.
+  - All three were on IBKR's lendable list at entry, so unlike RETO these could have been placed. FFAI and SES are cheap to borrow. JEM had only 100 shares to lend, at about 324%/yr.
+- SMX went the other way: up from the $8.28 entry to $11.48 on 1.5m shares (about 13x its recent volume), with no headline. That's -39.7% on day 2 of 5, and the rule has no stop. It's the same squeeze tail that hit MEI.
+- Taken together, the four reverse-split shorts opened this week are about +10% on average. But one squeeze takes back most of three winners, which is why sizing and the borrow cap matter more than the hit rate.
