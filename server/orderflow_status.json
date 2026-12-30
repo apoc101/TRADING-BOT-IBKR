@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T10:08:40.332677+00:00",
+ "time": "2026-12-30T10:18:43.192139+00:00",
  "state": "recording",
  "day": "2026-12-30",
  "connected": true,
@@ -20,7 +20,6 @@
   "SPCX",
   "TSM",
   "MSTR",
-  "S",
   "PANW",
   "CRWD",
   "INTC",
@@ -31,7 +30,8 @@
   "PLTR",
   "MSFT",
   "BE",
-  "AAPL"
+  "AAPL",
+  "AXON"
  ],
  "liquid_universe": 841,
  "hot_slots": {
@@ -44,11 +44,9 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [
-  "SNTI"
- ],
- "line_cap": 55,
- "l1_rows_per_min": 605.0,
+ "line_refused": [],
+ "line_cap": 56,
+ "l1_rows_per_min": 575.9,
  "watching": {
   "AAPL": [
    "news news #67577",
@@ -68,14 +66,14 @@
    "scanner HOT_BY_VOLUME #2"
   ],
   "AXON": [
-   "news 8-K 2.01 #67824"
+   "news 8-K 2.01 #67824",
+   "liquid news 8-K 2.01"
   ],
   "AZI": [
    "scanner TOP_PERC_GAIN #6"
   ],
   "BDAI": [
-   "news mover 10% #67046",
-   "scanner TOP_PERC_LOSE #20"
+   "news mover 10% #67046"
   ],
   "BDX": [
    "news insider sell #67859"
@@ -97,10 +95,13 @@
   ],
   "CYPH": [
    "news mover 10% #67292",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "EOLS": [
    "news fda #67205"
+  ],
+  "FEBO": [
+   "scanner TOP_PERC_LOSE #3"
   ],
   "FFAI": [
    "switcher reverse_split_short short"
@@ -113,10 +114,10 @@
    "liquid news sec-8k, scanner MOST_ACTIVE_USD"
   ],
   "GRAN": [
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "HTI": [
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #20"
   ],
   "INTC": [
    "news legal #68179",
@@ -140,14 +141,14 @@
    "scanner HOT_BY_VOLUME #3"
   ],
   "LXEH": [
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #10"
   ],
   "META": [
    "news news #67509",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "MMTXU": [
-   "scanner TOP_PERC_LOSE #15"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "MSFT": [
    "news news #68198",
@@ -158,11 +159,11 @@
    "liquid news other news, scanner MOST_ACTIVE_USD"
   ],
   "MTEK": [
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "MTXL": [
    "news 13D stake #68197",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "NVDA": [
    "news legal #68568",
@@ -170,26 +171,19 @@
   ],
   "PANW": [
    "news insider sell #67874",
-   "liquid news insider sell, scanner TOP_PERC_GAIN"
+   "liquid news insider sell, scanner MOST_ACTIVE_USD"
   ],
   "PLTR": [
    "news news #67967",
    "liquid news news, scanner MOST_ACTIVE_USD"
-  ],
-  "POAS": [
-   "scanner TOP_PERC_GAIN #25"
   ],
   "QQQ": [
    "core"
   ],
   "ROP": [
    "news news #67484",
-   "scanner TOP_PERC_LOSE #16",
+   "scanner TOP_PERC_LOSE #18",
    "liquid news news, scanner TOP_PERC_LOSE"
-  ],
-  "S": [
-   "news news #66926",
-   "liquid news news, scanner TOP_PERC_GAIN"
   ],
   "SES": [
    "switcher reverse_split_short short"
@@ -199,8 +193,7 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "SGRX": [
-   "news offering #66848",
-   "scanner TOP_PERC_LOSE #17"
+   "news sec-6k #67923"
   ],
   "SLI": [
    "scanner TOP_PERC_GAIN #10"
@@ -209,12 +202,16 @@
    "news mover 10% #67088",
    "switcher near close"
   ],
+  "SNTI": [
+   "news mover 25% #67030",
+   "scanner TOP_PERC_LOSE #24"
+  ],
   "SPCX": [
    "news news #67309",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "SPPL": [
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "SPY": [
    "core"
@@ -235,7 +232,7 @@
   ],
   "XCH": [
    "news mover 10% #67040",
-   "scanner TOP_PERC_LOSE #12"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "YAAS": [
    "news mover 10% #67147",
@@ -271,7 +268,7 @@
  ],
  "quiet": {
   "since": "2026-12-30T09:00:19+00:00",
-  "minutes": 67,
+  "minutes": 77,
   "missing": 0,
   "gaps": []
  },
@@ -290,11 +287,11 @@
   ]
  },
  "rows": {
-  "l1": 48627,
-  "trades": 41690,
-  "quotes": 12129,
-  "depth": 56533,
-  "events": 262
+  "l1": 54833,
+  "trades": 44072,
+  "quotes": 12905,
+  "depth": 59263,
+  "events": 269
  },
  "errors": [
   {
