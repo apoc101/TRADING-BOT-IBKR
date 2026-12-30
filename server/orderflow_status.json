@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30T22:13:55.744216+00:00",
+ "time": "2026-12-30T22:24:03.990366+00:00",
  "state": "recording",
  "day": "2026-12-30",
  "connected": true,
@@ -24,9 +24,9 @@
   "AMZN",
   "HUT",
   "AMD",
-  "NTSK",
   "PANW",
   "GOOG",
+  "NTSK",
   "S",
   "INTC",
   "ORCL",
@@ -48,7 +48,7 @@
   "NVX"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 557.1,
+ "l1_rows_per_min": 460.3,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -96,7 +96,7 @@
   ],
   "CYCU": [
    "news other news #69184",
-   "crawler watchlist #49",
+   "crawler watchlist #50",
    "scanner TOP_PERC_GAIN #2"
   ],
   "CYPH": [
@@ -151,7 +151,7 @@
    "crawler watchlist #11"
   ],
   "INTC": [
-   "news legal #68179",
+   "news legal #69599",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
   "IWM": [
@@ -160,7 +160,6 @@
   "JLHL": [
    "gap +34% pm $24.5m",
    "news mover 50% #69417",
-   "crawler watchlist #50",
    "scanner TOP_PERC_GAIN #3"
   ],
   "JUNS": [
@@ -473,7 +472,7 @@
  ],
  "quiet": {
   "since": "2026-12-30T09:00:19+00:00",
-  "minutes": 792,
+  "minutes": 803,
   "missing": 0,
   "gaps": []
  },
@@ -492,19 +491,13 @@
   ]
  },
  "rows": {
-  "l1": 2414441,
-  "trades": 1203303,
-  "quotes": 621365,
-  "depth": 2955490,
-  "events": 1932
+  "l1": 2419575,
+  "trades": 1207473,
+  "quotes": 622797,
+  "depth": 2958452,
+  "events": 1977
  },
  "errors": [
-  {
-   "t": 1798659710,
-   "code": 2152,
-   "symbol": "MTXL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798660876,
    "code": 101,
@@ -558,6 +551,12 @@
    "code": 2152,
    "symbol": "SIMA",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798668980,
+   "code": 101,
+   "symbol": "NVX",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
