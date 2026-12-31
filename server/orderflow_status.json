@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T11:25:55.968245+00:00",
+ "time": "2026-12-31T11:35:28.731974+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -24,10 +24,10 @@
   "PANW",
   "AMD",
   "INTC",
+  "UAL",
   "CRWD",
   "META",
   "AMZN",
-  "UAL",
   "ADC",
   "APO",
   "FISV",
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 646.6,
+ "l1_rows_per_min": 697.5,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -97,12 +97,14 @@
   "BBAR": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "BCAX": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "BPAC": [
    "news merger-acquisition #70932",
-   "crawler watchlist #1"
+   "crawler watchlist #1",
+   "scanner TOP_PERC_GAIN #15"
+  ],
+  "BTOC": [
+   "news 8-K 5.02 #71254",
+   "crawler watchlist #5"
   ],
   "CIGL": [
    "news earnings #71006",
@@ -144,14 +146,14 @@
   ],
   "GUNN": [
    "news sec-6k #69845",
-   "scanner TOP_PERC_GAIN #25"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "HCAT": [
    "scanner TOP_PERC_LOSE #2"
   ],
   "IE": [
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "INTC": [
    "news news #69735",
@@ -166,10 +168,7 @@
   ],
   "JLHL": [
    "news volatility pause #69881",
-   "scanner TOP_PERC_GAIN #6"
-  ],
-  "KYMR": [
-   "news 13D stake #70268"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "META": [
    "news news #69731",
@@ -189,7 +188,7 @@
   ],
   "MWG": [
    "news mover 10% #69885",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "NVDA": [
    "news legal #69701",
@@ -213,6 +212,10 @@
   "QQQ": [
    "core"
   ],
+  "SDHI": [
+   "news 8-K 1.01 #71253",
+   "crawler watchlist #4"
+  ],
   "SIMA": [
    "news merger-acquisition #70282",
    "crawler watchlist #2"
@@ -230,7 +233,7 @@
   ],
   "TRNR": [
    "news sec-8k #70366",
-   "scanner TOP_PERC_LOSE #19"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "TSLA": [
    "news news #70002",
@@ -302,7 +305,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 144,
+  "minutes": 154,
   "missing": 0,
   "gaps": []
  },
@@ -321,19 +324,13 @@
   ]
  },
  "rows": {
-  "l1": 109602,
-  "trades": 72830,
-  "quotes": 34480,
-  "depth": 95284,
-  "events": 380
+  "l1": 115796,
+  "trades": 75935,
+  "quotes": 36099,
+  "depth": 101393,
+  "events": 419
  },
  "errors": [
-  {
-   "t": 1798710324,
-   "code": 101,
-   "symbol": "APXC",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798711224,
    "code": 101,
@@ -384,6 +381,12 @@
   },
   {
    "t": 1798715741,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798716642,
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
