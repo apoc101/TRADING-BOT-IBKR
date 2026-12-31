@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31T17:32:22Z",
+ "updated": "2026-12-31T17:47:29Z",
  "version": 1,
  "market": {
   "vix": "<20",
@@ -10,7 +10,7 @@
   "follow": "fading"
  },
  "cell": "<20|down|cold",
- "stocks": 91,
+ "stocks": 92,
  "by_event": {
   "halt_reopen": [
    "APVO",
@@ -71,6 +71,7 @@
    "EAF",
    "EOSE",
    "EVCM",
+   "FBYD",
    "FISN",
    "HMR",
    "JBLU",
@@ -130,7 +131,7 @@
   {
    "v": 1,
    "date": "2026-12-31",
-   "time": "11:47",
+   "time": "12:47",
    "sym": "APVO",
    "source": "mover",
    "strategy": "",
@@ -140,11 +141,11 @@
    "key": "halt_reopen",
    "move": "up 15%+",
    "gap_pct": 1.07,
-   "move_pct": 81.99,
-   "rvol": 599.77,
-   "tape": "bull",
+   "move_pct": 97.13,
+   "rvol": 504.5,
+   "tape": "bear",
    "patterns": [
-    "decl_vol_decline",
+    "lower_highs_lows",
     "rvol_high",
     "vol_contraction"
    ],
@@ -259,7 +260,7 @@
   {
    "v": 1,
    "date": "2026-12-31",
-   "time": "11:47",
+   "time": "12:47",
    "sym": "OMSW",
    "source": "mover",
    "strategy": "",
@@ -267,14 +268,13 @@
    "catalyst": "no news",
    "direction": "down",
    "key": "halt_reopen",
-   "move": "up 0-5%",
+   "move": "up 10-15%",
    "gap_pct": 21.47,
-   "move_pct": 4.69,
-   "rvol": 1.96,
+   "move_pct": 11.12,
+   "rvol": 0.84,
    "tape": "bear",
    "patterns": [
-    "breakdown_unconfirmed",
-    "lower_highs_lows"
+    "vwap_reject"
    ],
    "halted": true,
    "tier": "micro",
@@ -289,7 +289,7 @@
   {
    "v": 1,
    "date": "2026-12-31",
-   "time": "11:47",
+   "time": "12:47",
    "sym": "WNW",
    "source": "mover",
    "strategy": "",
@@ -299,11 +299,14 @@
    "key": "halt_reopen",
    "move": "up 15%+",
    "gap_pct": 73.49,
-   "move_pct": 388.41,
-   "rvol": 8.8,
-   "tape": "bull",
+   "move_pct": 730.46,
+   "rvol": 7.36,
+   "tape": "mixed",
    "patterns": [
     "breakout_unconfirmed",
+    "decl_vol_advance",
+    "higher_highs_lows",
+    "pv_divergence_bear",
     "rvol_high",
     "vol_contraction"
    ],
@@ -1103,7 +1106,7 @@
   {
    "v": 1,
    "date": "2026-12-31",
-   "time": "10:47",
+   "time": "12:47",
    "sym": "WTF",
    "source": "mover",
    "strategy": "",
@@ -1113,12 +1116,16 @@
    "key": "no_news_mover_up",
    "move": "up 15%+",
    "gap_pct": -3.39,
-   "move_pct": 34.25,
-   "rvol": 2.36,
-   "tape": "bull",
+   "move_pct": 39.37,
+   "rvol": 6.49,
+   "tape": "mixed",
    "patterns": [
-    "breakout_unconfirmed",
-    "continuation_up"
+    "decl_vol_decline",
+    "failed_breakout",
+    "higher_highs_lows",
+    "rvol_high",
+    "vol_contraction",
+    "vwap_bounce"
    ],
    "halted": false,
    "tier": "micro",
@@ -1436,6 +1443,37 @@
     "consolidation",
     "decl_vol_decline",
     "desc_triangle",
+    "vol_spike"
+   ],
+   "halted": false,
+   "tier": "",
+   "stock_vol": "",
+   "cell": "<20|down|cold",
+   "vix": "<20",
+   "spy_trend": "down",
+   "spy_vol": "normal",
+   "movers": "cold",
+   "follow": "fading"
+  },
+  {
+   "v": 1,
+   "date": "2026-12-31",
+   "time": "12:47",
+   "sym": "FBYD",
+   "source": "mover",
+   "strategy": "",
+   "event": "no_news_mover_down",
+   "catalyst": "no news",
+   "direction": "",
+   "key": "no_news_mover_down",
+   "move": "down 10-15%",
+   "gap_pct": 0.47,
+   "move_pct": -10.96,
+   "rvol": 1.03,
+   "tape": "bear",
+   "patterns": [
+    "breakdown_confirmed",
+    "continuation_down",
     "vol_spike"
    ],
    "halted": false,
@@ -2760,7 +2798,7 @@
   {
    "v": 1,
    "date": "2026-12-31",
-   "time": "09:02",
+   "time": "12:47",
    "sym": "SNY",
    "source": "forward_book",
    "strategy": "first_new_high_long",
@@ -2768,12 +2806,14 @@
    "catalyst": "no news",
    "direction": "",
    "key": "quiet",
-   "move": "",
-   "gap_pct": null,
-   "move_pct": null,
-   "rvol": null,
+   "move": "down 0-5%",
+   "gap_pct": -0.09,
+   "move_pct": -0.22,
+   "rvol": 0.75,
    "tape": "",
-   "patterns": [],
+   "patterns": [
+    "vol_spike"
+   ],
    "halted": false,
    "tier": "",
    "stock_vol": "normal",
