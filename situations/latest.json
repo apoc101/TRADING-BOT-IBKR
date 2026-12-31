@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31T18:02:18Z",
+ "updated": "2026-12-31T18:17:14Z",
  "version": 1,
  "market": {
   "vix": "<20",
@@ -17,6 +17,7 @@
    "CPOP",
    "DPU",
    "INBS",
+   "JEM",
    "OMSW",
    "WNW"
   ],
@@ -35,7 +36,6 @@
    "TONX"
   ],
   "no_news_gap_up": [
-   "JEM",
    "JLHL",
    "NEGG",
    "POAS",
@@ -245,6 +245,37 @@
     "decl_vol_advance",
     "rvol_high",
     "vol_spike",
+    "vwap_reclaim"
+   ],
+   "halted": true,
+   "tier": "micro",
+   "stock_vol": "",
+   "cell": "<20|down|cold",
+   "vix": "<20",
+   "spy_trend": "down",
+   "spy_vol": "normal",
+   "movers": "cold",
+   "follow": "fading"
+  },
+  {
+   "v": 1,
+   "date": "2026-12-31",
+   "time": "13:17",
+   "sym": "JEM",
+   "source": "forward_book",
+   "strategy": "reverse_split_short",
+   "event": "halt_reopen",
+   "catalyst": "no news",
+   "direction": "down",
+   "key": "halt_reopen",
+   "move": "up 15%+",
+   "gap_pct": 41.67,
+   "move_pct": 30.36,
+   "rvol": 5.77,
+   "tape": "bull",
+   "patterns": [
+    "decl_vol_decline",
+    "rvol_high",
     "vwap_reclaim"
    ],
    "halted": true,
@@ -560,37 +591,6 @@
     "lower_highs_lows",
     "pv_divergence_bull",
     "rvol_high"
-   ],
-   "halted": false,
-   "tier": "micro",
-   "stock_vol": "",
-   "cell": "<20|down|cold",
-   "vix": "<20",
-   "spy_trend": "down",
-   "spy_vol": "normal",
-   "movers": "cold",
-   "follow": "fading"
-  },
-  {
-   "v": 1,
-   "date": "2026-12-31",
-   "time": "10:47",
-   "sym": "JEM",
-   "source": "forward_book",
-   "strategy": "reverse_split_short",
-   "event": "no_news_gap_up",
-   "catalyst": "no news",
-   "direction": "",
-   "key": "no_news_gap_up",
-   "move": "up 15%+",
-   "gap_pct": 41.67,
-   "move_pct": 30.36,
-   "rvol": 5.77,
-   "tape": "bull",
-   "patterns": [
-    "decl_vol_decline",
-    "rvol_high",
-    "vwap_reclaim"
    ],
    "halted": false,
    "tier": "micro",
