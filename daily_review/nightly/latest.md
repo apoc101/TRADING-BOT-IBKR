@@ -250,3 +250,9 @@ Closed live trades of the mover longs (follow_through_long, gap_hold_long, catal
 
 Sources: research loop ledger (project files autolab/ledger), crawler feed (paper-log crawler/days), Alpaca news, movers ledger (movers-research), Alpaca daily SIP bars, Alpaca borrow flags.
 
+
+## Notes
+- No new signals and no closes. Down day (SPY -0.8%, the third in a row).
+- JEM (reverse_split_short) swung from +39.8% to -4.0% in one session. The raw SIP bar shows it opening at $4.76 and spiking to $7.49 on 18.5m shares (about 25x the day before), then closing at $5.83, with no headline. That's the micro-float spike pattern from the 3 Dec JEM study, now hitting the short side. Only 100 shares were lendable at IBKR anyway.
+- SMX is -44.6% on day 3 (close $11.87 against the $8.28 entry). FFAI is +34.0% and SES +15.8%. Of the four reverse-split shorts this week, two are big winners and two are squeezes. That's the fat-tailed both ways shape the research loop has already flagged for this family.
+- JBL (gap_hold_long) has turned to -1.8% on day 10. VVVV is +2.8% on day 10.
