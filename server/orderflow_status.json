@@ -1,11 +1,11 @@
 {
- "time": "2026-12-31T09:42:45.634911+00:00",
+ "time": "2026-12-31T09:52:56.091447+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 67,
+ "streaming": 60,
  "hot": [
   "POAS",
   "VEEA",
@@ -20,15 +20,15 @@
   "ANT",
   "SPCX",
   "TSLA",
-  "PANW",
   "AMD",
+  "PANW",
   "INTC",
   "CRWD",
   "META",
   "AMZN",
+  "TSM",
   "ADC",
   "APO",
-  "COGT",
   "FISV",
   "GPC",
   "KYMR"
@@ -45,10 +45,13 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "JLHL"
+  "APXC",
+  "JEM",
+  "JLHL",
+  "TSM"
  ],
- "line_cap": 67,
- "l1_rows_per_min": 860.6,
+ "line_cap": 60,
+ "l1_rows_per_min": 617.7,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -121,10 +124,6 @@
   "CLPT": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "COGT": [
-   "news 8-K 8.01 #69240",
-   "liquid news 8-K 8.01"
-  ],
   "COLL": [
    "switcher tax_loss_rebound_long buy"
   ],
@@ -138,29 +137,17 @@
    "news insider sell #70590",
    "liquid news insider sell, scanner MOST_ACTIVE_USD"
   ],
-  "CTGO": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "DBVT": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "DFH": [
    "news news #69336",
    "switcher tax_loss_rebound_long buy"
   ],
   "DFLI": [
    "news mover 25% #69418",
-   "scanner HOT_BY_VOLUME #12"
-  ],
-  "DQ": [
-   "switcher tax_loss_rebound_long buy"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "EFC": [
    "news insider buy #69469",
    "switcher insider_buyback_book_long buy"
-  ],
-  "ENLV": [
-   "scanner TOP_PERC_LOSE #4"
   ],
   "ERII": [
    "news 8-K 1.01 #70090",
@@ -225,13 +212,10 @@
   ],
   "NWGL": [
    "news mover 10% #69770",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #14"
   ],
   "OPFI": [
    "news 8-K 1.01 #70187",
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "OXLC": [
    "switcher tax_loss_rebound_long buy"
   ],
   "PANW": [
@@ -239,7 +223,7 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "POAS": [
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "QQQ": [
    "core"
@@ -248,11 +232,8 @@
    "news news #69341",
    "switcher tax_loss_rebound_long buy"
   ],
-  "SGLY": [
-   "news mover 25% #69419"
-  ],
   "SND": [
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #7"
   ],
   "SPCX": [
    "news news #69733",
@@ -277,12 +258,12 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "UZX": [
-   "news other news #69238",
+   "news mover 10% #69968",
    "scanner TOP_PERC_LOSE #1"
   ],
   "VEEA": [
    "news 8-K 1.01 #70436",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ]
  },
  "hot_log": [
@@ -322,7 +303,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 41,
+  "minutes": 51,
   "missing": 0,
   "gaps": []
  },
@@ -341,37 +322,13 @@
   ]
  },
  "rows": {
-  "l1": 40622,
-  "trades": 38442,
-  "quotes": 19462,
-  "depth": 42978,
-  "events": 212
+  "l1": 47386,
+  "trades": 41852,
+  "quotes": 20486,
+  "depth": 50974,
+  "events": 236
  },
  "errors": [
-  {
-   "t": 1798675283,
-   "code": 101,
-   "symbol": "NVX",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798676183,
-   "code": 101,
-   "symbol": "NVX",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798677084,
-   "code": 101,
-   "symbol": "NVX",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798677984,
-   "code": 101,
-   "symbol": "NVX",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798707635,
    "code": 2152,
@@ -407,6 +364,30 @@
    "code": 2152,
    "symbol": "DFLI",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: MEMX; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; TXSE; CHX; NY"
+  },
+  {
+   "t": 1798710324,
+   "code": 101,
+   "symbol": "TSM",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798710324,
+   "code": 101,
+   "symbol": "JLHL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798710324,
+   "code": 101,
+   "symbol": "JEM",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798710324,
+   "code": 101,
+   "symbol": "APXC",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
