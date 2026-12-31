@@ -1,17 +1,9 @@
 {
- "for_session": "2026-12-30",
- "signal_date": "2026-12-29",
- "made": "2026-12-30T09:17:04.789146-05:00",
+ "for_session": "2026-12-31",
+ "signal_date": "2026-12-30",
+ "made": "2026-12-31T09:17:07.126827-05:00",
  "status": "cross-check: adds no picks yet",
  "settings": {
-  "main": {
-   "entry": "open",
-   "ext": 0.5,
-   "gap": 0.1,
-   "max_shares": null,
-   "hold": 1,
-   "stop": null
-  },
   "small": {
    "entry": "open",
    "ext": 1.0,
@@ -19,15 +11,60 @@
    "max_shares": null,
    "hold": 3,
    "stop": null
+  },
+  "main": {
+   "entry": "open",
+   "ext": 0.5,
+   "gap": 0.1,
+   "max_shares": null,
+   "hold": 1,
+   "stop": null
   }
  },
  "on": {
-  "main": true,
-  "small": false
+  "small": true,
+  "main": true
  },
- "universe": 2798,
- "active_out_of_hours": 1505,
+ "universe": 2785,
+ "active_out_of_hours": 1470,
  "signals": [],
  "near": [],
- "gappers": []
+ "gappers": [
+  {
+   "symbol": "TGB",
+   "tier": "small",
+   "pm_gap": 0.1762,
+   "pm_px": 6.81
+  },
+  {
+   "symbol": "RXST",
+   "tier": "small",
+   "pm_gap": 0.1527,
+   "pm_px": 8.0
+  },
+  {
+   "symbol": "IE",
+   "tier": "small",
+   "pm_gap": 0.1496,
+   "pm_px": 6.07
+  },
+  {
+   "symbol": "IRLA",
+   "tier": "small",
+   "pm_gap": 0.1264,
+   "pm_px": 65.5
+  },
+  {
+   "symbol": "FCX",
+   "tier": "main",
+   "pm_gap": 0.1113,
+   "pm_px": 55.6
+  },
+  {
+   "symbol": "HBM",
+   "tier": "main",
+   "pm_gap": 0.1043,
+   "pm_px": 19.965
+  }
+ ]
 }

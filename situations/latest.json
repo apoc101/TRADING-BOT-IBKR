@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31T14:02:15Z",
+ "updated": "2026-12-31T14:17:11Z",
  "version": 1,
  "market": {
   "vix": "<20",
@@ -12,6 +12,9 @@
  "cell": "<20|down|cold",
  "stocks": 29,
  "by_event": {
+  "earnings": [
+   "SES"
+  ],
   "news_gap_up": [
    "FCX"
   ],
@@ -38,7 +41,6 @@
    "MLYS",
    "NOV",
    "PWP",
-   "SES",
    "SF",
    "SMX",
    "SNY",
@@ -47,6 +49,33 @@
   ]
  },
  "rows": [
+  {
+   "v": 1,
+   "date": "2026-12-31",
+   "time": "09:17",
+   "sym": "SES",
+   "source": "forward_book",
+   "strategy": "reverse_split_short",
+   "event": "earnings",
+   "catalyst": "earnings",
+   "direction": "",
+   "key": "earnings",
+   "move": "",
+   "gap_pct": null,
+   "move_pct": null,
+   "rvol": null,
+   "tape": "",
+   "patterns": [],
+   "halted": false,
+   "tier": "micro",
+   "stock_vol": "hot",
+   "cell": "<20|down|cold",
+   "vix": "<20",
+   "spy_trend": "down",
+   "spy_vol": "normal",
+   "movers": "cold",
+   "follow": "fading"
+  },
   {
    "v": 1,
    "date": "2026-12-31",
@@ -648,33 +677,6 @@
    "sym": "PWP",
    "source": "forward_book",
    "strategy": "new_low_capitulation_long",
-   "event": "quiet",
-   "catalyst": "no news",
-   "direction": "",
-   "key": "quiet",
-   "move": "",
-   "gap_pct": null,
-   "move_pct": null,
-   "rvol": null,
-   "tape": "",
-   "patterns": [],
-   "halted": false,
-   "tier": "",
-   "stock_vol": "hot",
-   "cell": "<20|down|cold",
-   "vix": "<20",
-   "spy_trend": "down",
-   "spy_vol": "normal",
-   "movers": "cold",
-   "follow": "fading"
-  },
-  {
-   "v": 1,
-   "date": "2026-12-31",
-   "time": "09:02",
-   "sym": "SES",
-   "source": "forward_book",
-   "strategy": "reverse_split_short",
    "event": "quiet",
    "catalyst": "no news",
    "direction": "",
