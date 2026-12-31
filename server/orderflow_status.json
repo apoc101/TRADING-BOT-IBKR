@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T16:36:17.831965+00:00",
+ "time": "2026-12-31T16:45:50.746360+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -7,8 +7,8 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "WNW",
   "APVO",
+  "JLHL",
   "JEM"
  ],
  "selection": "2026-12-11.strata3",
@@ -35,8 +35,8 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "WNW": "catalyst",
   "APVO": "fill",
+  "JLHL": "catalyst",
   "JEM": "flex:switcher"
  },
  "no_data": [],
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 5305.4,
+ "l1_rows_per_min": 5156.8,
  "watching": {
   "AAPL": [
    "news insider sell #70565",
@@ -460,20 +460,32 @@
    "on": true,
    "slot": "flex:switcher",
    "score": 20.07
+  },
+  {
+   "t": "2026-12-31T16:41:17+00:00",
+   "symbol": "WNW",
+   "on": false
+  },
+  {
+   "t": "2026-12-31T16:41:17+00:00",
+   "symbol": "JLHL",
+   "on": true,
+   "slot": "catalyst",
+   "score": 26.6
   }
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 455,
+  "minutes": 464,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "WNW": [
+  "APVO": [
    "NASDAQ",
    "IEX"
   ],
-  "APVO": [
+  "JLHL": [
    "NASDAQ",
    "IEX"
   ],
@@ -483,19 +495,13 @@
   ]
  },
  "rows": {
-  "l1": 1166254,
-  "trades": 532272,
-  "quotes": 220945,
-  "depth": 1399431,
-  "events": 1308
+  "l1": 1219171,
+  "trades": 536430,
+  "quotes": 222676,
+  "depth": 1428879,
+  "events": 1327
  },
  "errors": [
-  {
-   "t": 1798730150,
-   "code": 101,
-   "symbol": "YDDL",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798731051,
    "code": 101,
@@ -549,6 +555,12 @@
    "code": 2152,
    "symbol": "JEM",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798735278,
+   "code": 2152,
+   "symbol": "JLHL",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
