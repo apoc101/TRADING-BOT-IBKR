@@ -1,40 +1,40 @@
-# Intraday patterns: 2026-12-31, 13:30-14:30 New York
+# Intraday patterns: 2026-12-31, 14:30-15:30 New York
 
-Data visible from 14:45 New York (15-minute delayed feed). Research observations only, not signals.
+Data visible from 15:45 New York (15-minute delayed feed). Research observations only, not signals.
 
-Stocks scanned 4803, liquid enough 2727. Bands: down 0-5% 668, down 10-15% 1, down 15%+ 1, down 5-10% 1, up 0-5% 2051, up 10-15% 2, up 5-10% 3
+Stocks scanned 4848, liquid enough 2932. Bands: down 0-5% 472, down 10-15% 1, down 15%+ 1, down 5-10% 1, up 0-5% 2451, up 15%+ 1, up 5-10% 5
 
 ## Up 15% or more
-- none
+- SSII +28.3% (rel. volume 13.7, sustained; breakout_confirmed, rvol_high, vol_expansion, vol_spike, vwap_reclaim)
 
 ## Down 15% or more
-- JLHL -16.5% (rel. volume 2.2, consolidated; breakdown_unconfirmed, decl_vol_decline)
+- none
 
 ## Patterns this hour (history so far)
-- vol_contraction: 45 stocks; 7006 rows on 43 days, 1h later -0.00% (+0.01% vs same-size movers, t 0.32); tracking (too little evidence)
-- vwap_reclaim: 16 stocks; 2618 rows on 43 days, 1h later -0.14% (-0.10% vs same-size movers, t -1.3); tracking (too little evidence)
-- vol_spike: 15 stocks; 6840 rows on 43 days, 1h later -0.06% (-0.01% vs same-size movers, t 0.08); tracking (too little evidence)
-- lower_highs_lows: 15 stocks; 3336 rows on 43 days, 1h later -0.07% (-0.07% vs same-size movers, t 0.15); tracking (too little evidence)
-- higher_highs_lows: 4 stocks; 3146 rows on 43 days, 1h later +0.07% (+0.14% vs same-size movers, t 1.01); tracking (too little evidence)
-- rvol_high: 3 stocks; 2916 rows on 43 days, 1h later -0.28% (-0.09% vs same-size movers, t -0.71); tracking (too little evidence)
-- vwap_loss: 3 stocks; 2765 rows on 43 days, 1h later -0.12% (-0.10% vs same-size movers, t -0.91); tracking (too little evidence)
-- breakdown_unconfirmed: 3 stocks; 3187 rows on 43 days, 1h later +0.04% (+0.03% vs same-size movers, t 0.66); tracking (too little evidence)
-- decl_vol_decline: 2 stocks; 1598 rows on 43 days, 1h later -0.10% (-0.11% vs same-size movers, t -0.22); tracking (too little evidence)
-- double_top: 2 stocks; 833 rows on 43 days, 1h later -0.07% (-0.06% vs same-size movers, t -0.62); tracking (too little evidence)
-- decl_vol_advance: 1 stocks; 1355 rows on 43 days, 1h later +0.21% (+0.35% vs same-size movers, t 2.46); established
-- failed_breakout: 1 stocks; 1248 rows on 43 days, 1h later -0.27% (-0.17% vs same-size movers, t -0.97); tracking (too little evidence)
-- exhaustion_up: 1 stocks; 308 rows on 43 days, 1h later -0.76% (-0.59% vs same-size movers, t -0.6); tracking (too little evidence)
-- breakout_unconfirmed: 1 stocks; 2532 rows on 43 days, 1h later +0.03% (+0.13% vs same-size movers, t -0.12); tracking (too little evidence)
-- vol_expansion: 1 stocks; 525 rows on 43 days, 1h later -0.32% (-0.10% vs same-size movers, t -1.1); tracking (too little evidence)
+- vol_spike: 37 stocks; 6855 rows on 43 days, 1h later -0.05% (-0.01% vs same-size movers, t 0.11); tracking (too little evidence)
+- vol_contraction: 27 stocks; 7051 rows on 43 days, 1h later +0.00% (+0.01% vs same-size movers, t 0.29); tracking (too little evidence)
+- vwap_reclaim: 22 stocks; 2634 rows on 43 days, 1h later -0.14% (-0.10% vs same-size movers, t -1.36); tracking (too little evidence)
+- higher_highs_lows: 11 stocks; 3150 rows on 43 days, 1h later +0.07% (+0.14% vs same-size movers, t 1.03); tracking (too little evidence)
+- lower_highs_lows: 11 stocks; 3351 rows on 43 days, 1h later -0.07% (-0.06% vs same-size movers, t 0.21); tracking (too little evidence)
+- breakout_confirmed: 7 stocks; 1637 rows on 43 days, 1h later -0.18% (+0.01% vs same-size movers, t -0.38); tracking (too little evidence)
+- double_bottom: 7 stocks; 866 rows on 43 days, 1h later -0.25% (-0.20% vs same-size movers, t -0.9); tracking (too little evidence)
+- rvol_high: 6 stocks; 2919 rows on 43 days, 1h later -0.28% (-0.09% vs same-size movers, t -0.71); tracking (too little evidence)
+- vwap_bounce: 6 stocks; 2006 rows on 43 days, 1h later -0.11% (+0.02% vs same-size movers, t -0.6); tracking (too little evidence)
+- vol_expansion: 5 stocks; 526 rows on 43 days, 1h later -0.32% (-0.10% vs same-size movers, t -1.07); tracking (too little evidence)
+- breakout_unconfirmed: 5 stocks; 2533 rows on 43 days, 1h later +0.03% (+0.13% vs same-size movers, t -0.15); tracking (too little evidence)
+- failed_breakout: 4 stocks; 1249 rows on 43 days, 1h later -0.27% (-0.17% vs same-size movers, t -1.0); tracking (too little evidence)
+- breakdown_confirmed: 4 stocks; 1364 rows on 43 days, 1h later +0.12% (+0.11% vs same-size movers, t 1.34); tracking (too little evidence)
+- false_breakdown: 2 stocks; 1202 rows on 43 days, 1h later -0.04% (-0.03% vs same-size movers, t 0.42); tracking (too little evidence)
+- continuation_down: 1 stocks; 1404 rows on 43 days, 1h later +0.10% (+0.06% vs same-size movers, t -0.64); tracking (too little evidence)
 
 ## Movers against the control group (medians)
-- down 0-5% (680 stocks): relative volume 0.622, volume spike 3.437x, first-15-minute volume share 0.262, vs VWAP -0.4%, sustained 0.0%, reversed 0.0%
-- down 10-15% (1 stocks): relative volume 73.486, volume spike 21.241x, first-15-minute volume share 0.295, vs VWAP -5.4%, sustained 100.0%, reversed 0.0%
-- down 15%+ (1 stocks): relative volume 2.21, volume spike 2.431x, first-15-minute volume share 0.24, vs VWAP -18.4%, sustained 0.0%, reversed 0.0%
-- down 5-10% (1 stocks): relative volume 1.022, volume spike 14.632x, first-15-minute volume share 0.301, vs VWAP -9.6%, sustained 0.0%, reversed 0.0%
-- up 0-5% (2039 stocks): relative volume 0.433, volume spike 2.584x, first-15-minute volume share 0.258, vs VWAP -0.1%, sustained 0.0%, reversed 0.0%
-- up 10-15% (2 stocks): relative volume 97.908, volume spike 15.583x, first-15-minute volume share 0.339, vs VWAP +54.7%, sustained 0.0%, reversed 0.0%
-- up 5-10% (3 stocks): relative volume 2.227, volume spike 4.996x, first-15-minute volume share 0.165, vs VWAP +4.5%, sustained 100.0%, reversed 0.0%
+- down 0-5% (475 stocks): relative volume 0.737, volume spike 5.762x, first-15-minute volume share 0.174, vs VWAP -0.5%, sustained 0.0%, reversed 0.0%
+- down 10-15% (1 stocks): relative volume 342.992, volume spike 1.352x, first-15-minute volume share 0.308, vs VWAP -24.0%, sustained 100.0%, reversed 0.0%
+- down 15%+ (1 stocks): relative volume 1.678, volume spike 1.226x, first-15-minute volume share 0.244, vs VWAP +88.3%, sustained 0.0%, reversed 100.0%
+- down 5-10% (1 stocks): relative volume 0.737, volume spike 1.082x, first-15-minute volume share 0.332, vs VWAP -24.2%, sustained 0.0%, reversed 0.0%
+- up 0-5% (2448 stocks): relative volume 0.524, volume spike 3.788x, first-15-minute volume share 0.187, vs VWAP +0.4%, sustained 3.0%, reversed 0.0%
+- up 15%+ (1 stocks): relative volume 13.666, volume spike 50.559x, first-15-minute volume share 0.006, vs VWAP +5.7%, sustained 100.0%, reversed 0.0%
+- up 5-10% (5 stocks): relative volume 4.43, volume spike 9.302x, first-15-minute volume share 0.124, vs VWAP +3.7%, sustained 60.0%, reversed 0.0%
 
 ## Failed setups: 5
 
@@ -42,12 +42,12 @@ Stocks scanned 4803, liquid enough 2727. Bands: down 0-5% 668, down 10-15% 1, do
 - none this hour
 
 ## Order flow (recorder, real time)
-- 52 stocks streamed, 4 with every trade, 11 with the book
-- BTOC +13.7%: l1_imb -0.01, spread_bps 257.584
-- JEM -12.4%: l1_imb 0.058, depth_imb5_last -0.242, spread_bps 55.815
-- JLHL -16.5%: l1_imb 0.087, depth_imb5_last 0.667, spread_bps 127.929
-- WNW -10.5%: trade_imb 0.275, buy_share 0.637, l1_imb 0.032, depth_imb5_last -0.502, spread_bps 9.754, block_share 0.354
-- Most buying on the tape: WNW (0.275), COPR (0.072), APVO (-0.081), CPOP (-0.106)
-- Most bid-heavy quotes: HAO (0.808), DLXY (0.49), SQNS (0.473), MNTN (0.424), MNSO (0.335)
+- 50 stocks streamed, 3 with every trade, 11 with the book
+- CPOP -11.8%: trade_imb -0.33, trade_imb_last15 -0.68, buy_share 0.335, l1_imb -0.046, depth_imb5_last -0.524, spread_bps 109.186, block_share 0.045
+- WNW -6.7%: trade_imb -0.369, trade_imb_last15 -0.739, buy_share 0.316, l1_imb -0.032, depth_imb5_last -0.323, spread_bps 14.325, block_share 0.384
+- TONX +5.3%: l1_imb -0.318, spread_bps 60.017
+- JLHL -8.2%: l1_imb 0.193, depth_imb5_last 0.667, spread_bps 191.812
+- Most buying on the tape: COPR (-0.121), CPOP (-0.33), WNW (-0.369)
+- Most bid-heavy quotes: GMTL (0.86), PED (0.444), WHLR (0.438), BTOC (0.3), MNTN (0.214)
 
-Confidence: low: under 60 days (43 days, 34300 rows).
+Confidence: low: under 60 days (43 days, 34391 rows).
