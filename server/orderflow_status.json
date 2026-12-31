@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T10:43:40.311297+00:00",
+ "time": "2026-12-31T10:54:43.605024+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 712.2,
+ "l1_rows_per_min": 585.9,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -72,7 +72,7 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "ANT": [
-   "news news #69454",
+   "news news #69947",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "AORT": [
@@ -81,10 +81,6 @@
   "APO": [
    "news 13D stake #70298",
    "liquid news 13D stake"
-  ],
-  "APXC": [
-   "news mover 10% #69427",
-   "scanner TOP_PERC_GAIN #6"
   ],
   "ARVN": [
    "switcher tax_loss_rebound_long buy"
@@ -126,7 +122,7 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "DFLI": [
-   "news mover 25% #69418",
+   "news delayed-reaction #69533",
    "scanner HOT_BY_VOLUME #10"
   ],
   "DTST": [
@@ -134,7 +130,7 @@
    "scanner TOP_PERC_LOSE #23"
   ],
   "EFC": [
-   "news insider buy #69469",
+   "news news #70474",
    "switcher insider_buyback_book_long buy"
   ],
   "ERII": [
@@ -155,18 +151,22 @@
   ],
   "GUNN": [
    "news sec-6k #69845",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "HCAT": [
    "scanner TOP_PERC_LOSE #2"
   ],
   "IE": [
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "INTC": [
    "news legal #69599",
    "liquid news legal, scanner MOST_ACTIVE_USD"
+  ],
+  "IRLA": [
+   "switcher tax_loss_rebound_long buy",
+   "scanner TOP_PERC_GAIN #25"
   ],
   "IWM": [
    "core"
@@ -176,8 +176,8 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "JLHL": [
-   "news mover 50% #69417",
-   "scanner TOP_PERC_GAIN #8"
+   "news volatility pause #69529",
+   "scanner TOP_PERC_GAIN #6"
   ],
   "KYMR": [
    "news 13D stake #70268",
@@ -201,7 +201,7 @@
   ],
   "MWG": [
    "news mover 10% #69885",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #6"
   ],
   "NVDA": [
    "news legal #69701",
@@ -209,7 +209,7 @@
   ],
   "NWGL": [
    "news mover 10% #69770",
-   "scanner TOP_PERC_LOSE #10"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "OPFI": [
    "news 8-K 1.01 #70187",
@@ -302,7 +302,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 102,
+  "minutes": 113,
   "missing": 0,
   "gaps": []
  },
@@ -321,19 +321,13 @@
   ]
  },
  "rows": {
-  "l1": 83000,
-  "trades": 60918,
-  "quotes": 28423,
-  "depth": 79186,
-  "events": 300
+  "l1": 90332,
+  "trades": 64532,
+  "quotes": 29864,
+  "depth": 83396,
+  "events": 308
  },
  "errors": [
-  {
-   "t": 1798710324,
-   "code": 101,
-   "symbol": "TSM",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798710324,
    "code": 101,
@@ -384,6 +378,12 @@
   },
   {
    "t": 1798712145,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798713941,
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
