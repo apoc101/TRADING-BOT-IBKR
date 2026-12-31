@@ -2,9 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-30T06:18:17+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2026-12-30T06:18:19+00:00 <server> python[223346]: 2026-12-30 06:18:19,160 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-30T06:18:19+00:00 <server> python[223346]: 2026-12-30 06:18:19,161 INFO Disconnecting
 2026-12-30T06:18:19+00:00 <server> python[223346]: 2026-12-30 06:18:19,161 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
 2026-12-30T06:18:19+00:00 <server> python[223346]: 2026-12-30 06:18:19,161 ERROR Make sure API port on TWS/IBG is open
 2026-12-30T06:18:19+00:00 <server> python[223346]: 2026-12-30 06:18:19,161 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
@@ -82,3 +79,6 @@ ActiveState=activating
 2026-12-31T03:19:16+00:00 <server> python[280138]: 2026-12-31 03:19:16,919 INFO 2025-07-11|CVM: trades done (31075) quotes done (11061), 470 requests so far
 2026-12-31T03:22:41+00:00 <server> python[280138]: 2026-12-31 03:22:41,550 INFO 2025-07-11|MIST: trades done (10595) quotes done (5861), 487 requests so far
 2026-12-31T03:23:05+00:00 <server> python[280138]: 2026-12-31 03:23:05,420 INFO 2025-07-11|FTFT: trades empty (0) quotes empty (0), 489 requests so far
+2026-12-31T03:35:08+00:00 <server> python[280138]: 2026-12-31 03:35:08,356 INFO 2025-07-14|DARE: trades mismatch (None) quotes skipped (None), 549 requests so far
+2026-12-31T03:39:21+00:00 <server> python[280138]: 2026-12-31 03:39:21,338 INFO 2025-07-14|INKT: trades done (17722) quotes done (2244), 570 requests so far
+2026-12-31T03:39:45+00:00 <server> python[280138]: 2026-12-31 03:39:45,207 INFO 2025-07-15|BGMS: trades empty (0) quotes empty (0), 572 requests so far
