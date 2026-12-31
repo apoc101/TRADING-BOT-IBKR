@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T13:49:40.122702+00:00",
+ "time": "2026-12-31T14:00:12.938088+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -7,7 +7,7 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
-  "SLXN",
+  "JEM",
   "POAS",
   "INBS"
  ],
@@ -35,7 +35,7 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "SLXN": "catalyst",
+  "JEM": "catalyst",
   "POAS": "nonews",
   "INBS": "flex:halt"
  },
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1313.6,
+ "l1_rows_per_min": 1460.5,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -345,16 +345,28 @@
    "on": true,
    "slot": "flex:halt",
    "score": 6.98
+  },
+  {
+   "t": "2026-12-31T13:51:01+00:00",
+   "symbol": "SLXN",
+   "on": false
+  },
+  {
+   "t": "2026-12-31T13:51:01+00:00",
+   "symbol": "JEM",
+   "on": true,
+   "slot": "catalyst",
+   "score": 26.8
   }
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 288,
+  "minutes": 299,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "SLXN": [
+  "JEM": [
    "NASDAQ",
    "IEX"
   ],
@@ -368,19 +380,13 @@
   ]
  },
  "rows": {
-  "l1": 254729,
-  "trades": 201370,
-  "quotes": 97433,
-  "depth": 397083,
-  "events": 681
+  "l1": 270232,
+  "trades": 205146,
+  "quotes": 100839,
+  "depth": 408229,
+  "events": 688
  },
  "errors": [
-  {
-   "t": 1798718444,
-   "code": 101,
-   "symbol": "YDDL",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798719345,
    "code": 101,
@@ -434,6 +440,12 @@
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798725063,
+   "code": 2152,
+   "symbol": "JEM",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
