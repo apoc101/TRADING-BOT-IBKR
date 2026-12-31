@@ -1,15 +1,15 @@
 {
- "time": "2026-12-31T09:52:56.091447+00:00",
+ "time": "2026-12-31T10:02:59.200230+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 60,
+ "streaming": 55,
  "hot": [
-  "POAS",
+  "JEM",
   "VEEA",
-  "DFLI"
+  "POAS"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -19,14 +19,14 @@
   "MSTR",
   "ANT",
   "SPCX",
+  "TSM",
   "TSLA",
-  "AMD",
   "PANW",
+  "AMD",
   "INTC",
   "CRWD",
   "META",
   "AMZN",
-  "TSM",
   "ADC",
   "APO",
   "FISV",
@@ -35,9 +35,9 @@
  ],
  "liquid_universe": 841,
  "hot_slots": {
-  "POAS": "nonews",
+  "JEM": "flex:switcher",
   "VEEA": "catalyst",
-  "DFLI": "flex"
+  "POAS": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -45,13 +45,11 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "APXC",
-  "JEM",
-  "JLHL",
-  "TSM"
+  "GUNN",
+  "JLHL"
  ],
- "line_cap": 60,
- "l1_rows_per_min": 617.7,
+ "line_cap": 55,
+ "l1_rows_per_min": 873.0,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -85,6 +83,10 @@
    "news 13D stake #70298",
    "liquid news 13D stake"
   ],
+  "APXC": [
+   "news mover 10% #69427",
+   "scanner TOP_PERC_GAIN #8"
+  ],
   "ARVN": [
    "switcher tax_loss_rebound_long buy"
   ],
@@ -115,24 +117,6 @@
   "CDNL": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "CIM": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "CLB": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "CLPT": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "COLL": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "CPS": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "CRMD": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "CRWD": [
    "news insider sell #70590",
    "liquid news insider sell, scanner MOST_ACTIVE_USD"
@@ -143,7 +127,7 @@
   ],
   "DFLI": [
    "news mover 25% #69418",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner HOT_BY_VOLUME #9"
   ],
   "EFC": [
    "news insider buy #69469",
@@ -166,11 +150,11 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "HCAT": [
-   "scanner TOP_PERC_LOSE #2"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "IE": [
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "INTC": [
    "news legal #69599",
@@ -179,12 +163,13 @@
   "IWM": [
    "core"
   ],
+  "JEM": [
+   "switcher near close",
+   "scanner TOP_PERC_GAIN #1"
+  ],
   "KYMR": [
    "news 13D stake #70268",
    "liquid news 13D stake"
-  ],
-  "LIMN": [
-   "news 8-K 1.01 #70449"
   ],
   "META": [
    "news news #69731",
@@ -212,7 +197,7 @@
   ],
   "NWGL": [
    "news mover 10% #69770",
-   "scanner TOP_PERC_LOSE #14"
+   "scanner TOP_PERC_LOSE #12"
   ],
   "OPFI": [
    "news 8-K 1.01 #70187",
@@ -231,9 +216,6 @@
   "REAX": [
    "news news #69341",
    "switcher tax_loss_rebound_long buy"
-  ],
-  "SND": [
-   "scanner TOP_PERC_LOSE #7"
   ],
   "SPCX": [
    "news news #69733",
@@ -255,6 +237,10 @@
   ],
   "TSLA": [
    "news news #70002",
+   "liquid news news, scanner MOST_ACTIVE_USD"
+  ],
+  "TSM": [
+   "news news #70992",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "UZX": [
@@ -299,16 +285,28 @@
    "on": true,
    "slot": "flex",
    "score": 13.78
+  },
+  {
+   "t": "2026-12-31T10:00:38+00:00",
+   "symbol": "DFLI",
+   "on": false
+  },
+  {
+   "t": "2026-12-31T10:00:38+00:00",
+   "symbol": "JEM",
+   "on": true,
+   "slot": "flex:switcher",
+   "score": 41.71
   }
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 51,
+  "minutes": 61,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
-  "POAS": [
+  "JEM": [
    "NASDAQ",
    "IEX"
   ],
@@ -316,49 +314,19 @@
    "NASDAQ",
    "IEX"
   ],
-  "DFLI": [
+  "POAS": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 47386,
-  "trades": 41852,
-  "quotes": 20486,
-  "depth": 50974,
-  "events": 236
+  "l1": 54222,
+  "trades": 44782,
+  "quotes": 21248,
+  "depth": 56959,
+  "events": 271
  },
  "errors": [
-  {
-   "t": 1798707635,
-   "code": 2152,
-   "symbol": "IE",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
-  {
-   "t": 1798707645,
-   "code": 2152,
-   "symbol": "VEEA",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; CHX; NYSENAT; T24X; MEMX; EDGEA; EARLY; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market dat"
-  },
-  {
-   "t": 1798707645,
-   "code": 2152,
-   "symbol": "POAS",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NY"
-  },
-  {
-   "t": 1798708525,
-   "code": 101,
-   "symbol": "JEM",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798709424,
-   "code": 101,
-   "symbol": "JLHL",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798709447,
    "code": 2152,
@@ -388,6 +356,36 @@
    "code": 101,
    "symbol": "APXC",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798711224,
+   "code": 101,
+   "symbol": null,
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798711224,
+   "code": 300,
+   "symbol": null,
+   "msg": "Can't find EId with tickerId:167"
+  },
+  {
+   "t": 1798711225,
+   "code": 101,
+   "symbol": "JLHL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798711225,
+   "code": 101,
+   "symbol": "GUNN",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798711239,
+   "code": 2152,
+   "symbol": "JEM",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
