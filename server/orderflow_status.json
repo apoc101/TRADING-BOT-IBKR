@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T16:45:50.746360+00:00",
+ "time": "2026-12-31T16:56:23.664352+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -7,16 +7,16 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "WNW",
   "APVO",
-  "JLHL",
-  "JEM"
+  "JLHL"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
  "liquid": [
   "FCX",
-  "MU",
   "ANT",
+  "MU",
   "NVDA",
   "SPCX",
   "TSLA",
@@ -25,19 +25,19 @@
   "MSFT",
   "PANW",
   "PLTR",
-  "CRWD",
   "TSM",
+  "CRWD",
   "INTC",
-  "MDLN",
   "CRWV",
   "ADC",
-  "APO"
+  "APO",
+  "MDLN"
  ],
  "liquid_universe": 841,
  "hot_slots": {
+  "WNW": "flex:halt",
   "APVO": "fill",
-  "JLHL": "catalyst",
-  "JEM": "flex:switcher"
+  "JLHL": "catalyst"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 5156.8,
+ "l1_rows_per_min": 5202.0,
  "watching": {
   "AAPL": [
    "news insider sell #70565",
@@ -69,7 +69,7 @@
   "APVO": [
    "news mover 10% #72132",
    "crawler watchlist #34",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "BPAC": [
    "gap +18% pm $0.1m",
@@ -79,7 +79,7 @@
   "CIGL": [
    "news earnings #71006",
    "crawler watchlist #15",
-   "scanner TOP_PERC_GAIN #24"
+   "scanner TOP_PERC_GAIN #23"
   ],
   "CRWD": [
    "news insider sell #70590",
@@ -98,11 +98,11 @@
   "DLXY": [
    "gap +12% pm $0.3m",
    "news mover 10% #72142",
-   "crawler watchlist #40"
+   "crawler watchlist #41"
   ],
   "DPU": [
    "news mover 10% #72294",
-   "crawler watchlist #48",
+   "crawler watchlist #50",
    "scanner TOP_PERC_GAIN #9"
   ],
   "EFC": [
@@ -129,28 +129,28 @@
   "GUNN": [
    "gap +14% pm $0.1m",
    "news mover 10% #72102",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #14"
   ],
   "HAO": [
    "news mover 10% #72376",
    "crawler watchlist #4",
-   "scanner TOP_PERC_GAIN #19"
+   "scanner TOP_PERC_GAIN #16"
   ],
   "IE": [
    "gap +15% pm $1.3m",
    "news news #71915",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #20"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "INBS": [
    "news merger-acquisition #71864",
    "crawler watchlist #1",
-   "scanner HOT_BY_VOLUME #4"
+   "scanner HOT_BY_VOLUME #5"
   ],
   "INDO": [
    "gap +13% pm $0.2m",
    "news mover 10% #72104",
-   "crawler watchlist #39"
+   "crawler watchlist #40"
   ],
   "INTC": [
    "news legal #72221",
@@ -166,7 +166,7 @@
   "JEM": [
    "gap +45% pm $26.3m",
    "news mover 25% #72093",
-   "crawler watchlist #42",
+   "crawler watchlist #43",
    "switcher near close",
    "scanner TOP_PERC_GAIN #10"
   ],
@@ -174,17 +174,17 @@
    "gap +19% pm $8.7m",
    "news mover 25% #72098",
    "crawler watchlist #31",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "LICN": [
    "gap +15% pm $6.9m",
    "news mover 10% #72103",
    "crawler watchlist #29",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "MDLN": [
    "news legal #72133",
-   "liquid news legal, scanner TOP_PERC_LOSE"
+   "liquid news legal"
   ],
   "META": [
    "news insider sell #70578",
@@ -209,7 +209,7 @@
   "NCI": [
    "news sec-6k #70152",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #22"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "NVDA": [
    "news legal #70497",
@@ -234,7 +234,7 @@
   ],
   "POAS": [
    "gap +33% pm $6.8m",
-   "scanner TOP_PERC_GAIN #6"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "QQQ": [
    "core"
@@ -252,7 +252,8 @@
   ],
   "SQNS": [
    "gap +12% pm $0.2m",
-   "news mover 10% #72349"
+   "news mover 10% #72349",
+   "scanner TOP_PERC_GAIN #25"
   ],
   "STRL": [
    "news news #70556",
@@ -261,7 +262,7 @@
   "TGB": [
    "gap +18% pm $3.4m",
    "news mover 10% #72100",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "TONX": [
    "gap +33% pm $9.3m",
@@ -271,7 +272,7 @@
   "TREO": [
    "gap +16% pm $0.0m",
    "news mover 10% #72149",
-   "crawler watchlist #36"
+   "crawler watchlist #37"
   ],
   "TSLA": [
    "news news #70238",
@@ -283,7 +284,8 @@
   ],
   "VEEA": [
    "gap +29% pm $24.0m",
-   "news 8-K 1.01 #70436"
+   "news 8-K 1.01 #70436",
+   "scanner TOP_PERC_LOSE #16"
   ],
   "WHLR": [
    "gap +374% pm $0.0m",
@@ -472,15 +474,31 @@
    "on": true,
    "slot": "catalyst",
    "score": 26.6
+  },
+  {
+   "t": "2026-12-31T16:51:18+00:00",
+   "symbol": "JEM",
+   "on": false
+  },
+  {
+   "t": "2026-12-31T16:51:18+00:00",
+   "symbol": "WNW",
+   "on": true,
+   "slot": "flex:halt",
+   "score": 0.0
   }
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 464,
+  "minutes": 475,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
+  "WNW": [
+   "NASDAQ",
+   "IEX"
+  ],
   "APVO": [
    "NASDAQ",
    "IEX"
@@ -488,32 +506,16 @@
   "JLHL": [
    "NASDAQ",
    "IEX"
-  ],
-  "JEM": [
-   "NASDAQ",
-   "IEX"
   ]
  },
  "rows": {
-  "l1": 1219171,
-  "trades": 536430,
-  "quotes": 222676,
-  "depth": 1428879,
-  "events": 1327
+  "l1": 1269148,
+  "trades": 545623,
+  "quotes": 224626,
+  "depth": 1470578,
+  "events": 1338
  },
  "errors": [
-  {
-   "t": 1798731051,
-   "code": 101,
-   "symbol": "YDDL",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798731951,
-   "code": 101,
-   "symbol": "YDDL",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798731973,
    "code": 2152,
@@ -561,6 +563,18 @@
    "code": 2152,
    "symbol": "JLHL",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798735554,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798735879,
+   "code": 2152,
+   "symbol": "WNW",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
