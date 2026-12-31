@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T21:23:33.771616+00:00",
+ "time": "2026-12-31T21:33:42.508497+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -8,13 +8,14 @@
  "streaming": 55,
  "hot": [
   "WNW",
-  "COPR",
-  "CPOP"
+  "CPOP",
+  "COPR"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
  "liquid": [
   "FCX",
+  "INTC",
   "NVDA",
   "ANT",
   "TSLA",
@@ -23,12 +24,11 @@
   "SPCX",
   "AMZN",
   "MSFT",
-  "INTC",
+  "XOM",
   "PLTR",
   "TSM",
   "LLY",
   "CRWD",
-  "XOM",
   "APO",
   "BA",
   "BRO"
@@ -36,8 +36,8 @@
  "liquid_universe": 841,
  "hot_slots": {
   "WNW": "flex:halt",
-  "COPR": "nonews",
-  "CPOP": "catalyst"
+  "CPOP": "catalyst",
+  "COPR": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 1116.9,
+ "l1_rows_per_min": 1067.2,
  "watching": {
   "AAPL": [
    "news news #71285",
@@ -68,7 +68,6 @@
   ],
   "APVO": [
    "news mover 10% #72132",
-   "crawler watchlist #49",
    "scanner TOP_PERC_GAIN #5"
   ],
   "ATCX": [
@@ -146,8 +145,8 @@
    "news mover 10% #72104"
   ],
   "INTC": [
-   "news legal #72221",
-   "liquid news legal, scanner MOST_ACTIVE_USD"
+   "news 8-K 5.02 #72859",
+   "liquid news 8-K 5.02, scanner MOST_ACTIVE_USD"
   ],
   "IRLA": [
    "gap +13% pm $0.0m",
@@ -159,14 +158,13 @@
   "JEM": [
    "gap +45% pm $26.3m",
    "news mover 25% #72093",
-   "crawler watchlist #48",
    "switcher near close",
    "scanner TOP_PERC_GAIN #6"
   ],
   "JLHL": [
    "gap +19% pm $8.7m",
    "news mover 25% #72098",
-   "crawler watchlist #47"
+   "crawler watchlist #50"
   ],
   "LANV": [
    "news other halt #72539",
@@ -175,7 +173,7 @@
   "LICN": [
    "gap +15% pm $6.9m",
    "news mover 10% #72103",
-   "crawler watchlist #36"
+   "crawler watchlist #39"
   ],
   "LLY": [
    "news product-launch #71311",
@@ -207,7 +205,7 @@
   ],
   "PED": [
    "news mover 10% #72416",
-   "crawler watchlist #33",
+   "crawler watchlist #36",
    "scanner TOP_PERC_GAIN #23"
   ],
   "PLTR": [
@@ -227,7 +225,7 @@
   ],
   "SEAT": [
    "news mover 10% #72541",
-   "crawler watchlist #46",
+   "crawler watchlist #49",
    "scanner TOP_PERC_GAIN #17"
   ],
   "SIMA": [
@@ -506,7 +504,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 742,
+  "minutes": 752,
   "missing": 0,
   "gaps": []
  },
@@ -515,29 +513,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "COPR": [
+  "CPOP": [
    "NASDAQ",
    "IEX"
   ],
-  "CPOP": [
+  "COPR": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 2451278,
-  "trades": 864844,
-  "quotes": 328755,
-  "depth": 2680663,
-  "events": 1887
+  "l1": 2462926,
+  "trades": 882747,
+  "quotes": 333546,
+  "depth": 2698381,
+  "events": 1912
  },
  "errors": [
-  {
-   "t": 1798742790,
-   "code": 2152,
-   "symbol": "COPR",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798743658,
    "code": 101,
@@ -588,6 +580,12 @@
   },
   {
    "t": 1798751761,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798752661,
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
