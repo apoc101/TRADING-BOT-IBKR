@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T10:13:31.729431+00:00",
+ "time": "2026-12-31T10:23:35.550264+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -24,8 +24,8 @@
   "PANW",
   "AMD",
   "INTC",
-  "CRWD",
   "META",
+  "CRWD",
   "AMZN",
   "ADC",
   "APO",
@@ -45,11 +45,10 @@
  "depth_direct": [],
  "depth_slots": 3,
  "line_refused": [
-  "GUNN",
-  "JLHL"
+  "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 655.5,
+ "l1_rows_per_min": 616.8,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -85,7 +84,7 @@
   ],
   "APXC": [
    "news mover 10% #69427",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #7"
   ],
   "ARVN": [
    "switcher tax_loss_rebound_long buy"
@@ -111,23 +110,28 @@
   "BGSI": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "CCB": [
-   "switcher tax_loss_rebound_long buy"
+  "BPAC": [
+   "news merger-acquisition #70932",
+   "crawler watchlist #1"
   ],
-  "CDNL": [
-   "switcher tax_loss_rebound_long buy"
+  "CIGL": [
+   "news earnings #71006",
+   "crawler watchlist #2"
   ],
   "CRWD": [
    "news insider sell #70590",
    "liquid news insider sell, scanner MOST_ACTIVE_USD"
   ],
   "DFH": [
-   "news news #69336",
    "switcher tax_loss_rebound_long buy"
   ],
   "DFLI": [
    "news mover 25% #69418",
-   "scanner HOT_BY_VOLUME #9"
+   "scanner HOT_BY_VOLUME #10"
+  ],
+  "DTST": [
+   "news 8-K 5.02 #70290",
+   "scanner TOP_PERC_LOSE #23"
   ],
   "EFC": [
    "news insider buy #69469",
@@ -149,12 +153,16 @@
    "news legal #70181",
    "switcher tax_loss_rebound_long buy"
   ],
+  "GUNN": [
+   "news sec-6k #69845",
+   "scanner TOP_PERC_GAIN #17"
+  ],
   "HCAT": [
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #2"
   ],
   "IE": [
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "INTC": [
    "news legal #69599",
@@ -166,6 +174,10 @@
   "JEM": [
    "switcher near close",
    "scanner TOP_PERC_GAIN #1"
+  ],
+  "JLHL": [
+   "news mover 50% #69417",
+   "scanner TOP_PERC_GAIN #6"
   ],
   "KYMR": [
    "news 13D stake #70268",
@@ -189,7 +201,7 @@
   ],
   "MWG": [
    "news mover 10% #69885",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "NVDA": [
    "news legal #69701",
@@ -213,10 +225,6 @@
   "QQQ": [
    "core"
   ],
-  "REAX": [
-   "news news #69341",
-   "switcher tax_loss_rebound_long buy"
-  ],
   "SPCX": [
    "news news #69733",
    "liquid news news, scanner MOST_ACTIVE_USD"
@@ -227,13 +235,6 @@
   "STRL": [
    "news insider buy #69959",
    "switcher insider_buyback_book_long buy"
-  ],
-  "SVRA": [
-   "news fda #70360"
-  ],
-  "TLK": [
-   "news sec-6k #69280",
-   "switcher tax_loss_rebound_long buy"
   ],
   "TSLA": [
    "news news #70002",
@@ -301,7 +302,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 72,
+  "minutes": 82,
   "missing": 0,
   "gaps": []
  },
@@ -320,19 +321,13 @@
   ]
  },
  "rows": {
-  "l1": 62254,
-  "trades": 48439,
-  "quotes": 23030,
-  "depth": 64856,
-  "events": 275
+  "l1": 69493,
+  "trades": 53819,
+  "quotes": 25579,
+  "depth": 72299,
+  "events": 296
  },
  "errors": [
-  {
-   "t": 1798709447,
-   "code": 2152,
-   "symbol": "DFLI",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: MEMX; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; PEARL; AMEX; TXSE; CHX; NY"
-  },
   {
    "t": 1798710324,
    "code": 101,
@@ -386,6 +381,12 @@
    "code": 2152,
    "symbol": "JEM",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; IBEOS; NYSENAT; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
+  },
+  {
+   "t": 1798712145,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
