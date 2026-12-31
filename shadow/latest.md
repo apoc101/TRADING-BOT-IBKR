@@ -1,4 +1,4 @@
-# Shadow strategies (2026-12-30)
+# Shadow strategies (2026-12-31)
 
 Records only. Shadow strategies never trade; promotion to paper needs a PR and James's OK.
 

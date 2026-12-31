@@ -1,5 +1,5 @@
 {
- "signal_date": "2026-12-30",
+ "signal_date": "2026-12-31",
  "research_as_of": "2026-12-30",
  "conditions": {
   "vix": "<20",
@@ -7,42 +7,89 @@
   "movers": "cold"
  },
  "cell": "<20|down|cold",
- "stale_conditions": false,
+ "stale_conditions": true,
  "max_new": 3,
  "picks": [
   {
-   "strategy": "new_low_capitulation_long",
-   "tier": "small",
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
    "side": "buy",
-   "symbol": "SES",
+   "symbol": "DAN",
    "settings": {
-    "d": 0.05,
-    "vr": 2,
-    "hold": 20,
+    "shrink": 0.03,
+    "k": 10,
+    "hold": 40,
     "stop": null
    },
-   "close": 6.4,
-   "dollar_vol_m": 6.66,
+   "close": 21.68,
+   "dollar_vol_m": 33.57,
    "easy_to_borrow": null,
-   "expected_net_pct": 4.54,
+   "expected_net_pct": 3.92,
+   "sizing": {
+    "conf_past_trades": 20,
+    "conf_spread_pct": 18.1,
+    "conf_lower_bound_pct": 1.36,
+    "stake_gain_pct": 9.81,
+    "stake_floor_pct": 9.81,
+    "conf_source": "research"
+   },
    "borrow_flat_per_year": 0.0,
    "source": "bot",
-   "rank": 1,
-   "conf_past_trades": 29,
-   "conf_spread_pct": 20.79,
-   "conf_lower_bound_pct": 1.83,
-   "stake_gain_pct": 10.0,
-   "stake_floor_pct": 10.0,
-   "conf_source": "research",
-   "stake_gain_gbp": 200.68,
-   "stake_floor_gbp": 200.68,
-   "stake_flat_gbp": 100.34,
-   "account": false,
-   "stake_gbp": null,
-   "account_why": "all 5 slots are full",
-   "account10": false,
-   "stake10_gbp": null,
-   "account10_why": "already holds this stock"
+   "rank": 1
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "FLR",
+   "settings": {
+    "shrink": 0.03,
+    "k": 10,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 50.35,
+   "dollar_vol_m": 72.13,
+   "easy_to_borrow": null,
+   "expected_net_pct": 3.92,
+   "sizing": {
+    "conf_past_trades": 20,
+    "conf_spread_pct": 18.1,
+    "conf_lower_bound_pct": 1.36,
+    "stake_gain_pct": 9.81,
+    "stake_floor_pct": 9.81,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot",
+   "rank": 2
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "PAYC",
+   "settings": {
+    "shrink": 0.03,
+    "k": 10,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 251.19,
+   "dollar_vol_m": 194.77,
+   "easy_to_borrow": null,
+   "expected_net_pct": 3.92,
+   "sizing": {
+    "conf_past_trades": 20,
+    "conf_spread_pct": 18.1,
+    "conf_lower_bound_pct": 1.36,
+    "stake_gain_pct": 9.81,
+    "stake_floor_pct": 9.81,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot",
+   "rank": 3
   }
  ],
  "skipped": [],
@@ -71,9 +118,8 @@
     "stake_floor_pct": 5.0,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "squeeze_short_live_rule",
@@ -124,9 +170,8 @@
     "stake_floor_pct": 5.0,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "crash_odds_short",
@@ -161,9 +206,7 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "SES"
-   ],
+   "candidates": [],
    "idea": "Buy the next open after a stock closes at a 1-year low on a 5-10%+ drop with 2-4x volume (capitulation; James's list #76, B012). Long-only.",
    "on": true,
    "expected_net_pct": 4.54,
@@ -182,14 +225,8 @@
     "stake_floor_pct": 10.0,
     "conf_source": "research"
    },
-   "near": [
-    "DSGN",
-    "KARD"
-   ],
-   "near_wide": false,
-   "research_signals": [
-    "SES"
-   ]
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "buyback_shrink_long",
@@ -197,7 +234,12 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "DAN",
+    "FLR",
+    "PAYC",
+    "ZD"
+   ],
    "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
    "on": true,
    "expected_net_pct": 3.92,
@@ -216,9 +258,8 @@
     "stake_floor_pct": 9.81,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "first_new_high_long",
@@ -245,9 +286,8 @@
     "stake_floor_pct": 5.0,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "gap_hold_long",
@@ -255,7 +295,9 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "TGB"
+   ],
    "idea": "Buy a big gap up that closes strong on 3x volume (news drift after a defended gap).",
    "on": true,
    "expected_net_pct": 2.83,
@@ -273,9 +315,8 @@
     "stake_floor_pct": 5.0,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "new_low_capitulation_long",
@@ -302,9 +343,8 @@
     "stake_floor_pct": 6.99,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "deadcat_short",
@@ -331,9 +371,8 @@
     "stake_floor_pct": 5.0,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "ext_volume_gap_fade_short",
@@ -371,7 +410,24 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "CARS",
+    "CLYM",
+    "CPK",
+    "DIN",
+    "MD",
+    "NOMD",
+    "NVRI",
+    "OBE",
+    "PRKS",
+    "SLGL",
+    "TRS",
+    "TRST",
+    "WRLD",
+    "YELP",
+    "ZUMZ",
+    "ZYME"
+   ],
    "idea": "Each month buy the stocks whose share count (SEC filings, split-adjusted) fell most over the past year, by 3-5%+ (net buybacks: firms buy back cheap stock). Long-only.",
    "on": true,
    "expected_net_pct": 1.02,
@@ -390,9 +446,8 @@
     "stake_floor_pct": 2.54,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "ext_volume_gap_fade_short",
@@ -449,9 +504,8 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "insider_buyback_book_long",
@@ -460,50 +514,14 @@
    "wired": "bot",
    "why": "buyback part (share count down 3%+ a year) waits for live share counts; the two insider-buy parts run",
    "candidates": [
-    "EFC",
-    "STRL"
+    "CRK"
    ],
    "idea": "One long-only book of 'insiders and the company are buying': insider open-market buys and insider buys after a 20-day fall ($1bn+ companies), plus share count down 3%+ in a year (buybacks, $3-20m/day stocks). Counted as one idea; each part uses the settings its own walk-forward chose for that year. Long-only.",
    "bot_near": [
     {
-     "symbol": "BORR",
-     "value10_usd": 21114250,
-     "cap_usd": 1431623806,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
-    },
-    {
-     "symbol": "COE",
-     "value10_usd": 129794,
-     "cap_usd": 7082482183,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "GAIA",
-     "value10_usd": 400627,
-     "cap_usd": 35596110,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "LEE",
-     "value10_usd": 389043,
-     "cap_usd": 152260120,
-     "cap_source": "crawler",
-     "why": "not in the bot's price panel (under $1m a day traded)"
-    },
-    {
-     "symbol": "PRTA",
-     "value10_usd": 1398525,
-     "cap_usd": 385636980,
-     "cap_source": "sec shares",
-     "why": "outside the main size tier"
-    },
-    {
-     "symbol": "YSG",
-     "value10_usd": 848746,
-     "cap_usd": 9311090773,
+     "symbol": "PYXS",
+     "value10_usd": 763748,
+     "cap_usd": 255960810,
      "cap_source": "crawler",
      "why": "not in the bot's price panel (under $1m a day traded)"
     }
@@ -550,9 +568,8 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "lottery_short",
@@ -560,7 +577,18 @@
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "ALKS",
+    "ARQQ",
+    "AVAV",
+    "CHWY",
+    "FEIM",
+    "MBX",
+    "MOD",
+    "NTSK",
+    "QNT",
+    "WOLF"
+   ],
    "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.",
    "on": false,
    "expected_net_pct": -2.1,
@@ -578,9 +606,8 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "lottery_short",
@@ -588,7 +615,18 @@
    "side": "short",
    "wired": "bot",
    "why": null,
-   "candidates": [],
+   "candidates": [
+    "BLSM",
+    "BNAI",
+    "BYND",
+    "CARS",
+    "IAM",
+    "JEM",
+    "MEI",
+    "NUS",
+    "TRLN",
+    "XIFR"
+   ],
    "idea": "Each month short the stocks with the biggest one-day jump in the past month (MAX effect: lottery-like stocks are overpriced). Needs a margin account.",
    "on": false,
    "expected_net_pct": -4.27,
@@ -606,9 +644,8 @@
     "stake_floor_pct": 2.5,
     "conf_source": "research"
    },
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "crash_odds_short",
@@ -648,9 +685,8 @@
     "stop": null
    },
    "sizing": null,
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "extension_short",
@@ -670,9 +706,8 @@
     "stop": null
    },
    "sizing": null,
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "gap_hold_long",
@@ -691,9 +726,8 @@
     "stop": 0.1
    },
    "sizing": null,
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "tax_loss_rebound_long",
@@ -712,9 +746,8 @@
     "hold": 10
    },
    "sizing": null,
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   },
   {
    "strategy": "tax_loss_rebound_long",
@@ -722,93 +755,7 @@
    "side": "long",
    "wired": "bot",
    "why": null,
-   "candidates": [
-    "ALIT",
-    "ALKT",
-    "AMSF",
-    "AORT",
-    "ARVN",
-    "AVBP",
-    "AVRX",
-    "AVTX",
-    "BBAR",
-    "BCAX",
-    "BETR",
-    "BGSI",
-    "CCB",
-    "CDNL",
-    "CIM",
-    "CLB",
-    "CLPT",
-    "COLL",
-    "CPS",
-    "CRMD",
-    "CTGO",
-    "DBVT",
-    "DFH",
-    "DQ",
-    "DRUG",
-    "EBS",
-    "ERII",
-    "FUBO",
-    "FVRR",
-    "GOOS",
-    "GRRR",
-    "GSHD",
-    "HNRG",
-    "HOV",
-    "IDR",
-    "IE",
-    "IMTX",
-    "IRLA",
-    "JKS",
-    "KRUS",
-    "KYTX",
-    "LOVE",
-    "LYEL",
-    "MEC",
-    "METC",
-    "MNRO",
-    "MNSO",
-    "MNTN",
-    "MUX",
-    "NAVI",
-    "NN",
-    "NNE",
-    "NPCE",
-    "NRDS",
-    "NUS",
-    "NXRT",
-    "OCUL",
-    "ODD",
-    "OFIX",
-    "OLMA",
-    "OPFI",
-    "OXLC",
-    "PAR",
-    "PHAT",
-    "PWP",
-    "REAX",
-    "RGNX",
-    "RMIX",
-    "ROCK",
-    "ROOT",
-    "SECZ",
-    "SES",
-    "SRAD",
-    "SUPV",
-    "SVC",
-    "TLK",
-    "TRLN",
-    "TTAM",
-    "TTI",
-    "VITL",
-    "VNDA",
-    "WINA",
-    "WYFI",
-    "YELP",
-    "ZUMZ"
-   ],
+   "candidates": [],
    "idea": "Buy the year's big losers in the last days of December, when tax-loss selling ends; hold into January (B003). Long-only.",
    "on": false,
    "expected_net_pct": null,
@@ -819,95 +766,760 @@
     "hold": 10
    },
    "sizing": null,
-   "near": [],
-   "near_wide": false,
-   "research_signals": []
+   "near": null,
+   "near_wide": false
   }
  ],
- "agreement": {
-  "parts_checked": 18,
-  "same": 17
- },
+ "agreement": null,
+ "spare": [
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "side": "buy",
+   "symbol": "ZD",
+   "settings": {
+    "shrink": 0.03,
+    "k": 10,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 47.71,
+   "dollar_vol_m": 20.88,
+   "easy_to_borrow": null,
+   "expected_net_pct": 3.92,
+   "sizing": {
+    "conf_past_trades": 20,
+    "conf_spread_pct": 18.1,
+    "conf_lower_bound_pct": 1.36,
+    "stake_gain_pct": 9.81,
+    "stake_floor_pct": 9.81,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "gap_hold_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "TGB",
+   "settings": {
+    "g": 0.1,
+    "hold": 20,
+    "stop": null
+   },
+   "close": 7.19,
+   "dollar_vol_m": 18.72,
+   "easy_to_borrow": null,
+   "expected_net_pct": 2.83,
+   "sizing": {
+    "conf_past_trades": 7,
+    "conf_spread_pct": 18.92,
+    "conf_lower_bound_pct": -0.28,
+    "stake_gain_pct": 7.07,
+    "stake_floor_pct": 5.0,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CARS",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 16.98,
+   "dollar_vol_m": 10.43,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CLYM",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 10.58,
+   "dollar_vol_m": 8.79,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "CPK",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 129.47,
+   "dollar_vol_m": 19.54,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "DIN",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 36.79,
+   "dollar_vol_m": 7.25,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "MD",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 27.51,
+   "dollar_vol_m": 18.09,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NOMD",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 12.0,
+   "dollar_vol_m": 8.08,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "NVRI",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 24.56,
+   "dollar_vol_m": 5.49,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "OBE",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 8.51,
+   "dollar_vol_m": 3.94,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "PRKS",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 30.74,
+   "dollar_vol_m": 17.97,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "SLGL",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 267.96,
+   "dollar_vol_m": 16.01,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "TRS",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 37.76,
+   "dollar_vol_m": 18.3,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "TRST",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 46.87,
+   "dollar_vol_m": 6.71,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "WRLD",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 114.77,
+   "dollar_vol_m": 7.65,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "YELP",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 17.57,
+   "dollar_vol_m": 16.11,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ZUMZ",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 10.73,
+   "dollar_vol_m": 3.31,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  },
+  {
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "side": "buy",
+   "symbol": "ZYME",
+   "settings": {
+    "shrink": 0.03,
+    "k": 30,
+    "hold": 40,
+    "stop": null
+   },
+   "close": 24.23,
+   "dollar_vol_m": 18.6,
+   "easy_to_borrow": null,
+   "expected_net_pct": 1.02,
+   "sizing": {
+    "conf_past_trades": 42,
+    "conf_spread_pct": 19.47,
+    "conf_lower_bound_pct": -1.28,
+    "stake_gain_pct": 2.54,
+    "stake_floor_pct": 2.54,
+    "conf_source": "research"
+   },
+   "borrow_flat_per_year": 0.0,
+   "source": "bot"
+  }
+ ],
  "opportunities": [
   {
-   "symbol": "SES",
+   "symbol": "DAN",
    "side": "buy",
-   "strategy": "new_low_capitulation_long",
-   "tier": "small",
-   "expected_net_pct": 4.54,
-   "close": 6.4,
-   "conf_lower_bound_pct": 1.83,
-   "stake_gain_pct": 10.0,
-   "stake_floor_pct": 10.0,
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "expected_net_pct": 3.92,
+   "close": 21.68,
+   "conf_lower_bound_pct": 1.36,
+   "stake_gain_pct": 9.81,
+   "stake_floor_pct": 9.81,
    "stage": "pick",
    "rank": 1
   },
   {
-   "symbol": "DSGN",
+   "symbol": "FLR",
    "side": "buy",
-   "strategy": "new_low_capitulation_long",
-   "tier": "small",
-   "expected_net_pct": 4.54,
-   "close": null,
-   "stage": "near",
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "expected_net_pct": 3.92,
+   "close": 50.35,
+   "conf_lower_bound_pct": 1.36,
+   "stake_gain_pct": 9.81,
+   "stake_floor_pct": 9.81,
+   "stage": "pick",
+   "rank": 2
+  },
+  {
+   "symbol": "PAYC",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "expected_net_pct": 3.92,
+   "close": 251.19,
+   "conf_lower_bound_pct": 1.36,
+   "stake_gain_pct": 9.81,
+   "stake_floor_pct": 9.81,
+   "stage": "pick",
+   "rank": 3
+  },
+  {
+   "symbol": "ZD",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "main",
+   "expected_net_pct": 3.92,
+   "close": 47.71,
+   "conf_lower_bound_pct": 1.36,
+   "stake_gain_pct": 9.81,
+   "stake_floor_pct": 9.81,
+   "stage": "signal",
    "rank": null
   },
   {
-   "symbol": "KARD",
+   "symbol": "TGB",
    "side": "buy",
-   "strategy": "new_low_capitulation_long",
+   "strategy": "gap_hold_long",
    "tier": "small",
-   "expected_net_pct": 4.54,
-   "close": null,
-   "stage": "near",
+   "expected_net_pct": 2.83,
+   "close": 7.19,
+   "conf_lower_bound_pct": -0.28,
+   "stake_gain_pct": 7.07,
+   "stake_floor_pct": 5.0,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "CARS",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 16.98,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "CLYM",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 10.58,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "CPK",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 129.47,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "DIN",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 36.79,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "MD",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 27.51,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "NOMD",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 12.0,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "NVRI",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 24.56,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "OBE",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 8.51,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "PRKS",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 30.74,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "SLGL",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 267.96,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "TRS",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 37.76,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "TRST",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 46.87,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "WRLD",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 114.77,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "YELP",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 17.57,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "ZUMZ",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 10.73,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
+   "rank": null
+  },
+  {
+   "symbol": "ZYME",
+   "side": "buy",
+   "strategy": "buyback_shrink_long",
+   "tier": "small",
+   "expected_net_pct": 1.02,
+   "close": 24.23,
+   "conf_lower_bound_pct": -1.28,
+   "stake_gain_pct": 2.54,
+   "stake_floor_pct": 2.54,
+   "stage": "signal",
    "rank": null
   }
  ],
  "near_rule": "near = would have signalled at the as_of close if any one numeric threshold were 25% looser (whole numbers +/-1), ignoring any loosening that flags 50+ stocks; minus real signals and stocks already held; a watch list, not a tested rule",
- "benchmark": {
-  "waiting": null,
-  "account": {
-   "value_gbp": 1957.71,
-   "paid_in_gbp": 2000,
-   "start_value_gbp": 2000,
-   "since_start_gbp": -42.29,
-   "open": 0,
-   "max_open": 5,
-   "stake_pct": 5,
-   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
-   "carried_in": 0,
-   "closed": 1,
-   "closed_new": 1,
-   "passed_over": []
-  },
-  "signals": 1,
-  "open": []
- },
- "finalized": true,
- "finalized_at": "2026-12-31 09:02",
- "entry_date": "2026-12-31",
+ "finalized": false,
+ "borrow_as_of": "2026-12-31",
+ "borrow_live_as_of": null,
  "book": [
-  {
-   "symbol": "DD",
-   "side": "buy",
-   "part": "first_new_high_long",
-   "tier": "main",
-   "source": "start",
-   "expected_net_pct": 3.83,
-   "hold": 40,
-   "stop_pct": 10.0,
-   "account": false,
-   "stake_gbp": null,
-   "start_open_pct": null,
-   "account10": false,
-   "stake10_gbp": null,
-   "entry_date": "2026-11-04",
-   "entry": 154.65,
-   "last": 151.81,
-   "open_pct": -1.84,
-   "sessions_held": 39,
-   "sessions_left": 1
-  },
   {
    "symbol": "DEO",
    "side": "buy",
@@ -924,10 +1536,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-11-06",
    "entry": 98.19,
-   "last": 96.33,
-   "open_pct": -1.89,
-   "sessions_held": 37,
-   "sessions_left": 3
+   "last": 95.67,
+   "open_pct": -2.57,
+   "sessions_held": 38,
+   "sessions_left": 2
   },
   {
    "symbol": "SMX",
@@ -945,10 +1557,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-29",
    "entry": 8.28,
-   "last": 11.48,
-   "open_pct": -38.65,
-   "sessions_held": 2,
-   "sessions_left": 3
+   "last": 11.87,
+   "open_pct": -43.36,
+   "sessions_held": 3,
+   "sessions_left": 2
   },
   {
    "symbol": "FFAI",
@@ -966,10 +1578,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-30",
    "entry": 3.27,
-   "last": 2.38,
-   "open_pct": 27.22,
-   "sessions_held": 1,
-   "sessions_left": 4
+   "last": 2.12,
+   "open_pct": 35.17,
+   "sessions_held": 2,
+   "sessions_left": 3
   },
   {
    "symbol": "JEM",
@@ -987,10 +1599,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-30",
    "entry": 5.66,
-   "last": 3.36,
-   "open_pct": 40.64,
-   "sessions_held": 1,
-   "sessions_left": 4
+   "last": 5.83,
+   "open_pct": -3.0,
+   "sessions_held": 2,
+   "sessions_left": 3
   },
   {
    "symbol": "SES",
@@ -1010,8 +1622,9 @@
    "entry": 7.69,
    "last": 6.4,
    "open_pct": 16.78,
-   "sessions_held": 1,
-   "sessions_left": 4
+   "sessions_held": 2,
+   "sessions_left": 3,
+   "flag": "held long and short at once by two different strategies"
   },
   {
    "symbol": "AUGO",
@@ -1029,11 +1642,11 @@
    "stake10_gbp": 50.0,
    "entry_date": "2026-12-09",
    "entry": 70.75,
-   "last": 63.11,
-   "open_pct": -10.8,
-   "sessions_held": 15,
-   "sessions_left": 5,
-   "acct_pct": -10.8
+   "last": 64.24,
+   "open_pct": -9.2,
+   "sessions_held": 16,
+   "sessions_left": 4,
+   "acct_pct": -9.2
   },
   {
    "symbol": "BHVN",
@@ -1053,8 +1666,8 @@
    "entry": 14.96,
    "last": 11.89,
    "open_pct": -20.52,
-   "sessions_held": 15,
-   "sessions_left": 5,
+   "sessions_held": 16,
+   "sessions_left": 4,
    "acct_pct": -20.52
   },
   {
@@ -1073,10 +1686,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-24",
    "entry": 81.85,
-   "last": 75.07,
-   "open_pct": -8.28,
-   "sessions_held": 4,
-   "sessions_left": 6
+   "last": 76.28,
+   "open_pct": -6.81,
+   "sessions_held": 5,
+   "sessions_left": 5
   },
   {
    "symbol": "ADBE",
@@ -1094,10 +1707,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-24",
    "entry": 206.96,
-   "last": 201.79,
-   "open_pct": -2.5,
-   "sessions_held": 4,
-   "sessions_left": 6
+   "last": 202.2,
+   "open_pct": -2.3,
+   "sessions_held": 5,
+   "sessions_left": 5
   },
   {
    "symbol": "ALB",
@@ -1115,10 +1728,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-24",
    "entry": 81.34,
-   "last": 79.56,
-   "open_pct": -2.19,
-   "sessions_held": 4,
-   "sessions_left": 6
+   "last": 81.12,
+   "open_pct": -0.27,
+   "sessions_held": 5,
+   "sessions_left": 5
   },
   {
    "symbol": "MAMA",
@@ -1136,11 +1749,11 @@
    "stake10_gbp": 62.42,
    "entry_date": "2026-12-10",
    "entry": 9.145,
-   "last": 9.99,
-   "open_pct": 9.24,
-   "sessions_held": 14,
-   "sessions_left": 6,
-   "acct_pct": 9.24
+   "last": 10.08,
+   "open_pct": 10.22,
+   "sessions_held": 15,
+   "sessions_left": 5,
+   "acct_pct": 10.22
   },
   {
    "symbol": "ASIX",
@@ -1158,10 +1771,10 @@
    "stake10_gbp": 171.58,
    "entry_date": "2026-12-11",
    "entry": 12.9,
-   "last": 13.45,
-   "open_pct": 4.26,
-   "sessions_held": 13,
-   "sessions_left": 7
+   "last": 13.58,
+   "open_pct": 5.27,
+   "sessions_held": 14,
+   "sessions_left": 6
   },
   {
    "symbol": "DAKT",
@@ -1179,10 +1792,10 @@
    "stake10_gbp": 171.58,
    "entry_date": "2026-12-11",
    "entry": 14.59,
-   "last": 14.0,
-   "open_pct": -4.04,
-   "sessions_held": 13,
-   "sessions_left": 7
+   "last": 13.63,
+   "open_pct": -6.58,
+   "sessions_held": 14,
+   "sessions_left": 6
   },
   {
    "symbol": "MATW",
@@ -1200,10 +1813,10 @@
    "stake10_gbp": 188.75,
    "entry_date": "2026-12-11",
    "entry": 20.62,
-   "last": 18.54,
-   "open_pct": -10.09,
-   "sessions_held": 13,
-   "sessions_left": 7
+   "last": 18.41,
+   "open_pct": -10.72,
+   "sessions_held": 14,
+   "sessions_left": 6
   },
   {
    "symbol": "SF",
@@ -1221,10 +1834,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-14",
    "entry": 63.38,
-   "last": 63.33,
-   "open_pct": -0.08,
-   "sessions_held": 12,
-   "sessions_left": 8
+   "last": 62.54,
+   "open_pct": -1.33,
+   "sessions_held": 13,
+   "sessions_left": 7
   },
   {
    "symbol": "WOR",
@@ -1242,11 +1855,11 @@
    "stake10_gbp": 171.63,
    "entry_date": "2026-12-17",
    "entry": 64.9,
-   "last": 64.78,
-   "open_pct": -0.18,
-   "sessions_held": 9,
-   "sessions_left": 11,
-   "acct_pct": -0.18
+   "last": 63.67,
+   "open_pct": -1.9,
+   "sessions_held": 10,
+   "sessions_left": 10,
+   "acct_pct": -1.9
   },
   {
    "symbol": "MLKN",
@@ -1264,10 +1877,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-18",
    "entry": 12.98,
-   "last": 13.35,
-   "open_pct": 2.85,
-   "sessions_held": 8,
-   "sessions_left": 12
+   "last": 13.14,
+   "open_pct": 1.23,
+   "sessions_held": 9,
+   "sessions_left": 11
   },
   {
    "symbol": "PWP",
@@ -1285,10 +1898,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-18",
    "entry": 8.8,
-   "last": 7.7,
-   "open_pct": -12.5,
-   "sessions_held": 8,
-   "sessions_left": 12
+   "last": 7.6,
+   "open_pct": -13.64,
+   "sessions_held": 9,
+   "sessions_left": 11
   },
   {
    "symbol": "MLYS",
@@ -1306,10 +1919,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-21",
    "entry": 14.35,
-   "last": 12.63,
-   "open_pct": -11.99,
-   "sessions_held": 7,
-   "sessions_left": 13
+   "last": 12.485,
+   "open_pct": -13.0,
+   "sessions_held": 8,
+   "sessions_left": 12
   },
   {
    "symbol": "NOV",
@@ -1327,11 +1940,11 @@
    "stake10_gbp": 195.87,
    "entry_date": "2026-12-22",
    "entry": 17.84,
-   "last": 17.72,
-   "open_pct": -0.67,
-   "sessions_held": 6,
-   "sessions_left": 14,
-   "acct_pct": -0.67
+   "last": 17.61,
+   "open_pct": -1.29,
+   "sessions_held": 7,
+   "sessions_left": 13,
+   "acct_pct": -1.29
   },
   {
    "symbol": "CGEM",
@@ -1349,10 +1962,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-23",
    "entry": 7.55,
-   "last": 7.19,
-   "open_pct": -4.77,
-   "sessions_held": 5,
-   "sessions_left": 15
+   "last": 7.06,
+   "open_pct": -6.49,
+   "sessions_held": 6,
+   "sessions_left": 14
   },
   {
    "symbol": "SNY",
@@ -1370,10 +1983,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-11-25",
    "entry": 53.635,
-   "last": 53.15,
-   "open_pct": -0.9,
-   "sessions_held": 24,
-   "sessions_left": 16
+   "last": 53.22,
+   "open_pct": -0.77,
+   "sessions_held": 25,
+   "sessions_left": 15
   },
   {
    "symbol": "CARS",
@@ -1391,10 +2004,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-01",
    "entry": 12.78,
-   "last": 17.01,
-   "open_pct": 33.1,
-   "sessions_held": 21,
-   "sessions_left": 19
+   "last": 16.98,
+   "open_pct": 32.86,
+   "sessions_held": 22,
+   "sessions_left": 18
   },
   {
    "symbol": "YEXT",
@@ -1412,31 +2025,32 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-01",
    "entry": 7.64,
-   "last": 7.01,
-   "open_pct": -8.25,
-   "sessions_held": 21,
-   "sessions_left": 19
+   "last": 7.07,
+   "open_pct": -7.46,
+   "sessions_held": 22,
+   "sessions_left": 18
   },
   {
-   "symbol": "JJSF",
+   "symbol": "SES",
    "side": "buy",
-   "part": "first_new_high_long",
+   "part": "new_low_capitulation_long",
    "tier": "small",
-   "source": "start",
-   "expected_net_pct": 6.51,
-   "hold": 60,
-   "stop_pct": 10.0,
+   "source": "bot",
+   "expected_net_pct": 4.54,
+   "hold": 20,
+   "stop_pct": null,
    "account": false,
    "stake_gbp": null,
    "start_open_pct": null,
    "account10": false,
    "stake10_gbp": null,
-   "entry_date": "2026-11-19",
-   "entry": 98.34,
-   "last": 89.01,
-   "open_pct": -9.49,
-   "sessions_held": 28,
-   "sessions_left": 32
+   "entry_date": "2026-12-31",
+   "entry": 6.09,
+   "last": 6.4,
+   "open_pct": 5.09,
+   "sessions_held": 1,
+   "sessions_left": 19,
+   "flag": "held long and short at once by two different strategies"
   },
   {
    "symbol": "BEP",
@@ -1454,10 +2068,10 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-21",
    "entry": 36.4,
-   "last": 37.0,
-   "open_pct": 1.65,
-   "sessions_held": 7,
-   "sessions_left": 33
+   "last": 36.9,
+   "open_pct": 1.37,
+   "sessions_held": 8,
+   "sessions_left": 32
   },
   {
    "symbol": "CSCO",
@@ -1475,32 +2089,33 @@
    "stake10_gbp": null,
    "entry_date": "2026-12-21",
    "entry": 130.43,
-   "last": 137.38,
-   "open_pct": 5.33,
-   "sessions_held": 7,
-   "sessions_left": 33
-  },
-  {
-   "symbol": "SES",
-   "side": "buy",
-   "part": "new_low_capitulation_long",
-   "tier": "small",
-   "source": "bot",
-   "expected_net_pct": 4.54,
-   "hold": 20,
-   "entry_date": "2026-12-31",
-   "note": "entered at today's open",
-   "account": false,
-   "stake_gbp": null,
-   "account10": false,
-   "stake10_gbp": null
+   "last": 134.31,
+   "open_pct": 2.97,
+   "sessions_held": 8,
+   "sessions_left": 32
   }
  ],
- "book_as_of": "2026-12-30",
- "borrow_as_of": "2026-12-30",
- "borrow_live_as_of": null,
- "finalized_late": false,
- "updated": "2026-12-31T09:02:09.020457-05:00",
+ "book_as_of": "2026-12-31",
+ "benchmark": {
+  "waiting": null,
+  "account": {
+   "value_gbp": 1957.71,
+   "paid_in_gbp": 2000,
+   "start_value_gbp": 2000,
+   "since_start_gbp": -42.29,
+   "open": 0,
+   "max_open": 5,
+   "stake_pct": 5,
+   "rule": "James, 6 Dec 2026: the forward-test account starts at GBP 2,000 at the 4 Dec 2026 close. No GBP 250 yet: the first deposit arrives on the first trading day of January 2027, then each month. 5% of the account per position, at most 5 open, same-day signals ranked by expected net, no second position in a stock already held, exit at the strategy's holding period.",
+   "carried_in": 0,
+   "closed": 1,
+   "closed_new": 1,
+   "passed_over": []
+  },
+  "signals": 1,
+  "open": []
+ },
+ "updated": "2026-12-31T21:31:03.727795+00:00",
  "record": {
   "since": "2026-10-12",
   "setups": 59,
@@ -1508,9 +2123,9 @@
   "new_picks": 32,
   "new_closed": 9,
   "new_net_pct": -5.1,
-  "open": 29,
-  "closed": 30,
-  "net_pct": -0.9,
+  "open": 27,
+  "closed": 32,
+  "net_pct": -1.27,
   "wins": 15,
   "by_part": [
    {
@@ -1539,8 +2154,8 @@
    },
    {
     "name": "first_new_high_long",
-    "closed": 3,
-    "net_pct": 7.1,
+    "closed": 5,
+    "net_pct": 1.54,
     "wins": 2
    },
    {
@@ -1571,8 +2186,8 @@
   "by_side": [
    {
     "name": "buy",
-    "closed": 15,
-    "net_pct": 0.89,
+    "closed": 17,
+    "net_pct": -0.01,
     "wins": 9
    },
    {
@@ -1597,6 +2212,36 @@
    }
   ],
   "recent": [
+   {
+    "signal_date": "2026-11-18",
+    "rank": null,
+    "symbol": "JJSF",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "small",
+    "expected_net_pct": 6.51,
+    "status": "closed",
+    "entry_date": "2026-11-19",
+    "days": 29.0,
+    "net_pct": -10.518,
+    "easy_to_borrow": null,
+    "source": "start"
+   },
+   {
+    "signal_date": "2026-11-03",
+    "rank": null,
+    "symbol": "DD",
+    "side": "buy",
+    "part": "first_new_high_long",
+    "tier": "main",
+    "expected_net_pct": 3.83,
+    "status": "closed",
+    "entry_date": "2026-11-04",
+    "days": 40.0,
+    "net_pct": -3.085,
+    "easy_to_borrow": null,
+    "source": "start"
+   },
    {
     "signal_date": "2026-12-21",
     "rank": 2.0,
@@ -2050,10 +2695,10 @@
   ]
  },
  "account": {
-  "value_gbp": 2006.78,
+  "value_gbp": 2003.97,
   "paid_in_gbp": 2000,
   "start_value_gbp": 2000,
-  "since_start_gbp": 6.78,
+  "since_start_gbp": 3.97,
   "open": 5,
   "max_open": 5,
   "stake_pct": 5,
@@ -2185,10 +2830,10 @@
   ]
  },
  "account10": {
-  "value_gbp": 1914.06,
+  "value_gbp": 1907.49,
   "paid_in_gbp": 2000,
   "start_value_gbp": 2000,
-  "since_start_gbp": -85.94,
+  "since_start_gbp": -92.51,
   "open": 9,
   "max_open": 10,
   "stake_pct": 5,
