@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T10:54:43.605024+00:00",
+ "time": "2026-12-31T11:04:50.031830+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "JEM",
-  "POAS",
-  "VEEA"
+  "VEEA",
+  "POAS"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -36,8 +36,8 @@
  "liquid_universe": 841,
  "hot_slots": {
   "JEM": "flex:switcher",
-  "POAS": "nonews",
-  "VEEA": "catalyst"
+  "VEEA": "catalyst",
+  "POAS": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 585.9,
+ "l1_rows_per_min": 575.9,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -122,7 +122,6 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "DFLI": [
-   "news delayed-reaction #69533",
    "scanner HOT_BY_VOLUME #10"
   ],
   "DTST": [
@@ -158,15 +157,11 @@
   ],
   "IE": [
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "INTC": [
    "news legal #69599",
    "liquid news legal, scanner MOST_ACTIVE_USD"
-  ],
-  "IRLA": [
-   "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #25"
   ],
   "IWM": [
    "core"
@@ -176,8 +171,8 @@
    "scanner TOP_PERC_GAIN #1"
   ],
   "JLHL": [
-   "news volatility pause #69529",
-   "scanner TOP_PERC_GAIN #6"
+   "news volatility pause #69881",
+   "scanner TOP_PERC_GAIN #7"
   ],
   "KYMR": [
    "news 13D stake #70268",
@@ -201,7 +196,7 @@
   ],
   "MWG": [
    "news mover 10% #69885",
-   "scanner TOP_PERC_LOSE #6"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "NVDA": [
    "news legal #69701",
@@ -209,7 +204,7 @@
   ],
   "NWGL": [
    "news mover 10% #69770",
-   "scanner TOP_PERC_LOSE #11"
+   "scanner TOP_PERC_LOSE #8"
   ],
   "OPFI": [
    "news 8-K 1.01 #70187",
@@ -235,6 +230,10 @@
   "STRL": [
    "news insider buy #69959",
    "switcher insider_buyback_book_long buy"
+  ],
+  "TRNR": [
+   "news sec-8k #70366",
+   "scanner TOP_PERC_LOSE #19"
   ],
   "TSLA": [
    "news news #70002",
@@ -302,7 +301,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 113,
+  "minutes": 123,
   "missing": 0,
   "gaps": []
  },
@@ -311,29 +310,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "POAS": [
+  "VEEA": [
    "NASDAQ",
    "IEX"
   ],
-  "VEEA": [
+  "POAS": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 90332,
-  "trades": 64532,
-  "quotes": 29864,
-  "depth": 83396,
-  "events": 308
+  "l1": 96277,
+  "trades": 66741,
+  "quotes": 30823,
+  "depth": 86845,
+  "events": 319
  },
  "errors": [
-  {
-   "t": 1798710324,
-   "code": 101,
-   "symbol": "JLHL",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798710324,
    "code": 101,
@@ -384,6 +377,12 @@
   },
   {
    "t": 1798713941,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798714841,
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
