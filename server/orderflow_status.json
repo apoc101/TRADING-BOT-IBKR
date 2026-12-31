@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T11:56:03.718094+00:00",
+ "time": "2026-12-31T12:06:36.399928+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "JEM",
-  "POAS",
-  "VEEA"
+  "VEEA",
+  "POAS"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -18,7 +18,10 @@
   "MU",
   "MSTR",
   "ANT",
+  "FCX",
   "SPCX",
+  "SCCO",
+  "PLTR",
   "TSM",
   "TSLA",
   "PANW",
@@ -28,16 +31,13 @@
   "CRWD",
   "META",
   "AMZN",
-  "FCX",
-  "PLTR",
-  "SCCO",
   "ADC"
  ],
  "liquid_universe": 841,
  "hot_slots": {
   "JEM": "flex:switcher",
-  "POAS": "nonews",
-  "VEEA": "catalyst"
+  "VEEA": "catalyst",
+  "POAS": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 890.5,
+ "l1_rows_per_min": 950.3,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -78,9 +78,6 @@
   "AORT": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "APO": [
-   "news 13D stake #70298"
-  ],
   "ARVN": [
    "switcher tax_loss_rebound_long buy"
   ],
@@ -88,9 +85,6 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "AVRX": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "AVTX": [
    "switcher tax_loss_rebound_long buy"
   ],
   "BPAC": [
@@ -101,6 +95,10 @@
   "BTOC": [
    "news 8-K 5.02 #71254",
    "crawler watchlist #5"
+  ],
+  "CETX": [
+   "news earnings #70171",
+   "scanner TOP_PERC_LOSE #25"
   ],
   "CIGL": [
    "news earnings #71006",
@@ -114,7 +112,11 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "DFLI": [
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #6"
+  ],
+  "DTST": [
+   "news 8-K 5.02 #70290",
+   "scanner TOP_PERC_LOSE #24"
   ],
   "EFC": [
    "news news #70474",
@@ -134,14 +136,14 @@
   ],
   "GUNN": [
    "news sec-6k #69845",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #24"
   ],
   "HCAT": [
    "scanner TOP_PERC_LOSE #2"
   ],
   "IE": [
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #12"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "INTC": [
    "news news #69735",
@@ -156,7 +158,7 @@
   ],
   "JLHL": [
    "news volatility pause #69881",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner HOT_BY_VOLUME #23"
   ],
   "META": [
    "news news #69731",
@@ -180,7 +182,7 @@
   ],
   "MWG": [
    "news mover 10% #69885",
-   "scanner TOP_PERC_LOSE #5"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "NVDA": [
    "news legal #70497",
@@ -203,7 +205,7 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "POAS": [
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "QQQ": [
    "core"
@@ -233,7 +235,7 @@
   ],
   "TRNR": [
    "news sec-8k #70366",
-   "scanner TOP_PERC_LOSE #18"
+   "scanner TOP_PERC_LOSE #17"
   ],
   "TSLA": [
    "news news #70002",
@@ -253,7 +255,7 @@
   ],
   "VEEA": [
    "news 8-K 1.01 #70436",
-   "scanner TOP_PERC_GAIN #3"
+   "scanner TOP_PERC_GAIN #2"
   ]
  },
  "hot_log": [
@@ -305,7 +307,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 175,
+  "minutes": 185,
   "missing": 0,
   "gaps": []
  },
@@ -314,29 +316,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "POAS": [
+  "VEEA": [
    "NASDAQ",
    "IEX"
   ],
-  "VEEA": [
+  "POAS": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 128544,
-  "trades": 83323,
-  "quotes": 38756,
-  "depth": 111230,
-  "events": 443
+  "l1": 140270,
+  "trades": 90474,
+  "quotes": 41582,
+  "depth": 122891,
+  "events": 471
  },
  "errors": [
-  {
-   "t": 1798711224,
-   "code": 300,
-   "symbol": null,
-   "msg": "Can't find EId with tickerId:167"
-  },
   {
    "t": 1798711225,
    "code": 101,
@@ -387,6 +383,12 @@
   },
   {
    "t": 1798717543,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798718444,
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
