@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T11:04:50.031830+00:00",
+ "time": "2026-12-31T11:15:53.414211+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "JEM",
-  "VEEA",
-  "POAS"
+  "POAS",
+  "VEEA"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -27,17 +27,17 @@
   "CRWD",
   "META",
   "AMZN",
+  "UAL",
   "ADC",
   "APO",
   "FISV",
-  "GPC",
-  "KYMR"
+  "GPC"
  ],
  "liquid_universe": 841,
  "hot_slots": {
   "JEM": "flex:switcher",
-  "VEEA": "catalyst",
-  "POAS": "nonews"
+  "POAS": "nonews",
+  "VEEA": "catalyst"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 575.9,
+ "l1_rows_per_min": 578.7,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -100,19 +100,13 @@
   "BCAX": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "BETR": [
-   "switcher tax_loss_rebound_long buy"
-  ],
-  "BGSI": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "BPAC": [
    "news merger-acquisition #70932",
    "crawler watchlist #1"
   ],
   "CIGL": [
    "news earnings #71006",
-   "crawler watchlist #2"
+   "crawler watchlist #3"
   ],
   "CRWD": [
    "news insider sell #70590",
@@ -126,7 +120,7 @@
   ],
   "DTST": [
    "news 8-K 5.02 #70290",
-   "scanner TOP_PERC_LOSE #23"
+   "scanner TOP_PERC_LOSE #25"
   ],
   "EFC": [
    "news news #70474",
@@ -150,7 +144,7 @@
   ],
   "GUNN": [
    "news sec-6k #69845",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #25"
   ],
   "HCAT": [
    "scanner TOP_PERC_LOSE #2"
@@ -160,8 +154,8 @@
    "scanner TOP_PERC_GAIN #10"
   ],
   "INTC": [
-   "news legal #69599",
-   "liquid news legal, scanner MOST_ACTIVE_USD"
+   "news news #69735",
+   "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "IWM": [
    "core"
@@ -172,11 +166,10 @@
   ],
   "JLHL": [
    "news volatility pause #69881",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "KYMR": [
-   "news 13D stake #70268",
-   "liquid news 13D stake"
+   "news 13D stake #70268"
   ],
   "META": [
    "news news #69731",
@@ -196,7 +189,7 @@
   ],
   "MWG": [
    "news mover 10% #69885",
-   "scanner TOP_PERC_LOSE #3"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "NVDA": [
    "news legal #69701",
@@ -220,6 +213,10 @@
   "QQQ": [
    "core"
   ],
+  "SIMA": [
+   "news merger-acquisition #70282",
+   "crawler watchlist #2"
+  ],
   "SPCX": [
    "news news #69733",
    "liquid news news, scanner MOST_ACTIVE_USD"
@@ -242,6 +239,10 @@
   "TSM": [
    "news news #70992",
    "liquid news news, scanner MOST_ACTIVE_USD"
+  ],
+  "UAL": [
+   "news news #70528",
+   "liquid news news, scanner TOP_PERC_LOSE"
   ],
   "UZX": [
    "news mover 10% #69968",
@@ -301,7 +302,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 123,
+  "minutes": 134,
   "missing": 0,
   "gaps": []
  },
@@ -310,29 +311,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "VEEA": [
+  "POAS": [
    "NASDAQ",
    "IEX"
   ],
-  "POAS": [
+  "VEEA": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 96277,
-  "trades": 66741,
-  "quotes": 30823,
-  "depth": 86845,
-  "events": 319
+  "l1": 103014,
+  "trades": 68602,
+  "quotes": 31786,
+  "depth": 89244,
+  "events": 361
  },
  "errors": [
-  {
-   "t": 1798710324,
-   "code": 101,
-   "symbol": "JEM",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798710324,
    "code": 101,
@@ -383,6 +378,12 @@
   },
   {
    "t": 1798714841,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798715741,
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
