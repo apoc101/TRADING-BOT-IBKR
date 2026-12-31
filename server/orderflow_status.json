@@ -1,11 +1,11 @@
 {
- "time": "2026-12-31T09:12:07.830339+00:00",
+ "time": "2026-12-31T09:22:10.081935+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
  "delayed": false,
  "client_id": 41,
- "streaming": 74,
+ "streaming": 73,
  "hot": [
   "POAS",
   "VEEA",
@@ -21,8 +21,8 @@
   "SPCX",
   "TSLA",
   "AMD",
-  "INTC",
   "PANW",
+  "INTC",
   "CRWD",
   "META",
   "AMZN",
@@ -44,9 +44,11 @@
  "competing_session": false,
  "depth_direct": [],
  "depth_slots": 3,
- "line_refused": [],
- "line_cap": null,
- "l1_rows_per_min": 975.2,
+ "line_refused": [
+  "JEM"
+ ],
+ "line_cap": 73,
+ "l1_rows_per_min": 845.6,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -151,7 +153,7 @@
   ],
   "DFLI": [
    "news mover 25% #69418",
-   "scanner HOT_BY_VOLUME #16"
+   "scanner HOT_BY_VOLUME #10"
   ],
   "DQ": [
    "switcher tax_loss_rebound_long buy"
@@ -167,7 +169,7 @@
    "switcher insider_buyback_book_long buy"
   ],
   "ENLV": [
-   "scanner TOP_PERC_LOSE #7"
+   "scanner TOP_PERC_LOSE #3"
   ],
   "ERII": [
    "news 8-K 1.01 #70090",
@@ -192,8 +194,7 @@
    "scanner TOP_PERC_LOSE #2"
   ],
   "IE": [
-   "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #16"
+   "switcher tax_loss_rebound_long buy"
   ],
   "INTC": [
    "news legal #69599",
@@ -203,8 +204,7 @@
    "core"
   ],
   "JUNS": [
-   "news mover 10% #69467",
-   "scanner TOP_PERC_LOSE #25"
+   "news mover 10% #69467"
   ],
   "KYMR": [
    "news 13D stake #70268",
@@ -212,7 +212,7 @@
   ],
   "LIMN": [
    "news 8-K 1.01 #70449",
-   "scanner HOT_BY_VOLUME #15"
+   "scanner HOT_BY_VOLUME #18"
   ],
   "META": [
    "news news #69731",
@@ -247,7 +247,6 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "OXLC": [
-   "news reverse split #69157",
    "switcher tax_loss_rebound_long buy"
   ],
   "PANW": [
@@ -255,7 +254,7 @@
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "POAS": [
-   "scanner TOP_PERC_GAIN #1"
+   "scanner TOP_PERC_GAIN #2"
   ],
   "QQQ": [
    "core"
@@ -265,8 +264,7 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "SGLY": [
-   "news mover 25% #69419",
-   "scanner TOP_PERC_LOSE #14"
+   "news mover 25% #69419"
   ],
   "SND": [
    "scanner TOP_PERC_LOSE #6"
@@ -283,11 +281,7 @@
    "switcher insider_buyback_book_long buy"
   ],
   "SVRA": [
-   "news fda #70360",
-   "scanner TOP_PERC_LOSE #22"
-  ],
-  "TGB": [
-   "scanner TOP_PERC_GAIN #9"
+   "news fda #70360"
   ],
   "TLK": [
    "news sec-6k #69280",
@@ -303,11 +297,10 @@
   ],
   "VEEA": [
    "news 8-K 1.01 #70436",
-   "scanner TOP_PERC_GAIN #2"
+   "scanner TOP_PERC_GAIN #3"
   ],
   "VRXA": [
-   "news mover 10% #69465",
-   "scanner TOP_PERC_LOSE #21"
+   "news mover 10% #69465"
   ]
  },
  "hot_log": [
@@ -335,7 +328,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 11,
+  "minutes": 21,
   "missing": 0,
   "gaps": []
  },
@@ -354,19 +347,13 @@
   ]
  },
  "rows": {
-  "l1": 13558,
-  "trades": 19399,
-  "quotes": 11134,
-  "depth": 10534,
-  "events": 186
+  "l1": 22298,
+  "trades": 24510,
+  "quotes": 14678,
+  "depth": 18307,
+  "events": 192
  },
  "errors": [
-  {
-   "t": 1798672582,
-   "code": 101,
-   "symbol": "NVX",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798673482,
    "code": 101,
@@ -420,6 +407,12 @@
    "code": 2152,
    "symbol": "POAS",
    "msg": "Exchanges - Depth: NASDAQ; IEX; Need additional market data permissions - Depth: BATS; ARCA; BEX; NYSE; Unknown market data permissions - Top: BYX; AMEX; PEARL; T24X; MEMX; EDGEA; EARLY; TXSE; CHX; NY"
+  },
+  {
+   "t": 1798708525,
+   "code": 101,
+   "symbol": "JEM",
+   "msg": "Max number of tickers has been reached"
   }
  ]
 }
