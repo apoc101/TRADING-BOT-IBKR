@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T22:15:26.343927+00:00",
+ "time": "2026-12-31T22:25:59.218878+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "WNW",
-  "CPOP",
-  "COPR"
+  "COPR",
+  "CPOP"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -17,6 +17,7 @@
   "FCX",
   "INTC",
   "NVDA",
+  "MU",
   "ANT",
   "META",
   "TSLA",
@@ -29,15 +30,14 @@
   "PLTR",
   "TSM",
   "LLY",
-  "MU",
   "CRWD",
   "APO"
  ],
  "liquid_universe": 841,
  "hot_slots": {
   "WNW": "flex:halt",
-  "CPOP": "catalyst",
-  "COPR": "nonews"
+  "COPR": "nonews",
+  "CPOP": "catalyst"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 852.5,
+ "l1_rows_per_min": 817.4,
  "watching": {
   "AAPL": [
    "news news #71285",
@@ -86,7 +86,7 @@
    "scanner TOP_PERC_LOSE #3"
   ],
   "COPR": [
-   "crawler watchlist #17",
+   "crawler watchlist #18",
    "scanner TOP_PERC_GAIN #2"
   ],
   "CPOP": [
@@ -100,7 +100,7 @@
   "DFLI": [
    "gap +31% pm $33.4m",
    "news 8-K 1.01 #72980",
-   "crawler watchlist #18",
+   "crawler watchlist #19",
    "scanner TOP_PERC_GAIN #15"
   ],
   "DLXY": [
@@ -166,7 +166,7 @@
   "LICN": [
    "gap +15% pm $6.9m",
    "news mover 10% #72103",
-   "crawler watchlist #42"
+   "crawler watchlist #47"
   ],
   "LLY": [
    "news product-launch #71311",
@@ -194,7 +194,7 @@
   ],
   "PED": [
    "news mover 10% #72416",
-   "crawler watchlist #38",
+   "crawler watchlist #42",
    "scanner TOP_PERC_GAIN #23"
   ],
   "PLTR": [
@@ -218,7 +218,7 @@
   ],
   "SIMA": [
    "news sec-8k #71054",
-   "crawler watchlist #13"
+   "crawler watchlist #14"
   ],
   "SNDK": [
    "news earnings-date #72905",
@@ -275,7 +275,7 @@
   ],
   "WNW": [
    "news mover 50% #72092",
-   "crawler watchlist #19",
+   "crawler watchlist #20",
    "scanner TOP_PERC_GAIN #1"
   ],
   "XOM": [
@@ -500,7 +500,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 794,
+  "minutes": 804,
   "missing": 0,
   "gaps": []
  },
@@ -509,29 +509,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "CPOP": [
+  "COPR": [
    "NASDAQ",
    "IEX"
   ],
-  "COPR": [
+  "CPOP": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 2498845,
-  "trades": 968459,
-  "quotes": 355893,
-  "depth": 2771670,
-  "events": 2075
+  "l1": 2506307,
+  "trades": 988450,
+  "quotes": 360438,
+  "depth": 2787822,
+  "events": 2106
  },
  "errors": [
-  {
-   "t": 1798744558,
-   "code": 101,
-   "symbol": "YDDL",
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798746358,
    "code": 101,
@@ -582,6 +576,12 @@
   },
   {
    "t": 1798754462,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798755363,
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
