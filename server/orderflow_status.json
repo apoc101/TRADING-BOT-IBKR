@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T17:06:26.916266+00:00",
+ "time": "2026-12-31T17:17:04.882221+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -7,9 +7,9 @@
  "client_id": 41,
  "streaming": 55,
  "hot": [
+  "CPOP",
   "APVO",
-  "WNW",
-  "JLHL"
+  "WNW"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -29,15 +29,15 @@
   "CRWD",
   "INTC",
   "CRWV",
-  "ADC",
   "APO",
+  "ADC",
   "MDLN"
  ],
  "liquid_universe": 841,
  "hot_slots": {
+  "CPOP": "catalyst",
   "APVO": "fill",
-  "WNW": "flex:halt",
-  "JLHL": "catalyst"
+  "WNW": "flex:halt"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,15 +48,15 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 5205.5,
+ "l1_rows_per_min": 4679.3,
  "watching": {
   "AAPL": [
    "news insider sell #70565",
    "liquid news insider sell, scanner MOST_ACTIVE_USD"
   ],
   "ADC": [
-   "news 8-K 1.01 #70130",
-   "liquid news 8-K 1.01"
+   "news news #70541",
+   "liquid news news"
   ],
   "ANT": [
    "news news #71277",
@@ -69,12 +69,16 @@
   "APVO": [
    "news mover 10% #72132",
    "crawler watchlist #35",
-   "scanner HOT_BY_VOLUME #3"
+   "scanner TOP_PERC_GAIN #4"
   ],
   "BPAC": [
    "gap +18% pm $0.1m",
    "news merger-acquisition #70932",
    "crawler watchlist #2"
+  ],
+  "CPOP": [
+   "news sec-6k #70352",
+   "scanner HOT_BY_VOLUME #1"
   ],
   "CRWD": [
    "news insider sell #70590",
@@ -88,7 +92,7 @@
    "gap +31% pm $33.4m",
    "news mover 25% #72094",
    "crawler watchlist #5",
-   "scanner TOP_PERC_GAIN #10"
+   "scanner TOP_PERC_GAIN #13"
   ],
   "DLXY": [
    "gap +12% pm $0.3m",
@@ -97,15 +101,11 @@
   ],
   "DPU": [
    "news mover 10% #72294",
-   "scanner TOP_PERC_GAIN #9"
+   "scanner TOP_PERC_GAIN #20"
   ],
   "EFC": [
    "news news #70474",
    "switcher insider_buyback_book_long buy"
-  ],
-  "ERII": [
-   "news 8-K 1.01 #70090",
-   "switcher tax_loss_rebound_long buy"
   ],
   "FCX": [
    "gap +11% pm $75.6m",
@@ -123,29 +123,28 @@
   "GUNN": [
    "gap +14% pm $0.1m",
    "news mover 10% #72102",
-   "scanner TOP_PERC_GAIN #13"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "HAO": [
    "news mover 10% #72376",
    "crawler watchlist #4",
-   "scanner TOP_PERC_GAIN #23"
+   "scanner TOP_PERC_GAIN #24"
   ],
   "IE": [
    "gap +15% pm $1.3m",
    "news news #71915",
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #17"
+   "scanner TOP_PERC_GAIN #18"
   ],
   "INBS": [
    "news merger-acquisition #71864",
    "crawler watchlist #1",
-   "scanner HOT_BY_VOLUME #4"
+   "scanner HOT_BY_VOLUME #5"
   ],
   "INDO": [
    "gap +13% pm $0.2m",
    "news mover 10% #72104",
-   "crawler watchlist #41",
-   "scanner TOP_PERC_GAIN #20"
+   "crawler watchlist #41"
   ],
   "INTC": [
    "news legal #72221",
@@ -163,19 +162,18 @@
    "news mover 25% #72093",
    "crawler watchlist #44",
    "switcher near close",
-   "scanner TOP_PERC_GAIN #8"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "JLHL": [
    "gap +19% pm $8.7m",
    "news mover 25% #72098",
    "crawler watchlist #32",
-   "scanner TOP_PERC_GAIN #5"
+   "scanner TOP_PERC_GAIN #6"
   ],
   "LICN": [
    "gap +15% pm $6.9m",
    "news mover 10% #72103",
-   "crawler watchlist #30",
-   "scanner TOP_PERC_GAIN #22"
+   "crawler watchlist #30"
   ],
   "MDLN": [
    "news legal #72133",
@@ -201,10 +199,14 @@
    "news news #70591",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
+  "MWG": [
+   "news earnings #71329",
+   "scanner TOP_PERC_LOSE #8"
+  ],
   "NCI": [
    "news sec-6k #70152",
    "crawler watchlist #8",
-   "scanner TOP_PERC_GAIN #16"
+   "scanner TOP_PERC_GAIN #19"
   ],
   "NVDA": [
    "news legal #70497",
@@ -213,7 +215,7 @@
   "NVX": [
    "gap +11% pm $0.0m",
    "news news #70494",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #11"
   ],
   "OPFI": [
    "news 8-K 1.01 #70187",
@@ -223,18 +225,13 @@
    "news news #70467",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
-  "PED": [
-   "news mover 10% #72416",
-   "crawler watchlist #37",
-   "scanner TOP_PERC_GAIN #21"
-  ],
   "PLTR": [
    "news news #71275",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
   "POAS": [
    "gap +33% pm $6.8m",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #8"
   ],
   "QQQ": [
    "core"
@@ -253,7 +250,7 @@
   "SQNS": [
    "gap +12% pm $0.2m",
    "news mover 10% #72349",
-   "scanner TOP_PERC_GAIN #18"
+   "scanner TOP_PERC_GAIN #21"
   ],
   "STRL": [
    "news news #70556",
@@ -262,12 +259,12 @@
   "TGB": [
    "gap +18% pm $3.4m",
    "news mover 10% #72100",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #10"
   ],
   "TONX": [
    "gap +33% pm $9.3m",
-   "news insider sell #70123",
-   "scanner HOT_BY_VOLUME #8"
+   "news other news #71865",
+   "scanner HOT_BY_VOLUME #10"
   ],
   "TREO": [
    "gap +16% pm $0.0m",
@@ -288,7 +285,7 @@
   ],
   "WHLR": [
    "gap +374% pm $0.0m",
-   "scanner TOP_PERC_LOSE #9"
+   "scanner TOP_PERC_LOSE #13"
   ],
   "WNW": [
    "news mover 50% #72092",
@@ -485,15 +482,31 @@
    "on": true,
    "slot": "flex:halt",
    "score": 0.0
+  },
+  {
+   "t": "2026-12-31T17:16:20+00:00",
+   "symbol": "JLHL",
+   "on": false
+  },
+  {
+   "t": "2026-12-31T17:16:20+00:00",
+   "symbol": "CPOP",
+   "on": true,
+   "slot": "catalyst",
+   "score": 84.88
   }
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 485,
+  "minutes": 496,
   "missing": 0,
   "gaps": []
  },
  "depth_venues": {
+  "CPOP": [
+   "NASDAQ",
+   "IEX"
+  ],
   "APVO": [
    "NASDAQ",
    "IEX"
@@ -501,32 +514,16 @@
   "WNW": [
    "NASDAQ",
    "IEX"
-  ],
-  "JLHL": [
-   "NASDAQ",
-   "IEX"
   ]
  },
  "rows": {
-  "l1": 1319806,
-  "trades": 567176,
-  "quotes": 233204,
-  "depth": 1533699,
-  "events": 1373
+  "l1": 1371236,
+  "trades": 581009,
+  "quotes": 239094,
+  "depth": 1604974,
+  "events": 1395
  },
  "errors": [
-  {
-   "t": 1798732852,
-   "code": 101,
-   "symbol": "YDDL",
-   "msg": "Max number of tickers has been reached"
-  },
-  {
-   "t": 1798732874,
-   "code": 2152,
-   "symbol": "JLHL",
-   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; PEARL; AMEX; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
-  },
   {
    "t": 1798733752,
    "code": 101,
@@ -574,6 +571,18 @@
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798737355,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798737382,
+   "code": 2152,
+   "symbol": "CPOP",
+   "msg": "Exchanges - Depth: NASDAQ; IEX; Top: BYX; AMEX; PEARL; T24X; MEMX; EARLY; EDGEA; TXSE; CHX; NYSENAT; IBEOS; PSX; LTSE; ISE; DRCTEDGE; Need additional market data permissions - Depth: BATS; ARCA; BEX; "
   }
  ]
 }
