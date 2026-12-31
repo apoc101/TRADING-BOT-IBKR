@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-31T19:47:22.030445+00:00",
+ "generated_at": "2026-12-31T19:54:51.322871+00:00",
  "log_day": "2026-12-31",
  "market": {
   "is_open": true,
@@ -8,17 +8,26 @@
   "next_close": "2026-12-31T16:00:00-05:00"
  },
  "bot": {
-  "last_pass_at": "2026-12-31T14:47:10-05:00",
+  "last_pass_at": "2026-12-31T14:54:48-05:00",
   "last_bar": 20,
   "last_error": null,
   "runs": [
+   {
+    "id": 53028861778,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-31T19:54:12Z",
+    "updated_at": "2026-12-31T19:54:17Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53028861778"
+   },
    {
     "id": 53027857737,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2026-12-31T19:46:34Z",
-    "updated_at": "2026-12-31T19:46:39Z",
+    "updated_at": "2026-12-31T19:47:29Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53027857737"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-31T15:16:35Z",
     "updated_at": "2026-12-31T15:17:18Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52988945420"
-   },
-   {
-    "id": 52986670417,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-31T15:01:34Z",
-    "updated_at": "2026-12-31T15:02:31Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/52986670417"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -501,7 +501,7 @@
   ]
  },
  "scan": {
-  "as_of": "2026-12-31T14:47:00-05:00",
+  "as_of": "2026-12-31T14:54:00-05:00",
   "min_score": 70,
   "stocks": 491,
   "live_qualifying": 12,
@@ -8273,6 +8273,10 @@
    {
     "at": "2026-12-31T14:47:10-05:00",
     "kind": "switcher_recheck"
+   },
+   {
+    "at": "2026-12-31T14:54:48-05:00",
+    "kind": "switcher_recheck"
    }
   ],
   "passes": [
@@ -8383,6 +8387,11 @@
    },
    {
     "at": "2026-12-31T14:47:10-05:00",
+    "bar": 20,
+    "open": 0
+   },
+   {
+    "at": "2026-12-31T14:54:48-05:00",
     "bar": 20,
     "open": 0
    }
@@ -8678,7 +8687,7 @@
   },
   {
    "date": "2026-12-31",
-   "passes": 22,
+   "passes": 23,
    "signals": 0,
    "buys": 0,
    "entries": 0,
@@ -22048,11 +22057,11 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2026-12-31T19:47:20+00:00",
+  "checked_at": "2026-12-31T19:54:50+00:00",
   "mode": "pass",
   "status": "ok",
   "findings": [],
-  "passes_today": 22,
+  "passes_today": 23,
   "open_trades": 0,
   "halt": {
    "halted": false
@@ -24352,8 +24361,8 @@
     "open_pct": -1.84,
     "sessions_held": 39,
     "sessions_left": 1,
-    "now": 149.465,
-    "now_pct": -3.35,
+    "now": 149.8,
+    "now_pct": -3.14,
     "n": 1,
     "nl": "news"
    },
@@ -24377,8 +24386,8 @@
     "open_pct": -1.89,
     "sessions_held": 37,
     "sessions_left": 3,
-    "now": 95.43,
-    "now_pct": -2.81
+    "now": 95.445,
+    "now_pct": -2.8
    },
    {
     "symbol": "SMX",
@@ -24450,8 +24459,8 @@
     "open_pct": 40.64,
     "sessions_held": 1,
     "sessions_left": 4,
-    "now": 5.725,
-    "now_pct": -1.15,
+    "now": 6.27,
+    "now_pct": -10.78,
     "flag": "large move since the last close; check for a split before trusting the live result",
     "n": 12,
     "nl": "other halt, mover 10%, mover 25%, mover 50%, volatility pause, mover 100%"
@@ -24476,9 +24485,9 @@
     "open_pct": 16.78,
     "sessions_held": 1,
     "sessions_left": 4,
-    "now": 5.69,
-    "now_pct": 26.01,
-    "pnl10_gbp": 40.05,
+    "now": 5.71,
+    "now_pct": 25.75,
+    "pnl10_gbp": 39.65,
     "n": 6,
     "nl": "sec-8k, 8-K 3.03, charter change (reverse split?), other news, news",
     "nw": "charter change (reverse split?)"
@@ -24533,11 +24542,11 @@
     "sessions_held": 15,
     "sessions_left": 5,
     "acct_pct": -20.52,
-    "now": 11.76,
-    "now_pct": -21.39,
-    "acct_now_pct": -21.39,
-    "pnl_gbp": -10.7,
-    "pnl10_gbp": -10.7
+    "now": 11.755,
+    "now_pct": -21.42,
+    "acct_now_pct": -21.42,
+    "pnl_gbp": -10.71,
+    "pnl10_gbp": -10.71
    },
    {
     "symbol": "ABVX",
@@ -24582,8 +24591,8 @@
     "open_pct": -2.5,
     "sessions_held": 4,
     "sessions_left": 6,
-    "now": 200.94,
-    "now_pct": -2.91
+    "now": 200.97,
+    "now_pct": -2.89
    },
    {
     "symbol": "ALB",
@@ -24605,8 +24614,8 @@
     "open_pct": -2.19,
     "sessions_held": 4,
     "sessions_left": 6,
-    "now": 81.21,
-    "now_pct": -0.16
+    "now": 81.12,
+    "now_pct": -0.27
    },
    {
     "symbol": "MAMA",
@@ -24629,11 +24638,11 @@
     "sessions_held": 14,
     "sessions_left": 6,
     "acct_pct": 9.24,
-    "now": 10.07,
-    "now_pct": 10.11,
-    "acct_now_pct": 10.11,
-    "pnl_gbp": 6.31,
-    "pnl10_gbp": 6.31,
+    "now": 10.06,
+    "now_pct": 10.01,
+    "acct_now_pct": 10.01,
+    "pnl_gbp": 6.25,
+    "pnl10_gbp": 6.25,
     "n": 1,
     "nl": "other news"
    },
@@ -24657,9 +24666,9 @@
     "open_pct": 4.26,
     "sessions_held": 13,
     "sessions_left": 7,
-    "now": 13.57,
-    "now_pct": 5.19,
-    "pnl10_gbp": 8.91
+    "now": 13.565,
+    "now_pct": 5.16,
+    "pnl10_gbp": 8.85
    },
    {
     "symbol": "DAKT",
@@ -24681,9 +24690,9 @@
     "open_pct": -4.04,
     "sessions_held": 13,
     "sessions_left": 7,
-    "now": 13.64,
-    "now_pct": -6.51,
-    "pnl10_gbp": -11.17
+    "now": 13.56,
+    "now_pct": -7.06,
+    "pnl10_gbp": -12.11
    },
    {
     "symbol": "MATW",
@@ -24729,8 +24738,8 @@
     "open_pct": -0.08,
     "sessions_held": 12,
     "sessions_left": 8,
-    "now": 62.265,
-    "now_pct": -1.76,
+    "now": 62.29,
+    "now_pct": -1.72,
     "n": 3,
     "nl": "news"
    },
@@ -24755,11 +24764,11 @@
     "sessions_held": 9,
     "sessions_left": 11,
     "acct_pct": -0.18,
-    "now": 63.62,
-    "now_pct": -1.97,
-    "acct_now_pct": -1.97,
-    "pnl_gbp": -3.41,
-    "pnl10_gbp": -3.38
+    "now": 63.565,
+    "now_pct": -2.06,
+    "acct_now_pct": -2.06,
+    "pnl_gbp": -3.56,
+    "pnl10_gbp": -3.54
    },
    {
     "symbol": "MLKN",
@@ -24781,8 +24790,8 @@
     "open_pct": 2.85,
     "sessions_held": 8,
     "sessions_left": 12,
-    "now": 13.26,
-    "now_pct": 2.16
+    "now": 13.265,
+    "now_pct": 2.2
    },
    {
     "symbol": "PWP",
@@ -24804,8 +24813,8 @@
     "open_pct": -12.5,
     "sessions_held": 8,
     "sessions_left": 12,
-    "now": 7.57,
-    "now_pct": -13.98,
+    "now": 7.565,
+    "now_pct": -14.03,
     "n": 1,
     "nl": "news"
    },
@@ -24829,8 +24838,8 @@
     "open_pct": -11.99,
     "sessions_held": 7,
     "sessions_left": 13,
-    "now": 12.49,
-    "now_pct": -12.96,
+    "now": 12.46,
+    "now_pct": -13.17,
     "n": 1,
     "nl": "FDA approval"
    },
@@ -24855,11 +24864,11 @@
     "sessions_held": 6,
     "sessions_left": 14,
     "acct_pct": -0.67,
-    "now": 17.52,
-    "now_pct": -1.79,
-    "acct_now_pct": -1.79,
-    "pnl_gbp": -3.62,
-    "pnl10_gbp": -3.51,
+    "now": 17.53,
+    "now_pct": -1.74,
+    "acct_now_pct": -1.74,
+    "pnl_gbp": -3.51,
+    "pnl10_gbp": -3.41,
     "n": 3,
     "nl": "insider sell, earnings, news"
    },
@@ -24883,8 +24892,8 @@
     "open_pct": -4.77,
     "sessions_held": 5,
     "sessions_left": 15,
-    "now": 7.035,
-    "now_pct": -6.82,
+    "now": 7.045,
+    "now_pct": -6.69,
     "n": 1,
     "nl": "insider sell"
    },
@@ -24908,8 +24917,8 @@
     "open_pct": -0.9,
     "sessions_held": 24,
     "sessions_left": 16,
-    "now": 53.11,
-    "now_pct": -0.98,
+    "now": 53.085,
+    "now_pct": -1.03,
     "n": 1,
     "nl": "trial completed"
    },
@@ -24956,8 +24965,8 @@
     "open_pct": -8.25,
     "sessions_held": 21,
     "sessions_left": 19,
-    "now": 6.92,
-    "now_pct": -9.42
+    "now": 6.94,
+    "now_pct": -9.16
    },
    {
     "symbol": "JJSF",
@@ -24979,8 +24988,8 @@
     "open_pct": -9.49,
     "sessions_held": 28,
     "sessions_left": 32,
-    "now": 88.52,
-    "now_pct": -9.99
+    "now": 88.42,
+    "now_pct": -10.09
    },
    {
     "symbol": "BEP",
@@ -25002,8 +25011,8 @@
     "open_pct": 1.65,
     "sessions_held": 7,
     "sessions_left": 33,
-    "now": 36.395,
-    "now_pct": -0.01,
+    "now": 36.42,
+    "now_pct": 0.05,
     "n": 3,
     "nl": "other news, sec-6k, news"
    },
@@ -25027,8 +25036,8 @@
     "open_pct": 5.33,
     "sessions_held": 7,
     "sessions_left": 33,
-    "now": 134.24,
-    "now_pct": 2.92,
+    "now": 134.42,
+    "now_pct": 3.06,
     "n": 1,
     "nl": "news"
    },
@@ -25048,8 +25057,8 @@
     "stake10_gbp": null,
     "entry": 5.91,
     "entry_live": true,
-    "now": 5.69,
-    "now_pct": -3.72,
+    "now": 5.71,
+    "now_pct": -3.38,
     "n": 6,
     "nl": "sec-8k, 8-K 3.03, charter change (reverse split?), other news, news",
     "nw": "charter change (reverse split?)"
@@ -25893,8 +25902,8 @@
     "stake_floor_pct": 10.0,
     "stage": "pick",
     "rank": 1,
-    "now": 5.69,
-    "move_pct": -11.09,
+    "now": 5.71,
+    "move_pct": -10.78,
     "n": 6,
     "nl": "sec-8k, 8-K 3.03, charter change (reverse split?), other news, news",
     "nw": "charter change (reverse split?)"
@@ -25908,7 +25917,7 @@
     "close": null,
     "stage": "near",
     "rank": null,
-    "now": 8.11
+    "now": 8.1
    },
    {
     "symbol": "KARD",
@@ -25952,20 +25961,20 @@
   },
   "live_prices": true,
   "account_live": {
-   "value_gbp": 2002.51,
-   "since_start_gbp": 2.51,
-   "today_gbp": -4.27,
+   "value_gbp": 2002.37,
+   "since_start_gbp": 2.37,
+   "today_gbp": -4.41,
    "positions": 5,
    "priced": 5,
-   "at": "2026-12-31T14:47:21.498193-05:00"
+   "at": "2026-12-31T14:54:50.865521-05:00"
   },
   "account10_live": {
-   "value_gbp": 1920.9,
-   "since_start_gbp": -79.1,
-   "today_gbp": 6.84,
+   "value_gbp": 1919.37,
+   "since_start_gbp": -80.63,
+   "today_gbp": 5.31,
    "positions": 9,
    "priced": 9,
-   "at": "2026-12-31T14:47:21.498193-05:00"
+   "at": "2026-12-31T14:54:50.865521-05:00"
   },
   "news_feeds": [
    {
@@ -32246,7 +32255,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2026-12-31T19:46:59.803059+00:00",
+  "fetched_at": "2026-12-31T19:54:39.217812+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -32260,22 +32269,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 0
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 0
     }
    ],
    "supporting": [
@@ -32471,7 +32480,7 @@
     "source": "top-50 gainers list",
     "listed": 89,
     "up_10": 89,
-    "up_25": 40,
+    "up_25": 41,
     "up_50": 15,
     "up_100": 6,
     "low_float": 44
@@ -32624,7 +32633,7 @@
     {
      "theme": "other",
      "movers": 71,
-     "avg": 30.3,
+     "avg": 30.5,
      "low_float": 35,
      "tickers": [
       {
@@ -33598,6 +33607,101 @@
    ]
   },
   "signals": [
+   {
+    "at": "2026-12-31T19:52:26.388Z",
+    "s": "WNW",
+    "label": "volatility pause",
+    "title": "WNW halted 14:50:40.733 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 16425521,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-31T19:51:26.245Z",
+    "s": "TORO",
+    "label": "13D stake",
+    "title": "TORO filed SCHEDULE 13D/A (Pani Corp.)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1941131/000095015726001394/0000950157-26-001394-index.htm",
+    "source": "sec-edgar",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 75221702,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": true,
+    "ours": false
+   },
+   {
+    "at": "2026-12-31T19:50:26.245Z",
+    "s": "BPACU",
+    "label": "volatility pause",
+    "title": "BPACU halted 14:47:56.846 ET: volatility trading pause (LUDP)",
+    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
+    "source": "nasdaq-halts",
+    "trust": "high",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": "volatility trading pause",
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-31T19:48:26.257Z",
+    "s": "BRLS",
+    "label": "mover 25%",
+    "title": "BRLS up 31% at $1.15, 21.5M shares (no catalyst found)",
+    "url": null,
+    "source": "alpaca-movers",
+    "trust": "high",
+    "fb": "20-50M",
+    "warn": [],
+    "lc": false,
+    "cap": 18834051,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2026-12-31T19:48:26.257Z",
+    "s": "DKNG",
+    "label": "legal",
+    "title": "ROSEN, GLOBAL INVESTOR COUNSEL, Encourages DraftKings Inc. Investors to Inquire About Securities Class Action Investigation - DKNG",
+    "url": "https://www.newsfilecorp.com/release/330743/ROSEN-GLOBAL-INVESTOR-COUNSEL-Encourages-DraftKings-Inc.-Investors-to-Inquire-About-Securities-Class-Action-Investigation-DKNG",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 15464142461,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2026-12-31T19:46:26.590Z",
     "s": "WNW",
@@ -35843,104 +35947,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2026-12-31T17:02:26.334Z",
-    "s": "MGRX",
-    "label": "mover 10%",
-    "title": "MGRX up 24% at $0.2985, 22.2M shares (no catalyst found)",
-    "url": null,
-    "source": "alpaca-movers",
-    "trust": "high",
-    "fb": "20-50M",
-    "warn": [],
-    "lc": false,
-    "cap": 5353863,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2026-12-31T17:02:26.334Z",
-    "s": "EQT",
-    "label": "news",
-    "title": "EQT Portfolio Company Cerba HealthCare to Change Ownership",
-    "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70498345-eqt-portfolio-company-cerba-healthcare-to-change-ownership-008.htm",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 30495513750,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": true
-   },
-   {
-    "at": "2026-12-31T17:02:26.334Z",
-    "s": "ELPC",
-    "label": "news",
-    "title": "Copel Implements Satellite Communication for Service Vehicles",
-    "url": "https://www.minutorural.com.br/noticia/22750/copel-instala-comunicacao-via-satelite-em-1-280-veiculos-para-agilizar-atendimento-no-parana",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 32184526277,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-31T17:02:26.334Z",
-    "s": "PBR.A",
-    "label": "news",
-    "title": "Petrobras Concludes Acquisition of Stake in Jubarte Shared Reservoir",
-    "url": "https://www.bnamericas.com/pt/noticias/petrobras-conclui-a-aquisicao-de-parte-do-ring-fence-de-argonauta-e-amplia-presenca-na-bacia-de-campos",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2026-12-31T17:02:26.334Z",
-    "s": "WNW",
-    "label": "volatility pause",
-    "title": "WNW halted 12:00:34.396 ET: volatility trading pause (LUDP)",
-    "url": "https://www.nasdaqtrader.com/trader.aspx?id=TradeHalts",
-    "source": "nasdaq-halts",
-    "trust": "high",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 16425521,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": "volatility trading pause",
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 4222,
+  "signals_3d": 4224,
   "ours": [
    {
     "s": "APO",
@@ -36023,7 +36032,7 @@
    {
     "s": "CAT",
     "n_24h": 5,
-    "n_7d": 17,
+    "n_7d": 16,
     "labels": [
      "legal"
     ],
