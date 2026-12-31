@@ -1,17 +1,7 @@
 Result=success
-ExecMainExitTimestamp=Wed 2026-12-30 08:42:07 UTC
+ExecMainExitTimestamp=
 ExecMainStatus=0
-ActiveState=inactive
-2026-12-30T06:16:00+00:00 <server> python[212186]: 2026-12-30 06:16:00,428 INFO Disconnecting
-2026-12-30T06:16:00+00:00 <server> python[212186]: 2026-12-30 06:16:00,428 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-30T06:16:00+00:00 <server> python[212186]: 2026-12-30 06:16:00,428 ERROR Make sure API port on TWS/IBG is open
-2026-12-30T06:16:00+00:00 <server> python[212186]: 2026-12-30 06:16:00,429 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-30T06:18:00+00:00 <server> python[212186]: 2026-12-30 06:18:00,430 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2026-12-30T06:18:00+00:00 <server> python[212186]: 2026-12-30 06:18:00,431 INFO Disconnecting
-2026-12-30T06:18:00+00:00 <server> python[212186]: 2026-12-30 06:18:00,431 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
-2026-12-30T06:18:00+00:00 <server> python[212186]: 2026-12-30 06:18:00,431 ERROR Make sure API port on TWS/IBG is open
-2026-12-30T06:18:00+00:00 <server> python[212186]: 2026-12-30 06:18:00,431 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2026-12-30T06:18:17+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
+ActiveState=activating
 2026-12-30T06:18:17+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
 2026-12-30T06:18:17+00:00 <server> systemd[1]: Stopped tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
 2026-12-30T06:18:17+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 26.159s CPU time, 255.2M memory peak, 0B memory swap peak.
@@ -82,3 +72,13 @@ ActiveState=inactive
 2026-12-30T08:42:07+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Deactivated successfully.
 2026-12-30T08:42:07+00:00 <server> systemd[1]: Finished tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
 2026-12-30T08:42:07+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 59.058s CPU time, 252.8M memory peak, 0B memory swap peak.
+2026-12-31T01:45:05+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,110 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,111 INFO Connected
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,132 INFO Logged on to server version 228
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,149 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,149 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,149 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,149 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,149 INFO API connection ready
+2026-12-31T01:45:06+00:00 <server> python[280138]: 2026-12-31 01:45:06,359 INFO Synchronization complete
