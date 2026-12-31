@@ -1,5 +1,5 @@
 {
- "time": "2026-12-31T11:35:28.731974+00:00",
+ "time": "2026-12-31T11:46:01.237758+00:00",
  "state": "recording",
  "day": "2026-12-31",
  "connected": true,
@@ -8,8 +8,8 @@
  "streaming": 55,
  "hot": [
   "JEM",
-  "POAS",
-  "VEEA"
+  "VEEA",
+  "POAS"
  ],
  "selection": "2026-12-11.strata3",
  "watch_selection": "2026-12-19.liquid18",
@@ -28,16 +28,16 @@
   "CRWD",
   "META",
   "AMZN",
-  "ADC",
-  "APO",
-  "FISV",
-  "GPC"
+  "FCX",
+  "PLTR",
+  "SCCO",
+  "ADC"
  ],
  "liquid_universe": 841,
  "hot_slots": {
   "JEM": "flex:switcher",
-  "POAS": "nonews",
-  "VEEA": "catalyst"
+  "VEEA": "catalyst",
+  "POAS": "nonews"
  },
  "no_data": [],
  "last_tick_age_s": 0,
@@ -48,7 +48,7 @@
   "YDDL"
  ],
  "line_cap": 55,
- "l1_rows_per_min": 697.5,
+ "l1_rows_per_min": 730.9,
  "watching": {
   "ADC": [
    "news 8-K 1.01 #70130",
@@ -79,8 +79,7 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "APO": [
-   "news 13D stake #70298",
-   "liquid news 13D stake"
+   "news 13D stake #70298"
   ],
   "ARVN": [
    "switcher tax_loss_rebound_long buy"
@@ -94,13 +93,10 @@
   "AVTX": [
    "switcher tax_loss_rebound_long buy"
   ],
-  "BBAR": [
-   "switcher tax_loss_rebound_long buy"
-  ],
   "BPAC": [
    "news merger-acquisition #70932",
    "crawler watchlist #1",
-   "scanner TOP_PERC_GAIN #15"
+   "scanner TOP_PERC_GAIN #5"
   ],
   "BTOC": [
    "news 8-K 5.02 #71254",
@@ -118,11 +114,7 @@
    "switcher tax_loss_rebound_long buy"
   ],
   "DFLI": [
-   "scanner HOT_BY_VOLUME #10"
-  ],
-  "DTST": [
-   "news 8-K 5.02 #70290",
-   "scanner TOP_PERC_LOSE #25"
+   "scanner TOP_PERC_GAIN #9"
   ],
   "EFC": [
    "news news #70474",
@@ -132,13 +124,9 @@
    "news 8-K 1.01 #70090",
    "switcher tax_loss_rebound_long buy"
   ],
-  "FISV": [
-   "news 8-K 5.02 #70065",
-   "liquid news 8-K 5.02"
-  ],
-  "GPC": [
-   "news 8-K 1.01 #70232",
-   "liquid news 8-K 1.01"
+  "FCX": [
+   "news news #71287",
+   "liquid news news, scanner TOP_PERC_GAIN"
   ],
   "GSHD": [
    "news legal #70181",
@@ -153,7 +141,7 @@
   ],
   "IE": [
    "switcher tax_loss_rebound_long buy",
-   "scanner TOP_PERC_GAIN #11"
+   "scanner TOP_PERC_GAIN #12"
   ],
   "INTC": [
    "news news #69735",
@@ -168,11 +156,15 @@
   ],
   "JLHL": [
    "news volatility pause #69881",
-   "scanner TOP_PERC_GAIN #7"
+   "scanner TOP_PERC_GAIN #11"
   ],
   "META": [
    "news news #69731",
    "liquid news news, scanner MOST_ACTIVE_USD"
+  ],
+  "MNSO": [
+   "news sec-6k #71267",
+   "switcher tax_loss_rebound_long buy"
   ],
   "MNTN": [
    "news legal #70516",
@@ -188,15 +180,15 @@
   ],
   "MWG": [
    "news mover 10% #69885",
-   "scanner TOP_PERC_LOSE #4"
+   "scanner TOP_PERC_LOSE #5"
   ],
   "NVDA": [
-   "news legal #69701",
+   "news legal #70497",
    "liquid news legal, scanner MOST_ACTIVE_USD"
   ],
   "NWGL": [
    "news mover 10% #69770",
-   "scanner TOP_PERC_LOSE #8"
+   "scanner TOP_PERC_LOSE #4"
   ],
   "OPFI": [
    "news 8-K 1.01 #70187",
@@ -206,11 +198,19 @@
    "news news #70467",
    "liquid news news, scanner MOST_ACTIVE_USD"
   ],
+  "PLTR": [
+   "news news #71275",
+   "liquid news news, scanner MOST_ACTIVE_USD"
+  ],
   "POAS": [
    "scanner TOP_PERC_GAIN #2"
   ],
   "QQQ": [
    "core"
+  ],
+  "SCCO": [
+   "news news #71274",
+   "liquid news news, scanner TOP_PERC_GAIN"
   ],
   "SDHI": [
    "news 8-K 1.01 #71253",
@@ -233,7 +233,7 @@
   ],
   "TRNR": [
    "news sec-8k #70366",
-   "scanner TOP_PERC_LOSE #17"
+   "scanner TOP_PERC_LOSE #18"
   ],
   "TSLA": [
    "news news #70002",
@@ -305,7 +305,7 @@
  ],
  "quiet": {
   "since": "2026-12-31T09:00:14+00:00",
-  "minutes": 154,
+  "minutes": 165,
   "missing": 0,
   "gaps": []
  },
@@ -314,29 +314,23 @@
    "NASDAQ",
    "IEX"
   ],
-  "POAS": [
+  "VEEA": [
    "NASDAQ",
    "IEX"
   ],
-  "VEEA": [
+  "POAS": [
    "NASDAQ",
    "IEX"
   ]
  },
  "rows": {
-  "l1": 115796,
-  "trades": 75935,
-  "quotes": 36099,
-  "depth": 101393,
+  "l1": 121533,
+  "trades": 78330,
+  "quotes": 36918,
+  "depth": 105281,
   "events": 419
  },
  "errors": [
-  {
-   "t": 1798711224,
-   "code": 101,
-   "symbol": null,
-   "msg": "Max number of tickers has been reached"
-  },
   {
    "t": 1798711224,
    "code": 300,
@@ -387,6 +381,12 @@
   },
   {
    "t": 1798716642,
+   "code": 101,
+   "symbol": "YDDL",
+   "msg": "Max number of tickers has been reached"
+  },
+  {
+   "t": 1798717543,
    "code": 101,
    "symbol": "YDDL",
    "msg": "Max number of tickers has been reached"
