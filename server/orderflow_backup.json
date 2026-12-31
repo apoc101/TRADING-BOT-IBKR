@@ -1,5 +1,5 @@
 {
- "today": "2026-12-29",
+ "today": "2026-12-30",
  "days": {
   "2026-12-08": {
    "rows": {
@@ -12,7 +12,8 @@
    "files": 10,
    "verified": true,
    "bytes": 7814071,
-   "mb": 7.8
+   "pruned": true,
+   "mb": 0
   },
   "2026-12-09": {
    "rows": {
@@ -191,25 +192,41 @@
     "depth": 1401528,
     "events": 2224
    },
-   "analysis": {
-    "rows": 37568,
-    "hot": [
-     "SNTI",
-     "SGLY",
-     "XRX",
-     "AUC",
-     "JUNS",
-     "POAS",
-     "CSAI",
-     "MOBX"
-    ],
-    "problems": [],
-    "signals": 7
-   },
    "files": 10,
    "verified": true,
    "bytes": 44502070,
    "mb": 44.5
+  },
+  "2026-12-30": {
+   "rows": {
+    "l1": 2497972,
+    "trades": 1236972,
+    "quotes": 642599,
+    "depth": 3024696,
+    "events": 2226
+   },
+   "analysis": {
+    "rows": 39636,
+    "hot": [
+     "DFLI",
+     "AKAN",
+     "JLHL",
+     "CYCU",
+     "SGLY",
+     "NWGL",
+     "WXM",
+     "SMX"
+    ],
+    "problems": [
+     "trade imbalance outside [-1, 1]",
+     "a 5-bar move over 200%: check for bad prints"
+    ],
+    "signals": 7
+   },
+   "files": 10,
+   "verified": true,
+   "bytes": 64516691,
+   "mb": 64.5
   }
  },
  "r2": true,
@@ -224,7 +241,7 @@
   "halts": 0
  },
  "history": {
-  "files": 96
+  "files": 75
  },
  "liquid_universe": {
   "refreshed": false,
