@@ -2,15 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-31T05:26:56+00:00 <server> python[280138]: 2026-12-31 05:26:56,143 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
-2026-12-31T05:27:01+00:00 <server> python[280138]: 2026-12-31 05:27:01,654 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
-2026-12-31T05:27:31+00:00 <server> python[280138]: 2026-12-31 05:27:31,767 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
-2026-12-31T05:27:31+00:00 <server> python[280138]: 2026-12-31 05:27:31,931 INFO Warning 1100, reqId -1: Connectivity between IBKR and Trader Workstation has been lost.
-2026-12-31T05:27:38+00:00 <server> python[280138]: 2026-12-31 05:27:38,537 INFO Warning 1102, reqId -1: Connectivity between IBKR and Trader Workstation has been restored - data maintained. All data farms are connected: eufarm; euhmds; ushmds; secdefeu.
-2026-12-31T05:29:03+00:00 <server> python[280138]: 2026-12-31 05:29:03,652 INFO 2025-07-18|NAK: trades done (35380) quotes done (22723), 1105 requests so far
-2026-12-31T05:53:08+00:00 <server> python[280138]: 2026-12-31 05:53:08,805 INFO 2025-07-21|OPEN: trades partial (53770) quotes partial (52229), 1225 requests so far
-2026-12-31T06:05:10+00:00 <server> python[280138]: 2026-12-31 06:05:10,288 INFO 2025-07-21|SABS: trades mismatch (None) quotes skipped (None), 1285 requests so far
-2026-12-31T06:14:24+00:00 <server> python[280138]: 2026-12-31 06:14:24,257 INFO 2025-07-21|HSDT: trades done (38938) quotes done (4876), 1331 requests so far
 2026-12-31T06:20:01+00:00 <server> python[280138]: 2026-12-31 06:20:01,354 INFO 2025-07-21|RDHL: trades done (11535) quotes done (14946), 1359 requests so far
 2026-12-31T06:20:25+00:00 <server> python[280138]: 2026-12-31 06:20:25,145 INFO 2025-07-21|PMN: trades empty (0) quotes empty (0), 1361 requests so far
 2026-12-31T06:32:27+00:00 <server> python[280138]: 2026-12-31 06:32:27,559 INFO 2025-07-22|KSS: trades mismatch (None) quotes skipped (None), 1421 requests so far
@@ -82,3 +73,12 @@ ActiveState=activating
 2027-01-01T04:29:11+00:00 <server> python[358947]: 2027-01-01 04:29:11,195 INFO 2025-07-28|CRVO: trades mismatch (None) quotes skipped (None), 818 requests so far
 2027-01-01T04:32:35+00:00 <server> python[358947]: 2027-01-01 04:32:35,773 INFO 2025-07-28|AIM: trades mismatch (None) quotes skipped (None), 835 requests so far
 2027-01-01T04:36:36+00:00 <server> python[358947]: 2027-01-01 04:36:36,530 INFO 2025-07-28|SIDU: trades done (8675) quotes done (10182), 855 requests so far
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,429 ERROR Peer closed connection.
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,430 WARNING 2025-07-29 SRPT: ConnectionError: Socket disconnect
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,441 INFO 2025-07-29|SRPT: trades partial (54737) quotes None (None), 921 requests so far
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,441 WARNING Gateway offline: waiting for it (until the night's stop)
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,442 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,442 INFO Disconnecting
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,442 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,442 ERROR Make sure API port on TWS/IBG is open
+2027-01-01T04:50:00+00:00 <server> python[358947]: 2027-01-01 04:50:00,442 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
