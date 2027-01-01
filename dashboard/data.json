@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2027-01-01T16:47:08.761686+00:00",
+ "generated_at": "2027-01-01T17:02:07.468902+00:00",
  "log_day": "2027-01-01",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 53170004801,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2027-01-01T17:01:34Z",
+    "updated_at": "2027-01-01T17:01:39Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53170004801"
+   },
+   {
     "id": 53168209223,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2027-01-01T16:46:34Z",
-    "updated_at": "2027-01-01T16:46:40Z",
+    "updated_at": "2027-01-01T16:47:15Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53168209223"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-31T20:16:35Z",
     "updated_at": "2026-12-31T20:17:26Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53031856243"
-   },
-   {
-    "id": 53029821168,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-31T20:01:34Z",
-    "updated_at": "2026-12-31T20:02:18Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53029821168"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -18485,7 +18485,7 @@
    "today_gbp": -0.36,
    "positions": 5,
    "priced": 5,
-   "at": "2027-01-01T11:47:08.183073-05:00"
+   "at": "2027-01-01T12:02:06.929224-05:00"
   },
   "account10_live": {
    "value_gbp": 1917.49,
@@ -18493,7 +18493,7 @@
    "today_gbp": 10.0,
    "positions": 9,
    "priced": 9,
-   "at": "2027-01-01T11:47:08.183073-05:00"
+   "at": "2027-01-01T12:02:06.929224-05:00"
   },
   "news_feeds": [
    {
@@ -24725,7 +24725,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2027-01-01T16:47:02.905475+00:00",
+  "fetched_at": "2027-01-01T17:02:01.247721+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -24739,22 +24739,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 1
+     "age": 2
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 1
+     "age": 2
     }
    ],
    "supporting": [
@@ -25619,6 +25619,63 @@
    ]
   },
   "signals": [
+   {
+    "at": "2027-01-01T17:00:26.323Z",
+    "s": "KGC",
+    "label": "legal",
+    "title": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Kinross Gold Corporation (KGC) - Investors Who Suffered Losses Are Encourage",
+    "url": "https://www.newsfilecorp.com/release/323142/SHAREHOLDER-ALERT-Bronstein-Gewirtz-Grossman-LLC-Announces-Class-Action-Against-Kinross-Gold-Corporation-KGC-Investors-Who-Suffered-Losses-Are-Encouraged-to-Contact-the-Firm",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 22509055374,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2027-01-01T17:00:26.323Z",
+    "s": "BBW",
+    "label": "legal",
+    "title": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Build-A-Bear Workshop, Inc. (BBW) - Investors Who Suffered Losses Are Encour",
+    "url": "https://www.newsfilecorp.com/release/324782/SHAREHOLDER-ALERT-Bronstein-Gewirtz-Grossman-LLC-Announces-Class-Action-Against-BuildABear-Workshop-Inc.-BBW-Investors-Who-Suffered-Losses-Are-Encouraged-to-Contact-the-Firm",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "10-20M",
+    "warn": [],
+    "lc": false,
+    "cap": 223947953,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2027-01-01T17:00:26.323Z",
+    "s": "EYPT",
+    "label": "legal",
+    "title": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against EyePoint, Inc. (EYPT) - Investors Who Suffered Losses Are Encouraged to Cont",
+    "url": "https://www.newsfilecorp.com/release/324801/SHAREHOLDER-ALERT-Bronstein-Gewirtz-Grossman-LLC-Announces-Class-Action-Against-EyePoint-Inc.-EYPT-Investors-Who-Suffered-Losses-Are-Encouraged-to-Contact-the-Firm",
+    "source": "news-newsfile",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": false,
+    "cap": 24463258,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2027-01-01T16:04:26.251Z",
     "s": "PFE",
@@ -27845,66 +27902,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2027-01-01T09:04:26.332Z",
-    "s": "GRID",
-    "label": "news",
-    "title": "Form 8.3 Disclosure - Gresham House Energy Storage Fund PLC",
-    "url": "https://www.streetinsider.com/Globe+Newswire?before_id=27529374",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": true,
-    "ours": false
-   },
-   {
-    "at": "2027-01-01T09:04:26.332Z",
-    "s": "PHAR",
-    "label": "news",
-    "title": "Pharos Energy plc Announces Admission of New Ordinary Shares",
-    "url": "https://www.investegate.co.uk/announcement/rns/pharos-energy--phar/admission-of-further-securities-to-trading/9950844",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 7613232774,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2027-01-01T08:32:26.311Z",
-    "s": "IBN",
-    "label": "news",
-    "title": "ICICI Bank Restores Digital Banking Services Following Technical Glitch",
-    "url": "https://www.finanznachrichten.de/nachrichten-branche/finanzdienstleistungen.htm",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 3559,
+  "signals_3d": 3545,
   "ours": []
  }
 }
