@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2027-01-01T19:32:04.425715+00:00",
+ "generated_at": "2027-01-01T19:47:11.767740+00:00",
  "log_day": "2027-01-01",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 53190114227,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2027-01-01T19:46:34Z",
+    "updated_at": "2027-01-01T19:46:46Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53190114227"
+   },
+   {
     "id": 53188315153,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2027-01-01T19:31:34Z",
-    "updated_at": "2027-01-01T19:31:39Z",
+    "updated_at": "2027-01-01T19:32:10Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53188315153"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2027-01-01T15:01:35Z",
     "updated_at": "2027-01-01T15:02:23Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53155642997"
-   },
-   {
-    "id": 53153942232,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2027-01-01T14:46:34Z",
-    "updated_at": "2027-01-01T14:48:34Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53153942232"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -18485,7 +18485,7 @@
    "today_gbp": -0.36,
    "positions": 5,
    "priced": 5,
-   "at": "2027-01-01T14:32:03.972528-05:00"
+   "at": "2027-01-01T14:47:11.338135-05:00"
   },
   "account10_live": {
    "value_gbp": 1917.49,
@@ -18493,7 +18493,7 @@
    "today_gbp": 10.0,
    "positions": 9,
    "priced": 9,
-   "at": "2027-01-01T14:32:03.972528-05:00"
+   "at": "2027-01-01T14:47:11.338135-05:00"
   },
   "news_feeds": [
    {
@@ -24725,7 +24725,7 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2027-01-01T19:31:59.143269+00:00",
+  "fetched_at": "2027-01-01T19:47:07.483681+00:00",
   "configured": true,
   "feed": {
    "ok": true,
@@ -24739,22 +24739,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -25619,6 +25619,25 @@
    ]
   },
   "signals": [
+   {
+    "at": "2027-01-01T19:32:26.272Z",
+    "s": "PBR.A",
+    "label": "news",
+    "title": "Petrobras Reduces Jet Fuel Prices by 20.9%",
+    "url": "https://www.marketscreener.com/news/brazil-s-petrobras-cuts-jet-fuel-prices-by-20-9-to-start-2027-ce7959d9df8bf62c",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": null,
+    "warn": [],
+    "lc": null,
+    "cap": null,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2027-01-01T19:04:26.520Z",
     "s": "SFM",
@@ -27881,28 +27900,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2027-01-01T10:10:26.314Z",
-    "s": "LULU",
-    "label": "legal",
-    "title": "LULU Deadline: LULU Investors Have Opportunity to Lead lululemon athletica inc. Securities Fraud Lawsuit",
-    "url": "https://www.prnewswire.com/news-releases/lulu-deadline-lulu-investors-have-opportunity-to-lead-lululemon-athletica-inc-securities-fraud-lawsuit-302976408.html",
-    "source": "news-prnewswire",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": true,
-    "cap": 10060166044,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 3434,
+  "signals_3d": 3420,
   "ours": []
  }
 }
