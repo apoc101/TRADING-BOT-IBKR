@@ -1,6 +1,6 @@
 # Post-day analysis, 2026-12-31
 
-Written 31 Dec 2026 21:34 UK.
+Written 01 Jan 2027 01:33 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -37,7 +37,7 @@ Written 31 Dec 2026 21:34 UK.
 - SWITCHER 10-slot account (recorded only): £1,907 (-93 since 4 Dec), 9 of 10 slots in use, against £2,004 for the 5-slot account.
 - WEEKLY PATTERNS: week ['2026-12-21', '2026-12-25']; indexes SPY 0.0176521, QQQ 0.00608827, IWM 0.0047225; moves with no news 58%
 - NEWS TRACKER (descriptive): biggest differences within a news type: offering, own_history big movers before (5%+): -6.4% d5 vs -2.2% for the type (663 events); offering, price under $5: -6.3% d5 vs -2.2% for the type (1219 events); offering, size under $300m: -6.2% d5 vs -2.2% for the type (1184 events)
-- SIGNALS (research loop, records only): 79 new signal(s) on the 2026-12-30 close from 17 idea(s), 0 from ideas that passed or nearly passed; 3731 trades open across all tested ideas.
+- SIGNALS (research loop, records only): 179 new signal(s) on the 2026-12-31 close from 26 idea(s), 0 from ideas that passed or nearly passed; 3785 trades open across all tested ideas.
 - SIGNALS forward (last 45 days): best is overnight_momentum_long main at +9.46% a trade over 24 closed (15 wins) [FAIL].
 - BOOK RISK (records only): the forward-test account is over name NOV 10.08% (cap 10%).
 - SITUATIONS: held or set up today and in a named event: JEM (halt_reopen), SES (earnings).
@@ -68,7 +68,7 @@ Nothing needs your attention from the other bots.
 | Setup and decision (reclaim) | 0 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | 0 fills today costing $0.00 against the quote. All 2 fills: +0.128% against the mid, +0.000% beyond the bid or ask, stops slipped n/a% |
-| Overseer | 30 of 30 checks clear |
+| Overseer | 31 of 31 checks clear |
 
 
 ## News lab: what prices did after each kind of news
@@ -122,7 +122,7 @@ By market mood (next day, against SPY): market up over 5 days +11.90% over 17001
 
 RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
 
-Ideas tested project-wide: 704. Last publish 2026-12-30.
+Ideas tested project-wide: 704. Last publish 2026-12-31.
 
 | Proposal | Tier | Test trades | Net/trade | Status |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ Near misses followed on new data (records only):
 
 | Idea | Tier | Backtest net/trade | New trades closed | New net/trade | Signals today |
 |---|---|---|---|---|---|
-| accounts_event_long_book | main | +2.52% | 1 | +0.70% | 0 |
+| accounts_event_long_book | main | +2.52% | 1 | +0.57% | 0 |
 | book_to_market_long | main | +2.93% | 0 |  | 0 |
 | buyback_shrink_long | small | +1.55% | 0 |  | 0 |
 | crash_drift_short | small | +0.52% | 1 | +4.04% | 0 |
@@ -166,16 +166,16 @@ Near misses followed on new data (records only):
 | smooth_momentum_long | small | +1.89% | 0 |  | 0 |
 | tax_momentum_long | main | +2.76% | 0 |  | 0 |
 | tax_momentum_long | small | +1.68% | 0 |  | 0 |
-| smallcap_fade_short_book | small | +5.96% | 11 | +10.41% | 0 |
-| strategy_switch_book | main | +2.27% | 27 | -0.21% | 0 |
-| strategy_switch_book | small | +2.27% | 27 | -0.21% | 0 |
-| strategy_switch_v12 | main | +2.34% | 28 | +1.96% | 0 |
-| strategy_switch_v13 | main | +2.35% | 25 | +1.24% | 0 |
-| strategy_switch_v13 | small | +2.35% | 25 | +1.24% | 0 |
-| strategy_switch_v2 | main | +2.28% | 27 | -0.21% | 0 |
-| strategy_switch_v2 | small | +2.28% | 27 | -0.21% | 0 |
-| strategy_switch_v5 | main | +2.32% | 27 | +0.46% | 0 |
-| strategy_switch_v7 | main | +2.39% | 24 | -6.01% | 0 |
+| smallcap_fade_short_book | small | +5.96% | 11 | +6.65% | 0 |
+| strategy_switch_book | main | +2.27% | 28 | -1.92% | 0 |
+| strategy_switch_book | small | +2.27% | 28 | -1.92% | 0 |
+| strategy_switch_v12 | main | +2.34% | 29 | -0.33% | 0 |
+| strategy_switch_v13 | main | +2.35% | 26 | -0.66% | 0 |
+| strategy_switch_v13 | small | +2.35% | 26 | -0.66% | 0 |
+| strategy_switch_v2 | main | +2.28% | 28 | -1.92% | 0 |
+| strategy_switch_v2 | small | +2.28% | 28 | -1.92% | 0 |
+| strategy_switch_v5 | main | +2.32% | 28 | -1.12% | 0 |
+| strategy_switch_v7 | main | +2.39% | 25 | -7.99% | 0 |
 
 ## Shadow strategies (research near misses on live data, records only)
 
@@ -205,7 +205,7 @@ Week ['2026-12-21', '2026-12-25'].
 - Moves with no news: 0.584795
 - Themes: halper, sadeh, acquired, commitment, campus, materials
 
-Nightly (2026-12-30): 79 new signals, 64 closed, 1506 open, 1040 closed in total.
+Nightly (2026-12-31): 179 new signals, 65 closed, 1631 open, 1105 closed in total.
 
 Ideas sent to the research loop so far: 9.
 
@@ -261,10 +261,10 @@ Closed so far by strategy: buyback_shrink_long 3 at -10.75%; crash_odds_short 4 
 
 | Tag | Events | Gap at open | First day | Next day | 5 days |
 |---|---|---|---|---|---|
-| filing/other news | 83867 | +0.02% | -0.08% | -0.11% | -0.72% |
+| filing/other news | 83867 | +0.02% | -0.08% | -0.12% | -0.72% |
 | earnings | 25662 | -0.03% | -0.10% | -0.12% | -0.69% |
 | contract/deal | 21264 | +0.25% | +0.08% | -0.18% | -0.77% |
-| m&a | 9308 | +0.35% | -0.01% | -0.29% | -1.21% |
+| m&a | 9308 | +0.35% | -0.01% | -0.28% | -1.21% |
 | analyst up | 8572 | +0.67% | +0.66% | -0.07% | -0.32% |
 | ai/tech theme | 7843 | +0.22% | -0.06% | -0.22% | -1.11% |
 | fda/clinical | 6125 | +0.07% | -0.33% | -0.31% | -1.22% |
@@ -287,42 +287,42 @@ Biggest differences within a type (30+ events, shrunk toward the type average):
 
 ## Research signals of the day (records only)
 
-From the research loop's file for the 2026-12-30 close: 79 new, 3731 open, 895 closed today, 3891 closed in the last 45 days.
+From the research loop's file for the 2026-12-31 close: 179 new, 3785 open, 133 closed today, 4746 closed in the last 45 days.
 
-New signals (entered at the next open if an idea were live): APPN long (bear_market_leader_long main, FAIL); AVPT long (bear_market_leader_long main, FAIL); EE long (bear_market_leader_long small, FAIL); OKTA long (bear_market_leader_long main, FAIL); RBRK long (bear_market_leader_long main, FAIL); AHRT long (dividend_month_long small, FAIL); BNS long (dividend_month_long main, FAIL); DAC long (dividend_month_long small, FAIL); DG long (dividend_month_long main, FAIL); ABT long (earnings_premium_long main, FAIL); ADC long (earnings_premium_long main, FAIL); ALK long (earnings_premium_long main, FAIL); BFC long (earnings_premium_long small, FAIL); BKU long (earnings_premium_long main, FAIL); BWB long (earnings_premium_long small, FAIL); CB long (earnings_premium_long main, FAIL); CME long (earnings_premium_long main, FAIL); COF long (earnings_premium_long main, FAIL); CTBI long (earnings_premium_long small, FAIL); DHR long (earnings_premium_long main, FAIL); ELS long (earnings_premium_long main, FAIL); ELV long (earnings_premium_long main, FAIL); EWBC long (earnings_premium_long main, FAIL); HCSG long (earnings_premium_long small, FAIL); HTB long (earnings_premium_long small, FAIL); ....
+New signals (entered at the next open if an idea were live): WEN long (bear_market_leader_long main, FAIL); FCX short (bear_rally_fade_short main, FAIL); HBM short (bear_rally_fade_short main, FAIL); IE short (bear_rally_fade_short small, FAIL); JEM short (bear_rally_fade_short small, FAIL); TGB short (bear_rally_fade_short small, FAIL); TGB short (close_spike_nonews_short small, FAIL); TGB long (coil_breakout_long small, FAIL); BIDU long (dividend_initiation_long main, FAIL); GAP long (dividend_month_long main, FAIL); GNTX long (dividend_month_long main, FAIL); JPM long (dividend_month_long main, FAIL); NYT long (dividend_month_long main, FAIL); SHOE long (dividend_month_long small, FAIL); AAL long (earnings_premium_long main, FAIL); ACNB long (earnings_premium_long small, FAIL); ALLE long (earnings_premium_long main, FAIL); AMAL long (earnings_premium_long small, FAIL); ARR long (earnings_premium_long main, FAIL); BANF long (earnings_premium_long main, FAIL); BANR long (earnings_premium_long main, FAIL); BBT long (earnings_premium_long main, FAIL); BFH long (earnings_premium_long main, FAIL); BMI long (earnings_premium_long main, FAIL); BPOP long (earnings_premium_long main, FAIL); ....
 
 | Idea | Tier | Verdict | New | Open | Closed (45 d) | Net a trade | Wins |
 |---|---|---|---|---|---|---|---|
 | overnight_momentum_long | main | FAIL | 0 | 18 | 24 | +9.46% | 15 |
 | sbc_heavy_short | main | FAIL | 0 | 0 | 10 | +7.96% | 7 |
+| trend_factor_long | small | FAIL | 0 | 0 | 10 | +6.83% | 6 |
 | erratic_cashflow_short | small | FAIL | 0 | 0 | 10 | +6.23% | 5 |
 | inventory_glut_short | main | FAIL | 0 | 0 | 10 | +6.13% | 5 |
 | sbc_heavy_short | small | FAIL | 0 | 0 | 30 | +5.86% | 21 |
-| results_volume_long | main | FAIL | 0 | 13 | 21 | +5.84% | 12 |
 | order_book_growth_long | small | FAIL | 0 | 0 | 30 | +5.70% | 14 |
 | atypical_firm_short | main | FAIL | 0 | 0 | 10 | +5.62% | 7 |
-| trend_factor_long | small | FAIL | 0 | 0 | 10 | +5.36% | 5 |
 | dilution_short | small | FAIL | 0 | 0 | 23 | +4.84% | 16 |
 | inplay_crash_short | small | FAIL | 0 | 0 | 13 | +4.83% | 8 |
-| theme_laggard_long | small | FAIL | 0 | 0 | 138 | +4.82% | 89 |
-| daytime_reversal_short | main | FAIL | 0 | 0 | 10 | +4.54% | 6 |
+| theme_laggard_long | small | FAIL | 3 | 0 | 138 | +4.82% | 89 |
+| results_volume_long | main | FAIL | 0 | 10 | 24 | +4.65% | 14 |
 | turn_of_month_momentum_long | small | FAIL | 0 | 30 | 30 | +4.40% | 16 |
 | smooth_momentum_long | main | FAIL | 0 | 0 | 10 | +4.36% | 5 |
 | rs_crash_day_long | small | FAIL | 0 | 0 | 17 | +4.17% | 11 |
 | inventory_glut_short | small | FAIL | 0 | 0 | 10 | +4.14% | 6 |
-| leader_shock_long | main | FAIL | 0 | 1 | 15 | +3.84% | 9 |
+| leader_shock_long | main | FAIL | 1 | 1 | 15 | +3.84% | 9 |
+| daytime_reversal_short | main | FAIL | 0 | 0 | 10 | +3.76% | 6 |
 | intraday_reversal_long | small | FAIL | 0 | 73 | 58 | +3.59% | 26 |
 | same_month_seasonality_long | main | FAIL | 0 | 0 | 10 | +3.48% | 6 |
-| theme_laggard_long | main | FAIL | 0 | 0 | 361 | +3.25% | 230 |
+| theme_laggard_long | main | FAIL | 5 | 0 | 361 | +3.25% | 230 |
 | follow_through_long | small | FAIL | 0 | 0 | 54 | +3.20% | 28 |
 | newsless_reversal_long | main | FAIL | 0 | 54 | 137 | +3.11% | 77 |
 | results_volume_long | small | FAIL | 0 | 3 | 10 | +3.04% | 6 |
-| short_capitulation_long | small | FAIL | 1 | 12 | 31 | +2.96% | 19 |
-| close_location_long | small | FAIL | 0 | 51 | 60 | +2.75% | 29 |
 | dilution_short | main | FAIL | 0 | 0 | 10 | +2.72% | 6 |
+| close_location_long | small | FAIL | 0 | 52 | 60 | +2.68% | 29 |
 | newsy_month_industry_long | small | FAIL | 0 | 0 | 17 | +2.59% | 10 |
 | erratic_cashflow_short | main | FAIL | 0 | 0 | 10 | +2.44% | 6 |
 | dtc_short | main | FAIL | 0 | 0 | 30 | +2.06% | 20 |
+| turn_of_month_momentum_long | main | FAIL | 0 | 30 | 30 | +2.04% | 18 |
 
 ## Situations and book risk (records only)
 
