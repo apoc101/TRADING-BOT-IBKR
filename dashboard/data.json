@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2027-01-01T14:32:05.202626+00:00",
+ "generated_at": "2027-01-01T14:48:27.425075+00:00",
  "log_day": "2027-01-01",
  "market": {
   "is_open": false,
@@ -13,12 +13,21 @@
   "last_error": null,
   "runs": [
    {
+    "id": 53153942232,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "started_at": "2027-01-01T14:46:34Z",
+    "updated_at": "2027-01-01T14:46:40Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53153942232"
+   },
+   {
     "id": 53152238560,
     "status": "completed",
     "conclusion": "success",
     "event": "workflow_dispatch",
     "started_at": "2027-01-01T14:31:34Z",
-    "updated_at": "2027-01-01T14:31:39Z",
+    "updated_at": "2027-01-01T14:32:12Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53152238560"
    },
    {
@@ -182,15 +191,6 @@
     "started_at": "2026-12-31T18:16:34Z",
     "updated_at": "2026-12-31T18:17:22Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53015393698"
-   },
-   {
-    "id": 53013216428,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2026-12-31T18:01:34Z",
-    "updated_at": "2026-12-31T18:02:28Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53013216428"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -18485,7 +18485,7 @@
    "today_gbp": -0.36,
    "positions": 5,
    "priced": 5,
-   "at": "2027-01-01T09:32:04.583263-05:00"
+   "at": "2027-01-01T09:48:26.843678-05:00"
   },
   "account10_live": {
    "value_gbp": 1917.49,
@@ -18493,7 +18493,7 @@
    "today_gbp": 10.0,
    "positions": 9,
    "priced": 9,
-   "at": "2027-01-01T09:32:04.583263-05:00"
+   "at": "2027-01-01T09:48:26.843678-05:00"
   },
   "news_feeds": [
    {
@@ -24725,12 +24725,12 @@
  },
  "fill_sim": null,
  "news": {
-  "fetched_at": "2027-01-01T14:31:59.540714+00:00",
+  "fetched_at": "2027-01-01T14:47:01.696946+00:00",
   "configured": true,
   "feed": {
    "ok": true,
    "why": null,
-   "age_minutes": 0
+   "age_minutes": 1
   },
   "health": {
    "ok": true,
@@ -24739,22 +24739,22 @@
     {
      "name": "sec-feed",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-prnewswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "news-businesswire",
      "status": "ok",
-     "age": 2
+     "age": 1
     },
     {
      "name": "movers",
      "status": "ok",
-     "age": 2
+     "age": 1
     }
    ],
    "supporting": [
@@ -25619,6 +25619,101 @@
    ]
   },
   "signals": [
+   {
+    "at": "2027-01-01T14:34:26.323Z",
+    "s": "PLNT",
+    "label": "news",
+    "title": "Planet Fitness Launches New Year Promotional Offer",
+    "url": "https://www.morningstar.com/news/pr-newswire/20270101ne28005/new-year-new-goals-planet-fitness-helps-everyone-prioritize-fitness-in-2027",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 4111937286,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2027-01-01T14:34:26.323Z",
+    "s": "ALK",
+    "label": "news",
+    "title": "Alaska Airlines Serves as Presenting Sponsor for Space Needle New Year's Celebration",
+    "url": "https://www.prnewswire.com/news-releases/the-west-coast-welcomes-2027-new-years-at-the-needle-302977228.html",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 3862591837,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2027-01-01T14:34:26.323Z",
+    "s": "CRCL",
+    "label": "news",
+    "title": "ARK Invest Increases Stake in Circle Internet Group, Inc.",
+    "url": "https://www.moomoo.com/hans/news/post/1008997102/ark-invest-s-year-end-2026-portfolio-rebalancing-significant-increase",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 11260115735,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2027-01-01T14:32:26.387Z",
+    "s": "BBUC",
+    "label": "news",
+    "title": "CDK Global Completes Recapitalization Transaction with Brookfield",
+    "url": "https://businessnewsthisweek.com/business/cdk-substantially-completes-capital-restructuring/",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 2502670943,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
+   {
+    "at": "2027-01-01T14:32:26.387Z",
+    "s": "RKLB",
+    "label": "news",
+    "title": "ARK Invest Increases Holdings in Rocket Lab Corporation",
+    "url": "https://www.moomoo.com/hans/news/post/1008997102/ark-invest-s-year-end-2026-portfolio-rebalancing-significant-increase",
+    "source": "news-benzinga",
+    "trust": "medium",
+    "fb": "over 50M",
+    "warn": [],
+    "lc": true,
+    "cap": 32833486534,
+    "ins": null,
+    "weak": null,
+    "conf": false,
+    "halt": null,
+    "first": false,
+    "ours": false
+   },
    {
     "at": "2027-01-01T14:26:26.241Z",
     "s": "SKHY",
@@ -27807,106 +27902,9 @@
     "halt": null,
     "first": false,
     "ours": false
-   },
-   {
-    "at": "2027-01-01T07:02:26.341Z",
-    "s": "TRBG",
-    "label": "news",
-    "title": "TurboGen Incoming CEO Arik Alcalay Purchases 25,817 Shares on Open Market",
-    "url": "https://www.globenewswire.com/news-release/2026/12/31/3428775/0/en/turbogen-s-incoming-ceo-arik-alcalay-purchases-25-817-shares-on-the-open-market.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": null,
-    "warn": [],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2027-01-01T07:02:26.341Z",
-    "s": "BOSC",
-    "label": "news",
-    "title": "B.O.S. Better Online Solutions Ltd. Changes Name to BOS Innovations Ltd.",
-    "url": "https://www.globenewswire.com/news-release/2026/12/31/3428845/10669/en/bos-changes-its-name-to-bos-innovations-ltd.html",
-    "source": "news-benzinga",
-    "trust": "medium",
-    "fb": "under 10M",
-    "warn": [],
-    "lc": false,
-    "cap": 26217924,
-    "ins": null,
-    "weak": null,
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2027-01-01T06:56:26.260Z",
-    "s": "MNTK",
-    "label": "legal",
-    "title": "MNTK INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Montauk Renewables (MNTK) Investors of Securities Class Action Lawsuit Deadline on January 25, ",
-    "url": "https://www.newsfilecorp.com/release/330502/MNTK-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-Montauk-Renewables-MNTK-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-25-2027",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "over 50M",
-    "warn": [],
-    "lc": false,
-    "cap": 95553607,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2027-01-01T06:18:26.319Z",
-    "s": "GOF",
-    "label": "offering",
-    "title": "GOF INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Guggenheim Strategic Opportunities Fund (GOF) Investors of Securities Class Action Lawsuit Deadl",
-    "url": "https://www.newsfilecorp.com/release/330495/GOF-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-Guggenheim-Strategic-Opportunities-Fund-GOF-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-25-2027",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": null,
-    "warn": [
-     "offering"
-    ],
-    "lc": null,
-    "cap": null,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
-   },
-   {
-    "at": "2027-01-01T05:50:26.240Z",
-    "s": "BBW",
-    "label": "legal",
-    "title": "BBW INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Build-A-Bear Workshop (BBW) Investors of Securities Class Action Lawsuit Deadline on January 19,",
-    "url": "https://www.newsfilecorp.com/release/330493/BBW-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-BuildABear-Workshop-BBW-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-19-2027",
-    "source": "news-newsfile",
-    "trust": "medium",
-    "fb": "10-20M",
-    "warn": [],
-    "lc": false,
-    "cap": 223947953,
-    "ins": null,
-    "weak": "name match",
-    "conf": false,
-    "halt": null,
-    "first": false,
-    "ours": false
    }
   ],
-  "signals_3d": 3778,
+  "signals_3d": 3685,
   "ours": []
  }
 }
