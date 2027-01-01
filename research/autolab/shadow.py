@@ -142,6 +142,33 @@ def _borrow_split(tr, side):
             "net_borrowable": float(tr["net"][ok].mean()) if ok.any() else None}
 
 
+def _open_split(mkt, tr, p):
+    """For a pooled idea (one that builds its own trade list): how many of its counted trades are positions still
+    OPEN and only marked at the latest close, and the average net of the ones that have really closed. A pooled
+    idea's own list carries its open positions, so its `closed_trades` and `net` move with every day's marks (a
+    single open short swung the pass-labelled average by 2 points on 31 Dec 2026). Same rule as the research
+    account: open = the holding period runs past the last day and no early exit has happened. ({} when the list
+    has no entry row or holding period to judge by.)"""
+    if not len(tr) or "ti" not in tr.columns or "days" not in tr.columns:
+        return {}
+    if "hold" in tr.columns:
+        hold = tr["hold"].to_numpy().astype(int)
+    elif isinstance(p, dict) and p.get("hold") is not None:
+        hold = int(p["hold"])
+    else:
+        return {}
+    ti = tr["ti"].to_numpy().astype(int)
+    xi = np.maximum(ti + tr["days"].to_numpy().astype(int), ti + 1)
+    still = (ti + hold > mkt.T - 1) & (xi >= mkt.T - 1)
+    done = tr["net"].to_numpy()[~still]
+    return {"open_marked": int(still.sum()), "closed_only": int((~still).sum()),
+            "net_closed_only": float(done.mean()) if len(done) else None}
+
+
+def _open_note(r, pct):
+    return f" ({r['open_marked']} open; {pct(r.get('net_closed_only'))} closed only)" if r.get("open_marked") else ""
+
+
 def _f(x):
     x = float(x)
     return None if not np.isfinite(x) else round(x, 6)
@@ -188,7 +215,7 @@ def run_shadow(mkt) -> list[dict]:
             clear_cache(keep_borrow=True)        # book / model families hold GBs of arrays
             out.append({**s, "closed_trades": len(tr), "net": float(tr["net"].mean()) if len(tr) else None,
                         "wins": int((tr["net"] > 0).sum()), "open_or_pending": [], "signals_on_latest_day": [],
-                        "as_of": str(mkt.dates[-1].date()), **_borrow_split(tr, rule.side)})
+                        "as_of": str(mkt.dates[-1].date()), **_borrow_split(tr, rule.side), **_open_split(mkt, tr, p)})
             continue
         ti, ni = events(mkt, fam.sig(mkt, tier, p), rule.hold, lo=pd.Timestamp(s["since"]),
                         hi=mkt.dates[-1] + pd.Timedelta(days=1))
@@ -205,12 +232,15 @@ def run_shadow(mkt) -> list[dict]:
     lines = ["# Forward log (new data only, no orders)", "",
              "Every idea the loop has tested, scored on data that arrived after it was tested. * = near miss being watched.",
              "Last column, shorts only: closed trades whose stock IBKR had no shares to lend on the entry day, and the "
-             "net per trade without them.", "",
+             "net per trade without them.",
+             "Pooled ideas (books, switcher versions) count their open positions at the latest close: where a count "
+             "reads like 28 (3 open; -1.2% closed only), 3 of the 28 are still open and the second figure is the "
+             "average of the 25 that have closed.", "",
              "| Idea | Tier | Since | Backtest net/trade | Closed trades since | Net/trade since | Wins | Open now | Signals on latest day | Not borrowable at entry |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for r in out:
         lines.append(f"| {r['family']}{' *' if r.get('near_miss') else ''} | {r['tier']} | {r['since']} | {pct(r.get('backtest_net'))} | "
-                     f"{r['closed_trades']} | {pct(r['net'])} | {r['wins']} | {', '.join(r['open_or_pending'][:8]) or '-'} | "
+                     f"{r['closed_trades']}{_open_note(r, pct)} | {pct(r['net'])} | {r['wins']} | {', '.join(r['open_or_pending'][:8]) or '-'} | "
                      f"{', '.join(r['signals_on_latest_day'][:8]) or '-'} | "
                      + (f"{r['closed_not_borrowable']} ({pct(r.get('net_borrowable'))} without)"
                         if r.get("closed_not_borrowable") else "-") + " |")
