@@ -1,20 +1,6 @@
 {
- "today": "2026-12-30",
+ "today": "2026-12-31",
  "days": {
-  "2026-12-08": {
-   "rows": {
-    "l1": 333675,
-    "trades": 108406,
-    "quotes": 60234,
-    "depth": 37374,
-    "events": 3055
-   },
-   "files": 10,
-   "verified": true,
-   "bytes": 7814071,
-   "pruned": true,
-   "mb": 0
-  },
   "2026-12-09": {
    "rows": {
     "l1": 1336915,
@@ -26,7 +12,8 @@
    "files": 10,
    "verified": true,
    "bytes": 36015068,
-   "mb": 36.0
+   "pruned": true,
+   "mb": 0
   },
   "2026-12-10": {
    "rows": {
@@ -205,28 +192,40 @@
     "depth": 3024696,
     "events": 2226
    },
+   "files": 10,
+   "verified": true,
+   "bytes": 64516691,
+   "mb": 64.5
+  },
+  "2026-12-31": {
+   "rows": {
+    "l1": 2578126,
+    "trades": 1073257,
+    "quotes": 385329,
+    "depth": 2853911,
+    "events": 2320
+   },
    "analysis": {
-    "rows": 39636,
+    "rows": 38817,
     "hot": [
-     "DFLI",
-     "AKAN",
-     "JLHL",
-     "CYCU",
-     "SGLY",
-     "NWGL",
-     "WXM",
-     "SMX"
+     "WNW",
+     "APVO",
+     "CPOP",
+     "SLXN",
+     "COPR",
+     "JEM",
+     "VEEA",
+     "POAS"
     ],
     "problems": [
-     "trade imbalance outside [-1, 1]",
      "a 5-bar move over 200%: check for bad prints"
     ],
     "signals": 7
    },
    "files": 10,
    "verified": true,
-   "bytes": 64516691,
-   "mb": 64.5
+   "bytes": 63555544,
+   "mb": 63.6
   }
  },
  "r2": true,
@@ -241,7 +240,7 @@
   "halts": 0
  },
  "history": {
-  "files": 75
+  "files": 81
  },
  "liquid_universe": {
   "refreshed": false,
