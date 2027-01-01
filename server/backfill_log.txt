@@ -2,31 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "names": 212,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "done": 212
-2026-12-31T08:38:21+00:00 <server> python[280138]:  },
-2026-12-31T08:38:21+00:00 <server> python[280138]:  "study": {
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "name_days": 416,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "updated": "2026-12-31T08:38:21+00:00",
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "signals": 21
-2026-12-31T08:38:21+00:00 <server> python[280138]:  },
-2026-12-31T08:38:21+00:00 <server> python[280138]:  "pool": {
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "live": 0,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "live_l1": 0,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "backfill": 10,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "gaps": 0,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "spreads": 0,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "history": 0,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "tape": 0,
-2026-12-31T08:38:21+00:00 <server> python[280138]:   "halts": 0
-2026-12-31T08:38:21+00:00 <server> python[280138]:  }
-2026-12-31T08:38:21+00:00 <server> python[280138]: }
-2026-12-31T08:38:21+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Deactivated successfully.
-2026-12-31T08:38:21+00:00 <server> systemd[1]: Finished tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
-2026-12-31T08:38:21+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 1min 31.951s CPU time, 286.7M memory peak, 0B memory swap peak.
-2027-01-01T01:45:08+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2027-01-01T01:45:08+00:00 <server> python[358947]: 2027-01-01 01:45:08,976 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2027-01-01T01:45:08+00:00 <server> python[358947]: 2027-01-01 01:45:08,977 INFO Connected
 2027-01-01T01:45:08+00:00 <server> python[358947]: 2027-01-01 01:45:08,995 INFO Logged on to server version 228
 2027-01-01T01:45:09+00:00 <server> python[358947]: 2027-01-01 01:45:09,038 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
 2027-01-01T01:45:09+00:00 <server> python[358947]: 2027-01-01 01:45:09,038 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
@@ -82,3 +57,28 @@ ActiveState=activating
 2027-01-01T05:00:00+00:00 <server> python[358947]: 2027-01-01 05:00:00,456 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
 2027-01-01T05:00:00+00:00 <server> python[358947]: 2027-01-01 05:00:00,456 ERROR Make sure API port on TWS/IBG is open
 2027-01-01T05:00:00+00:00 <server> python[358947]: 2027-01-01 05:00:00,456 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2027-01-01T05:02:00+00:00 <server> python[358947]: 2027-01-01 05:02:00,458 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2027-01-01T05:02:00+00:00 <server> python[358947]: 2027-01-01 05:02:00,459 INFO Disconnecting
+2027-01-01T05:02:00+00:00 <server> python[358947]: 2027-01-01 05:02:00,459 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2027-01-01T05:02:00+00:00 <server> python[358947]: 2027-01-01 05:02:00,459 ERROR Make sure API port on TWS/IBG is open
+2027-01-01T05:02:00+00:00 <server> python[358947]: 2027-01-01 05:02:00,459 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2027-01-01T05:04:00+00:00 <server> python[358947]: 2027-01-01 05:04:00,460 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2027-01-01T05:04:00+00:00 <server> python[358947]: 2027-01-01 05:04:00,460 INFO Disconnecting
+2027-01-01T05:04:00+00:00 <server> python[358947]: 2027-01-01 05:04:00,461 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2027-01-01T05:04:00+00:00 <server> python[358947]: 2027-01-01 05:04:00,461 ERROR Make sure API port on TWS/IBG is open
+2027-01-01T05:04:00+00:00 <server> python[358947]: 2027-01-01 05:04:00,461 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2027-01-01T05:06:00+00:00 <server> python[358947]: 2027-01-01 05:06:00,462 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2027-01-01T05:06:00+00:00 <server> python[358947]: 2027-01-01 05:06:00,463 INFO Disconnecting
+2027-01-01T05:06:00+00:00 <server> python[358947]: 2027-01-01 05:06:00,463 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2027-01-01T05:06:00+00:00 <server> python[358947]: 2027-01-01 05:06:00,463 ERROR Make sure API port on TWS/IBG is open
+2027-01-01T05:06:00+00:00 <server> python[358947]: 2027-01-01 05:06:00,463 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2027-01-01T05:08:00+00:00 <server> python[358947]: 2027-01-01 05:08:00,464 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2027-01-01T05:08:00+00:00 <server> python[358947]: 2027-01-01 05:08:00,465 INFO Disconnecting
+2027-01-01T05:08:00+00:00 <server> python[358947]: 2027-01-01 05:08:00,465 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2027-01-01T05:08:00+00:00 <server> python[358947]: 2027-01-01 05:08:00,465 ERROR Make sure API port on TWS/IBG is open
+2027-01-01T05:08:00+00:00 <server> python[358947]: 2027-01-01 05:08:00,465 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
+2027-01-01T05:10:00+00:00 <server> python[358947]: 2027-01-01 05:10:00,466 INFO Connecting to 127.0.0.1:4002 with clientId 61...
+2027-01-01T05:10:00+00:00 <server> python[358947]: 2027-01-01 05:10:00,467 INFO Disconnecting
+2027-01-01T05:10:00+00:00 <server> python[358947]: 2027-01-01 05:10:00,467 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
+2027-01-01T05:10:00+00:00 <server> python[358947]: 2027-01-01 05:10:00,467 ERROR Make sure API port on TWS/IBG is open
+2027-01-01T05:10:00+00:00 <server> python[358947]: 2027-01-01 05:10:00,467 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
