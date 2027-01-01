@@ -21,7 +21,6 @@ import gzip
 import io
 import json
 import os
-import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -40,23 +39,26 @@ _MEMO: dict = {}
 ALIASES = {
     "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
     "long_debt": ["LongTermDebt", "LongTermDebtNoncurrent"],
+    "deferred_revenue": ["ContractWithCustomerLiabilityCurrent", "DeferredRevenueCurrent",
+                         "ContractWithCustomerLiability", "DeferredRevenue"],
+    "cost_of_sales": ["CostOfRevenue", "CostOfGoodsAndServicesSold"],
 }
 
 
 def _rd_file(path: str) -> bytes:
-    """A file from origin/research-data, cached on disk (refetched when older than a day)."""
+    """A file from the research-data branch, cached on disk (refetched when older than a day)."""
     dest = CACHE / "research-data" / path
     if dest.exists() and (pd.Timestamp.now().timestamp() - dest.stat().st_mtime) < 86400:
         return dest.read_bytes()
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=300)
-    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/research-data:{path}"], capture_output=True, timeout=300)
-    if r.returncode != 0:
+    import datasrc
+    raw = datasrc.show("research-data", path)
+    if raw is None:
         if dest.exists():
             return dest.read_bytes()
         raise FileNotFoundError(f"research-data:{path} not found (run the backfill workflow with parts facts,sic,sp500)")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(r.stdout)
-    return r.stdout
+    dest.write_bytes(raw)
+    return raw
 
 
 def _memo(mkt, key, fn):
@@ -178,6 +180,62 @@ def russell_rank(mkt) -> np.ndarray:
             out[start:end] = rank
         return out
     return _memo(mkt, "russell_rank", build)
+
+
+def threshold_table() -> pd.DataFrame:
+    """Exchange Regulation SHO threshold lists (research-data fails/threshold.csv.gz): date, symbol, market."""
+    return pd.read_csv(io.BytesIO(_rd_file("fails/threshold.csv.gz")), compression="gzip", dtype=str)
+
+
+def threshold_list(mkt) -> np.ndarray:
+    """[T, N] bool: on an exchange threshold list published on the evening of session t (10,000+ shares and 0.5% of the
+    share count undelivered for 5 settlement days in a row). Known only AFTER the close of t: trade it from t+1."""
+    def build():
+        df = threshold_table()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        dd = mkt.dates.values.astype("datetime64[D]")
+        d = pd.to_datetime(df["date"]).values.astype("datetime64[D]")
+        t = np.searchsorted(dd, d)
+        n = df["symbol"].map(col)
+        ok = n.notna().values & (t < mkt.T)
+        ok[ok] &= dd[t[ok]] == d[ok]
+        out = np.zeros((mkt.T, mkt.N), bool)
+        out[t[ok], n[ok].astype(int).values] = True
+        return out
+    return _memo(mkt, "threshold_list", build)
+
+
+def ftd_table() -> pd.DataFrame:
+    """SEC fails-to-deliver rows of 10,000+ shares (research-data fails/ftd_<year>.csv.gz): settle_date, symbol, fails,
+    price, known (a cautious first usable date; the SEC posts each half month two to five weeks late)."""
+    import datasrc
+    files = sorted(f"fails/{f}" for f in datasrc.ls("research-data", "fails") if f.startswith("ftd_"))
+    if not files:
+        raise FileNotFoundError("research-data:fails/ftd_<year>.csv.gz not found (run the backfill workflow with parts ftd,threshold)")
+    return pd.concat([pd.read_csv(io.BytesIO(_rd_file(f)), compression="gzip") for f in files], ignore_index=True)
+
+
+def ftd_peak(mkt) -> np.ndarray:
+    """[T, N] float: the largest fails-to-deliver balance (shares) in the newest half-month file that was public by
+    the close of session t. 0 when the stock had no 10,000+ share row in that file; NaN before the first file."""
+    def build():
+        df = ftd_table()
+        col = {c: i for i, c in enumerate(mkt.cols)}
+        df = df[df["symbol"].isin(col)]
+        g = df.groupby(["known", "symbol"])["fails"].max().reset_index()
+        dd = mkt.dates.values.astype("datetime64[D]")
+        knowns = np.array(sorted(g["known"].unique()))
+        starts = np.searchsorted(dd, knowns.astype("datetime64[D]"))          # first session on or after `known`
+        out = np.full((mkt.T, mkt.N), np.nan)
+        for k, a, b in zip(knowns, starts, list(starts[1:]) + [mkt.T]):
+            if a >= mkt.T or b <= a:
+                continue
+            row = np.zeros(mkt.N)
+            sub = g[g["known"] == k]
+            row[sub["symbol"].map(col).values] = sub["fails"].values
+            out[a:b] = row
+        return out
+    return _memo(mkt, "ftd_peak", build)
 
 
 def ssr(mkt) -> np.ndarray:

@@ -5,7 +5,9 @@
 #  - research data upgrade (parts facts,sic,sp500): XBRL fundamentals incl. shares outstanding and public float ->
 #    sec/facts/, SIC sector codes -> sec/sic.csv.gz, S&P 500 membership history -> index/
 #    (research/news_history/fundamentals_backfill.py)
-# Runs here because sec.gov, FINRA, IBKR's FTP and iborrowdesk are not reachable from the cloud sessions.
+#  - delivery failures (parts ftd,threshold): SEC fails-to-deliver files and the exchanges' daily Regulation SHO
+#    threshold lists -> fails/ (research/news_history/fails_backfill.py)
+# Runs here because sec.gov, FINRA, the exchanges, IBKR's FTP and iborrowdesk are not reachable from the cloud sessions.
 name: Research backfill (SEC history)
 
 on:
@@ -15,7 +17,7 @@ on:
         description: "First year to keep"
         default: "2015"
       only:
-        description: "Which parts: 8k,insider,shares and/or shvol,shortint,ibkr,iborrowdesk and/or facts,sic,sp500"
+        description: "Which parts: 8k,insider,shares and/or shvol,shortint,ibkr,iborrowdesk and/or facts,sic,sp500,forms and/or ftd,threshold"
         default: "8k,insider,shares"
 
 concurrency:
@@ -55,21 +57,32 @@ jobs:
         run: python research/news_history/finra_backfill.py --out out_finra --parts "${{ inputs.only }}" --from "${{ inputs.from_year }}-01-01"
 
       - name: Fundamentals, sector codes, S&P 500 membership
-        if: contains(inputs.only, 'facts') || contains(inputs.only, 'sic') || contains(inputs.only, 'sp500')
+        if: contains(inputs.only, 'facts') || contains(inputs.only, 'sic') || contains(inputs.only, 'sp500') || contains(inputs.only, 'forms')
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           git fetch --depth 1 data research-data && git show FETCH_HEAD:sec/tickers_old.csv.gz > "$RUNNER_TEMP/old.csv.gz" || true
-          parts=$(echo "${{ inputs.only }}" | tr ',' '\n' | grep -E '^(facts|sic|sp500)$' | paste -sd, -)
+          parts=$(echo "${{ inputs.only }}" | tr ',' '\n' | grep -E '^(facts|sic|sp500|forms)$' | paste -sd, -)
           python research/news_history/fundamentals_backfill.py --out out_fund/sec --work "$RUNNER_TEMP/fund" \
             --from-year "${{ inputs.from_year }}" --parts "$parts" --old-tickers "$RUNNER_TEMP/old.csv.gz"
 
+      - name: Delivery failures (SEC fails to deliver, exchange threshold lists)
+        if: contains(inputs.only, 'ftd') || contains(inputs.only, 'threshold')
+        timeout-minutes: 60          # a slow source must not cost the parts already downloaded: the save step still runs
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          parts=$(echo "${{ inputs.only }}" | tr ',' '\n' | grep -E '^(ftd|threshold)$' | paste -sd, -)
+          python research/news_history/fails_backfill.py --out out_fails --parts "$parts" --from-year "${{ inputs.from_year }}"
+
       - name: Save to branch research-data
         run: |
-          ls -la out out_finra || true
+          ls -la out out_finra out_fails || true
           git fetch --depth 1 data research-data && git worktree add -B research-data rd FETCH_HEAD || git worktree add --orphan -b research-data rd
           if [ -d out ]; then mkdir -p rd/sec && cp out/* rd/sec/; fi
           if [ -d out_finra ]; then mkdir -p rd/finra && cp out_finra/* rd/finra/; fi
+          if [ -d out_fails ]; then mkdir -p rd/fails && cp out_fails/* rd/fails/; fi
           if [ -d out_fund ]; then mkdir -p rd/sec rd/index && cp -r out_fund/sec/. rd/sec/ && { [ -d out_fund/index ] && cp -r out_fund/index/. rd/index/ || true; }; fi
           cd rd
           git config user.name "research-backfill"

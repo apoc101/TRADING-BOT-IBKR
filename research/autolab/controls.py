@@ -222,10 +222,8 @@ def _spread_bands():
     day dollar-volume band. Cached per process; {} when unreadable."""
     if "b" not in _SPREADS:
         try:
-            import subprocess
-            raw = subprocess.run(["gh", "api", "repos/apoc101/trading-bot-ibkr/contents/server/orderflow_pool/"
-                                  "spread_bands.json?ref=paper-log", "-H", "Accept: application/vnd.github.raw"],
-                                 capture_output=True, check=True, timeout=60).stdout
+            import datasrc
+            raw = datasrc.api_raw("paper-log", "server/orderflow_pool/spread_bands.json", timeout=60)
             d = json.loads(raw)
             _SPREADS["b"] = {(c["part"], c["price_band"], c["dollar_vol_band"]): c["half_spread_bps_median"] / 1e4
                              for c in d.get("cells", []) if c.get("name_days", 0) >= SPREAD_MIN_NAMEDAYS}

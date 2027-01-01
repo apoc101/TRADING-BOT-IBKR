@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -42,9 +41,11 @@ def fee_panel(mkt):
     if "F" not in _F:
         if not FEE_FILE.exists():
             FEE_FILE.parent.mkdir(parents=True, exist_ok=True)
-            FEE_FILE.write_bytes(subprocess.run(
-                ["gh", "api", "repos/apoc101/trading-bot-ibkr/contents/finra/ibkr_fee_history.csv.gz?ref=research-data",
-                 "-H", "Accept: application/vnd.github.raw"], check=True, capture_output=True).stdout)
+            import datasrc
+            raw = datasrc.api_raw("research-data", "finra/ibkr_fee_history.csv.gz", timeout=600)
+            if raw is None:
+                raise FileNotFoundError("research-data:finra/ibkr_fee_history.csv.gz could not be read")
+            FEE_FILE.write_bytes(raw)
         x = pd.read_csv(FEE_FILE, usecols=["date", "symbol", "fee"], parse_dates=["date"])
         col = {c: i for i, c in enumerate(mkt.cols)}
         x = x[x.symbol.isin(col)]

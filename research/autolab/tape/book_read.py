@@ -10,11 +10,12 @@ Not a gated test: a handful of sessions on 3-6 names a day. Writes reports/tape/
 Usage: python research/autolab/tape/book_read.py [--since 2026-12-09] [--cache /tmp/ofpool]
 """
 from __future__ import annotations
-import argparse, base64, io, json, subprocess
+import argparse, base64, io, json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 
-REPO = "apoc101/TRADING-BOT-IBKR"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import datasrc  # noqa: E402  (where the data branches live: config/data_repo.txt)
 OUT = Path(__file__).resolve().parents[1] / "reports" / "tape"
 SIGNALS = ["depth_imb5", "depth_imb10", "l1_imb", "ofi_norm", "trade_imb", "block_share", "speed", "spread_bps",
            "avg_size", "book_levels"]
@@ -22,17 +23,11 @@ HORIZONS = ["fwd_1", "fwd_5", "fwd_15"]
 
 
 def gh_raw(path: str) -> bytes | None:
-    r = subprocess.run(["gh", "api", f"repos/{REPO}/contents/{path}?ref=paper-log", "-H",
-                        "Accept: application/vnd.github.raw"], capture_output=True)
-    if r.returncode != 0 or r.stdout[:1] == b"{" and b'"Not Found"' in r.stdout[:200]:
-        return None
-    return r.stdout
+    return datasrc.api_raw("paper-log", path)
 
 
 def gh_list(path: str) -> list[str]:
-    r = subprocess.run(["gh", "api", f"repos/{REPO}/contents/{path}?ref=paper-log", "--jq", ".[].name"],
-                       capture_output=True, text=True)
-    return r.stdout.split() if r.returncode == 0 else []
+    return datasrc.api_ls("paper-log", path)
 
 
 def load_live(since: str, cache: Path, folder: str = "live") -> pd.DataFrame:

@@ -6,7 +6,6 @@ Float and retail float are not in free SEC data; shares outstanding is the close
 from __future__ import annotations
 
 import io
-import subprocess
 
 import numpy as np
 import pandas as pd
@@ -23,9 +22,10 @@ def load(mkt) -> np.ndarray:
         a = np.load(path)
         if a.shape == (mkt.T, mkt.N):
             return a
-    subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "research-data"], capture_output=True, timeout=300)
-    raw = subprocess.run(["git", "-C", str(REPO), "show", "origin/research-data:sec/shares.csv.gz"],
-                         capture_output=True, timeout=300, check=True).stdout
+    import datasrc
+    raw = datasrc.show("research-data", "sec/shares.csv.gz")
+    if raw is None:
+        raise FileNotFoundError("research-data:sec/shares.csv.gz could not be read")
     df = pd.read_csv(io.BytesIO(raw), compression="gzip", parse_dates=["filed"])
     df = df[df["shares"] > 0].sort_values("filed")
     col = {s: i for i, s in enumerate(mkt.cols)}

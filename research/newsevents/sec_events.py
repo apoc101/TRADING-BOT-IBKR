@@ -76,7 +76,8 @@ def shares_matrix(folder: Path, dates: pd.DatetimeIndex, cols: np.ndarray) -> np
     s = s[s["shares"] > 0]
     s["filed"] = pd.to_datetime(s["filed"])
     s = s.sort_values("filed").drop_duplicates(["ticker", "filed"], keep="last")
-    keep = [c for c in cols if c in set(s["ticker"])]
+    have = set(s["ticker"])
+    keep = [c for c in cols if c in have]
     w = s.pivot(index="filed", columns="ticker", values="shares").reindex(columns=keep)
     when = pd.DataFrame(np.where(w.notna(), w.index.to_numpy()[:, None], np.datetime64("NaT")),
                         index=w.index, columns=w.columns).astype("datetime64[ns]")

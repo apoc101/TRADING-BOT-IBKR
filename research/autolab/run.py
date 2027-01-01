@@ -36,6 +36,9 @@ def main():
     ap.add_argument("--force-daily", action="store_true", help="re-run the once-per-panel-date jobs anyway")
     a = ap.parse_args()
     sys.stdout.reconfigure(line_buffering=True)   # progress survives a kill
+    if not (Path(__file__).parent / "ledger" / "ideas.jsonl").exists():   # fresh clone: the ledger and reports
+        import datasrc                                                    # live on the results branch, not in
+        datasrc.pull_results()                                            # the code repo (see datasrc.py)
     restore_ledger()
     today = dt.date.today().isoformat()
     tiers = a.tiers.split(",")
@@ -80,13 +83,14 @@ def main():
             print(f"scenario now: VIX {n['vix']}, S&P trend {n['spy_trend']}, S&P vol {n['spy_vol']}, movers {n['movers']}")
         except Exception as e:
             print("scenario report skipped:", e)
-        del fwd
-        clear_cache()
-        import gc, subprocess
-        gc.collect()
-        subprocess.run([sys.executable, str(Path(__file__).with_name("switch_tables.py")), str(a.max_age_days)])
-        state_p.parent.mkdir(exist_ok=True)
-        state_p.write_text(_json.dumps({"panel_date": panel_date, "done_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}))
+        # The panel and caches stay in this process's memory even after del (OOM kills 14-16 Dec), so hand the rest
+        # to a fresh process: os.execv replaces this one, then switch tables, the daily-state stamp and publish run.
+        write_reports(today, done)
+        mirror_ledger()
+        import os
+        sys.stdout.flush()
+        os.execv(sys.executable, [sys.executable, str(Path(__file__).with_name("daily_finish.py")), panel_date,
+                                  today, str(a.max_age_days)] + (["--no-publish"] if a.no_publish else []))
     clear_cache()
     write_reports(today, done)
     mirror_ledger()

@@ -12,6 +12,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import datasrc
 from controls import HERE
 
 REPO = HERE.parents[1]
@@ -19,6 +20,7 @@ FILES = ("latest.json", "scoreboard.md", "proposals.md", "forward.md", "forward.
          "scenarios.json", "scenarios.md", "extended_hours_study.md", "deposit_sim.json", "switch_today.json",
          "switch_account.json",
          "intraday_ack.json",     # the receipt for the hourly intraday pattern engine (docs/intraday-patterns.md)
+         "data_freshness.json",   # newest day in each research data store and the ideas a stale one silences
          "tape_learnings.json")   # "what the bot learned" for the dashboard Server page (tape/learnings.py)     # the receipt for the hourly intraday pattern engine (docs/intraday-patterns.md)
 
 
@@ -38,7 +40,7 @@ def publish(today: str) -> bool:
     with tempfile.TemporaryDirectory() as tmp:
         wt = Path(tmp) / "paper-log"
         for attempt in range(4):
-            _run("git", "fetch", "-q", "origin", "paper-log", cwd=REPO)
+            _run("git", "fetch", "-q", datasrc.remote(), "paper-log", cwd=REPO)
             if wt.exists():
                 _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO)
             r = _run("git", "worktree", "add", "-q", "--detach", str(wt), "FETCH_HEAD", cwd=REPO)
@@ -61,7 +63,7 @@ def publish(today: str) -> bool:
                 print("publish: nothing changed"); _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO); return True
             _run("git", "-c", "user.name=research-loop", "-c", "user.email=research-loop@users.noreply.github.com",
                  "commit", "-q", "-m", f"Research loop results {today}", cwd=wt)
-            r = _run("git", "push", "-q", "origin", "HEAD:paper-log", cwd=wt)
+            r = _run("git", "push", "-q", datasrc.remote(), "HEAD:paper-log", cwd=wt)
             _run("git", "worktree", "remove", "--force", str(wt), cwd=REPO)
             if r.returncode == 0:
                 print("publish: results pushed to paper-log/autolab/"); return True
