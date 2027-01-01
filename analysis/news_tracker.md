@@ -8,7 +8,7 @@ Descriptive only: the news history starts 29 Apr 2026, inside the research loop'
 
 | Tag | Events | Stocks | Gap at open | First day | Next day | 5 days | 5d up share |
 |---|---|---|---|---|---|---|---|
-| filing/other news | 83,867 | 6,452 | +0.02% | -0.08% | -0.12% | -0.72% | 45% |
+| filing/other news | 83,867 | 6,452 | +0.02% | -0.08% | -0.11% | -0.72% | 45% |
 | earnings | 25,662 | 5,289 | -0.03% | -0.10% | -0.12% | -0.69% | 45% |
 | contract/deal | 21,264 | 3,811 | +0.25% | +0.08% | -0.18% | -0.77% | 45% |
 | m&a | 9,308 | 2,945 | +0.35% | -0.01% | -0.28% | -1.21% | 44% |
@@ -44,4 +44,4 @@ Descriptive only: the news history starts 29 Apr 2026, inside the research loop'
 | contract/deal | own_history | big movers before (5%+) | x_d5 | 1986 | -3.68% | -3.58% | -0.77% |
 | reverse split | spy_trend | SPY below 20-day avg | x_d5 | 465 | -6.97% | -6.50% | -3.71% |
 | filing/other news | own_history | big movers before (5%+) | x_d5 | 7664 | -3.36% | -3.33% | -0.72% |
-| m&a | price | under $5 | x_d5 | 1530 | -3.90% | -3.79% | -1.21% |
+| m&a | price | under $5 | x_d5 | 1531 | -3.90% | -3.79% | -1.21% |

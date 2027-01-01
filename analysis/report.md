@@ -1,6 +1,6 @@
-# Post-day analysis, 2026-12-31
+# Post-day analysis, 2027-01-01
 
-Written 01 Jan 2027 01:33 UK.
+Written 01 Jan 2027 21:33 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -33,15 +33,15 @@ Written 01 Jan 2027 01:33 UK.
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v13 main, +2.35%/trade on 2650 test trades
 - RESEARCH PROPOSAL (awaiting James): strategy_switch_v13 small, +2.35%/trade on 2650 test trades
 - SWITCHER (records only): conditions VIX <20, S&P trend down, movers cold; 13 of 24 strategies on; 3 pick(s) lined up for the next open: DAN buy (buyback_shrink_long main), FLR buy (buyback_shrink_long main), PAYC buy (buyback_shrink_long main).
-- SWITCHER account: £2,004 on £2,000 paid in (+4 since the forward test began on 4 Dec), 5 of 5 slots in use; full record 27 open, 32 closed at -1.27% a trade.
-- SWITCHER 10-slot account (recorded only): £1,907 (-93 since 4 Dec), 9 of 10 slots in use, against £2,004 for the 5-slot account.
+- SWITCHER account: £2,254 on £2,250 paid in (+4 since the forward test began on 4 Dec), 5 of 5 slots in use; full record 27 open, 32 closed at -1.27% a trade.
+- SWITCHER 10-slot account (recorded only): £2,157 (-93 since 4 Dec), 9 of 10 slots in use, against £2,254 for the 5-slot account.
+- SWITCHER: the bot's signals differ from the research loop's on 4 of 18 strategies; check the data before trusting either.
 - WEEKLY PATTERNS: week ['2026-12-21', '2026-12-25']; indexes SPY 0.0176521, QQQ 0.00608827, IWM 0.0047225; moves with no news 58%
 - NEWS TRACKER (descriptive): biggest differences within a news type: offering, own_history big movers before (5%+): -6.4% d5 vs -2.2% for the type (663 events); offering, price under $5: -6.3% d5 vs -2.2% for the type (1219 events); offering, size under $300m: -6.2% d5 vs -2.2% for the type (1184 events)
 - SIGNALS (research loop, records only): 179 new signal(s) on the 2026-12-31 close from 26 idea(s), 0 from ideas that passed or nearly passed; 3785 trades open across all tested ideas.
 - SIGNALS forward (last 45 days): best is overnight_momentum_long main at +9.46% a trade over 24 closed (15 wins) [FAIL].
-- BOOK RISK (records only): the forward-test account is over name NOV 10.08% (cap 10%).
-- SITUATIONS: held or set up today and in a named event: JEM (halt_reopen), SES (earnings).
 - 2026-12-25: signals not recorded (no scores, or the day's bars are not complete)
+- 2027-01-01: signals not recorded (no scores, or the day's bars are not complete)
 
 ## Scorecard (real paper trades, IBKR Tiered fees taken off)
 
@@ -54,7 +54,7 @@ Strategy against its matched random trades: 0 pairs, average edge n/a points. No
 
 ## Plumbing
 
-- Passes run: 26 of 25
+- Passes run: 0 of 25
 - Live signals seen by the bot: 0, bought 0
 - Problems: none
 
@@ -68,12 +68,12 @@ Nothing needs your attention from the other bots.
 | Setup and decision (reclaim) | 0 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | 0 fills today costing $0.00 against the quote. All 2 fills: +0.128% against the mid, +0.000% beyond the bid or ask, stops slipped n/a% |
-| Overseer | 31 of 31 checks clear |
+| Overseer | 1 of 1 checks clear |
 
 
 ## News lab: what prices did after each kind of news
 
-43783 of 45118 stored signals measured over 20 day(s) from 2026-12-03; 19853 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
+43783 of 45753 stored signals measured over 20 day(s) from 2026-12-03; 19853 were on stocks the bot may trade ($1bn+, $5+, $10m a day). Bought at the first 15-minute bar after the crawler saw the news, results against SPY, before costs. **A news type needs 30 events before it means anything; until then this is a count, not evidence.**
 
 **Stocks the bot may trade**
 
@@ -99,23 +99,23 @@ Nothing needs your attention from the other bots.
 
 | News type | Events | To the close | Next day | 5 days | Next-day wins | Cost | Enough data |
 |---|---|---|---|---|---|---|---|
-| news | 12453 | -0.18% | +3.02% (12089) | +5.29% (10734) | 44% | 0.57% | yes |
+| news | 12453 | -0.18% | +3.02% (12089) | +5.29% (10735) | 44% | 0.57% | yes |
 | other news | 3099 | -0.30% | +6.96% (3041) | +21.23% (2743) | 43% | 0.92% | yes |
-| sec 8k | 2663 | -0.61% | +8.86% (2575) | +23.37% (2228) | 41% | 1.07% | yes |
+| sec 8k | 2663 | -0.61% | +8.86% (2576) | +23.36% (2229) | 42% | 1.07% | yes |
 | insider sell | 1987 | -0.21% | -0.36% (1940) | +1.14% (1733) | 44% | 0.36% | yes |
 | mover 10% | 1602 | -0.02% | +7.76% (1512) | +29.12% (1160) | 39% | 1.59% | yes |
-| sec 6k | 1538 | -0.23% | +29.59% (1456) | +71.71% (1211) | 47% | 1.37% | yes |
+| sec 6k | 1538 | -0.23% | +29.56% (1457) | +71.65% (1212) | 47% | 1.37% | yes |
 | mover 25% | 972 | -0.17% | +10.41% (926) | +33.97% (726) | 37% | 1.61% | yes |
 | legal | 902 | -0.10% | -0.59% (856) | -0.81% (667) | 44% | 0.74% | yes |
 | insider buy | 790 | +0.39% | +0.47% (767) | +1.82% (693) | 48% | 0.69% | yes |
-| 8 k 7.01 | 784 | -1.07% | +29.76% (758) | +47.16% (680) | 41% | 1.04% | yes |
+| 8 k 7.01 | 784 | -1.07% | +29.76% (758) | +47.09% (681) | 41% | 1.04% | yes |
 | 8 k 8.01 | 764 | -0.62% | +5.40% (743) | +27.20% (656) | 42% | 0.91% | yes |
 | 8 k 5.02 | 690 | -1.06% | -1.63% (674) | +1.11% (589) | 39% | 0.79% | yes |
 | 8 k 1.01 | 513 | -0.57% | -1.23% (484) | +3.24% (388) | 40% | 1.19% | yes |
 | offering | 510 | -1.06% | +49.86% (487) | +83.04% (415) | 38% | 1.91% | yes |
-| volatility pause | 404 | +0.08% | -3.88% (384) | -10.13% (309) | 39% | 0.65% | yes |
+| volatility pause | 404 | +0.08% | -3.79% (386) | -10.13% (309) | 39% | 0.65% | yes |
 
-By market mood (next day, against SPY): market up over 5 days +11.90% over 17001 events; market down over 5 days +2.46% over 25354 events.
+By market mood (next day, against SPY): market up over 5 days +11.90% over 17006 events; market down over 5 days +2.46% over 25354 events.
 
 
 ## Research loop (nightly, proposals only)
@@ -179,7 +179,7 @@ Near misses followed on new data (records only):
 
 ## Shadow strategies (research near misses on live data, records only)
 
-As of 2026-12-31: 3 running, 5 waiting for data or code.
+As of 2027-01-01: 3 running, 5 waiting for data or code.
 
 | Strategy | Tier | Side | Forward trades | Net/trade | Wins | Backtest | Open | New tonight |
 |---|---|---|---|---|---|---|---|---|
@@ -211,11 +211,11 @@ Ideas sent to the research loop so far: 9.
 
 ## Strategy switcher (forward test, records only)
 
-Signals from the 2026-12-31 close. Conditions: VIX <20, S&P trend down, movers cold (older research table).
+Signals from the 2026-12-31 close. Conditions: VIX <20, S&P trend down, movers cold.
 
-Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result, 5 open at most): £2,004 on £2,000 paid in, +4 since 4 Dec, 5 of 5 slots in use.
+Account (started at £2,000 on 4 Dec; 2.5% to 10% a position by expected result, 5 open at most): £2,254 on £2,250 paid in, +4 since 4 Dec, 5 of 5 slots in use.
 
-10-slot account (recorded only; same start, picks, stakes and skips, up to 10 open): £1,907, -93 since 4 Dec, 9 of 10 slots in use, 4 closed.
+10-slot account (recorded only; same start, picks, stakes and skips, up to 10 open): £2,157, -93 since 4 Dec, 9 of 10 slots in use, 4 closed.
 
 Full record (every pick, no cap): started with 27 positions; 27 open, 32 closed at -1.27% a trade (15 wins); picks made live: 32, closed 9 at -5.10%.
 
@@ -261,7 +261,7 @@ Closed so far by strategy: buyback_shrink_long 3 at -10.75%; crash_odds_short 4 
 
 | Tag | Events | Gap at open | First day | Next day | 5 days |
 |---|---|---|---|---|---|
-| filing/other news | 83867 | +0.02% | -0.08% | -0.12% | -0.72% |
+| filing/other news | 83867 | +0.02% | -0.08% | -0.11% | -0.72% |
 | earnings | 25662 | -0.03% | -0.10% | -0.12% | -0.69% |
 | contract/deal | 21264 | +0.25% | +0.08% | -0.18% | -0.77% |
 | m&a | 9308 | +0.35% | -0.01% | -0.28% | -1.21% |
@@ -326,17 +326,13 @@ New signals (entered at the next open if an idea were live): WEN long (bear_mark
 
 ## Situations and book risk (records only)
 
-110 stocks labelled on 2026-12-31; market cell <20|down|cold. halt_reopen 10, offering 2, earnings 2, news_gap_up 4, no_news_gap_up 4, no_news_gap_down 3, news_mover_up 1, news_mover_down 3, no_news_mover_up 14, no_news_mover_down 25, news_no_move 4, quiet 38.
+26 stocks labelled on 2027-01-01; market cell <20|down|cold. news_no_move 1, quiet 25.
 
 | Stock | Why it is on the list | Strategy | Event | Catalyst | Move | Chart |
 |---|---|---|---|---|---|---|
-| JEM | forward_book | reverse_split_short | halt_reopen | no news | up 15%+ | bear |
-| SES | forward_book | reverse_split_short | earnings | earnings | down 15%+ | bear |
-| BEP | forward_book | first_new_high_long | news_no_move | contract/deal | down 0-5% | bull |
-| DD | forward_book | first_new_high_long | news_no_move | analyst | down 0-5% |  |
-| MAMA | forward_book | new_low_capitulation_long | news_no_move | legal | down 0-5% | bull |
+| SMX | forward_book | reverse_split_short | news_no_move | filing/other news |  |  |
 
-- forward_account: 5 positions, long 26.82%, short 0%. Over: name NOV 10.08% against a cap of 10%.
+- forward_account: 5 positions, long 23.84%, short 0%. Inside every cap.
 - forward_all: 27 positions, long 115.0%, short 20.0%. Over: gross 135.0% against a cap of 100%; long 115.0% against a cap of 80%.
 
 Nothing is blocked: the caps in config/book_risk.yaml are measured only until James switches them on.
