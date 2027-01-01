@@ -384,3 +384,22 @@ def test_holiday_tape_marks_two_sessions_either_side_of_holidays_and_early_close
     kept = pd.Series(families._outside_holiday_tape(m, sig)[:, 0], index=dates)
     assert not kept[pd.Timestamp("2024-06-28")] and kept[pd.Timestamp("2024-06-27")]     # entry day decides, not signal day
     assert kept[pd.Timestamp("2024-07-08")] and not kept[pd.Timestamp("2024-07-05")]
+
+
+def test_forward_log_separates_open_positions_of_pooled_ideas():
+    """A pooled idea's trade list includes positions still open; the forward log must say how many and give the
+    average of the trades that have really closed."""
+    import types
+    import pandas as pd
+    import shadow
+    mkt = types.SimpleNamespace(T=100)
+    tr = pd.DataFrame({"ti": [80, 90, 96, 97], "days": [5, 3, 3, 2], "hold": [5, 5, 5, 5],
+                       "net": [0.10, -0.02, 0.40, -0.30]})
+    # row 1: full hold done; row 2: early exit; row 3: hold runs past the last day, marked at it; row 4: the same
+    got = shadow._open_split(mkt, tr, {})
+    assert got["open_marked"] == 2 and got["closed_only"] == 2
+    assert abs(got["net_closed_only"] - 0.04) < 1e-9
+    assert shadow._open_split(mkt, tr.drop(columns="hold"), {"hold": 5})["open_marked"] == 2
+    assert shadow._open_split(mkt, tr.drop(columns="hold"), {}) == {}          # nothing to judge by: say nothing
+    assert shadow._open_split(mkt, tr.iloc[:0], {}) == {}
+    assert shadow._open_note({"open_marked": 0}, str) == ""

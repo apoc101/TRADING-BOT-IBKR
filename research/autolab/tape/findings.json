@@ -5,16 +5,16 @@
    "id": "T001",
    "title": "A burst of very fast trading is usually followed by a dip over the next 5-15 minutes",
    "status": "failed",
-   "effect": "5-min rank corr -0.06 (t -4.3), 15-min -0.09 (t -4.3) on 135 stock-days, same direction on 11 of 12 days",
+   "effect": "5-min rank corr -0.07 (t -6.2), 15-min -0.11 (t -6.2) on 180 stock-days, same direction on 15 of 16 days",
    "source": "live",
    "scope": "l2",
-   "note": "Now repeating on most days. Backfill test 17 Dec (121 gap stock-days, Jan-Feb 2025): short after fast tape loses -1.1 to -1.2% a trade after spread + fees; gross move only -0.1 to -0.2%. Formal test 24 Dec (307 gap stock-days, Jan-May 2025): short loses -0.91% (5 min) and -0.63% (15 min) a trade after costs; the 15-minute move before costs is +0.40%."
+   "note": "Now repeating on most days. Backfill test 17 Dec (121 gap stock-days, Jan-Feb 2025): short after fast tape loses -1.1 to -1.2% a trade after spread + fees; gross move only -0.1 to -0.2%. Formal test 24 Dec (307 gap stock-days, Jan-May 2025): short loses -0.91% (5 min) and -0.63% (15 min) a trade after costs; the 15-minute move before costs is +0.40%. 28 Dec: strongest day so far (-0.14 at 5 min, -0.17 at 15). 29 Dec: its strongest day yet (-0.19 at 5 and 15 min). 30 Dec: -0.06 at 5 min, -0.18 at 15. 31 Dec: -0.09 at 5 min, -0.16 at 15."
   },
   {
    "id": "T002",
    "title": "When the order book and the trades lean the same way, price tends to follow for 15 minutes",
    "status": "lead",
-   "effect": "+0.25% gross over 15 min, -0.93% after the spread (6,480 cases)",
+   "effect": "+0.23% gross over 15 min, -0.94% after the spread (8,729 cases)",
    "source": "live",
    "scope": "l2",
    "note": "Too small to beat the spread on the wide-spread names watched so far."
@@ -50,10 +50,10 @@
    "id": "T006",
    "title": "Lots of big block trades are followed by slightly lower prices",
    "status": "failed",
-   "effect": "15-min rank corr -0.07 (t -5.0) on 98 stock-days, same direction on 11 of 12 days",
+   "effect": "15-min rank corr -0.08 (t -6.5) on 133 stock-days, same direction on 15 of 16 days",
    "source": "live",
    "scope": "l2",
-   "note": "Weak; testable on the history backfill. Backfill test 17 Dec: block-print fade short loses -1.10% a trade; gross -0.07%. Formal test 24 Dec (307 gap stock-days): -0.87% a trade after costs, +0.22% before."
+   "note": "Weak; testable on the history backfill. Backfill test 17 Dec: block-print fade short loses -1.10% a trade; gross -0.07%. Formal test 24 Dec (307 gap stock-days): -0.87% a trade after costs, +0.22% before. 28 Dec: -0.10 at 15 min. 29 Dec: -0.06. 30 Dec: -0.07. 31 Dec: its strongest day (-0.12)."
   },
   {
    "id": "T007",
@@ -94,28 +94,28 @@
    "id": "T011",
    "title": "Quote imbalance predicts the next minute very reliably, but the move is too small to trade alone",
    "status": "failed",
-   "effect": "rank corr +0.05 (t 16.8 at 1 min, t 11.1 at 5 min) on 1,068 Level 1 stock-days, same direction on 12 of 12 days",
+   "effect": "rank corr +0.05 (t 17.9 at 1 min, t 13.0 at 5 min) on 1,490 Level 1 stock-days, same direction on 16 of 16 days",
    "source": "live",
    "scope": "l1",
-   "note": "Tested as stand-alone quick trades 16 Dec (thread 'Test quote imbalance quick trades', 2,451 trials, 9-15 Dec): FAIL. The move is 3-10% of the spread; limit orders fill less when the book leans your way. Kept only as an entry-timing aid. Re-test needs raw ticks or 30+ sessions."
+   "note": "Tested as stand-alone quick trades 16 Dec (thread 'Test quote imbalance quick trades', 2,451 trials, 9-15 Dec): FAIL. The move is 3-10% of the spread; limit orders fill less when the book leans your way. Kept only as an entry-timing aid. Re-test needs raw ticks or 30+ sessions. 28 Dec: holds on all streamed names (+0.03 at 1 min, +0.06 at 5); flat on the 13 hot names alone (-0.01), their first miss. 29 Dec: back in line on the hot names too (+0.08 at 1 min). 30 Dec: +0.04 at 1 min, +0.08 at 5. 31 Dec: +0.03 at 1 and 5 min."
   },
   {
    "id": "T012",
    "title": "After the spread widens, price has tended to bounce back (paid for supplying liquidity)",
    "status": "lead",
-   "effect": "rank corr +0.04 on Level 1 (t 5.5) and +0.07 on Level 2 (t 5.5) over 15 min, same direction on 12 of 12 days",
+   "effect": "rank corr +0.04 on Level 1 (t 5.7) and +0.08 on Level 2 (t 6.7) over 15 min, same direction on 16 of 16 days",
    "source": "live",
    "scope": "l1",
-   "note": "Repeats day after day. Paying it needs patient limit orders."
+   "note": "Repeats day after day. Paying it needs patient limit orders. 28 Dec: right way but barely on all streamed names (+0.003), clear on hot names (+0.08). 29 Dec: +0.02 on all streamed names, +0.06 on hot names. 30 Dec: its strongest day on hot names (+0.12), +0.06 on all streamed names. 31 Dec: +0.11 on hot names, +0.03 on all streamed names."
   },
   {
    "id": "T013",
    "title": "On stocks gapping before the open, early buying pressure fades within minutes",
    "status": "failed",
-   "effect": "5-min rank corr -0.03 (t -2.3), 8 of 12 days; 15-min -0.03 (t -2.7), 10 of 12 days; on gap names -0.06 at 5 min",
+   "effect": "5-min rank corr -0.03 (t -3.4), 12 of 16 days; 15-min -0.04 (t -4.0), 14 of 16 days; on gap names -0.07 at 5 min",
    "source": "live",
    "scope": "l1",
-   "note": "Weaker on 15 Dec, firmer again on 18, 21 and 23 Dec (23 Dec: -0.06 at 5 min, -0.08 at 15). Plain trade-flow imbalance pointed the wrong way on 18, 21 and 22 Dec but not on 23 Dec (+0.03 at 5 min, 0.00 at 15), so that drift stopped. Backfill test 17 Dec: gap-name OFI fade loses -1.14% a trade (305 trades, t -4.5) and the gross move had the opposite sign to the live days. Formal test 24 Dec (307 gap stock-days): -0.96% (short) and -1.05% (long) a trade; no move before costs. 24 Dec half day: wrong way at 5 min (+0.04), right way at 15 min (-0.03)."
+   "note": "Weaker on 15 Dec, firmer again on 18, 21 and 23 Dec (23 Dec: -0.06 at 5 min, -0.08 at 15). Plain trade-flow imbalance pointed the wrong way on 18, 21 and 22 Dec but not on 23 Dec (+0.03 at 5 min, 0.00 at 15), so that drift stopped. Backfill test 17 Dec: gap-name OFI fade loses -1.14% a trade (305 trades, t -4.5) and the gross move had the opposite sign to the live days. Formal test 24 Dec (307 gap stock-days): -0.96% (short) and -1.05% (long) a trade; no move before costs. 24 Dec half day: wrong way at 5 min (+0.04), right way at 15 min (-0.03). 28 Dec: its clearest day (-0.11 at 5 min, -0.08 at 15). 29 Dec: -0.03 at 5 min, -0.08 at 15. 30 Dec: -0.04 at 5 min, -0.07 at 15. 31 Dec: -0.03 at 5 min, -0.04 at 15."
   },
   {
    "id": "T014",
@@ -139,19 +139,19 @@
    "id": "T015",
    "title": "When the order book agrees with an hourly chart pattern, the pattern tends to fail",
    "status": "lead",
-   "effect": "912 hourly triggers: book agreed -> next hour -1.0%; disagreed -> +0.40%",
+   "effect": "1,221 hourly triggers: book agreed -> next hour -0.35%; disagreed -> -0.34%",
    "source": "live",
    "scope": "triggers",
-   "note": "23 Dec: the 'agreed' side stayed at about -1.2% and the 'disagreed' side recovered to +0.58% (was -1.15% / +0.2% at 772 triggers, -0.57% / +0.56% at 709). Still no single pattern with enough triggers for its own verdict. 24 Dec half day: -1.0% / +0.40% at 912 triggers."
+   "note": "23 Dec: the 'agreed' side stayed at about -1.2% and the 'disagreed' side recovered to +0.58% (was -1.15% / +0.2% at 772 triggers, -0.57% / +0.56% at 709). Still no single pattern with enough triggers for its own verdict. 24 Dec half day: -1.0% / +0.40% at 912 triggers. 28 Dec: 67 new triggers; the 'disagreed' side turned negative (-0.33%, was +0.40%) because of one stock, DPU, which fell 16-33% an hour across 14 triggers. Without a wider spread of names this lead is not getting firmer. 29 Dec: 51 new triggers, little change (-0.82% / -0.24%); the gap between the two sides stays small. 30 Dec: 83 new triggers; both sides moved up (-0.55% / +0.01%, was -0.82% / -0.24%), the gap between them is about the same. 31 Dec: 108 new triggers; the gap between the two sides has closed (-0.35% / -0.34%). On 16 sessions the book no longer separates good triggers from bad ones; treat this lead as fading."
   },
   {
    "id": "T016",
    "title": "When the deeper order book (5 levels) leans to buyers, price ticks up in the next minute",
    "status": "lead",
-   "effect": "rank corr +0.026 (t 4.2) on 154 Level 2 stock-days, same direction on 11 of 12 days",
+   "effect": "rank corr +0.024 (t 4.2) on 205 Level 2 stock-days, same direction on 15 of 16 days",
    "source": "live",
    "scope": "l2",
-   "note": "One miss so far (22 Dec, -0.01); back in line on 23 Dec (+0.04). As a filter on quote-imbalance quick trades it did not help (16 Dec test). Stays a timing lead only. In line again on the 24 Dec half day (+0.03)."
+   "note": "One miss so far (22 Dec, -0.01); back in line on 23 Dec (+0.04). As a filter on quote-imbalance quick trades it did not help (16 Dec test). Stays a timing lead only. In line again on the 24 Dec half day (+0.03). 28 Dec: right way but weak at 1 min (+0.005), strong at 5 min (+0.07). 29 Dec: +0.02 at 1 min, +0.04 at 5. 30 Dec: +0.02 at 1 min, flat at 5 (-0.005). 31 Dec: +0.02 at 1 min, +0.03 at 5."
   },
   {
    "id": "T017",

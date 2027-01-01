@@ -278,3 +278,12 @@ threads searching it before proposing an idea were missing everything tested sin
 ledgers. After a hand-run test outside the nightly, refresh it with `python3 -I research/index/ideas_index.py`.
 The index also reads the other threads' ledgers named in `ledger/external.json` (added 28 Dec), so add a new outside
 ledger there and it appears in the index and its search as well as in the trial count.
+
+## Added 1 Jan 2027: pooled ideas in the forward log show their open positions
+
+A pooled idea (a book or a switcher version: any family that builds its own trade list) counts its still-open
+positions, marked at the latest close, inside `closed_trades` and `net` in `reports/forward.json`. Those two keys are
+unchanged because other threads read them. Each pooled row now also carries `open_marked`, `closed_only` and
+`net_closed_only` (`shadow._open_split`), and `forward.md` prints them beside the count. When summarising the forward
+log, use `closed_only` / `net_closed_only` for pooled rows, and remember that the switcher versions share most of
+their trades, so one open position can move ten rows at once. Reporting only: no gate, ledger or holdout change.
