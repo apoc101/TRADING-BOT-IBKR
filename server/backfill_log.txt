@@ -2,10 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2027-01-02T05:04:11+00:00 <server> python[422317]: 2027-01-02 05:04:11,105 INFO Warning 2103, reqId -1: Market data farm connection is broken:eufarm
-2027-01-02T05:04:22+00:00 <server> python[422317]: 2027-01-02 05:04:22,706 INFO Warning 2103, reqId -1: Market data farm connection is broken:eufarm
-2027-01-02T05:04:47+00:00 <server> python[422317]: 2027-01-02 05:04:47,009 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
-2027-01-02T05:06:31+00:00 <server> python[422317]: 2027-01-02 05:06:31,546 WARNING reqHistoricalData: Timeout for Stock(conId=725797137, symbol='BKSY', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKSY', tradingClass='BKSY')
 2027-01-02T05:06:31+00:00 <server> python[422317]: 2027-01-02 05:06:31,577 ERROR Error 162, reqId 112: Historical Market Data Service error message:API historical data query cancelled: 112
 2027-01-02T05:06:52+00:00 <server> python[422317]: 2027-01-02 05:06:52,904 INFO Warning 2157, reqId -1: Sec-def data farm connection is broken:secdefeu
 2027-01-02T05:06:53+00:00 <server> python[422317]: 2027-01-02 05:06:53,547 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
@@ -82,3 +78,7 @@ ActiveState=activating
 2027-01-02T09:42:43+00:00 <server> python[422317]: 2027-01-02 09:42:43,476 ERROR Error 162, reqId 2162: Historical Market Data Service error message:HMDS query returned no data: FEDU@SMART Trades, contract: Stock(conId=566842207, symbol='FEDU', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='FEDU', tradingClass='FEDU')
 2027-01-02T10:23:15+00:00 <server> python[422317]: 2027-01-02 10:23:15,266 INFO Warning 2188, reqId 2465: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=437449291, symbol='FTHM', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='FTHM', tradingClass='FTHM')
 2027-01-02T10:23:27+00:00 <server> python[422317]: 2027-01-02 10:23:27,350 INFO Warning 2188, reqId 2466: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=437449291, symbol='FTHM', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='FTHM', tradingClass='FTHM')
+2027-01-02T10:27:28+00:00 <server> python[422317]: 2027-01-02 10:27:28,526 ERROR Error 200, reqId 2497: No security definition has been found for the request, contract: Stock(symbol='FULC', exchange='SMART', currency='USD')
+2027-01-02T10:27:28+00:00 <server> python[422317]: 2027-01-02 10:27:28,526 WARNING Unknown contract: Stock(symbol='FULC', exchange='SMART', currency='USD')
+2027-01-02T10:28:40+00:00 <server> python[422317]: 2027-01-02 10:28:40,583 ERROR Error 200, reqId 2507: No security definition has been found for the request, contract: Stock(symbol='FVNNU', exchange='SMART', currency='USD')
+2027-01-02T10:28:40+00:00 <server> python[422317]: 2027-01-02 10:28:40,583 WARNING Unknown contract: Stock(symbol='FVNNU', exchange='SMART', currency='USD')
