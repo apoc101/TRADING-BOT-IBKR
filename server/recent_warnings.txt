@@ -1,2 +1,30 @@
-Jan 02 04:35:09 <server> python[422317]: 2027-01-02 04:35:09,160 ERROR Error 200, reqId 1286: No security definition has been found for the request, contract: Stock(symbol='BBAI.W', exchange='SMART', currency='USD')
-Jan 02 04:35:09 <server> python[422317]: 2027-01-02 04:35:09,161 WARNING Unknown contract: Stock(symbol='BBAI.W', exchange='SMART', currency='USD')
+Jan 02 04:47:35 <server> python[422317]: 2027-01-02 04:47:35,228 ERROR Error 200, reqId 1380: No security definition has been found for the request, contract: Stock(symbol='BEPC', exchange='SMART', currency='USD')
+Jan 02 04:47:35 <server> python[422317]: 2027-01-02 04:47:35,229 WARNING Unknown contract: Stock(symbol='BEPC', exchange='SMART', currency='USD')
+Jan 02 04:49:35 <server> python[422317]: 2027-01-02 04:49:35,530 ERROR Error 200, reqId 1396: No security definition has been found for the request, contract: Stock(symbol='BF.A', exchange='SMART', currency='USD')
+Jan 02 04:49:35 <server> python[422317]: 2027-01-02 04:49:35,532 WARNING Unknown contract: Stock(symbol='BF.A', exchange='SMART', currency='USD')
+Jan 02 04:50:00 <server> python[422317]: 2027-01-02 04:50:00,142 ERROR Peer closed connection.
+Jan 02 04:50:03 <server> python[422317]: 2027-01-02 04:50:03,570 ERROR Peer closed connection. clientId 61 already in use?
+Jan 02 04:50:03 <server> python[422317]: 2027-01-02 04:50:03,570 ERROR API connection failed: ConnectionError('Peer closed connection. clientId 61 already in use?')
+Jan 02 04:50:03 <server> python[422317]: 2027-01-02 04:50:03,570 WARNING connect failed (Peer closed connection. clientId 61 already in use?), retry in 60 s
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     AcceptNonBrokerageAccountWarning=yes
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     BypassBondWarning=
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     BypassCalledBondWarning=
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     BypassPriceBasedVolatilityRiskWarning=
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     BypassRedirectOrderWarning=
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     BypassSameActionPairTradeWarning=
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     BypassUSStocksMarketDataInSharesWarning=
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     DismissPasswordExpiryWarning=no
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     FIXLoginId=
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     IbLoginId=***
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     LoginDialogDisplayTimeout=60
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     ReadOnlyLogin=no
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  |     ReloginAfterSecondFactorAuthenticationTimeout=
+Jan 02 04:50:03 <server> docker[370160]: ib-gateway-1  | 2027-01-02 04:50:03:827 IBC: using default login manager: will get username and password from settings; FIX username and password (if required) from settings
+Jan 02 04:50:08 <server> docker[370160]: ib-gateway-1  | 2027-01-01 23:50:08:808 IBC: Login dialog WINDOW_OPENED: LoginState is LOGGED_OUT
+Jan 02 04:50:14 <server> docker[370160]: ib-gateway-1  | 2027-01-01 23:50:14:169 IBC: Login has completed
+Jan 02 04:51:03 <server> python[422317]: 2027-01-02 04:51:03,622 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
+Jan 02 04:51:03 <server> python[422317]: 2027-01-02 04:51:03,622 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
+Jan 02 04:51:03 <server> python[422317]: 2027-01-02 04:51:03,623 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+Jan 02 04:51:06 <server> python[422317]: 2027-01-02 04:51:06,472 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
+Jan 02 04:51:29 <server> python[422317]: 2027-01-02 04:51:29,180 INFO Warning 2188, reqId 7: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=280529588, symbol='BFLR', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BFLR', tradingClass='BFLR')
+Jan 02 04:51:41 <server> python[422317]: 2027-01-02 04:51:41,246 INFO Warning 2188, reqId 8: Up-to-the-second historical data requires additional subscription for the API., contract: Stock(conId=280529588, symbol='BFLR', exchange='SMART', primaryExchange='PINK', currency='USD', localSymbol='BFLR', tradingClass='BFLR')
