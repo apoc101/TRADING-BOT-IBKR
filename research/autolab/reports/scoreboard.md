@@ -1,6 +1,6 @@
 # Research loop scoreboard
 
-Project-wide count: 704 ideas and about 31,884 settings tested (447 ideas / 3235 settings by this loop, 189 / 1955 by other threads' studies).
+Project-wide count: 706 ideas and about 31,886 settings tested (449 ideas / 3237 settings by this loop, 189 / 1955 by other threads' studies).
 
 | Idea | Tier | Verdict | Test trades | Net/trade | Random stocks | Luck score | Account %/wk | Stopped at |
 |---|---|---|---|---|---|---|---|---|
@@ -451,3 +451,5 @@ Project-wide count: 704 ideas and about 31,884 settings tested (447 ideas / 3235
 | gap_hold_noholiday_long | small | FAIL | 971 | -0.38% | - | nan | -0.54% | pass mark (+0.5%/trade net) |
 | gap_hold_follow_noholiday_long | main | FAIL | 171 | -1.53% | - | nan | -0.06% | pass mark (+0.5%/trade net) |
 | gap_hold_follow_noholiday_long | small | FAIL | 80 | +1.32% | +0.06% | 0.00 | +0.08% | too few out-of-sample trades |
+| rsplit_cheap_borrow_short | main | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
+| rsplit_cheap_borrow_short | small | FAIL | 0 | n/a | - | nan | - | walk-forward (too few trades to choose settings) |
