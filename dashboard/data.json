@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2027-01-01T21:33:31.587431+00:00",
+ "generated_at": "2027-01-02T01:26:16.879209+00:00",
  "log_day": "2027-01-01",
  "market": {
   "is_open": false,
@@ -12,6 +12,15 @@
   "last_bar": 24,
   "last_error": null,
   "runs": [
+   {
+    "id": 53226397099,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "started_at": "2027-01-02T00:59:30Z",
+    "updated_at": "2027-01-02T00:59:38Z",
+    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53226397099"
+   },
    {
     "id": 53198220391,
     "status": "completed",
@@ -182,15 +191,6 @@
     "started_at": "2027-01-01T16:46:34Z",
     "updated_at": "2027-01-01T16:47:15Z",
     "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53168209223"
-   },
-   {
-    "id": 53166402062,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "started_at": "2027-01-01T16:31:35Z",
-    "updated_at": "2027-01-01T16:32:16Z",
-    "url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/runs/53166402062"
    }
   ],
   "actions_url": "https://github.com/apoc101/TRADING-BOT-IBKR/actions/workflows/paper-trader.yml",
@@ -758,7 +758,7 @@
  ],
  "analysis": {
   "date": "2027-01-01",
-  "written_uk": "01 Jan 2027 21:33",
+  "written_uk": "02 Jan 2027 01:26",
   "scorecard": {
    "sleeves": {
     "reclaim70": {
@@ -1234,8 +1234,8 @@
    },
    "overseer": {
     "cleared": [],
-    "checks": 1,
-    "clear": 1,
+    "checks": 2,
+    "clear": 2,
     "alerts": [],
     "warnings": [],
     "halted": false,
@@ -5222,8 +5222,8 @@
    ]
   },
   "research": {
-   "updated": "2026-12-31",
-   "age_days": 1.9,
+   "updated": "2027-01-01",
+   "age_days": 1.1,
    "stale": false,
    "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
    "counts": {
@@ -9127,7 +9127,7 @@
     "as_of": "2026-12-04",
     "note": "The record starts from the positions the switcher would already have held at the 4 Dec 2026 close (marked start). Picks made live are counted separately. The account starts at \u00a32,000; positions it carries in count from that close."
    },
-   "updated": "2027-01-01T21:30:11.935021+00:00",
+   "updated": "2027-01-02T01:22:21.816854+00:00",
    "note": null,
    "opportunities": [
     {
@@ -14328,7 +14328,7 @@
   "proposals": []
  },
  "overseer": {
-  "checked_at": "2027-01-01T21:20:34+00:00",
+  "checked_at": "2027-01-02T01:19:59+00:00",
   "mode": "end of day",
   "status": "ok",
   "findings": [],
@@ -14377,8 +14377,8 @@
   "last_date": "2026-12-28"
  },
  "research": {
-  "updated": "2026-12-31",
-  "age_days": 1.9,
+  "updated": "2027-01-01",
+  "age_days": 1.1,
   "stale": false,
   "headline": "RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)",
   "counts": {
@@ -18111,7 +18111,7 @@
    "as_of": "2026-12-04",
    "note": "The record starts from the positions the switcher would already have held at the 4 Dec 2026 close (marked start). Picks made live are counted separately. The account starts at \u00a32,000; positions it carries in count from that close."
   },
-  "updated": "2027-01-01T21:30:11.935021+00:00",
+  "updated": "2027-01-02T01:22:21.816854+00:00",
   "note": null,
   "opportunities": [
    {
@@ -18479,7 +18479,7 @@
    "today_gbp": -0.36,
    "positions": 5,
    "priced": 5,
-   "at": "2027-01-01T16:33:31.054244-05:00"
+   "at": "2027-01-01T20:26:16.373890-05:00"
   },
   "account10_live": {
    "value_gbp": 2167.49,
@@ -18487,7 +18487,7 @@
    "today_gbp": 10.0,
    "positions": 9,
    "priced": 9,
-   "at": "2027-01-01T16:33:31.054244-05:00"
+   "at": "2027-01-01T20:26:16.373890-05:00"
   },
   "news_feeds": [
    {
@@ -24715,9 +24715,9 @@
   "fetched_at": "2027-01-01T20:54:39.372106+00:00",
   "configured": true,
   "feed": {
-   "ok": true,
-   "why": null,
-   "age_minutes": 39
+   "ok": false,
+   "why": "crawler data is 272 minutes old",
+   "age_minutes": 272
   },
   "health": {
    "ok": true,
@@ -27889,7 +27889,7 @@
     "ours": false
    }
   ],
-  "signals_3d": 3187,
+  "signals_3d": 2949,
   "ours": []
  }
 }

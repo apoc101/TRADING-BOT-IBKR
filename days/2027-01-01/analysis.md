@@ -1,6 +1,6 @@
 # Post-day analysis, 2027-01-01
 
-Written 01 Jan 2027 21:33 UK.
+Written 02 Jan 2027 01:26 UK.
 
 ## Go-live gate: 2-5% a week after fees
 
@@ -68,7 +68,7 @@ Nothing needs your attention from the other bots.
 | Setup and decision (reclaim) | 0 setups, 0 buy decisions, 0 filled |
 | Squeeze shorts | 0 signals, 0 new, 0 open. All time: squeeze 0 trades $+0.00; squeeze_random 0 trades $+0.00 |
 | Executor (fill quality) | 0 fills today costing $0.00 against the quote. All 2 fills: +0.128% against the mid, +0.000% beyond the bid or ask, stops slipped n/a% |
-| Overseer | 1 of 1 checks clear |
+| Overseer | 2 of 2 checks clear |
 
 
 ## News lab: what prices did after each kind of news
@@ -122,7 +122,7 @@ By market mood (next day, against SPY): market up over 5 days +11.90% over 17006
 
 RESEARCH: 10 idea(s) awaiting James: smallcap_fade_short_book (small, PROPOSE), strategy_switch_book (main, PROPOSE), strategy_switch_v2 (main, PROPOSE), strategy_switch_book (small, PROPOSE), strategy_switch_v2 (small, PROPOSE), strategy_switch_v5 (main, PROPOSE), strategy_switch_v7 (main, PROPOSE), strategy_switch_v12 (main, PROPOSE), strategy_switch_v13 (main, PROPOSE), strategy_switch_v13 (small, PROPOSE)
 
-Ideas tested project-wide: 704. Last publish 2026-12-31.
+Ideas tested project-wide: 704. Last publish 2027-01-01.
 
 | Proposal | Tier | Test trades | Net/trade | Status |
 |---|---|---|---|---|
