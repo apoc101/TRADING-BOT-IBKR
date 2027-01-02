@@ -200,7 +200,7 @@ _Four sessions (28-31 Dec); markets were shut on 1 Jan. Thursday's 29 up-movers 
 | Mover follow-through follows breadth | 4 Dec, 11 Dec, 18 Dec, 1 Jan (25 Dec broke it) | 1,506 movers | 4 of 5. The break was a one-off (B189: holiday band FAIL) |
 | Contract/deal press-release spikes fade | 11 Dec, 18 Dec, 25 Dec, 1 Jan (4 Dec +4.1%) | 60 up-movers, -3.3% next day, 38% win; live veto 2 trades at -9.4% | STRENGTHENED, 4 of 5; forward-only W2026-12-11-2 and W2026-12-18-2 |
 | Reverse-split up-movers fall the next day | 3 weeks seen | 6 up-movers, -11.0% | 0 of 3 positive; tiny, but matches the live shorts |
-| Heavy extended-hours volume fades | 18 Dec, 25 Dec, 1 Jan | 35 cases | 3 weeks running in history's direction (1 case this week) |
+| Heavy extended-hours volume fades | 18 Dec, 25 Dec, 1 Jan | about 33 cases with a next day | 3 weeks running in history's direction (1 case this week) |
 | Earnings drops keep falling the next day | 4, 11, 18 Dec | 35 down-movers | no earnings down-movers this week; watch only |
 | Offering news fades | 4 Dec, 11 Dec, 1 Jan | 23 up-movers, -2.0% | 1 of 5 weeks positive; W2026-12-11-1 on the forward log |
 
