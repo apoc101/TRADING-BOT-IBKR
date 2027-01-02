@@ -2,13 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2027-01-01T06:20:00+00:00 <server> python[358947]: 2027-01-01 06:20:00,549 WARNING connect failed ([Errno 111] Connect call failed ('127.0.0.1', 4002)), retry in 60 s
-2027-01-01T06:20:18+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
-2027-01-01T06:20:18+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
-2027-01-01T06:20:18+00:00 <server> systemd[1]: Stopped tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
-2027-01-01T06:20:18+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 25.311s CPU time, 294.7M memory peak, 0B memory swap peak.
-2027-01-01T06:20:18+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2027-01-01T06:20:19+00:00 <server> python[370119]: 2027-01-01 06:20:19,770 INFO Connecting to 127.0.0.1:4002 with clientId 61...
 2027-01-01T06:20:19+00:00 <server> python[370119]: 2027-01-01 06:20:19,770 INFO Disconnecting
 2027-01-01T06:20:19+00:00 <server> python[370119]: 2027-01-01 06:20:19,770 ERROR API connection failed: ConnectionRefusedError(111, "Connect call failed ('127.0.0.1', 4002)")
 2027-01-01T06:20:19+00:00 <server> python[370119]: 2027-01-01 06:20:19,770 ERROR Make sure API port on TWS/IBG is open
@@ -82,3 +75,10 @@ ActiveState=activating
 2027-01-02T02:18:54+00:00 <server> python[422317]: 2027-01-02 02:18:54,330 ERROR Error 162, reqId 256: Historical Market Data Service error message:HMDS query returned no data: RWT@SMART Trades, contract: Stock(conId=958062063, symbol='RWT', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='RWT', tradingClass='RWT')
 2027-01-02T02:19:08+00:00 <server> python[422317]: 2027-01-02 02:19:08,210 ERROR Error 162, reqId 257: Historical Market Data Service error message:HMDS query returned no data: RWT@SMART Bid, contract: Stock(conId=958062063, symbol='RWT', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='RWT', tradingClass='RWT')
 2027-01-02T02:34:09+00:00 <server> python[422317]: 2027-01-02 02:34:09,465 ERROR Error 162, reqId 370: Historical Market Data Service error message:HMDS query returned no data: ACAA@SMART Trades, contract: Stock(conId=872502181, symbol='ACAA', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ACAA', tradingClass='NMS')
+2027-01-02T02:46:59+00:00 <server> python[422317]: 2027-01-02 02:46:59,435 ERROR Error 162, reqId 466: Historical Market Data Service error message:HMDS query returned no data: AECO@SMART Trades, contract: Stock(conId=951635449, symbol='AECO', exchange='SMART', primaryExchange='TXSE', currency='USD', localSymbol='AECO', tradingClass='AECO')
+2027-01-02T02:53:36+00:00 <server> python[422317]: 2027-01-02 02:53:36,995 ERROR Error 200, reqId 516: No security definition has been found for the request, contract: Stock(symbol='AFJK', exchange='SMART', currency='USD')
+2027-01-02T02:53:36+00:00 <server> python[422317]: 2027-01-02 02:53:36,995 WARNING Unknown contract: Stock(symbol='AFJK', exchange='SMART', currency='USD')
+2027-01-02T02:53:37+00:00 <server> python[422317]: 2027-01-02 02:53:37,097 ERROR Error 200, reqId 517: No security definition has been found for the request, contract: Stock(symbol='AFJKR', exchange='SMART', currency='USD')
+2027-01-02T02:53:37+00:00 <server> python[422317]: 2027-01-02 02:53:37,098 WARNING Unknown contract: Stock(symbol='AFJKR', exchange='SMART', currency='USD')
+2027-01-02T02:53:37+00:00 <server> python[422317]: 2027-01-02 02:53:37,200 ERROR Error 200, reqId 518: No security definition has been found for the request, contract: Stock(symbol='AFJKU', exchange='SMART', currency='USD')
+2027-01-02T02:53:37+00:00 <server> python[422317]: 2027-01-02 02:53:37,201 WARNING Unknown contract: Stock(symbol='AFJKU', exchange='SMART', currency='USD')
