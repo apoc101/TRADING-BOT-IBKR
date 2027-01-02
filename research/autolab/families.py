@@ -3555,6 +3555,16 @@ def s_gap_hold_follow_noholiday(mkt, tier, g):
     return _outside_holiday_tape(mkt, s_gap_hold_follow(mkt, tier, g))
 
 
+def s_rsplit_cheap_borrow(mkt, tier, f):
+    """Weekly study W2027-01-01-1 (pre-stated conditional trial): a reverse split takes effect AND IBKR's real borrow
+    fee at that day's close is known and under 100% a year (a cheap borrow = the short is not crowded). Short the
+    next open. The idea's second leg, lendable shares of at least 10x the stake, cannot be tested on history: the
+    fee history (Dec 2021 on, ~1,260 names) has no shares column, and the nightly files with one start Dec 2026."""
+    with np.errstate(invalid="ignore"):
+        cheap = real_fee_panel(mkt) < 1.0                 # NaN (fee unknown) compares False: no trade
+    return s_reverse_split(mkt, tier, f) & cheap
+
+
 def s_breadth_thrust(mkt, tier, k):
     """Zweig breadth thrust on the panel: the 10-session average share of advancing stocks (main tier) rises from
     under 40% to over 61.5% within 10 sessions. On the first such day in 60 sessions buy the k main-tier stocks with
@@ -5508,6 +5518,11 @@ FAMILIES = [
            "condition: no entry in holiday tape. Counts as new trials. Long-only.",
            1, {"g": [0.05, 0.10, 0.20], "hold": [5, 10, 20], "stop": [None, 0.10]},
            s_gap_hold_follow_noholiday, ("g",), added="2026-12-26"),
+    Family("rsplit_cheap_borrow_short", "Weekly study W2027-01-01-1 (pre-stated conditional trial): short on the day a "
+           "reverse split takes effect only when IBKR's real borrow fee that day is under 100% a year; hold 5. The "
+           "parent's own setting, one version. Needs a margin account.",
+           -1, {"f": [2], "hold": [5], "stop": [None]},
+           s_rsplit_cheap_borrow, ("f",), borrow={"main": 0.25, "small": 0.60}, added="2027-01-02"),
     Family("late_results_short", "SEC 8-K store. Short the next open when a company with 4+ results filings has "
            "filed none for 80 or 100 sessions since its last (a normal quarter is about 63); hold 20 or 40 days. "
            "Reason: late results often hide accounting or funding trouble; risk: some companies just stop filing "
