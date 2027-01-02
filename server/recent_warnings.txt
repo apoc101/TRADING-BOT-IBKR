@@ -1,1 +1,26 @@
 Jan 02 11:04:59 <server> python[422317]: 2027-01-02 11:04:59,640 ERROR Error 162, reqId 2779: Historical Market Data Service error message:HMDS query returned no data: GPAT@SMART Trades, contract: Stock(conId=713229041, symbol='GPAT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='GPAT', tradingClass='NMS')
+Jan 02 11:05:31 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     AcceptNonBrokerageAccountWarning=yes
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     BypassBondWarning=
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     BypassCalledBondWarning=
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     BypassPriceBasedVolatilityRiskWarning=
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     BypassRedirectOrderWarning=
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     BypassSameActionPairTradeWarning=
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     BypassUSStocksMarketDataInSharesWarning=
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     DismissPasswordExpiryWarning=no
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     FIXLoginId=
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     IbLoginId=***
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     LoginDialogDisplayTimeout=60
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     ReadOnlyLogin=no
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  |     ReloginAfterSecondFactorAuthenticationTimeout=
+Jan 02 11:05:46 <server> docker[1314]: ib-gateway-1  | 2027-01-02 11:05:46:917 IBC: using default login manager: will get username and password from settings; FIX username and password (if required) from settings
+Jan 02 11:05:47 <server> docker[1314]: ib-gateway-1  | 2027-01-02 11:05:47:106 IBC: Starting session: will exit if login dialog is not displayed within 60 seconds
+Jan 02 11:05:50 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:50:389 IBC: Login dialog WINDOW_OPENED: LoginState is LOGGED_OUT
+Jan 02 11:05:50 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:50:487 IBC: Login attempt: 1
+Jan 02 11:05:58 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:58:015 IBC: Login has completed
+Jan 02 11:05:58 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:58:015 IBC: detected dialog entitled: Warning; event=Activated
+Jan 02 11:05:58 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:58:017 IBC: detected dialog entitled: Warning; event=Focused
+Jan 02 11:05:58 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:58:017 IBC: detected dialog entitled: Warning; event=Opened
+Jan 02 11:05:58 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:58:181 IBC: detected dialog entitled: Warning; event=Lost focus
+Jan 02 11:05:58 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:58:182 IBC: detected dialog entitled: Warning; event=Deactivated
+Jan 02 11:05:58 <server> docker[1314]: ib-gateway-1  | 2027-01-02 06:05:58:183 IBC: detected dialog entitled: Warning; event=Closed

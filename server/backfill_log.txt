@@ -1,11 +1,7 @@
 Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
-ActiveState=activating
-2027-01-02T05:06:53+00:00 <server> python[422317]: 2027-01-02 05:06:53,547 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
-2027-01-02T05:07:31+00:00 <server> python[422317]: 2027-01-02 05:07:31,590 WARNING reqHistoricalData: Timeout for Stock(conId=725797137, symbol='BKSY', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKSY', tradingClass='BKSY')
-2027-01-02T05:07:31+00:00 <server> python[422317]: 2027-01-02 05:07:31,602 ERROR Error 162, reqId 113: Historical Market Data Service error message:API historical data query cancelled: 113
-2027-01-02T05:08:32+00:00 <server> python[422317]: 2027-01-02 05:08:32,364 WARNING reqHistoricalData: Timeout for Stock(conId=584418882, symbol='BKT', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKT', tradingClass='BKT')
+ActiveState=inactive
 2027-01-02T05:08:32+00:00 <server> python[422317]: 2027-01-02 05:08:32,367 ERROR Error 162, reqId 115: Historical Market Data Service error message:API historical data query cancelled: 115
 2027-01-02T05:09:32+00:00 <server> python[422317]: 2027-01-02 05:09:32,413 WARNING reqHistoricalData: Timeout for Stock(conId=584418882, symbol='BKT', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKT', tradingClass='BKT')
 2027-01-02T05:09:32+00:00 <server> python[422317]: 2027-01-02 05:09:32,419 ERROR Error 162, reqId 116: Historical Market Data Service error message:API historical data query cancelled: 116
@@ -82,3 +78,7 @@ ActiveState=activating
 2027-01-02T10:28:40+00:00 <server> python[422317]: 2027-01-02 10:28:40,583 WARNING Unknown contract: Stock(symbol='FVNNU', exchange='SMART', currency='USD')
 2027-01-02T10:37:18+00:00 <server> python[422317]: 2027-01-02 10:37:18,447 ERROR Error 162, reqId 2572: Historical Market Data Service error message:HMDS query returned no data: GDEV@SMART Trades, contract: Stock(conId=725636689, symbol='GDEV', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='GDEV', tradingClass='NMS')
 2027-01-02T11:04:59+00:00 <server> python[422317]: 2027-01-02 11:04:59,640 ERROR Error 162, reqId 2779: Historical Market Data Service error message:HMDS query returned no data: GPAT@SMART Trades, contract: Stock(conId=713229041, symbol='GPAT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='GPAT', tradingClass='NMS')
+2027-01-02T11:05:31+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Main process exited, code=killed, status=15/TERM
+2027-01-02T11:05:31+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Failed with result 'signal'.
+2027-01-02T11:05:31+00:00 <server> systemd[1]: Stopped tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
+2027-01-02T11:05:31+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 1min 22.012s CPU time, 129.7M memory peak, 0B memory swap peak.
