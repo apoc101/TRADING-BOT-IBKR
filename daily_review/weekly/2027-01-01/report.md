@@ -199,6 +199,7 @@ _Four sessions (28-31 Dec); markets were shut on 1 Jan. Thursday's 29 up-movers 
 |---|---|---|---|
 | Mover follow-through follows breadth | 4 Dec, 11 Dec, 18 Dec, 1 Jan (25 Dec broke it) | 1,506 movers | 4 of 5. The break was a one-off (B189: holiday band FAIL) |
 | Contract/deal press-release spikes fade | 11 Dec, 18 Dec, 25 Dec, 1 Jan (4 Dec +4.1%) | 60 up-movers, -3.3% next day, 38% win; live veto 2 trades at -9.4% | STRENGTHENED, 4 of 5; forward-only W2026-12-11-2 and W2026-12-18-2 |
+| Reverse-split short: borrow cost predicts squeezes | 1 Jan only | 4 live trades | REJECTED by history (B190): only 300%+/yr loses |
 | Reverse-split up-movers fall the next day | 3 weeks seen | 6 up-movers, -11.0% | 0 of 3 positive; tiny, but matches the live shorts |
 | Heavy extended-hours volume fades | 18 Dec, 25 Dec, 1 Jan | about 33 cases with a next day | 3 weeks running in history's direction (1 case this week) |
 | Earnings drops keep falling the next day | 4, 11, 18 Dec | 35 down-movers | no earnings down-movers this week; watch only |
@@ -227,6 +228,8 @@ Not re-proposed: contract/deal fades (forward-only ideas already cover them), th
 | W2026-12-18-1 | Regime-gated large-cap gap-and-hold | B154 gap_hold_follow_long main | gated | FAIL on count (2021-heavy); forward log | 0 closed | no signal yet |
 | W2026-12-18-2 | Contract/deal veto on mover longs | B155 | forward-only | nightly veto log from 23 Dec | 2 vetoed, 74 kept | vetoed -9.4%, kept -1.8%; 30 vetoed needed |
 | W2026-12-25-1 | Holiday-tape band for mover strategies | B189 | gated | FAIL, tested 26 Dec. Mover longs did BETTER inside the band in 2021-25 (follow_through main +0.34% vs -0.34%, gap_hold main +4.97% vs +2.14%); the week was a one-off | n/a | n/a |
+
+Update 2 Jan 17:21: the research loop tested W2027-01-01-1 within 15 minutes (backlog B190, rsplit_cheap_borrow_short). It FAILED on too few trades, and history does NOT support the fee cap. Of 179 small reverse-split shorts in 2021-Nov 2025, only 85 had a known IBKR fee and 57 were under 100%/yr. Split by fee, net per trade with the real fee charged: under 25%: +4.6% (36); 25-100%: +16.2% (21); 100-300%: +15.2% (17); 300%+: -8.9% (11). The two worst losses (-93% and -80%) were in the CHEAP bands. So this week's four trades were chance on the fee side. Only 300%+/yr loses, and that's the fee itself, which matches the movers lab's cap. The scarce-shares half (JEM had 100 shares) can't be tested, because the fee history has no shares column before Dec 2026. It can only be watched forward. Not to be re-queued in any fee-cap form.
 
 The related near miss reverse_split_short small has 4 closed forward trades at +29.8%/trade, but only +7.7% counting borrowable ones (1 of the 4, RETO, couldn't be borrowed). It also has 4 open trades (SMX, FFAI, JEM, SES). It needs 30 closed to be judged.
 
