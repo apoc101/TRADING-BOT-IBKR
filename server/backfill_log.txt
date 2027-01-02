@@ -2,20 +2,6 @@ Result=success
 ExecMainExitTimestamp=
 ExecMainStatus=0
 ActiveState=activating
-2027-01-01T08:31:38+00:00 <server> python[370119]:   "spreads": 0,
-2027-01-01T08:31:38+00:00 <server> python[370119]:   "history": 0,
-2027-01-01T08:31:38+00:00 <server> python[370119]:   "tape": 0,
-2027-01-01T08:31:38+00:00 <server> python[370119]:   "halts": 0
-2027-01-01T08:31:38+00:00 <server> python[370119]:  }
-2027-01-01T08:31:38+00:00 <server> python[370119]: }
-2027-01-01T08:31:38+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Deactivated successfully.
-2027-01-01T08:31:38+00:00 <server> systemd[1]: Finished tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend).
-2027-01-01T08:31:38+00:00 <server> systemd[1]: tradebot-orderflow-backfill.service: Consumed 51.972s CPU time, 292.5M memory peak, 0B memory swap peak.
-2027-01-02T01:45:08+00:00 <server> systemd[1]: Starting tradebot-orderflow-backfill.service - Order-flow: overnight IBKR historical ticks for past movers (read-only, client 61, stops 03:30 New York; Friday run lasts the weekend)...
-2027-01-02T01:45:09+00:00 <server> python[422317]: 2027-01-02 01:45:09,024 INFO Connecting to 127.0.0.1:4002 with clientId 61...
-2027-01-02T01:45:09+00:00 <server> python[422317]: 2027-01-02 01:45:09,025 INFO Connected
-2027-01-02T01:45:09+00:00 <server> python[422317]: 2027-01-02 01:45:09,042 INFO Logged on to server version 228
-2027-01-02T01:45:09+00:00 <server> python[422317]: 2027-01-02 01:45:09,085 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
 2027-01-02T01:45:09+00:00 <server> python[422317]: 2027-01-02 01:45:09,085 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:euhmds
 2027-01-02T01:45:09+00:00 <server> python[422317]: 2027-01-02 01:45:09,085 INFO Warning 2106, reqId -1: HMDS data farm connection is OK:ushmds
 2027-01-02T01:45:09+00:00 <server> python[422317]: 2027-01-02 01:45:09,085 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
@@ -82,3 +68,17 @@ ActiveState=activating
 2027-01-02T05:04:11+00:00 <server> python[422317]: 2027-01-02 05:04:11,105 INFO Warning 2103, reqId -1: Market data farm connection is broken:eufarm
 2027-01-02T05:04:22+00:00 <server> python[422317]: 2027-01-02 05:04:22,706 INFO Warning 2103, reqId -1: Market data farm connection is broken:eufarm
 2027-01-02T05:04:47+00:00 <server> python[422317]: 2027-01-02 05:04:47,009 INFO Warning 2104, reqId -1: Market data farm connection is OK:eufarm
+2027-01-02T05:06:31+00:00 <server> python[422317]: 2027-01-02 05:06:31,546 WARNING reqHistoricalData: Timeout for Stock(conId=725797137, symbol='BKSY', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKSY', tradingClass='BKSY')
+2027-01-02T05:06:31+00:00 <server> python[422317]: 2027-01-02 05:06:31,577 ERROR Error 162, reqId 112: Historical Market Data Service error message:API historical data query cancelled: 112
+2027-01-02T05:06:52+00:00 <server> python[422317]: 2027-01-02 05:06:52,904 INFO Warning 2157, reqId -1: Sec-def data farm connection is broken:secdefeu
+2027-01-02T05:06:53+00:00 <server> python[422317]: 2027-01-02 05:06:53,547 INFO Warning 2158, reqId -1: Sec-def data farm connection is OK:secdefeu
+2027-01-02T05:07:31+00:00 <server> python[422317]: 2027-01-02 05:07:31,590 WARNING reqHistoricalData: Timeout for Stock(conId=725797137, symbol='BKSY', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKSY', tradingClass='BKSY')
+2027-01-02T05:07:31+00:00 <server> python[422317]: 2027-01-02 05:07:31,602 ERROR Error 162, reqId 113: Historical Market Data Service error message:API historical data query cancelled: 113
+2027-01-02T05:08:32+00:00 <server> python[422317]: 2027-01-02 05:08:32,364 WARNING reqHistoricalData: Timeout for Stock(conId=584418882, symbol='BKT', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKT', tradingClass='BKT')
+2027-01-02T05:08:32+00:00 <server> python[422317]: 2027-01-02 05:08:32,367 ERROR Error 162, reqId 115: Historical Market Data Service error message:API historical data query cancelled: 115
+2027-01-02T05:09:32+00:00 <server> python[422317]: 2027-01-02 05:09:32,413 WARNING reqHistoricalData: Timeout for Stock(conId=584418882, symbol='BKT', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKT', tradingClass='BKT')
+2027-01-02T05:09:32+00:00 <server> python[422317]: 2027-01-02 05:09:32,419 ERROR Error 162, reqId 116: Historical Market Data Service error message:API historical data query cancelled: 116
+2027-01-02T05:10:33+00:00 <server> python[422317]: 2027-01-02 05:10:33,067 WARNING reqHistoricalData: Timeout for Stock(conId=731109568, symbol='BKV', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKV', tradingClass='BKV')
+2027-01-02T05:10:33+00:00 <server> python[422317]: 2027-01-02 05:10:33,072 ERROR Error 162, reqId 118: Historical Market Data Service error message:API historical data query cancelled: 118
+2027-01-02T05:11:33+00:00 <server> python[422317]: 2027-01-02 05:11:33,117 WARNING reqHistoricalData: Timeout for Stock(conId=731109568, symbol='BKV', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BKV', tradingClass='BKV')
+2027-01-02T05:11:33+00:00 <server> python[422317]: 2027-01-02 05:11:33,120 ERROR Error 162, reqId 119: Historical Market Data Service error message:API historical data query cancelled: 119
